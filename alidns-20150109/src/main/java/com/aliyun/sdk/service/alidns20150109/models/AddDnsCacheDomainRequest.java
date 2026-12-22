@@ -178,7 +178,7 @@ public class AddDnsCacheDomainRequest extends Request {
         } 
 
         /**
-         * <p>The maximum TTL period of the cached data retrieved from the origin DNS server. Unit: seconds. Valid values: 30 to 86400.</p>
+         * <p>The maximum time-to-live (TTL) for back-to-origin cached data. Valid values: 30 to 86400.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -191,7 +191,7 @@ public class AddDnsCacheDomainRequest extends Request {
         }
 
         /**
-         * <p>The minimum time-to-live (TTL) period of the cached data retrieved from the origin Domain Name System (DNS) server. Unit: seconds. Valid values: 30 to 86400.</p>
+         * <p>The minimum time-to-live (TTL) for back-to-origin cached data. Valid values: 30 to 86400.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -204,11 +204,12 @@ public class AddDnsCacheDomainRequest extends Request {
         }
 
         /**
-         * <p>The domain name. You can call the <a href="https://www.alibabacloud.com/help/zh/dns/api-alidns-2015-01-09-describedomains?spm=a2c63.p38356.help-menu-search-29697.d_0">DescribeDomains</a> operation to obtain the domain name.</p>
+         * <p>The domain name. &lt;props=&quot;china&quot;&gt;You can call <a href="https://www.alibabacloud.com/help/en/dns/api-alidns-2015-01-09-describedomains">DescribeDomains</a> to obtain the domain name.
+         * &lt;props=&quot;intl&quot;&gt;You can call <a href="https://www.alibabacloud.com/help/zh/dns/api-alidns-2015-01-09-describedomains?spm=a2c63.p38356.help-menu-search-29697.d_0">DescribeDomains</a> to obtain the domain name.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>dns.example.com</p>
+         * <p>example.com</p>
          */
         public Builder domainName(String domainName) {
             this.putQueryParameter("DomainName", domainName);
@@ -217,11 +218,12 @@ public class AddDnsCacheDomainRequest extends Request {
         }
 
         /**
-         * <p>The instance ID of the cache-accelerated domain name. You can call the <a href="https://www.alibabacloud.com/help/zh/dns/api-alidns-2015-01-09-listcloudgtminstances?spm=a2c63.p38356.help-menu-search-29697.d_0">ListCloudGtmInstances</a> operation to obtain the instance ID.</p>
+         * <p>The ID of the authoritative DNS proxy domain name instance. &lt;props=&quot;china&quot;&gt;You can call <a href="https://www.alibabacloud.com/help/en/dns/api-alidns-2015-01-09-listcloudgtminstances">ListCloudGtmInstances</a> to obtain the instance ID.
+         * &lt;props=&quot;intl&quot;&gt;You can call <a href="https://www.alibabacloud.com/help/zh/dns/api-alidns-2015-01-09-listcloudgtminstances?spm=a2c63.p38356.help-menu-search-29697.d_0">ListCloudGtmInstances</a> to obtain the instance ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>dns-cn-j6666</p>
+         * <p>dns-cn-*****</p>
          */
         public Builder instanceId(String instanceId) {
             this.putQueryParameter("InstanceId", instanceId);
@@ -230,10 +232,11 @@ public class AddDnsCacheDomainRequest extends Request {
         }
 
         /**
-         * <p>The language of the content within the request and response. Valid values:</p>
+         * <p>Specifies the language of the request and response. Valid values:</p>
          * <ul>
-         * <li><strong>zh</strong>: Chinese</li>
-         * <li><strong>en</strong>: English Default: <strong>zh</strong></li>
+         * <li><strong>zh</strong>: Chinese.</li>
+         * <li><strong>en</strong>: English.
+         * Default value: <strong>zh</strong>.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -246,7 +249,7 @@ public class AddDnsCacheDomainRequest extends Request {
         }
 
         /**
-         * <p>The remarks.</p>
+         * <p>The remark.</p>
          * 
          * <strong>example:</strong>
          * <p>test</p>
@@ -258,7 +261,7 @@ public class AddDnsCacheDomainRequest extends Request {
         }
 
         /**
-         * <p>The origin DNS servers. A maximum of 10 origin DNS servers are supported.</p>
+         * <p>The list of origin DNS servers. A maximum of 10 records are supported.</p>
          * <p>This parameter is required.</p>
          */
         public Builder sourceDnsServer(java.util.List<SourceDnsServer> sourceDnsServer) {
@@ -268,7 +271,11 @@ public class AddDnsCacheDomainRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether the origin DNS server supports Extension Mechanisms for DNS (EDNS). Valid values: NOT_SUPPORT and SUPPORT.</p>
+         * <p>Specifies whether the origin server supports EDNS. Valid values:</p>
+         * <ul>
+         * <li>NOT_SUPPORT: Not supported.</li>
+         * <li>SUPPORT: Supported.</li>
+         * </ul>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -281,7 +288,7 @@ public class AddDnsCacheDomainRequest extends Request {
         }
 
         /**
-         * <p>The origin protocol policy. Valid values: TCP and UDP. Default value: UDP.</p>
+         * <p>The back-to-origin protocol. Valid values: TCP and UDP. Default value: UDP.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -355,11 +362,11 @@ public class AddDnsCacheDomainRequest extends Request {
             } 
 
             /**
-             * <p>The domain name or IP address of the origin DNS server.</p>
+             * <p>The domain name or IP address of the origin server.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
-             * <p>192.0.0.0</p>
+             * <p>192.168.0.1</p>
              */
             public Builder host(String host) {
                 this.host = host;
@@ -367,7 +374,7 @@ public class AddDnsCacheDomainRequest extends Request {
             }
 
             /**
-             * <p>The port of the origin DNS server.</p>
+             * <p>The server port of the origin DNS server.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>

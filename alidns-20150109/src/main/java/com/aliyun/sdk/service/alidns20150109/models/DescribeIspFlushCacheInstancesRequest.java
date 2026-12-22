@@ -159,7 +159,10 @@ public class DescribeIspFlushCacheInstancesRequest extends Request {
         } 
 
         /**
-         * Direction.
+         * <p>The sort order. Valid values: ASC for ascending order and DESC for descending order.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>DESC</p>
          */
         public Builder direction(String direction) {
             this.putQueryParameter("Direction", direction);
@@ -168,7 +171,10 @@ public class DescribeIspFlushCacheInstancesRequest extends Request {
         }
 
         /**
-         * Isp.
+         * <p>The Internet service provider (ISP) to filter by. Valid values: TELECOM.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>TELECOM</p>
          */
         public Builder isp(String isp) {
             this.putQueryParameter("Isp", isp);
@@ -177,7 +183,10 @@ public class DescribeIspFlushCacheInstancesRequest extends Request {
         }
 
         /**
-         * Keyword.
+         * <p>The keyword used to query by instance ID or name.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>instance-123</p>
          */
         public Builder keyword(String keyword) {
             this.putQueryParameter("Keyword", keyword);
@@ -186,7 +195,10 @@ public class DescribeIspFlushCacheInstancesRequest extends Request {
         }
 
         /**
-         * Lang.
+         * <p>The language of the returned information. Valid values: zh for Chinese and en for English.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>zh</p>
          */
         public Builder lang(String lang) {
             this.putQueryParameter("Lang", lang);
@@ -195,7 +207,10 @@ public class DescribeIspFlushCacheInstancesRequest extends Request {
         }
 
         /**
-         * OrderBy.
+         * <p>The field used to sort the instance list. Valid values: EXPIRE_DATE.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>EXPIRE_DATE</p>
          */
         public Builder orderBy(String orderBy) {
             this.putQueryParameter("OrderBy", orderBy);
@@ -204,7 +219,10 @@ public class DescribeIspFlushCacheInstancesRequest extends Request {
         }
 
         /**
-         * PageNumber.
+         * <p>The number of the page to return. Pages start from 1.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
          */
         public Builder pageNumber(Integer pageNumber) {
             this.putQueryParameter("PageNumber", pageNumber);
@@ -213,7 +231,10 @@ public class DescribeIspFlushCacheInstancesRequest extends Request {
         }
 
         /**
-         * PageSize.
+         * <p>The number of entries to return on each page.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>20</p>
          */
         public Builder pageSize(Integer pageSize) {
             this.putQueryParameter("PageSize", pageSize);
@@ -222,7 +243,10 @@ public class DescribeIspFlushCacheInstancesRequest extends Request {
         }
 
         /**
-         * Type.
+         * <p>The keyword type. Valid values: INSTANCE_ID for instance ID and INSTANCE_NAME for instance name.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>INSTANCE_ID</p>
          */
         public Builder type(String type) {
             this.putQueryParameter("Type", type);

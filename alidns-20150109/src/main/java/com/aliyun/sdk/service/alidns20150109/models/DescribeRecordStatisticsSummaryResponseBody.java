@@ -119,7 +119,7 @@ public class DescribeRecordStatisticsSummaryResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The page number. Pages start from page <strong>1</strong>. Default value: <strong>1</strong>.</p>
+         * <p>The current page number. Pages start from <strong>1</strong>. Default value: <strong>1</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -130,7 +130,7 @@ public class DescribeRecordStatisticsSummaryResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The number of entries per page. Valid values: <strong>1 to 100</strong>. Default value: <strong>20</strong>.</p>
+         * <p>The number of entries per page in the paging Settings for a paged query. Maximum value: <strong>100</strong>. Default value: <strong>20</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -141,7 +141,7 @@ public class DescribeRecordStatisticsSummaryResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID.</p>
+         * <p>The unique request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>E49F0023-4A98-486F-8BA3-6003D5664105</p>
@@ -152,7 +152,7 @@ public class DescribeRecordStatisticsSummaryResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The DNS requests.</p>
+         * Statistics.
          */
         public Builder statistics(Statistics statistics) {
             this.statistics = statistics;
@@ -240,10 +240,7 @@ public class DescribeRecordStatisticsSummaryResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The number of DNS requests.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>838711553</p>
+             * Count.
              */
             public Builder count(Long count) {
                 this.count = count;
@@ -251,10 +248,7 @@ public class DescribeRecordStatisticsSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The subdomain.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>t1.alitest2.com</p>
+             * SubDomain.
              */
             public Builder subDomain(String subDomain) {
                 this.subDomain = subDomain;

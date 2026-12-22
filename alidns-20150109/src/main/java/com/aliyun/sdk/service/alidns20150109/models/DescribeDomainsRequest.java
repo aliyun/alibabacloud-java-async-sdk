@@ -158,10 +158,12 @@ public class DescribeDomainsRequest extends Request {
         } 
 
         /**
-         * <p>The ID of the domain name group. If you do not specify this parameter, all domain names are queried by default.</p>
+         * <p>The ID of the domain name group.</p>
+         * <p>If you leave this parameter empty or pass an empty string, the query is performed under all domain names.</p>
+         * <p>If you pass defaultGroup, the query is performed under the default group.</p>
          * 
          * <strong>example:</strong>
-         * <p>2223</p>
+         * <p>defaultGroup</p>
          */
         public Builder groupId(String groupId) {
             this.putQueryParameter("GroupId", groupId);
@@ -170,7 +172,7 @@ public class DescribeDomainsRequest extends Request {
         }
 
         /**
-         * <p>The keyword for searches in &quot;%KeyWord%&quot; mode. The value is not case-sensitive.</p>
+         * <p>The keyword. The search is performed in the &quot;%KeyWord%&quot; pattern and is case-insensitive.</p>
          * 
          * <strong>example:</strong>
          * <p>com</p>
@@ -182,7 +184,12 @@ public class DescribeDomainsRequest extends Request {
         }
 
         /**
-         * <p>The language type.</p>
+         * <p>The language of the response. Valid values:</p>
+         * <ul>
+         * <li>zh: Chinese.</li>
+         * <li>en: English.</li>
+         * </ul>
+         * <p>Default value: zh.</p>
          * 
          * <strong>example:</strong>
          * <p>en</p>
@@ -194,7 +201,7 @@ public class DescribeDomainsRequest extends Request {
         }
 
         /**
-         * <p>The number of the page to return. Pages start from page <strong>1</strong>. Default value: <strong>1</strong>.</p>
+         * <p>The number of the current page. Pages start from <strong>1</strong>. Default value: <strong>1</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -206,7 +213,7 @@ public class DescribeDomainsRequest extends Request {
         }
 
         /**
-         * <p>The number of entries to return on each page. Maximum value: <strong>100</strong>. Default value: <strong>20</strong>.</p>
+         * <p>The Settings for the number of entries per page in a paged query. The maximum value for paging is <strong>100</strong>. Default value: <strong>20</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -221,7 +228,7 @@ public class DescribeDomainsRequest extends Request {
          * <p>The ID of the resource group.</p>
          * 
          * <strong>example:</strong>
-         * <p>rg-resourcegroupid01</p>
+         * <p>rg-re********</p>
          */
         public Builder resourceGroupId(String resourceGroupId) {
             this.putQueryParameter("ResourceGroupId", resourceGroupId);
@@ -232,9 +239,10 @@ public class DescribeDomainsRequest extends Request {
         /**
          * <p>The search mode. Valid values:</p>
          * <ul>
-         * <li><strong>LIKE</strong>: fuzzy match.</li>
-         * <li><strong>EXACT</strong>: exact match.</li>
+         * <li><strong>LIKE</strong>: fuzzy search.</li>
+         * <li><strong>EXACT</strong>: exact search.</li>
          * </ul>
+         * <p>Default value: LIKE.</p>
          * 
          * <strong>example:</strong>
          * <p>LIKE</p>
@@ -246,7 +254,14 @@ public class DescribeDomainsRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to query the starmark of the domain name.</p>
+         * <p>Specifies whether to query starred domain names. Valid values:</p>
+         * <ul>
+         * <li><p><strong>true</strong>: yes.</p>
+         * </li>
+         * <li><p><strong>false</strong>: <strong>no</strong>.</p>
+         * </li>
+         * </ul>
+         * <p>Default value: true.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>

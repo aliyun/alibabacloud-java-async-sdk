@@ -119,7 +119,7 @@ public class DescribeCustomLinesResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The custom lines.</p>
+         * <p>The list of custom lines.</p>
          */
         public Builder customLines(java.util.List<CustomLines> customLines) {
             this.customLines = customLines;
@@ -171,7 +171,7 @@ public class DescribeCustomLinesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of pages returned.</p>
+         * <p>The total number of pages.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -240,7 +240,10 @@ public class DescribeCustomLinesResponseBody extends TeaModel {
             } 
 
             /**
-             * EndIp.
+             * <p>The end IP address.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1.1.XX.XX</p>
              */
             public Builder endIp(String endIp) {
                 this.endIp = endIp;
@@ -248,7 +251,10 @@ public class DescribeCustomLinesResponseBody extends TeaModel {
             }
 
             /**
-             * StartIp.
+             * <p>The start IP address.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1.2.XX.XX</p>
              */
             public Builder startIp(String startIp) {
                 this.startIp = startIp;
@@ -344,7 +350,7 @@ public class DescribeCustomLinesResponseBody extends TeaModel {
              * <p>The code of the custom line.</p>
              * 
              * <strong>example:</strong>
-             * <p>hra0yc-597</p>
+             * <p>hra0yc-5********</p>
              */
             public Builder code(String code) {
                 this.code = code;
@@ -355,7 +361,7 @@ public class DescribeCustomLinesResponseBody extends TeaModel {
              * <p>The unique ID of the custom line.</p>
              * 
              * <strong>example:</strong>
-             * <p>597</p>
+             * <p>5*********</p>
              */
             public Builder id(Long id) {
                 this.id = id;
@@ -363,7 +369,7 @@ public class DescribeCustomLinesResponseBody extends TeaModel {
             }
 
             /**
-             * IpSegmentList.
+             * <p>The list of IP address range. Use a hyphen (-) to separate the start and end IP address ranges. Enter one range per line. You can specify 1 to 50 lines. For a single IP address, enter it as IP1-IP1. IP address ranges cannot overlap.</p>
              */
             public Builder ipSegmentList(java.util.List<IpSegmentList> ipSegmentList) {
                 this.ipSegmentList = ipSegmentList;
@@ -371,10 +377,10 @@ public class DescribeCustomLinesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the custom line.</p>
+             * <p>The name of the line.</p>
              * 
              * <strong>example:</strong>
-             * <p>hra0yd-597</p>
+             * <p>hra0yd-5********</p>
              */
             public Builder name(String name) {
                 this.name = name;

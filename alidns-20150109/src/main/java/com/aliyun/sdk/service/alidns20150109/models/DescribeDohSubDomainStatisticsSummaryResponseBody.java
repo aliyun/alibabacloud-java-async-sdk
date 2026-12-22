@@ -130,7 +130,7 @@ public class DescribeDohSubDomainStatisticsSummaryResponseBody extends TeaModel 
         }
 
         /**
-         * <p>The number of entries returned per page.</p>
+         * <p>The number of entries returned on each page.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -141,7 +141,7 @@ public class DescribeDohSubDomainStatisticsSummaryResponseBody extends TeaModel 
         }
 
         /**
-         * <p>The ID of the request.</p>
+         * <p>The unique ID of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>0F32959D-417B-4D66-8463-68606605E3E2</p>
@@ -152,7 +152,7 @@ public class DescribeDohSubDomainStatisticsSummaryResponseBody extends TeaModel 
         }
 
         /**
-         * <p>The statistics list.</p>
+         * <p>The list of statistics.</p>
          */
         public Builder statistics(java.util.List<Statistics> statistics) {
             this.statistics = statistics;
@@ -160,7 +160,7 @@ public class DescribeDohSubDomainStatisticsSummaryResponseBody extends TeaModel 
         }
 
         /**
-         * <p>Total number of entries returned.</p>
+         * <p>The total number of entries.</p>
          * 
          * <strong>example:</strong>
          * <p>100</p>
@@ -171,7 +171,7 @@ public class DescribeDohSubDomainStatisticsSummaryResponseBody extends TeaModel 
         }
 
         /**
-         * <p>Total number of pages returned.</p>
+         * <p>The total number of pages.</p>
          * 
          * <strong>example:</strong>
          * <p>50</p>
@@ -375,7 +375,7 @@ public class DescribeDohSubDomainStatisticsSummaryResponseBody extends TeaModel 
             }
 
             /**
-             * <p>Total number of requests.</p>
+             * <p>The total number of requests.</p>
              * 
              * <strong>example:</strong>
              * <p>14141592653</p>
@@ -386,7 +386,7 @@ public class DescribeDohSubDomainStatisticsSummaryResponseBody extends TeaModel 
             }
 
             /**
-             * <p>The number of IPv4-based HTTP requests.</p>
+             * <p>The number of IPv4 HTTP requests.</p>
              * 
              * <strong>example:</strong>
              * <p>3141592653</p>
@@ -397,7 +397,7 @@ public class DescribeDohSubDomainStatisticsSummaryResponseBody extends TeaModel 
             }
 
             /**
-             * <p>The number of IPv4-based HTTPS requests.</p>
+             * <p>The number of IPv4 HTTPS requests.</p>
              * 
              * <strong>example:</strong>
              * <p>3141592653</p>
@@ -408,7 +408,7 @@ public class DescribeDohSubDomainStatisticsSummaryResponseBody extends TeaModel 
             }
 
             /**
-             * <p>The number of IPv6-based HTTP requests.</p>
+             * <p>The number of IPv6 HTTP requests.</p>
              * 
              * <strong>example:</strong>
              * <p>3141592653</p>
@@ -419,7 +419,7 @@ public class DescribeDohSubDomainStatisticsSummaryResponseBody extends TeaModel 
             }
 
             /**
-             * <p>The number of IPv6-based HTTPS requests.</p>
+             * <p>The number of IPv6 HTTPS requests.</p>
              * 
              * <strong>example:</strong>
              * <p>3141592653</p>

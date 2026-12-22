@@ -80,7 +80,7 @@ public class ModifyHichinaDomainDNSResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The DNS server names after modification.</p>
+         * NewDnsServers.
          */
         public Builder newDnsServers(NewDnsServers newDnsServers) {
             this.newDnsServers = newDnsServers;
@@ -88,7 +88,7 @@ public class ModifyHichinaDomainDNSResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The DNS server names before modification.</p>
+         * OriginalDnsServers.
          */
         public Builder originalDnsServers(OriginalDnsServers originalDnsServers) {
             this.originalDnsServers = originalDnsServers;
@@ -96,7 +96,7 @@ public class ModifyHichinaDomainDNSResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID.</p>
+         * <p>The unique request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>536E9CAD-DB30-4647-AC87-AA5CC38C5382</p>

@@ -106,7 +106,7 @@ public class DescribeDomainsResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The domain names.</p>
+         * Domains.
          */
         public Builder domains(Domains domains) {
             this.domains = domains;
@@ -114,7 +114,7 @@ public class DescribeDomainsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The page number of the returned page.</p>
+         * <p>The number of the current page. Pages start from 1. Default value: 1.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -125,7 +125,7 @@ public class DescribeDomainsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The number of entries returned per page.</p>
+         * <p>The Settings for the number of entries per page in a paged query. The maximum value for paging is <strong>100</strong>. Default value: <strong>20</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>2</p>
@@ -136,7 +136,7 @@ public class DescribeDomainsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the request.</p>
+         * <p>The unique ID of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>68386699-8B9E-4D5B-BC4C-75A28F6C2A00</p>
@@ -147,7 +147,7 @@ public class DescribeDomainsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of domain names.</p>
+         * <p>The total number of domain names in the list.</p>
          * 
          * <strong>example:</strong>
          * <p>2</p>
@@ -270,7 +270,7 @@ public class DescribeDomainsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The key of tag N added to the resource.</p>
+             * Key.
              */
             public Builder key(String key) {
                 this.key = key;
@@ -278,7 +278,7 @@ public class DescribeDomainsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The value of tag N added to the resource.</p>
+             * Value.
              */
             public Builder value(String value) {
                 this.value = value;
@@ -659,10 +659,7 @@ public class DescribeDomainsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Indicates whether the domain name was registered with Alibaba Cloud.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>true</p>
+             * AliDomain.
              */
             public Builder aliDomain(Boolean aliDomain) {
                 this.aliDomain = aliDomain;
@@ -670,10 +667,7 @@ public class DescribeDomainsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the domain name was added. The time follows the ISO 8601 standard in the YYYY-MM-DDThh:mm:ss format. The time is displayed in UTC.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>2019-01-30T05:25Z</p>
+             * CreateTime.
              */
             public Builder createTime(String createTime) {
                 this.createTime = createTime;
@@ -681,10 +675,7 @@ public class DescribeDomainsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the domain name was added. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>1660546144000</p>
+             * CreateTimestamp.
              */
             public Builder createTimestamp(Long createTimestamp) {
                 this.createTimestamp = createTimestamp;
@@ -692,7 +683,7 @@ public class DescribeDomainsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The names of the DNS servers configured for the domain name assigned by Alibaba Cloud DNS.</p>
+             * DnsServers.
              */
             public Builder dnsServers(DnsServers dnsServers) {
                 this.dnsServers = dnsServers;
@@ -700,10 +691,7 @@ public class DescribeDomainsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the domain name.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>00efd71a-770e-4255-b54e-6fe5659baffe</p>
+             * DomainId.
              */
             public Builder domainId(String domainId) {
                 this.domainId = domainId;
@@ -711,14 +699,7 @@ public class DescribeDomainsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the DNS traffic analysis feature is enabled for the domain name. Valid values:</p>
-             * <ul>
-             * <li>OPEN</li>
-             * <li>CLOSE</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>OPEN</p>
+             * DomainLoggingSwitchStatus.
              */
             public Builder domainLoggingSwitchStatus(String domainLoggingSwitchStatus) {
                 this.domainLoggingSwitchStatus = domainLoggingSwitchStatus;
@@ -726,10 +707,7 @@ public class DescribeDomainsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The domain name.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>abc.com</p>
+             * DomainName.
              */
             public Builder domainName(String domainName) {
                 this.domainName = domainName;
@@ -737,10 +715,7 @@ public class DescribeDomainsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the domain name group.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>2223</p>
+             * GroupId.
              */
             public Builder groupId(String groupId) {
                 this.groupId = groupId;
@@ -748,10 +723,7 @@ public class DescribeDomainsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the domain name group.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>mygroup</p>
+             * GroupName.
              */
             public Builder groupName(String groupName) {
                 this.groupName = groupName;
@@ -759,10 +731,7 @@ public class DescribeDomainsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the Alibaba Cloud DNS instance expires. The time follows the ISO 8601 standard in the YYYY-MM-DDThh:mm:ss format. The time is displayed in UTC.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>2020-03-14T16:00Z</p>
+             * InstanceEndTime.
              */
             public Builder instanceEndTime(String instanceEndTime) {
                 this.instanceEndTime = instanceEndTime;
@@ -770,10 +739,7 @@ public class DescribeDomainsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the Alibaba Cloud DNS instance expires.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>false</p>
+             * InstanceExpired.
              */
             public Builder instanceExpired(Boolean instanceExpired) {
                 this.instanceExpired = instanceExpired;
@@ -781,10 +747,7 @@ public class DescribeDomainsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the Alibaba Cloud DNS instance.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>i-7bg</p>
+             * InstanceId.
              */
             public Builder instanceId(String instanceId) {
                 this.instanceId = instanceId;
@@ -792,10 +755,7 @@ public class DescribeDomainsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The Punycode for the domain name. This parameter is returned only for Chinese domain names.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>abc.com</p>
+             * PunyCode.
              */
             public Builder punyCode(String punyCode) {
                 this.punyCode = punyCode;
@@ -803,10 +763,7 @@ public class DescribeDomainsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of Domain Name System (DNS) records added for the domain name.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>100</p>
+             * RecordCount.
              */
             public Builder recordCount(Long recordCount) {
                 this.recordCount = recordCount;
@@ -814,10 +771,7 @@ public class DescribeDomainsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The email address of the registrant.</p>
-             * 
-             * <strong>example:</strong>
-             * <p><a href="mailto:test@example.com">test@example.com</a></p>
+             * RegistrantEmail.
              */
             public Builder registrantEmail(String registrantEmail) {
                 this.registrantEmail = registrantEmail;
@@ -825,10 +779,7 @@ public class DescribeDomainsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The description of the domain name.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>remark</p>
+             * Remark.
              */
             public Builder remark(String remark) {
                 this.remark = remark;
@@ -836,10 +787,7 @@ public class DescribeDomainsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the resource group to which the domain name belongs.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>rg-acf</p>
+             * ResourceGroupId.
              */
             public Builder resourceGroupId(String resourceGroupId) {
                 this.resourceGroupId = resourceGroupId;
@@ -855,10 +803,7 @@ public class DescribeDomainsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the domain name was added to favorites.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>true</p>
+             * Starmark.
              */
             public Builder starmark(Boolean starmark) {
                 this.starmark = starmark;
@@ -866,7 +811,7 @@ public class DescribeDomainsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The tags added to the resource.</p>
+             * Tags.
              */
             public Builder tags(Tags tags) {
                 this.tags = tags;
@@ -874,10 +819,7 @@ public class DescribeDomainsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The edition code of Alibaba Cloud DNS.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>version_enterprise_basic</p>
+             * VersionCode.
              */
             public Builder versionCode(String versionCode) {
                 this.versionCode = versionCode;
@@ -885,7 +827,7 @@ public class DescribeDomainsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The edition of Alibaba Cloud DNS.</p>
+             * VersionName.
              */
             public Builder versionName(String versionName) {
                 this.versionName = versionName;

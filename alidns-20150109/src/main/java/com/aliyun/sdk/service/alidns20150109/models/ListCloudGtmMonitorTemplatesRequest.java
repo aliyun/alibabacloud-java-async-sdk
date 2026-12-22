@@ -133,12 +133,14 @@ public class ListCloudGtmMonitorTemplatesRequest extends Request {
         /**
          * <p>The language of the response. Valid values:</p>
          * <ul>
-         * <li>zh-CN: Chinese</li>
-         * <li>en-US (default): English</li>
+         * <li><p>zh-CN: Chinese.</p>
+         * </li>
+         * <li><p>en-US: English. This is the default value.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
-         * <p>en-US</p>
+         * <p>zh-CN</p>
          */
         public Builder acceptLanguage(String acceptLanguage) {
             this.putQueryParameter("AcceptLanguage", acceptLanguage);
@@ -147,10 +149,12 @@ public class ListCloudGtmMonitorTemplatesRequest extends Request {
         }
 
         /**
-         * <p>The IP address type of health check nodes. Valid values:</p>
+         * <p>The IP address type of the probe node. Valid values:</p>
          * <ul>
-         * <li>IPv4: applicable when health checks are performed on IPv4 addresses.</li>
-         * <li>IPv6: applicable when health checks are performed on IPv6 addresses.</li>
+         * <li><p>IPv4: Applicable when the target address type is IPv4.</p>
+         * </li>
+         * <li><p>IPv6: Applicable when the target address type is IPv6.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -163,7 +167,7 @@ public class ListCloudGtmMonitorTemplatesRequest extends Request {
         }
 
         /**
-         * <p>The name of the health check probe template, which is recommended to be distinguishable for configuration personnel to differentiate and remember, ideally indicating the health check protocol.</p>
+         * <p>The name of the health probe template. To help administrators distinguish and remember templates, include the health check protocol in the name.</p>
          * 
          * <strong>example:</strong>
          * <p>IPv4-Ping</p>
@@ -175,7 +179,7 @@ public class ListCloudGtmMonitorTemplatesRequest extends Request {
         }
 
         /**
-         * <p>Current page number, starting from <strong>1</strong>, default is <strong>1</strong>.</p>
+         * <p>The current page number. Pages start from <strong>1</strong>. Default value: <strong>1</strong>.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -188,7 +192,7 @@ public class ListCloudGtmMonitorTemplatesRequest extends Request {
         }
 
         /**
-         * <p>The number of rows per page when paginating queries, with a maximum value of 100 and a default of 20.</p>
+         * <p>The paging Settings for the number of entries to return on each page in a paged query. Maximum value: 100. Default value: 20.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -201,12 +205,16 @@ public class ListCloudGtmMonitorTemplatesRequest extends Request {
         }
 
         /**
-         * <p>Protocol types for initiating probes to the target IP address:</p>
+         * <p>The protocol type used to probe the target IP address. Valid values:</p>
          * <ul>
-         * <li>ping</li>
-         * <li>tcp</li>
-         * <li>http</li>
-         * <li>https</li>
+         * <li><p>ping</p>
+         * </li>
+         * <li><p>tcp</p>
+         * </li>
+         * <li><p>http</p>
+         * </li>
+         * <li><p>https</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>

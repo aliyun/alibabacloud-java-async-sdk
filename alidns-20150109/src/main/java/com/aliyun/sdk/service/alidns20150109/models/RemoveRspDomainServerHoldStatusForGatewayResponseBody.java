@@ -106,7 +106,7 @@ public class RemoveRspDomainServerHoldStatusForGatewayResponseBody extends TeaMo
         } 
 
         /**
-         * AccessDeniedDetail.
+         * <p>Details about the access denial. This field appears only when Resource Access Management (RAM) authentication fails.</p>
          */
         public Builder accessDeniedDetail(AccessDeniedDetail accessDeniedDetail) {
             this.accessDeniedDetail = accessDeniedDetail;
@@ -114,7 +114,7 @@ public class RemoveRspDomainServerHoldStatusForGatewayResponseBody extends TeaMo
         }
 
         /**
-         * Data.
+         * <p>The returned data.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -122,7 +122,10 @@ public class RemoveRspDomainServerHoldStatusForGatewayResponseBody extends TeaMo
         }
 
         /**
-         * RecoverableError.
+         * <p>Indicates whether you can retry the request if it fails. Valid values: <code>true</code> (retry allowed) and <code>false</code> (retry not allowed).</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder recoverableError(Boolean recoverableError) {
             this.recoverableError = recoverableError;
@@ -130,7 +133,10 @@ public class RemoveRspDomainServerHoldStatusForGatewayResponseBody extends TeaMo
         }
 
         /**
-         * RequestId.
+         * <p>The unique ID of the request.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>0629502C-6224-5DC9-A8ED-2ED73A2E3931</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -138,7 +144,10 @@ public class RemoveRspDomainServerHoldStatusForGatewayResponseBody extends TeaMo
         }
 
         /**
-         * Success.
+         * <p>Indicates whether the request succeeded. Valid values: <code>true</code> (succeeded) and <code>false</code> (failed).</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder success(Boolean success) {
             this.success = success;
@@ -269,7 +278,10 @@ public class RemoveRspDomainServerHoldStatusForGatewayResponseBody extends TeaMo
             } 
 
             /**
-             * AuthAction.
+             * <p>The unauthorized operation that was attempted.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>RemoveRspDomainServerHoldStatusForGateway</p>
              */
             public Builder authAction(String authAction) {
                 this.authAction = authAction;
@@ -277,7 +289,10 @@ public class RemoveRspDomainServerHoldStatusForGatewayResponseBody extends TeaMo
             }
 
             /**
-             * AuthPrincipalDisplayName.
+             * <p>The display name of the authorized entity.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>2015555733387XXXX</p>
              */
             public Builder authPrincipalDisplayName(String authPrincipalDisplayName) {
                 this.authPrincipalDisplayName = authPrincipalDisplayName;
@@ -285,7 +300,10 @@ public class RemoveRspDomainServerHoldStatusForGatewayResponseBody extends TeaMo
             }
 
             /**
-             * AuthPrincipalOwnerId.
+             * <p>The ID of the owner of the authorized entity.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>10469733312XXX</p>
              */
             public Builder authPrincipalOwnerId(String authPrincipalOwnerId) {
                 this.authPrincipalOwnerId = authPrincipalOwnerId;
@@ -293,7 +311,10 @@ public class RemoveRspDomainServerHoldStatusForGatewayResponseBody extends TeaMo
             }
 
             /**
-             * AuthPrincipalType.
+             * <p>The identity type.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>SubUser</p>
              */
             public Builder authPrincipalType(String authPrincipalType) {
                 this.authPrincipalType = authPrincipalType;
@@ -301,7 +322,10 @@ public class RemoveRspDomainServerHoldStatusForGatewayResponseBody extends TeaMo
             }
 
             /**
-             * EncodedDiagnosticMessage.
+             * <p>The complete diagnostic information after encryption.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>AQEAAAAAaNIARXXXXUQwNjE0LUQzN0XXXXVEQy1BQzExLTMzXXXXNTkxRjk1Ng==</p>
              */
             public Builder encodedDiagnosticMessage(String encodedDiagnosticMessage) {
                 this.encodedDiagnosticMessage = encodedDiagnosticMessage;
@@ -309,7 +333,16 @@ public class RemoveRspDomainServerHoldStatusForGatewayResponseBody extends TeaMo
             }
 
             /**
-             * NoPermissionType.
+             * <p>The reason why authorization failed. Valid values:</p>
+             * <ul>
+             * <li><p>ExplicitDeny: Access is explicitly denied.</p>
+             * </li>
+             * <li><p>ImplicitDeny: Access is implicitly denied.</p>
+             * </li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>ImplicitDeny</p>
              */
             public Builder noPermissionType(String noPermissionType) {
                 this.noPermissionType = noPermissionType;
@@ -317,7 +350,10 @@ public class RemoveRspDomainServerHoldStatusForGatewayResponseBody extends TeaMo
             }
 
             /**
-             * PolicyType.
+             * <p>The policy type.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>DlpSend</p>
              */
             public Builder policyType(String policyType) {
                 this.policyType = policyType;
@@ -384,7 +420,10 @@ public class RemoveRspDomainServerHoldStatusForGatewayResponseBody extends TeaMo
             } 
 
             /**
-             * DomainName.
+             * <p>The domain name.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>example.com</p>
              */
             public Builder domainName(String domainName) {
                 this.domainName = domainName;
@@ -392,7 +431,10 @@ public class RemoveRspDomainServerHoldStatusForGatewayResponseBody extends TeaMo
             }
 
             /**
-             * ServerHoldStatus.
+             * <p>The domain&quot;s serverHold status.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>enable</p>
              */
             public Builder serverHoldStatus(String serverHoldStatus) {
                 this.serverHoldStatus = serverHoldStatus;

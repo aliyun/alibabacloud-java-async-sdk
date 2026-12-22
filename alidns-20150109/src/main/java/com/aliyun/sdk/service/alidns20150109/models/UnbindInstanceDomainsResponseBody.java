@@ -80,7 +80,7 @@ public class UnbindInstanceDomainsResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The number of domain names that failed to be unbound from the instance.</p>
+         * <p>The number of domain names that failed to be detached.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -91,7 +91,7 @@ public class UnbindInstanceDomainsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID.</p>
+         * <p>The unique ID of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>123</p>
@@ -102,7 +102,7 @@ public class UnbindInstanceDomainsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The number of domain names that are unbound from the instance.</p>
+         * <p>The number of domain names that were successfully detached.</p>
          * 
          * <strong>example:</strong>
          * <p>2</p>

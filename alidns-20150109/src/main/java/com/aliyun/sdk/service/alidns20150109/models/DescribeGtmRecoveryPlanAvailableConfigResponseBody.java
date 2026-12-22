@@ -67,7 +67,7 @@ public class DescribeGtmRecoveryPlanAvailableConfigResponseBody extends TeaModel
         } 
 
         /**
-         * <p>The instances.</p>
+         * Instances.
          */
         public Builder instances(Instances instances) {
             this.instances = instances;
@@ -75,7 +75,7 @@ public class DescribeGtmRecoveryPlanAvailableConfigResponseBody extends TeaModel
         }
 
         /**
-         * <p>The request ID.</p>
+         * <p>The ID of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>F8F8EF50-8B7F-4702-B294-97170A423403</p>
@@ -144,7 +144,7 @@ public class DescribeGtmRecoveryPlanAvailableConfigResponseBody extends TeaModel
             } 
 
             /**
-             * <p>The address pool ID.</p>
+             * AddrPoolId.
              */
             public Builder addrPoolId(String addrPoolId) {
                 this.addrPoolId = addrPoolId;
@@ -152,10 +152,7 @@ public class DescribeGtmRecoveryPlanAvailableConfigResponseBody extends TeaModel
             }
 
             /**
-             * <p>The name of the address pool.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>hra0i9</p>
+             * Name.
              */
             public Builder name(String name) {
                 this.name = name;
@@ -289,7 +286,7 @@ public class DescribeGtmRecoveryPlanAvailableConfigResponseBody extends TeaModel
             } 
 
             /**
-             * <p>The address pools.</p>
+             * AddrPools.
              */
             public Builder addrPools(AddrPools addrPools) {
                 this.addrPools = addrPools;
@@ -297,10 +294,7 @@ public class DescribeGtmRecoveryPlanAvailableConfigResponseBody extends TeaModel
             }
 
             /**
-             * <p>The instance ID.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>instance-example</p>
+             * InstanceId.
              */
             public Builder instanceId(String instanceId) {
                 this.instanceId = instanceId;
@@ -308,10 +302,7 @@ public class DescribeGtmRecoveryPlanAvailableConfigResponseBody extends TeaModel
             }
 
             /**
-             * <p>The instance name.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>instance-name-example</p>
+             * InstanceName.
              */
             public Builder instanceName(String instanceName) {
                 this.instanceName = instanceName;

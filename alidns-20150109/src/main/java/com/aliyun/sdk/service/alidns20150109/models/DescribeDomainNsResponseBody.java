@@ -119,7 +119,7 @@ public class DescribeDomainNsResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>Indicates whether all the name servers are Alibaba Cloud DNS servers.</p>
+         * <p>Indicates whether all name servers are Alibaba Cloud DNS servers.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -130,7 +130,7 @@ public class DescribeDomainNsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The cause code of the detection failure.</p>
+         * <p>The error code returned if the detection fails.</p>
          * 
          * <strong>example:</strong>
          * <p>DnsCheck.Failed</p>
@@ -141,7 +141,7 @@ public class DescribeDomainNsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The DNS server names configured for the domain name.</p>
+         * DnsServers.
          */
         public Builder dnsServers(DnsServers dnsServers) {
             this.dnsServers = dnsServers;
@@ -149,7 +149,7 @@ public class DescribeDomainNsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The Domain Name System (DNS) server names assigned by Alibaba Cloud DNS.</p>
+         * ExpectDnsServers.
          */
         public Builder expectDnsServers(ExpectDnsServers expectDnsServers) {
             this.expectDnsServers = expectDnsServers;
@@ -157,7 +157,7 @@ public class DescribeDomainNsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the name servers include Alibaba Cloud DNS servers.</p>
+         * <p>Indicates whether the list of name servers includes Alibaba Cloud DNS servers.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -168,7 +168,7 @@ public class DescribeDomainNsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID.</p>
+         * <p>The unique request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>16C7DC7A-2FA7-4D14-8B12-88A2BB6373DB</p>

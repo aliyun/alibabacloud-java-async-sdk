@@ -158,7 +158,7 @@ public class ListAtiRegistrantsResponseBody extends TeaModel {
         } 
 
         /**
-         * AccessDeniedDetail.
+         * <p>The details of the access denial. This field is returned only when RAM authentication fails.</p>
          */
         public Builder accessDeniedDetail(AccessDeniedDetail accessDeniedDetail) {
             this.accessDeniedDetail = accessDeniedDetail;
@@ -166,7 +166,10 @@ public class ListAtiRegistrantsResponseBody extends TeaModel {
         }
 
         /**
-         * MaxResults.
+         * <p>The maximum number of entries to return for the current request.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>500</p>
          */
         public Builder maxResults(Integer maxResults) {
             this.maxResults = maxResults;
@@ -174,7 +177,10 @@ public class ListAtiRegistrantsResponseBody extends TeaModel {
         }
 
         /**
-         * NextToken.
+         * <p>The token for the next query.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>4698691</p>
          */
         public Builder nextToken(String nextToken) {
             this.nextToken = nextToken;
@@ -182,7 +188,10 @@ public class ListAtiRegistrantsResponseBody extends TeaModel {
         }
 
         /**
-         * PageNumber.
+         * <p>The current page number. Pages start from page 1. Default value: 1.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
          */
         public Builder pageNumber(Integer pageNumber) {
             this.pageNumber = pageNumber;
@@ -190,7 +199,10 @@ public class ListAtiRegistrantsResponseBody extends TeaModel {
         }
 
         /**
-         * PageSize.
+         * <p>The paging Settings for the number of entries to return on each page during a paged query. Maximum value: 100. Default value: 20.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2</p>
          */
         public Builder pageSize(Integer pageSize) {
             this.pageSize = pageSize;
@@ -206,7 +218,10 @@ public class ListAtiRegistrantsResponseBody extends TeaModel {
         }
 
         /**
-         * RequestId.
+         * <p>The unique request ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>B57C121B-A45F-44D8-A9B2-XXXXXXX</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -214,7 +229,10 @@ public class ListAtiRegistrantsResponseBody extends TeaModel {
         }
 
         /**
-         * TotalItems.
+         * <p>The total number of entries.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>224</p>
          */
         public Builder totalItems(Integer totalItems) {
             this.totalItems = totalItems;
@@ -222,7 +240,10 @@ public class ListAtiRegistrantsResponseBody extends TeaModel {
         }
 
         /**
-         * TotalPages.
+         * <p>The total number of pages.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>11</p>
          */
         public Builder totalPages(Integer totalPages) {
             this.totalPages = totalPages;
@@ -353,7 +374,10 @@ public class ListAtiRegistrantsResponseBody extends TeaModel {
             } 
 
             /**
-             * AuthAction.
+             * <p>The unauthorized action that was attempted.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>AddRspDomainServerHoldStatusForGatewayOte</p>
              */
             public Builder authAction(String authAction) {
                 this.authAction = authAction;
@@ -361,7 +385,10 @@ public class ListAtiRegistrantsResponseBody extends TeaModel {
             }
 
             /**
-             * AuthPrincipalDisplayName.
+             * <p>The display name of the authorized principal.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>2015555733387XXXX</p>
              */
             public Builder authPrincipalDisplayName(String authPrincipalDisplayName) {
                 this.authPrincipalDisplayName = authPrincipalDisplayName;
@@ -369,7 +396,10 @@ public class ListAtiRegistrantsResponseBody extends TeaModel {
             }
 
             /**
-             * AuthPrincipalOwnerId.
+             * <p>The ID of the owner of the authorized principal.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>10469733312XXX</p>
              */
             public Builder authPrincipalOwnerId(String authPrincipalOwnerId) {
                 this.authPrincipalOwnerId = authPrincipalOwnerId;
@@ -377,7 +407,10 @@ public class ListAtiRegistrantsResponseBody extends TeaModel {
             }
 
             /**
-             * AuthPrincipalType.
+             * <p>The identity type.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>SubUser</p>
              */
             public Builder authPrincipalType(String authPrincipalType) {
                 this.authPrincipalType = authPrincipalType;
@@ -385,7 +418,10 @@ public class ListAtiRegistrantsResponseBody extends TeaModel {
             }
 
             /**
-             * EncodedDiagnosticMessage.
+             * <p>The encoded complete diagnostic message.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>AQEAAAAAaNIARXXXXUQwNjE0LUQzN0XXXXVEQy1BQzExLTMzXXXXNTkxRjk1Ng==</p>
              */
             public Builder encodedDiagnosticMessage(String encodedDiagnosticMessage) {
                 this.encodedDiagnosticMessage = encodedDiagnosticMessage;
@@ -393,7 +429,14 @@ public class ListAtiRegistrantsResponseBody extends TeaModel {
             }
 
             /**
-             * NoPermissionType.
+             * <p>The cause of the authentication failure. Valid values:</p>
+             * <ul>
+             * <li>ExplicitDeny: Explicit denial.</li>
+             * <li>ImplicitDeny: Implicit denial.</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>ImplicitDeny</p>
              */
             public Builder noPermissionType(String noPermissionType) {
                 this.noPermissionType = noPermissionType;
@@ -401,7 +444,10 @@ public class ListAtiRegistrantsResponseBody extends TeaModel {
             }
 
             /**
-             * PolicyType.
+             * <p>The policy type.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>DlpSend</p>
              */
             public Builder policyType(String policyType) {
                 this.policyType = policyType;

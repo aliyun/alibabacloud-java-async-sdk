@@ -60,6 +60,7 @@ public class DescribeRecursionZoneRequest extends Request {
         } 
 
         /**
+         * <p>The zone ID, which uniquely identifies the zone.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

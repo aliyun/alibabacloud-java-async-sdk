@@ -78,7 +78,7 @@ public class DescribeRecordStatisticsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The statistics on the DNS requests.</p>
+         * Statistics.
          */
         public Builder statistics(Statistics statistics) {
             this.statistics = statistics;
@@ -144,10 +144,7 @@ public class DescribeRecordStatisticsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The number of DNS requests.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>15292887</p>
+             * Count.
              */
             public Builder count(Long count) {
                 this.count = count;
@@ -155,10 +152,7 @@ public class DescribeRecordStatisticsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The statistical timestamp. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>1556640000000</p>
+             * Timestamp.
              */
             public Builder timestamp(Long timestamp) {
                 this.timestamp = timestamp;

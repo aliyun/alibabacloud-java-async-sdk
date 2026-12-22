@@ -83,7 +83,7 @@ public class SetDomainRecordStatusResponseBody extends TeaModel {
          * <p>The ID of the DNS record.</p>
          * 
          * <strong>example:</strong>
-         * <p>9999985</p>
+         * <p>9*******</p>
          */
         public Builder recordId(String recordId) {
             this.recordId = recordId;
@@ -102,7 +102,7 @@ public class SetDomainRecordStatusResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The status of the DNS record.</p>
+         * <p>The current status of the DNS record.</p>
          * 
          * <strong>example:</strong>
          * <p>Disable</p>

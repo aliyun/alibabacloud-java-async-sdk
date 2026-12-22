@@ -87,7 +87,10 @@ public class UpdateRecursionZoneProxyPatternRequest extends Request {
         } 
 
         /**
-         * ClientToken.
+         * <p>The client token that is used to ensure the idempotence of the request. You can generate the value on the client side. Ensure that the value is unique across different requests and does not exceed 64 ASCII characters in length.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>21079fa016944979537637959d09bc</p>
          */
         public Builder clientToken(String clientToken) {
             this.putQueryParameter("ClientToken", clientToken);
@@ -96,7 +99,14 @@ public class UpdateRecursionZoneProxyPatternRequest extends Request {
         }
 
         /**
-         * ProxyPattern.
+         * <p>Specifies whether to enable the recursive proxy for subdomains. Valid values:</p>
+         * <ul>
+         * <li>zone: Disabled. When a query is made for a non-existent subdomain under the domain name, NXDOMAIN is directly returned to indicate that the subdomain does not exist.</li>
+         * <li>record: Enabled. When a query is made for a non-existent subdomain under the domain name, the system sequentially queries the forwarding and recursive modules, and responds to the resolution request with the final resolution result.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>record</p>
          */
         public Builder proxyPattern(String proxyPattern) {
             this.putQueryParameter("ProxyPattern", proxyPattern);
@@ -105,7 +115,10 @@ public class UpdateRecursionZoneProxyPatternRequest extends Request {
         }
 
         /**
-         * ZoneId.
+         * <p>The ID of the zone.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>173671468000011</p>
          */
         public Builder zoneId(String zoneId) {
             this.putQueryParameter("ZoneId", zoneId);

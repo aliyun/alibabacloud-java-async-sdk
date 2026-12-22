@@ -80,7 +80,7 @@ public class ListCloudGtmMonitorNodesResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>Public IPv4 monitoring node list.</p>
+         * Ipv4IspCityNodes.
          */
         public Builder ipv4IspCityNodes(Ipv4IspCityNodes ipv4IspCityNodes) {
             this.ipv4IspCityNodes = ipv4IspCityNodes;
@@ -88,7 +88,7 @@ public class ListCloudGtmMonitorNodesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>List of public IPv6 monitoring nodes.</p>
+         * Ipv6IspCityNodes.
          */
         public Builder ipv6IspCityNodes(Ipv6IspCityNodes ipv6IspCityNodes) {
             this.ipv6IspCityNodes = ipv6IspCityNodes;
@@ -96,7 +96,7 @@ public class ListCloudGtmMonitorNodesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Unique request identification code.</p>
+         * <p>The unique request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>536E9CAD-DB30-4647-AC87-AA5CC38C5382</p>
@@ -349,10 +349,7 @@ public class ListCloudGtmMonitorNodesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>City code.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>503</p>
+             * CityCode.
              */
             public Builder cityCode(String cityCode) {
                 this.cityCode = cityCode;
@@ -360,10 +357,7 @@ public class ListCloudGtmMonitorNodesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>City name.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>Beijing</p>
+             * CityName.
              */
             public Builder cityName(String cityName) {
                 this.cityName = cityName;
@@ -371,10 +365,7 @@ public class ListCloudGtmMonitorNodesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Country code.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>629</p>
+             * CountryCode.
              */
             public Builder countryCode(String countryCode) {
                 this.countryCode = countryCode;
@@ -382,10 +373,7 @@ public class ListCloudGtmMonitorNodesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Country name.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>China</p>
+             * CountryName.
              */
             public Builder countryName(String countryName) {
                 this.countryName = countryName;
@@ -393,14 +381,7 @@ public class ListCloudGtmMonitorNodesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Monitor node default selection:</p>
-             * <ul>
-             * <li>true: Selected by default</li>
-             * <li>false: Not selected by default</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>true</p>
+             * DefaultSelected.
              */
             public Builder defaultSelected(Boolean defaultSelected) {
                 this.defaultSelected = defaultSelected;
@@ -416,10 +397,7 @@ public class ListCloudGtmMonitorNodesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Monitor probe group name.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>BGP Nodes</p>
+             * GroupName.
              */
             public Builder groupName(String groupName) {
                 this.groupName = groupName;
@@ -427,15 +405,7 @@ public class ListCloudGtmMonitorNodesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Monitoring node group type, currently supported:</p>
-             * <ul>
-             * <li>BGP: BGP node</li>
-             * <li>OVERSEAS: International node</li>
-             * <li>ISP: Carrier node</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>BGP</p>
+             * GroupType.
              */
             public Builder groupType(String groupType) {
                 this.groupType = groupType;
@@ -443,7 +413,7 @@ public class ListCloudGtmMonitorNodesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>List of node IP addresses.</p>
+             * Ips.
              */
             public Builder ips(Ips ips) {
                 this.ips = ips;
@@ -451,10 +421,7 @@ public class ListCloudGtmMonitorNodesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Operator code.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>465</p>
+             * IspCode.
              */
             public Builder ispCode(String ispCode) {
                 this.ispCode = ispCode;
@@ -462,10 +429,7 @@ public class ListCloudGtmMonitorNodesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Operator name.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>Alibaba</p>
+             * IspName.
              */
             public Builder ispName(String ispName) {
                 this.ispName = ispName;
@@ -473,10 +437,7 @@ public class ListCloudGtmMonitorNodesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Unique identifier ID of the probe node.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>node-ewze1bysndy4gf**j8</p>
+             * NodeId.
              */
             public Builder nodeId(String nodeId) {
                 this.nodeId = nodeId;
@@ -781,10 +742,7 @@ public class ListCloudGtmMonitorNodesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>City code.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>357</p>
+             * CityCode.
              */
             public Builder cityCode(String cityCode) {
                 this.cityCode = cityCode;
@@ -792,10 +750,7 @@ public class ListCloudGtmMonitorNodesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>City name.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>Shanghai</p>
+             * CityName.
              */
             public Builder cityName(String cityName) {
                 this.cityName = cityName;
@@ -803,10 +758,7 @@ public class ListCloudGtmMonitorNodesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Country code.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>629</p>
+             * CountryCode.
              */
             public Builder countryCode(String countryCode) {
                 this.countryCode = countryCode;
@@ -814,10 +766,7 @@ public class ListCloudGtmMonitorNodesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Country name.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>China</p>
+             * CountryName.
              */
             public Builder countryName(String countryName) {
                 this.countryName = countryName;
@@ -825,14 +774,7 @@ public class ListCloudGtmMonitorNodesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Monitor node default selection:</p>
-             * <ul>
-             * <li>true: Selected by default</li>
-             * <li>false: Not selected by default</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>true</p>
+             * DefaultSelected.
              */
             public Builder defaultSelected(Boolean defaultSelected) {
                 this.defaultSelected = defaultSelected;
@@ -848,10 +790,7 @@ public class ListCloudGtmMonitorNodesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Monitoring probe group name.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>BGP</p>
+             * GroupName.
              */
             public Builder groupName(String groupName) {
                 this.groupName = groupName;
@@ -859,15 +798,7 @@ public class ListCloudGtmMonitorNodesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Monitoring node group type, currently supported:</p>
-             * <ul>
-             * <li>BGP: BGP node</li>
-             * <li>OVERSEAS: International node</li>
-             * <li>ISP: Carrier node</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>BGP</p>
+             * GroupType.
              */
             public Builder groupType(String groupType) {
                 this.groupType = groupType;
@@ -875,7 +806,7 @@ public class ListCloudGtmMonitorNodesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>List of node IP addresses.</p>
+             * Ips.
              */
             public Builder ips(Ipv6IspCityNodeIps ips) {
                 this.ips = ips;
@@ -883,10 +814,7 @@ public class ListCloudGtmMonitorNodesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Operator code.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>465</p>
+             * IspCode.
              */
             public Builder ispCode(String ispCode) {
                 this.ispCode = ispCode;
@@ -894,10 +822,7 @@ public class ListCloudGtmMonitorNodesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Operator name.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>Alibaba</p>
+             * IspName.
              */
             public Builder ispName(String ispName) {
                 this.ispName = ispName;
@@ -905,10 +830,7 @@ public class ListCloudGtmMonitorNodesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Unique identifier ID of the probe node.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>node-ewze1bysndy4gf**j8</p>
+             * NodeId.
              */
             public Builder nodeId(String nodeId) {
                 this.nodeId = nodeId;

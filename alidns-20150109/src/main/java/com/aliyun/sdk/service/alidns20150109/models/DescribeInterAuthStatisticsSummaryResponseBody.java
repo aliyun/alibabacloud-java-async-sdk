@@ -119,7 +119,10 @@ public class DescribeInterAuthStatisticsSummaryResponseBody extends TeaModel {
         } 
 
         /**
-         * CurPage.
+         * <p>The current page number.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
          */
         public Builder curPage(Integer curPage) {
             this.curPage = curPage;
@@ -127,7 +130,7 @@ public class DescribeInterAuthStatisticsSummaryResponseBody extends TeaModel {
         }
 
         /**
-         * PageData.
+         * <p>The paged data.</p>
          */
         public Builder pageData(java.util.List<PageData> pageData) {
             this.pageData = pageData;
@@ -135,7 +138,10 @@ public class DescribeInterAuthStatisticsSummaryResponseBody extends TeaModel {
         }
 
         /**
-         * PageSize.
+         * <p>The number of entries per page in a paged query. Maximum value: 100. Default value: 20.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>5</p>
          */
         public Builder pageSize(Integer pageSize) {
             this.pageSize = pageSize;
@@ -154,7 +160,10 @@ public class DescribeInterAuthStatisticsSummaryResponseBody extends TeaModel {
         }
 
         /**
-         * TotalPage.
+         * <p>The total number of pages.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>5</p>
          */
         public Builder totalPage(Integer totalPage) {
             this.totalPage = totalPage;
@@ -162,7 +171,10 @@ public class DescribeInterAuthStatisticsSummaryResponseBody extends TeaModel {
         }
 
         /**
-         * TotalSize.
+         * <p>The total number of entries.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>48</p>
          */
         public Builder totalSize(Integer totalSize) {
             this.totalSize = totalSize;
@@ -384,7 +396,10 @@ public class DescribeInterAuthStatisticsSummaryResponseBody extends TeaModel {
             } 
 
             /**
-             * AggrTimestamp.
+             * <p>The start time of the current period (the 0th second of the minute).</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1776754800000</p>
              */
             public Builder aggrTimestamp(Long aggrTimestamp) {
                 this.aggrTimestamp = aggrTimestamp;
@@ -392,7 +407,10 @@ public class DescribeInterAuthStatisticsSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * Count.
+             * <p>The number of requests.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>20</p>
              */
             public Builder count(Long count) {
                 this.count = count;
@@ -400,7 +418,10 @@ public class DescribeInterAuthStatisticsSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * DomainName.
+             * <p>The domain name, used to query the transfer records of a specified domain name.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>nervermsf.com</p>
              */
             public Builder domainName(String domainName) {
                 this.domainName = domainName;
@@ -408,7 +429,10 @@ public class DescribeInterAuthStatisticsSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * FluctuationValue.
+             * <p>The fluctuation rate.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>19</p>
              */
             public Builder fluctuationValue(Integer fluctuationValue) {
                 this.fluctuationValue = fluctuationValue;
@@ -416,7 +440,10 @@ public class DescribeInterAuthStatisticsSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * Line.
+             * <p>The resolution line.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>default</p>
              */
             public Builder line(String line) {
                 this.line = line;
@@ -424,7 +451,10 @@ public class DescribeInterAuthStatisticsSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * PreviousCount.
+             * <p>The value of the previous period.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>2227</p>
              */
             public Builder previousCount(Long previousCount) {
                 this.previousCount = previousCount;
@@ -432,7 +462,16 @@ public class DescribeInterAuthStatisticsSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * Protocol.
+             * <p>The protocol type of the DNS query request. Valid values:</p>
+             * <ul>
+             * <li><p>UDP</p>
+             * </li>
+             * <li><p>TCP</p>
+             * </li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>TCP%DF&quot;</p>
              */
             public Builder protocol(String protocol) {
                 this.protocol = protocol;
@@ -440,7 +479,10 @@ public class DescribeInterAuthStatisticsSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * Qtype.
+             * <p>The request record type.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>A</p>
              */
             public Builder qtype(String qtype) {
                 this.qtype = qtype;
@@ -448,7 +490,10 @@ public class DescribeInterAuthStatisticsSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * Ratio.
+             * <p>The success rate or proportion.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>20</p>
              */
             public Builder ratio(Long ratio) {
                 this.ratio = ratio;
@@ -456,7 +501,10 @@ public class DescribeInterAuthStatisticsSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * Rcode.
+             * <p>The DNS response code.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>0</p>
              */
             public Builder rcode(String rcode) {
                 this.rcode = rcode;
@@ -464,7 +512,10 @@ public class DescribeInterAuthStatisticsSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * SourceIp.
+             * <p>The source IP address.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>112.16.17.203</p>
              */
             public Builder sourceIp(String sourceIp) {
                 this.sourceIp = sourceIp;
@@ -472,7 +523,10 @@ public class DescribeInterAuthStatisticsSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * SourceIsp.
+             * <p>The ISP of the request source.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>telecom</p>
              */
             public Builder sourceIsp(String sourceIsp) {
                 this.sourceIsp = sourceIsp;
@@ -480,7 +534,10 @@ public class DescribeInterAuthStatisticsSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * SourceRegion.
+             * <p>The source region of the image to be copied. If this parameter is not specified, a region is randomly selected.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>cn-shenzhen</p>
              */
             public Builder sourceRegion(String sourceRegion) {
                 this.sourceRegion = sourceRegion;
@@ -488,7 +545,10 @@ public class DescribeInterAuthStatisticsSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * ZoneName.
+             * <p>The zone name.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>longzi.xyz</p>
              */
             public Builder zoneName(String zoneName) {
                 this.zoneName = zoneName;

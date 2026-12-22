@@ -132,7 +132,7 @@ public class DescribeInternetDnsLogsResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>Indicates whether the log query is precise.</p>
+         * <p>Indicates whether the DNS resolution log query is accurate.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -143,7 +143,7 @@ public class DescribeInternetDnsLogsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Current page number.</p>
+         * <p>The current page number.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -154,7 +154,7 @@ public class DescribeInternetDnsLogsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The queried logs.</p>
+         * Logs.
          */
         public Builder logs(Logs logs) {
             this.logs = logs;
@@ -162,7 +162,7 @@ public class DescribeInternetDnsLogsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Page size for query.</p>
+         * <p>The page size for paging in a paged query.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -173,7 +173,7 @@ public class DescribeInternetDnsLogsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Unique request identifier.</p>
+         * <p>The unique request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>536E9CAD-DB30-4647-AC87-AA5CC38C5382</p>
@@ -184,7 +184,7 @@ public class DescribeInternetDnsLogsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Total number of pages.</p>
+         * <p>The total number of pages.</p>
          * 
          * <strong>example:</strong>
          * <p>5</p>
@@ -195,7 +195,7 @@ public class DescribeInternetDnsLogsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Total quantity.</p>
+         * <p>The total number of entries.</p>
          * 
          * <strong>example:</strong>
          * <p>48</p>
@@ -487,10 +487,7 @@ public class DescribeInternetDnsLogsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Parse log ID (can be duplicated).</p>
-             * 
-             * <strong>example:</strong>
-             * <p>3583</p>
+             * DnsMsgId.
              */
             public Builder dnsMsgId(String dnsMsgId) {
                 this.dnsMsgId = dnsMsgId;
@@ -506,10 +503,7 @@ public class DescribeInternetDnsLogsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Parse timestamp.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>1709196249000</p>
+             * LogTime.
              */
             public Builder logTime(Long logTime) {
                 this.logTime = logTime;
@@ -517,17 +511,7 @@ public class DescribeInternetDnsLogsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The protocol type of the domain name resolution query request:</p>
-             * <ul>
-             * <li>UDP</li>
-             * <li>TCP</li>
-             * <li>HTTP</li>
-             * <li>HTTPS</li>
-             * <li>DOH</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>UDP</p>
+             * Protocol.
              */
             public Builder protocol(String protocol) {
                 this.protocol = protocol;
@@ -543,10 +527,7 @@ public class DescribeInternetDnsLogsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The domain name for which you want to query Domain Name System (DNS) records.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>example.com</p>
+             * QueryName.
              */
             public Builder queryName(String queryName) {
                 this.queryName = queryName;
@@ -554,10 +535,7 @@ public class DescribeInternetDnsLogsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Record type.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>A</p>
+             * QueryType.
              */
             public Builder queryType(String queryType) {
                 this.queryType = queryType;
@@ -573,10 +551,7 @@ public class DescribeInternetDnsLogsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Parse response time.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>0</p>
+             * Rt.
              */
             public Builder rt(Integer rt) {
                 this.rt = rt;
@@ -584,10 +559,7 @@ public class DescribeInternetDnsLogsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Parse server IP.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>140.205.XX.XX</p>
+             * ServerIp.
              */
             public Builder serverIp(String serverIp) {
                 this.serverIp = serverIp;
@@ -595,10 +567,7 @@ public class DescribeInternetDnsLogsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Source IP address.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>59.82.XX.XX</p>
+             * SourceIp.
              */
             public Builder sourceIp(String sourceIp) {
                 this.sourceIp = sourceIp;
@@ -606,10 +575,7 @@ public class DescribeInternetDnsLogsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Response status.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>NOERROR</p>
+             * Status.
              */
             public Builder status(String status) {
                 this.status = status;
@@ -617,10 +583,7 @@ public class DescribeInternetDnsLogsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The value set for the edns-client-subnet option.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>170.33.XX.XX</p>
+             * SubnetIp.
              */
             public Builder subnetIp(String subnetIp) {
                 this.subnetIp = subnetIp;
@@ -628,7 +591,7 @@ public class DescribeInternetDnsLogsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Array of parsing results.</p>
+             * Value.
              */
             public Builder value(Value value) {
                 this.value = value;
@@ -636,10 +599,7 @@ public class DescribeInternetDnsLogsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The zone name.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>example.com</p>
+             * ZoneName.
              */
             public Builder zoneName(String zoneName) {
                 this.zoneName = zoneName;

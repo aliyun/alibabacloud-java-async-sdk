@@ -70,7 +70,7 @@ public class AddDnsGtmMonitorResponseBody extends TeaModel {
          * <p>The ID of the health check configuration.</p>
          * 
          * <strong>example:</strong>
-         * <p>MonitorConfigId1</p>
+         * <p>Mon*******</p>
          */
         public Builder monitorConfigId(String monitorConfigId) {
             this.monitorConfigId = monitorConfigId;
@@ -78,7 +78,7 @@ public class AddDnsGtmMonitorResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the request.</p>
+         * <p>The unique request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>6856BCF6-11D6-4D7E-AC53-FD579933522B</p>

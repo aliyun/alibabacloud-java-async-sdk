@@ -119,7 +119,7 @@ public class DescribeDnsGtmAccessStrategiesResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The page number of the returned page.</p>
+         * <p>The page number. Default value: <strong>1</strong>. Pages start from <strong>1</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -130,7 +130,7 @@ public class DescribeDnsGtmAccessStrategiesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The number of entries returned per page.</p>
+         * <p>The paging Settings for the number of entries to return on each page in a paged query. Maximum value: 100. Default value: 20.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -152,7 +152,7 @@ public class DescribeDnsGtmAccessStrategiesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The access policies.</p>
+         * Strategies.
          */
         public Builder strategies(Strategies strategies) {
             this.strategies = strategies;
@@ -160,7 +160,7 @@ public class DescribeDnsGtmAccessStrategiesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of entries returned on all pages.</p>
+         * <p>The total number of entries.</p>
          * 
          * <strong>example:</strong>
          * <p>11</p>
@@ -171,7 +171,7 @@ public class DescribeDnsGtmAccessStrategiesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of pages returned.</p>
+         * <p>The total number of pages.</p>
          * 
          * <strong>example:</strong>
          * <p>11</p>
@@ -266,10 +266,7 @@ public class DescribeDnsGtmAccessStrategiesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The number of addresses in the address pool.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>3</p>
+             * AddrCount.
              */
             public Builder addrCount(Integer addrCount) {
                 this.addrCount = addrCount;
@@ -277,10 +274,7 @@ public class DescribeDnsGtmAccessStrategiesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the address pool.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>pool1</p>
+             * Id.
              */
             public Builder id(String id) {
                 this.id = id;
@@ -288,10 +282,7 @@ public class DescribeDnsGtmAccessStrategiesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The weight of the address pool.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>1</p>
+             * LbaWeight.
              */
             public Builder lbaWeight(Integer lbaWeight) {
                 this.lbaWeight = lbaWeight;
@@ -299,10 +290,7 @@ public class DescribeDnsGtmAccessStrategiesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the address pool.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>test</p>
+             * Name.
              */
             public Builder name(String name) {
                 this.name = name;
@@ -449,10 +437,7 @@ public class DescribeDnsGtmAccessStrategiesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The code of the source region group.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>default</p>
+             * GroupCode.
              */
             public Builder groupCode(String groupCode) {
                 this.groupCode = groupCode;
@@ -460,10 +445,7 @@ public class DescribeDnsGtmAccessStrategiesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the source region group.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>global</p>
+             * GroupName.
              */
             public Builder groupName(String groupName) {
                 this.groupName = groupName;
@@ -471,10 +453,7 @@ public class DescribeDnsGtmAccessStrategiesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The line code of the source region.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>default</p>
+             * LineCode.
              */
             public Builder lineCode(String lineCode) {
                 this.lineCode = lineCode;
@@ -482,10 +461,7 @@ public class DescribeDnsGtmAccessStrategiesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The line name of the source region.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>global</p>
+             * LineName.
              */
             public Builder lineName(String lineName) {
                 this.lineName = lineName;
@@ -697,10 +673,7 @@ public class DescribeDnsGtmAccessStrategiesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The time when the access policy was created.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>2018-08-09T00:10Z</p>
+             * CreateTime.
              */
             public Builder createTime(String createTime) {
                 this.createTime = createTime;
@@ -708,10 +681,7 @@ public class DescribeDnsGtmAccessStrategiesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The timestamp that indicates when the access policy was created.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>1533773400000</p>
+             * CreateTimestamp.
              */
             public Builder createTimestamp(Long createTimestamp) {
                 this.createTimestamp = createTimestamp;
@@ -719,14 +689,7 @@ public class DescribeDnsGtmAccessStrategiesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the active address pool group. Valid values:</p>
-             * <ul>
-             * <li>DEFAULT: the primary address pool group</li>
-             * <li>FAILOVER: the secondary address pool group</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>default</p>
+             * EffectiveAddrPoolGroupType.
              */
             public Builder effectiveAddrPoolGroupType(String effectiveAddrPoolGroupType) {
                 this.effectiveAddrPoolGroupType = effectiveAddrPoolGroupType;
@@ -734,15 +697,7 @@ public class DescribeDnsGtmAccessStrategiesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the active address pools. Valid values:</p>
-             * <ul>
-             * <li>IPV4</li>
-             * <li>IPV6</li>
-             * <li>DOMAIN</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>ipv4</p>
+             * EffectiveAddrPoolType.
              */
             public Builder effectiveAddrPoolType(String effectiveAddrPoolType) {
                 this.effectiveAddrPoolType = effectiveAddrPoolType;
@@ -750,7 +705,7 @@ public class DescribeDnsGtmAccessStrategiesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The active address pool groups.</p>
+             * EffectiveAddrPools.
              */
             public Builder effectiveAddrPools(EffectiveAddrPools effectiveAddrPools) {
                 this.effectiveAddrPools = effectiveAddrPools;
@@ -758,14 +713,7 @@ public class DescribeDnsGtmAccessStrategiesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The load balancing policy of the active address pool group. Data is returned when StrategyMode is set to GEO. Valid values: </p>
-             * <ul>
-             * <li>ALL_RR: returns all addresses.</li>
-             * <li>RATIO: returns addresses by weight.</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>all_rr</p>
+             * EffectiveLbaStrategy.
              */
             public Builder effectiveLbaStrategy(String effectiveLbaStrategy) {
                 this.effectiveLbaStrategy = effectiveLbaStrategy;
@@ -773,7 +721,7 @@ public class DescribeDnsGtmAccessStrategiesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The source regions. Data is returned when StrategyMode is set to GEO. Valid values:</p>
+             * Lines.
              */
             public Builder lines(Lines lines) {
                 this.lines = lines;
@@ -781,10 +729,7 @@ public class DescribeDnsGtmAccessStrategiesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the access policy.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>strategyid1</p>
+             * StrategyId.
              */
             public Builder strategyId(String strategyId) {
                 this.strategyId = strategyId;
@@ -792,10 +737,7 @@ public class DescribeDnsGtmAccessStrategiesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the access policy.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>strategname1</p>
+             * StrategyName.
              */
             public Builder strategyName(String strategyName) {
                 this.strategyName = strategyName;

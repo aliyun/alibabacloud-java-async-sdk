@@ -292,7 +292,7 @@ public class AddDnsGtmAccessStrategyRequest extends Request {
         } 
 
         /**
-         * <p>The address pools in the primary address pool set.</p>
+         * <p>The primary address pool group list.</p>
          * <p>This parameter is required.</p>
          */
         public Builder defaultAddrPool(java.util.List<DefaultAddrPool> defaultAddrPool) {
@@ -311,7 +311,7 @@ public class AddDnsGtmAccessStrategyRequest extends Request {
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>ipv4</p>
+         * <p>IPV4</p>
          */
         public Builder defaultAddrPoolType(String defaultAddrPoolType) {
             this.putQueryParameter("DefaultAddrPoolType", defaultAddrPoolType);
@@ -320,14 +320,14 @@ public class AddDnsGtmAccessStrategyRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to enable DNS resolution with optimal latency for the primary address pool set. Valid values:</p>
+         * <p>The latency-based resolution scheduling optimization for the primary address pool group. Valid values:</p>
          * <ul>
-         * <li>OPEN</li>
-         * <li>CLOSE</li>
+         * <li>OPEN: Enabled.</li>
+         * <li>CLOSE: Disabled.</li>
          * </ul>
          * 
          * <strong>example:</strong>
-         * <p>open</p>
+         * <p>OPEN</p>
          */
         public Builder defaultLatencyOptimization(String defaultLatencyOptimization) {
             this.putQueryParameter("DefaultLatencyOptimization", defaultLatencyOptimization);
@@ -336,14 +336,14 @@ public class AddDnsGtmAccessStrategyRequest extends Request {
         }
 
         /**
-         * <p>The load balancing policy of the primary address pool set. Valid values:</p>
+         * <p>The load balancing policy of the primary address pool group. Valid values:</p>
          * <ul>
-         * <li>ALL_RR: returns all addresses.</li>
-         * <li>RATIO: returns addresses by weight.</li>
+         * <li>ALL_RR: Returns all addresses.</li>
+         * <li>RATIO: Returns addresses based on weights.</li>
          * </ul>
          * 
          * <strong>example:</strong>
-         * <p>all_rr</p>
+         * <p>ALL_RR</p>
          */
         public Builder defaultLbaStrategy(String defaultLbaStrategy) {
             this.putQueryParameter("DefaultLbaStrategy", defaultLbaStrategy);
@@ -352,7 +352,7 @@ public class AddDnsGtmAccessStrategyRequest extends Request {
         }
 
         /**
-         * <p>The maximum number of addresses returned from the primary address pool set.</p>
+         * <p>The maximum number of addresses returned by the primary address pool group.</p>
          * 
          * <strong>example:</strong>
          * <p>3</p>
@@ -364,7 +364,7 @@ public class AddDnsGtmAccessStrategyRequest extends Request {
         }
 
         /**
-         * <p>The minimum number of available addresses in the primary address pool set.</p>
+         * <p>The minimum number of available addresses in the primary address pool group.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -377,7 +377,7 @@ public class AddDnsGtmAccessStrategyRequest extends Request {
         }
 
         /**
-         * <p>The address pools in the secondary address pool set. If no address pool exists in the secondary address pool set, set this parameter to EMPTY.</p>
+         * <p>The secondary address pool group. If no secondary address pool group is configured, enter EMPTY.</p>
          */
         public Builder failoverAddrPool(java.util.List<FailoverAddrPool> failoverAddrPool) {
             this.putQueryParameter("FailoverAddrPool", failoverAddrPool);
@@ -394,7 +394,7 @@ public class AddDnsGtmAccessStrategyRequest extends Request {
          * </ul>
          * 
          * <strong>example:</strong>
-         * <p>ipv4</p>
+         * <p>IPV4</p>
          */
         public Builder failoverAddrPoolType(String failoverAddrPoolType) {
             this.putQueryParameter("FailoverAddrPoolType", failoverAddrPoolType);
@@ -403,14 +403,14 @@ public class AddDnsGtmAccessStrategyRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to enable DNS resolution with optimal latency for the secondary address pool set. Valid values:</p>
+         * <p>The latency-based resolution scheduling optimization for the secondary address pool group. Valid values:</p>
          * <ul>
-         * <li>OPEN</li>
-         * <li>CLOSE</li>
+         * <li>OPEN: Enabled.</li>
+         * <li>CLOSE: Disabled.</li>
          * </ul>
          * 
          * <strong>example:</strong>
-         * <p>open</p>
+         * <p>OPEN</p>
          */
         public Builder failoverLatencyOptimization(String failoverLatencyOptimization) {
             this.putQueryParameter("FailoverLatencyOptimization", failoverLatencyOptimization);
@@ -419,14 +419,14 @@ public class AddDnsGtmAccessStrategyRequest extends Request {
         }
 
         /**
-         * <p>The load balancing policy of the secondary address pool set. Valid values:</p>
+         * <p>The load balancing policy of the secondary address pool group. Valid values:</p>
          * <ul>
-         * <li>ALL_RR: returns all addresses.</li>
-         * <li>RATIO: returns addresses by weight.</li>
+         * <li>ALL_RR: Returns all addresses.</li>
+         * <li>RATIO: Returns addresses based on weights.</li>
          * </ul>
          * 
          * <strong>example:</strong>
-         * <p>all_rr</p>
+         * <p>ALL_RR</p>
          */
         public Builder failoverLbaStrategy(String failoverLbaStrategy) {
             this.putQueryParameter("FailoverLbaStrategy", failoverLbaStrategy);
@@ -435,7 +435,7 @@ public class AddDnsGtmAccessStrategyRequest extends Request {
         }
 
         /**
-         * <p>The maximum number of addresses returned from the secondary address pool set.</p>
+         * <p>The maximum number of addresses returned by the secondary address pool group.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -447,7 +447,7 @@ public class AddDnsGtmAccessStrategyRequest extends Request {
         }
 
         /**
-         * <p>The minimum number of available addresses in the secondary address pool set.</p>
+         * <p>The minimum number of available addresses in the secondary address pool group.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -472,7 +472,7 @@ public class AddDnsGtmAccessStrategyRequest extends Request {
         }
 
         /**
-         * <p>The language of the values for specific response parameters. Default value: en. Valid values: en, zh, and ja.</p>
+         * <p>The language of some response parameters. Default value: en. Valid values: en, zh, and ja.</p>
          * 
          * <strong>example:</strong>
          * <p>en</p>
@@ -484,7 +484,7 @@ public class AddDnsGtmAccessStrategyRequest extends Request {
         }
 
         /**
-         * <p>The Domain Name System (DNS) request source. For example: <code>[&quot;default&quot;, &quot;drpeng&quot;]</code> indicates Global and Dr. Peng Group.</p>
+         * <p>The source of the resolution request. Example: <code>[&quot;default&quot;, &quot;drpeng&quot;]</code>, which indicates the global policy and Dr. Peng.</p>
          * 
          * <strong>example:</strong>
          * <p>[&quot;default&quot;, &quot;drpeng&quot;]</p>
@@ -498,13 +498,13 @@ public class AddDnsGtmAccessStrategyRequest extends Request {
         /**
          * <p>The type of the access policy. Valid values:</p>
          * <ul>
-         * <li>GEO: geographical location-based access policy</li>
-         * <li>LATENCY: latency-based access policy</li>
+         * <li>GEO: Geo-based access policy.</li>
+         * <li>LATENCY: Latency-based access policy.</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>geo</p>
+         * <p>GEO</p>
          */
         public Builder strategyMode(String strategyMode) {
             this.putQueryParameter("StrategyMode", strategyMode);
@@ -513,7 +513,7 @@ public class AddDnsGtmAccessStrategyRequest extends Request {
         }
 
         /**
-         * <p>The name of the access policy.</p>
+         * <p>The policy name.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -585,7 +585,7 @@ public class AddDnsGtmAccessStrategyRequest extends Request {
             } 
 
             /**
-             * <p>The ID of the address pool in the primary address pool set.</p>
+             * <p>The ID of the address pool in the primary address pool group list.</p>
              * 
              * <strong>example:</strong>
              * <p>pool1</p>
@@ -596,7 +596,7 @@ public class AddDnsGtmAccessStrategyRequest extends Request {
             }
 
             /**
-             * <p>The weight of the address pool in the primary address pool set.</p>
+             * <p>The weight in the primary address pool group list.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -666,7 +666,7 @@ public class AddDnsGtmAccessStrategyRequest extends Request {
             } 
 
             /**
-             * <p>The ID of the address pool in the secondary address pool set.</p>
+             * <p>The ID of the address pool in the secondary address pool group list.</p>
              * 
              * <strong>example:</strong>
              * <p>pool1</p>
@@ -677,7 +677,7 @@ public class AddDnsGtmAccessStrategyRequest extends Request {
             }
 
             /**
-             * <p>The weight of the address pool in the secondary address pool set.</p>
+             * <p>The weight in the secondary address pool group list.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>

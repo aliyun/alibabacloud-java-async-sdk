@@ -67,7 +67,7 @@ public class ReplaceCloudGtmInstanceConfigAddressPoolResponseBody extends TeaMod
         } 
 
         /**
-         * <p>Unique request identification code.</p>
+         * <p>The ID of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>536E9CAD-DB30-4647-AC87-AA5CC38C5382</p>
@@ -78,10 +78,10 @@ public class ReplaceCloudGtmInstanceConfigAddressPoolResponseBody extends TeaMod
         }
 
         /**
-         * <p>Indicates whether the operation was successful, with values: </p>
+         * <p>Indicates whether the operation is successful. Valid values:</p>
          * <ul>
-         * <li>true: Success. </li>
-         * <li>false: Failure.</li>
+         * <li>true: Successful.</li>
+         * <li>false: Failed.</li>
          * </ul>
          * 
          * <strong>example:</strong>

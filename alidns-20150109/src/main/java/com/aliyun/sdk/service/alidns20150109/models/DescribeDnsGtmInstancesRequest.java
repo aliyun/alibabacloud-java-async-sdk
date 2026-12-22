@@ -117,10 +117,10 @@ public class DescribeDnsGtmInstancesRequest extends Request {
         } 
 
         /**
-         * <p>The keyword that you use for the query. Fuzzy search by instance ID or instance name is supported.</p>
+         * <p>The search keyword. Fuzzy match is supported for instance IDs and instance names.</p>
          * 
          * <strong>example:</strong>
-         * <p>instance1</p>
+         * <p>test</p>
          */
         public Builder keyword(String keyword) {
             this.putQueryParameter("Keyword", keyword);
@@ -129,7 +129,7 @@ public class DescribeDnsGtmInstancesRequest extends Request {
         }
 
         /**
-         * <p>The language of the values for specific response parameters. Default value: en. Valid values: en, zh, and ja.</p>
+         * <p>The language of specific response parameters. Default value: en. Valid values: en, zh, and ja.</p>
          * 
          * <strong>example:</strong>
          * <p>en</p>
@@ -141,7 +141,7 @@ public class DescribeDnsGtmInstancesRequest extends Request {
         }
 
         /**
-         * <p>The page number. Pages start from page <strong>1</strong>. Default value: <strong>1</strong>.</p>
+         * <p>The number of the current page. Pages start from <strong>1</strong>. Default value: <strong>1</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -153,7 +153,7 @@ public class DescribeDnsGtmInstancesRequest extends Request {
         }
 
         /**
-         * <p>The number of entries per page. Maximum value: <strong>100</strong>. Default value: <strong>20</strong>.</p>
+         * <p>The number of entries per page in a paging query. Maximum value: <strong>100</strong>. Default value: <strong>20</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -165,7 +165,7 @@ public class DescribeDnsGtmInstancesRequest extends Request {
         }
 
         /**
-         * <p>The resource group ID.</p>
+         * <p>The ID of the resource group.</p>
          * 
          * <strong>example:</strong>
          * <p>rg-testgroupid</p>

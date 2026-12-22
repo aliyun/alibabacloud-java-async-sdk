@@ -104,7 +104,11 @@ public class SubmitIspFlushCacheTaskRequest extends Request {
         } 
 
         /**
+         * <p>The idempotency token used to prevent duplicate submissions.</p>
          * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>client-token-123</p>
          */
         public Builder clientToken(String clientToken) {
             this.putQueryParameter("ClientToken", clientToken);
@@ -113,7 +117,11 @@ public class SubmitIspFlushCacheTaskRequest extends Request {
         }
 
         /**
+         * <p>The domain name for Refresh Cache.</p>
          * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>example.com</p>
          */
         public Builder domainName(String domainName) {
             this.putQueryParameter("DomainName", domainName);
@@ -122,6 +130,7 @@ public class SubmitIspFlushCacheTaskRequest extends Request {
         }
 
         /**
+         * <p>The list of Internet service providers (ISPs) for which to refresh the cache. Currently, only TELECOM (China Telecom) is supported.</p>
          * <p>This parameter is required.</p>
          */
         public Builder isp(java.util.List<String> isp) {
@@ -131,7 +140,10 @@ public class SubmitIspFlushCacheTaskRequest extends Request {
         }
 
         /**
-         * Lang.
+         * <p>The language of the response. Valid values: zh for Chinese and en for English.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>zh</p>
          */
         public Builder lang(String lang) {
             this.putQueryParameter("Lang", lang);

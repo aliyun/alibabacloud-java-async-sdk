@@ -157,7 +157,7 @@ public class DescribePdnsRequestStatisticsRequest extends Request {
         } 
 
         /**
-         * <p>The primary domain name whose statistics you want to query.</p>
+         * <p>The primary domain name to query.</p>
          * 
          * <strong>example:</strong>
          * <p>example.com</p>
@@ -169,11 +169,11 @@ public class DescribePdnsRequestStatisticsRequest extends Request {
         }
 
         /**
-         * <p>The end of the time range to query. Specify the time in the YYYY-MM-DD format.</p>
-         * <p>The default value is the day when you query the data.</p>
+         * <p>The end time of the query. Format: YYYY-MM-DD.</p>
+         * <p>Default value: the current day.</p>
          * 
          * <strong>example:</strong>
-         * <p>2024-07-14 00:00:00</p>
+         * <p>2024-07-14</p>
          */
         public Builder endDate(String endDate) {
             this.putQueryParameter("EndDate", endDate);
@@ -182,10 +182,10 @@ public class DescribePdnsRequestStatisticsRequest extends Request {
         }
 
         /**
-         * <p>The language of the content within the request and response. Default value: <strong>zh</strong>. Valid values:</p>
+         * <p>Specifies the language of the request and response. Default value: <strong>zh</strong>. Valid values:</p>
          * <ul>
-         * <li><strong>zh</strong>: Chinese</li>
-         * <li><strong>en</strong>: English</li>
+         * <li><strong>zh</strong>: Chinese.</li>
+         * <li><strong>en</strong>: English.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -198,7 +198,7 @@ public class DescribePdnsRequestStatisticsRequest extends Request {
         }
 
         /**
-         * <p>The page number. Pages start from page <strong>1</strong>. Default value: <strong>1</strong>.</p>
+         * <p>The page number. Pages start from <strong>1</strong>. Default value: <strong>1</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -210,7 +210,7 @@ public class DescribePdnsRequestStatisticsRequest extends Request {
         }
 
         /**
-         * <p>The number of entries per page. Default value: 20. Valid values: 1 to 100.</p>
+         * <p>The paging Settings for the number of entries per page in a paged query. Maximum value: 100. Default value: 20.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -222,11 +222,11 @@ public class DescribePdnsRequestStatisticsRequest extends Request {
         }
 
         /**
-         * <p>The beginning of the time range to query. Specify the time in the YYYY-MM-DD format.</p>
-         * <p>You can query only records of the last 90 days.</p>
+         * <p>The start time of the query. Format: YYYY-MM-DD.</p>
+         * <p>You can only query records from the last 90 days.</p>
          * 
          * <strong>example:</strong>
-         * <p>2024-06-14 00:00:00</p>
+         * <p>2024-06-14</p>
          */
         public Builder startDate(String startDate) {
             this.putQueryParameter("StartDate", startDate);
@@ -235,7 +235,7 @@ public class DescribePdnsRequestStatisticsRequest extends Request {
         }
 
         /**
-         * <p>The subdomain name whose statistics you want to query.</p>
+         * <p>The subdomain name for which to query statistics.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="http://www.example.com">www.example.com</a></p>
@@ -247,10 +247,12 @@ public class DescribePdnsRequestStatisticsRequest extends Request {
         }
 
         /**
-         * <p>The type of the request statistics that you want to query. Valid values:</p>
+         * <p>The type of request volume statistics to query. Valid values:</p>
          * <ul>
-         * <li>DOMAIN: queries the request statistics by domain name.</li>
-         * <li>SUB_DOMAIN: queries the request statistics by subdomain name.</li>
+         * <li><p>DOMAIN: query request volume statistics by domain name.</p>
+         * </li>
+         * <li><p>SUB_DOMAIN: query request volume statistics by subdomain name.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>

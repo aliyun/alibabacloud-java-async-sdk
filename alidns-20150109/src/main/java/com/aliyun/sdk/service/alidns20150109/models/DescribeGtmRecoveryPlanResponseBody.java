@@ -236,7 +236,7 @@ public class DescribeGtmRecoveryPlanResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The time when the disaster recovery plan was created. The time follows the ISO 8601 standard in the YYYY-MM-DDThh:mm:ssZ format. The time is displayed in UTC.</p>
+         * <p>The creation time in UTC. The format is YYYY-MM-DDTHH:mmZ.</p>
          * 
          * <strong>example:</strong>
          * <p>2019-08-11T05:04Z</p>
@@ -247,7 +247,7 @@ public class DescribeGtmRecoveryPlanResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The time when the disaster recovery plan was created. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.</p>
+         * <p>The timestamp of the creation.</p>
          * 
          * <strong>example:</strong>
          * <p>1565499867000</p>
@@ -269,7 +269,7 @@ public class DescribeGtmRecoveryPlanResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The faulty address pools.</p>
+         * FaultAddrPools.
          */
         public Builder faultAddrPools(FaultAddrPools faultAddrPools) {
             this.faultAddrPools = faultAddrPools;
@@ -277,7 +277,7 @@ public class DescribeGtmRecoveryPlanResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The time when the disaster recovery plan was last executed. The time follows the ISO 8601 standard in the YYYY-MM-DDThh:mm:ssZ format. The time is displayed in UTC.</p>
+         * <p>The last execution time in UTC. The format is YYYY-MM-DDTHH:mmZ.</p>
          * 
          * <strong>example:</strong>
          * <p>2019-08-11T05:04Z</p>
@@ -288,7 +288,7 @@ public class DescribeGtmRecoveryPlanResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The time when the disaster recovery plan was last executed. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.</p>
+         * <p>The timestamp of the last execution.</p>
          * 
          * <strong>example:</strong>
          * <p>1565505898000</p>
@@ -299,10 +299,10 @@ public class DescribeGtmRecoveryPlanResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The time when the disaster recovery plan was last rolled back. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.</p>
+         * <p>The timestamp of the last rollback.</p>
          * 
          * <strong>example:</strong>
-         * <p>2019-08-11T06:45Z</p>
+         * <p>1565505919000</p>
          */
         public Builder lastRollbackTime(String lastRollbackTime) {
             this.lastRollbackTime = lastRollbackTime;
@@ -310,10 +310,10 @@ public class DescribeGtmRecoveryPlanResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The time when the disaster recovery plan was last rolled back. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.</p>
+         * <p>The timestamp of the last rollback.</p>
          * 
          * <strong>example:</strong>
-         * <p>1565505919000</p>
+         * <p>1565505898000</p>
          */
         public Builder lastRollbackTimestamp(Long lastRollbackTimestamp) {
             this.lastRollbackTimestamp = lastRollbackTimestamp;
@@ -335,7 +335,7 @@ public class DescribeGtmRecoveryPlanResponseBody extends TeaModel {
          * <p>The ID of the disaster recovery plan.</p>
          * 
          * <strong>example:</strong>
-         * <p>55</p>
+         * <p>10****</p>
          */
         public Builder recoveryPlanId(Long recoveryPlanId) {
             this.recoveryPlanId = recoveryPlanId;
@@ -343,7 +343,7 @@ public class DescribeGtmRecoveryPlanResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The description of the disaster recovery plan.</p>
+         * <p>The remark.</p>
          * 
          * <strong>example:</strong>
          * <p>remark-example</p>
@@ -354,7 +354,7 @@ public class DescribeGtmRecoveryPlanResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID.</p>
+         * <p>The ID of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>0A5F4315-D6E8-435E-82DF-24F4C97D6999</p>
@@ -365,7 +365,15 @@ public class DescribeGtmRecoveryPlanResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The status of the disaster recovery plan.</p>
+         * <p>The status of the disaster recovery plan. Valid values:</p>
+         * <ul>
+         * <li><p>UNEXECUTED: The disaster recovery domain name is not executed.</p>
+         * </li>
+         * <li><p>EXECUTED: The disaster recovery domain name is executed.</p>
+         * </li>
+         * <li><p>ROLLED_BACK: The disaster recovery plan is rolled back.</p>
+         * </li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>UNEXECUTED</p>
@@ -376,10 +384,10 @@ public class DescribeGtmRecoveryPlanResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The time when the disaster recovery plan was last modified. The time follows the ISO 8601 standard in the YYYY-MM-DDThh:mm:ssZ format. The time is displayed in UTC.</p>
+         * <p>The update time in UTC. The format is YYYY-MM-DDTHH:mmZ.</p>
          * 
          * <strong>example:</strong>
-         * <p>2019-08-11T06:45Z</p>
+         * <p>2024-03-29T13:20Z</p>
          */
         public Builder updateTime(String updateTime) {
             this.updateTime = updateTime;
@@ -387,10 +395,10 @@ public class DescribeGtmRecoveryPlanResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The time when the disaster recovery plan was last modified. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.</p>
+         * <p>The timestamp of the update.</p>
          * 
          * <strong>example:</strong>
-         * <p>1565499867000</p>
+         * <p>1565505898000</p>
          */
         public Builder updateTimestamp(Long updateTimestamp) {
             this.updateTimestamp = updateTimestamp;
@@ -469,10 +477,7 @@ public class DescribeGtmRecoveryPlanResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The address ID.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>739</p>
+             * Id.
              */
             public Builder id(Long id) {
                 this.id = id;
@@ -480,10 +485,7 @@ public class DescribeGtmRecoveryPlanResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The address mode.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>OFFLINE</p>
+             * Mode.
              */
             public Builder mode(String mode) {
                 this.mode = mode;
@@ -491,10 +493,7 @@ public class DescribeGtmRecoveryPlanResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The address.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>1.1.1.1</p>
+             * Value.
              */
             public Builder value(String value) {
                 this.value = value;
@@ -641,10 +640,7 @@ public class DescribeGtmRecoveryPlanResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The address pool ID.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>hra0oq</p>
+             * AddrPoolId.
              */
             public Builder addrPoolId(String addrPoolId) {
                 this.addrPoolId = addrPoolId;
@@ -652,7 +648,7 @@ public class DescribeGtmRecoveryPlanResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The address pool name.</p>
+             * AddrPoolName.
              */
             public Builder addrPoolName(String addrPoolName) {
                 this.addrPoolName = addrPoolName;
@@ -668,10 +664,7 @@ public class DescribeGtmRecoveryPlanResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The instance ID.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>instance-zwy-38</p>
+             * InstanceId.
              */
             public Builder instanceId(String instanceId) {
                 this.instanceId = instanceId;

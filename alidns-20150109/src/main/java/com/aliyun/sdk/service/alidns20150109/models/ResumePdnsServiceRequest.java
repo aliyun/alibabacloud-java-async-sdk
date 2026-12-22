@@ -73,7 +73,10 @@ public class ResumePdnsServiceRequest extends Request {
         } 
 
         /**
-         * Lang.
+         * <p>Specifies the language of the request and response. Valid values: zh: Chinese. en: English. Default value: zh.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>zh</p>
          */
         public Builder lang(String lang) {
             this.putQueryParameter("Lang", lang);
@@ -82,7 +85,10 @@ public class ResumePdnsServiceRequest extends Request {
         }
 
         /**
-         * ServiceType.
+         * <p>The type of the public DNS service. Valid values: UDP_TCP, HTTP, HTTPS, and DOH_DOT.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>HTTP</p>
          */
         public Builder serviceType(String serviceType) {
             this.putQueryParameter("ServiceType", serviceType);

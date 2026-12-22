@@ -236,7 +236,10 @@ public class DescribeRecursionZoneResponseBody extends TeaModel {
         } 
 
         /**
-         * CreateTime.
+         * <p>The creation time in UTC. The format is YYYY-MM-DDTHH:mmZ.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2018-06-06T11:34Z</p>
          */
         public Builder createTime(String createTime) {
             this.createTime = createTime;
@@ -244,7 +247,10 @@ public class DescribeRecursionZoneResponseBody extends TeaModel {
         }
 
         /**
-         * CreateTimestamp.
+         * <p>The creation timestamp.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1533773400000</p>
          */
         public Builder createTimestamp(Long createTimestamp) {
             this.createTimestamp = createTimestamp;
@@ -252,7 +258,10 @@ public class DescribeRecursionZoneResponseBody extends TeaModel {
         }
 
         /**
-         * Creator.
+         * <p>The ID of the creator.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>SOAR</p>
          */
         public Builder creator(String creator) {
             this.creator = creator;
@@ -260,7 +269,10 @@ public class DescribeRecursionZoneResponseBody extends TeaModel {
         }
 
         /**
-         * CreatorSubType.
+         * <p>The subtype of the creator.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>SUB</p>
          */
         public Builder creatorSubType(String creatorSubType) {
             this.creatorSubType = creatorSubType;
@@ -268,7 +280,10 @@ public class DescribeRecursionZoneResponseBody extends TeaModel {
         }
 
         /**
-         * CreatorType.
+         * <p>The type of the creator.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>USER</p>
          */
         public Builder creatorType(String creatorType) {
             this.creatorType = creatorType;
@@ -284,7 +299,12 @@ public class DescribeRecursionZoneResponseBody extends TeaModel {
         }
 
         /**
-         * ProxyPattern.
+         * <p>Specifies whether recursive proxy for subdomains is enabled. Valid values:</p>
+         * <p>zone: Disabled. When a query is made for a non-existent subdomain under this domain name, NXDOMAIN is returned directly to indicate that the subdomain does not exist.
+         * record: Enabled. When a query is made for a non-existent subdomain under this domain name, the system sequentially queries the forwarding and recursion modules, and responds to the DNS query with the final resolution result.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>record</p>
          */
         public Builder proxyPattern(String proxyPattern) {
             this.proxyPattern = proxyPattern;
@@ -292,7 +312,10 @@ public class DescribeRecursionZoneResponseBody extends TeaModel {
         }
 
         /**
-         * RecordCount.
+         * <p>The number of DNS records in the zone.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>8</p>
          */
         public Builder recordCount(Integer recordCount) {
             this.recordCount = recordCount;
@@ -300,7 +323,10 @@ public class DescribeRecursionZoneResponseBody extends TeaModel {
         }
 
         /**
-         * Remark.
+         * <p>The remark.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>test</p>
          */
         public Builder remark(String remark) {
             this.remark = remark;
@@ -308,7 +334,10 @@ public class DescribeRecursionZoneResponseBody extends TeaModel {
         }
 
         /**
-         * RequestId.
+         * <p>The unique identifier of the request.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>6856BCF6-11D6-4D7E-AC53-FD579933522B</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -316,7 +345,10 @@ public class DescribeRecursionZoneResponseBody extends TeaModel {
         }
 
         /**
-         * UpdateTime.
+         * <p>The update time in UTC. The format is YYYY-MM-DDTHH:mmZ.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2018-01-03T08:57Z</p>
          */
         public Builder updateTime(String updateTime) {
             this.updateTime = updateTime;
@@ -324,7 +356,10 @@ public class DescribeRecursionZoneResponseBody extends TeaModel {
         }
 
         /**
-         * UpdateTimestamp.
+         * <p>The update timestamp.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1527690629357</p>
          */
         public Builder updateTimestamp(Long updateTimestamp) {
             this.updateTimestamp = updateTimestamp;
@@ -332,7 +367,10 @@ public class DescribeRecursionZoneResponseBody extends TeaModel {
         }
 
         /**
-         * UserId.
+         * <p>The user ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1527690629357</p>
          */
         public Builder userId(String userId) {
             this.userId = userId;
@@ -340,7 +378,10 @@ public class DescribeRecursionZoneResponseBody extends TeaModel {
         }
 
         /**
-         * ZoneId.
+         * <p>The zone ID, which uniquely identifies the zone.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>169438909000011</p>
          */
         public Builder zoneId(String zoneId) {
             this.zoneId = zoneId;
@@ -348,7 +389,10 @@ public class DescribeRecursionZoneResponseBody extends TeaModel {
         }
 
         /**
-         * ZoneName.
+         * <p>The zone name.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>cheng.suow.cc</p>
          */
         public Builder zoneName(String zoneName) {
             this.zoneName = zoneName;

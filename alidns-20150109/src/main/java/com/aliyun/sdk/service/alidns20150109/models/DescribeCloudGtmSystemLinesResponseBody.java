@@ -80,7 +80,7 @@ public class DescribeCloudGtmSystemLinesResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The request ID.</p>
+         * <p>The unique request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>389DFFA3-77A5-4A9E-BF3D-147C6F98A5BA</p>
@@ -91,7 +91,7 @@ public class DescribeCloudGtmSystemLinesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The system lines.</p>
+         * SystemLines.
          */
         public Builder systemLines(SystemLines systemLines) {
             this.systemLines = systemLines;
@@ -99,10 +99,10 @@ public class DescribeCloudGtmSystemLinesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The system lines, which are in a tree structure. Only a system line is listed in this example.</p>
+         * <p>The data of the system lines in a tree structure. The complete data is not listed due to its large size.</p>
          * 
          * <strong>example:</strong>
-         * <p>[{&quot;displayName&quot;:&quot;Default&quot;,&quot;id&quot;:&quot;default&quot;,&quot;isAvailable&quot;:true,&quot;name&quot;:&quot;Default&quot;,&quot;parentId&quot;:&quot;&quot;}]</p>
+         * <p>&quot;SystemLinesTree&quot;:&quot;[{&quot;displayName&quot;:&quot;默认&quot;,&quot;id&quot;:&quot;default&quot;,&quot;isAvailable&quot;:true,&quot;name&quot;:&quot;默认&quot;,&quot;parentId&quot;:&quot;&quot;}</p>
          */
         public Builder systemLinesTree(String systemLinesTree) {
             this.systemLinesTree = systemLinesTree;
@@ -207,10 +207,7 @@ public class DescribeCloudGtmSystemLinesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The line code.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>aliyun_r_ap-south-1</p>
+             * Code.
              */
             public Builder code(String code) {
                 this.code = code;
@@ -218,10 +215,7 @@ public class DescribeCloudGtmSystemLinesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The display name of the line.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>Default</p>
+             * DisplayName.
              */
             public Builder displayName(String displayName) {
                 this.displayName = displayName;
@@ -229,14 +223,7 @@ public class DescribeCloudGtmSystemLinesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the line can be selected as the source of a Domain Name System (DNS) request. Valid values:</p>
-             * <ul>
-             * <li>true</li>
-             * <li>false</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>true</p>
+             * IsAvailable.
              */
             public Builder isAvailable(Boolean isAvailable) {
                 this.isAvailable = isAvailable;
@@ -244,10 +231,7 @@ public class DescribeCloudGtmSystemLinesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the line.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>Default</p>
+             * Name.
              */
             public Builder name(String name) {
                 this.name = name;
@@ -255,10 +239,7 @@ public class DescribeCloudGtmSystemLinesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The code of the parent line.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>String	aliyun</p>
+             * ParentCode.
              */
             public Builder parentCode(String parentCode) {
                 this.parentCode = parentCode;

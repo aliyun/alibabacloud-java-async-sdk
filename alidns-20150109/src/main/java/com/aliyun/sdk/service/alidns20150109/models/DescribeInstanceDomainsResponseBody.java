@@ -119,7 +119,7 @@ public class DescribeInstanceDomainsResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The domain names that are bound to the DNS instance.</p>
+         * <p>The list of domain names bound to the instance.</p>
          */
         public Builder instanceDomains(java.util.List<InstanceDomains> instanceDomains) {
             this.instanceDomains = instanceDomains;
@@ -127,7 +127,7 @@ public class DescribeInstanceDomainsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The page number. Pages start from page <strong>1</strong>. Default value: <strong>1</strong>.</p>
+         * <p>The page number. Pages start from <strong>1</strong>. Default value: <strong>1</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -138,7 +138,7 @@ public class DescribeInstanceDomainsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The number of entries per page. Valid values: <strong>1 to 100</strong>. Default value: <strong>20</strong>.</p>
+         * <p>The Settings for the number of entries per page in a paging query. Maximum value: <strong>100</strong>. Default value: <strong>20</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>2</p>
@@ -149,7 +149,7 @@ public class DescribeInstanceDomainsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the request.</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>68386699-8B9E-4D5B-BC4C-75A28F6C2A00</p>
@@ -160,7 +160,7 @@ public class DescribeInstanceDomainsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of entries returned on all pages.</p>
+         * <p>The total number of entries.</p>
          * 
          * <strong>example:</strong>
          * <p>2</p>
@@ -171,7 +171,7 @@ public class DescribeInstanceDomainsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of pages returned.</p>
+         * <p>The total number of pages.</p>
          * 
          * <strong>example:</strong>
          * <p>2</p>
@@ -253,7 +253,7 @@ public class DescribeInstanceDomainsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The time when the instance was created. The time follows the ISO 8601 standard in the YYYY-MM-DDThh:mm:ss format. The time is displayed in UTC.</p>
+             * <p>The time when the instance was created. The time is in UTC and follows the YYYY-MM-DDTHH:mmZ format.</p>
              * 
              * <strong>example:</strong>
              * <p>2020-03-09T02:15Z</p>
@@ -264,7 +264,7 @@ public class DescribeInstanceDomainsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the instance was created. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.</p>
+             * <p>The time when the instance was created. The value is a UNIX timestamp.</p>
              * 
              * <strong>example:</strong>
              * <p>1583720154000</p>
@@ -278,7 +278,7 @@ public class DescribeInstanceDomainsResponseBody extends TeaModel {
              * <p>The domain name.</p>
              * 
              * <strong>example:</strong>
-             * <p>example.com</p>
+             * <p>example.top</p>
              */
             public Builder domainName(String domainName) {
                 this.domainName = domainName;

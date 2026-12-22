@@ -74,11 +74,11 @@ public class DescribeDnsGtmInstanceStatusRequest extends Request {
         } 
 
         /**
-         * <p>The ID of the instance.</p>
+         * <p>The ID of the instance. For more information, see <a href="https://www.alibabacloud.com/help/en/dns/api-alidns-2015-01-09-describednsgtminstances">DescribeDnsGtmInstances</a>.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>instance1</p>
+         * <p>gtm-cn-wwo3a3hbz**</p>
          */
         public Builder instanceId(String instanceId) {
             this.putQueryParameter("InstanceId", instanceId);
@@ -87,7 +87,7 @@ public class DescribeDnsGtmInstanceStatusRequest extends Request {
         }
 
         /**
-         * <p>The language to return some response parameters. Default value: en. Valid values: en, zh, and ja.</p>
+         * <p>The language of the response. Default value: en. Valid values: en, zh, and ja.</p>
          * 
          * <strong>example:</strong>
          * <p>en</p>

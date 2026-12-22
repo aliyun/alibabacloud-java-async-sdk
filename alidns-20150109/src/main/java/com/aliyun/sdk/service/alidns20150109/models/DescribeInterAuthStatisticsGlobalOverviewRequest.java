@@ -101,7 +101,14 @@ public class DescribeInterAuthStatisticsGlobalOverviewRequest extends Request {
         } 
 
         /**
-         * AcceptLanguage.
+         * <p>Sets the language of the returned zone names. Valid values:</p>
+         * <ul>
+         * <li><strong>zh-CN</strong>: Chinese.</li>
+         * <li><strong>en-US</strong> (default): English.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>en-US</p>
          */
         public Builder acceptLanguage(String acceptLanguage) {
             this.putQueryParameter("AcceptLanguage", acceptLanguage);
@@ -110,7 +117,10 @@ public class DescribeInterAuthStatisticsGlobalOverviewRequest extends Request {
         }
 
         /**
-         * ClientToken.
+         * <p>Ensures the idempotence of the request. You can generate a parameter value from your client to ensure that the value is unique across different requests. The ClientToken parameter supports only ASCII characters and can be up to 64 characters in length.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>23445411234395894586....</p>
          */
         public Builder clientToken(String clientToken) {
             this.putQueryParameter("ClientToken", clientToken);
@@ -119,7 +129,10 @@ public class DescribeInterAuthStatisticsGlobalOverviewRequest extends Request {
         }
 
         /**
-         * OverviewPeriod.
+         * <p>The statistical period.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>DAY</p>
          */
         public Builder overviewPeriod(String overviewPeriod) {
             this.putQueryParameter("OverviewPeriod", overviewPeriod);
@@ -128,7 +141,10 @@ public class DescribeInterAuthStatisticsGlobalOverviewRequest extends Request {
         }
 
         /**
-         * ServerRegion.
+         * <p>The service region.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>cn-beijing</p>
          */
         public Builder serverRegion(String serverRegion) {
             this.putQueryParameter("ServerRegion", serverRegion);

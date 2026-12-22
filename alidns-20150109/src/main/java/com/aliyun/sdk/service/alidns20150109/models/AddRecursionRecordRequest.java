@@ -186,7 +186,10 @@ public class AddRecursionRecordRequest extends Request {
         } 
 
         /**
-         * ClientToken.
+         * <p>The client token that is used to ensure the idempotence of the request. You can generate the value on your client, but you must ensure that it is unique among different requests. The token can only contain ASCII characters and cannot exceed 64 characters in length.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>6447728c8578e66aacf062d2df4446dc</p>
          */
         public Builder clientToken(String clientToken) {
             this.putQueryParameter("ClientToken", clientToken);
@@ -195,7 +198,10 @@ public class AddRecursionRecordRequest extends Request {
         }
 
         /**
-         * Priority.
+         * <p>The priority of the MX record. A smaller value indicates a higher priority. Valid values: 1 to 99.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
          */
         public Builder priority(Integer priority) {
             this.putQueryParameter("Priority", priority);
@@ -204,7 +210,12 @@ public class AddRecursionRecordRequest extends Request {
         }
 
         /**
-         * RequestSource.
+         * <p>The DNS resolution line. Default value: <strong>default</strong>. For more information, see:</p>
+         * <p>&lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/document_detail/29807.html">DNS resolution lines</a></p>
+         * <p>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/zh/doc-detail/29807.htm">DNS resolution lines</a></p>
+         * 
+         * <strong>example:</strong>
+         * <p>default</p>
          */
         public Builder requestSource(String requestSource) {
             this.putQueryParameter("RequestSource", requestSource);
@@ -213,7 +224,11 @@ public class AddRecursionRecordRequest extends Request {
         }
 
         /**
-         * Rr.
+         * <p>The host record. The host record is the prefix of the domain name. Common values include www, @, * (wildcard DNS resolution), and mail (commonly used for email).</p>
+         * <p>For example, to resolve @.example.com, set the host record to &quot;@&quot; instead of leaving it empty.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>www</p>
          */
         public Builder rr(String rr) {
             this.putQueryParameter("Rr", rr);
@@ -222,7 +237,10 @@ public class AddRecursionRecordRequest extends Request {
         }
 
         /**
-         * Ttl.
+         * <p>The time-to-live (TTL) of the DNS record in the local cache. Valid values: 5, 30, 60, 3600 (1 hour), 43200 (12 hours), and 86400 (24 hours). Unit: seconds. Default value: 60.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>60</p>
          */
         public Builder ttl(Integer ttl) {
             this.putQueryParameter("Ttl", ttl);
@@ -231,7 +249,23 @@ public class AddRecursionRecordRequest extends Request {
         }
 
         /**
-         * Type.
+         * <p>The type of the DNS record. Valid values:</p>
+         * <ul>
+         * <li>A: IPv4 record. Maps a domain name to an IPv4 address.</li>
+         * <li>AAAA: IPv6 record. Maps a domain name to an IPv6 address.</li>
+         * <li>CNAME: Canonical name record. Points a domain name to another domain name.</li>
+         * <li>MX: Mail exchange record. Points a domain name to a mail server address.</li>
+         * <li>TXT: Text record. Stores arbitrary human-readable text.</li>
+         * <li>SRV: Service record. Identifies a server that provides a specific service and is commonly used in directory management for Microsoft systems.</li>
+         * <li>NS: Name server record. Delegates a subdomain to another DNS service provider for resolution.</li>
+         * <li>CAA: Certification Authority Authorization record. Restricts the certificate authorities that can issue certificates for a domain name.</li>
+         * <li>URL: URL forwarding record. Redirects a domain name to another existing website.</li>
+         * <li>SVCB: Service binding record. Discloses supported protocols and service parameters through DNS records for service discovery.</li>
+         * <li>HTTPS: HTTPS record. Specifies secure HTTPS connection protocols and the optimal service site address for HTTPS services.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>A</p>
          */
         public Builder type(String type) {
             this.putQueryParameter("Type", type);
@@ -240,7 +274,10 @@ public class AddRecursionRecordRequest extends Request {
         }
 
         /**
-         * UserClientIp.
+         * <p>The IP address of the client.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>192.168.0.1</p>
          */
         public Builder userClientIp(String userClientIp) {
             this.putQueryParameter("UserClientIp", userClientIp);
@@ -249,7 +286,10 @@ public class AddRecursionRecordRequest extends Request {
         }
 
         /**
-         * Value.
+         * <p>The value of the DNS record. Specify the value based on the DNS record type.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1.1.1.1</p>
          */
         public Builder value(String value) {
             this.putQueryParameter("Value", value);
@@ -258,7 +298,10 @@ public class AddRecursionRecordRequest extends Request {
         }
 
         /**
-         * Weight.
+         * <p>The weight of the DNS record. Valid values: integers from 1 to 100. Default value: 1. You can set different weights for addresses to return them based on the weight ratio in DNS queries.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2</p>
          */
         public Builder weight(Integer weight) {
             this.putQueryParameter("Weight", weight);
@@ -267,7 +310,7 @@ public class AddRecursionRecordRequest extends Request {
         }
 
         /**
-         * <p>Zone ID。</p>
+         * <p>The zone ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

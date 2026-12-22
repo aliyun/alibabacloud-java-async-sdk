@@ -210,7 +210,7 @@ public class DescribeDnsGtmInstanceResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The configurations of the instance.</p>
+         * <p>The configuration of the instance.</p>
          */
         public Builder config(Config config) {
             this.config = config;
@@ -218,7 +218,7 @@ public class DescribeDnsGtmInstanceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The time when the instance was created.</p>
+         * <p>The time when the instance was created. The time is in UTC and formatted as YYYY-MM-DDTHH:mmZ.</p>
          * 
          * <strong>example:</strong>
          * <p>2020-10-14T06:58Z</p>
@@ -229,7 +229,7 @@ public class DescribeDnsGtmInstanceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The UNIX timestamp that indicates when the instance was created.</p>
+         * <p>The creation timestamp of the instance.</p>
          * 
          * <strong>example:</strong>
          * <p>1602656937000</p>
@@ -240,7 +240,7 @@ public class DescribeDnsGtmInstanceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The time when the instance expires.</p>
+         * <p>The time when the instance expires. The time is in UTC and formatted as YYYY-MM-DDTHH:mmZ.</p>
          * 
          * <strong>example:</strong>
          * <p>2020-10-14T06:58Z</p>
@@ -251,7 +251,7 @@ public class DescribeDnsGtmInstanceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The UNIX timestamp that indicates when the instance expires.</p>
+         * <p>The time when the instance expires. The time is a UNIX timestamp.</p>
          * 
          * <strong>example:</strong>
          * <p>1602656937000</p>
@@ -265,7 +265,7 @@ public class DescribeDnsGtmInstanceResponseBody extends TeaModel {
          * <p>The ID of the instance.</p>
          * 
          * <strong>example:</strong>
-         * <p>instanceid1</p>
+         * <p>gtm-cn-wwo3a3hbz**</p>
          */
         public Builder instanceId(String instanceId) {
             this.instanceId = instanceId;
@@ -273,9 +273,9 @@ public class DescribeDnsGtmInstanceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The billing method. Valid value:</p>
+         * <p>The billing method. Valid values:</p>
          * <ul>
-         * <li>Subscription: You can pay in advance for the use of resources.</li>
+         * <li>Subscription: Subscription.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -298,10 +298,10 @@ public class DescribeDnsGtmInstanceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the resource group to which the instance belongs.</p>
+         * <p>The ID of the resource group.</p>
          * 
          * <strong>example:</strong>
-         * <p>resourcegroupid1</p>
+         * <p>resourc*****</p>
          */
         public Builder resourceGroupId(String resourceGroupId) {
             this.resourceGroupId = resourceGroupId;
@@ -320,7 +320,7 @@ public class DescribeDnsGtmInstanceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of detection tasks.</p>
+         * <p>The total number of health check tasks.</p>
          * 
          * <strong>example:</strong>
          * <p>100</p>
@@ -342,7 +342,7 @@ public class DescribeDnsGtmInstanceResponseBody extends TeaModel {
          * <p>The version of the instance.</p>
          * 
          * <strong>example:</strong>
-         * <p>versioncode1</p>
+         * <p>standard</p>
          */
         public Builder versionCode(String versionCode) {
             this.versionCode = versionCode;
@@ -442,14 +442,7 @@ public class DescribeDnsGtmInstanceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether email notification is configured. Valid values:</p>
-             * <ul>
-             * <li>true: Email notification is configured.</li>
-             * <li>false: Email notification is not configured. null: Email notification is not configured.</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>true</p>
+             * EmailNotice.
              */
             public Builder emailNotice(Boolean emailNotice) {
                 this.emailNotice = emailNotice;
@@ -457,18 +450,7 @@ public class DescribeDnsGtmInstanceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the alert event. Valid values:</p>
-             * <ul>
-             * <li>ADDR_ALERT: The address is unavailable.</li>
-             * <li>ADDR_RESUME: The address is restored and becomes available.</li>
-             * <li>ADDR_POOL_GROUP_UNAVAILABLE: The address pool group is unavailable.</li>
-             * <li>ADDR_POOL_GROUP_AVAILABLE: The address pool group is restored and becomes available.</li>
-             * <li>ACCESS_STRATEGY_POOL_GROUP_SWITCH: Switchover is triggered between the primary and secondary address pools.</li>
-             * <li>MONITOR_NODE_IP_CHANGE: The IP address of the monitoring node has changed.</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>ADDR_ALERT</p>
+             * NoticeType.
              */
             public Builder noticeType(String noticeType) {
                 this.noticeType = noticeType;
@@ -476,14 +458,7 @@ public class DescribeDnsGtmInstanceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether SMS notification is configured. Valid values:</p>
-             * <ul>
-             * <li>true: SMS notification is configured.</li>
-             * <li>false: SMS notification is not configured. null: SMS notification is not configured.</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>true</p>
+             * SmsNotice.
              */
             public Builder smsNotice(Boolean smsNotice) {
                 this.smsNotice = smsNotice;
@@ -708,7 +683,7 @@ public class DescribeDnsGtmInstanceResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The alert notification method.</p>
+             * AlertConfig.
              */
             public Builder alertConfig(ConfigAlertConfig alertConfig) {
                 this.alertConfig = alertConfig;
@@ -716,10 +691,10 @@ public class DescribeDnsGtmInstanceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the alert group.</p>
+             * <p>The alert group, formatted as a JSON array of strings.</p>
              * 
              * <strong>example:</strong>
-             * <p>alertgroup1</p>
+             * <p>[&quot;test1&quot;,&quot;test2&quot;]</p>
              */
             public Builder alertGroup(String alertGroup) {
                 this.alertGroup = alertGroup;
@@ -727,13 +702,13 @@ public class DescribeDnsGtmInstanceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the CNAME domain name that is used to access the instance. Valid value:</p>
+             * <p>The CNAME access domain name type. Valid values:</p>
              * <ul>
-             * <li>PUBLIC: The CNAME domain name is used to access the instance over the Internet.</li>
+             * <li>PUBLIC: Internet.</li>
              * </ul>
              * 
              * <strong>example:</strong>
-             * <p>public</p>
+             * <p>PUBLIC</p>
              */
             public Builder cnameType(String cnameType) {
                 this.cnameType = cnameType;
@@ -744,7 +719,7 @@ public class DescribeDnsGtmInstanceResponseBody extends TeaModel {
              * <p>The name of the instance.</p>
              * 
              * <strong>example:</strong>
-             * <p>instancetest1</p>
+             * <p>test</p>
              */
             public Builder instanceName(String instanceName) {
                 this.instanceName = instanceName;
@@ -752,10 +727,10 @@ public class DescribeDnsGtmInstanceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The domain name that is used to access the instance over the Internet.</p>
+             * <p>The Internet access domain name.</p>
              * 
              * <strong>example:</strong>
-             * <p>test.rr.gtm-003.com</p>
+             * <p>gtm-cn-wwo3a3hbz**.example.com</p>
              */
             public Builder pubicZoneName(String pubicZoneName) {
                 this.pubicZoneName = pubicZoneName;
@@ -763,14 +738,14 @@ public class DescribeDnsGtmInstanceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether a custom CNAME domain name or a CNAME domain name assigned by the system is used to access the instance over the Internet. Valid values:</p>
+             * <p>The Internet CNAME access method. Valid values:</p>
              * <ul>
-             * <li>CUSTOM: A custom CNAME domain name is used.</li>
-             * <li>SYSTEM_ASSIGN: A CNAME domain name assigned by the system is used.</li>
+             * <li>CUSTOM: Custom.</li>
+             * <li>SYSTEM_ASSIGN: System-assigned. This feature is disabled.</li>
              * </ul>
              * 
              * <strong>example:</strong>
-             * <p>custom</p>
+             * <p>CUSTOM</p>
              */
             public Builder publicCnameMode(String publicCnameMode) {
                 this.publicCnameMode = publicCnameMode;
@@ -778,7 +753,7 @@ public class DescribeDnsGtmInstanceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The hostname corresponding to the CNAME domain name that is used to access the instance over the Internet.</p>
+             * <p>The Internet access hostname.</p>
              * 
              * <strong>example:</strong>
              * <p>test.rr</p>
@@ -789,7 +764,7 @@ public class DescribeDnsGtmInstanceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The service domain name that is used over the Internet.</p>
+             * <p>The Internet business domain name.</p>
              * 
              * <strong>example:</strong>
              * <p>example.com</p>
@@ -800,10 +775,10 @@ public class DescribeDnsGtmInstanceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the access policy. Valid values:</p>
+             * <p>The access policy mode. Valid values:</p>
              * <ul>
-             * <li>LATENCY: Latency-based</li>
-             * <li>GEO: Geographical location-based</li>
+             * <li>LATENCY: Latency-based.</li>
+             * <li>GEO: Geolocation-based.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -815,10 +790,10 @@ public class DescribeDnsGtmInstanceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The global time to live (TTL).</p>
+             * <p>The global time-to-live (TTL).</p>
              * 
              * <strong>example:</strong>
-             * <p>1</p>
+             * <p>60</p>
              */
             public Builder ttl(Integer ttl) {
                 this.ttl = ttl;
@@ -911,7 +886,10 @@ public class DescribeDnsGtmInstanceResponseBody extends TeaModel {
             } 
 
             /**
-             * DingtalkUsedCount.
+             * <p>The total number of DingTalk messages sent.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>123</p>
              */
             public Builder dingtalkUsedCount(Integer dingtalkUsedCount) {
                 this.dingtalkUsedCount = dingtalkUsedCount;
@@ -919,7 +897,7 @@ public class DescribeDnsGtmInstanceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The total number of emails that were sent.</p>
+             * <p>The total number of emails sent.</p>
              * 
              * <strong>example:</strong>
              * <p>123</p>
@@ -930,7 +908,7 @@ public class DescribeDnsGtmInstanceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The total number of short messages that were sent.</p>
+             * <p>The total number of SMS messages sent.</p>
              * 
              * <strong>example:</strong>
              * <p>123</p>
@@ -941,7 +919,7 @@ public class DescribeDnsGtmInstanceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of detection tasks that were created.</p>
+             * <p>The number of health check tasks created.</p>
              * 
              * <strong>example:</strong>
              * <p>123</p>

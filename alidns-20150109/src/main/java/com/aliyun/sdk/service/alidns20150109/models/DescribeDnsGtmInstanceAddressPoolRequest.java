@@ -74,11 +74,12 @@ public class DescribeDnsGtmInstanceAddressPoolRequest extends Request {
         } 
 
         /**
-         * <p>The ID of the address pool.</p>
+         * <p>The address pool ID. &lt;props=&quot;china&quot;&gt;You can call the <a href="https://www.alibabacloud.com/help/en/dns/api-alidns-2015-01-09-describednsgtminstanceaddresspools">DescribeDnsGtmInstanceAddressPools </a> operation to obtain the ID.
+         * &lt;props=&quot;intl&quot;&gt;You can call the <a href="https://www.alibabacloud.com/help/zh/dns/api-alidns-2015-01-09-describednsgtminstanceaddresspools?spm=a2c63.p38356.help-menu-search-29697.d_0">DescribeDnsGtmInstanceAddressPools </a> operation to obtain the ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>testpool1</p>
+         * <p>test*****</p>
          */
         public Builder addrPoolId(String addrPoolId) {
             this.putQueryParameter("AddrPoolId", addrPoolId);
@@ -87,7 +88,7 @@ public class DescribeDnsGtmInstanceAddressPoolRequest extends Request {
         }
 
         /**
-         * <p>The language of the values of specific response parameters. Default value: en. Valid values: en, zh, and ja.</p>
+         * <p>The language of specific response parameters. Valid values: en, zh, and ja. Default value: en.</p>
          * 
          * <strong>example:</strong>
          * <p>en</p>

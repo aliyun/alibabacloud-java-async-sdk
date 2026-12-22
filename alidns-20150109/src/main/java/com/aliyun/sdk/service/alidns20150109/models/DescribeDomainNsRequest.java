@@ -74,7 +74,8 @@ public class DescribeDomainNsRequest extends Request {
         } 
 
         /**
-         * <p>The domain name. You can call the <a href="https://www.alibabacloud.com/help/zh/dns/api-alidns-2015-01-09-describedomains?spm=a2c63.p38356.help-menu-search-29697.d_0">DescribeDomains</a> operation to obtain the domain name.</p>
+         * <p>The domain name.&lt;props=&quot;china&quot;&gt; You can call the <a href="https://help.aliyun.com/document_detail/29751.html">DescribeDomains</a> operation to obtain this value.
+         * &lt;props=&quot;intl&quot;&gt;You can call the <a href="https://www.alibabacloud.com/help/en/dns/latest/api-alidns-2015-01-09-describedomains">DescribeDomains</a> operation to obtain this value.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -87,10 +88,11 @@ public class DescribeDomainNsRequest extends Request {
         }
 
         /**
-         * <p>The language of the content in the request and response.</p>
+         * <p>The language of the request and response.</p>
          * <p>Valid values:</p>
-         * <p>zh: Chinese<br>en: English</p>
-         * <p>Default value: <strong>zh</strong></p>
+         * <p>zh: Chinese<br>
+         * en: English<br></p>
+         * <p>Default value: <strong>zh</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>en</p>

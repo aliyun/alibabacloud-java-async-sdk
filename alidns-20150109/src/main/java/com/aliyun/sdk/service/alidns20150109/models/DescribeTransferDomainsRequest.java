@@ -145,10 +145,10 @@ public class DescribeTransferDomainsRequest extends Request {
         } 
 
         /**
-         * <p>Specifies the domain name for which you want to view the transfer record.</p>
+         * <p>The domain name. Specify a domain name to query its transfer records.</p>
          * 
          * <strong>example:</strong>
-         * <p>alidns.com</p>
+         * <p>example.top</p>
          */
         public Builder domainName(String domainName) {
             this.putQueryParameter("DomainName", domainName);
@@ -157,10 +157,10 @@ public class DescribeTransferDomainsRequest extends Request {
         }
 
         /**
-         * <p>The user ID from which the domain name was transferred to the current account.</p>
+         * <p>The ID of the source account. Specify this parameter to view the list of domain names transferred from the specified account to the current account.</p>
          * 
          * <strong>example:</strong>
-         * <p>123456</p>
+         * <p>1*******</p>
          */
         public Builder fromUserId(Long fromUserId) {
             this.putQueryParameter("FromUserId", fromUserId);
@@ -169,7 +169,12 @@ public class DescribeTransferDomainsRequest extends Request {
         }
 
         /**
-         * <p>The language.</p>
+         * <p>The language of the request and response. Valid values:</p>
+         * <ul>
+         * <li>zh: Chinese.</li>
+         * <li>en: English.
+         * Default value: zh.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>en</p>
@@ -181,7 +186,7 @@ public class DescribeTransferDomainsRequest extends Request {
         }
 
         /**
-         * <p>The page number. Pages start from page 1. Default value: 1.</p>
+         * <p>The number of the current page. Pages start from 1. Default value: 1.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -193,7 +198,7 @@ public class DescribeTransferDomainsRequest extends Request {
         }
 
         /**
-         * <p>The number of entries per page. Valid values: 1 to 100. Default value: 20.</p>
+         * <p>The Settings for the number of entries per page during paging in a paged query. Maximum value: 100. Default value: 20.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -205,10 +210,10 @@ public class DescribeTransferDomainsRequest extends Request {
         }
 
         /**
-         * <p>The user ID to which the domain name was transferred from the current account.</p>
+         * <p>The ID of the destination account. Specify this parameter to view the list of domain names transferred from the current account to the specified account.</p>
          * 
          * <strong>example:</strong>
-         * <p>123456</p>
+         * <p>1*******</p>
          */
         public Builder targetUserId(Long targetUserId) {
             this.putQueryParameter("TargetUserId", targetUserId);
@@ -219,8 +224,8 @@ public class DescribeTransferDomainsRequest extends Request {
         /**
          * <p>The transfer type. Valid values:</p>
          * <ul>
-         * <li>IN: The domain name was transferred to the current account.</li>
-         * <li>OUT: The domain name was transferred from the current account.</li>
+         * <li>IN: domain names transferred to the current account.</li>
+         * <li>OUT: domain names transferred from the current account.</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 

@@ -171,7 +171,10 @@ public class DescribePdnsThreatLogsRequest extends Request {
         } 
 
         /**
-         * EndDate.
+         * <p>The end date of the query. Format: YYYY-MM-DD.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2024-07-01</p>
          */
         public Builder endDate(String endDate) {
             this.putQueryParameter("EndDate", endDate);
@@ -180,7 +183,10 @@ public class DescribePdnsThreatLogsRequest extends Request {
         }
 
         /**
-         * Keyword.
+         * <p>The keyword used to query threat log content.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>example.com</p>
          */
         public Builder keyword(String keyword) {
             this.putQueryParameter("Keyword", keyword);
@@ -189,7 +195,10 @@ public class DescribePdnsThreatLogsRequest extends Request {
         }
 
         /**
-         * Lang.
+         * <p>Specifies the language of the request and response. Valid values: zh for Chinese and en for English. Default value: zh.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>zh</p>
          */
         public Builder lang(String lang) {
             this.putQueryParameter("Lang", lang);
@@ -198,7 +207,10 @@ public class DescribePdnsThreatLogsRequest extends Request {
         }
 
         /**
-         * PageNumber.
+         * <p>The page number. Pages start from 1.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
          */
         public Builder pageNumber(Long pageNumber) {
             this.putQueryParameter("PageNumber", pageNumber);
@@ -207,7 +219,10 @@ public class DescribePdnsThreatLogsRequest extends Request {
         }
 
         /**
-         * PageSize.
+         * <p>The number of records to return per page in a paging query.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>20</p>
          */
         public Builder pageSize(Long pageSize) {
             this.putQueryParameter("PageSize", pageSize);
@@ -216,7 +231,10 @@ public class DescribePdnsThreatLogsRequest extends Request {
         }
 
         /**
-         * StartDate.
+         * <p>The start date of the query. Format: YYYY-MM-DD.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2024-06-14</p>
          */
         public Builder startDate(String startDate) {
             this.putQueryParameter("StartDate", startDate);
@@ -225,7 +243,10 @@ public class DescribePdnsThreatLogsRequest extends Request {
         }
 
         /**
-         * ThreatLevel.
+         * <p>Filters results by threat level.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>HIGH</p>
          */
         public Builder threatLevel(String threatLevel) {
             this.putQueryParameter("ThreatLevel", threatLevel);
@@ -234,7 +255,10 @@ public class DescribePdnsThreatLogsRequest extends Request {
         }
 
         /**
-         * ThreatSourceIp.
+         * <p>Filters results by the source IP address of the threat request.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>192.168.1.1</p>
          */
         public Builder threatSourceIp(String threatSourceIp) {
             this.putQueryParameter("ThreatSourceIp", threatSourceIp);
@@ -243,7 +267,10 @@ public class DescribePdnsThreatLogsRequest extends Request {
         }
 
         /**
-         * ThreatType.
+         * <p>Filters results by threat type.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>MALWARE</p>
          */
         public Builder threatType(String threatType) {
             this.putQueryParameter("ThreatType", threatType);

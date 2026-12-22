@@ -164,11 +164,12 @@ public class AddDnsGtmMonitorRequest extends Request {
         } 
 
         /**
-         * <p>The ID of the address pool.</p>
+         * <p>The ID of the address pool. &lt;props=&quot;china&quot;&gt;You can obtain the ID by calling the <a href="https://www.alibabacloud.com/help/en/dns/api-alidns-2015-01-09-describednsgtminstanceaddresspools">DescribeDnsGtmInstanceAddressPools</a> operation.
+         * &lt;props=&quot;intl&quot;&gt;You can obtain the ID by calling the <a href="https://www.alibabacloud.com/help/zh/dns/api-alidns-2015-01-09-describednsgtminstanceaddresspools?spm=a2c63.p38356.help-menu-search-29697.d_0">DescribeDnsGtmInstanceAddressPools</a> operation.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>pool1</p>
+         * <p>po**</p>
          */
         public Builder addrPoolId(String addrPoolId) {
             this.putQueryParameter("AddrPoolId", addrPoolId);
@@ -177,7 +178,7 @@ public class AddDnsGtmMonitorRequest extends Request {
         }
 
         /**
-         * <p>The maximum number of consecutive exceptions detected. If the number of consecutive exceptions detected reaches the maximum number, the application service is deemed abnormal.</p>
+         * <p>The number of consecutive health checks.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -203,7 +204,7 @@ public class AddDnsGtmMonitorRequest extends Request {
         }
 
         /**
-         * <p>The monitored nodes.</p>
+         * <p>The list of monitoring city nodes.</p>
          * <p>This parameter is required.</p>
          */
         public Builder ispCityNode(java.util.List<IspCityNode> ispCityNode) {
@@ -213,7 +214,7 @@ public class AddDnsGtmMonitorRequest extends Request {
         }
 
         /**
-         * <p>The language of the values of specific response parameters. Default value: en. Valid values: en, zh, and ja.</p>
+         * <p>The language of specific response parameters. Default value: en. Valid values: en, zh, and ja.</p>
          * 
          * <strong>example:</strong>
          * <p>en</p>
@@ -225,58 +226,44 @@ public class AddDnsGtmMonitorRequest extends Request {
         }
 
         /**
-         * <p>The extended information. The required parameters vary based on the value of ProtocolType.</p>
+         * <p>The extension information, including the parameters required for health checks of different protocols:</p>
          * <ul>
-         * <li><p>HTTP or HTTPS</p>
+         * <li><p>HTTP(S):</p>
          * <ul>
-         * <li><p>port: the port that you want to check</p>
-         * </li>
-         * <li><p>host: the host settings</p>
-         * </li>
-         * <li><p>path: the URL path</p>
-         * </li>
-         * <li><p>code: the response code. The health check result is deemed abnormal if the returned value is greater than the specified value.</p>
-         * </li>
-         * <li><p>failureRate: the failure rate</p>
-         * </li>
-         * <li><p>sni: specifies whether to enable server name indication (SNI). This parameter is available only when ProtocolType is set to HTTPS. Valid values:</p>
-         * <ul>
-         * <li>true: enables SNI.</li>
-         * <li>false: disables SNI.</li>
+         * <li>port: the Health Check Port.</li>
+         * <li>host: the host Settings.</li>
+         * <li>path: the URL path.</li>
+         * <li>code: If the return code is greater than a certain value, the health check is considered failed.</li>
+         * <li>failureRate: the failure rate.</li>
+         * <li>sni: specifies whether to enable Server Name Indication (SNI). This parameter is valid only when the protocol is HTTPS. Valid values:<ul>
+         * <li>true: enabled.</li>
+         * <li>false: disabled.</li>
          * </ul>
          * </li>
-         * <li><p>nodeType: the type of the node for monitoring when Type is set to DOMAIN. Valid values:</p>
-         * <ul>
+         * <li>nodeType: the type of the health check monitoring node when the IPAM pool type is DOMAIN. Valid values:<ul>
          * <li>IPV4</li>
          * <li>IPV6</li>
          * </ul>
          * </li>
          * </ul>
          * </li>
-         * <li><p>PING</p>
+         * <li><p>PING:</p>
          * <ul>
-         * <li><p>failureRate: the failure rate</p>
-         * </li>
-         * <li><p>packetNum: the number of ping packets</p>
-         * </li>
-         * <li><p>packetLossRate: the loss rate of ping packets</p>
-         * </li>
-         * <li><p>nodeType: the type of the node for monitoring when Type is set to DOMAIN. Valid values:</p>
-         * <ul>
+         * <li>failureRate: the failure rate.</li>
+         * <li>packetNum: the number of ping packets.</li>
+         * <li>packetLossRate: the ping packet loss rate.</li>
+         * <li>nodeType: the type of the health check monitoring node when the IPAM pool type is DOMAIN. Valid values:<ul>
          * <li>IPV4</li>
          * <li>IPV6</li>
          * </ul>
          * </li>
          * </ul>
          * </li>
-         * <li><p>TCP</p>
+         * <li><p>TCP:</p>
          * <ul>
-         * <li><p>port: the port that you want to check</p>
-         * </li>
-         * <li><p>failureRate: the failure rate</p>
-         * </li>
-         * <li><p>nodeType: the type of the node for monitoring when Type is set to DOMAIN. Valid values:</p>
-         * <ul>
+         * <li>port: the Health Check Port.</li>
+         * <li>failureRate: the failure rate.</li>
+         * <li>nodeType: the type of the health check monitoring node when the IPAM pool type is DOMAIN. Valid values:<ul>
          * <li>IPV4</li>
          * <li>IPV6</li>
          * </ul>
@@ -284,10 +271,13 @@ public class AddDnsGtmMonitorRequest extends Request {
          * </ul>
          * </li>
          * </ul>
+         * <blockquote>
+         * <p>This field must be specified as a JSON character string.</p>
+         * </blockquote>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>{&quot;code&quot;:200,&quot;path&quot;:&quot;\index.htm&quot;,&quot;host&quot;:&quot;aliyun.com&quot;}</p>
+         * <p>{&quot;failureRate&quot;:50,&quot;port&quot;:80}</p>
          */
         public Builder monitorExtendInfo(String monitorExtendInfo) {
             this.putQueryParameter("MonitorExtendInfo", monitorExtendInfo);
@@ -296,7 +286,7 @@ public class AddDnsGtmMonitorRequest extends Request {
         }
 
         /**
-         * <p>The health check protocol. Valid values:</p>
+         * <p>The protocol used for the health check. Valid values:</p>
          * <ul>
          * <li>HTTP</li>
          * <li>HTTPS</li>
@@ -306,7 +296,7 @@ public class AddDnsGtmMonitorRequest extends Request {
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>http</p>
+         * <p>TCP</p>
          */
         public Builder protocolType(String protocolType) {
             this.putQueryParameter("ProtocolType", protocolType);
@@ -319,7 +309,7 @@ public class AddDnsGtmMonitorRequest extends Request {
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>30000</p>
+         * <p>3000</p>
          */
         public Builder timeout(Integer timeout) {
             this.putQueryParameter("Timeout", timeout);
@@ -387,7 +377,7 @@ public class AddDnsGtmMonitorRequest extends Request {
             } 
 
             /**
-             * <p>The code of the city where the monitored node is deployed.</p>
+             * <p>The city code of the monitoring node.</p>
              * 
              * <strong>example:</strong>
              * <p>123</p>
@@ -398,7 +388,7 @@ public class AddDnsGtmMonitorRequest extends Request {
             }
 
             /**
-             * <p>The code of the Internet service provider (ISP) to which the monitored node belongs.</p>
+             * <p>The ISP code of the monitoring node.</p>
              * 
              * <strong>example:</strong>
              * <p>123</p>

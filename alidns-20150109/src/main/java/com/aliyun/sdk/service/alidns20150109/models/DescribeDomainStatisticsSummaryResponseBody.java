@@ -130,7 +130,7 @@ public class DescribeDomainStatisticsSummaryResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The number of entries returned per page.</p>
+         * <p>The number of entries returned on each page.</p>
          * 
          * <strong>example:</strong>
          * <p>5</p>
@@ -141,7 +141,7 @@ public class DescribeDomainStatisticsSummaryResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the request.</p>
+         * <p>The unique request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>CC625C21-8832-4683-BF10-C3CFB1A4FA13</p>
@@ -152,7 +152,7 @@ public class DescribeDomainStatisticsSummaryResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The statistics on the Domain Name System (DNS) requests.</p>
+         * Statistics.
          */
         public Builder statistics(Statistics statistics) {
             this.statistics = statistics;
@@ -160,7 +160,7 @@ public class DescribeDomainStatisticsSummaryResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of data records.</p>
+         * <p>The total number of entries.</p>
          * 
          * <strong>example:</strong>
          * <p>68</p>
@@ -171,7 +171,7 @@ public class DescribeDomainStatisticsSummaryResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of returned pages.</p>
+         * <p>The total number of pages.</p>
          * 
          * <strong>example:</strong>
          * <p>14</p>
@@ -266,10 +266,7 @@ public class DescribeDomainStatisticsSummaryResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The number of DNS requests.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>35509014</p>
+             * Count.
              */
             public Builder count(Long count) {
                 this.count = count;
@@ -277,10 +274,7 @@ public class DescribeDomainStatisticsSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The domain name.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>ali-gslb.com</p>
+             * DomainName.
              */
             public Builder domainName(String domainName) {
                 this.domainName = domainName;
@@ -288,12 +282,7 @@ public class DescribeDomainStatisticsSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the domain name. The parameter value is not case-sensitive. Valid values:</p>
-             * <p>PUBLIC (default): hosted public domain name</p>
-             * <p>CACHE: cache-accelerated domain name</p>
-             * 
-             * <strong>example:</strong>
-             * <p>PUBLIC</p>
+             * DomainType.
              */
             public Builder domainType(String domainType) {
                 this.domainType = domainType;
@@ -301,14 +290,7 @@ public class DescribeDomainStatisticsSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the DNS traffic analysis feature is enabled for the domain name. Valid values:</p>
-             * <ul>
-             * <li>OPEN</li>
-             * <li>CLOSE</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>OPEN</p>
+             * resolveAnalysisStatus.
              */
             public Builder resolveAnalysisStatus(String resolveAnalysisStatus) {
                 this.resolveAnalysisStatus = resolveAnalysisStatus;

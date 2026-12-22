@@ -87,7 +87,10 @@ public class DescribePdnsAppKeyRequest extends Request {
         } 
 
         /**
-         * AppKeyId.
+         * <p>The identifier of the Public DNS AppKey to query or manage.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>123456_789012</p>
          */
         public Builder appKeyId(String appKeyId) {
             this.putQueryParameter("AppKeyId", appKeyId);
@@ -96,7 +99,10 @@ public class DescribePdnsAppKeyRequest extends Request {
         }
 
         /**
-         * AuthCode.
+         * <p>The verification code used to query the AppKey secret details.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>123456</p>
          */
         public Builder authCode(String authCode) {
             this.putQueryParameter("AuthCode", authCode);
@@ -105,7 +111,10 @@ public class DescribePdnsAppKeyRequest extends Request {
         }
 
         /**
-         * Lang.
+         * <p>Specifies the language for the request and response. Valid values: zh for Chinese, en for English. Default value: zh.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>zh</p>
          */
         public Builder lang(String lang) {
             this.putQueryParameter("Lang", lang);

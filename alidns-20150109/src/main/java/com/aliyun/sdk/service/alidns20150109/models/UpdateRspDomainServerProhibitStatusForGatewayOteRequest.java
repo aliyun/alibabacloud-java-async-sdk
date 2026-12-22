@@ -103,7 +103,7 @@ public class UpdateRspDomainServerProhibitStatusForGatewayOteRequest extends Req
         } 
 
         /**
-         * AddStatusList.
+         * <p>The list of domain statuses to add.</p>
          */
         public Builder addStatusList(java.util.List<AddStatusList> addStatusList) {
             this.putQueryParameter("AddStatusList", addStatusList);
@@ -112,6 +112,7 @@ public class UpdateRspDomainServerProhibitStatusForGatewayOteRequest extends Req
         }
 
         /**
+         * <p>The idempotency parameter.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -124,7 +125,7 @@ public class UpdateRspDomainServerProhibitStatusForGatewayOteRequest extends Req
         }
 
         /**
-         * DeleteStatusList.
+         * <p>The list of domain statuses to delete.</p>
          */
         public Builder deleteStatusList(java.util.List<DeleteStatusList> deleteStatusList) {
             this.putQueryParameter("DeleteStatusList", deleteStatusList);
@@ -133,6 +134,7 @@ public class UpdateRspDomainServerProhibitStatusForGatewayOteRequest extends Req
         }
 
         /**
+         * <p>The domain name.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -204,7 +206,10 @@ public class UpdateRspDomainServerProhibitStatusForGatewayOteRequest extends Req
             } 
 
             /**
-             * Status.
+             * <p>The domain status.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>serverDeleteProhibited</p>
              */
             public Builder status(String status) {
                 this.status = status;
@@ -212,7 +217,10 @@ public class UpdateRspDomainServerProhibitStatusForGatewayOteRequest extends Req
             }
 
             /**
-             * StatusMsg.
+             * <p>The status description.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Real-name verification failed, add the serverUpdateProhibited status</p>
              */
             public Builder statusMsg(String statusMsg) {
                 this.statusMsg = statusMsg;
@@ -279,7 +287,10 @@ public class UpdateRspDomainServerProhibitStatusForGatewayOteRequest extends Req
             } 
 
             /**
-             * Status.
+             * <p>The domain status.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>serverDeleteProhibited</p>
              */
             public Builder status(String status) {
                 this.status = status;
@@ -287,7 +298,10 @@ public class UpdateRspDomainServerProhibitStatusForGatewayOteRequest extends Req
             }
 
             /**
-             * StatusMsg.
+             * <p>The status description.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Real-name verification passed, delete the serverUpdateProhibited status</p>
              */
             public Builder statusMsg(String statusMsg) {
                 this.statusMsg = statusMsg;

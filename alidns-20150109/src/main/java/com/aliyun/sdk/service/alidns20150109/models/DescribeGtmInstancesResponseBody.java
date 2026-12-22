@@ -119,7 +119,7 @@ public class DescribeGtmInstancesResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The list of queried instances.</p>
+         * GtmInstances.
          */
         public Builder gtmInstances(GtmInstances gtmInstances) {
             this.gtmInstances = gtmInstances;
@@ -127,7 +127,7 @@ public class DescribeGtmInstancesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The returned page number.</p>
+         * <p>The current page number. Pages start from 1. Default value: 1.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -138,7 +138,7 @@ public class DescribeGtmInstancesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The number of entries returned per page.</p>
+         * <p>The paging settings for the number of entries to return on each page in a paged query. Maximum value: <strong>100</strong>. Default value: <strong>20</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -149,7 +149,7 @@ public class DescribeGtmInstancesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the request.</p>
+         * <p>The unique request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>193B0163-7F93-42DF-AB05-ACEEB7D22707</p>
@@ -160,7 +160,7 @@ public class DescribeGtmInstancesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of entries returned.</p>
+         * <p>The total number of entries.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -171,7 +171,7 @@ public class DescribeGtmInstancesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of pages returned.</p>
+         * <p>The total number of pages.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -422,10 +422,7 @@ public class DescribeGtmInstancesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The number of access policies.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>5</p>
+             * AccessStrategyNum.
              */
             public Builder accessStrategyNum(Integer accessStrategyNum) {
                 this.accessStrategyNum = accessStrategyNum;
@@ -433,10 +430,7 @@ public class DescribeGtmInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of address pools.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>5</p>
+             * AddressPoolNum.
              */
             public Builder addressPoolNum(Integer addressPoolNum) {
                 this.addressPoolNum = addressPoolNum;
@@ -444,10 +438,7 @@ public class DescribeGtmInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the alert group.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>[\&quot;R&amp;D group\&quot;]</p>
+             * AlertGroup.
              */
             public Builder alertGroup(String alertGroup) {
                 this.alertGroup = alertGroup;
@@ -455,10 +446,7 @@ public class DescribeGtmInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The CNAME domain name that is used to access the instance.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>instance1.14.com</p>
+             * Cname.
              */
             public Builder cname(String cname) {
                 this.cname = cname;
@@ -466,14 +454,7 @@ public class DescribeGtmInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The CNAME domain name used to access the instance. Valid values:</p>
-             * <ul>
-             * <li><strong>SYSTEM_ASSIGN</strong>: A CNAME domain name assigned by the system is used.</li>
-             * <li><strong>CUSTOM</strong>: A custom CNAME domain name is used.</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>SYSTEM_ASSIGN</p>
+             * CnameMode.
              */
             public Builder cnameMode(String cnameMode) {
                 this.cnameMode = cnameMode;
@@ -481,10 +462,7 @@ public class DescribeGtmInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the instance was created.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>2018-06-06T11:34Z</p>
+             * CreateTime.
              */
             public Builder createTime(String createTime) {
                 this.createTime = createTime;
@@ -492,10 +470,7 @@ public class DescribeGtmInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The UNIX timestamp that indicates when the instance was created.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>1528284856000</p>
+             * CreateTimestamp.
              */
             public Builder createTimestamp(Long createTimestamp) {
                 this.createTimestamp = createTimestamp;
@@ -503,10 +478,7 @@ public class DescribeGtmInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the instance expires.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>2018-06-06T11:34Z</p>
+             * ExpireTime.
              */
             public Builder expireTime(String expireTime) {
                 this.expireTime = expireTime;
@@ -514,10 +486,7 @@ public class DescribeGtmInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The UNIX timestamp that indicates when the instance expires.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>1528284856000</p>
+             * ExpireTimestamp.
              */
             public Builder expireTimestamp(Long expireTimestamp) {
                 this.expireTimestamp = expireTimestamp;
@@ -525,10 +494,7 @@ public class DescribeGtmInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the instance.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>instance1</p>
+             * InstanceId.
              */
             public Builder instanceId(String instanceId) {
                 this.instanceId = instanceId;
@@ -536,10 +502,7 @@ public class DescribeGtmInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the instance.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>test</p>
+             * InstanceName.
              */
             public Builder instanceName(String instanceName) {
                 this.instanceName = instanceName;
@@ -547,14 +510,7 @@ public class DescribeGtmInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The load balancing policy that is used. Valid values:</p>
-             * <ul>
-             * <li><strong>ALL_RR</strong>: Load balancing</li>
-             * <li><strong>RATIO</strong>: Weighted round-robin</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>RATIO</p>
+             * LbaStrategy.
              */
             public Builder lbaStrategy(String lbaStrategy) {
                 this.lbaStrategy = lbaStrategy;
@@ -562,10 +518,7 @@ public class DescribeGtmInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the resource group to which the instance belongs.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>rg-acfm2q2jqpjh***</p>
+             * ResourceGroupId.
              */
             public Builder resourceGroupId(String resourceGroupId) {
                 this.resourceGroupId = resourceGroupId;
@@ -573,10 +526,7 @@ public class DescribeGtmInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The global time to live (TTL).</p>
-             * 
-             * <strong>example:</strong>
-             * <p>60</p>
+             * Ttl.
              */
             public Builder ttl(Integer ttl) {
                 this.ttl = ttl;
@@ -584,10 +534,7 @@ public class DescribeGtmInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The domain name of the user.</p>
-             * 
-             * <strong>example:</strong>
-             * <p><a href="http://www.example.com">www.example.com</a></p>
+             * UserDomainName.
              */
             public Builder userDomainName(String userDomainName) {
                 this.userDomainName = userDomainName;
@@ -595,10 +542,7 @@ public class DescribeGtmInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The version code of the instance.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>biaozhun</p>
+             * VersionCode.
              */
             public Builder versionCode(String versionCode) {
                 this.versionCode = versionCode;

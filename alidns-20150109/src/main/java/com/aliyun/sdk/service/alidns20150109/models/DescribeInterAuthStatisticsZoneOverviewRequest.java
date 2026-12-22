@@ -87,7 +87,10 @@ public class DescribeInterAuthStatisticsZoneOverviewRequest extends Request {
         } 
 
         /**
-         * OverviewPeriod.
+         * <p>The statistical period.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>DAY、WEEK、MONTH</p>
          */
         public Builder overviewPeriod(String overviewPeriod) {
             this.putQueryParameter("OverviewPeriod", overviewPeriod);
@@ -96,7 +99,10 @@ public class DescribeInterAuthStatisticsZoneOverviewRequest extends Request {
         }
 
         /**
-         * ServerRegion.
+         * <p>The service region.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>DescribeInterAuthStatisticsZoneOverview</p>
          */
         public Builder serverRegion(String serverRegion) {
             this.putQueryParameter("ServerRegion", serverRegion);
@@ -105,7 +111,10 @@ public class DescribeInterAuthStatisticsZoneOverviewRequest extends Request {
         }
 
         /**
-         * ZoneName.
+         * <p>The zone name.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>cheng.suow.cc</p>
          */
         public Builder zoneName(String zoneName) {
             this.putQueryParameter("ZoneName", zoneName);

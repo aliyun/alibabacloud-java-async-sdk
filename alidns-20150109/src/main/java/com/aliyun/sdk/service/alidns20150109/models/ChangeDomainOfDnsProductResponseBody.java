@@ -67,10 +67,10 @@ public class ChangeDomainOfDnsProductResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The domain name that is originally bound to the instance. If no value is returned for this parameter, the instance is bound to a domain name for the first time.</p>
+         * <p>The originally bound domain name. If this value is empty, it indicates the first binding.</p>
          * 
          * <strong>example:</strong>
-         * <p>originaldomain.com</p>
+         * <p><a href="http://www.example.com">www.example.com</a></p>
          */
         public Builder originalDomain(String originalDomain) {
             this.originalDomain = originalDomain;
@@ -78,7 +78,7 @@ public class ChangeDomainOfDnsProductResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID.</p>
+         * <p>The ID of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>536E9CAD-DB30-4647-AC87-AA5CC38C5382</p>

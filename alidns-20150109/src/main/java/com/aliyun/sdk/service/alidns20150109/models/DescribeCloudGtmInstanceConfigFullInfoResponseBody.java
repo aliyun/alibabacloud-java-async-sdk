@@ -366,12 +366,16 @@ public class DescribeCloudGtmInstanceConfigFullInfoResponseBody extends TeaModel
         } 
 
         /**
-         * <p>The policy for load balancing between address pools. Valid values:</p>
+         * <p>The load balancing policy among address pools. Valid values:</p>
          * <ul>
-         * <li>round_robin: All address pools are returned for DNS requests from any source. All address pools are sorted in round-robin mode each time they are returned.</li>
-         * <li>sequence: The address pool with the smallest sequence number is preferentially returned for DNS requests from any source. The sequence number indicates the priority for returning the address pool. A smaller sequence number indicates a higher priority. If the address pool with the smallest sequence number is unavailable, the address pool with the second smallest sequence number is returned.</li>
-         * <li>weight: You can set a different weight value for each address pool. This way, address pools are returned based on the weight values.</li>
-         * <li>source_nearest: GTM returns different addresses based on the sources of DNS requests. This way, users can access nearby addresses.</li>
+         * <li><p>round_robin: round-robin. For DNS queries from any source, all address pools are returned, and the address pools are rotated and sorted each time.</p>
+         * </li>
+         * <li><p>sequence: sequence. For DNS queries from any source, the address pool with the smaller sequence number is returned. The sequence number indicates the priority of the address pool. A smaller sequence number indicates a higher priority. If the address pool with the smaller sequence number is unavailable, the address pool with the next smaller sequence number is returned.</p>
+         * </li>
+         * <li><p>weight: weight. You can set different weight values for each address pool to return address pools based on the weight ratio for DNS queries.</p>
+         * </li>
+         * <li><p>source_nearest: nearest access. This is the intelligent DNS resolution feature. GTM can return different address pools based on the source of the DNS query to achieve nearest access for users.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -383,7 +387,7 @@ public class DescribeCloudGtmInstanceConfigFullInfoResponseBody extends TeaModel
         }
 
         /**
-         * <p>The address pools.</p>
+         * AddressPools.
          */
         public Builder addressPools(AddressPools addressPools) {
             this.addressPools = addressPools;
@@ -391,7 +395,7 @@ public class DescribeCloudGtmInstanceConfigFullInfoResponseBody extends TeaModel
         }
 
         /**
-         * <p>Alert notification configuration.</p>
+         * <p>The alert notification configuration.</p>
          * 
          * <strong>example:</strong>
          * <p>[{&quot;NoticeType&quot;:&quot;addr_alert&quot;,&quot;SmsNotice&quot;:true,&quot;EmailNotice&quot;:true,&quot;DingtalkNotice&quot;:true},{&quot;NoticeType&quot;:&quot;addr_resume&quot;,&quot;SmsNotice&quot;:true,&quot;EmailNotice&quot;:true,&quot;DingtalkNotice&quot;:true},{&quot;NoticeType&quot;:&quot;addr_pool_unavailable&quot;,&quot;SmsNotice&quot;:true,&quot;EmailNotice&quot;:true,&quot;DingtalkNotice&quot;:true},{&quot;NoticeType&quot;:&quot;addr_pool_available&quot;,&quot;SmsNotice&quot;:true,&quot;EmailNotice&quot;:true,&quot;DingtalkNotice&quot;:true}]&quot;</p>
@@ -402,10 +406,10 @@ public class DescribeCloudGtmInstanceConfigFullInfoResponseBody extends TeaModel
         }
 
         /**
-         * <p>Alert notification group.</p>
+         * <p>The alert notification group.</p>
          * 
          * <strong>example:</strong>
-         * <p>[&quot;Default Contact Group&quot;]</p>
+         * <p>[&quot;Alibaba Cloud account alert contact&quot;]</p>
          */
         public Builder alertGroup(String alertGroup) {
             this.alertGroup = alertGroup;
@@ -413,10 +417,12 @@ public class DescribeCloudGtmInstanceConfigFullInfoResponseBody extends TeaModel
         }
 
         /**
-         * <p>The availability state of the access domain name. Valid values:</p>
+         * <p>The service availability status of the domain name instance. Valid values:</p>
          * <ul>
-         * <li>available: If the access domain name is <strong>enabled</strong> and the health state of the access domain name is <strong>Normal</strong>, the access domain name is deemed <strong>available</strong>.</li>
-         * <li>unavailable: If the access domain name is <strong>disabled</strong> or the health state of the access domain name is <strong>Abnormal</strong>, the access domain name is deemed <strong>unavailable</strong>.</li>
+         * <li><p>available: available. The domain name is <strong>enabled</strong> and its health status is <strong>normal</strong>. The service availability status of the access domain name is <strong>available</strong>.</p>
+         * </li>
+         * <li><p>unavailable: unavailable. The domain name is <strong>disabled</strong> or its health status is <strong>abnormal</strong>. The service availability status of the access domain name is <strong>unavailable</strong>.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -430,8 +436,10 @@ public class DescribeCloudGtmInstanceConfigFullInfoResponseBody extends TeaModel
         /**
          * <p>The commodity code. Valid values:</p>
          * <ul>
-         * <li>dns_gtm_public_cn: the commodity code on the China site (aliyun.com)</li>
-         * <li>dns_gtm_public_intl: the commodity code on the international site (alibabacloud.com)</li>
+         * <li><p>dns_gtm_public_cn: the commodity code for the China site.</p>
+         * </li>
+         * <li><p>dns_gtm_public_intl: the commodity code for the international site.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -443,10 +451,11 @@ public class DescribeCloudGtmInstanceConfigFullInfoResponseBody extends TeaModel
         }
 
         /**
-         * <p>The configuration ID of the access domain name. Two configuration IDs exist when the access domain name is bound to the same GTM instance but an A record and an AAAA record are configured for the access domain name. The configuration ID uniquely identifies a configuration.</p>
+         * <p>The ID of the domain name instance configuration.
+         * If the same access domain name and the same GTM instance are configured with both A and AAAA records, two domain name instance configurations are generated for the GTM instance. The ConfigId uniquely identifies a domain name instance configuration.</p>
          * 
          * <strong>example:</strong>
-         * <p>Config-000**11</p>
+         * <p>Config-000****</p>
          */
         public Builder configId(String configId) {
             this.configId = configId;
@@ -454,7 +463,7 @@ public class DescribeCloudGtmInstanceConfigFullInfoResponseBody extends TeaModel
         }
 
         /**
-         * <p>Instance creation time.</p>
+         * <p>The time when the instance was created. The time is displayed in UTC in the YYYY-MM-DDTHH:mmZ format.</p>
          * 
          * <strong>example:</strong>
          * <p>2024-03-15T01:46Z</p>
@@ -465,7 +474,7 @@ public class DescribeCloudGtmInstanceConfigFullInfoResponseBody extends TeaModel
         }
 
         /**
-         * <p>Instance creation time (timestamp).</p>
+         * <p>The timestamp of when the instance was created.</p>
          * 
          * <strong>example:</strong>
          * <p>1527690629357</p>
@@ -476,10 +485,12 @@ public class DescribeCloudGtmInstanceConfigFullInfoResponseBody extends TeaModel
         }
 
         /**
-         * <p>The enabling state of the access domain name. Valid values:</p>
+         * <p>The enablement status of the domain name instance. Valid values:</p>
          * <ul>
-         * <li>enable: The access domain name is enabled and the intelligent scheduling policy of the corresponding GTM instance takes effect.</li>
-         * <li>disable: The access domain name is disabled and the intelligent scheduling policy of the corresponding GTM instance does not take effect.</li>
+         * <li><p>enable: enabled. The intelligent scheduling policy of the GTM instance takes effect.</p>
+         * </li>
+         * <li><p>disable: disabled. The intelligent scheduling policy of the GTM instance is unavailable.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -491,11 +502,14 @@ public class DescribeCloudGtmInstanceConfigFullInfoResponseBody extends TeaModel
         }
 
         /**
-         * <p>The health state of the access domain name. Valid values:</p>
+         * <p>The health status of the domain name instance. Valid values:</p>
          * <ul>
-         * <li>ok: The health state of the access domain name is Normal and all address pools that are referenced by the access domain name are available.</li>
-         * <li>ok_alert: The health state of the access domain name is Warning and some of the address pools that are referenced by the access domain name are unavailable. In this case, the available address pools are normally used for DNS resolution, but the unavailable address pools cannot be used for DNS resolution.</li>
-         * <li>exceptional: The health state of the access domain name is Abnormal and all address pools that are referenced by the access domain name are unavailable. In this case, addresses in the non-empty address pool with the smallest sequence number are preferentially used for fallback resolution. This returns DNS results for clients as much as possible.</li>
+         * <li><p>ok: normal. All address pools referenced by the access domain name are available.</p>
+         * </li>
+         * <li><p>ok_alert: warning. Some address pools referenced by the access domain name are unavailable. In the warning state, available address pools are resolved normally, and unavailable address pools stop being resolved.</p>
+         * </li>
+         * <li><p>exceptional: abnormal. All address pools referenced by the access domain name are unavailable. In this case, addresses in the non-empty address pool with the smaller sequence number referenced by the instance are used for fallback resolution to help the client obtain the resolution result as much as possible.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -507,10 +521,10 @@ public class DescribeCloudGtmInstanceConfigFullInfoResponseBody extends TeaModel
         }
 
         /**
-         * <p>The ID of the GTM 3.0 instance.</p>
+         * <p>The instance ID of the Global Traffic Manager (GTM) 3.0.</p>
          * 
          * <strong>example:</strong>
-         * <p>gtm-cn-wwo3a3hbz**</p>
+         * <p>gtm-cn-wwo3a3h****</p>
          */
         public Builder instanceId(String instanceId) {
             this.instanceId = instanceId;
@@ -518,7 +532,7 @@ public class DescribeCloudGtmInstanceConfigFullInfoResponseBody extends TeaModel
         }
 
         /**
-         * <p>Schedule instance name.</p>
+         * <p>The name of the scheduling instance.</p>
          * 
          * <strong>example:</strong>
          * <p>test</p>
@@ -529,7 +543,7 @@ public class DescribeCloudGtmInstanceConfigFullInfoResponseBody extends TeaModel
         }
 
         /**
-         * <p>Remarks of the configuration of domain instance.</p>
+         * <p>The remark of the domain name instance configuration.</p>
          * 
          * <strong>example:</strong>
          * <p>test</p>
@@ -540,7 +554,7 @@ public class DescribeCloudGtmInstanceConfigFullInfoResponseBody extends TeaModel
         }
 
         /**
-         * <p>Unique request identification code.</p>
+         * <p>The unique request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>29D0F8F8-5499-4F6C-9FDC-1EE13BF55925</p>
@@ -551,7 +565,7 @@ public class DescribeCloudGtmInstanceConfigFullInfoResponseBody extends TeaModel
         }
 
         /**
-         * <p>The GTM access domain name. The value of this parameter is composed of the value of ScheduleHostname and the value of ScheduleZoneName.</p>
+         * <p>The GTM access domain name. The format is the host record of the access domain name (the value of the ScheduleHostname parameter) plus the primary domain or subdomain (the value of the ScheduleZoneName parameter).</p>
          * 
          * <strong>example:</strong>
          * <p><a href="http://www.example.com">www.example.com</a></p>
@@ -562,7 +576,7 @@ public class DescribeCloudGtmInstanceConfigFullInfoResponseBody extends TeaModel
         }
 
         /**
-         * <p>Host name of the domain accessed by GTM.</p>
+         * <p>The host record of the GTM access domain name.</p>
          * 
          * <strong>example:</strong>
          * <p>www</p>
@@ -573,11 +587,14 @@ public class DescribeCloudGtmInstanceConfigFullInfoResponseBody extends TeaModel
         }
 
         /**
-         * <p>DNS record types for the ScheduleDomainName:</p>
+         * <p>The DNS record type of the scheduling domain name. Valid values:</p>
          * <ul>
-         * <li>A: IPv4 address</li>
-         * <li>AAAA: IPv6 address</li>
-         * <li>CNAME: Domain name</li>
+         * <li><p>A: IPv4 address</p>
+         * </li>
+         * <li><p>AAAA: IPv6 address</p>
+         * </li>
+         * <li><p>CNAME: domain name</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -589,10 +606,12 @@ public class DescribeCloudGtmInstanceConfigFullInfoResponseBody extends TeaModel
         }
 
         /**
-         * <p>The allocation mode of the access domain name. Valid values:</p>
+         * <p>The allocation mode for the access domain name. Valid values:</p>
          * <ul>
-         * <li>custom: custom allocation. You must specify a custom hostname and associate the hostname with a zone or subzone within the account to which the GTM instance belongs to generate an access domain name.</li>
-         * <li>sys_assign: The system assigns an access domain name by default. This mode is no longer supported. Do not choose this mode.</li>
+         * <li><p>custom: custom access domain name. You can specify a custom host record and associate it with the primary domain or subdomain under the account to which the GTM instance belongs to generate the access domain name.</p>
+         * </li>
+         * <li><p>sys_assign: system-allocated access domain name. This feature is no longer supported. Do not select this mode.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -604,7 +623,7 @@ public class DescribeCloudGtmInstanceConfigFullInfoResponseBody extends TeaModel
         }
 
         /**
-         * <p>The zone (such as example.com) or subzone (such as a.example.com) associated with the GTM access domain name. In most cases, the zone or subzone is hosted in Authoritative DNS Resolution of the Alibaba Cloud DNS console within the account to which the GTM instance belongs.</p>
+         * <p>The primary domain (example.com) or subdomain (a.example.com) of the GTM access domain name. Generally, this is a domain name hosted in the authoritative resolution of the Alibaba Cloud DNS console under the account to which the GTM instance belongs.</p>
          * 
          * <strong>example:</strong>
          * <p>example.com</p>
@@ -615,10 +634,12 @@ public class DescribeCloudGtmInstanceConfigFullInfoResponseBody extends TeaModel
         }
 
         /**
-         * <p>The mode used if the address pool with the smallest sequence number is recovered. This parameter is required when AddressPoolLbStrategy is set to sequence. Valid values:</p>
+         * <p>The service mode when a preceding resource recovers from an exception and the load balancing policy among address pools is set to sequence. Valid values:</p>
          * <ul>
-         * <li>preemptive: The address pool with the smallest sequence number is preferentially used if this address pool is recovered.</li>
-         * <li>non_preemptive: The current address pool is still used even if the address pool with the smallest sequence number is recovered.</li>
+         * <li><p>preemptive: preemptive mode. When the preceding resource recovers, the address pool with the smaller sequence number is preferentially used.</p>
+         * </li>
+         * <li><p>non_preemptive: non-preemptive mode. When the preceding resource recovers, the current address pool is still used.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -630,7 +651,7 @@ public class DescribeCloudGtmInstanceConfigFullInfoResponseBody extends TeaModel
         }
 
         /**
-         * <p>Global TTL (in seconds), the TTL value for resolving the access domain to addresses in the address pool, which affects the caching time of DNS records in the ISP&quot;s LocalDNS. Custom TTL values are supported.</p>
+         * <p>The global time-to-live (TTL) in seconds. This is the TTL value for resolving the access domain name to the addresses in the address pool. It affects the cache duration of the DNS record in the local DNS of the ISP. Custom TTL values are supported.</p>
          * 
          * <strong>example:</strong>
          * <p>60</p>
@@ -641,7 +662,7 @@ public class DescribeCloudGtmInstanceConfigFullInfoResponseBody extends TeaModel
         }
 
         /**
-         * <p>Last modified time.</p>
+         * <p>The time when the instance was last updated. The time is displayed in UTC in the YYYY-MM-DDTHH:mmZ format.</p>
          * 
          * <strong>example:</strong>
          * <p>2024-03-15T01:46Z</p>
@@ -652,7 +673,7 @@ public class DescribeCloudGtmInstanceConfigFullInfoResponseBody extends TeaModel
         }
 
         /**
-         * <p>Last modified time (timestamp).</p>
+         * <p>The timestamp of when the instance was last updated.</p>
          * 
          * <strong>example:</strong>
          * <p>1527690629357</p>
@@ -663,10 +684,12 @@ public class DescribeCloudGtmInstanceConfigFullInfoResponseBody extends TeaModel
         }
 
         /**
-         * <p>Global Traffic Management version 3.0 instances:</p>
+         * <p>The edition of the GTM 3.0 instance. Valid values:</p>
          * <ul>
-         * <li>standard: Standard Edition</li>
-         * <li>ultimate: Ultimate Edition</li>
+         * <li><p>standard: Standard Edition</p>
+         * </li>
+         * <li><p>ultimate: Ultimate Edition</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -1024,10 +1047,7 @@ public class DescribeCloudGtmInstanceConfigFullInfoResponseBody extends TeaModel
             } 
 
             /**
-             * <p>IP address or domain name.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>223.5.XX.XX</p>
+             * Address.
              */
             public Builder address(String address) {
                 this.address = address;
@@ -1035,10 +1055,7 @@ public class DescribeCloudGtmInstanceConfigFullInfoResponseBody extends TeaModel
             }
 
             /**
-             * <p>The address ID. This ID uniquely identifies the address.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>addr-89564712295703**96</p>
+             * AddressId.
              */
             public Builder addressId(String addressId) {
                 this.addressId = addressId;
@@ -1046,10 +1063,7 @@ public class DescribeCloudGtmInstanceConfigFullInfoResponseBody extends TeaModel
             }
 
             /**
-             * <p>Address ownership information, not supported in the current version.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>The current version does not support returning this parameter.</p>
+             * AttributeInfo.
              */
             public Builder attributeInfo(String attributeInfo) {
                 this.attributeInfo = attributeInfo;
@@ -1057,14 +1071,7 @@ public class DescribeCloudGtmInstanceConfigFullInfoResponseBody extends TeaModel
             }
 
             /**
-             * <p>The failover mode that is used when address exceptions are identified. Valid values:</p>
-             * <ul>
-             * <li>auto: the automatic mode. The system determines whether to return an address based on the health check results. If the address fails health checks, the system does not return the address. If the address passes health checks, the system returns the address.</li>
-             * <li>manual: the manual mode. If an address is in the unavailable state, the address is not returned for DNS requests even if the address passes health checks. If an address is in the available state, the address is returned for DNS requests even if an alert is triggered when the address fails health checks.</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>auto</p>
+             * AvailableMode.
              */
             public Builder availableMode(String availableMode) {
                 this.availableMode = availableMode;
@@ -1072,10 +1079,12 @@ public class DescribeCloudGtmInstanceConfigFullInfoResponseBody extends TeaModel
             }
 
             /**
-             * <p>The availability state of the address. Valid values:</p>
+             * <p>The service availability status of the domain name instance. Valid values:</p>
              * <ul>
-             * <li>available</li>
-             * <li>unavailable</li>
+             * <li><p>available: available. The domain name is <strong>enabled</strong> and its health status is <strong>normal</strong>. The service availability status of the access domain name is <strong>available</strong>.</p>
+             * </li>
+             * <li><p>unavailable: unavailable. The domain name is <strong>disabled</strong> or its health status is <strong>abnormal</strong>. The service availability status of the access domain name is <strong>unavailable</strong>.</p>
+             * </li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1087,7 +1096,7 @@ public class DescribeCloudGtmInstanceConfigFullInfoResponseBody extends TeaModel
             }
 
             /**
-             * <p>Address creation time.</p>
+             * <p>The time when the instance was created. The time is displayed in UTC in the YYYY-MM-DDTHH:mmZ format.</p>
              * 
              * <strong>example:</strong>
              * <p>2024-03-15T01:46Z</p>
@@ -1098,7 +1107,7 @@ public class DescribeCloudGtmInstanceConfigFullInfoResponseBody extends TeaModel
             }
 
             /**
-             * <p>Address creation time (timestamp).</p>
+             * <p>The timestamp of when the instance was created.</p>
              * 
              * <strong>example:</strong>
              * <p>1527690629357</p>
@@ -1109,10 +1118,12 @@ public class DescribeCloudGtmInstanceConfigFullInfoResponseBody extends TeaModel
             }
 
             /**
-             * <p>The enabling state of the address. Valid values:</p>
+             * <p>The enablement status of the domain name instance. Valid values:</p>
              * <ul>
-             * <li>enable</li>
-             * <li>disable</li>
+             * <li><p>enable: enabled. The intelligent scheduling policy of the GTM instance takes effect.</p>
+             * </li>
+             * <li><p>disable: disabled. The intelligent scheduling policy of the GTM instance is unavailable.</p>
+             * </li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1124,17 +1135,7 @@ public class DescribeCloudGtmInstanceConfigFullInfoResponseBody extends TeaModel
             }
 
             /**
-             * <p>The condition for determining the health state of the address. Valid values:</p>
-             * <ul>
-             * <li>any_ok: The health check results of at least one health check template are normal.</li>
-             * <li>p30_ok: The health check results of at least 30% of health check templates are normal.</li>
-             * <li>p50_ok: The health check results of at least 50% of health check templates are normal.</li>
-             * <li>p70_ok: The health check results of at least 70% of health check templates are normal.</li>
-             * <li>all_ok: The health check results of all health check templates are normal.</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>any_ok</p>
+             * HealthJudgement.
              */
             public Builder healthJudgement(String healthJudgement) {
                 this.healthJudgement = healthJudgement;
@@ -1142,12 +1143,14 @@ public class DescribeCloudGtmInstanceConfigFullInfoResponseBody extends TeaModel
             }
 
             /**
-             * <p>The health check state of the address. Valid values:</p>
+             * <p>The health status of the domain name instance. Valid values:</p>
              * <ul>
-             * <li>ok: The address passes all health checks of the referenced health check templates.</li>
-             * <li>ok_alert: The address fails some health checks of the referenced health check templates but the address is deemed normal.</li>
-             * <li>ok_no_monitor: The address does not reference any health check template and is normal.</li>
-             * <li>exceptional: The address fails some or all health checks of the referenced health check templates and the address is deemed abnormal.</li>
+             * <li><p>ok: normal. All address pools referenced by the access domain name are available.</p>
+             * </li>
+             * <li><p>ok_alert: warning. Some address pools referenced by the access domain name are unavailable. In the warning state, available address pools are resolved normally, and unavailable address pools stop being resolved.</p>
+             * </li>
+             * <li><p>exceptional: abnormal. All address pools referenced by the access domain name are unavailable. In this case, addresses in the non-empty address pool with the smaller sequence number referenced by the instance are used for fallback resolution to help the client obtain the resolution result as much as possible.</p>
+             * </li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1159,14 +1162,7 @@ public class DescribeCloudGtmInstanceConfigFullInfoResponseBody extends TeaModel
             }
 
             /**
-             * <p>The availability state of the address when AvailableMode is set to manual. Valid values:</p>
-             * <ul>
-             * <li>available: The address is normal. In this state, the address is returned for DNS requests even if an alert is triggered when the address fails health checks.</li>
-             * <li>unavailable: The address is abnormal. In this state, the address is not returned for DNS requests even if the address passes health checks.</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>available</p>
+             * ManualAvailableStatus.
              */
             public Builder manualAvailableStatus(String manualAvailableStatus) {
                 this.manualAvailableStatus = manualAvailableStatus;
@@ -1174,10 +1170,7 @@ public class DescribeCloudGtmInstanceConfigFullInfoResponseBody extends TeaModel
             }
 
             /**
-             * <p>Address name.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>Address-1</p>
+             * Name.
              */
             public Builder name(String name) {
                 this.name = name;
@@ -1185,7 +1178,7 @@ public class DescribeCloudGtmInstanceConfigFullInfoResponseBody extends TeaModel
             }
 
             /**
-             * <p>The remark of the address.</p>
+             * <p>The remark of the domain name instance configuration.</p>
              * 
              * <strong>example:</strong>
              * <p>test</p>
@@ -1196,7 +1189,7 @@ public class DescribeCloudGtmInstanceConfigFullInfoResponseBody extends TeaModel
             }
 
             /**
-             * <p>Request source list.</p>
+             * RequestSource.
              */
             public Builder requestSource(RequestSource requestSource) {
                 this.requestSource = requestSource;
@@ -1204,14 +1197,7 @@ public class DescribeCloudGtmInstanceConfigFullInfoResponseBody extends TeaModel
             }
 
             /**
-             * <p>Indicates whether it is a sequential (non-preemptive) mode scheduling object, applicable to hybrid cloud management scenarios: </p>
-             * <ul>
-             * <li>true: yes</li>
-             * <li>false: no</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>false</p>
+             * SeqNonPreemptiveSchedule.
              */
             public Builder seqNonPreemptiveSchedule(Boolean seqNonPreemptiveSchedule) {
                 this.seqNonPreemptiveSchedule = seqNonPreemptiveSchedule;
@@ -1219,10 +1205,7 @@ public class DescribeCloudGtmInstanceConfigFullInfoResponseBody extends TeaModel
             }
 
             /**
-             * <p>Sequence number, indicating the priority of address return, where smaller numbers have higher priority.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>1</p>
+             * SerialNumber.
              */
             public Builder serialNumber(Integer serialNumber) {
                 this.serialNumber = serialNumber;
@@ -1230,15 +1213,7 @@ public class DescribeCloudGtmInstanceConfigFullInfoResponseBody extends TeaModel
             }
 
             /**
-             * <p>The type of the address. Valid values:</p>
-             * <ul>
-             * <li>IPV4: the IPv4 address</li>
-             * <li>IPv6: the IPv6 address</li>
-             * <li>domain: the domain name</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>IPv4</p>
+             * Type.
              */
             public Builder type(String type) {
                 this.type = type;
@@ -1246,7 +1221,7 @@ public class DescribeCloudGtmInstanceConfigFullInfoResponseBody extends TeaModel
             }
 
             /**
-             * <p>Last modified time of the address.</p>
+             * <p>The time when the instance was last updated. The time is displayed in UTC in the YYYY-MM-DDTHH:mmZ format.</p>
              * 
              * <strong>example:</strong>
              * <p>2024-03-15T01:46Z</p>
@@ -1257,7 +1232,7 @@ public class DescribeCloudGtmInstanceConfigFullInfoResponseBody extends TeaModel
             }
 
             /**
-             * <p>The last modification time of the address (timestamp).</p>
+             * <p>The timestamp of when the instance was last updated.</p>
              * 
              * <strong>example:</strong>
              * <p>1527690629357</p>
@@ -1268,10 +1243,7 @@ public class DescribeCloudGtmInstanceConfigFullInfoResponseBody extends TeaModel
             }
 
             /**
-             * <p>Weight value (an integer between 1 and 100, inclusive), allowing different weight values to be set for each address, enabling resolution queries to return addresses in proportion to their weights.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>1</p>
+             * WeightValue.
              */
             public Builder weightValue(Integer weightValue) {
                 this.weightValue = weightValue;
@@ -1325,10 +1297,7 @@ public class DescribeCloudGtmInstanceConfigFullInfoResponseBody extends TeaModel
             } 
 
             /**
-             * <p>IP address or domain name.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>223.5.XX.XX</p>
+             * Address.
              */
             public Builder address(java.util.List<Address> address) {
                 this.address = address;
@@ -1382,7 +1351,7 @@ public class DescribeCloudGtmInstanceConfigFullInfoResponseBody extends TeaModel
             } 
 
             /**
-             * <p>Request source list.</p>
+             * RequestSource.
              */
             public Builder requestSource(java.util.List<String> requestSource) {
                 this.requestSource = requestSource;
@@ -1657,16 +1626,7 @@ public class DescribeCloudGtmInstanceConfigFullInfoResponseBody extends TeaModel
             } 
 
             /**
-             * <p>Load balancing policy among addresses in the address pool:</p>
-             * <ul>
-             * <li>round_robin: Round-robin, for any source of DNS resolution requests, returns all addresses and rotates their order for each request.</li>
-             * <li>sequence: Sequential, for any source of DNS resolution requests, returns the address with the smaller sequence number (the sequence number indicates the priority of the address return, with smaller numbers having higher priority). If the address with the smaller sequence number is unavailable, the next address with a smaller sequence number is returned.</li>
-             * <li>weight: Weighted, supports setting different weight values for each address to realize returning addresses according to the weight ratio for resolution queries.</li>
-             * <li>source_nearest: Source-nearest, i.e., intelligent resolution function, where GTM can return different addresses based on the source of different DNS resolution requests, achieving the effect of users accessing nearby.</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>round_robin</p>
+             * AddressLbStrategy.
              */
             public Builder addressLbStrategy(String addressLbStrategy) {
                 this.addressLbStrategy = addressLbStrategy;
@@ -1674,10 +1634,7 @@ public class DescribeCloudGtmInstanceConfigFullInfoResponseBody extends TeaModel
             }
 
             /**
-             * <p>The ID of the address pool. This ID uniquely identifies the address pool.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>pool-89528023225442**16</p>
+             * AddressPoolId.
              */
             public Builder addressPoolId(String addressPoolId) {
                 this.addressPoolId = addressPoolId;
@@ -1685,10 +1642,7 @@ public class DescribeCloudGtmInstanceConfigFullInfoResponseBody extends TeaModel
             }
 
             /**
-             * <p>Address pool name.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>AddressPool-1</p>
+             * AddressPoolName.
              */
             public Builder addressPoolName(String addressPoolName) {
                 this.addressPoolName = addressPoolName;
@@ -1696,15 +1650,7 @@ public class DescribeCloudGtmInstanceConfigFullInfoResponseBody extends TeaModel
             }
 
             /**
-             * <p>Address pool type:</p>
-             * <ul>
-             * <li>IPv4</li>
-             * <li>IPv6</li>
-             * <li>domain</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>IPv4</p>
+             * AddressPoolType.
              */
             public Builder addressPoolType(String addressPoolType) {
                 this.addressPoolType = addressPoolType;
@@ -1712,7 +1658,7 @@ public class DescribeCloudGtmInstanceConfigFullInfoResponseBody extends TeaModel
             }
 
             /**
-             * <p>The addresses.</p>
+             * Addresses.
              */
             public Builder addresses(Addresses addresses) {
                 this.addresses = addresses;
@@ -1720,10 +1666,12 @@ public class DescribeCloudGtmInstanceConfigFullInfoResponseBody extends TeaModel
             }
 
             /**
-             * <p>The availability state of the address pool. Valid values:</p>
+             * <p>The service availability status of the domain name instance. Valid values:</p>
              * <ul>
-             * <li>Available</li>
-             * <li>unavailable</li>
+             * <li><p>available: available. The domain name is <strong>enabled</strong> and its health status is <strong>normal</strong>. The service availability status of the access domain name is <strong>available</strong>.</p>
+             * </li>
+             * <li><p>unavailable: unavailable. The domain name is <strong>disabled</strong> or its health status is <strong>abnormal</strong>. The service availability status of the access domain name is <strong>unavailable</strong>.</p>
+             * </li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1735,7 +1683,7 @@ public class DescribeCloudGtmInstanceConfigFullInfoResponseBody extends TeaModel
             }
 
             /**
-             * <p>Address pool creation time.</p>
+             * <p>The time when the instance was created. The time is displayed in UTC in the YYYY-MM-DDTHH:mmZ format.</p>
              * 
              * <strong>example:</strong>
              * <p>2024-03-15T01:46Z</p>
@@ -1746,7 +1694,7 @@ public class DescribeCloudGtmInstanceConfigFullInfoResponseBody extends TeaModel
             }
 
             /**
-             * <p>Address pool creation time (timestamp).</p>
+             * <p>The timestamp of when the instance was created.</p>
              * 
              * <strong>example:</strong>
              * <p>1527690629357</p>
@@ -1757,10 +1705,12 @@ public class DescribeCloudGtmInstanceConfigFullInfoResponseBody extends TeaModel
             }
 
             /**
-             * <p>The enabling state of the address pool. Valid values:</p>
+             * <p>The enablement status of the domain name instance. Valid values:</p>
              * <ul>
-             * <li>enable</li>
-             * <li>disable</li>
+             * <li><p>enable: enabled. The intelligent scheduling policy of the GTM instance takes effect.</p>
+             * </li>
+             * <li><p>disable: disabled. The intelligent scheduling policy of the GTM instance is unavailable.</p>
+             * </li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1772,17 +1722,7 @@ public class DescribeCloudGtmInstanceConfigFullInfoResponseBody extends TeaModel
             }
 
             /**
-             * <p>The condition for determining the health state of the address pool. Valid values:</p>
-             * <ul>
-             * <li>any_ok: At least one address in the address pool is available.</li>
-             * <li>p30_ok: At least 30% of the addresses in the address pool are available.</li>
-             * <li>p50_ok: At least 50% of the addresses in the address pool are available.</li>
-             * <li>p70_ok: At least 70% of the addresses in the address pool are available.</li>
-             * <li>all_ok: All addresses in the address pool are available.</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>any_ok</p>
+             * HealthJudgement.
              */
             public Builder healthJudgement(String healthJudgement) {
                 this.healthJudgement = healthJudgement;
@@ -1790,11 +1730,14 @@ public class DescribeCloudGtmInstanceConfigFullInfoResponseBody extends TeaModel
             }
 
             /**
-             * <p>Address pool health status:</p>
+             * <p>The health status of the domain name instance. Valid values:</p>
              * <ul>
-             * <li>ok: Normal, all addresses referenced by the address pool are available.</li>
-             * <li>ok_alert: Warning, some addresses referenced by the address pool are unavailable, but the address pool status is deemed normal. In the warning state, available address pools are resolved normally, while unavailable ones stop resolving.</li>
-             * <li>exceptional: Abnormal, some or all of the addresses referenced by the address pool are unavailable, and the address pool status is determined to be abnormal.</li>
+             * <li><p>ok: normal. All address pools referenced by the access domain name are available.</p>
+             * </li>
+             * <li><p>ok_alert: warning. Some address pools referenced by the access domain name are unavailable. In the warning state, available address pools are resolved normally, and unavailable address pools stop being resolved.</p>
+             * </li>
+             * <li><p>exceptional: abnormal. All address pools referenced by the access domain name are unavailable. In this case, addresses in the non-empty address pool with the smaller sequence number referenced by the instance are used for fallback resolution to help the client obtain the resolution result as much as possible.</p>
+             * </li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1806,7 +1749,7 @@ public class DescribeCloudGtmInstanceConfigFullInfoResponseBody extends TeaModel
             }
 
             /**
-             * <p>Parse the list of request sources.</p>
+             * RequestSource.
              */
             public Builder requestSource(AddressPoolRequestSource requestSource) {
                 this.requestSource = requestSource;
@@ -1814,14 +1757,7 @@ public class DescribeCloudGtmInstanceConfigFullInfoResponseBody extends TeaModel
             }
 
             /**
-             * <p>Indicates whether it is a sequential (non-preemptive) scheduling object for hybrid cloud management scenarios: </p>
-             * <ul>
-             * <li>true: yes </li>
-             * <li>false: no</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>false</p>
+             * SeqNonPreemptiveSchedule.
              */
             public Builder seqNonPreemptiveSchedule(Boolean seqNonPreemptiveSchedule) {
                 this.seqNonPreemptiveSchedule = seqNonPreemptiveSchedule;
@@ -1829,10 +1765,12 @@ public class DescribeCloudGtmInstanceConfigFullInfoResponseBody extends TeaModel
             }
 
             /**
-             * <p>The mode used if the address with the smallest sequence number is recovered. This parameter is required only when AddressLbStrategy is set to sequence. Valid values:</p>
+             * <p>The service mode when a preceding resource recovers from an exception and the load balancing policy among address pools is set to sequence. Valid values:</p>
              * <ul>
-             * <li>preemptive: The address with the smallest sequence number is preferentially used if this address is recovered.</li>
-             * <li>non_preemptive: The current address is still used even if the address with the smallest sequence number is recovered.</li>
+             * <li><p>preemptive: preemptive mode. When the preceding resource recovers, the address pool with the smaller sequence number is preferentially used.</p>
+             * </li>
+             * <li><p>non_preemptive: non-preemptive mode. When the preceding resource recovers, the current address pool is still used.</p>
+             * </li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1844,10 +1782,7 @@ public class DescribeCloudGtmInstanceConfigFullInfoResponseBody extends TeaModel
             }
 
             /**
-             * <p>Sequence number. For any parsing request from any source, the address pool with the smaller sequence number is returned (the sequence number indicates the priority of the address pool returned, with smaller numbers having higher priority).</p>
-             * 
-             * <strong>example:</strong>
-             * <p>1</p>
+             * SerialNumber.
              */
             public Builder serialNumber(Integer serialNumber) {
                 this.serialNumber = serialNumber;
@@ -1855,7 +1790,7 @@ public class DescribeCloudGtmInstanceConfigFullInfoResponseBody extends TeaModel
             }
 
             /**
-             * <p>Last modification time of the address pool.</p>
+             * <p>The time when the instance was last updated. The time is displayed in UTC in the YYYY-MM-DDTHH:mmZ format.</p>
              * 
              * <strong>example:</strong>
              * <p>2024-03-15T01:46Z</p>
@@ -1866,7 +1801,7 @@ public class DescribeCloudGtmInstanceConfigFullInfoResponseBody extends TeaModel
             }
 
             /**
-             * <p>Last modification time of the address pool (timestamp).</p>
+             * <p>The timestamp of when the instance was last updated.</p>
              * 
              * <strong>example:</strong>
              * <p>1527690629357</p>
@@ -1877,10 +1812,7 @@ public class DescribeCloudGtmInstanceConfigFullInfoResponseBody extends TeaModel
             }
 
             /**
-             * <p>Weight value (an integer between 1 and 100, inclusive), allowing different weight values to be set for each address pool, enabling resolution queries to return address pools according to the weighted ratio.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>1</p>
+             * WeightValue.
              */
             public Builder weightValue(Integer weightValue) {
                 this.weightValue = weightValue;

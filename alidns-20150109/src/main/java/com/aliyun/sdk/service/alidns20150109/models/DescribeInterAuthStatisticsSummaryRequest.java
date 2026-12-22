@@ -241,7 +241,16 @@ public class DescribeInterAuthStatisticsSummaryRequest extends Request {
         } 
 
         /**
-         * Direction.
+         * <p>The sort direction. Valid values:</p>
+         * <ul>
+         * <li><p>DESC: descending order. This is the default value.</p>
+         * </li>
+         * <li><p>ASC: ascending order.</p>
+         * </li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>DESC</p>
          */
         public Builder direction(String direction) {
             this.putQueryParameter("Direction", direction);
@@ -250,7 +259,10 @@ public class DescribeInterAuthStatisticsSummaryRequest extends Request {
         }
 
         /**
-         * DomainName.
+         * <p>The domain name.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>example.com</p>
          */
         public Builder domainName(String domainName) {
             this.putQueryParameter("DomainName", domainName);
@@ -259,7 +271,13 @@ public class DescribeInterAuthStatisticsSummaryRequest extends Request {
         }
 
         /**
-         * EndTimestamp.
+         * <p>The end time of the query (timestamp, in milliseconds).</p>
+         * <blockquote>
+         * <p>Warning: If the query time span is too large and the volume of resolution logs for the queried domain name is too high, the query may time out or return inaccurate results.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>1741526400000</p>
          */
         public Builder endTimestamp(Long endTimestamp) {
             this.putQueryParameter("EndTimestamp", endTimestamp);
@@ -268,7 +286,11 @@ public class DescribeInterAuthStatisticsSummaryRequest extends Request {
         }
 
         /**
-         * GrowType.
+         * <p>The growth type used in the report for subdomains with sudden spikes or drops in request volume.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>up
+         * down</p>
          */
         public Builder growType(String growType) {
             this.putQueryParameter("GrowType", growType);
@@ -277,7 +299,14 @@ public class DescribeInterAuthStatisticsSummaryRequest extends Request {
         }
 
         /**
-         * OrderBy.
+         * <p>The sort parameter. Valid values:</p>
+         * <ul>
+         * <li>createDate: sorts by creation time. If this parameter is empty, the results are sorted by creation time by default.</li>
+         * <li>expireDate: sorts by expiration time.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>default</p>
          */
         public Builder orderBy(String orderBy) {
             this.putQueryParameter("OrderBy", orderBy);
@@ -286,7 +315,10 @@ public class DescribeInterAuthStatisticsSummaryRequest extends Request {
         }
 
         /**
-         * PageNumber.
+         * <p>The current page number. Pages start from 1. Default value: 1.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
          */
         public Builder pageNumber(Integer pageNumber) {
             this.putQueryParameter("PageNumber", pageNumber);
@@ -295,7 +327,10 @@ public class DescribeInterAuthStatisticsSummaryRequest extends Request {
         }
 
         /**
-         * PageSize.
+         * <p>The number of entries per page in a paged query. Maximum value: 100. Default value: 20.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
          */
         public Builder pageSize(Integer pageSize) {
             this.putQueryParameter("PageSize", pageSize);
@@ -304,7 +339,18 @@ public class DescribeInterAuthStatisticsSummaryRequest extends Request {
         }
 
         /**
-         * Period.
+         * <p>The sampling period. Valid values:</p>
+         * <ul>
+         * <li><p>DAY: day.</p>
+         * </li>
+         * <li><p>WEEK: week.</p>
+         * </li>
+         * <li><p>MONTH: month.</p>
+         * </li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>DAY</p>
          */
         public Builder period(String period) {
             this.putQueryParameter("Period", period);
@@ -313,7 +359,10 @@ public class DescribeInterAuthStatisticsSummaryRequest extends Request {
         }
 
         /**
-         * Rcode.
+         * <p>The DNS response code.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>0</p>
          */
         public Builder rcode(String rcode) {
             this.putQueryParameter("Rcode", rcode);
@@ -322,7 +371,10 @@ public class DescribeInterAuthStatisticsSummaryRequest extends Request {
         }
 
         /**
-         * ServerRegion.
+         * <p>The region of the resolution cluster.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>ap-southeast-3</p>
          */
         public Builder serverRegion(String serverRegion) {
             this.putQueryParameter("ServerRegion", serverRegion);
@@ -331,7 +383,14 @@ public class DescribeInterAuthStatisticsSummaryRequest extends Request {
         }
 
         /**
-         * SourceType.
+         * <p>The route type. Valid values:</p>
+         * <ul>
+         * <li>cloud: cloud routes.</li>
+         * <li>local: on-premises routes.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>File</p>
          */
         public Builder sourceType(String sourceType) {
             this.putQueryParameter("SourceType", sourceType);
@@ -340,7 +399,10 @@ public class DescribeInterAuthStatisticsSummaryRequest extends Request {
         }
 
         /**
-         * StartTimestamp.
+         * <p>The start time of the query (timestamp, in milliseconds).</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1516779348000</p>
          */
         public Builder startTimestamp(Long startTimestamp) {
             this.putQueryParameter("StartTimestamp", startTimestamp);
@@ -349,7 +411,23 @@ public class DescribeInterAuthStatisticsSummaryRequest extends Request {
         }
 
         /**
-         * StatisticalType.
+         * <p>The type of the statistical metric.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>QTYPE_RATIO
+         * Valid values:</p>
+         * <ul>
+         * <li>QTYPE_RATIO: the proportion of DNS request record types</li>
+         * <li>RCODE_DOMAIN: the top domain names with negative responses</li>
+         * <li>RCODE_SOURCE_IP: the top source IP addresses for a specific domain name with negative responses</li>
+         * <li>REQUEST_ZONE: the ranking of domain name request volumes at the zone level</li>
+         * <li>REQUEST_DOMAIN: the ranking of subdomain request volumes at the domain name level</li>
+         * <li>SOURCE_REGION: the geographical distribution of request sources</li>
+         * <li>SOURCE_ISP: the Internet Service Provider (ISP) distribution of request sources</li>
+         * <li>SOURCE_IP: the details of source IP addresses, including region, ISP, and proportion</li>
+         * <li>LINE_HIT: the details of resolution line hits</li>
+         * <li>LINE_RATIO: the traffic proportion of resolution lines</li>
+         * </ul>
          */
         public Builder statisticalType(String statisticalType) {
             this.putQueryParameter("StatisticalType", statisticalType);
@@ -358,7 +436,10 @@ public class DescribeInterAuthStatisticsSummaryRequest extends Request {
         }
 
         /**
-         * ZoneName.
+         * <p>The zone name.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>example.com</p>
          */
         public Builder zoneName(String zoneName) {
             this.putQueryParameter("ZoneName", zoneName);

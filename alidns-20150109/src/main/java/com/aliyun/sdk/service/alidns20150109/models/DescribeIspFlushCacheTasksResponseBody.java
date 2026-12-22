@@ -119,7 +119,7 @@ public class DescribeIspFlushCacheTasksResponseBody extends TeaModel {
         } 
 
         /**
-         * IspFlushCacheTasks.
+         * <p>The list of cache refresh tasks that match the query conditions.</p>
          */
         public Builder ispFlushCacheTasks(java.util.List<IspFlushCacheTasks> ispFlushCacheTasks) {
             this.ispFlushCacheTasks = ispFlushCacheTasks;
@@ -127,7 +127,10 @@ public class DescribeIspFlushCacheTasksResponseBody extends TeaModel {
         }
 
         /**
-         * PageNumber.
+         * <p>The current page number.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
          */
         public Builder pageNumber(Integer pageNumber) {
             this.pageNumber = pageNumber;
@@ -135,7 +138,10 @@ public class DescribeIspFlushCacheTasksResponseBody extends TeaModel {
         }
 
         /**
-         * PageSize.
+         * <p>The number of entries returned per page.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>20</p>
          */
         public Builder pageSize(Integer pageSize) {
             this.pageSize = pageSize;
@@ -143,7 +149,10 @@ public class DescribeIspFlushCacheTasksResponseBody extends TeaModel {
         }
 
         /**
-         * RequestId.
+         * <p>The unique ID of the request.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>536E9CAD-DB30-4647-AC87-AA5CC38C5382</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -151,7 +160,10 @@ public class DescribeIspFlushCacheTasksResponseBody extends TeaModel {
         }
 
         /**
-         * TotalItems.
+         * <p>The total number of entries that match the query conditions.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
          */
         public Builder totalItems(Integer totalItems) {
             this.totalItems = totalItems;
@@ -159,7 +171,10 @@ public class DescribeIspFlushCacheTasksResponseBody extends TeaModel {
         }
 
         /**
-         * TotalPages.
+         * <p>The total number of pages that match the query conditions.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
          */
         public Builder totalPages(Integer totalPages) {
             this.totalPages = totalPages;
@@ -303,7 +318,10 @@ public class DescribeIspFlushCacheTasksResponseBody extends TeaModel {
             } 
 
             /**
-             * CreateTime.
+             * <p>The time when the task was created. The time is displayed in UTC in the yyyy-MM-ddTHH:mmZ format.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>2024-06-14T00:00Z</p>
              */
             public Builder createTime(String createTime) {
                 this.createTime = createTime;
@@ -311,7 +329,10 @@ public class DescribeIspFlushCacheTasksResponseBody extends TeaModel {
             }
 
             /**
-             * CreateTimestamp.
+             * <p>The timestamp when the task was created, in milliseconds.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1718323200000</p>
              */
             public Builder createTimestamp(Long createTimestamp) {
                 this.createTimestamp = createTimestamp;
@@ -319,7 +340,10 @@ public class DescribeIspFlushCacheTasksResponseBody extends TeaModel {
             }
 
             /**
-             * DomainName.
+             * <p>The domain name that is refreshed by the task.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>example.com</p>
              */
             public Builder domainName(String domainName) {
                 this.domainName = domainName;
@@ -327,7 +351,10 @@ public class DescribeIspFlushCacheTasksResponseBody extends TeaModel {
             }
 
             /**
-             * InstanceId.
+             * <p>The ID of the cache refresh instance to which the task belongs.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>instance-123</p>
              */
             public Builder instanceId(String instanceId) {
                 this.instanceId = instanceId;
@@ -335,7 +362,10 @@ public class DescribeIspFlushCacheTasksResponseBody extends TeaModel {
             }
 
             /**
-             * InstanceName.
+             * <p>The name of the cache refresh instance to which the task belongs.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>updated-name</p>
              */
             public Builder instanceName(String instanceName) {
                 this.instanceName = instanceName;
@@ -343,7 +373,10 @@ public class DescribeIspFlushCacheTasksResponseBody extends TeaModel {
             }
 
             /**
-             * Isp.
+             * <p>The ISP refreshed by the task. A value of TELECOM indicates China Telecom.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>TELECOM</p>
              */
             public Builder isp(String isp) {
                 this.isp = isp;
@@ -351,7 +384,10 @@ public class DescribeIspFlushCacheTasksResponseBody extends TeaModel {
             }
 
             /**
-             * TaskId.
+             * <p>The ID of the cache refresh task.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>123</p>
              */
             public Builder taskId(String taskId) {
                 this.taskId = taskId;
@@ -359,7 +395,10 @@ public class DescribeIspFlushCacheTasksResponseBody extends TeaModel {
             }
 
             /**
-             * TaskStatus.
+             * <p>The status of the task. Valid values: EXECUTING, SUCCESSFUL, and FAILED.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>EXECUTING</p>
              */
             public Builder taskStatus(String taskStatus) {
                 this.taskStatus = taskStatus;

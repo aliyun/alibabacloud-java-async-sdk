@@ -54,7 +54,7 @@ public class UpdateGtmAccessStrategyResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The ID of the request.</p>
+         * <p>The unique request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>29D0F8F8-5499-4F6C-9FDC-1EE13BF55925</p>

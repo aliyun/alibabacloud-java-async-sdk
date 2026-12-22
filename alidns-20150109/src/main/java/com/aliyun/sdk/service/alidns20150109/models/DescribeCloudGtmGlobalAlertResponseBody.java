@@ -80,7 +80,7 @@ public class DescribeCloudGtmGlobalAlertResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The alert configurations.</p>
+         * AlertConfig.
          */
         public Builder alertConfig(AlertConfig alertConfig) {
             this.alertConfig = alertConfig;
@@ -88,7 +88,7 @@ public class DescribeCloudGtmGlobalAlertResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The alert contact groups.</p>
+         * AlertGroup.
          */
         public Builder alertGroup(AlertGroup alertGroup) {
             this.alertGroup = alertGroup;
@@ -217,14 +217,7 @@ public class DescribeCloudGtmGlobalAlertResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Indicates whether DingTalk notifications are configured. Valid values:</p>
-             * <ul>
-             * <li>true: DingTalk notifications are configured. DingTalk notifications are sent when alerts are triggered.</li>
-             * <li>false: DingTalk notifications are not configured.</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>false</p>
+             * DingtalkNotice.
              */
             public Builder dingtalkNotice(Boolean dingtalkNotice) {
                 this.dingtalkNotice = dingtalkNotice;
@@ -232,14 +225,7 @@ public class DescribeCloudGtmGlobalAlertResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether email notifications are configured. Valid values:</p>
-             * <ul>
-             * <li>true: Email notifications are configured. Emails are sent when alerts are triggered.</li>
-             * <li>false: Email notifications are not configured.</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>true</p>
+             * EmailNotice.
              */
             public Builder emailNotice(Boolean emailNotice) {
                 this.emailNotice = emailNotice;
@@ -247,16 +233,7 @@ public class DescribeCloudGtmGlobalAlertResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the alert event. Valid values:</p>
-             * <ul>
-             * <li>addr_alert: The address is unavailable.</li>
-             * <li>addr_resume: The address becomes available.</li>
-             * <li>addr_pool_unavailable: The address pool is unavailable.</li>
-             * <li>addr_pool_available: The address pool becomes available.</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>addr_alert</p>
+             * NoticeType.
              */
             public Builder noticeType(String noticeType) {
                 this.noticeType = noticeType;
@@ -272,15 +249,7 @@ public class DescribeCloudGtmGlobalAlertResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether text message notifications are configured. Valid values:</p>
-             * <ul>
-             * <li>true: Text message notifications are configured. Text messages are sent when alerts are triggered.</li>
-             * <li>false: Text message notifications are not configured.</li>
-             * </ul>
-             * <p>Only the China site (aliyun.com) supports text message notifications.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>true</p>
+             * SmsNotice.
              */
             public Builder smsNotice(Boolean smsNotice) {
                 this.smsNotice = smsNotice;
@@ -342,7 +311,7 @@ public class DescribeCloudGtmGlobalAlertResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The alert configurations.</p>
+             * AlertConfig.
              */
             public Builder alertConfig(java.util.List<AlertConfigAlertConfig> alertConfig) {
                 this.alertConfig = alertConfig;
@@ -396,7 +365,7 @@ public class DescribeCloudGtmGlobalAlertResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The alert contact groups.</p>
+             * AlertGroup.
              */
             public Builder alertGroup(java.util.List<String> alertGroup) {
                 this.alertGroup = alertGroup;

@@ -89,7 +89,10 @@ public class MoveGtmResourceGroupRequest extends Request {
         } 
 
         /**
-         * Lang.
+         * <p>The language of the response. Valid values: en, zh, and ja. Default value: en.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>en</p>
          */
         public Builder lang(String lang) {
             this.putQueryParameter("Lang", lang);
@@ -98,6 +101,7 @@ public class MoveGtmResourceGroupRequest extends Request {
         }
 
         /**
+         * <p>The ID of the new resource group.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -110,6 +114,7 @@ public class MoveGtmResourceGroupRequest extends Request {
         }
 
         /**
+         * <p>The resource ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

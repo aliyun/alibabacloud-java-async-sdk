@@ -158,7 +158,7 @@ public class SearchAtiAgentRegisterInfoMarketResponseBody extends TeaModel {
         } 
 
         /**
-         * AccessDeniedDetail.
+         * <p>The details of the access denial. This field is returned only when RAM authentication fails.</p>
          */
         public Builder accessDeniedDetail(AccessDeniedDetail accessDeniedDetail) {
             this.accessDeniedDetail = accessDeniedDetail;
@@ -166,7 +166,7 @@ public class SearchAtiAgentRegisterInfoMarketResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Agent</p>
+         * Agents.
          */
         public Builder agents(Agents agents) {
             this.agents = agents;
@@ -174,7 +174,10 @@ public class SearchAtiAgentRegisterInfoMarketResponseBody extends TeaModel {
         }
 
         /**
-         * MaxResults.
+         * <p>The number of entries to return per query.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>500</p>
          */
         public Builder maxResults(Integer maxResults) {
             this.maxResults = maxResults;
@@ -182,7 +185,10 @@ public class SearchAtiAgentRegisterInfoMarketResponseBody extends TeaModel {
         }
 
         /**
-         * NextToken.
+         * <p>The token used to start the next query.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>4698691</p>
          */
         public Builder nextToken(String nextToken) {
             this.nextToken = nextToken;
@@ -190,7 +196,10 @@ public class SearchAtiAgentRegisterInfoMarketResponseBody extends TeaModel {
         }
 
         /**
-         * PageNumber.
+         * <p>The page number. Pages start from page <strong>1</strong>. Default value: <strong>1</strong>.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
          */
         public Builder pageNumber(Integer pageNumber) {
             this.pageNumber = pageNumber;
@@ -198,7 +207,10 @@ public class SearchAtiAgentRegisterInfoMarketResponseBody extends TeaModel {
         }
 
         /**
-         * PageSize.
+         * <p>The paging Settings for the number of entries returned per page in a paged query. Maximum value: <strong>100</strong>. Default value: <strong>20</strong>.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>20</p>
          */
         public Builder pageSize(Integer pageSize) {
             this.pageSize = pageSize;
@@ -206,7 +218,10 @@ public class SearchAtiAgentRegisterInfoMarketResponseBody extends TeaModel {
         }
 
         /**
-         * RequestId.
+         * <p>The unique request ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>6856BCF6-11D6-4D7E-AC53-FD579933522B</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -214,7 +229,10 @@ public class SearchAtiAgentRegisterInfoMarketResponseBody extends TeaModel {
         }
 
         /**
-         * TotalItems.
+         * <p>The total number of entries.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2</p>
          */
         public Builder totalItems(Integer totalItems) {
             this.totalItems = totalItems;
@@ -222,7 +240,10 @@ public class SearchAtiAgentRegisterInfoMarketResponseBody extends TeaModel {
         }
 
         /**
-         * TotalPages.
+         * <p>The total number of pages.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>11</p>
          */
         public Builder totalPages(Integer totalPages) {
             this.totalPages = totalPages;
@@ -353,7 +374,10 @@ public class SearchAtiAgentRegisterInfoMarketResponseBody extends TeaModel {
             } 
 
             /**
-             * AuthAction.
+             * <p>The unauthorized action that was attempted.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>CreateUser</p>
              */
             public Builder authAction(String authAction) {
                 this.authAction = authAction;
@@ -361,7 +385,10 @@ public class SearchAtiAgentRegisterInfoMarketResponseBody extends TeaModel {
             }
 
             /**
-             * AuthPrincipalDisplayName.
+             * <p>The display name of the authorized principal.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>2015555733387XXXX</p>
              */
             public Builder authPrincipalDisplayName(String authPrincipalDisplayName) {
                 this.authPrincipalDisplayName = authPrincipalDisplayName;
@@ -369,7 +396,10 @@ public class SearchAtiAgentRegisterInfoMarketResponseBody extends TeaModel {
             }
 
             /**
-             * AuthPrincipalOwnerId.
+             * <p>The ID of the authorized principal owner.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>10469733312XXX</p>
              */
             public Builder authPrincipalOwnerId(String authPrincipalOwnerId) {
                 this.authPrincipalOwnerId = authPrincipalOwnerId;
@@ -377,7 +407,10 @@ public class SearchAtiAgentRegisterInfoMarketResponseBody extends TeaModel {
             }
 
             /**
-             * AuthPrincipalType.
+             * <p>The identity type.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>SubUser</p>
              */
             public Builder authPrincipalType(String authPrincipalType) {
                 this.authPrincipalType = authPrincipalType;
@@ -385,7 +418,10 @@ public class SearchAtiAgentRegisterInfoMarketResponseBody extends TeaModel {
             }
 
             /**
-             * EncodedDiagnosticMessage.
+             * <p>The encoded complete diagnostic message.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>AQFohtp4aIbaeEXXXXQxNjFDLUIzMzgtNTXXXX05NkFCLUI2RkY5XXXXzAzQQ==</p>
              */
             public Builder encodedDiagnosticMessage(String encodedDiagnosticMessage) {
                 this.encodedDiagnosticMessage = encodedDiagnosticMessage;
@@ -393,7 +429,14 @@ public class SearchAtiAgentRegisterInfoMarketResponseBody extends TeaModel {
             }
 
             /**
-             * NoPermissionType.
+             * <p>The cause of the authentication failure. Valid values:</p>
+             * <ul>
+             * <li>ExplicitDeny: explicit denial</li>
+             * <li>ImplicitDeny: implicit denial</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>ImplicitDeny</p>
              */
             public Builder noPermissionType(String noPermissionType) {
                 this.noPermissionType = noPermissionType;
@@ -401,7 +444,10 @@ public class SearchAtiAgentRegisterInfoMarketResponseBody extends TeaModel {
             }
 
             /**
-             * PolicyType.
+             * <p>The policy type.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>DlpSend</p>
              */
             public Builder policyType(String policyType) {
                 this.policyType = policyType;

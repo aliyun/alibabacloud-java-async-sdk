@@ -101,7 +101,7 @@ public class DescribeGtmRecoveryPlansRequest extends Request {
         } 
 
         /**
-         * <p>The keyword for the query. Fuzzy match is supported by disaster recovery plan name.</p>
+         * <p>The search keyword. Supports fuzzy matching for disaster recovery plan names.</p>
          * 
          * <strong>example:</strong>
          * <p>test</p>
@@ -113,7 +113,14 @@ public class DescribeGtmRecoveryPlansRequest extends Request {
         }
 
         /**
-         * <p>The language in which you want the values of some response parameters to be returned. These response parameters support multiple languages.</p>
+         * <p>The language of the response. Valid values:</p>
+         * <ul>
+         * <li><p>zh: Chinese</p>
+         * </li>
+         * <li><p>en: English</p>
+         * </li>
+         * </ul>
+         * <p>Default value: zh.</p>
          * 
          * <strong>example:</strong>
          * <p>en</p>
@@ -125,7 +132,7 @@ public class DescribeGtmRecoveryPlansRequest extends Request {
         }
 
         /**
-         * <p>The page number to return. The page number starts from <strong>1</strong>. Default value: <strong>1</strong>.</p>
+         * <p>The current page number. The starting value is <strong>1</strong>. Default value: <strong>1</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -137,7 +144,7 @@ public class DescribeGtmRecoveryPlansRequest extends Request {
         }
 
         /**
-         * <p>The number of entries to return per page. Maximum value: <strong>100</strong>. Default value: <strong>20</strong>.</p>
+         * <p>The paging Settings for the number of entries per page in a paged query. Maximum value: <strong>100</strong>. Default value: <strong>20</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>

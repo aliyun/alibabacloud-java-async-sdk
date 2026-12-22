@@ -168,7 +168,7 @@ public class AddGtmMonitorRequest extends Request {
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>xxxx</p>
+         * <p>hr****</p>
          */
         public Builder addrPoolId(String addrPoolId) {
             this.putQueryParameter("AddrPoolId", addrPoolId);
@@ -190,7 +190,7 @@ public class AddGtmMonitorRequest extends Request {
         }
 
         /**
-         * <p>The health check interval. Unit: seconds. Set the value to 60.</p>
+         * <p>The health check interval. Unit: seconds. Valid value: 60.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -203,7 +203,7 @@ public class AddGtmMonitorRequest extends Request {
         }
 
         /**
-         * <p>The nodes for monitoring.</p>
+         * <p>The list of monitoring city nodes.</p>
          * <p>This parameter is required.</p>
          */
         public Builder ispCityNode(java.util.List<IspCityNode> ispCityNode) {
@@ -225,25 +225,25 @@ public class AddGtmMonitorRequest extends Request {
         }
 
         /**
-         * <p>The extended information. The required parameters vary based on the health check protocol.</p>
-         * <p>HTTP or HTTPS</p>
+         * <p>The extension information. Pass parameters based on the protocol:</p>
+         * <p>HTTP and HTTPS:</p>
          * <ul>
-         * <li>port: the port that you want to check</li>
-         * <li>failureRate: the failure rate</li>
-         * <li>code: the return code. The health check result is deemed abnormal if the returned value is greater than the specified value. Valid values: 400 and 500.</li>
-         * <li>host: the host settings</li>
-         * <li>path: the URL path</li>
+         * <li>port: the Health Check Port.</li>
+         * <li>failureRate: the failed rate.</li>
+         * <li>code: the return code. A value greater than this is considered abnormal. Valid values: 400 and 500.</li>
+         * <li>host: the host Settings.</li>
+         * <li>path: the URL path.</li>
          * </ul>
-         * <p>PING</p>
+         * <p>PING:</p>
          * <ul>
-         * <li>packetNum: the number of ping packets</li>
-         * <li>packetLossRate: the packet loss rate</li>
-         * <li>failureRate: the failure rate</li>
+         * <li>packetNum: the number of ping packets.</li>
+         * <li>packetLossRate: the packet loss rate.</li>
+         * <li>failureRate: the failed rate.</li>
          * </ul>
-         * <p>TCP</p>
+         * <p>TCP:</p>
          * <ul>
-         * <li>port: the port that you want to check</li>
-         * <li>failureRate: the failure rate</li>
+         * <li>port: the Health Check Port.</li>
+         * <li>failureRate: the failed rate.</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 
@@ -276,7 +276,7 @@ public class AddGtmMonitorRequest extends Request {
         }
 
         /**
-         * <p>The health check timeout period. Unit: milliseconds. Valid values: 2000, 3000, 5000, and 10000.</p>
+         * <p>The timeout period. Unit: milliseconds. Valid values: 2000, 3000, 5000, and 10000.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -349,7 +349,7 @@ public class AddGtmMonitorRequest extends Request {
 
             /**
              * <p>The city code.</p>
-             * <p>Specify the parameter according to the value of CityCode returned by the DescribeGtmMonitorAvailableConfig operation.</p>
+             * <p>For valid values, refer to the response data of the DescribeGtmMonitorAvailableConfig operation.</p>
              * 
              * <strong>example:</strong>
              * <p>503</p>
@@ -360,10 +360,10 @@ public class AddGtmMonitorRequest extends Request {
             }
 
             /**
-             * <p>The Internet service provider (ISP) node. Specify the parameter according to the value of IspCode returned by the DescribeGtmMonitorAvailableConfig operation.</p>
+             * <p>For valid values, refer to the response data of the DescribeGtmMonitorAvailableConfig operation.</p>
              * <ul>
-             * <li>If the return value of GroupType for the DescribeGtmMonitorAvailableConfig operation is BGP or Overseas, IspCode is not required and is set to 465 by default.</li>
-             * <li>If the return value of GroupType for the DescribeGtmMonitorAvailableConfig operation is not BGP or Overseas, IspCode is required. When IspCode is specified, CityCode is required.</li>
+             * <li>If GroupType is set to BGP or Overseas, IspCityNode.N.IspCode is optional and defaults to 465.</li>
+             * <li>If GroupType is not set to BGP or Overseas, IspCityNode.N.IspCode is required and must be used in combination with IspCityNode.N.CityCode.</li>
              * </ul>
              * 
              * <strong>example:</strong>

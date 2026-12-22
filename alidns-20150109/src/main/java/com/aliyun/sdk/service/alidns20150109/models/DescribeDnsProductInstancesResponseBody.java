@@ -119,7 +119,7 @@ public class DescribeDnsProductInstancesResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The paid Alibaba Cloud DNS instances.</p>
+         * DnsProducts.
          */
         public Builder dnsProducts(DnsProducts dnsProducts) {
             this.dnsProducts = dnsProducts;
@@ -127,10 +127,12 @@ public class DescribeDnsProductInstancesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The type of the domain name. Valid values:</p>
+         * <p>The domain name type. Valid values:</p>
          * <ul>
-         * <li>PUBLIC (default): hosted public domain name</li>
-         * <li>CACHE: cached public domain name</li>
+         * <li><p>PUBLIC: authoritative hosted domain name. Default value.</p>
+         * </li>
+         * <li><p>CACHE: authoritative proxy domain name.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -142,7 +144,7 @@ public class DescribeDnsProductInstancesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The page number of the returned page.</p>
+         * <p>The page number. Pages start from <strong>1</strong>. Default value: <strong>1</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -153,7 +155,7 @@ public class DescribeDnsProductInstancesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The number of entries returned per page.</p>
+         * <p>The number of domain names returned by this query.</p>
          * 
          * <strong>example:</strong>
          * <p>2</p>
@@ -164,10 +166,10 @@ public class DescribeDnsProductInstancesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID.</p>
+         * <p>The unique ID of the request.</p>
          * 
          * <strong>example:</strong>
-         * <p>536E9CAD-DB30-4647-AC87-AA5CC38C5382</p>
+         * <p>536E9CAD-DB30-4647-AC87-AA5CC38xxxxx</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -175,7 +177,7 @@ public class DescribeDnsProductInstancesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of domain names.</p>
+         * <p>The number of paid DNS product instances returned by the query.</p>
          * 
          * <strong>example:</strong>
          * <p>2</p>
@@ -647,14 +649,7 @@ public class DescribeDnsProductInstancesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Indicates whether auto-renewal was enabled. Valid values:</p>
-             * <ul>
-             * <li>true: Auto-renewal was enabled.</li>
-             * <li>false: Auto-renewal was not enabled.</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>true</p>
+             * AutoRenewal.
              */
             public Builder autoRenewal(Boolean autoRenewal) {
                 this.autoRenewal = autoRenewal;
@@ -662,10 +657,7 @@ public class DescribeDnsProductInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of times you can change domain names that are bound to the DNS instance. It can be specified by the user who uses Alibaba Cloud DNS of the custom version.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>3</p>
+             * BindCount.
              */
             public Builder bindCount(Long bindCount) {
                 this.bindCount = bindCount;
@@ -673,10 +665,7 @@ public class DescribeDnsProductInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of domain names that can be bound to the DNS instance.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>5</p>
+             * BindDomainCount.
              */
             public Builder bindDomainCount(Long bindDomainCount) {
                 this.bindDomainCount = bindDomainCount;
@@ -684,10 +673,7 @@ public class DescribeDnsProductInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of domain names that have been bound to the DNS instance.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>3</p>
+             * BindDomainUsedCount.
              */
             public Builder bindDomainUsedCount(Long bindDomainUsedCount) {
                 this.bindDomainUsedCount = bindDomainUsedCount;
@@ -695,10 +681,7 @@ public class DescribeDnsProductInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of times you have changed domain names that are bound to the DNS instance. It can be specified by the user who uses Alibaba Cloud DNS of the custom version.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>1</p>
+             * BindUsedCount.
              */
             public Builder bindUsedCount(Long bindUsedCount) {
                 this.bindUsedCount = bindUsedCount;
@@ -706,10 +689,7 @@ public class DescribeDnsProductInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The DDoS protection traffic. Unit: GB.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>50</p>
+             * DDosDefendFlow.
              */
             public Builder dDosDefendFlow(Long dDosDefendFlow) {
                 this.dDosDefendFlow = dDosDefendFlow;
@@ -717,10 +697,7 @@ public class DescribeDnsProductInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The DDoS protection frequency. Unit: 10,000 QPS.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>50</p>
+             * DDosDefendQuery.
              */
             public Builder dDosDefendQuery(Long dDosDefendQuery) {
                 this.dDosDefendQuery = dDosDefendQuery;
@@ -728,10 +705,7 @@ public class DescribeDnsProductInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of IP addresses supported by a domain name or line.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>15</p>
+             * DnsSLBCount.
              */
             public Builder dnsSLBCount(Long dnsSLBCount) {
                 this.dnsSLBCount = dnsSLBCount;
@@ -739,15 +713,7 @@ public class DescribeDnsProductInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The level of DNS protection. Valid values:</p>
-             * <ul>
-             * <li>no: No DNS protection is provided.</li>
-             * <li>basic: Basic DNS protection is provided.</li>
-             * <li>advanced: Advanced DNS protection is provided.</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>no</p>
+             * DnsSecurity.
              */
             public Builder dnsSecurity(String dnsSecurity) {
                 this.dnsSecurity = dnsSecurity;
@@ -755,10 +721,7 @@ public class DescribeDnsProductInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The bound domain name.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>example.com</p>
+             * Domain.
              */
             public Builder domain(String domain) {
                 this.domain = domain;
@@ -766,10 +729,7 @@ public class DescribeDnsProductInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time at which the instance expired.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>2015-12-12T00:00Z</p>
+             * EndTime.
              */
             public Builder endTime(String endTime) {
                 this.endTime = endTime;
@@ -777,10 +737,7 @@ public class DescribeDnsProductInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The UNIX timestamp representing the expiration time of the instance.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>1474335170000</p>
+             * EndTimestamp.
              */
             public Builder endTimestamp(Long endTimestamp) {
                 this.endTimestamp = endTimestamp;
@@ -788,14 +745,7 @@ public class DescribeDnsProductInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether global server load balancing (GSLB) is supported.</p>
-             * <ul>
-             * <li>true: GSLB is supported.</li>
-             * <li>false: GSLB is not supported.</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>true</p>
+             * Gslb.
              */
             public Builder gslb(Boolean gslb) {
                 this.gslb = gslb;
@@ -803,18 +753,7 @@ public class DescribeDnsProductInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ISP resolution lines.</p>
-             * <ul>
-             * <li>China Telecom</li>
-             * <li>China Mobile</li>
-             * <li>China Unicom</li>
-             * <li>CERNET</li>
-             * <li>China Broadcasting Network (CBN)</li>
-             * <li>Dr Peng Telecom &amp; Media Group</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>China Mobile,China Unicom,China Telecom,China Edu</p>
+             * ISPLines.
              */
             public Builder ISPLines(String ISPLines) {
                 this.ISPLines = ISPLines;
@@ -822,16 +761,7 @@ public class DescribeDnsProductInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The regional ISP resolution lines. Valid values:</p>
-             * <ul>
-             * <li>China Telecom (province)</li>
-             * <li>China Mobile (province)</li>
-             * <li>China Unicom (province)</li>
-             * <li>China Education and Research Network (CERNET) (province)</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>Telecom (Province), Mobile (Province), Unicom (Province), Education Network (Province)</p>
+             * ISPRegionLines.
              */
             public Builder ISPRegionLines(String ISPRegionLines) {
                 this.ISPRegionLines = ISPRegionLines;
@@ -839,14 +769,7 @@ public class DescribeDnsProductInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the Domain Name System (DNS) servers stopped responding to all requests. Valid values:</p>
-             * <ul>
-             * <li>true: The DNS servers stopped responding to all requests.</li>
-             * <li>false: The DNS servers did not stop responding to all requests.</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>false</p>
+             * InBlackHole.
              */
             public Builder inBlackHole(Boolean inBlackHole) {
                 this.inBlackHole = inBlackHole;
@@ -854,10 +777,7 @@ public class DescribeDnsProductInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the request for domain name resolution was being cleared.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>false</p>
+             * InClean.
              */
             public Builder inClean(Boolean inClean) {
                 this.inClean = inClean;
@@ -865,10 +785,7 @@ public class DescribeDnsProductInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the Alibaba Cloud DNS instance.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>i-8fj</p>
+             * InstanceId.
              */
             public Builder instanceId(String instanceId) {
                 this.instanceId = instanceId;
@@ -876,10 +793,7 @@ public class DescribeDnsProductInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The monitoring frequency. Unit: minutes.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>50</p>
+             * MonitorFrequency.
              */
             public Builder monitorFrequency(Long monitorFrequency) {
                 this.monitorFrequency = monitorFrequency;
@@ -887,10 +801,7 @@ public class DescribeDnsProductInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of monitored nodes.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>5</p>
+             * MonitorNodeCount.
              */
             public Builder monitorNodeCount(Long monitorNodeCount) {
                 this.monitorNodeCount = monitorNodeCount;
@@ -898,10 +809,7 @@ public class DescribeDnsProductInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of monitoring tasks.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>2</p>
+             * MonitorTaskCount.
              */
             public Builder monitorTaskCount(Long monitorTaskCount) {
                 this.monitorTaskCount = monitorTaskCount;
@@ -909,10 +817,7 @@ public class DescribeDnsProductInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>DDoS protection traffic outside China. Unit: GB.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>1</p>
+             * OverseaDDosDefendFlow.
              */
             public Builder overseaDDosDefendFlow(Long overseaDDosDefendFlow) {
                 this.overseaDDosDefendFlow = overseaDDosDefendFlow;
@@ -920,10 +825,7 @@ public class DescribeDnsProductInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the overseas line.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>Countries</p>
+             * OverseaLine.
              */
             public Builder overseaLine(String overseaLine) {
                 this.overseaLine = overseaLine;
@@ -931,10 +833,7 @@ public class DescribeDnsProductInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The billing method.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>Subscription</p>
+             * PaymentType.
              */
             public Builder paymentType(String paymentType) {
                 this.paymentType = paymentType;
@@ -942,14 +841,7 @@ public class DescribeDnsProductInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the DNS request lines are regional lines.</p>
-             * <ul>
-             * <li>true: The DNS request lines are regional lines.</li>
-             * <li>false: The DNS request lines are not regional lines.</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>true</p>
+             * RegionLines.
              */
             public Builder regionLines(Boolean regionLines) {
                 this.regionLines = regionLines;
@@ -957,16 +849,7 @@ public class DescribeDnsProductInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The search engine resolution lines. Valid values:</p>
-             * <ul>
-             * <li>Google</li>
-             * <li>Baidu</li>
-             * <li>Bing</li>
-             * <li>Youdao</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>Search Engine Robots,Google Robots,Baidu Robots,Bing Robots</p>
+             * SearchEngineLines.
              */
             public Builder searchEngineLines(String searchEngineLines) {
                 this.searchEngineLines = searchEngineLines;
@@ -974,10 +857,7 @@ public class DescribeDnsProductInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the DNS instance was purchased.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>2015-11-12T09:23Z</p>
+             * StartTime.
              */
             public Builder startTime(String startTime) {
                 this.startTime = startTime;
@@ -985,10 +865,7 @@ public class DescribeDnsProductInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The UNIX timestamp representing when the DNS instance was purchased.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>1474335170000</p>
+             * StartTimestamp.
              */
             public Builder startTimestamp(Long startTimestamp) {
                 this.startTimestamp = startTimestamp;
@@ -996,10 +873,7 @@ public class DescribeDnsProductInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of subdomain name levels.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>6</p>
+             * SubDomainLevel.
              */
             public Builder subDomainLevel(Long subDomainLevel) {
                 this.subDomainLevel = subDomainLevel;
@@ -1007,10 +881,7 @@ public class DescribeDnsProductInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The minimum TTL. Unit: seconds.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>10</p>
+             * TTLMinValue.
              */
             public Builder TTLMinValue(Long TTLMinValue) {
                 this.TTLMinValue = TTLMinValue;
@@ -1018,10 +889,7 @@ public class DescribeDnsProductInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The URL forwarding quantity.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>20</p>
+             * URLForwardCount.
              */
             public Builder URLForwardCount(Long URLForwardCount) {
                 this.URLForwardCount = URLForwardCount;
@@ -1029,10 +897,7 @@ public class DescribeDnsProductInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The version code of the Alibaba Cloud DNS instance.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>version1</p>
+             * VersionCode.
              */
             public Builder versionCode(String versionCode) {
                 this.versionCode = versionCode;
@@ -1040,10 +905,7 @@ public class DescribeDnsProductInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The version name of the Alibaba Cloud DNS instance.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>Alibaba Cloud DNS</p>
+             * VersionName.
              */
             public Builder versionName(String versionName) {
                 this.versionName = versionName;

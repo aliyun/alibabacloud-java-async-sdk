@@ -59,7 +59,10 @@ public class DescribeIspFlushCacheRemainQuotaRequest extends Request {
         } 
 
         /**
-         * Lang.
+         * <p>The language of the response. Valid values: zh for Chinese, en for English.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>zh</p>
          */
         public Builder lang(String lang) {
             this.putQueryParameter("Lang", lang);

@@ -262,7 +262,7 @@ public class DescribeGtmInstanceResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The number of access policies of the GTM instance.</p>
+         * <p>The number of access policies.</p>
          * 
          * <strong>example:</strong>
          * <p>5</p>
@@ -273,7 +273,7 @@ public class DescribeGtmInstanceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The number of address pools of the GTM instance.</p>
+         * <p>The number of address pools.</p>
          * 
          * <strong>example:</strong>
          * <p>5</p>
@@ -284,10 +284,10 @@ public class DescribeGtmInstanceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The alert group of the GTM instance.</p>
+         * <p>The alert group.</p>
          * 
          * <strong>example:</strong>
-         * <p>[\&quot;Daily test - R&amp;D group\&quot;]</p>
+         * <p>[&quot;Daily Test-R&amp;D Team&quot;]</p>
          */
         public Builder alertGroup(String alertGroup) {
             this.alertGroup = alertGroup;
@@ -295,10 +295,10 @@ public class DescribeGtmInstanceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The domain name of the GTM instance to which the service domain name is mapped by using a CNAME record.</p>
+         * <p>The CNAME access domain name.</p>
          * 
          * <strong>example:</strong>
-         * <p>instance1.14.com</p>
+         * <p>gtm-cn-wwo3a3hbz**.dns-example.top</p>
          */
         public Builder cname(String cname) {
             this.cname = cname;
@@ -306,14 +306,14 @@ public class DescribeGtmInstanceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the CNAME is a custom domain name or is assigned by the system. Valid values:</p>
+         * <p>The access mode. Valid values:</p>
          * <ul>
-         * <li><strong>SYSTEM_ASSIGN</strong></li>
-         * <li><strong>CUSTOM</strong></li>
+         * <li><strong>SYSTEM_ASSIGN</strong>: System-assigned.</li>
+         * <li><strong>CUSTOM</strong>: Custom.</li>
          * </ul>
          * 
          * <strong>example:</strong>
-         * <p>SYSTEM_ASSIGN</p>
+         * <p>CUSTOM</p>
          */
         public Builder cnameMode(String cnameMode) {
             this.cnameMode = cnameMode;
@@ -321,7 +321,7 @@ public class DescribeGtmInstanceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The time when the GTM instance was created.</p>
+         * <p>The time when the instance was created. The time is displayed in UTC in the YYYY-MM-DDTHH:mmZ format.</p>
          * 
          * <strong>example:</strong>
          * <p>2018-06-06T11:34Z</p>
@@ -332,7 +332,7 @@ public class DescribeGtmInstanceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The timestamp that indicates the time when the GTM instance was created.</p>
+         * <p>The creation time of the instance. The value is a UNIX timestamp.</p>
          * 
          * <strong>example:</strong>
          * <p>1528284856000</p>
@@ -343,7 +343,7 @@ public class DescribeGtmInstanceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The time when the GTM instance expires.</p>
+         * <p>The time when the instance expires. The time is displayed in UTC in the YYYY-MM-DDTHH:mmZ format.</p>
          * 
          * <strong>example:</strong>
          * <p>2018-06-06T11:34Z</p>
@@ -354,7 +354,7 @@ public class DescribeGtmInstanceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The timestamp that indicates the time when the GTM instance expires.</p>
+         * <p>The time when the instance expires. The value is a UNIX timestamp.</p>
          * 
          * <strong>example:</strong>
          * <p>1528284856000</p>
@@ -365,10 +365,10 @@ public class DescribeGtmInstanceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the GTM instance.</p>
+         * <p>The GTM instance ID.</p>
          * 
          * <strong>example:</strong>
-         * <p>instance1</p>
+         * <p>gtm-cn-wwo3a3hbz**</p>
          */
         public Builder instanceId(String instanceId) {
             this.instanceId = instanceId;
@@ -376,7 +376,7 @@ public class DescribeGtmInstanceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The name of the GTM instance.</p>
+         * <p>The name of the instance.</p>
          * 
          * <strong>example:</strong>
          * <p>test</p>
@@ -389,8 +389,8 @@ public class DescribeGtmInstanceResponseBody extends TeaModel {
         /**
          * <p>The load balancing policy. Valid values:</p>
          * <ul>
-         * <li><strong>ALL_RR</strong>: round robin</li>
-         * <li><strong>RATIO</strong>: weighted round-robin</li>
+         * <li><strong>ALL_RR</strong>: Round-robin.</li>
+         * <li><strong>RATIO</strong>: Weighted round-robin.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -402,7 +402,7 @@ public class DescribeGtmInstanceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the request.</p>
+         * <p>The unique ID of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>E41AA251-F9BA-48C6-99B2-2B82B26A573A</p>
@@ -424,7 +424,7 @@ public class DescribeGtmInstanceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The global time to live (TTL).</p>
+         * <p>The global time-to-live (TTL).</p>
          * 
          * <strong>example:</strong>
          * <p>60</p>
@@ -435,10 +435,10 @@ public class DescribeGtmInstanceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The domain name of the application.</p>
+         * <p>The user domain name.</p>
          * 
          * <strong>example:</strong>
-         * <p><a href="http://www.example.com">www.example.com</a></p>
+         * <p>dns-example.top</p>
          */
         public Builder userDomainName(String userDomainName) {
             this.userDomainName = userDomainName;

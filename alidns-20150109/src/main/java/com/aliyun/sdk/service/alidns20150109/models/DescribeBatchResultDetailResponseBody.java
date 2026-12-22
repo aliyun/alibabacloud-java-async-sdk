@@ -106,7 +106,7 @@ public class DescribeBatchResultDetailResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The detailed results of the batch operation.</p>
+         * BatchResultDetails.
          */
         public Builder batchResultDetails(BatchResultDetails batchResultDetails) {
             this.batchResultDetails = batchResultDetails;
@@ -114,7 +114,7 @@ public class DescribeBatchResultDetailResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The page number.</p>
+         * <p>The current page number.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -125,7 +125,7 @@ public class DescribeBatchResultDetailResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The number of entries per page.</p>
+         * <p>The page size.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -147,7 +147,7 @@ public class DescribeBatchResultDetailResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of entries returned.</p>
+         * <p>The total number of records.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -398,10 +398,7 @@ public class DescribeBatchResultDetailResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The type of the batch operation.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>DOMAIN_ADD</p>
+             * BatchType.
              */
             public Builder batchType(String batchType) {
                 this.batchType = batchType;
@@ -409,10 +406,7 @@ public class DescribeBatchResultDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The domain name.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>example.com</p>
+             * Domain.
              */
             public Builder domain(String domain) {
                 this.domain = domain;
@@ -420,10 +414,7 @@ public class DescribeBatchResultDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The line code.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>default</p>
+             * Line.
              */
             public Builder line(String line) {
                 this.line = line;
@@ -431,10 +422,7 @@ public class DescribeBatchResultDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The new hostname.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>demo-batch-7</p>
+             * NewRr.
              */
             public Builder newRr(String newRr) {
                 this.newRr = newRr;
@@ -442,10 +430,7 @@ public class DescribeBatchResultDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The new record value.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>192.0.2.254</p>
+             * NewValue.
              */
             public Builder newValue(String newValue) {
                 this.newValue = newValue;
@@ -453,10 +438,7 @@ public class DescribeBatchResultDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the operation was performed. The time follows the ISO 8601 standard in the YYYY-MM-DDThh:mm:ss format. The time is displayed in UTC.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>2019-08-22 18:02:58</p>
+             * OperateDateStr.
              */
             public Builder operateDateStr(String operateDateStr) {
                 this.operateDateStr = operateDateStr;
@@ -464,10 +446,7 @@ public class DescribeBatchResultDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The priority of the mail exchanger (MX) record.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>10</p>
+             * Priority.
              */
             public Builder priority(String priority) {
                 this.priority = priority;
@@ -475,10 +454,7 @@ public class DescribeBatchResultDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The cause of the execution failure.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>Task lock fail</p>
+             * Reason.
              */
             public Builder reason(String reason) {
                 this.reason = reason;
@@ -486,10 +462,7 @@ public class DescribeBatchResultDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the DNS record.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>123456789</p>
+             * RecordId.
              */
             public Builder recordId(String recordId) {
                 this.recordId = recordId;
@@ -497,10 +470,7 @@ public class DescribeBatchResultDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The description of the DNS record.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>remark</p>
+             * Remark.
              */
             public Builder remark(String remark) {
                 this.remark = remark;
@@ -508,10 +478,7 @@ public class DescribeBatchResultDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The hostname.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>www</p>
+             * Rr.
              */
             public Builder rr(String rr) {
                 this.rr = rr;
@@ -519,10 +486,7 @@ public class DescribeBatchResultDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The status of the DNS record.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>stop</p>
+             * RrStatus.
              */
             public Builder rrStatus(String rrStatus) {
                 this.rrStatus = rrStatus;
@@ -530,10 +494,7 @@ public class DescribeBatchResultDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The execution result of the batch operation. Valid values: <strong>true</strong>: The operation succeeded. <strong>false</strong>: The operation failed.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>true</p>
+             * Status.
              */
             public Builder status(Boolean status) {
                 this.status = status;
@@ -541,10 +502,7 @@ public class DescribeBatchResultDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time-to-live (TTL) of the DNS record.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>600</p>
+             * Ttl.
              */
             public Builder ttl(String ttl) {
                 this.ttl = ttl;
@@ -552,10 +510,7 @@ public class DescribeBatchResultDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the DNS record.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>A</p>
+             * Type.
              */
             public Builder type(String type) {
                 this.type = type;
@@ -563,10 +518,7 @@ public class DescribeBatchResultDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The value of the DNS record.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>192.0.2.0</p>
+             * Value.
              */
             public Builder value(String value) {
                 this.value = value;

@@ -67,7 +67,7 @@ public class DescribeInterAuthStatisticsHistoryResponseBody extends TeaModel {
         } 
 
         /**
-         * Data.
+         * <p>The list of returned data.</p>
          */
         public Builder data(java.util.List<Data> data) {
             this.data = data;
@@ -209,7 +209,10 @@ public class DescribeInterAuthStatisticsHistoryResponseBody extends TeaModel {
             } 
 
             /**
-             * Count.
+             * <p>The number of requests.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>20</p>
              */
             public Builder count(Long count) {
                 this.count = count;
@@ -217,7 +220,10 @@ public class DescribeInterAuthStatisticsHistoryResponseBody extends TeaModel {
             }
 
             /**
-             * DomainName.
+             * <p>The domain name.</p>
+             * 
+             * <strong>example:</strong>
+             * <p><a href="http://www.example.com">www.example.com</a></p>
              */
             public Builder domainName(String domainName) {
                 this.domainName = domainName;
@@ -225,7 +231,16 @@ public class DescribeInterAuthStatisticsHistoryResponseBody extends TeaModel {
             }
 
             /**
-             * Protocol.
+             * <p>The protocol type of the DNS resolution query request:</p>
+             * <ul>
+             * <li><p>UDP</p>
+             * </li>
+             * <li><p>TCP</p>
+             * </li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>HTTP</p>
              */
             public Builder protocol(String protocol) {
                 this.protocol = protocol;
@@ -233,7 +248,10 @@ public class DescribeInterAuthStatisticsHistoryResponseBody extends TeaModel {
             }
 
             /**
-             * Qtype.
+             * <p>The request record type.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>A</p>
              */
             public Builder qtype(String qtype) {
                 this.qtype = qtype;
@@ -241,7 +259,10 @@ public class DescribeInterAuthStatisticsHistoryResponseBody extends TeaModel {
             }
 
             /**
-             * Ratio.
+             * <p>The success rate or proportion.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>100</p>
              */
             public Builder ratio(Long ratio) {
                 this.ratio = ratio;
@@ -249,7 +270,10 @@ public class DescribeInterAuthStatisticsHistoryResponseBody extends TeaModel {
             }
 
             /**
-             * Timestamp.
+             * <p>The statistical timestamp. Unit: milliseconds.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1706716800000</p>
              */
             public Builder timestamp(Long timestamp) {
                 this.timestamp = timestamp;
@@ -257,7 +281,10 @@ public class DescribeInterAuthStatisticsHistoryResponseBody extends TeaModel {
             }
 
             /**
-             * ZoneName.
+             * <p>The zone name.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>example.com</p>
              */
             public Builder zoneName(String zoneName) {
                 this.zoneName = zoneName;

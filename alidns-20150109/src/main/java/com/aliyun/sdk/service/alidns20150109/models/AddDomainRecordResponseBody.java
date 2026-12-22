@@ -67,10 +67,10 @@ public class AddDomainRecordResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The ID of the DNS record.</p>
+         * <p>The DNS record ID.</p>
          * 
          * <strong>example:</strong>
-         * <p>9999985</p>
+         * <p>999******</p>
          */
         public Builder recordId(String recordId) {
             this.recordId = recordId;

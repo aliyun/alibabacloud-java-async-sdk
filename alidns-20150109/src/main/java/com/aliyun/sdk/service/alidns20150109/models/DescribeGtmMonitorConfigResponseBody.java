@@ -197,7 +197,7 @@ public class DescribeGtmMonitorConfigResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The time when the health check configuration was created.</p>
+         * <p>The creation time in UTC. Format: YYYY-MM-DDTHH:mmZ.</p>
          * 
          * <strong>example:</strong>
          * <p>2017-12-28T13:08Z</p>
@@ -208,7 +208,7 @@ public class DescribeGtmMonitorConfigResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The timestamp that indicates the time when the health check configuration was created.</p>
+         * <p>The creation timestamp.</p>
          * 
          * <strong>example:</strong>
          * <p>1527690629357</p>
@@ -219,7 +219,7 @@ public class DescribeGtmMonitorConfigResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The maximum number of consecutive exceptions detected. If the number of consecutive exceptions detected reaches the maximum number, the application service is deemed abnormal.</p>
+         * <p>The number of consecutive checks.</p>
          * 
          * <strong>example:</strong>
          * <p>3</p>
@@ -230,7 +230,7 @@ public class DescribeGtmMonitorConfigResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The health check interval. Unit: seconds. The value is 60.</p>
+         * <p>The health check interval in seconds. Valid value: 60.</p>
          * 
          * <strong>example:</strong>
          * <p>60</p>
@@ -241,7 +241,7 @@ public class DescribeGtmMonitorConfigResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The monitored nodes.</p>
+         * IspCityNodes.
          */
         public Builder ispCityNodes(IspCityNodes ispCityNodes) {
             this.ispCityNodes = ispCityNodes;
@@ -260,25 +260,25 @@ public class DescribeGtmMonitorConfigResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The extended information, that is, the parameters required for the protocol. Different protocols require different parameters:</p>
-         * <p>HTTP or HTTPS:</p>
+         * <p>The extended information. Parameters vary based on the protocol:</p>
+         * <p>HTTP and HTTPS:</p>
          * <ul>
-         * <li>port: the port to check.</li>
-         * <li>failureRate: the failure rate.</li>
-         * <li>code: the status code threshold. If the returned status code is greater than the specified threshold, the application service is deemed abnormal. Valid values: 400 and 500.</li>
-         * <li>host: the host configuration.</li>
-         * <li>path: the health check URL.</li>
+         * <li>port: The health check port.</li>
+         * <li>failureRate: The failure rate.</li>
+         * <li>code: The return code. A return code greater than this value is considered abnormal. Valid values: 400 and 500.</li>
+         * <li>host: The host setting.</li>
+         * <li>path: The URL path.</li>
          * </ul>
          * <p>PING:</p>
          * <ul>
-         * <li>packetNum: the number of ping packets.</li>
-         * <li>packetLossRate: the loss rate of ping packets.</li>
-         * <li>failureRate: the failure rate.</li>
+         * <li>packetNum: The number of ping packets.</li>
+         * <li>packetLossRate: The ping packet loss rate.</li>
+         * <li>failureRate: The failure rate.</li>
          * </ul>
          * <p>TCP:</p>
          * <ul>
-         * <li>port: the port to check.</li>
-         * <li>failureRate: the failure rate.</li>
+         * <li>port: The health check port.</li>
+         * <li>failureRate: The failure rate.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -290,7 +290,7 @@ public class DescribeGtmMonitorConfigResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The protocol used for the health check.</p>
+         * <p>The health check protocol.</p>
          * 
          * <strong>example:</strong>
          * <p>HTTP</p>
@@ -301,7 +301,7 @@ public class DescribeGtmMonitorConfigResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the request.</p>
+         * <p>The unique request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>6856BCF6-11D6-4D7E-AC53-FD579933522B</p>
@@ -312,7 +312,7 @@ public class DescribeGtmMonitorConfigResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The health check timeout period. Unit: milliseconds. Valid values: 2000, 3000, 5000, and 10000.</p>
+         * <p>The timeout period in milliseconds. Valid values: 2000, 3000, 5000, and 10000.</p>
          * 
          * <strong>example:</strong>
          * <p>3000</p>
@@ -323,7 +323,7 @@ public class DescribeGtmMonitorConfigResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The time when the health check configuration was last updated.</p>
+         * <p>The update time in UTC. Format: YYYY-MM-DDTHH:mmZ.</p>
          * 
          * <strong>example:</strong>
          * <p>2017-12-28T13:08Z</p>
@@ -334,7 +334,7 @@ public class DescribeGtmMonitorConfigResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The timestamp that indicates the time when the health check configuration was last updated.</p>
+         * <p>The update timestamp.</p>
          * 
          * <strong>example:</strong>
          * <p>1527690629357</p>
@@ -455,10 +455,7 @@ public class DescribeGtmMonitorConfigResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The code of the city where the monitored node is deployed.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>503</p>
+             * CityCode.
              */
             public Builder cityCode(String cityCode) {
                 this.cityCode = cityCode;
@@ -466,10 +463,7 @@ public class DescribeGtmMonitorConfigResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The display name of the city where the monitored node is deployed.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>Zhangjiakou</p>
+             * CityName.
              */
             public Builder cityName(String cityName) {
                 this.cityName = cityName;
@@ -477,10 +471,7 @@ public class DescribeGtmMonitorConfigResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The code of the country where the monitored node is deployed.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>001</p>
+             * CountryCode.
              */
             public Builder countryCode(String countryCode) {
                 this.countryCode = countryCode;
@@ -488,10 +479,7 @@ public class DescribeGtmMonitorConfigResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The display name of the country where the monitored node is deployed.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>China</p>
+             * CountryName.
              */
             public Builder countryName(String countryName) {
                 this.countryName = countryName;
@@ -499,10 +487,7 @@ public class DescribeGtmMonitorConfigResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The code of the Internet service provider (ISP) to which the monitored node belongs.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>465</p>
+             * IspCode.
              */
             public Builder ispCode(String ispCode) {
                 this.ispCode = ispCode;
@@ -510,10 +495,7 @@ public class DescribeGtmMonitorConfigResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The display name of the ISP to which the monitored node belongs.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>Alibaba</p>
+             * IspName.
              */
             public Builder ispName(String ispName) {
                 this.ispName = ispName;

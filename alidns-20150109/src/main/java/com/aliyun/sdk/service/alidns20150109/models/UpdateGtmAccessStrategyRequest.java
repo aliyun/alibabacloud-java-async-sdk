@@ -130,7 +130,7 @@ public class UpdateGtmAccessStrategyRequest extends Request {
         } 
 
         /**
-         * <p>The line codes of access regions.</p>
+         * <p>The source of the resolution request.</p>
          * 
          * <strong>example:</strong>
          * <p>[&quot;default&quot;, &quot;mobile&quot;]</p>
@@ -142,7 +142,7 @@ public class UpdateGtmAccessStrategyRequest extends Request {
         }
 
         /**
-         * <p>The ID of the default address pool.</p>
+         * <p>The ID of the primary address pool set.</p>
          * 
          * <strong>example:</strong>
          * <p>hrsix</p>
@@ -154,7 +154,7 @@ public class UpdateGtmAccessStrategyRequest extends Request {
         }
 
         /**
-         * <p>The ID of the failover address pool.</p>
+         * <p>The ID of the failover address pool set.</p>
          * 
          * <strong>example:</strong>
          * <p>hrsyw</p>
@@ -166,7 +166,7 @@ public class UpdateGtmAccessStrategyRequest extends Request {
         }
 
         /**
-         * <p>The language used by the user.</p>
+         * <p>The language.</p>
          * 
          * <strong>example:</strong>
          * <p>en</p>
@@ -178,7 +178,7 @@ public class UpdateGtmAccessStrategyRequest extends Request {
         }
 
         /**
-         * <p>The ID of the access policy that you want to query for the GTM instance.</p>
+         * <p>The policy ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -191,7 +191,10 @@ public class UpdateGtmAccessStrategyRequest extends Request {
         }
 
         /**
-         * <p>The name of the access policy.</p>
+         * <p>The policy name.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Access policy test</p>
          */
         public Builder strategyName(String strategyName) {
             this.putQueryParameter("StrategyName", strategyName);

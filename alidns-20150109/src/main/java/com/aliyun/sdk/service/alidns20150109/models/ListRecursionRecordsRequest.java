@@ -216,7 +216,14 @@ public class ListRecursionRecordsRequest extends Request {
         } 
 
         /**
-         * Enable.
+         * <p>The enabled status of the DNS record. Valid values:</p>
+         * <ul>
+         * <li><strong>enable</strong>: Enabled.</li>
+         * <li><strong>disable</strong>: Disabled.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>enable</p>
          */
         public Builder enable(String enable) {
             this.putQueryParameter("Enable", enable);
@@ -225,7 +232,10 @@ public class ListRecursionRecordsRequest extends Request {
         }
 
         /**
-         * MaxResults.
+         * <p>The maximum number of entries to return for the request.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>100</p>
          */
         public Builder maxResults(Integer maxResults) {
             this.putQueryParameter("MaxResults", maxResults);
@@ -234,7 +244,10 @@ public class ListRecursionRecordsRequest extends Request {
         }
 
         /**
-         * NextToken.
+         * <p>The token for the next query.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>4698691</p>
          */
         public Builder nextToken(String nextToken) {
             this.putQueryParameter("NextToken", nextToken);
@@ -243,6 +256,7 @@ public class ListRecursionRecordsRequest extends Request {
         }
 
         /**
+         * <p>The page number. Pages start from 1. Default value: 1.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -255,6 +269,7 @@ public class ListRecursionRecordsRequest extends Request {
         }
 
         /**
+         * <p>The paging Settings for the number of entries per page in a paged query. Maximum value: 100. Default value: 20.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -267,7 +282,10 @@ public class ListRecursionRecordsRequest extends Request {
         }
 
         /**
-         * Remark.
+         * <p>The remark.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>remark</p>
          */
         public Builder remark(String remark) {
             this.putQueryParameter("Remark", remark);
@@ -276,7 +294,12 @@ public class ListRecursionRecordsRequest extends Request {
         }
 
         /**
-         * RequestSource.
+         * <p>The DNS resolution line. Default value: <strong>default</strong>. For more information, see:</p>
+         * <p>&lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/document_detail/29807.html">DNS resolution lines</a></p>
+         * <p>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/zh/doc-detail/29807.htm">DNS resolution lines</a></p>
+         * 
+         * <strong>example:</strong>
+         * <p>default</p>
          */
         public Builder requestSource(String requestSource) {
             this.putQueryParameter("RequestSource", requestSource);
@@ -285,7 +308,10 @@ public class ListRecursionRecordsRequest extends Request {
         }
 
         /**
-         * Rr.
+         * <p>The host record.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>www</p>
          */
         public Builder rr(String rr) {
             this.putQueryParameter("Rr", rr);
@@ -294,7 +320,10 @@ public class ListRecursionRecordsRequest extends Request {
         }
 
         /**
-         * Ttl.
+         * <p>The local cache time in seconds. Valid values: 5, 30, 60, 3600 (1 hour), 43200 (12 hours), and 86400 (24 hours). Default value: 60.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>60</p>
          */
         public Builder ttl(Integer ttl) {
             this.putQueryParameter("Ttl", ttl);
@@ -303,7 +332,18 @@ public class ListRecursionRecordsRequest extends Request {
         }
 
         /**
-         * Type.
+         * <p>The type of the parse record. Valid values:</p>
+         * <ul>
+         * <li>A: IPv4 record. Maps a domain name to an IPv4 address.</li>
+         * <li>AAAA: IPv6 record. Maps a domain name to an IPv6 address.</li>
+         * <li>CNAME: Canonical name record. Points a domain name to another domain name.</li>
+         * <li>MX: Mail exchange record. Points a domain name to a mail server address.</li>
+         * <li>TXT: Text record. An arbitrary readable text DNS record.</li>
+         * <li>SRV: Server resource record. Used for the identity of a specific service used by a server, commonly used in folder management for Microsoft systems.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>A</p>
          */
         public Builder type(String type) {
             this.putQueryParameter("Type", type);
@@ -312,7 +352,10 @@ public class ListRecursionRecordsRequest extends Request {
         }
 
         /**
-         * Weight.
+         * <p>The weight of the DNS record. Valid values: 0 to 100.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
          */
         public Builder weight(Integer weight) {
             this.putQueryParameter("Weight", weight);
@@ -321,6 +364,7 @@ public class ListRecursionRecordsRequest extends Request {
         }
 
         /**
+         * <p>The zone ID of the DNS record.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

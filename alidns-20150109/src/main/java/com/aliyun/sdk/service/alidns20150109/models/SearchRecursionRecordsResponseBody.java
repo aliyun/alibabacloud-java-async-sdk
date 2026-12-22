@@ -145,7 +145,10 @@ public class SearchRecursionRecordsResponseBody extends TeaModel {
         } 
 
         /**
-         * MaxResults.
+         * <p>The maximum number of records to return for this request.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>500</p>
          */
         public Builder maxResults(Integer maxResults) {
             this.maxResults = maxResults;
@@ -153,7 +156,10 @@ public class SearchRecursionRecordsResponseBody extends TeaModel {
         }
 
         /**
-         * NextToken.
+         * <p>The token for the next query.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>4698691</p>
          */
         public Builder nextToken(String nextToken) {
             this.nextToken = nextToken;
@@ -161,7 +167,10 @@ public class SearchRecursionRecordsResponseBody extends TeaModel {
         }
 
         /**
-         * PageNumber.
+         * <p>The page number. Pages start from <strong>1</strong>. Default value: <strong>1</strong>.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
          */
         public Builder pageNumber(Integer pageNumber) {
             this.pageNumber = pageNumber;
@@ -169,7 +178,10 @@ public class SearchRecursionRecordsResponseBody extends TeaModel {
         }
 
         /**
-         * PageSize.
+         * <p>The Settings for the number of entries per page during paging in a paged query. Maximum value: <strong>100</strong>. Default value: <strong>20</strong>.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
          */
         public Builder pageSize(Integer pageSize) {
             this.pageSize = pageSize;
@@ -185,7 +197,10 @@ public class SearchRecursionRecordsResponseBody extends TeaModel {
         }
 
         /**
-         * RequestId.
+         * <p>The request ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>536E9CAD-DB30-4647-AC87-AA5CC38C5382</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -193,7 +208,10 @@ public class SearchRecursionRecordsResponseBody extends TeaModel {
         }
 
         /**
-         * TotalItems.
+         * <p>The total number of entries.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>100</p>
          */
         public Builder totalItems(Integer totalItems) {
             this.totalItems = totalItems;
@@ -201,7 +219,10 @@ public class SearchRecursionRecordsResponseBody extends TeaModel {
         }
 
         /**
-         * TotalPages.
+         * <p>The total number of pages.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
          */
         public Builder totalPages(Integer totalPages) {
             this.totalPages = totalPages;
@@ -531,10 +552,7 @@ public class SearchRecursionRecordsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>record ID</p>
-             * 
-             * <strong>example:</strong>
-             * <p>1927184083990351872</p>
+             * RecordId.
              */
             public Builder recordId(String recordId) {
                 this.recordId = recordId;
@@ -614,10 +632,7 @@ public class SearchRecursionRecordsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>zone ID</p>
-             * 
-             * <strong>example:</strong>
-             * <p>169783221000012</p>
+             * ZoneId.
              */
             public Builder zoneId(String zoneId) {
                 this.zoneId = zoneId;

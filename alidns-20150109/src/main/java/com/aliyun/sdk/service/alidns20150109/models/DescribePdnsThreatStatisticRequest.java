@@ -101,7 +101,10 @@ public class DescribePdnsThreatStatisticRequest extends Request {
         } 
 
         /**
-         * EndDate.
+         * <p>The end date of the query. Format: YYYY-MM-DD.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2024-07-01</p>
          */
         public Builder endDate(String endDate) {
             this.putQueryParameter("EndDate", endDate);
@@ -110,7 +113,10 @@ public class DescribePdnsThreatStatisticRequest extends Request {
         }
 
         /**
-         * Lang.
+         * <p>Specifies the language of the request and response messages. Valid values: zh for Chinese and en for English. Default value: zh.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>zh</p>
          */
         public Builder lang(String lang) {
             this.putQueryParameter("Lang", lang);
@@ -119,7 +125,10 @@ public class DescribePdnsThreatStatisticRequest extends Request {
         }
 
         /**
-         * StartDate.
+         * <p>The start date of the query. Format: YYYY-MM-DD.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2024-06-14</p>
          */
         public Builder startDate(String startDate) {
             this.putQueryParameter("StartDate", startDate);
@@ -128,7 +137,10 @@ public class DescribePdnsThreatStatisticRequest extends Request {
         }
 
         /**
-         * ThreatSourceIp.
+         * <p>Filters threat requests by source IP address.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>192.168.1.1</p>
          */
         public Builder threatSourceIp(String threatSourceIp) {
             this.putQueryParameter("ThreatSourceIp", threatSourceIp);

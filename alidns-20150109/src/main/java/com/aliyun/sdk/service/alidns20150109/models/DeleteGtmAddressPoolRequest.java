@@ -74,7 +74,7 @@ public class DeleteGtmAddressPoolRequest extends Request {
         } 
 
         /**
-         * <p>The ID of the address pool that you want to delete.</p>
+         * <p>The ID of the address pool.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -87,7 +87,7 @@ public class DeleteGtmAddressPoolRequest extends Request {
         }
 
         /**
-         * <p>The language used by the user.</p>
+         * <p>The language.</p>
          * 
          * <strong>example:</strong>
          * <p>en</p>

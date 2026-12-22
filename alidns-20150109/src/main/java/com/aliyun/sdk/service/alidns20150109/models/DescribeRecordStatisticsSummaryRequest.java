@@ -192,7 +192,7 @@ public class DescribeRecordStatisticsSummaryRequest extends Request {
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>dns-example.com</p>
+         * <p>example.top</p>
          */
         public Builder domainName(String domainName) {
             this.putQueryParameter("DomainName", domainName);
@@ -201,10 +201,12 @@ public class DescribeRecordStatisticsSummaryRequest extends Request {
         }
 
         /**
-         * <p>The type of the domain name. The parameter value is not case-sensitive. Valid values:</p>
+         * <p>The domain name type. This parameter is case-insensitive. Valid values: </p>
          * <ul>
-         * <li>PUBLIC (default): hosted public domain name</li>
-         * <li>CACHE: cache-accelerated domain name</li>
+         * <li><p>PUBLIC: authoritative hosted domain name (default).</p>
+         * </li>
+         * <li><p>CACHE: authoritative proxy domain name.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -217,8 +219,8 @@ public class DescribeRecordStatisticsSummaryRequest extends Request {
         }
 
         /**
-         * <p>The end date of the query. Specify the start date in the <strong>YYYY-MM-DD</strong> format.</p>
-         * <p>The default value is the day when you query the data.</p>
+         * <p>The end time of the query. Format: <strong>YYYY-MM-DD</strong>.</p>
+         * <p>Default value: the current day.</p>
          * 
          * <strong>example:</strong>
          * <p>2019-07-04</p>
@@ -230,7 +232,7 @@ public class DescribeRecordStatisticsSummaryRequest extends Request {
         }
 
         /**
-         * <p>The keyword for searches in %KeyWord% mode. The value is not case-sensitive.</p>
+         * <p>The keyword. The search is performed in the &quot;%Keyword%&quot; pattern and is case-insensitive.</p>
          * 
          * <strong>example:</strong>
          * <p>test</p>
@@ -242,7 +244,12 @@ public class DescribeRecordStatisticsSummaryRequest extends Request {
         }
 
         /**
-         * <p>The language.</p>
+         * <p>The language of the returned values. Valid values:</p>
+         * <ul>
+         * <li>zh: Chinese.</li>
+         * <li>en: English.</li>
+         * </ul>
+         * <p>Default value: en.</p>
          * 
          * <strong>example:</strong>
          * <p>en</p>
@@ -254,7 +261,7 @@ public class DescribeRecordStatisticsSummaryRequest extends Request {
         }
 
         /**
-         * <p>The page number. Pages start from page <strong>1</strong>. Default value: <strong>1</strong>.</p>
+         * <p>The current page number. Pages start from <strong>1</strong>. Default value: <strong>1</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -266,7 +273,7 @@ public class DescribeRecordStatisticsSummaryRequest extends Request {
         }
 
         /**
-         * <p>The number of entries per page. Valid values: <strong>1 to 100</strong>. Default value: <strong>20</strong>.</p>
+         * <p>The number of entries per page in the paging Settings for a paged query. Maximum value: <strong>100</strong>. Minimum value: <strong>1</strong>. Default value: <strong>20</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -278,10 +285,10 @@ public class DescribeRecordStatisticsSummaryRequest extends Request {
         }
 
         /**
-         * <p>The search mode of the keyword. Valid values:</p>
+         * <p>The search mode for keywords. Valid values:</p>
          * <ul>
-         * <li><strong>LIKE</strong> (default): fuzzy search</li>
-         * <li><strong>EXACT</strong>: exact search</li>
+         * <li><strong>LIKE</strong>: fuzzy search (default).</li>
+         * <li><strong>EXACT</strong>: exact search.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -294,8 +301,8 @@ public class DescribeRecordStatisticsSummaryRequest extends Request {
         }
 
         /**
-         * <p>The start date of the query. Specify the start date in the <strong>YYYY-MM-DD</strong> format.</p>
-         * <p>You can only query the DNS records within the last 90 days.``</p>
+         * <p>The start time of the query. Format: <strong>YYYY-MM-DD</strong>.</p>
+         * <p>You can only query records from the last 90 days. That is, StartDate &gt;= Now - 90.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -308,7 +315,12 @@ public class DescribeRecordStatisticsSummaryRequest extends Request {
         }
 
         /**
-         * <p>The maximum number of DNS requests that you can obtain. You can obtain data about a domain name with DNS request volume less than or equal to the maximum number. For example, if you set this parameter to 100, you can query domain names with less than 100 DNS requests.</p>
+         * <p>The threshold for the number of DNS resolution requests. This parameter is used to query domain names whose number of resolution requests is less than or equal to the specified threshold. The value must be an integer greater than or equal to 0. Examples:</p>
+         * <ul>
+         * <li>If you set this parameter to 100, the system queries domain names that have 100 or fewer resolution requests within the specified time period.</li>
+         * <li>If you leave this parameter empty, the system queries all domain names that have resolution requests within the specified time period.</li>
+         * <li>If you set this parameter to 0, the system queries domain names that have no resolution requests within the specified time period. If a domain name is added on the current day and has no requests, you can query it the next day.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>12</p>

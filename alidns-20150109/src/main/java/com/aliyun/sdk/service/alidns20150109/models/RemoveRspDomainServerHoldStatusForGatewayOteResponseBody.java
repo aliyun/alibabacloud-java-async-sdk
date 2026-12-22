@@ -106,7 +106,7 @@ public class RemoveRspDomainServerHoldStatusForGatewayOteResponseBody extends Te
         } 
 
         /**
-         * AccessDeniedDetail.
+         * <p>Detailed information about access denial. This field appears only when RAM authentication fails.</p>
          */
         public Builder accessDeniedDetail(AccessDeniedDetail accessDeniedDetail) {
             this.accessDeniedDetail = accessDeniedDetail;
@@ -114,7 +114,7 @@ public class RemoveRspDomainServerHoldStatusForGatewayOteResponseBody extends Te
         }
 
         /**
-         * Data.
+         * <p>List of returned data items.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -122,7 +122,10 @@ public class RemoveRspDomainServerHoldStatusForGatewayOteResponseBody extends Te
         }
 
         /**
-         * RecoverableError.
+         * <p>Indicates whether you can retry the request after failure. <code>true</code>: retry is allowed. <code>false</code>: retry is not allowed.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder recoverableError(Boolean recoverableError) {
             this.recoverableError = recoverableError;
@@ -130,7 +133,10 @@ public class RemoveRspDomainServerHoldStatusForGatewayOteResponseBody extends Te
         }
 
         /**
-         * RequestId.
+         * <p>Unique ID of the request</p>
+         * 
+         * <strong>example:</strong>
+         * <p>0629502C-6224-5DC9-A8ED-2ED73A2E3931</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -138,7 +144,10 @@ public class RemoveRspDomainServerHoldStatusForGatewayOteResponseBody extends Te
         }
 
         /**
-         * Success.
+         * <p>Indicates whether the request succeeded. <code>true</code>: succeeded. <code>false</code>: failed.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder success(Boolean success) {
             this.success = success;
@@ -269,7 +278,10 @@ public class RemoveRspDomainServerHoldStatusForGatewayOteResponseBody extends Te
             } 
 
             /**
-             * AuthAction.
+             * <p>The unauthorized operation that was attempted.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>RemoveRspDomainServerHoldStatusForGatewayOte</p>
              */
             public Builder authAction(String authAction) {
                 this.authAction = authAction;
@@ -277,7 +289,10 @@ public class RemoveRspDomainServerHoldStatusForGatewayOteResponseBody extends Te
             }
 
             /**
-             * AuthPrincipalDisplayName.
+             * <p>Display name of the authenticated entity</p>
+             * 
+             * <strong>example:</strong>
+             * <p>2015555733387XXXX</p>
              */
             public Builder authPrincipalDisplayName(String authPrincipalDisplayName) {
                 this.authPrincipalDisplayName = authPrincipalDisplayName;
@@ -285,7 +300,10 @@ public class RemoveRspDomainServerHoldStatusForGatewayOteResponseBody extends Te
             }
 
             /**
-             * AuthPrincipalOwnerId.
+             * <p>ID of the owner of the authenticated entity</p>
+             * 
+             * <strong>example:</strong>
+             * <p>10469733312XXX</p>
              */
             public Builder authPrincipalOwnerId(String authPrincipalOwnerId) {
                 this.authPrincipalOwnerId = authPrincipalOwnerId;
@@ -293,7 +311,10 @@ public class RemoveRspDomainServerHoldStatusForGatewayOteResponseBody extends Te
             }
 
             /**
-             * AuthPrincipalType.
+             * <p>Type of identity</p>
+             * 
+             * <strong>example:</strong>
+             * <p>SubUser</p>
              */
             public Builder authPrincipalType(String authPrincipalType) {
                 this.authPrincipalType = authPrincipalType;
@@ -301,7 +322,10 @@ public class RemoveRspDomainServerHoldStatusForGatewayOteResponseBody extends Te
             }
 
             /**
-             * EncodedDiagnosticMessage.
+             * <p>Encrypted diagnostic message</p>
+             * 
+             * <strong>example:</strong>
+             * <p>AQEAAAAAaNIARXXXXUQwNjE0LUQzN0XXXXVEQy1BQzExLTMzXXXXNTkxRjk1Ng==</p>
              */
             public Builder encodedDiagnosticMessage(String encodedDiagnosticMessage) {
                 this.encodedDiagnosticMessage = encodedDiagnosticMessage;
@@ -309,7 +333,16 @@ public class RemoveRspDomainServerHoldStatusForGatewayOteResponseBody extends Te
             }
 
             /**
-             * NoPermissionType.
+             * <p>Reason for authentication failure. Valid values:</p>
+             * <ul>
+             * <li><p>ExplicitDeny: explicit denial</p>
+             * </li>
+             * <li><p>ImplicitDeny: implicit denial</p>
+             * </li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>ImplicitDeny</p>
              */
             public Builder noPermissionType(String noPermissionType) {
                 this.noPermissionType = noPermissionType;
@@ -317,7 +350,10 @@ public class RemoveRspDomainServerHoldStatusForGatewayOteResponseBody extends Te
             }
 
             /**
-             * PolicyType.
+             * <p>Type of policy</p>
+             * 
+             * <strong>example:</strong>
+             * <p>DlpSend</p>
              */
             public Builder policyType(String policyType) {
                 this.policyType = policyType;
@@ -371,7 +407,10 @@ public class RemoveRspDomainServerHoldStatusForGatewayOteResponseBody extends Te
             } 
 
             /**
-             * DomainName.
+             * <p>Domain name</p>
+             * 
+             * <strong>example:</strong>
+             * <p>example.com</p>
              */
             public Builder domainName(String domainName) {
                 this.domainName = domainName;

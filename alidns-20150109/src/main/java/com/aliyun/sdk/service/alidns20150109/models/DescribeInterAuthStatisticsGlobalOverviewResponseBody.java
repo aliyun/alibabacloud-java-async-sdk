@@ -67,7 +67,7 @@ public class DescribeInterAuthStatisticsGlobalOverviewResponseBody extends TeaMo
         } 
 
         /**
-         * Data.
+         * <p>The list of request volume data.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -170,7 +170,10 @@ public class DescribeInterAuthStatisticsGlobalOverviewResponseBody extends TeaMo
             } 
 
             /**
-             * AvgSuccessRatio.
+             * <p>The average success rate.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>72</p>
              */
             public Builder avgSuccessRatio(Long avgSuccessRatio) {
                 this.avgSuccessRatio = avgSuccessRatio;
@@ -178,7 +181,10 @@ public class DescribeInterAuthStatisticsGlobalOverviewResponseBody extends TeaMo
             }
 
             /**
-             * AvgSuccessRatioTrend.
+             * <p>The trend of the average success rate.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>75</p>
              */
             public Builder avgSuccessRatioTrend(Long avgSuccessRatioTrend) {
                 this.avgSuccessRatioTrend = avgSuccessRatioTrend;
@@ -186,7 +192,10 @@ public class DescribeInterAuthStatisticsGlobalOverviewResponseBody extends TeaMo
             }
 
             /**
-             * TotalResolveCount.
+             * <p>The total number of resolutions.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>18349</p>
              */
             public Builder totalResolveCount(Long totalResolveCount) {
                 this.totalResolveCount = totalResolveCount;
@@ -194,7 +203,10 @@ public class DescribeInterAuthStatisticsGlobalOverviewResponseBody extends TeaMo
             }
 
             /**
-             * TotalResolveCountTrend.
+             * <p>The trend of the total number of resolutions.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>2341</p>
              */
             public Builder totalResolveCountTrend(Long totalResolveCountTrend) {
                 this.totalResolveCountTrend = totalResolveCountTrend;

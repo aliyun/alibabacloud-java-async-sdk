@@ -88,7 +88,7 @@ public class DescribeGtmInstanceRequest extends Request {
         } 
 
         /**
-         * <p>The ID of the GTM instance.</p>
+         * <p>The GTM instance ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -101,7 +101,7 @@ public class DescribeGtmInstanceRequest extends Request {
         }
 
         /**
-         * <p>The language of the values of specific response parameters.</p>
+         * <p>The language.</p>
          * 
          * <strong>example:</strong>
          * <p>en</p>
@@ -113,7 +113,7 @@ public class DescribeGtmInstanceRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether additional information is required. Default value: <strong>false</strong>. If the value is <strong>true</strong>, the AccessStrategyNum and AddressPoolNum parameters are returned.</p>
+         * <p>Specifies whether to return additional information. Default value: <strong>false</strong>. If this parameter is set to <strong>true</strong>, the number of access policies (AccessStrategyNum) and the number of address pools (AddressPoolNum) are returned.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>

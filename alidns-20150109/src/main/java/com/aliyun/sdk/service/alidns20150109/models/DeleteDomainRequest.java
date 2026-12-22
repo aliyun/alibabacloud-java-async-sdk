@@ -74,7 +74,7 @@ public class DeleteDomainRequest extends Request {
         } 
 
         /**
-         * <p>The domain name that already exists in Alibaba Cloud DNS. You can call the <a href="https://www.alibabacloud.com/help/zh/dns/api-alidns-2015-01-09-describedomains?spm=a2c63.p38356.help-menu-search-29697.d_0">DescribeDomains</a> operation to obtain the domain name.</p>
+         * <p>The domain name to delete. The domain name must exist in Alibaba Cloud DNS. Call the <a href="https://www.alibabacloud.com/help/en/dns/api-alidns-2015-01-09-describedomains?spm=a2c63.p38356.help-menu-search-29697.d_0">DescribeDomains</a> operation to obtain existing domain names.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -89,8 +89,10 @@ public class DeleteDomainRequest extends Request {
         /**
          * <p>The language of the response. Valid values:</p>
          * <ul>
-         * <li>zh: Chinese</li>
-         * <li>en: English</li>
+         * <li><p>zh: Chinese</p>
+         * </li>
+         * <li><p>en: English</p>
+         * </li>
          * </ul>
          * <p>Default value: en.</p>
          * 

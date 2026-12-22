@@ -74,7 +74,7 @@ public class DescribeGtmMonitorConfigRequest extends Request {
         } 
 
         /**
-         * <p>The language of the values of specific response parameters.</p>
+         * <p>The language.</p>
          * 
          * <strong>example:</strong>
          * <p>en</p>

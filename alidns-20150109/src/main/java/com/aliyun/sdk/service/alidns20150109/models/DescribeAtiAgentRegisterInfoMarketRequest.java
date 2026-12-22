@@ -129,7 +129,10 @@ public class DescribeAtiAgentRegisterInfoMarketRequest extends Request {
         } 
 
         /**
-         * AgentHost.
+         * <p>The domain name of the endpoint that the agent uses to provide external services.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>example.com</p>
          */
         public Builder agentHost(String agentHost) {
             this.putQueryParameter("AgentHost", agentHost);
@@ -138,7 +141,10 @@ public class DescribeAtiAgentRegisterInfoMarketRequest extends Request {
         }
 
         /**
-         * AgentVersion.
+         * <p>The agent version.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>5.0.1</p>
          */
         public Builder agentVersion(String agentVersion) {
             this.putQueryParameter("AgentVersion", agentVersion);
@@ -147,7 +153,10 @@ public class DescribeAtiAgentRegisterInfoMarketRequest extends Request {
         }
 
         /**
-         * ClientToken.
+         * <p>Ensures the idempotence of the request. You can generate a value on your client to ensure that the value is unique across different requests. The ClientToken parameter supports only ASCII characters and can be up to 64 characters in length.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>eyJhbGciOiJIUzI1NiIsInR5cC.....</p>
          */
         public Builder clientToken(String clientToken) {
             this.putQueryParameter("ClientToken", clientToken);
@@ -156,7 +165,10 @@ public class DescribeAtiAgentRegisterInfoMarketRequest extends Request {
         }
 
         /**
-         * MaxResults.
+         * <p>The maximum number of entries to return for this request.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>100</p>
          */
         public Builder maxResults(Integer maxResults) {
             this.putQueryParameter("MaxResults", maxResults);
@@ -165,7 +177,10 @@ public class DescribeAtiAgentRegisterInfoMarketRequest extends Request {
         }
 
         /**
-         * NextToken.
+         * <p>The token used to start the next query.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>4698691</p>
          */
         public Builder nextToken(String nextToken) {
             this.putQueryParameter("NextToken", nextToken);
@@ -174,7 +189,15 @@ public class DescribeAtiAgentRegisterInfoMarketRequest extends Request {
         }
 
         /**
-         * TrustLevel.
+         * <p>The trust and authentication level of the agent. Valid values:</p>
+         * <ul>
+         * <li>BASIC: Basic authentication.</li>
+         * <li>ENHANCED: Enhanced authentication.</li>
+         * <li>HIGHEST: Highest authentication.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>BASIC</p>
          */
         public Builder trustLevel(String trustLevel) {
             this.putQueryParameter("TrustLevel", trustLevel);

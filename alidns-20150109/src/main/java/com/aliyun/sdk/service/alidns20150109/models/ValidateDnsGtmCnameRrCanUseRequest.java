@@ -134,7 +134,11 @@ public class ValidateDnsGtmCnameRrCanUseRequest extends Request {
         } 
 
         /**
+         * <p>The CNAME access mode. Valid values: CUSTOM (custom), SYSTEM_ASSIGN (system-assigned).</p>
          * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>CUSTOM</p>
          */
         public Builder cnameMode(String cnameMode) {
             this.putQueryParameter("CnameMode", cnameMode);
@@ -143,7 +147,11 @@ public class ValidateDnsGtmCnameRrCanUseRequest extends Request {
         }
 
         /**
+         * <p>The custom CNAME host record to be checked.</p>
          * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>www</p>
          */
         public Builder cnameRr(String cnameRr) {
             this.putQueryParameter("CnameRr", cnameRr);
@@ -152,7 +160,11 @@ public class ValidateDnsGtmCnameRrCanUseRequest extends Request {
         }
 
         /**
+         * <p>The CNAME access type. Valid values: PUBLIC (Internet-facing).</p>
          * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>PUBLIC</p>
          */
         public Builder cnameType(String cnameType) {
             this.putQueryParameter("CnameType", cnameType);
@@ -161,7 +173,11 @@ public class ValidateDnsGtmCnameRrCanUseRequest extends Request {
         }
 
         /**
+         * <p>The primary domain name used for CNAME access.</p>
          * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>example.com</p>
          */
         public Builder cnameZone(String cnameZone) {
             this.putQueryParameter("CnameZone", cnameZone);
@@ -170,7 +186,11 @@ public class ValidateDnsGtmCnameRrCanUseRequest extends Request {
         }
 
         /**
+         * <p>The ID of the GTM instance whose hostname is to be checked.</p>
          * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>gtm-cn-wwo3a3hbz**</p>
          */
         public Builder instanceId(String instanceId) {
             this.putQueryParameter("InstanceId", instanceId);
@@ -179,7 +199,10 @@ public class ValidateDnsGtmCnameRrCanUseRequest extends Request {
         }
 
         /**
-         * Lang.
+         * <p>The language of the response. Valid values: zh for Chinese, en for English.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>zh</p>
          */
         public Builder lang(String lang) {
             this.putQueryParameter("Lang", lang);

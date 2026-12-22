@@ -106,7 +106,7 @@ public class DescribeDnsGtmMonitorAvailableConfigResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The nodes that perform health checks on domain names that use public IPv4 addresses.</p>
+         * DomainIpv4IspCityNodes.
          */
         public Builder domainIpv4IspCityNodes(DomainIpv4IspCityNodes domainIpv4IspCityNodes) {
             this.domainIpv4IspCityNodes = domainIpv4IspCityNodes;
@@ -114,7 +114,7 @@ public class DescribeDnsGtmMonitorAvailableConfigResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The nodes that perform health checks on domain names that use public IPv6 addresses.</p>
+         * DomainIpv6IspCityNodes.
          */
         public Builder domainIpv6IspCityNodes(DomainIpv6IspCityNodes domainIpv6IspCityNodes) {
             this.domainIpv6IspCityNodes = domainIpv6IspCityNodes;
@@ -122,7 +122,7 @@ public class DescribeDnsGtmMonitorAvailableConfigResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The nodes that perform health checks on public IPv4 addresses.</p>
+         * Ipv4IspCityNodes.
          */
         public Builder ipv4IspCityNodes(Ipv4IspCityNodes ipv4IspCityNodes) {
             this.ipv4IspCityNodes = ipv4IspCityNodes;
@@ -130,7 +130,7 @@ public class DescribeDnsGtmMonitorAvailableConfigResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The nodes that perform health checks on public IPv6 addresses.</p>
+         * Ipv6IspCityNodes.
          */
         public Builder ipv6IspCityNodes(Ipv6IspCityNodes ipv6IspCityNodes) {
             this.ipv6IspCityNodes = ipv6IspCityNodes;
@@ -138,7 +138,7 @@ public class DescribeDnsGtmMonitorAvailableConfigResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID.</p>
+         * <p>The unique request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>6856BCF6-11D6-4D7E-AC53-FD579933522B</p>
@@ -339,10 +339,7 @@ public class DescribeDnsGtmMonitorAvailableConfigResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The city code.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>503</p>
+             * CityCode.
              */
             public Builder cityCode(String cityCode) {
                 this.cityCode = cityCode;
@@ -350,10 +347,7 @@ public class DescribeDnsGtmMonitorAvailableConfigResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The display name of the city.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>Zhangjiakou</p>
+             * CityName.
              */
             public Builder cityName(String cityName) {
                 this.cityName = cityName;
@@ -361,10 +355,7 @@ public class DescribeDnsGtmMonitorAvailableConfigResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the health check node is selected by default.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>true</p>
+             * DefaultSelected.
              */
             public Builder defaultSelected(Boolean defaultSelected) {
                 this.defaultSelected = defaultSelected;
@@ -372,10 +363,7 @@ public class DescribeDnsGtmMonitorAvailableConfigResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the node group.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>BGP Nodes</p>
+             * GroupName.
              */
             public Builder groupName(String groupName) {
                 this.groupName = groupName;
@@ -383,15 +371,7 @@ public class DescribeDnsGtmMonitorAvailableConfigResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the node group. Valid values:</p>
-             * <ul>
-             * <li>BGP: BGP node</li>
-             * <li>OVERSEAS: node outside the Chinese mainland</li>
-             * <li>ISP: ISP node</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>BGP</p>
+             * GroupType.
              */
             public Builder groupType(String groupType) {
                 this.groupType = groupType;
@@ -399,7 +379,7 @@ public class DescribeDnsGtmMonitorAvailableConfigResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The IP addresses of the health check nodes.</p>
+             * Ips.
              */
             public Builder ips(Ips ips) {
                 this.ips = ips;
@@ -407,10 +387,7 @@ public class DescribeDnsGtmMonitorAvailableConfigResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ISP code.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>465</p>
+             * IspCode.
              */
             public Builder ispCode(String ispCode) {
                 this.ispCode = ispCode;
@@ -418,10 +395,7 @@ public class DescribeDnsGtmMonitorAvailableConfigResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The display name of the ISP.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>Alibaba</p>
+             * IspName.
              */
             public Builder ispName(String ispName) {
                 this.ispName = ispName;
@@ -674,10 +648,7 @@ public class DescribeDnsGtmMonitorAvailableConfigResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The city code.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>503</p>
+             * CityCode.
              */
             public Builder cityCode(String cityCode) {
                 this.cityCode = cityCode;
@@ -685,10 +656,7 @@ public class DescribeDnsGtmMonitorAvailableConfigResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The display name of the city.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>Zhangjiakou</p>
+             * CityName.
              */
             public Builder cityName(String cityName) {
                 this.cityName = cityName;
@@ -696,10 +664,7 @@ public class DescribeDnsGtmMonitorAvailableConfigResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the health check node is selected by default.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>false</p>
+             * DefaultSelected.
              */
             public Builder defaultSelected(Boolean defaultSelected) {
                 this.defaultSelected = defaultSelected;
@@ -707,10 +672,7 @@ public class DescribeDnsGtmMonitorAvailableConfigResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the node group.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>BGP Nodes</p>
+             * GroupName.
              */
             public Builder groupName(String groupName) {
                 this.groupName = groupName;
@@ -718,15 +680,7 @@ public class DescribeDnsGtmMonitorAvailableConfigResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the node group. Valid values:</p>
-             * <ul>
-             * <li>BGP: BGP node</li>
-             * <li>OVERSEAS: node outside the Chinese mainland</li>
-             * <li>ISP: ISP node</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>BGP</p>
+             * GroupType.
              */
             public Builder groupType(String groupType) {
                 this.groupType = groupType;
@@ -734,7 +688,7 @@ public class DescribeDnsGtmMonitorAvailableConfigResponseBody extends TeaModel {
             }
 
             /**
-             * <p>This parameter is not returned.</p>
+             * Ips.
              */
             public Builder ips(DomainIpv6IspCityNodeIps ips) {
                 this.ips = ips;
@@ -742,10 +696,7 @@ public class DescribeDnsGtmMonitorAvailableConfigResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ISP code.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>465</p>
+             * IspCode.
              */
             public Builder ispCode(String ispCode) {
                 this.ispCode = ispCode;
@@ -753,10 +704,7 @@ public class DescribeDnsGtmMonitorAvailableConfigResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The display name of the ISP.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>Alibaba</p>
+             * IspName.
              */
             public Builder ispName(String ispName) {
                 this.ispName = ispName;
@@ -1009,10 +957,7 @@ public class DescribeDnsGtmMonitorAvailableConfigResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The city code.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>503</p>
+             * CityCode.
              */
             public Builder cityCode(String cityCode) {
                 this.cityCode = cityCode;
@@ -1020,10 +965,7 @@ public class DescribeDnsGtmMonitorAvailableConfigResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The display name of the city.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>Zhangjiakou</p>
+             * CityName.
              */
             public Builder cityName(String cityName) {
                 this.cityName = cityName;
@@ -1031,10 +973,7 @@ public class DescribeDnsGtmMonitorAvailableConfigResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the health check node is selected by default.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>true</p>
+             * DefaultSelected.
              */
             public Builder defaultSelected(Boolean defaultSelected) {
                 this.defaultSelected = defaultSelected;
@@ -1042,10 +981,7 @@ public class DescribeDnsGtmMonitorAvailableConfigResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the node group.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>BGP Nodes</p>
+             * GroupName.
              */
             public Builder groupName(String groupName) {
                 this.groupName = groupName;
@@ -1053,15 +989,7 @@ public class DescribeDnsGtmMonitorAvailableConfigResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the node group. Valid values:</p>
-             * <ul>
-             * <li>BGP: Border Gateway Protocol (BGP) node</li>
-             * <li>OVERSEAS: node outside the Chinese mainland</li>
-             * <li>ISP: ISP node</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>BGP</p>
+             * GroupType.
              */
             public Builder groupType(String groupType) {
                 this.groupType = groupType;
@@ -1069,7 +997,7 @@ public class DescribeDnsGtmMonitorAvailableConfigResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The IP addresses of the health check nodes.</p>
+             * Ips.
              */
             public Builder ips(Ipv4IspCityNodeIps ips) {
                 this.ips = ips;
@@ -1077,10 +1005,7 @@ public class DescribeDnsGtmMonitorAvailableConfigResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The Internet service provider (ISP) code.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>465</p>
+             * IspCode.
              */
             public Builder ispCode(String ispCode) {
                 this.ispCode = ispCode;
@@ -1088,10 +1013,7 @@ public class DescribeDnsGtmMonitorAvailableConfigResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The display name of the ISP.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>Alibaba</p>
+             * IspName.
              */
             public Builder ispName(String ispName) {
                 this.ispName = ispName;
@@ -1344,10 +1266,7 @@ public class DescribeDnsGtmMonitorAvailableConfigResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The city code.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>503</p>
+             * CityCode.
              */
             public Builder cityCode(String cityCode) {
                 this.cityCode = cityCode;
@@ -1355,10 +1274,7 @@ public class DescribeDnsGtmMonitorAvailableConfigResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The display name of the city.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>Zhangjiakou</p>
+             * CityName.
              */
             public Builder cityName(String cityName) {
                 this.cityName = cityName;
@@ -1366,10 +1282,7 @@ public class DescribeDnsGtmMonitorAvailableConfigResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the health check node is selected by default.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>true</p>
+             * DefaultSelected.
              */
             public Builder defaultSelected(Boolean defaultSelected) {
                 this.defaultSelected = defaultSelected;
@@ -1377,10 +1290,7 @@ public class DescribeDnsGtmMonitorAvailableConfigResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the node group.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>BGP Nodes</p>
+             * GroupName.
              */
             public Builder groupName(String groupName) {
                 this.groupName = groupName;
@@ -1388,15 +1298,7 @@ public class DescribeDnsGtmMonitorAvailableConfigResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the node group. Valid values:</p>
-             * <ul>
-             * <li>BGP: BGP node</li>
-             * <li>OVERSEAS: node outside the Chinese mainland</li>
-             * <li>ISP: ISP node</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>BGP</p>
+             * GroupType.
              */
             public Builder groupType(String groupType) {
                 this.groupType = groupType;
@@ -1404,7 +1306,7 @@ public class DescribeDnsGtmMonitorAvailableConfigResponseBody extends TeaModel {
             }
 
             /**
-             * <p>This parameter is not returned.</p>
+             * Ips.
              */
             public Builder ips(Ipv6IspCityNodeIps ips) {
                 this.ips = ips;
@@ -1412,10 +1314,7 @@ public class DescribeDnsGtmMonitorAvailableConfigResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ISP code.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>465</p>
+             * IspCode.
              */
             public Builder ispCode(String ispCode) {
                 this.ispCode = ispCode;
@@ -1423,10 +1322,7 @@ public class DescribeDnsGtmMonitorAvailableConfigResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The display name of the ISP.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>Alibaba</p>
+             * IspName.
              */
             public Builder ispName(String ispName) {
                 this.ispName = ispName;

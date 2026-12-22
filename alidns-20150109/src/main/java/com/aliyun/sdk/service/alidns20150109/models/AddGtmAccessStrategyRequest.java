@@ -134,7 +134,7 @@ public class AddGtmAccessStrategyRequest extends Request {
         } 
 
         /**
-         * <p>The line codes of access regions.</p>
+         * <p>The source of the resolution request.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -147,7 +147,7 @@ public class AddGtmAccessStrategyRequest extends Request {
         }
 
         /**
-         * <p>The ID of the default address pool.</p>
+         * <p>The ID of the primary address pool set.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -160,8 +160,7 @@ public class AddGtmAccessStrategyRequest extends Request {
         }
 
         /**
-         * <p>The ID of the failover address pool.</p>
-         * <p>If the failover address pool is not set, pass the <strong>Empty</strong> value.</p>
+         * <p>The ID of the failover address pool set. If no failover address pool set is configured, set this parameter to <strong>EMPTY</strong>.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -174,7 +173,7 @@ public class AddGtmAccessStrategyRequest extends Request {
         }
 
         /**
-         * <p>The ID of the GTM instance for which you want to create an access policy.</p>
+         * <p>The instance ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -187,7 +186,7 @@ public class AddGtmAccessStrategyRequest extends Request {
         }
 
         /**
-         * <p>The language used by the user.</p>
+         * <p>The language.</p>
          * 
          * <strong>example:</strong>
          * <p>en</p>
@@ -199,8 +198,11 @@ public class AddGtmAccessStrategyRequest extends Request {
         }
 
         /**
-         * <p>The name of the access policy.</p>
+         * <p>The policy name.</p>
          * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Access policy test</p>
          */
         public Builder strategyName(String strategyName) {
             this.putQueryParameter("StrategyName", strategyName);

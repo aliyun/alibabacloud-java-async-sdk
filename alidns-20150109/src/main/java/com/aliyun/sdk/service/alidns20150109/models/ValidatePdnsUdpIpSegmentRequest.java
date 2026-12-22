@@ -87,7 +87,10 @@ public class ValidatePdnsUdpIpSegmentRequest extends Request {
         } 
 
         /**
-         * Ip.
+         * <p>The IP address of the Public DNS enterprise recursive gateway.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>39.165.97.159</p>
          */
         public Builder ip(String ip) {
             this.putQueryParameter("Ip", ip);
@@ -96,7 +99,10 @@ public class ValidatePdnsUdpIpSegmentRequest extends Request {
         }
 
         /**
-         * IpToken.
+         * <p>The client IP validation token. The service uses this token to look up cached client IP addresses. If no match is found, the client IP address in the request is used.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>test_token</p>
          */
         public Builder ipToken(String ipToken) {
             this.putQueryParameter("IpToken", ipToken);
@@ -105,7 +111,10 @@ public class ValidatePdnsUdpIpSegmentRequest extends Request {
         }
 
         /**
-         * Lang.
+         * <p>Specifies the language of the request and response messages. Valid values: zh for Chinese and en for English. Default value: zh.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>zh</p>
          */
         public Builder lang(String lang) {
             this.putQueryParameter("Lang", lang);

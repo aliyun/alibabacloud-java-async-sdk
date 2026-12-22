@@ -59,7 +59,7 @@ public class DescribeGtmAvailableAlertGroupRequest extends Request {
         } 
 
         /**
-         * <p>The language used by the user.</p>
+         * <p>The language.</p>
          * 
          * <strong>example:</strong>
          * <p>en</p>

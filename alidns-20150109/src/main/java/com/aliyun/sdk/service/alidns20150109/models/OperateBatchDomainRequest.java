@@ -89,7 +89,7 @@ public class OperateBatchDomainRequest extends Request {
         } 
 
         /**
-         * <p>The DNS records. You can submit up to 1,000 DNS records.</p>
+         * <p>The data submitted by the user. A maximum of 200 data entries are supported.</p>
          * <p>This parameter is required.</p>
          */
         public Builder domainRecordInfo(java.util.List<DomainRecordInfo> domainRecordInfo) {
@@ -101,10 +101,10 @@ public class OperateBatchDomainRequest extends Request {
         /**
          * <p>The language of the response. Valid values:</p>
          * <ul>
-         * <li>zh: Chinese</li>
-         * <li>en: English</li>
+         * <li>zh: Chinese.</li>
+         * <li>en: English.</li>
          * </ul>
-         * <p>Default value: zh</p>
+         * <p>Default value: zh.</p>
          * 
          * <strong>example:</strong>
          * <p>en</p>
@@ -121,7 +121,7 @@ public class OperateBatchDomainRequest extends Request {
          * <li><strong>DOMAIN_ADD</strong>: adds domain names in batches.</li>
          * <li><strong>DOMAIN_DEL</strong>: deletes domain names in batches.</li>
          * <li><strong>RR_ADD</strong>: adds DNS records in batches.</li>
-         * <li><strong>RR_DEL</strong>: deletes DNS records in batches. This operation deletes the DNS records with the specified hostname or record value. If you do not specify the Rr and Value parameters, this operation deletes the DNS records that are added for the specified domain names.</li>
+         * <li><strong>RR_DEL</strong>: deletes DNS records in batches. This operation deletes DNS records that meet the N.RR, N.VALUE, or N.RR&amp;N.VALUE conditions. If neither N.RR nor N.VALUE is specified, all DNS records under the domain name specified by DomainRecordInfo.N.Domain are deleted.</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 
@@ -301,7 +301,7 @@ public class OperateBatchDomainRequest extends Request {
             /**
              * <p>The domain name.</p>
              * <blockquote>
-             * <p> You can submit 1 to 1,000 domain names. Due to the limit on the length of HTTP request headers, excessive domain names are ignored. Do not enter more than 1,000 domain names.</p>
+             * <p>For the data submitted by the user, N starts from 1, and a maximum of 200 data entries are supported. Do not exceed 200 data entries due to HTTP request header limits.</p>
              * </blockquote>
              * <p>This parameter is required.</p>
              * 
@@ -314,7 +314,7 @@ public class OperateBatchDomainRequest extends Request {
             }
 
             /**
-             * <p>The DNS request source. Default value: default.</p>
+             * <p>The source of the DNS resolution request. Default value: default.</p>
              * 
              * <strong>example:</strong>
              * <p>default</p>
@@ -325,7 +325,7 @@ public class OperateBatchDomainRequest extends Request {
             }
 
             /**
-             * <p>The new hostname (used only for modification operations, not for external users).</p>
+             * <p>The new host record. This parameter is used only for modification operations and is not supported for external users.</p>
              * 
              * <strong>example:</strong>
              * <p>mail</p>
@@ -336,7 +336,7 @@ public class OperateBatchDomainRequest extends Request {
             }
 
             /**
-             * <p>The new type of the DNS record (used only for modification operations, not for external users).</p>
+             * <p>The new record type code. This parameter is used only for modification operations and is not supported for external users.</p>
              * 
              * <strong>example:</strong>
              * <p>AAAA</p>
@@ -347,7 +347,7 @@ public class OperateBatchDomainRequest extends Request {
             }
 
             /**
-             * <p>The new value of the DNS record (used only for modification operations, not for external users).</p>
+             * <p>The new record value. This parameter is used only for modification operations and is not supported for external users.</p>
              * 
              * <strong>example:</strong>
              * <p>114.92.XX.XX</p>
@@ -358,8 +358,8 @@ public class OperateBatchDomainRequest extends Request {
             }
 
             /**
-             * <p>The priority of the mail exchanger (MX) record.</p>
-             * <p>This parameter is required if the type of the DNS record is MX. Default value: 10.</p>
+             * <p>The priority of the MX record.</p>
+             * <p>Required when the record type is MX. Default value: 10.</p>
              * 
              * <strong>example:</strong>
              * <p>5</p>
@@ -370,9 +370,9 @@ public class OperateBatchDomainRequest extends Request {
             }
 
             /**
-             * <p>The hostname.</p>
+             * <p>The host record.</p>
              * <blockquote>
-             * <p> This parameter is required if you set Type to <strong>RR_ADD</strong> or <strong>RR_DEL</strong>.</p>
+             * <p>Required when the batch operation type is <strong>RR_ADD</strong> or <strong>RR_DEL</strong>.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -384,7 +384,7 @@ public class OperateBatchDomainRequest extends Request {
             }
 
             /**
-             * <p>The time-to-live (TTL) value of the cached DNS record. Unit: seconds. Default value: <em><strong>600</strong></em>.</p>
+             * <p>The effective period. Unit: seconds. Default value: <em><strong>600</strong></em>.</p>
              * 
              * <strong>example:</strong>
              * <p>600</p>
@@ -395,9 +395,9 @@ public class OperateBatchDomainRequest extends Request {
             }
 
             /**
-             * <p>The type of the DNS record. Valid values: A, AAAA, TXT, MX, and CNAME.</p>
+             * <p>The type of the DNS record. Examples: A, AAAA, TXT, MX, and CNAME.</p>
              * <blockquote>
-             * <p> This parameter is required if you set Type to <strong>RR_ADD</strong> or <strong>RR_DEL</strong>.</p>
+             * <p>Required when the batch operation type is <strong>RR_ADD</strong> or <strong>RR_DEL</strong>.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -411,7 +411,7 @@ public class OperateBatchDomainRequest extends Request {
             /**
              * <p>The value of the DNS record.</p>
              * <blockquote>
-             * <p> This parameter is required if you set Type to <strong>RR_ADD</strong> or <strong>RR_DEL</strong>.</p>
+             * <p>Required when the batch operation type is <strong>RR_ADD</strong> or <strong>RR_DEL</strong>.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>

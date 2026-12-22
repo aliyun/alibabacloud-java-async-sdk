@@ -106,7 +106,7 @@ public class DescribeTransferDomainsResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The domain names that were transferred between accounts.</p>
+         * DomainTransfers.
          */
         public Builder domainTransfers(DomainTransfers domainTransfers) {
             this.domainTransfers = domainTransfers;
@@ -114,7 +114,7 @@ public class DescribeTransferDomainsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The page number. Pages start from page <strong>1</strong>. Default value: <strong>1</strong>.</p>
+         * <p>The number of the current page. Pages start from <strong>1</strong>. Default value: <strong>1</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -125,7 +125,7 @@ public class DescribeTransferDomainsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The number of entries per page. Valid values: 1 to 100. Default value: 20.</p>
+         * <p>The Settings for the number of entries per page during paging in a paged query. Maximum value: 100. Default value: 20.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -136,7 +136,7 @@ public class DescribeTransferDomainsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID.</p>
+         * <p>The unique ID of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>536E9CAD-DB30-4647-AC87-AA5CC38C5382</p>
@@ -268,10 +268,7 @@ public class DescribeTransferDomainsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The time when the domain name was created. The time follows the ISO 8601 standard in the YYYY-MM-DDThh:mm:ss format. The time is displayed in UTC.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>2019-10-30T07:16Z</p>
+             * CreateTime.
              */
             public Builder createTime(String createTime) {
                 this.createTime = createTime;
@@ -279,10 +276,7 @@ public class DescribeTransferDomainsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the domain name was created. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>1572419764000</p>
+             * CreateTimestamp.
              */
             public Builder createTimestamp(Long createTimestamp) {
                 this.createTimestamp = createTimestamp;
@@ -290,10 +284,7 @@ public class DescribeTransferDomainsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The domain name.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>test.com</p>
+             * DomainName.
              */
             public Builder domainName(String domainName) {
                 this.domainName = domainName;
@@ -301,10 +292,7 @@ public class DescribeTransferDomainsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The user ID from which the domain name was transferred.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>2222</p>
+             * FromUserId.
              */
             public Builder fromUserId(Long fromUserId) {
                 this.fromUserId = fromUserId;
@@ -312,10 +300,7 @@ public class DescribeTransferDomainsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the domain name that was transferred.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>1</p>
+             * Id.
              */
             public Builder id(Long id) {
                 this.id = id;
@@ -323,10 +308,7 @@ public class DescribeTransferDomainsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The user ID to which the domain name was transferred.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>111111</p>
+             * TargetUserId.
              */
             public Builder targetUserId(Long targetUserId) {
                 this.targetUserId = targetUserId;

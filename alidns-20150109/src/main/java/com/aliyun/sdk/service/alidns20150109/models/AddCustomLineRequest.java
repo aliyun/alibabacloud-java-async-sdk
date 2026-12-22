@@ -104,7 +104,8 @@ public class AddCustomLineRequest extends Request {
         } 
 
         /**
-         * <p>The domain name. You can call the <a href="https://www.alibabacloud.com/help/zh/dns/api-alidns-2015-01-09-describedomains?spm=a2c63.p38356.help-menu-search-29697.d_0">DescribeDomains</a> operation to obtain the domain name.</p>
+         * <p>The domain name. &lt;props=&quot;china&quot;&gt;You can call the <a href="https://www.alibabacloud.com/help/en/dns/api-alidns-2015-01-09-describedomains">DescribeDomains</a> operation to query domain names.
+         * &lt;props=&quot;intl&quot;&gt;You can call the <a href="https://www.alibabacloud.com/help/zh/dns/api-alidns-2015-01-09-describedomains?spm=a2c63.p38356.help-menu-search-29697.d_0">DescribeDomains</a> operation to query domain names.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -117,7 +118,7 @@ public class AddCustomLineRequest extends Request {
         }
 
         /**
-         * <p>The CIDR blocks.</p>
+         * <p>The list of IP address segments.</p>
          * <p>This parameter is required.</p>
          */
         public Builder ipSegment(java.util.List<IpSegment> ipSegment) {
@@ -127,7 +128,7 @@ public class AddCustomLineRequest extends Request {
         }
 
         /**
-         * <p>The language of the content within the request and response. Default value: <strong>zh</strong>. Valid values:</p>
+         * <p>Specifies the language of the request and response. Default value: <strong>zh</strong>. Valid values:</p>
          * <ul>
          * <li><strong>zh</strong>: Chinese</li>
          * <li><strong>en</strong>: English</li>
@@ -145,6 +146,9 @@ public class AddCustomLineRequest extends Request {
         /**
          * <p>The name of the custom line.</p>
          * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Beijing line</p>
          */
         public Builder lineName(String lineName) {
             this.putQueryParameter("LineName", lineName);
@@ -212,7 +216,7 @@ public class AddCustomLineRequest extends Request {
             } 
 
             /**
-             * <p>The end IP address of the CIDR block.</p>
+             * <p>The end IP address of the IP address segment.</p>
              * 
              * <strong>example:</strong>
              * <p>192.0.2.254</p>
@@ -223,7 +227,7 @@ public class AddCustomLineRequest extends Request {
             }
 
             /**
-             * <p>The start IP address of the CIDR block.</p>
+             * <p>The start IP address of the IP address segment.</p>
              * 
              * <strong>example:</strong>
              * <p>192.0.2.0</p>

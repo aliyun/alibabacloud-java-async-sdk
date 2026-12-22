@@ -275,7 +275,7 @@ public class DescribeAtiCertificateResponseBody extends TeaModel {
         } 
 
         /**
-         * AccessDeniedDetail.
+         * <p>The details of the access denied error. This field is returned only when RAM authentication fails.</p>
          */
         public Builder accessDeniedDetail(AccessDeniedDetail accessDeniedDetail) {
             this.accessDeniedDetail = accessDeniedDetail;
@@ -283,7 +283,10 @@ public class DescribeAtiCertificateResponseBody extends TeaModel {
         }
 
         /**
-         * AgentHost.
+         * <p>The host address of the agent.</p>
+         * 
+         * <strong>example:</strong>
+         * <p><a href="http://www.example.com">www.example.com</a></p>
          */
         public Builder agentHost(String agentHost) {
             this.agentHost = agentHost;
@@ -291,7 +294,10 @@ public class DescribeAtiCertificateResponseBody extends TeaModel {
         }
 
         /**
-         * AgentId.
+         * <p>The agent ID. After real-name verification by CNNIC, the agent ID is uniformly allocated by CNNIC. The agent ID serves as the unique identifier that binds the agent to the real-name verified registrant.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>csp01860716@5e0964fd-951c-4e45-b518-d09d4d2db8ca</p>
          */
         public Builder agentId(String agentId) {
             this.agentId = agentId;
@@ -299,7 +305,10 @@ public class DescribeAtiCertificateResponseBody extends TeaModel {
         }
 
         /**
-         * Algorithm.
+         * <p>The encryption algorithm of the certificate.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>RSA-2048</p>
          */
         public Builder algorithm(String algorithm) {
             this.algorithm = algorithm;
@@ -307,7 +316,14 @@ public class DescribeAtiCertificateResponseBody extends TeaModel {
         }
 
         /**
-         * CertPem.
+         * <p>The certificate file in PEM format.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>-----BEGIN CERTIFICATE-----
+         * MIIDrzCCApegAwIBAgIQCDvgVpBCRrGhdWrJWZHHSjANBgkqhkiG9w0BAQUFAD...
+         * (A long string of Base64-encoded data in the middle)
+         * ...
+         * -----END CERTIFICATE-----</p>
          */
         public Builder certPem(String certPem) {
             this.certPem = certPem;
@@ -315,7 +331,14 @@ public class DescribeAtiCertificateResponseBody extends TeaModel {
         }
 
         /**
-         * CertType.
+         * <p>The certificate type. Valid values:</p>
+         * <ul>
+         * <li>Server: server certificate</li>
+         * <li>Identity: identity certificate</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>Server</p>
          */
         public Builder certType(String certType) {
             this.certType = certType;
@@ -323,7 +346,10 @@ public class DescribeAtiCertificateResponseBody extends TeaModel {
         }
 
         /**
-         * CreateTimestamp.
+         * <p>The creation time of the health check template (timestamp).</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1527690629357</p>
          */
         public Builder createTimestamp(Long createTimestamp) {
             this.createTimestamp = createTimestamp;
@@ -331,7 +357,10 @@ public class DescribeAtiCertificateResponseBody extends TeaModel {
         }
 
         /**
-         * Issuer.
+         * <p>The issuer information of the certificate, which is identified by a distinguished name (DN).</p>
+         * 
+         * <strong>example:</strong>
+         * <p>DigiCert Inc</p>
          */
         public Builder issuer(String issuer) {
             this.issuer = issuer;
@@ -339,7 +368,10 @@ public class DescribeAtiCertificateResponseBody extends TeaModel {
         }
 
         /**
-         * NotAfter.
+         * <p>The end time of the certificate validity period.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2027-05-09 02:19:49</p>
          */
         public Builder notAfter(String notAfter) {
             this.notAfter = notAfter;
@@ -347,7 +379,10 @@ public class DescribeAtiCertificateResponseBody extends TeaModel {
         }
 
         /**
-         * NotBefore.
+         * <p>The start time of the certificate validity period.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2026-01-26 02:16:38</p>
          */
         public Builder notBefore(String notBefore) {
             this.notBefore = notBefore;
@@ -355,7 +390,10 @@ public class DescribeAtiCertificateResponseBody extends TeaModel {
         }
 
         /**
-         * RequestId.
+         * <p>The unique request ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>29D0F8F8-5499-4F6C-9FDC-1EE13BF55925</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -363,7 +401,10 @@ public class DescribeAtiCertificateResponseBody extends TeaModel {
         }
 
         /**
-         * San.
+         * <p>The subject alternative name (SAN) of the certificate.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>&quot;dNSName: example.com, dNSName: <a href="http://www.example.com">www.example.com</a>&quot;,</p>
          */
         public Builder san(String san) {
             this.san = san;
@@ -371,7 +412,10 @@ public class DescribeAtiCertificateResponseBody extends TeaModel {
         }
 
         /**
-         * SerialNumber.
+         * <p>The sequence number, which indicates the priority of the returned address. A smaller value indicates a higher priority.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
          */
         public Builder serialNumber(String serialNumber) {
             this.serialNumber = serialNumber;
@@ -379,7 +423,10 @@ public class DescribeAtiCertificateResponseBody extends TeaModel {
         }
 
         /**
-         * Source.
+         * <p>The source of the certificate.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>BYOC</p>
          */
         public Builder source(String source) {
             this.source = source;
@@ -387,7 +434,14 @@ public class DescribeAtiCertificateResponseBody extends TeaModel {
         }
 
         /**
-         * Status.
+         * <p>The validity status of the certificate. Valid values:</p>
+         * <ul>
+         * <li>Valid</li>
+         * <li>Invalid</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>Valid</p>
          */
         public Builder status(String status) {
             this.status = status;
@@ -395,7 +449,10 @@ public class DescribeAtiCertificateResponseBody extends TeaModel {
         }
 
         /**
-         * Subject.
+         * <p>The subject (owner) of the certificate, which is identified by a DN.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>acs:eventbridge:cn-hangzhou:1825725063814405:eventstreaming/dsadsad123213-trigger1</p>
          */
         public Builder subject(String subject) {
             this.subject = subject;
@@ -403,7 +460,10 @@ public class DescribeAtiCertificateResponseBody extends TeaModel {
         }
 
         /**
-         * TlsaFingerprint.
+         * <p>The DNS TLSA record value that stores the public key fingerprint of the certificate.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>3 1 1 2ea103e8c5ba3466ff7f94cc28336b40ce7432e55a2fc37e86b65e55737c45662</p>
          */
         public Builder tlsaFingerprint(String tlsaFingerprint) {
             this.tlsaFingerprint = tlsaFingerprint;
@@ -411,7 +471,10 @@ public class DescribeAtiCertificateResponseBody extends TeaModel {
         }
 
         /**
-         * UpdateTimestamp.
+         * <p>The update time (timestamp).</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1527690629357</p>
          */
         public Builder updateTimestamp(Long updateTimestamp) {
             this.updateTimestamp = updateTimestamp;
@@ -542,7 +605,10 @@ public class DescribeAtiCertificateResponseBody extends TeaModel {
             } 
 
             /**
-             * AuthAction.
+             * <p>The unauthorized action that was attempted.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>CreateUser</p>
              */
             public Builder authAction(String authAction) {
                 this.authAction = authAction;
@@ -550,7 +616,10 @@ public class DescribeAtiCertificateResponseBody extends TeaModel {
             }
 
             /**
-             * AuthPrincipalDisplayName.
+             * <p>The display name of the authenticated principal.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>2015555733387XXXX</p>
              */
             public Builder authPrincipalDisplayName(String authPrincipalDisplayName) {
                 this.authPrincipalDisplayName = authPrincipalDisplayName;
@@ -558,7 +627,10 @@ public class DescribeAtiCertificateResponseBody extends TeaModel {
             }
 
             /**
-             * AuthPrincipalOwnerId.
+             * <p>The ID of the owner of the authenticated principal.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>10469733312XXX</p>
              */
             public Builder authPrincipalOwnerId(String authPrincipalOwnerId) {
                 this.authPrincipalOwnerId = authPrincipalOwnerId;
@@ -566,7 +638,10 @@ public class DescribeAtiCertificateResponseBody extends TeaModel {
             }
 
             /**
-             * AuthPrincipalType.
+             * <p>The identity type.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>SubUser</p>
              */
             public Builder authPrincipalType(String authPrincipalType) {
                 this.authPrincipalType = authPrincipalType;
@@ -574,7 +649,10 @@ public class DescribeAtiCertificateResponseBody extends TeaModel {
             }
 
             /**
-             * EncodedDiagnosticMessage.
+             * <p>The encoded complete diagnostic message.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>AQEAAAAAaNIARXXXXUQwNjE0LUQzN0XXXXVEQy1BQzExLTMzXXXXNTkxRjk1Ng==</p>
              */
             public Builder encodedDiagnosticMessage(String encodedDiagnosticMessage) {
                 this.encodedDiagnosticMessage = encodedDiagnosticMessage;
@@ -582,7 +660,14 @@ public class DescribeAtiCertificateResponseBody extends TeaModel {
             }
 
             /**
-             * NoPermissionType.
+             * <p>The cause of the authentication failure. Valid values:</p>
+             * <ul>
+             * <li>ExplicitDeny: explicit deny</li>
+             * <li>ImplicitDeny: implicit deny</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>ImplicitDeny</p>
              */
             public Builder noPermissionType(String noPermissionType) {
                 this.noPermissionType = noPermissionType;
@@ -590,7 +675,10 @@ public class DescribeAtiCertificateResponseBody extends TeaModel {
             }
 
             /**
-             * PolicyType.
+             * <p>The policy type.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>DlpSend</p>
              */
             public Builder policyType(String policyType) {
                 this.policyType = policyType;

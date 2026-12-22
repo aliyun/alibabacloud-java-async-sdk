@@ -129,7 +129,7 @@ public class DescribeGtmInstancesRequest extends Request {
         } 
 
         /**
-         * <p>The keyword that you use for query. Exact match is supported by instance ID or instance name.</p>
+         * <p>The search keyword. Exact search by instance ID or instance name is supported.</p>
          * 
          * <strong>example:</strong>
          * <p>test</p>
@@ -141,7 +141,7 @@ public class DescribeGtmInstancesRequest extends Request {
         }
 
         /**
-         * <p>The language in which you want the values of some response parameters to be returned. These response parameters support multiple languages.</p>
+         * <p>The language.</p>
          * 
          * <strong>example:</strong>
          * <p>en</p>
@@ -165,7 +165,7 @@ public class DescribeGtmInstancesRequest extends Request {
         }
 
         /**
-         * <p>The page number to return.</p>
+         * <p>The current page number. Pages start from <strong>1</strong>. Default value: <strong>1</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -177,7 +177,7 @@ public class DescribeGtmInstancesRequest extends Request {
         }
 
         /**
-         * <p>The number of entries to return per page.</p>
+         * <p>The paging settings for the number of entries to return on each page in a paged query. Maximum value: <strong>100</strong>. Default value: <strong>20</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>

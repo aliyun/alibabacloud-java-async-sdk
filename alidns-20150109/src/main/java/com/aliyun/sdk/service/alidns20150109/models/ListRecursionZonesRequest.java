@@ -131,7 +131,10 @@ public class ListRecursionZonesRequest extends Request {
         } 
 
         /**
-         * MaxResults.
+         * <p>The maximum number of entries to return for the current request.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>100</p>
          */
         public Builder maxResults(Integer maxResults) {
             this.putQueryParameter("MaxResults", maxResults);
@@ -140,7 +143,10 @@ public class ListRecursionZonesRequest extends Request {
         }
 
         /**
-         * NextToken.
+         * <p>The token used to start the next query.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>4698691</p>
          */
         public Builder nextToken(String nextToken) {
             this.putQueryParameter("NextToken", nextToken);
@@ -149,6 +155,7 @@ public class ListRecursionZonesRequest extends Request {
         }
 
         /**
+         * <p>The page number. Pages start from page <strong>1</strong>. Default value: <strong>1</strong>.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -161,6 +168,7 @@ public class ListRecursionZonesRequest extends Request {
         }
 
         /**
+         * <p>The number of entries per page in the paging settings for a paged query. Maximum value: 100. Default value: 20.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -173,7 +181,10 @@ public class ListRecursionZonesRequest extends Request {
         }
 
         /**
-         * Remark.
+         * <p>The remark.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>test</p>
          */
         public Builder remark(String remark) {
             this.putQueryParameter("Remark", remark);
@@ -182,7 +193,10 @@ public class ListRecursionZonesRequest extends Request {
         }
 
         /**
-         * ZoneName.
+         * <p>The name of the domain name zone.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>example.com</p>
          */
         public Builder zoneName(String zoneName) {
             this.putQueryParameter("ZoneName", zoneName);

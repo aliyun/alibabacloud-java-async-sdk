@@ -90,6 +90,7 @@ public class AddRspDomainServerHoldStatusForGatewayOteRequest extends Request {
         } 
 
         /**
+         * <p>The idempotency parameter.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -102,6 +103,7 @@ public class AddRspDomainServerHoldStatusForGatewayOteRequest extends Request {
         }
 
         /**
+         * <p>The domain name.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -114,7 +116,11 @@ public class AddRspDomainServerHoldStatusForGatewayOteRequest extends Request {
         }
 
         /**
+         * <p>The status description.</p>
          * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Real-name verification passed, serverHold status lifted</p>
          */
         public Builder statusMsg(String statusMsg) {
             this.putQueryParameter("StatusMsg", statusMsg);

@@ -143,7 +143,11 @@ public class DescribeInterAuthStatisticsHistoryRequest extends Request {
         } 
 
         /**
-         * DomainName.
+         * <p>The domain name. Subdomain resolution statistics are supported. &lt;props=&quot;china&quot;&gt;You can call the <a href="https://www.alibabacloud.com/help/en/dns/api-alidns-2015-01-09-describedomains">DescribeDomains</a> operation to obtain the domain name.
+         * &lt;props=&quot;intl&quot;&gt;You can call the <a href="https://www.alibabacloud.com/help/zh/dns/api-alidns-2015-01-09-describedomains?spm=a2c63.p38356.help-menu-search-29697.d_0">DescribeDomains</a> operation to obtain the domain name.</p>
+         * 
+         * <strong>example:</strong>
+         * <p><a href="http://www.example.com">www.example.com</a></p>
          */
         public Builder domainName(String domainName) {
             this.putQueryParameter("DomainName", domainName);
@@ -152,7 +156,13 @@ public class DescribeInterAuthStatisticsHistoryRequest extends Request {
         }
 
         /**
-         * EndTimestamp.
+         * <p>The end time of the query. The value is a timestamp in milliseconds.</p>
+         * <blockquote>
+         * <p>Warning: If the query time span is large and the volume of DNS resolution logs for the queried domain name is excessive, the query may time out or return inaccurate results.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>1741526400000</p>
          */
         public Builder endTimestamp(Long endTimestamp) {
             this.putQueryParameter("EndTimestamp", endTimestamp);
@@ -161,7 +171,10 @@ public class DescribeInterAuthStatisticsHistoryRequest extends Request {
         }
 
         /**
-         * Rcode.
+         * <p>The DNS response code.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>0</p>
          */
         public Builder rcode(String rcode) {
             this.putQueryParameter("Rcode", rcode);
@@ -170,7 +183,10 @@ public class DescribeInterAuthStatisticsHistoryRequest extends Request {
         }
 
         /**
-         * ServerRegion.
+         * <p>The region of the DNS resolution cluster.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>ap-southeast-3</p>
          */
         public Builder serverRegion(String serverRegion) {
             this.putQueryParameter("ServerRegion", serverRegion);
@@ -179,7 +195,10 @@ public class DescribeInterAuthStatisticsHistoryRequest extends Request {
         }
 
         /**
-         * StartTimestamp.
+         * <p>The start time of the query. The value is a timestamp in milliseconds.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1474335170000</p>
          */
         public Builder startTimestamp(Long startTimestamp) {
             this.putQueryParameter("StartTimestamp", startTimestamp);
@@ -188,7 +207,16 @@ public class DescribeInterAuthStatisticsHistoryRequest extends Request {
         }
 
         /**
-         * StatisticalType.
+         * <p>The type of the statistical metric.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>PROTOCOL
+         * Others:
+         * PROTOCOL: statistics on DNS requests by UDP and TCP protocols (only for global domain name statistics)
+         * QTYPE: distribution of DNS request record types, such as A, AAAA, CNAME, and MX
+         * RCODE: statistics on DNS negative responses
+         * SUCCESS_RATIO: average DNS resolution success rate (Resolution success rate = Number of valid responses matching the requested record type (QTYPE) / Total number of resolutions)
+         * REQUEST: statistics on DNS request volume, showing the QPS trend</p>
          */
         public Builder statisticalType(String statisticalType) {
             this.putQueryParameter("StatisticalType", statisticalType);
@@ -197,7 +225,10 @@ public class DescribeInterAuthStatisticsHistoryRequest extends Request {
         }
 
         /**
-         * ZoneName.
+         * <p>The zone name.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>example.com</p>
          */
         public Builder zoneName(String zoneName) {
             this.putQueryParameter("ZoneName", zoneName);

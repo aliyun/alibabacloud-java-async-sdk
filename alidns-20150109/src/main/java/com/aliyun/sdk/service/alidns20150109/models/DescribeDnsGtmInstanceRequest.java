@@ -74,11 +74,12 @@ public class DescribeDnsGtmInstanceRequest extends Request {
         } 
 
         /**
-         * <p>The ID of the instance about which you want to query the information.</p>
+         * <p>The instance ID. &lt;props=&quot;china&quot;&gt;You can call <a href="https://www.alibabacloud.com/help/en/dns/api-alidns-2015-01-09-describednsgtminstances">DescribeDnsGtmInstances</a> to obtain the instance ID.
+         * &lt;props=&quot;intl&quot;&gt;You can call <a href="https://www.alibabacloud.com/help/zh/dns/api-alidns-2015-01-09-describednsgtminstances?spm=a2c63.p38356.help-menu-search-29697.d_0">DescribeDnsGtmInstances</a> to obtain the instance ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>instance1</p>
+         * <p>gtm-cn-wwo3a3hbz**</p>
          */
         public Builder instanceId(String instanceId) {
             this.putQueryParameter("InstanceId", instanceId);
@@ -87,7 +88,7 @@ public class DescribeDnsGtmInstanceRequest extends Request {
         }
 
         /**
-         * <p>The language in which you want the values of some response parameters to be returned. These response parameters support multiple languages. Default value: en. Valid values: en, zh, and ja.</p>
+         * <p>The language of specific response parameters. Default value: en. Valid values: en, zh, and ja.</p>
          * 
          * <strong>example:</strong>
          * <p>en</p>

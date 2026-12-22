@@ -213,7 +213,10 @@ public class UpdateAtiRegistrantRequest extends Request {
         } 
 
         /**
-         * Cc.
+         * <p>The country.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>China</p>
          */
         public Builder cc(String cc) {
             this.putQueryParameter("Cc", cc);
@@ -222,7 +225,10 @@ public class UpdateAtiRegistrantRequest extends Request {
         }
 
         /**
-         * City.
+         * <p>The city.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Hangzhou</p>
          */
         public Builder city(String city) {
             this.putQueryParameter("City", city);
@@ -231,7 +237,11 @@ public class UpdateAtiRegistrantRequest extends Request {
         }
 
         /**
-         * ClientToken.
+         * <p>The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.</p>
+         * <p>If you do not specify this parameter, the system automatically uses the RequestId of the API request as the client token. The RequestId of each API request may be different.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>eyJhbGciOiJIUzI1NiIsInR5cC.....</p>
          */
         public Builder clientToken(String clientToken) {
             this.putQueryParameter("ClientToken", clientToken);
@@ -240,7 +250,10 @@ public class UpdateAtiRegistrantRequest extends Request {
         }
 
         /**
-         * DocumentCode.
+         * <p>The identity document number of the registrant. The number cannot exceed 50 characters in length.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>11011239900307663x</p>
          */
         public Builder documentCode(String documentCode) {
             this.putQueryParameter("DocumentCode", documentCode);
@@ -249,7 +262,10 @@ public class UpdateAtiRegistrantRequest extends Request {
         }
 
         /**
-         * DocumentImage.
+         * <p>The Base64-encoded image of the identity document of the registrant. The original file size must be 50 KB to 3 MB.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Identity document image</p>
          */
         public Builder documentImage(String documentImage) {
             this.putQueryParameter("DocumentImage", documentImage);
@@ -258,7 +274,10 @@ public class UpdateAtiRegistrantRequest extends Request {
         }
 
         /**
-         * DocumentType.
+         * <p>The type of the identity document of the registrant. For more information, see the appendix for identity document types.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>SFZ</p>
          */
         public Builder documentType(String documentType) {
             this.putQueryParameter("DocumentType", documentType);
@@ -267,7 +286,10 @@ public class UpdateAtiRegistrantRequest extends Request {
         }
 
         /**
-         * Email.
+         * <p>The email address. The email address cannot exceed 300 characters in length.</p>
+         * 
+         * <strong>example:</strong>
+         * <p><a href="mailto:example@example.com">example@example.com</a></p>
          */
         public Builder email(String email) {
             this.putQueryParameter("Email", email);
@@ -276,7 +298,10 @@ public class UpdateAtiRegistrantRequest extends Request {
         }
 
         /**
-         * Name.
+         * <p>The name of the registrant. The name cannot exceed 255 characters in length.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>John Doe</p>
          */
         public Builder name(String name) {
             this.putQueryParameter("Name", name);
@@ -285,7 +310,10 @@ public class UpdateAtiRegistrantRequest extends Request {
         }
 
         /**
-         * Phone.
+         * <p>The phone number of the registrant. The phone number cannot exceed 128 characters in length. If the country is China, the area code for non-mobile phone numbers must match the city.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>13112345678</p>
          */
         public Builder phone(String phone) {
             this.putQueryParameter("Phone", phone);
@@ -294,7 +322,10 @@ public class UpdateAtiRegistrantRequest extends Request {
         }
 
         /**
-         * RegistrantId.
+         * <p>The ID of the real-name registrant.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2072277378616354816</p>
          */
         public Builder registrantId(String registrantId) {
             this.putQueryParameter("RegistrantId", registrantId);
@@ -303,7 +334,10 @@ public class UpdateAtiRegistrantRequest extends Request {
         }
 
         /**
-         * State.
+         * <p>The state.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Zhejiang Province</p>
          */
         public Builder state(String state) {
             this.putQueryParameter("State", state);
@@ -312,7 +346,10 @@ public class UpdateAtiRegistrantRequest extends Request {
         }
 
         /**
-         * Street.
+         * <p>The street.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>XX District, XX Street</p>
          */
         public Builder street(String street) {
             this.putQueryParameter("Street", street);

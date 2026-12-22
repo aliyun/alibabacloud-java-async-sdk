@@ -73,7 +73,10 @@ public class PausePdnsServiceRequest extends Request {
         } 
 
         /**
-         * Lang.
+         * <p>Sets the language for requests and responses. Valid values: zh for Chinese and en for English. Default value: zh.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>zh</p>
          */
         public Builder lang(String lang) {
             this.putQueryParameter("Lang", lang);
@@ -82,7 +85,10 @@ public class PausePdnsServiceRequest extends Request {
         }
 
         /**
-         * ServiceType.
+         * <p>The type of the public DNS service. Valid values: UDP_TCP, HTTP, HTTPS, and DOH_DOT.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>HTTP</p>
          */
         public Builder serviceType(String serviceType) {
             this.putQueryParameter("ServiceType", serviceType);

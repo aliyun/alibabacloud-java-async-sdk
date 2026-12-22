@@ -379,15 +379,15 @@ public class DescribeDnsGtmAccessStrategyResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The primary/secondary switchover policy for address pool groups. Valid values:</p>
+         * <p>The switchover policy for the address pool group. Valid values:</p>
          * <ul>
-         * <li>AUTO: performs automatic switchover between the primary and secondary address pool groups upon failures.</li>
-         * <li>DEFAULT: uses the primary address pool group.</li>
-         * <li>FAILOVER: uses the secondary address pool group.</li>
+         * <li>AUTO: automatic switchover</li>
+         * <li>DEFAULT: primary address pool group</li>
+         * <li>FAILOVER: failover address pool group</li>
          * </ul>
          * 
          * <strong>example:</strong>
-         * <p>auto</p>
+         * <p>AUTO</p>
          */
         public Builder accessMode(String accessMode) {
             this.accessMode = accessMode;
@@ -395,7 +395,7 @@ public class DescribeDnsGtmAccessStrategyResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The time when the access policy was created.</p>
+         * <p>The creation time in the YYYY-MM-DDTHH:mmZ format. The time is displayed in UTC.</p>
          * 
          * <strong>example:</strong>
          * <p>2018-08-09T00:10Z</p>
@@ -406,7 +406,7 @@ public class DescribeDnsGtmAccessStrategyResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The timestamp that indicates when the access policy was created.</p>
+         * <p>The creation time in the UNIX timestamp format.</p>
          * 
          * <strong>example:</strong>
          * <p>1533773400000</p>
@@ -419,8 +419,8 @@ public class DescribeDnsGtmAccessStrategyResponseBody extends TeaModel {
         /**
          * <p>The status of the primary address pool group. Valid values:</p>
          * <ul>
-         * <li>AVAILABLE: available</li>
-         * <li>NOT_AVAILABLE: unavailable</li>
+         * <li>AVAILABLE: Available.</li>
+         * <li>NOT_AVAILABLE: Unavailable.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -440,7 +440,7 @@ public class DescribeDnsGtmAccessStrategyResponseBody extends TeaModel {
          * </ul>
          * 
          * <strong>example:</strong>
-         * <p>ipv4</p>
+         * <p>IPV4</p>
          */
         public Builder defaultAddrPoolType(String defaultAddrPoolType) {
             this.defaultAddrPoolType = defaultAddrPoolType;
@@ -448,7 +448,7 @@ public class DescribeDnsGtmAccessStrategyResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The address pools in the primary address pool group.</p>
+         * DefaultAddrPools.
          */
         public Builder defaultAddrPools(DefaultAddrPools defaultAddrPools) {
             this.defaultAddrPools = defaultAddrPools;
@@ -456,7 +456,7 @@ public class DescribeDnsGtmAccessStrategyResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The number of available addresses in the primary address pool.</p>
+         * <p>The current number of available addresses in the primary address pool.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -467,14 +467,14 @@ public class DescribeDnsGtmAccessStrategyResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether scheduling optimization for latency resolution was enabled for the primary address pool group. Valid values:</p>
+         * <p>Specifies whether latency-based resolution scheduling optimization is enabled for the primary address pool group. Valid values:</p>
          * <ul>
-         * <li>OPEN: enabled</li>
-         * <li>CLOSE: disabled</li>
+         * <li>OPEN: Enabled.</li>
+         * <li>CLOSE: Disabled.</li>
          * </ul>
          * 
          * <strong>example:</strong>
-         * <p>open</p>
+         * <p>OPEN</p>
          */
         public Builder defaultLatencyOptimization(String defaultLatencyOptimization) {
             this.defaultLatencyOptimization = defaultLatencyOptimization;
@@ -484,12 +484,12 @@ public class DescribeDnsGtmAccessStrategyResponseBody extends TeaModel {
         /**
          * <p>The load balancing policy of the primary address pool group. Valid values:</p>
          * <ul>
-         * <li>ALL_RR: returns all addresses.</li>
-         * <li>RATIO: returns addresses by weight.</li>
+         * <li>ALL_RR: Returns all addresses.</li>
+         * <li>RATIO: Returns addresses based on weights.</li>
          * </ul>
          * 
          * <strong>example:</strong>
-         * <p>all_rr</p>
+         * <p>ALL_RR</p>
          */
         public Builder defaultLbaStrategy(String defaultLbaStrategy) {
             this.defaultLbaStrategy = defaultLbaStrategy;
@@ -519,10 +519,10 @@ public class DescribeDnsGtmAccessStrategyResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The type of the active address pool group. Valid values:</p>
+         * <p>The type of the currently effective address pool group. Valid values:</p>
          * <ul>
-         * <li>DEFAULT: the primary address pool group</li>
-         * <li>FAILOVER: the secondary address pool group</li>
+         * <li>DEFAULT: primary address pool group</li>
+         * <li>FAILOVER: failover address pool group</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -534,10 +534,10 @@ public class DescribeDnsGtmAccessStrategyResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The status of the secondary address pool group. Valid values:</p>
+         * <p>The status of the failover address pool group. Valid values:</p>
          * <ul>
-         * <li>AVAILABLE: available</li>
-         * <li>NOT_AVAILABLE: unavailable</li>
+         * <li>AVAILABLE: Available.</li>
+         * <li>NOT_AVAILABLE: Unavailable.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -549,7 +549,7 @@ public class DescribeDnsGtmAccessStrategyResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The type of the secondary address pool. Valid values:</p>
+         * <p>The type of the failover address pool. Valid values:</p>
          * <ul>
          * <li>IPV4</li>
          * <li>IPV6</li>
@@ -557,7 +557,7 @@ public class DescribeDnsGtmAccessStrategyResponseBody extends TeaModel {
          * </ul>
          * 
          * <strong>example:</strong>
-         * <p>ipv4</p>
+         * <p>IPV4</p>
          */
         public Builder failoverAddrPoolType(String failoverAddrPoolType) {
             this.failoverAddrPoolType = failoverAddrPoolType;
@@ -565,7 +565,7 @@ public class DescribeDnsGtmAccessStrategyResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The address pools in the secondary address pool group.</p>
+         * FailoverAddrPools.
          */
         public Builder failoverAddrPools(FailoverAddrPools failoverAddrPools) {
             this.failoverAddrPools = failoverAddrPools;
@@ -573,7 +573,7 @@ public class DescribeDnsGtmAccessStrategyResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The number of available addresses in the secondary address pool.</p>
+         * <p>The current number of available addresses in the failover address pool.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -584,14 +584,14 @@ public class DescribeDnsGtmAccessStrategyResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether scheduling optimization for latency resolution was enabled for the secondary address pool group. Valid values:</p>
+         * <p>Specifies whether latency-based resolution scheduling optimization is enabled for the failover address pool group. Valid values:</p>
          * <ul>
-         * <li>OPEN: enabled</li>
-         * <li>CLOSE: disabled</li>
+         * <li>OPEN: Enabled.</li>
+         * <li>CLOSE: Disabled.</li>
          * </ul>
          * 
          * <strong>example:</strong>
-         * <p>open</p>
+         * <p>OPEN</p>
          */
         public Builder failoverLatencyOptimization(String failoverLatencyOptimization) {
             this.failoverLatencyOptimization = failoverLatencyOptimization;
@@ -599,14 +599,14 @@ public class DescribeDnsGtmAccessStrategyResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The load balancing policy of the secondary address pool group. Valid values:</p>
+         * <p>The load balancing policy of the failover address pool group. Valid values:</p>
          * <ul>
-         * <li>ALL_RR: returns all addresses.</li>
-         * <li>RATIO: returns addresses by weight.</li>
+         * <li>ALL_RR: Returns all addresses.</li>
+         * <li>RATIO: Returns addresses based on weights.</li>
          * </ul>
          * 
          * <strong>example:</strong>
-         * <p>all_rr</p>
+         * <p>ALL_RR</p>
          */
         public Builder failoverLbaStrategy(String failoverLbaStrategy) {
             this.failoverLbaStrategy = failoverLbaStrategy;
@@ -614,7 +614,7 @@ public class DescribeDnsGtmAccessStrategyResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The maximum number of addresses returned from the secondary address pool group.</p>
+         * <p>The maximum number of addresses returned from the failover address pool group.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -625,7 +625,7 @@ public class DescribeDnsGtmAccessStrategyResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The minimum number of available addresses in the secondary address pool group.</p>
+         * <p>The minimum number of available addresses in the failover address pool group.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -636,10 +636,10 @@ public class DescribeDnsGtmAccessStrategyResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the associated instance.</p>
+         * <p>The ID of the associated Global Traffic Manager (GTM) instance.</p>
          * 
          * <strong>example:</strong>
-         * <p>instance1</p>
+         * <p>gtm-cn-wwo3a3hbz**</p>
          */
         public Builder instanceId(String instanceId) {
             this.instanceId = instanceId;
@@ -647,7 +647,7 @@ public class DescribeDnsGtmAccessStrategyResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The source regions.</p>
+         * Lines.
          */
         public Builder lines(Lines lines) {
             this.lines = lines;
@@ -655,7 +655,7 @@ public class DescribeDnsGtmAccessStrategyResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the request.</p>
+         * <p>The unique ID of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>BA1608CA-834C-4E63-8682-8AF0B11ED72D</p>
@@ -669,7 +669,7 @@ public class DescribeDnsGtmAccessStrategyResponseBody extends TeaModel {
          * <p>The ID of the access policy.</p>
          * 
          * <strong>example:</strong>
-         * <p>strategyId1</p>
+         * <p>hr***</p>
          */
         public Builder strategyId(String strategyId) {
             this.strategyId = strategyId;
@@ -679,12 +679,12 @@ public class DescribeDnsGtmAccessStrategyResponseBody extends TeaModel {
         /**
          * <p>The type of the access policy. Valid values:</p>
          * <ul>
-         * <li>GEO: geographical location-based</li>
-         * <li>LATENCY: latency-based</li>
+         * <li>GEO: geo-based access policy</li>
+         * <li>LATENCY: latency-based access policy</li>
          * </ul>
          * 
          * <strong>example:</strong>
-         * <p>geo</p>
+         * <p>GEO</p>
          */
         public Builder strategyMode(String strategyMode) {
             this.strategyMode = strategyMode;
@@ -692,7 +692,7 @@ public class DescribeDnsGtmAccessStrategyResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The name of the access policy.</p>
+         * <p>The access policy name.</p>
          * 
          * <strong>example:</strong>
          * <p>strategyName1</p>
@@ -787,10 +787,7 @@ public class DescribeDnsGtmAccessStrategyResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The number of addresses in the address pool.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>1</p>
+             * AddrCount.
              */
             public Builder addrCount(Integer addrCount) {
                 this.addrCount = addrCount;
@@ -798,10 +795,7 @@ public class DescribeDnsGtmAccessStrategyResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the address pool.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>pool1</p>
+             * Id.
              */
             public Builder id(String id) {
                 this.id = id;
@@ -809,10 +803,7 @@ public class DescribeDnsGtmAccessStrategyResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The weight of the address pool.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>1</p>
+             * LbaWeight.
              */
             public Builder lbaWeight(Integer lbaWeight) {
                 this.lbaWeight = lbaWeight;
@@ -820,10 +811,7 @@ public class DescribeDnsGtmAccessStrategyResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the address pool.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>test</p>
+             * Name.
              */
             public Builder name(String name) {
                 this.name = name;
@@ -970,10 +958,7 @@ public class DescribeDnsGtmAccessStrategyResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The number of addresses in the address pool.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>1</p>
+             * AddrCount.
              */
             public Builder addrCount(Integer addrCount) {
                 this.addrCount = addrCount;
@@ -981,10 +966,7 @@ public class DescribeDnsGtmAccessStrategyResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the address pool.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>pool1</p>
+             * Id.
              */
             public Builder id(String id) {
                 this.id = id;
@@ -992,10 +974,7 @@ public class DescribeDnsGtmAccessStrategyResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The weight of the address pool.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>1</p>
+             * LbaWeight.
              */
             public Builder lbaWeight(Integer lbaWeight) {
                 this.lbaWeight = lbaWeight;
@@ -1003,10 +982,7 @@ public class DescribeDnsGtmAccessStrategyResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the address pool.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>test</p>
+             * Name.
              */
             public Builder name(String name) {
                 this.name = name;
@@ -1153,10 +1129,7 @@ public class DescribeDnsGtmAccessStrategyResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The code of the source region group.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>default</p>
+             * GroupCode.
              */
             public Builder groupCode(String groupCode) {
                 this.groupCode = groupCode;
@@ -1164,10 +1137,7 @@ public class DescribeDnsGtmAccessStrategyResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the source region group.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>global</p>
+             * GroupName.
              */
             public Builder groupName(String groupName) {
                 this.groupName = groupName;
@@ -1175,10 +1145,7 @@ public class DescribeDnsGtmAccessStrategyResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The line code of the source region.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>default</p>
+             * LineCode.
              */
             public Builder lineCode(String lineCode) {
                 this.lineCode = lineCode;
@@ -1186,10 +1153,7 @@ public class DescribeDnsGtmAccessStrategyResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The line name of the source region.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>global</p>
+             * LineName.
              */
             public Builder lineName(String lineName) {
                 this.lineName = lineName;

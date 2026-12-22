@@ -130,7 +130,10 @@ public class UpdateRecursionRecordWeightEnableStatusRequest extends Request {
         } 
 
         /**
-         * ClientToken.
+         * <p>A client token that is used to ensure the idempotence of a request. The client generates the value of this parameter. The value must be unique for each request and can be up to 64 ASCII characters in length.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>21079fa016944979537637959d09bc</p>
          */
         public Builder clientToken(String clientToken) {
             this.putQueryParameter("ClientToken", clientToken);
@@ -139,7 +142,10 @@ public class UpdateRecursionRecordWeightEnableStatusRequest extends Request {
         }
 
         /**
-         * EnableStatus.
+         * <p>Specifies whether to enable the weight algorithm. Valid values: **enable** and **disable**.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>enable</p>
          */
         public Builder enableStatus(String enableStatus) {
             this.putQueryParameter("EnableStatus", enableStatus);
@@ -148,7 +154,14 @@ public class UpdateRecursionRecordWeightEnableStatusRequest extends Request {
         }
 
         /**
-         * RequestSource.
+         * <p>The DNS resolution line. The default value is <strong>default</strong>. For more information, see <a href="https://help.aliyun.com/document_detail/29807.html">DNS resolution lines</a>.</p>
+         * <p>&lt;props=&quot;china&quot;&gt;</p>
+         * <p><a href="https://help.aliyun.com/document_detail/29807.html">Resolution Line Enumeration</a></p>
+         * <p>&lt;props=&quot;intl&quot;&gt;</p>
+         * <p><a href="https://www.alibabacloud.com/help/zh/doc-detail/29807.htm">Enumeration of DNS record lines</a></p>
+         * 
+         * <strong>example:</strong>
+         * <p>default</p>
          */
         public Builder requestSource(String requestSource) {
             this.putQueryParameter("RequestSource", requestSource);
@@ -157,7 +170,10 @@ public class UpdateRecursionRecordWeightEnableStatusRequest extends Request {
         }
 
         /**
-         * Rr.
+         * <p>The host record.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>www</p>
          */
         public Builder rr(String rr) {
             this.putQueryParameter("Rr", rr);
@@ -166,7 +182,10 @@ public class UpdateRecursionRecordWeightEnableStatusRequest extends Request {
         }
 
         /**
-         * Type.
+         * <p>The type of the DNS record. The following types are supported: **A**, which maps a domain name to an IPv4 address. **AAAA**, which maps a domain name to an IPv6 address. **CNAME**, an alias record that points a domain name to another domain name. **MX**, a mail exchanger record that points a domain name to a mail server address. **TXT**, an arbitrary, human-readable text DNS record. **SRV**, a service record that identifies a server that provides a specific service, commonly used for directory management in Microsoft systems.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>A</p>
          */
         public Builder type(String type) {
             this.putQueryParameter("Type", type);
@@ -175,6 +194,7 @@ public class UpdateRecursionRecordWeightEnableStatusRequest extends Request {
         }
 
         /**
+         * <p>The zone ID for the domain name.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

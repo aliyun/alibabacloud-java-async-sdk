@@ -132,7 +132,7 @@ public class AddDomainResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The Domain Name System (DNS) servers configured for the domain name.</p>
+         * DnsServers.
          */
         public Builder dnsServers(DnsServers dnsServers) {
             this.dnsServers = dnsServers;
@@ -143,7 +143,7 @@ public class AddDomainResponseBody extends TeaModel {
          * <p>The ID of the domain name.</p>
          * 
          * <strong>example:</strong>
-         * <p>00efd71a-770e-4255-b54e-6fe5659baffe</p>
+         * <p>xxxxx6615cf240c697f9f7e207xxxxxx</p>
          */
         public Builder domainId(String domainId) {
             this.domainId = domainId;
@@ -154,7 +154,7 @@ public class AddDomainResponseBody extends TeaModel {
          * <p>The domain name.</p>
          * 
          * <strong>example:</strong>
-         * <p>dns-example.top</p>
+         * <p>example.com</p>
          */
         public Builder domainName(String domainName) {
             this.domainName = domainName;
@@ -165,7 +165,7 @@ public class AddDomainResponseBody extends TeaModel {
          * <p>The ID of the domain name group.</p>
          * 
          * <strong>example:</strong>
-         * <p>2223</p>
+         * <p>defaultGroup</p>
          */
         public Builder groupId(String groupId) {
             this.groupId = groupId;
@@ -184,7 +184,7 @@ public class AddDomainResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The Punycode for the domain name. This parameter is returned only for Chinese domain names.</p>
+         * <p>The Punycode of the domain name. This parameter is returned only for Chinese domain names.</p>
          * 
          * <strong>example:</strong>
          * <p>xn--fsq270a.com</p>
@@ -195,10 +195,10 @@ public class AddDomainResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID.</p>
+         * <p>The ID of the request.</p>
          * 
          * <strong>example:</strong>
-         * <p>536E9CAD-DB30-4647-AC87-AA5CC38C5382</p>
+         * <p>xxx508EF-00FD-xxx9-95A4-1E10BACxxxxx</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;

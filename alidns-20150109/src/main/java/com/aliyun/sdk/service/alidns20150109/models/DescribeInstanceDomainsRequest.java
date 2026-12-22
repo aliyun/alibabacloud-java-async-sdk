@@ -116,7 +116,10 @@ public class DescribeInstanceDomainsRequest extends Request {
         } 
 
         /**
-         * DomainKeywords.
+         * <p>The keyword used to filter domain names bound to the instance.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>example.com</p>
          */
         public Builder domainKeywords(String domainKeywords) {
             this.putQueryParameter("DomainKeywords", domainKeywords);
@@ -125,11 +128,12 @@ public class DescribeInstanceDomainsRequest extends Request {
         }
 
         /**
-         * <p>The ID of the Alibaba Cloud Domain Name System (DNS) instance. You can call the <a href="https://www.alibabacloud.com/help/zh/dns/api-alidns-2015-01-09-describedomaininfo?spm=a2c63.p38356.help-menu-search-29697.d_0">DescribeDomainInfo</a> operation to obtain the ID.</p>
+         * <p>The instance ID. &lt;props=&quot;china&quot;&gt;You can obtain the instance ID by calling the <a href="https://www.alibabacloud.com/help/en/dns/api-alidns-2015-01-09-describedomaininfo">DescribeDomainInfo</a> operation.
+         * &lt;props=&quot;intl&quot;&gt;You can obtain the instance ID by calling the <a href="https://www.alibabacloud.com/help/zh/dns/api-alidns-2015-01-09-describedomaininfo?spm=a2c63.p38356.help-menu-search-29697.d_0">DescribeDomainInfo</a> operation.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>weriwieru</p>
+         * <p>dns-cn-9lb38ldq9**</p>
          */
         public Builder instanceId(String instanceId) {
             this.putQueryParameter("InstanceId", instanceId);
@@ -140,10 +144,10 @@ public class DescribeInstanceDomainsRequest extends Request {
         /**
          * <p>The language of the response. Valid values:</p>
          * <ul>
-         * <li>zh: Chinese</li>
-         * <li>en: English</li>
+         * <li>zh: Chinese.</li>
+         * <li>en: English.</li>
          * </ul>
-         * <p>Default value: English.</p>
+         * <p>Default value: en.</p>
          * 
          * <strong>example:</strong>
          * <p>en</p>
@@ -155,7 +159,7 @@ public class DescribeInstanceDomainsRequest extends Request {
         }
 
         /**
-         * <p>The number of the page to return. Pages start from page 1. Default value: 1.</p>
+         * <p>The page number. Pages start from 1. Default value: 1.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -167,10 +171,10 @@ public class DescribeInstanceDomainsRequest extends Request {
         }
 
         /**
-         * <p>The number of entries per page. Valid values: 1 to 100. Default value: 20.</p>
+         * <p>The Settings for the number of entries per page in a paging query. Maximum value: 100. Default value: 20.</p>
          * 
          * <strong>example:</strong>
-         * <p>2</p>
+         * <p>20</p>
          */
         public Builder pageSize(Long pageSize) {
             this.putQueryParameter("PageSize", pageSize);

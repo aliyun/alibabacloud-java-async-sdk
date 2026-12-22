@@ -67,7 +67,7 @@ public class DescribeDohAccountStatisticsResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The ID of the request.</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>0F32959D-417B-4D66-8463-68606605E3E2</p>
@@ -78,7 +78,7 @@ public class DescribeDohAccountStatisticsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The statistics list.</p>
+         * <p>The list of statistics.</p>
          */
         public Builder statistics(java.util.List<Statistics> statistics) {
             this.statistics = statistics;
@@ -196,7 +196,7 @@ public class DescribeDohAccountStatisticsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The timestamp.</p>
+             * <p>The timestamp of the statistics. Unit: milliseconds.</p>
              * 
              * <strong>example:</strong>
              * <p>1544976000000</p>
@@ -218,7 +218,7 @@ public class DescribeDohAccountStatisticsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of IPv4-based HTTP requests.</p>
+             * <p>The number of IPv4 HTTP requests.</p>
              * 
              * <strong>example:</strong>
              * <p>3141592653</p>
@@ -229,7 +229,7 @@ public class DescribeDohAccountStatisticsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of IPv4-based HTTPS requests.</p>
+             * <p>The number of IPv4 HTTPS requests.</p>
              * 
              * <strong>example:</strong>
              * <p>3141592653</p>
@@ -240,7 +240,7 @@ public class DescribeDohAccountStatisticsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of IPv6-based HTTP requests.</p>
+             * <p>The number of IPv6 HTTP requests.</p>
              * 
              * <strong>example:</strong>
              * <p>3141592653</p>
@@ -251,7 +251,7 @@ public class DescribeDohAccountStatisticsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of IPv6-based HTTPS requests.</p>
+             * <p>The number of IPv6 HTTPS requests.</p>
              * 
              * <strong>example:</strong>
              * <p>3141592653</p>

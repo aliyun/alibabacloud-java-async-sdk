@@ -119,7 +119,7 @@ public class DescribeDnsGtmInstanceAddressPoolsResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The returned address pools.</p>
+         * AddrPools.
          */
         public Builder addrPools(AddrPools addrPools) {
             this.addrPools = addrPools;
@@ -127,7 +127,7 @@ public class DescribeDnsGtmInstanceAddressPoolsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The page number of the returned page.</p>
+         * <p>The page number. Pages start from 1. Default value: 1.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -138,7 +138,7 @@ public class DescribeDnsGtmInstanceAddressPoolsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The number of entries returned per page.</p>
+         * <p>The number of entries per page in the paging Settings for a paged query. Maximum value: 100. Default value: 20.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -149,7 +149,7 @@ public class DescribeDnsGtmInstanceAddressPoolsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the request.</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>6856BCF6-11D6-4D7E-AC53-FD579933522B</p>
@@ -160,7 +160,7 @@ public class DescribeDnsGtmInstanceAddressPoolsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of entries returned on all pages.</p>
+         * <p>The total number of items.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -171,7 +171,7 @@ public class DescribeDnsGtmInstanceAddressPoolsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of pages returned.</p>
+         * <p>The total number of pages.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -357,10 +357,7 @@ public class DescribeDnsGtmInstanceAddressPoolsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The number of addresses in the address pool.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>1</p>
+             * AddrCount.
              */
             public Builder addrCount(Integer addrCount) {
                 this.addrCount = addrCount;
@@ -368,10 +365,7 @@ public class DescribeDnsGtmInstanceAddressPoolsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the address pool.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>pool-1</p>
+             * AddrPoolId.
              */
             public Builder addrPoolId(String addrPoolId) {
                 this.addrPoolId = addrPoolId;
@@ -379,10 +373,7 @@ public class DescribeDnsGtmInstanceAddressPoolsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the address pool was created.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>2017-12-28T13:08Z</p>
+             * CreateTime.
              */
             public Builder createTime(String createTime) {
                 this.createTime = createTime;
@@ -390,10 +381,7 @@ public class DescribeDnsGtmInstanceAddressPoolsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The timestamp that indicates when the address pool was created.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>1527690629357</p>
+             * CreateTimestamp.
              */
             public Builder createTimestamp(Long createTimestamp) {
                 this.createTimestamp = createTimestamp;
@@ -401,14 +389,7 @@ public class DescribeDnsGtmInstanceAddressPoolsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The load balancing policy of the address pool. Valid values:</p>
-             * <ul>
-             * <li>ALL_RR: returns all addresses.</li>
-             * <li>RATIO: returns addresses by weight.</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>all_rr</p>
+             * LbaStrategy.
              */
             public Builder lbaStrategy(String lbaStrategy) {
                 this.lbaStrategy = lbaStrategy;
@@ -416,10 +397,7 @@ public class DescribeDnsGtmInstanceAddressPoolsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the health check task.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>abc123</p>
+             * MonitorConfigId.
              */
             public Builder monitorConfigId(String monitorConfigId) {
                 this.monitorConfigId = monitorConfigId;
@@ -427,15 +405,7 @@ public class DescribeDnsGtmInstanceAddressPoolsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether health checks are configured. Valid values:</p>
-             * <ul>
-             * <li>OPEN: enabled</li>
-             * <li>CLOSE: disabled</li>
-             * <li>UNCONFIGURED: not configured</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>open</p>
+             * MonitorStatus.
              */
             public Builder monitorStatus(String monitorStatus) {
                 this.monitorStatus = monitorStatus;
@@ -443,10 +413,7 @@ public class DescribeDnsGtmInstanceAddressPoolsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the address pool.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>testpool</p>
+             * Name.
              */
             public Builder name(String name) {
                 this.name = name;
@@ -454,15 +421,7 @@ public class DescribeDnsGtmInstanceAddressPoolsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the address pool. Valid values:</p>
-             * <ul>
-             * <li>IPV4: IPv4 address</li>
-             * <li>IPV6: IPv6 address</li>
-             * <li>DOMAIN: domain name</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>ipv4</p>
+             * Type.
              */
             public Builder type(String type) {
                 this.type = type;
@@ -470,10 +429,7 @@ public class DescribeDnsGtmInstanceAddressPoolsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the address pool was updated.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>2017-12-28T13:08Z</p>
+             * UpdateTime.
              */
             public Builder updateTime(String updateTime) {
                 this.updateTime = updateTime;
@@ -481,10 +437,7 @@ public class DescribeDnsGtmInstanceAddressPoolsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The timestamp that indicates when the address pool was updated.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>1527690629357</p>
+             * UpdateTimestamp.
              */
             public Builder updateTimestamp(Long updateTimestamp) {
                 this.updateTimestamp = updateTimestamp;

@@ -291,11 +291,14 @@ public class UpdateDnsGtmAccessStrategyRequest extends Request {
         } 
 
         /**
-         * <p>The primary/secondary switchover policy for address pool sets. Valid values:</p>
+         * <p>The switchover policy for the address pool collection:</p>
          * <ul>
-         * <li>AUTO: performs automatic switchover between the primary and secondary address pool sets upon failures.</li>
-         * <li>DEFAULT: the primary address pool set</li>
-         * <li>FAILOVER: the secondary address pool set</li>
+         * <li><p>AUTO: Automatic switchover</p>
+         * </li>
+         * <li><p>DEFAULT: Primary address pool collection</p>
+         * </li>
+         * <li><p>FAILOVER: Failover address pool collection</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -308,7 +311,7 @@ public class UpdateDnsGtmAccessStrategyRequest extends Request {
         }
 
         /**
-         * <p>The address pools in the primary address pool set.</p>
+         * <p>The primary address pool collection.</p>
          * <p>This parameter is required.</p>
          */
         public Builder defaultAddrPool(java.util.List<DefaultAddrPool> defaultAddrPool) {
@@ -318,16 +321,19 @@ public class UpdateDnsGtmAccessStrategyRequest extends Request {
         }
 
         /**
-         * <p>The type of the primary address pool. Valid values:</p>
+         * <p>The type of the primary address pool:</p>
          * <ul>
-         * <li>IPV4</li>
-         * <li>IPV6</li>
-         * <li>DOMAIN</li>
+         * <li><p>IPV4</p>
+         * </li>
+         * <li><p>IPV6</p>
+         * </li>
+         * <li><p>DOMAIN</p>
+         * </li>
          * </ul>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>ipv4</p>
+         * <p>IPV4</p>
          */
         public Builder defaultAddrPoolType(String defaultAddrPoolType) {
             this.putQueryParameter("DefaultAddrPoolType", defaultAddrPoolType);
@@ -336,14 +342,16 @@ public class UpdateDnsGtmAccessStrategyRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to enable Domain Name System (DNS) resolution with optimal latency for the primary address pool set. Valid values:</p>
+         * <p>Specifies whether to enable latency-based scheduling for the primary address pool collection:</p>
          * <ul>
-         * <li>OPEN</li>
-         * <li>CLOSE</li>
+         * <li><p>OPEN: Enabled</p>
+         * </li>
+         * <li><p>CLOSE: Disabled</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
-         * <p>open</p>
+         * <p>OPEN</p>
          */
         public Builder defaultLatencyOptimization(String defaultLatencyOptimization) {
             this.putQueryParameter("DefaultLatencyOptimization", defaultLatencyOptimization);
@@ -352,14 +360,16 @@ public class UpdateDnsGtmAccessStrategyRequest extends Request {
         }
 
         /**
-         * <p>The load balancing policy of the primary address pool set. Valid values:</p>
+         * <p>The load balancing policy for the primary address pool collection:</p>
          * <ul>
-         * <li>ALL_RR: returns all addresses.</li>
-         * <li>RATIO: returns addresses by weight.</li>
+         * <li><p>ALL_RR: Returns all addresses.</p>
+         * </li>
+         * <li><p>RATIO: Returns addresses by weight.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
-         * <p>all_rr</p>
+         * <p>ALL_RR</p>
          */
         public Builder defaultLbaStrategy(String defaultLbaStrategy) {
             this.putQueryParameter("DefaultLbaStrategy", defaultLbaStrategy);
@@ -368,7 +378,7 @@ public class UpdateDnsGtmAccessStrategyRequest extends Request {
         }
 
         /**
-         * <p>The maximum number of addresses returned from the primary address pool set.</p>
+         * <p>The maximum number of addresses returned from the primary address pool collection.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -380,7 +390,7 @@ public class UpdateDnsGtmAccessStrategyRequest extends Request {
         }
 
         /**
-         * <p>The minimum number of available addresses in the primary address pool set.</p>
+         * <p>The minimum number of available addresses in the primary address pool collection.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -393,7 +403,7 @@ public class UpdateDnsGtmAccessStrategyRequest extends Request {
         }
 
         /**
-         * <p>The address pools in the secondary address pool set. If no address pool exists in the secondary address pool set, set this parameter to EMPTY.</p>
+         * <p>The failover address pool collection. If no failover address pool collection is configured, enter &quot;EMPTY&quot;.</p>
          */
         public Builder failoverAddrPool(java.util.List<FailoverAddrPool> failoverAddrPool) {
             this.putQueryParameter("FailoverAddrPool", failoverAddrPool);
@@ -402,15 +412,18 @@ public class UpdateDnsGtmAccessStrategyRequest extends Request {
         }
 
         /**
-         * <p>The type of the secondary address pool. Valid values:</p>
+         * <p>The type of the failover address pool:</p>
          * <ul>
-         * <li>IPV4</li>
-         * <li>IPV6</li>
-         * <li>DOMAIN</li>
+         * <li><p>IPV4</p>
+         * </li>
+         * <li><p>IPV6</p>
+         * </li>
+         * <li><p>DOMAIN</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
-         * <p>ipv4</p>
+         * <p>IPV4</p>
          */
         public Builder failoverAddrPoolType(String failoverAddrPoolType) {
             this.putQueryParameter("FailoverAddrPoolType", failoverAddrPoolType);
@@ -419,14 +432,16 @@ public class UpdateDnsGtmAccessStrategyRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to enable DNS resolution with optimal latency for the secondary address pool set. Valid values:</p>
+         * <p>Specifies whether to enable latency-based scheduling for the failover address pool collection:</p>
          * <ul>
-         * <li>OPEN</li>
-         * <li>CLOSE</li>
+         * <li><p>OPEN: Enabled</p>
+         * </li>
+         * <li><p>CLOSE: Disabled</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
-         * <p>open</p>
+         * <p>OPEN</p>
          */
         public Builder failoverLatencyOptimization(String failoverLatencyOptimization) {
             this.putQueryParameter("FailoverLatencyOptimization", failoverLatencyOptimization);
@@ -435,14 +450,16 @@ public class UpdateDnsGtmAccessStrategyRequest extends Request {
         }
 
         /**
-         * <p>The load balancing policy of the secondary address pool set. Valid values:</p>
+         * <p>The load balancing policy for the failover address pool collection:</p>
          * <ul>
-         * <li>ALL_RR: returns all addresses.</li>
-         * <li>RATIO: returns addresses by weight.</li>
+         * <li><p>ALL_RR: Returns all addresses.</p>
+         * </li>
+         * <li><p>RATIO: Returns addresses by weight.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
-         * <p>all_rr</p>
+         * <p>ALL_RR</p>
          */
         public Builder failoverLbaStrategy(String failoverLbaStrategy) {
             this.putQueryParameter("FailoverLbaStrategy", failoverLbaStrategy);
@@ -451,7 +468,7 @@ public class UpdateDnsGtmAccessStrategyRequest extends Request {
         }
 
         /**
-         * <p>The maximum number of addresses returned from the secondary address pool set.</p>
+         * <p>The maximum number of addresses returned from the failover address pool collection.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -463,7 +480,7 @@ public class UpdateDnsGtmAccessStrategyRequest extends Request {
         }
 
         /**
-         * <p>The minimum number of available addresses in the secondary address pool set.</p>
+         * <p>The minimum number of available addresses in the failover address pool collection.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -475,7 +492,7 @@ public class UpdateDnsGtmAccessStrategyRequest extends Request {
         }
 
         /**
-         * <p>The language of the values for specific response parameters. Default value: en. Valid values: en, zh, and ja.</p>
+         * <p>The language of the response. Default value: en. Valid values: en, zh, and ja.</p>
          * 
          * <strong>example:</strong>
          * <p>en</p>
@@ -487,7 +504,7 @@ public class UpdateDnsGtmAccessStrategyRequest extends Request {
         }
 
         /**
-         * <p>The line codes of the source regions. Example: <code>[&quot;default&quot;, &quot;drpeng&quot;]</code>, which indicates the global line and Dr. Peng Group line.</p>
+         * <p>The line codes of the access regions. For example, <code>[&quot;default&quot;, &quot;drpeng&quot;]</code> specifies the global line and the Dr. Peng line.</p>
          * 
          * <strong>example:</strong>
          * <p>[&quot;default&quot;, &quot;drpeng&quot;]</p>
@@ -499,11 +516,11 @@ public class UpdateDnsGtmAccessStrategyRequest extends Request {
         }
 
         /**
-         * <p>The ID of the access policy.</p>
+         * <p>The ID of the policy. To obtain the policy ID, call <a href="https://help.aliyun.com/document_detail/2357191.html">DescribeDnsGtmAccessStrategies</a>.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>StrategyId1</p>
+         * <p>hrb**</p>
          */
         public Builder strategyId(String strategyId) {
             this.putQueryParameter("StrategyId", strategyId);
@@ -512,11 +529,11 @@ public class UpdateDnsGtmAccessStrategyRequest extends Request {
         }
 
         /**
-         * <p>The name of the access policy.</p>
+         * <p>The name of the policy.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>StrategyName1</p>
+         * <p>test</p>
          */
         public Builder strategyName(String strategyName) {
             this.putQueryParameter("StrategyName", strategyName);
@@ -584,10 +601,10 @@ public class UpdateDnsGtmAccessStrategyRequest extends Request {
             } 
 
             /**
-             * <p>The ID of the address pool in the primary address pool set.</p>
+             * <p>The ID of the address pool in the primary address pool collection.</p>
              * 
              * <strong>example:</strong>
-             * <p>pool1</p>
+             * <p>po***</p>
              */
             public Builder id(String id) {
                 this.id = id;
@@ -595,7 +612,7 @@ public class UpdateDnsGtmAccessStrategyRequest extends Request {
             }
 
             /**
-             * <p>The weight of the address pool in the primary address pool set.</p>
+             * <p>The weight of the address pool in the primary address pool collection.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -665,10 +682,10 @@ public class UpdateDnsGtmAccessStrategyRequest extends Request {
             } 
 
             /**
-             * <p>The ID of the address pool in the secondary address pool set.</p>
+             * <p>The ID of the address pool in the failover address pool collection.</p>
              * 
              * <strong>example:</strong>
-             * <p>pool1</p>
+             * <p>po**</p>
              */
             public Builder id(String id) {
                 this.id = id;
@@ -676,7 +693,7 @@ public class UpdateDnsGtmAccessStrategyRequest extends Request {
             }
 
             /**
-             * <p>The weight of the address pool in the secondary address pool set.</p>
+             * <p>The weight of the address pool in the failover address pool collection.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>

@@ -80,10 +80,10 @@ public class DeleteCloudGtmAddressPoolResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The ID of the address pool. This ID uniquely identifies the address pool.</p>
+         * <p>The ID of the IPAM pool.</p>
          * 
          * <strong>example:</strong>
-         * <p>pool-89528023225442**16</p>
+         * <p>pool-89528023225442****</p>
          */
         public Builder addressPoolId(String addressPoolId) {
             this.addressPoolId = addressPoolId;
@@ -91,7 +91,10 @@ public class DeleteCloudGtmAddressPoolResponseBody extends TeaModel {
         }
 
         /**
-         * RequestId.
+         * <p>The ID of the request.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>536E9CAD-DB30-4647-AC87-AA5CC38C5382</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -99,7 +102,14 @@ public class DeleteCloudGtmAddressPoolResponseBody extends TeaModel {
         }
 
         /**
-         * Success.
+         * <p>Indicates whether the IPAM pool deletion operation is successful. Valid values:</p>
+         * <ul>
+         * <li>true: The operation is successful.</li>
+         * <li>false: The operation fails.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder success(Boolean success) {
             this.success = success;

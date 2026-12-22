@@ -119,7 +119,10 @@ public class SearchCloudGtmMonitorTemplatesResponseBody extends TeaModel {
         } 
 
         /**
-         * PageNumber.
+         * <p>The number of the current page. Pages start from <strong>1</strong>. Default value: <strong>1</strong>.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
          */
         public Builder pageNumber(Integer pageNumber) {
             this.pageNumber = pageNumber;
@@ -127,7 +130,10 @@ public class SearchCloudGtmMonitorTemplatesResponseBody extends TeaModel {
         }
 
         /**
-         * PageSize.
+         * <p>The Settings for the number of entries per page during paging in a paged query. Maximum value: 100. Default value: 20.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>20</p>
          */
         public Builder pageSize(Integer pageSize) {
             this.pageSize = pageSize;
@@ -135,7 +141,10 @@ public class SearchCloudGtmMonitorTemplatesResponseBody extends TeaModel {
         }
 
         /**
-         * RequestId.
+         * <p>The unique ID of the request.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>536E9CAD-DB30-4647-AC87-AA5CC38C5382</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -143,7 +152,7 @@ public class SearchCloudGtmMonitorTemplatesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The health check templates.</p>
+         * Templates.
          */
         public Builder templates(Templates templates) {
             this.templates = templates;
@@ -151,7 +160,10 @@ public class SearchCloudGtmMonitorTemplatesResponseBody extends TeaModel {
         }
 
         /**
-         * TotalItems.
+         * <p>The total number of health check templates returned.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
          */
         public Builder totalItems(Integer totalItems) {
             this.totalItems = totalItems;
@@ -159,7 +171,10 @@ public class SearchCloudGtmMonitorTemplatesResponseBody extends TeaModel {
         }
 
         /**
-         * TotalPages.
+         * <p>The total number of pages.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
          */
         public Builder totalPages(Integer totalPages) {
             this.totalPages = totalPages;
@@ -343,15 +358,7 @@ public class SearchCloudGtmMonitorTemplatesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The group type of health check nodes. Valid values:</p>
-             * <ul>
-             * <li>BGP: BGP node</li>
-             * <li>OVERSEAS: node outside the Chinese mainland</li>
-             * <li>ISP: Internet service provider (ISP) node</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>BGP</p>
+             * GroupType.
              */
             public Builder groupType(String groupType) {
                 this.groupType = groupType;
@@ -702,35 +709,7 @@ public class SearchCloudGtmMonitorTemplatesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The extended information. The value of this parameter is a JSON string. The required parameters vary based on the health check protocol. Valid values:</p>
-             * <ul>
-             * <li><p><strong>http(s)</strong>:</p>
-             * <p><strong>host</strong>: indicates the Host field of an HTTP or HTTPS request header during an HTTP or HTTPS health check. The parameter value indicates the HTTP website that you want to visit. By default, the value is the primary domain name. You can change the value based on your business requirements.</p>
-             * <p><strong>path</strong>: the URL for HTTP or HTTPS health checks. Default value: /.</p>
-             * <p><strong>code</strong>: indicates the alert threshold. During an HTTP or HTTPS health check, the system checks whether a web server functions as expected based on the status code that is returned from the web server. If the returned status code is greater than the specified threshold, the corresponding application service address is deemed abnormal. Valid values:</p>
-             * <ul>
-             * <li>400: indicates an invalid request. If an HTTP or HTTPS request contains invalid request parameters, a web server returns a status code that is greater than 400. If Verification Content is set to &quot;The error code is greater than 400&quot;, you must specify an exact URL for the path parameter.</li>
-             * <li>500: indicates a server error. If some exceptions occur on a web server, the web server returns a status code that is greater than 500. The error code that is greater than 500 is used as the alert threshold by default.</li>
-             * </ul>
-             * <p><strong>sni</strong>: indicates whether Server Name Indication (SNI) is enabled for HTTPS. SNI is an extension to the Transport Layer Security (TLS) protocol, which allows a client to specify the host to be connected when the client sends a TLS handshake request. TLS handshakes occur before any data of HTTP requests is sent. Therefore, SNI enables servers to identify the services that clients are attempting to access before certificates are sent. This allows the servers to present correct certificates to the clients. Valid values:</p>
-             * <ul>
-             * <li>true: SNI is enabled.</li>
-             * <li>false: SNI is disabled.</li>
-             * </ul>
-             * <p><strong>followRedirect</strong>: indicates whether 3XX redirection is followed. Valid values:</p>
-             * <ul>
-             * <li>true: You are redirected to the destination address if a status code 3XX, such as 301, 302, 303, 307, or 308, is returned.</li>
-             * <li>false: You are not redirected to the destination address.</li>
-             * </ul>
-             * </li>
-             * <li><p><strong>ping</strong>:</p>
-             * <p><strong>packetNum</strong>: The total number of Internet Control Message Protocol (ICMP) packets that are sent to the address for each ping-based health check. Valid values: 20, 50, and 100.</p>
-             * <p><strong>packetLossRate</strong>: The packet loss rate for each ping-based health check. The packet loss rate in a check can be calculated by using the following formula: Packet loss rate = (Number of lost packets/Total number of sent ICMP packets) × 100%. If the packet loss rate reaches the threshold, an alert is triggered. Valid values: 10, 30, 40, 80, 90, and 100.</p>
-             * </li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>{&quot;code&quot;:200,&quot;path&quot;:&quot;\index.htm&quot;,&quot;host&quot;:&quot;aliyun.com&quot;}</p>
+             * ExtendInfo.
              */
             public Builder extendInfo(String extendInfo) {
                 this.extendInfo = extendInfo;
@@ -754,14 +733,7 @@ public class SearchCloudGtmMonitorTemplatesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The IP address type of health check nodes. Valid values:</p>
-             * <ul>
-             * <li>IPv4: applicable when the destination address of health checks is an IPv4 address</li>
-             * <li>IPv6: applicable when the destination address of health checks is an IPv6 address</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>IPv4</p>
+             * IpVersion.
              */
             public Builder ipVersion(String ipVersion) {
                 this.ipVersion = ipVersion;
@@ -769,7 +741,7 @@ public class SearchCloudGtmMonitorTemplatesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The health check nodes.</p>
+             * IspCityNodes.
              */
             public Builder ispCityNodes(IspCityNodes ispCityNodes) {
                 this.ispCityNodes = ispCityNodes;

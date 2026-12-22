@@ -67,7 +67,7 @@ public class DescribePdnsAccountSummaryResponseBody extends TeaModel {
         } 
 
         /**
-         * Data.
+         * <p>The overview of Public DNS user data.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -75,7 +75,10 @@ public class DescribePdnsAccountSummaryResponseBody extends TeaModel {
         }
 
         /**
-         * RequestId.
+         * <p>The unique request ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>536E9CAD-DB30-4647-AC87-AA5CC38C5382</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -206,7 +209,10 @@ public class DescribePdnsAccountSummaryResponseBody extends TeaModel {
             } 
 
             /**
-             * DomainCount.
+             * <p>The number of domain names.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>0</p>
              */
             public Builder domainCount(Long domainCount) {
                 this.domainCount = domainCount;
@@ -214,7 +220,10 @@ public class DescribePdnsAccountSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * HttpCount.
+             * <p>The number of HTTP requests.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>0</p>
              */
             public Builder httpCount(Long httpCount) {
                 this.httpCount = httpCount;
@@ -222,7 +231,10 @@ public class DescribePdnsAccountSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * HttpsCount.
+             * <p>The number of HTTPS requests.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>0</p>
              */
             public Builder httpsCount(Long httpsCount) {
                 this.httpsCount = httpsCount;
@@ -230,7 +242,10 @@ public class DescribePdnsAccountSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * SubDomainCount.
+             * <p>The number of subdomains.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>0</p>
              */
             public Builder subDomainCount(Long subDomainCount) {
                 this.subDomainCount = subDomainCount;
@@ -238,7 +253,10 @@ public class DescribePdnsAccountSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * ThreatCount.
+             * <p>The number of threats.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>0</p>
              */
             public Builder threatCount(Long threatCount) {
                 this.threatCount = threatCount;
@@ -246,7 +264,10 @@ public class DescribePdnsAccountSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * TotalCount.
+             * <p>The total number of requests.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>0</p>
              */
             public Builder totalCount(Long totalCount) {
                 this.totalCount = totalCount;
@@ -254,7 +275,10 @@ public class DescribePdnsAccountSummaryResponseBody extends TeaModel {
             }
 
             /**
-             * UserId.
+             * <p>The Alibaba Cloud account ID.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>12345</p>
              */
             public Builder userId(Long userId) {
                 this.userId = userId;

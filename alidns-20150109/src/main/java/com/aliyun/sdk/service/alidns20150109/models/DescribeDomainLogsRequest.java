@@ -158,10 +158,10 @@ public class DescribeDomainLogsRequest extends Request {
         } 
 
         /**
-         * <p>The ID of the domain name group.</p>
+         * <p>The ID of the domain name group. If this parameter is left empty, all groups are queried.</p>
          * 
          * <strong>example:</strong>
-         * <p>2223</p>
+         * <p>2****</p>
          */
         public Builder groupId(String groupId) {
             this.putQueryParameter("GroupId", groupId);
@@ -170,7 +170,7 @@ public class DescribeDomainLogsRequest extends Request {
         }
 
         /**
-         * <p>The keyword for the query in &quot;%KeyWord%&quot; mode. The keyword is not case-sensitive.</p>
+         * <p>The keyword. The search is performed in the &quot;%KeyWord%&quot; format and is case-insensitive.</p>
          * 
          * <strong>example:</strong>
          * <p>test</p>
@@ -182,7 +182,12 @@ public class DescribeDomainLogsRequest extends Request {
         }
 
         /**
-         * <p>The language in which you want the values of some response parameters to be returned. These response parameters support multiple languages.</p>
+         * <p>The language of the request and response messages.</p>
+         * <ul>
+         * <li><strong>zh</strong>: Chinese</li>
+         * <li><strong>en</strong>: English</li>
+         * </ul>
+         * <p>Default value: <strong>zh</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>en</p>
@@ -194,7 +199,7 @@ public class DescribeDomainLogsRequest extends Request {
         }
 
         /**
-         * <p>The page number to return. The page number starts from <strong>1</strong>. Default value: <strong>1</strong>.</p>
+         * <p>The page number. Pages start from <strong>1</strong>. Default value: <strong>1</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -206,7 +211,7 @@ public class DescribeDomainLogsRequest extends Request {
         }
 
         /**
-         * <p>The number of entries to return per page. Maximum value: <strong>100</strong>. Default value: <strong>20</strong>.</p>
+         * <p>The paging Settings for the number of entries per page in a paged query. Maximum value: <strong>100</strong>. Default value: <strong>20</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -218,7 +223,7 @@ public class DescribeDomainLogsRequest extends Request {
         }
 
         /**
-         * <p>The start time for the query. Format: <strong>YYYY-MM-DD</strong></p>
+         * <p>The start time. Format: <strong>YYYY-MM-DD</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>2019-07-04</p>
@@ -230,11 +235,12 @@ public class DescribeDomainLogsRequest extends Request {
         }
 
         /**
-         * <p>The type of object of which you want to query operation logs. Valid values:</p>
+         * <p>The content type to query.</p>
          * <ul>
-         * <li>domain: domain name</li>
-         * <li>slavedns: secondary Domain Name System (DNS)</li>
+         * <li>domain: Domain name</li>
+         * <li>slavedns: Secondary DNS</li>
          * </ul>
+         * <p>If this parameter is left empty, all types are queried.</p>
          * 
          * <strong>example:</strong>
          * <p>domain</p>
@@ -246,7 +252,7 @@ public class DescribeDomainLogsRequest extends Request {
         }
 
         /**
-         * <p>The end time for the query. Format: <strong>YYYY-MM-DD</strong></p>
+         * <p>The end time. Format: <strong>YYYY-MM-DD</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>2019-07-04</p>

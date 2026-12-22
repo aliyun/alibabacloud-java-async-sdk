@@ -235,7 +235,7 @@ public class AddDnsGtmAddressPoolRequest extends Request {
         } 
 
         /**
-         * <p>The address pools.</p>
+         * <p>The list of addresses in the address pool.</p>
          * <p>This parameter is required.</p>
          */
         public Builder addr(java.util.List<Addr> addr) {
@@ -245,10 +245,10 @@ public class AddDnsGtmAddressPoolRequest extends Request {
         }
 
         /**
-         * <p>The number of consecutive failures.</p>
+         * <p>The number of consecutive health check failures.</p>
          * 
          * <strong>example:</strong>
-         * <p>1</p>
+         * <p>2</p>
          */
         public Builder evaluationCount(Integer evaluationCount) {
             this.putQueryParameter("EvaluationCount", evaluationCount);
@@ -257,11 +257,12 @@ public class AddDnsGtmAddressPoolRequest extends Request {
         }
 
         /**
-         * <p>The instance ID.</p>
+         * <p>The instance ID. &lt;props=&quot;china&quot;&gt;You can obtain the instance ID by calling the <a href="https://www.alibabacloud.com/help/en/dns/api-alidns-2015-01-09-describednsgtminstances">DescribeDnsGtmInstances</a> operation.
+         * &lt;props=&quot;intl&quot;&gt;You can obtain the instance ID by calling the <a href="https://www.alibabacloud.com/help/zh/dns/api-alidns-2015-01-09-describednsgtminstances?spm=a2c63.p38356.help-menu-search-29697.d_0">DescribeDnsGtmInstances</a> operation.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>instance1</p>
+         * <p>gtm-cn-cs02xyk****</p>
          */
         public Builder instanceId(String instanceId) {
             this.putQueryParameter("InstanceId", instanceId);
@@ -273,7 +274,7 @@ public class AddDnsGtmAddressPoolRequest extends Request {
          * <p>The health check interval. Unit: seconds.</p>
          * 
          * <strong>example:</strong>
-         * <p>1</p>
+         * <p>60</p>
          */
         public Builder interval(Integer interval) {
             this.putQueryParameter("Interval", interval);
@@ -282,7 +283,7 @@ public class AddDnsGtmAddressPoolRequest extends Request {
         }
 
         /**
-         * <p>The nodes for monitoring.</p>
+         * <p>The list of monitoring nodes in cities. When MonitorStatus is set to OPEN, at least one valid node must be configured in the node list.</p>
          */
         public Builder ispCityNode(java.util.List<IspCityNode> ispCityNode) {
             this.putQueryParameter("IspCityNode", ispCityNode);
@@ -291,7 +292,7 @@ public class AddDnsGtmAddressPoolRequest extends Request {
         }
 
         /**
-         * <p>The language of the values of specific response parameters. Default value: en. Valid values: en, zh, and ja.</p>
+         * <p>The language of specific response parameters. Default value: en. Valid values: en, zh, and ja.</p>
          * 
          * <strong>example:</strong>
          * <p>en</p>
@@ -303,15 +304,15 @@ public class AddDnsGtmAddressPoolRequest extends Request {
         }
 
         /**
-         * <p>The load balancing policy of the address pool. Valid values:</p>
+         * <p>The load balancing policy. Valid values:</p>
          * <ul>
          * <li>ALL_RR: returns all addresses.</li>
-         * <li>RATIO: returns addresses by weight.</li>
+         * <li>RATIO: returns addresses based on weights.</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>all_rr</p>
+         * <p>ALL_RR</p>
          */
         public Builder lbaStrategy(String lbaStrategy) {
             this.putQueryParameter("LbaStrategy", lbaStrategy);
@@ -320,44 +321,33 @@ public class AddDnsGtmAddressPoolRequest extends Request {
         }
 
         /**
-         * <p>The extended information. The required parameters vary based on the health check protocol.</p>
+         * <p>The extension information, which includes the parameters required for health checks of different protocols:</p>
          * <ul>
          * <li><p>HTTP or HTTPS:</p>
          * <ul>
-         * <li><p>port: the port that you want to check</p>
-         * </li>
-         * <li><p>host: the host settings</p>
-         * </li>
-         * <li><p>path: the URL</p>
-         * </li>
-         * <li><p>code: the return code. The health check result is deemed abnormal if the returned value is greater than the specified value. Valid values: 400 and 500.</p>
-         * </li>
-         * <li><p>failureRate: the failure rate</p>
-         * </li>
-         * <li><p>sni: specifies whether to enable Server Name Indication (SNI). This parameter is available only when ProtocolType is set to HTTPS. Valid values:</p>
-         * <ul>
+         * <li>port: Health Check Port.</li>
+         * <li>host: Host Settings.</li>
+         * <li>path: the URL path.</li>
+         * <li>code: the return code. A value greater than this return code is considered abnormal. Valid values: 400 and 500.</li>
+         * <li>failureRate: the failed rate.</li>
+         * <li>sni: specifies whether to enable Server Name Indication (SNI). This parameter is only used for the HTTPS protocol. Valid values:<ul>
          * <li>true: enables SNI.</li>
-         * <li>other: disables SNI.</li>
+         * <li>Other values: disables SNI.</li>
          * </ul>
          * </li>
-         * <li><p>nodeType: the type of the node for monitoring when Type is set to DOMAIN. Valid values:</p>
-         * <ul>
+         * <li>nodeType: the type of the monitoring node used for health checks when the IPAM pool type is DOMAIN. Valid values:<ul>
          * <li>IPV4</li>
          * <li>IPV6</li>
          * </ul>
          * </li>
          * </ul>
          * </li>
-         * <li><p>ping:</p>
+         * <li><p>PING:</p>
          * <ul>
-         * <li><p>failureRate: the failure rate</p>
-         * </li>
-         * <li><p>packetNum: the number of ping packets</p>
-         * </li>
-         * <li><p>packetLossRate: the loss rate of ping packets</p>
-         * </li>
-         * <li><p>nodeType: the type of the node for monitoring when Type is set to DOMAIN. Valid values:</p>
-         * <ul>
+         * <li>failureRate: the failed rate.</li>
+         * <li>packetNum: the number of ping packets.</li>
+         * <li>packetLossRate: the packet loss rate threshold.</li>
+         * <li>nodeType: the type of the monitoring node used for health checks when the IPAM pool type is DOMAIN. Valid values:<ul>
          * <li>IPV4</li>
          * <li>IPV6</li>
          * </ul>
@@ -366,12 +356,9 @@ public class AddDnsGtmAddressPoolRequest extends Request {
          * </li>
          * <li><p>TCP:</p>
          * <ul>
-         * <li><p>port: the port that you want to check</p>
-         * </li>
-         * <li><p>failureRate: the failure rate</p>
-         * </li>
-         * <li><p>nodeType: the type of the node for monitoring when Type is set to DOMAIN. Valid values:</p>
-         * <ul>
+         * <li>port: Health Check Port.</li>
+         * <li>failureRate: the failed rate.</li>
+         * <li>nodeType: the type of the monitoring node used for health checks when the IPAM pool type is DOMAIN. Valid values:<ul>
          * <li>IPV4</li>
          * <li>IPV6</li>
          * </ul>
@@ -381,7 +368,7 @@ public class AddDnsGtmAddressPoolRequest extends Request {
          * </ul>
          * 
          * <strong>example:</strong>
-         * <p>{&quot;code&quot;:200,&quot;path&quot;:&quot;\index.htm&quot;,&quot;host&quot;:&quot;aliyun.com&quot;}</p>
+         * <p>{&quot;failureRate&quot;:50,&quot;port&quot;:80}</p>
          */
         public Builder monitorExtendInfo(String monitorExtendInfo) {
             this.putQueryParameter("MonitorExtendInfo", monitorExtendInfo);
@@ -390,14 +377,14 @@ public class AddDnsGtmAddressPoolRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to enable the health check feature. If you set this parameter to OPEN, the system verifies the health check configurations. If you set this parameter to CLOSE, the system discards the health check configurations. Default value: CLOSE. Valid values:</p>
+         * <p>The enabling status of health checks. Default value: CLOSE. If this parameter is set to OPEN, the health check configuration is verified. Otherwise, the configuration is discarded. Valid values:</p>
          * <ul>
-         * <li>OPEN: enables the health check feature.</li>
-         * <li>CLOSE: disables the health check feature.</li>
+         * <li>OPEN: enabled.</li>
+         * <li>CLOSE: shutdown.</li>
          * </ul>
          * 
          * <strong>example:</strong>
-         * <p>open</p>
+         * <p>OPEN</p>
          */
         public Builder monitorStatus(String monitorStatus) {
             this.putQueryParameter("MonitorStatus", monitorStatus);
@@ -419,7 +406,7 @@ public class AddDnsGtmAddressPoolRequest extends Request {
         }
 
         /**
-         * <p>The health check protocol. Valid values:</p>
+         * <p>The protocol used for health checks. Valid values:</p>
          * <ul>
          * <li>HTTP</li>
          * <li>HTTPS</li>
@@ -428,7 +415,7 @@ public class AddDnsGtmAddressPoolRequest extends Request {
          * </ul>
          * 
          * <strong>example:</strong>
-         * <p>http</p>
+         * <p>TCP</p>
          */
         public Builder protocolType(String protocolType) {
             this.putQueryParameter("ProtocolType", protocolType);
@@ -440,7 +427,7 @@ public class AddDnsGtmAddressPoolRequest extends Request {
          * <p>The timeout period. Unit: milliseconds.</p>
          * 
          * <strong>example:</strong>
-         * <p>1</p>
+         * <p>2000</p>
          */
         public Builder timeout(Integer timeout) {
             this.putQueryParameter("Timeout", timeout);
@@ -458,7 +445,7 @@ public class AddDnsGtmAddressPoolRequest extends Request {
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>ipv4</p>
+         * <p>IPV4</p>
          */
         public Builder type(String type) {
             this.putQueryParameter("Type", type);
@@ -568,11 +555,11 @@ public class AddDnsGtmAddressPoolRequest extends Request {
             } 
 
             /**
-             * <p>The address in the address pool.</p>
+             * <p>The address.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
-             * <p>1.1.1.1</p>
+             * <p>223.5.XX.XX</p>
              */
             public Builder addr(String addr) {
                 this.addr = addr;
@@ -580,22 +567,20 @@ public class AddDnsGtmAddressPoolRequest extends Request {
             }
 
             /**
-             * <p>The information about the source region of the address. The value of this parameter is a JSON string. Valid values:</p>
+             * <p>The attribution information of the address, in JSON string format.</p>
              * <ul>
-             * <li><p>lineCode: the line code of the source region for the address</p>
-             * </li>
-             * <li><p>lineCodeRectifyType: the rectification type of the line code. Default value: AUTO. Valid values:</p>
-             * <ul>
-             * <li>NO_NEED: no need for rectification</li>
-             * <li>RECTIFIED: rectified</li>
-             * <li>AUTO: automatic rectification</li>
+             * <li>lineCode: the code of the line to which the address belongs.</li>
+             * <li>lineCodeRectifyType: the rectification type of the line to which the address belongs. Default value: AUTO. Valid values:<ul>
+             * <li>NO_NEED: no rectification.</li>
+             * <li>RECTIFIED: rectified.</li>
+             * <li>AUTO: automatic rectification.</li>
              * </ul>
              * </li>
              * </ul>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
-             * <p>default</p>
+             * <p>{&quot;lineCodeRectifyType&quot;:&quot;AUTO&quot;, &quot;lineCode&quot;:[]}</p>
              */
             public Builder attributeInfo(String attributeInfo) {
                 this.attributeInfo = attributeInfo;
@@ -614,16 +599,16 @@ public class AddDnsGtmAddressPoolRequest extends Request {
             }
 
             /**
-             * <p>The return mode of the addresses: Valid values:</p>
+             * <p>The mode of the address. Valid values:</p>
              * <ul>
-             * <li>SMART: smart return</li>
-             * <li>ONLINE: always online</li>
-             * <li>OFFLINE: always offline</li>
+             * <li>SMART: intelligent return.</li>
+             * <li>ONLINE: always online.</li>
+             * <li>OFFLINE: always offline.</li>
              * </ul>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
-             * <p>online</p>
+             * <p>SMART</p>
              */
             public Builder mode(String mode) {
                 this.mode = mode;
@@ -631,7 +616,7 @@ public class AddDnsGtmAddressPoolRequest extends Request {
             }
 
             /**
-             * <p>The description of the address pool.</p>
+             * <p>The description of the address.</p>
              * 
              * <strong>example:</strong>
              * <p>test</p>
@@ -701,8 +686,8 @@ public class AddDnsGtmAddressPoolRequest extends Request {
             } 
 
             /**
-             * <p>The city code.</p>
-             * <p>Specify the parameter according to the value of CityCode returned by the DescribeGtmMonitorAvailableConfig operation.</p>
+             * <p>The code of the city. When MonitorStatus is set to OPEN, CityCode cannot be empty.</p>
+             * <p>For specific valid values, refer to the response data of the DescribeDnsGtmMonitorAvailableConfig operation.</p>
              * 
              * <strong>example:</strong>
              * <p>503</p>
@@ -713,11 +698,8 @@ public class AddDnsGtmAddressPoolRequest extends Request {
             }
 
             /**
-             * <ul>
-             * <li>The Internet service provider (ISP) node. Specify the parameter according to the value of IspCode returned by the DescribeGtmMonitorAvailableConfig operation.</li>
-             * <li>If the returned value of GroupType for the DescribeGtmMonitorAvailableConfig operation is BGP or Overseas, IspCode is not required and is set to 465 by default.</li>
-             * <li>If the returned value of GroupType for the DescribeGtmMonitorAvailableConfig operation is not BGP or Overseas, IspCode is required. When IspCode is specified, CityCode is required.</li>
-             * </ul>
+             * <p>The code of the ISP. When MonitorStatus is set to OPEN, IspCode cannot be empty.
+             * For specific valid values, refer to the response data of the DescribeDnsGtmMonitorAvailableConfig operation.</p>
              * 
              * <strong>example:</strong>
              * <p>465</p>

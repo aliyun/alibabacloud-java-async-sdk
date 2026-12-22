@@ -103,7 +103,7 @@ public class DescribeGtmInstanceAddressPoolsRequest extends Request {
         } 
 
         /**
-         * <p>The ID of the GTM instance that you want to query.</p>
+         * <p>The GTM instance ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -116,7 +116,7 @@ public class DescribeGtmInstanceAddressPoolsRequest extends Request {
         }
 
         /**
-         * <p>The language used by the user.</p>
+         * <p>The language.</p>
          * 
          * <strong>example:</strong>
          * <p>en</p>
@@ -128,7 +128,7 @@ public class DescribeGtmInstanceAddressPoolsRequest extends Request {
         }
 
         /**
-         * <p>The number of the page to return. Pages start from page <strong>1</strong>. Default value: <strong>1</strong>.</p>
+         * <p>The page number. Pages start from <strong>1</strong>. Default value: <strong>1</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -140,7 +140,7 @@ public class DescribeGtmInstanceAddressPoolsRequest extends Request {
         }
 
         /**
-         * <p>The number of entries to return per page. Maximum value: <strong>100</strong>. Default value: <strong>20</strong>.</p>
+         * <p>The paging Settings that specify the number of entries per page for a paged query. Maximum value: <strong>100</strong>. Default value: <strong>20</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>

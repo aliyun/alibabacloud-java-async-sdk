@@ -60,6 +60,7 @@ public class DescribeRecursionRecordRequest extends Request {
         } 
 
         /**
+         * <p>The unique identifier of the DNS record.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

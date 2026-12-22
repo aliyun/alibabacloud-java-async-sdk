@@ -73,7 +73,10 @@ public class RemovePdnsUdpIpSegmentRequest extends Request {
         } 
 
         /**
-         * Ip.
+         * <p>The IP address of the enterprise recursive gateway for public DNS.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>39.165.97.159</p>
          */
         public Builder ip(String ip) {
             this.putQueryParameter("Ip", ip);
@@ -82,7 +85,10 @@ public class RemovePdnsUdpIpSegmentRequest extends Request {
         }
 
         /**
-         * Lang.
+         * <p>Specifies the language of the request and response. Valid values: zh: Chinese. en: English. Default value: zh.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>zh</p>
          */
         public Builder lang(String lang) {
             this.putQueryParameter("Lang", lang);

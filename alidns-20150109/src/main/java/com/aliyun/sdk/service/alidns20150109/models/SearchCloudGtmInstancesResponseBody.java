@@ -119,7 +119,7 @@ public class SearchCloudGtmInstancesResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The instances.</p>
+         * Instances.
          */
         public Builder instances(Instances instances) {
             this.instances = instances;
@@ -127,7 +127,7 @@ public class SearchCloudGtmInstancesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Current page number, starting at <strong>1</strong>, default is <strong>1</strong>.</p>
+         * <p>The number of the current page. Pages start from <strong>1</strong>. Default value: <strong>1</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -138,7 +138,7 @@ public class SearchCloudGtmInstancesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The number of rows per page when paginating queries, with a maximum value of 100 and a default of 20.</p>
+         * <p>The paging Settings for the number of entries per page in a paged query. Maximum value: 100. Default value: 20.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -149,7 +149,7 @@ public class SearchCloudGtmInstancesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Unique request identification code.</p>
+         * <p>The ID of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>6856BCF6-11D6-4D7E-AC53-FD579933522B</p>
@@ -160,7 +160,7 @@ public class SearchCloudGtmInstancesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Total number of instances found from the search.</p>
+         * <p>The total number of instances returned.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -171,7 +171,7 @@ public class SearchCloudGtmInstancesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Total number of pages.</p>
+         * <p>The total number of pages returned.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -443,14 +443,7 @@ public class SearchCloudGtmInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The commodity code. Valid values:</p>
-             * <ul>
-             * <li>dns_gtm_public_cn: commodity code on the China site (aliyun.com)</li>
-             * <li>dns_gtm_public_intl: commodity code on the international site (alibabacloud.com)</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>dns_gtm_public_cn</p>
+             * CommodityCode.
              */
             public Builder commodityCode(String commodityCode) {
                 this.commodityCode = commodityCode;
@@ -458,10 +451,7 @@ public class SearchCloudGtmInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Instance creation time.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>2024-03-15T01:46Z</p>
+             * CreateTime.
              */
             public Builder createTime(String createTime) {
                 this.createTime = createTime;
@@ -469,10 +459,7 @@ public class SearchCloudGtmInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Instance creation time (timestamp).</p>
-             * 
-             * <strong>example:</strong>
-             * <p>1710467214858</p>
+             * CreateTimestamp.
              */
             public Builder createTimestamp(Long createTimestamp) {
                 this.createTimestamp = createTimestamp;
@@ -480,10 +467,7 @@ public class SearchCloudGtmInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Instance expiration time.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>2024-09-05T16:00Z</p>
+             * ExpireTime.
              */
             public Builder expireTime(Long expireTime) {
                 this.expireTime = expireTime;
@@ -491,10 +475,7 @@ public class SearchCloudGtmInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Instance expiration time (timestamp).</p>
-             * 
-             * <strong>example:</strong>
-             * <p>1725552000000</p>
+             * ExpireTimestamp.
              */
             public Builder expireTimestamp(String expireTimestamp) {
                 this.expireTimestamp = expireTimestamp;
@@ -502,10 +483,7 @@ public class SearchCloudGtmInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the GTM 3.0 instance.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>gtm-cn-wwo3a3hbz**</p>
+             * InstanceId.
              */
             public Builder instanceId(String instanceId) {
                 this.instanceId = instanceId;
@@ -513,10 +491,7 @@ public class SearchCloudGtmInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Schedule instance name.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>test</p>
+             * InstanceName.
              */
             public Builder instanceName(String instanceName) {
                 this.instanceName = instanceName;
@@ -524,10 +499,7 @@ public class SearchCloudGtmInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Monitor probe task quota.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>100</p>
+             * MonitorTaskQuota.
              */
             public Builder monitorTaskQuota(Integer monitorTaskQuota) {
                 this.monitorTaskQuota = monitorTaskQuota;
@@ -535,10 +507,7 @@ public class SearchCloudGtmInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Monthly email sending volume.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>200</p>
+             * MonthlyEmailUsed.
              */
             public Builder monthlyEmailUsed(Integer monthlyEmailUsed) {
                 this.monthlyEmailUsed = monthlyEmailUsed;
@@ -546,10 +515,7 @@ public class SearchCloudGtmInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>SMS quota, only supported on the China site. International site does not support SMS.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>2000</p>
+             * MonthlySmsQuota.
              */
             public Builder monthlySmsQuota(Integer monthlySmsQuota) {
                 this.monthlySmsQuota = monthlySmsQuota;
@@ -557,10 +523,7 @@ public class SearchCloudGtmInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Monthly SMS sending volume, only supported by the China site as international sites do not support SMS.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>200</p>
+             * MonthlySmsUsed.
              */
             public Builder monthlySmsUsed(Integer monthlySmsUsed) {
                 this.monthlySmsUsed = monthlySmsUsed;
@@ -568,10 +531,7 @@ public class SearchCloudGtmInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Monthly webhook dispatch volume.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>100</p>
+             * MonthlyWebhookUsed.
              */
             public Builder monthlyWebhookUsed(Integer monthlyWebhookUsed) {
                 this.monthlyWebhookUsed = monthlyWebhookUsed;
@@ -579,10 +539,7 @@ public class SearchCloudGtmInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The access domain name, which consists of a hostname and a zone or a subzone.</p>
-             * 
-             * <strong>example:</strong>
-             * <p><a href="http://www.example.com">www.example.com</a></p>
+             * ScheduleDomainName.
              */
             public Builder scheduleDomainName(String scheduleDomainName) {
                 this.scheduleDomainName = scheduleDomainName;
@@ -590,10 +547,7 @@ public class SearchCloudGtmInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The last modified time of the instance.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>2024-03-15T01:46Z</p>
+             * UpdateTime.
              */
             public Builder updateTime(String updateTime) {
                 this.updateTime = updateTime;
@@ -601,10 +555,7 @@ public class SearchCloudGtmInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The last modified time of the instance (timestamp).</p>
-             * 
-             * <strong>example:</strong>
-             * <p>1710467214858</p>
+             * UpdateTimestamp.
              */
             public Builder updateTimestamp(Long updateTimestamp) {
                 this.updateTimestamp = updateTimestamp;
@@ -612,14 +563,7 @@ public class SearchCloudGtmInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Global Traffic Management version 3.0 instance types:</p>
-             * <ul>
-             * <li>standard: Standard Edition</li>
-             * <li>ultimate: Ultimate Edition</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>ultimate</p>
+             * VersionCode.
              */
             public Builder versionCode(String versionCode) {
                 this.versionCode = versionCode;

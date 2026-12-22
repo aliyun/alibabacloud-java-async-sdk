@@ -67,7 +67,10 @@ public class DescribeGtmAvailableAlertGroupResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The available alert groups of the GTM instance.</p>
+         * <p>The available alert groups.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>[&quot;R&amp;D Group&quot;,&quot;GTM Test Group&quot;]</p>
          */
         public Builder availableAlertGroup(String availableAlertGroup) {
             this.availableAlertGroup = availableAlertGroup;
@@ -75,7 +78,7 @@ public class DescribeGtmAvailableAlertGroupResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the request.</p>
+         * <p>The unique request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>29D0F8F8-5499-4F6C-9FDC-1EE13BF55925</p>

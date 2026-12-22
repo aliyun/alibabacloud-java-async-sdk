@@ -173,7 +173,10 @@ public class ListAtiChangeLogsRequest extends Request {
         } 
 
         /**
-         * AgentId.
+         * <p>The agent ID. This ID is allocated by CNNIC after real-name verification. The agent ID serves as the unique identifier that binds the agent to the real-name registrant.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Justin@underarmour</p>
          */
         public Builder agentId(String agentId) {
             this.putQueryParameter("AgentId", agentId);
@@ -182,7 +185,13 @@ public class ListAtiChangeLogsRequest extends Request {
         }
 
         /**
-         * ClientToken.
+         * <p>Ensures the idempotence of the request. You can generate a value on your client to ensure that the value is unique across different requests. ClientToken supports only ASCII characters and can be up to 64 characters in length.</p>
+         * <ul>
+         * <li>If you do not specify this parameter, the system automatically uses the RequestId of the API request as the ClientToken. The RequestId of each API request may be different.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>eyJhbGciOiJIUzI1NiIsInR5cC.....</p>
          */
         public Builder clientToken(String clientToken) {
             this.putQueryParameter("ClientToken", clientToken);
@@ -191,7 +200,10 @@ public class ListAtiChangeLogsRequest extends Request {
         }
 
         /**
-         * EndTimestamp.
+         * <p>The end time of the query (timestamp).</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1474335170000</p>
          */
         public Builder endTimestamp(Long endTimestamp) {
             this.putQueryParameter("EndTimestamp", endTimestamp);
@@ -200,7 +212,10 @@ public class ListAtiChangeLogsRequest extends Request {
         }
 
         /**
-         * OperationType.
+         * <p>The operation type of the log record in Operation logs, such as modifying an agent.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2074753647748672512</p>
          */
         public Builder operationType(String operationType) {
             this.putQueryParameter("OperationType", operationType);
@@ -209,7 +224,10 @@ public class ListAtiChangeLogsRequest extends Request {
         }
 
         /**
-         * OperatorAccount.
+         * <p>The UID of the operator.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1646808646232999</p>
          */
         public Builder operatorAccount(String operatorAccount) {
             this.putQueryParameter("OperatorAccount", operatorAccount);
@@ -218,6 +236,7 @@ public class ListAtiChangeLogsRequest extends Request {
         }
 
         /**
+         * <p>The page number.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -230,6 +249,7 @@ public class ListAtiChangeLogsRequest extends Request {
         }
 
         /**
+         * <p>The paging Settings for the number of entries per page in a paged query. Maximum value: 100. Default value: 20.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -242,7 +262,10 @@ public class ListAtiChangeLogsRequest extends Request {
         }
 
         /**
-         * StartTimestamp.
+         * <p>The start time of the query (timestamp).</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1474335170000</p>
          */
         public Builder startTimestamp(Long startTimestamp) {
             this.putQueryParameter("StartTimestamp", startTimestamp);
@@ -251,7 +274,10 @@ public class ListAtiChangeLogsRequest extends Request {
         }
 
         /**
-         * TimeRange.
+         * <p>This parameter is ignored.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Ignore</p>
          */
         public Builder timeRange(String timeRange) {
             this.putQueryParameter("TimeRange", timeRange);

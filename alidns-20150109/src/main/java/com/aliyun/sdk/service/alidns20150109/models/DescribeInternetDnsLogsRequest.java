@@ -199,7 +199,7 @@ public class DescribeInternetDnsLogsRequest extends Request {
         } 
 
         /**
-         * <p>The account ID displayed on the Recursive Resolution (Public DNS) page after you activate Alibaba Cloud Public DNS.</p>
+         * <p>The ID of the dedicated configuration for Public DNS.</p>
          * 
          * <strong>example:</strong>
          * <p>51**4</p>
@@ -214,7 +214,7 @@ public class DescribeInternetDnsLogsRequest extends Request {
          * <p>The domain name.</p>
          * 
          * <strong>example:</strong>
-         * <p>example.com</p>
+         * <p><a href="http://www.example.com">www.example.com</a></p>
          */
         public Builder domainName(String domainName) {
             this.putQueryParameter("DomainName", domainName);
@@ -223,10 +223,13 @@ public class DescribeInternetDnsLogsRequest extends Request {
         }
 
         /**
-         * <p>The end time of the query (timestamp, unit: milliseconds). &gt;Warning: If the query time span is too large and the amount of resolution logs for the queried domain is excessive, it may lead to a query timeout or inaccurate query results.</p>
+         * <p>The end time of the query. The value is a timestamp in milliseconds.</p>
+         * <blockquote>
+         * <p>Warning: If the query time span is large and the volume of DNS resolution logs for the queried domain name is excessive, the query may time out or return inaccurate results.</p>
+         * </blockquote>
          * 
          * <strong>example:</strong>
-         * <p>1709196299999</p>
+         * <p>1741526400000</p>
          */
         public Builder endTimestamp(Long endTimestamp) {
             this.putQueryParameter("EndTimestamp", endTimestamp);
@@ -235,12 +238,12 @@ public class DescribeInternetDnsLogsRequest extends Request {
         }
 
         /**
-         * <p>Return value language, options: </p>
+         * <p>The language of the returned value. Valid values:</p>
          * <ul>
-         * <li>zh: Chinese </li>
+         * <li>zh: Chinese</li>
          * <li>en: English</li>
          * </ul>
-         * <p>Default: en</p>
+         * <p>Default value: en.</p>
          * 
          * <strong>example:</strong>
          * <p>en</p>
@@ -252,10 +255,10 @@ public class DescribeInternetDnsLogsRequest extends Request {
         }
 
         /**
-         * <p>Module type </p>
+         * <p>The module type. Valid values:</p>
          * <ul>
-         * <li>AUTHORITY (default): Public Authoritative DNS </li>
-         * <li>RECURSION: Public Recursive DNS</li>
+         * <li>AUTHORITY: Internet authoritative DNS (default).</li>
+         * <li>RECURSION: Internet recursive DNS.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -268,7 +271,7 @@ public class DescribeInternetDnsLogsRequest extends Request {
         }
 
         /**
-         * <p>Page number, default value is 1.</p>
+         * <p>The page number. Default value: 1.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -280,7 +283,7 @@ public class DescribeInternetDnsLogsRequest extends Request {
         }
 
         /**
-         * <p>Page size for query.</p>
+         * <p>The page size for paging in a paged query.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -292,7 +295,11 @@ public class DescribeInternetDnsLogsRequest extends Request {
         }
 
         /**
-         * PreciseSort.
+         * <p>Specifies whether to enable precise sorting. The performance of imprecise sorting is higher than that of precise sorting. Default value: FALSE. Valid values:</p>
+         * <ul>
+         * <li>FALSE: Imprecise sorting.</li>
+         * <li>TRUE: Precise sorting.</li>
+         * </ul>
          */
         public Builder preciseSort(Boolean preciseSort) {
             this.putQueryParameter("PreciseSort", preciseSort);
@@ -301,14 +308,14 @@ public class DescribeInternetDnsLogsRequest extends Request {
         }
 
         /**
-         * <p>Query parameters </p>
+         * <p>The query parameters. Valid values:</p>
          * <ul>
-         * <li>sourceIp: Source IP address </li>
-         * <li>queryNameFuzzy: Domain name (fuzzy value) </li>
-         * <li>queryType: Record type </li>
-         * <li>value: Resolution result </li>
-         * <li>status: Status </li>
-         * <li>serverIp: Resolution server IP</li>
+         * <li>sourceIp: The source IP address.</li>
+         * <li>queryNameFuzzy: The domain name (fuzzy match).</li>
+         * <li>queryType: The record type.</li>
+         * <li>value: The DNS resolution result.</li>
+         * <li>status: The status.</li>
+         * <li>serverIp: The IP address of the DNS server.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -321,7 +328,10 @@ public class DescribeInternetDnsLogsRequest extends Request {
         }
 
         /**
-         * RecursionProtocolType.
+         * <p>The access protocol type for Internet recursive DNS resolution. Valid values: HTTPDNS and UDP.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>HTTPDNS</p>
          */
         public Builder recursionProtocolType(String recursionProtocolType) {
             this.putQueryParameter("RecursionProtocolType", recursionProtocolType);
@@ -330,10 +340,10 @@ public class DescribeInternetDnsLogsRequest extends Request {
         }
 
         /**
-         * <p>The start time of the query (timestamp, unit: milliseconds).</p>
+         * <p>The start time of the query. The value is a timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
-         * <p>1709192640000</p>
+         * <p>1738848000000</p>
          */
         public Builder startTimestamp(Long startTimestamp) {
             this.putQueryParameter("StartTimestamp", startTimestamp);

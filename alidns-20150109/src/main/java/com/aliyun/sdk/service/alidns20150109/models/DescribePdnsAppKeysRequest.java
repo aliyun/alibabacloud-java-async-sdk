@@ -59,7 +59,10 @@ public class DescribePdnsAppKeysRequest extends Request {
         } 
 
         /**
-         * Lang.
+         * <p>Specifies the language for the request and response. Valid values: zh for Chinese and en for English. Default value: zh.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>zh</p>
          */
         public Builder lang(String lang) {
             this.putQueryParameter("Lang", lang);

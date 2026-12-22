@@ -67,7 +67,7 @@ public class UpdateCloudGtmMonitorTemplateRemarkResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The request ID.</p>
+         * <p>The unique request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>6856BCF6-11D6-4D7E-AC53-FD579933522B</p>
@@ -78,10 +78,12 @@ public class UpdateCloudGtmMonitorTemplateRemarkResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Modify the health check template remark operation status:</p>
+         * <p>Indicates whether the operation to modify the remark of the health check template was successful. Valid values:</p>
          * <ul>
-         * <li>true: Operation successful</li>
-         * <li>false: Operation failed</li>
+         * <li><p>true: The operation succeeded.</p>
+         * </li>
+         * <li><p>false: The operation failed.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>

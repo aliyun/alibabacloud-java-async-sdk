@@ -74,7 +74,7 @@ public class DescribeDnsGtmMonitorConfigRequest extends Request {
         } 
 
         /**
-         * <p>The language of the values of specific response parameters. Default value: en. Valid values: en, zh, and ja.</p>
+         * <p>The language of specific response parameters. Default value: en. Valid values: en, zh, and ja.</p>
          * 
          * <strong>example:</strong>
          * <p>en</p>
@@ -86,11 +86,12 @@ public class DescribeDnsGtmMonitorConfigRequest extends Request {
         }
 
         /**
-         * <p>The ID of the health check task.</p>
+         * <p>The ID of the health check configuration. &lt;props=&quot;china&quot;&gt;You can obtain the ID by calling <a href="https://www.alibabacloud.com/help/en/dns/api-alidns-2015-01-09-describednsgtminstanceaddresspool">DescribeDnsGtmInstanceAddressPool</a>.
+         * &lt;props=&quot;intl&quot;&gt;You can obtain the ID by calling <a href="https://www.alibabacloud.com/help/zh/dns/api-alidns-2015-01-09-describednsgtminstanceaddresspool?spm=a2c63.p38356.help-menu-search-29697.d_0">DescribeDnsGtmInstanceAddressPool</a>.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>MonitorConfigId1</p>
+         * <p>Moni*******</p>
          */
         public Builder monitorConfigId(String monitorConfigId) {
             this.putQueryParameter("MonitorConfigId", monitorConfigId);

@@ -74,7 +74,10 @@ public class DescribeIspFlushCacheTaskRequest extends Request {
         } 
 
         /**
-         * Lang.
+         * <p>The language of the response. Valid values: zh for Chinese, en for English.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>zh</p>
          */
         public Builder lang(String lang) {
             this.putQueryParameter("Lang", lang);
@@ -83,7 +86,11 @@ public class DescribeIspFlushCacheTaskRequest extends Request {
         }
 
         /**
+         * <p>The ID of the cache refresh task to query.</p>
          * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>123</p>
          */
         public Builder taskId(String taskId) {
             this.putQueryParameter("TaskId", taskId);

@@ -106,7 +106,7 @@ public class DescribeTagsResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The page number. Pages start from page <strong>1</strong>. Default value: <strong>1</strong>.</p>
+         * <p>The page number. Pages start from <strong>1</strong>. Default value: <strong>1</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -128,7 +128,7 @@ public class DescribeTagsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID.</p>
+         * <p>The unique request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>89184F33-48A1-4401-9C0F-40E45DB091AB</p>
@@ -139,7 +139,7 @@ public class DescribeTagsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The tags added to the resource.</p>
+         * <p>The list of tags.</p>
          */
         public Builder tags(java.util.List<Tags> tags) {
             this.tags = tags;
@@ -147,7 +147,7 @@ public class DescribeTagsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of entries returned.</p>
+         * <p>The total number of entries.</p>
          * 
          * <strong>example:</strong>
          * <p>5</p>
@@ -216,7 +216,7 @@ public class DescribeTagsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The key of tag N added to the resource.</p>
+             * <p>The tag key.</p>
              * 
              * <strong>example:</strong>
              * <p>abc</p>
@@ -227,7 +227,7 @@ public class DescribeTagsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The values of tags added to the resource.</p>
+             * <p>A list of tag values.</p>
              */
             public Builder values(java.util.List<String> values) {
                 this.values = values;

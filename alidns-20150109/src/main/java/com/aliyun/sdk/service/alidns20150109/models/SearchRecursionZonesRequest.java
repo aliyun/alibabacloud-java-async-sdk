@@ -173,7 +173,14 @@ public class SearchRecursionZonesRequest extends Request {
         } 
 
         /**
-         * Direction.
+         * <p>The sort order. Valid values:</p>
+         * <ul>
+         * <li>asc: ascending order.</li>
+         * <li>desc: descending order.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>asc</p>
          */
         public Builder direction(String direction) {
             this.putQueryParameter("Direction", direction);
@@ -182,7 +189,7 @@ public class SearchRecursionZonesRequest extends Request {
         }
 
         /**
-         * EffectiveScopes.
+         * <p>The list of effective scopes.</p>
          */
         public Builder effectiveScopes(java.util.List<EffectiveScopes> effectiveScopes) {
             String effectiveScopesShrink = shrink(effectiveScopes, "EffectiveScopes", "json");
@@ -192,7 +199,10 @@ public class SearchRecursionZonesRequest extends Request {
         }
 
         /**
-         * MaxResults.
+         * <p>The number of entries to return per query. Valid values: <strong>1</strong> to <strong>100</strong>. Default value: <strong>20</strong>.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>50</p>
          */
         public Builder maxResults(Integer maxResults) {
             this.putQueryParameter("MaxResults", maxResults);
@@ -201,7 +211,10 @@ public class SearchRecursionZonesRequest extends Request {
         }
 
         /**
-         * NextToken.
+         * <p>The token for the next query.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>4698691</p>
          */
         public Builder nextToken(String nextToken) {
             this.putQueryParameter("NextToken", nextToken);
@@ -210,7 +223,14 @@ public class SearchRecursionZonesRequest extends Request {
         }
 
         /**
-         * OrderBy.
+         * <p>The field by which to sort the results. Valid values:</p>
+         * <ul>
+         * <li>UpdateTime: update time.</li>
+         * <li>RecordCount: number of DNS records.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>default</p>
          */
         public Builder orderBy(String orderBy) {
             this.putQueryParameter("OrderBy", orderBy);
@@ -219,6 +239,7 @@ public class SearchRecursionZonesRequest extends Request {
         }
 
         /**
+         * <p>The page number. Pages start from <strong>1</strong>. Default value: <strong>1</strong>.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -231,6 +252,7 @@ public class SearchRecursionZonesRequest extends Request {
         }
 
         /**
+         * <p>The number of entries per page in the paging Settings for a paged query. Maximum value: 100. Default value: 20.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -243,7 +265,10 @@ public class SearchRecursionZonesRequest extends Request {
         }
 
         /**
-         * Remark.
+         * <p>The description of the address pool. Fuzzy search is supported for the description.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>test</p>
          */
         public Builder remark(String remark) {
             this.putQueryParameter("Remark", remark);
@@ -252,7 +277,10 @@ public class SearchRecursionZonesRequest extends Request {
         }
 
         /**
-         * ZoneName.
+         * <p>The domain name (zone name).</p>
+         * 
+         * <strong>example:</strong>
+         * <p>cheng.suow.cc</p>
          */
         public Builder zoneName(String zoneName) {
             this.putQueryParameter("ZoneName", zoneName);
@@ -320,7 +348,13 @@ public class SearchRecursionZonesRequest extends Request {
             } 
 
             /**
-             * EffectiveType.
+             * <p>The effective scope type. Valid values:</p>
+             * <ul>
+             * <li>account: account.</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>account</p>
              */
             public Builder effectiveType(String effectiveType) {
                 this.effectiveType = effectiveType;
@@ -328,7 +362,10 @@ public class SearchRecursionZonesRequest extends Request {
             }
 
             /**
-             * Scope.
+             * <p>The list of effective scopes, which corresponds to the effective type. For the account type, this parameter corresponds to the list of account IDs of users who use recursive resolution.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>[20003]</p>
              */
             public Builder scope(java.util.List<String> scope) {
                 this.scope = scope;

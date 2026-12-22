@@ -106,7 +106,7 @@ public class DescribePdnsThreatLogsResponseBody extends TeaModel {
         } 
 
         /**
-         * Logs.
+         * <p>The list of public DNS threat logs.</p>
          */
         public Builder logs(java.util.List<Logs> logs) {
             this.logs = logs;
@@ -114,7 +114,10 @@ public class DescribePdnsThreatLogsResponseBody extends TeaModel {
         }
 
         /**
-         * PageNumber.
+         * <p>The page number of the returned results.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
          */
         public Builder pageNumber(Long pageNumber) {
             this.pageNumber = pageNumber;
@@ -122,7 +125,10 @@ public class DescribePdnsThreatLogsResponseBody extends TeaModel {
         }
 
         /**
-         * PageSize.
+         * <p>The number of entries returned per page.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>10</p>
          */
         public Builder pageSize(Long pageSize) {
             this.pageSize = pageSize;
@@ -130,7 +136,10 @@ public class DescribePdnsThreatLogsResponseBody extends TeaModel {
         }
 
         /**
-         * RequestId.
+         * <p>The ID of the request.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>536E9CAD-DB30-4647-AC87-AA5CC38C5382</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -138,7 +147,10 @@ public class DescribePdnsThreatLogsResponseBody extends TeaModel {
         }
 
         /**
-         * TotalCount.
+         * <p>The total number of entries that match the query conditions.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>49</p>
          */
         public Builder totalCount(Long totalCount) {
             this.totalCount = totalCount;
@@ -243,7 +255,10 @@ public class DescribePdnsThreatLogsResponseBody extends TeaModel {
             } 
 
             /**
-             * SourceIp.
+             * <p>The source IP address of the threat request.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>192.168.1.1</p>
              */
             public Builder sourceIp(String sourceIp) {
                 this.sourceIp = sourceIp;
@@ -251,7 +266,10 @@ public class DescribePdnsThreatLogsResponseBody extends TeaModel {
             }
 
             /**
-             * SubDomain.
+             * <p>The accessed threat subdomain.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>sub.test.com</p>
              */
             public Builder subDomain(String subDomain) {
                 this.subDomain = subDomain;
@@ -259,7 +277,10 @@ public class DescribePdnsThreatLogsResponseBody extends TeaModel {
             }
 
             /**
-             * ThreatLevel.
+             * <p>The identified threat level.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>HIGH</p>
              */
             public Builder threatLevel(String threatLevel) {
                 this.threatLevel = threatLevel;
@@ -267,7 +288,10 @@ public class DescribePdnsThreatLogsResponseBody extends TeaModel {
             }
 
             /**
-             * ThreatTime.
+             * <p>The time when the threat request occurred. The time is displayed in UTC+8. Format: yyyy-MM-dd HH:mm:ss.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>2024-06-14 08:00:00</p>
              */
             public Builder threatTime(String threatTime) {
                 this.threatTime = threatTime;
@@ -275,7 +299,10 @@ public class DescribePdnsThreatLogsResponseBody extends TeaModel {
             }
 
             /**
-             * ThreatType.
+             * <p>The identified threat type.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>MALWARE</p>
              */
             public Builder threatType(String threatType) {
                 this.threatType = threatType;

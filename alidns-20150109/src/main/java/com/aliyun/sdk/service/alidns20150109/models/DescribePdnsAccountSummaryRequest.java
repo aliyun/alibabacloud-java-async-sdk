@@ -87,7 +87,10 @@ public class DescribePdnsAccountSummaryRequest extends Request {
         } 
 
         /**
-         * EndDate.
+         * <p>The end date of the query. Format: YYYY-MM-DD.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2024-07-01</p>
          */
         public Builder endDate(String endDate) {
             this.putQueryParameter("EndDate", endDate);
@@ -96,7 +99,10 @@ public class DescribePdnsAccountSummaryRequest extends Request {
         }
 
         /**
-         * Lang.
+         * <p>The language of the request and response. Valid values: zh for Chinese and en for English. Default value: zh.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>zh</p>
          */
         public Builder lang(String lang) {
             this.putQueryParameter("Lang", lang);
@@ -105,7 +111,10 @@ public class DescribePdnsAccountSummaryRequest extends Request {
         }
 
         /**
-         * StartDate.
+         * <p>The start date of the query. Format: YYYY-MM-DD.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2024-06-14</p>
          */
         public Builder startDate(String startDate) {
             this.putQueryParameter("StartDate", startDate);

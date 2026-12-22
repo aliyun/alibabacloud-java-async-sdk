@@ -89,7 +89,11 @@ public class UpdateIspFlushCacheInstanceConfigRequest extends Request {
         } 
 
         /**
+         * <p>The ID of the cache refresh instance to modify.</p>
          * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>instance-123</p>
          */
         public Builder instanceId(String instanceId) {
             this.putQueryParameter("InstanceId", instanceId);
@@ -98,7 +102,11 @@ public class UpdateIspFlushCacheInstanceConfigRequest extends Request {
         }
 
         /**
+         * <p>The new name of the instance.</p>
          * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>updated-name</p>
          */
         public Builder instanceName(String instanceName) {
             this.putQueryParameter("InstanceName", instanceName);
@@ -107,7 +115,10 @@ public class UpdateIspFlushCacheInstanceConfigRequest extends Request {
         }
 
         /**
-         * Lang.
+         * <p>The language of the response. Valid values: zh: Chinese, en: English.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>zh</p>
          */
         public Builder lang(String lang) {
             this.putQueryParameter("Lang", lang);

@@ -67,7 +67,7 @@ public class DescribeDnsGtmAddressPoolAvailableConfigResponseBody extends TeaMod
         } 
 
         /**
-         * <p>The supported source regions.</p>
+         * AttributeInfos.
          */
         public Builder attributeInfos(AttributeInfos attributeInfos) {
             this.attributeInfos = attributeInfos;
@@ -75,7 +75,7 @@ public class DescribeDnsGtmAddressPoolAvailableConfigResponseBody extends TeaMod
         }
 
         /**
-         * <p>The ID of the request.</p>
+         * <p>The unique request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>199C3699-9A7B-41A1-BB5A-F1E862D3CB38</p>
@@ -183,10 +183,7 @@ public class DescribeDnsGtmAddressPoolAvailableConfigResponseBody extends TeaMod
             } 
 
             /**
-             * <p>The parent line code of the source region.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>telecom</p>
+             * FatherCode.
              */
             public Builder fatherCode(String fatherCode) {
                 this.fatherCode = fatherCode;
@@ -194,10 +191,7 @@ public class DescribeDnsGtmAddressPoolAvailableConfigResponseBody extends TeaMod
             }
 
             /**
-             * <p>The code of the source region group.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>default</p>
+             * GroupCode.
              */
             public Builder groupCode(String groupCode) {
                 this.groupCode = groupCode;
@@ -205,10 +199,7 @@ public class DescribeDnsGtmAddressPoolAvailableConfigResponseBody extends TeaMod
             }
 
             /**
-             * <p>The name of the request source group.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>global</p>
+             * GroupName.
              */
             public Builder groupName(String groupName) {
                 this.groupName = groupName;
@@ -216,10 +207,7 @@ public class DescribeDnsGtmAddressPoolAvailableConfigResponseBody extends TeaMod
             }
 
             /**
-             * <p>The line code of the source region.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>default</p>
+             * LineCode.
              */
             public Builder lineCode(String lineCode) {
                 this.lineCode = lineCode;
@@ -227,10 +215,7 @@ public class DescribeDnsGtmAddressPoolAvailableConfigResponseBody extends TeaMod
             }
 
             /**
-             * <p>The line name of the source region.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>global</p>
+             * LineName.
              */
             public Builder lineName(String lineName) {
                 this.lineName = lineName;

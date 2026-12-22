@@ -73,7 +73,10 @@ public class CreatePdnsAppKeyRequest extends Request {
         } 
 
         /**
-         * Lang.
+         * <p>Specifies the language of the response.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>zh</p>
          */
         public Builder lang(String lang) {
             this.putQueryParameter("Lang", lang);
@@ -82,7 +85,10 @@ public class CreatePdnsAppKeyRequest extends Request {
         }
 
         /**
-         * Remark.
+         * <p>The remark provided when creating the AppKey.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Test remark</p>
          */
         public Builder remark(String remark) {
             this.putQueryParameter("Remark", remark);

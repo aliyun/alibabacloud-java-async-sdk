@@ -73,7 +73,11 @@ public class DeleteRecursionZoneRequest extends Request {
         } 
 
         /**
-         * ClientToken.
+         * <p>A client token used to ensure the idempotence of the request.</p>
+         * <p>Generate a unique value from your client for each request. The ClientToken parameter supports only ASCII characters.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>21079fa016944979537637959d09bc</p>
          */
         public Builder clientToken(String clientToken) {
             this.putQueryParameter("ClientToken", clientToken);
@@ -82,7 +86,10 @@ public class DeleteRecursionZoneRequest extends Request {
         }
 
         /**
-         * ZoneId.
+         * <p>The unique ID of the zone.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>169783221000012</p>
          */
         public Builder zoneId(String zoneId) {
             this.putQueryParameter("ZoneId", zoneId);

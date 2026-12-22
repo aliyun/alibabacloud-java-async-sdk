@@ -106,7 +106,7 @@ public class DescribeDNSSLBSubDomainsResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The page number. Pages start from page <strong>1</strong>. Default value: <strong>1</strong>.</p>
+         * <p>The page number. The value starts from <strong>1</strong>. The default value is <strong>1</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -117,7 +117,7 @@ public class DescribeDNSSLBSubDomainsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The number of entries per page. Valid values: <strong>1 to 100</strong>. Default value: <strong>20</strong>.</p>
+         * <p>The number of entries returned per page. The maximum value is <strong>100</strong>. The default value is <strong>20</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -128,7 +128,7 @@ public class DescribeDNSSLBSubDomainsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID.</p>
+         * <p>The unique request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>536E9CAD-DB30-4647-AC87-AA5CC38C5382</p>
@@ -139,7 +139,7 @@ public class DescribeDNSSLBSubDomainsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The subdomains for which weighted round-robin is enabled.</p>
+         * SlbSubDomains.
          */
         public Builder slbSubDomains(SlbSubDomains slbSubDomains) {
             this.slbSubDomains = slbSubDomains;
@@ -147,7 +147,7 @@ public class DescribeDNSSLBSubDomainsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of entries returned.</p>
+         * <p>The total number of subdomains.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -216,10 +216,7 @@ public class DescribeDNSSLBSubDomainsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The DNS resolution line. The line can be China Telecom, China Mobile, and China Unicom.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>default</p>
+             * Line.
              */
             public Builder line(String line) {
                 this.line = line;
@@ -227,14 +224,7 @@ public class DescribeDNSSLBSubDomainsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether weighted round-robin is enabled for the line. Valid values:</p>
-             * <ul>
-             * <li><strong>true</strong> (default): Weighted round-robin is enabled.</li>
-             * <li><strong>false</strong>: Weighted round-robin is disabled.</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>true</p>
+             * Open.
              */
             public Builder open(Boolean open) {
                 this.open = open;
@@ -394,7 +384,7 @@ public class DescribeDNSSLBSubDomainsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The lines for which weighted round-robin is enabled.</p>
+             * LineAlgorithms.
              */
             public Builder lineAlgorithms(LineAlgorithms lineAlgorithms) {
                 this.lineAlgorithms = lineAlgorithms;
@@ -402,10 +392,7 @@ public class DescribeDNSSLBSubDomainsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether weighted round-robin is enabled for the subdomain.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>true</p>
+             * Open.
              */
             public Builder open(Boolean open) {
                 this.open = open;
@@ -413,10 +400,7 @@ public class DescribeDNSSLBSubDomainsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of DNS records added for the subdomain.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>3</p>
+             * RecordCount.
              */
             public Builder recordCount(Long recordCount) {
                 this.recordCount = recordCount;
@@ -424,10 +408,7 @@ public class DescribeDNSSLBSubDomainsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the subdomain.</p>
-             * 
-             * <strong>example:</strong>
-             * <p><a href="http://www.example.com">www.example.com</a></p>
+             * SubDomain.
              */
             public Builder subDomain(String subDomain) {
                 this.subDomain = subDomain;
@@ -435,10 +416,7 @@ public class DescribeDNSSLBSubDomainsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the Domain Name System (DNS) record that supports weighted round-robin. Valid values: A, AAAA, and CNAME.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>A</p>
+             * Type.
              */
             public Builder type(String type) {
                 this.type = type;

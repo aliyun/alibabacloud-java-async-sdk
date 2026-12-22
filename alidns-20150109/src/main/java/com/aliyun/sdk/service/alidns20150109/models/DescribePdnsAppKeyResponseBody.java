@@ -67,7 +67,7 @@ public class DescribePdnsAppKeyResponseBody extends TeaModel {
         } 
 
         /**
-         * AppKey.
+         * <p>The details of the Public DNS AppKey.</p>
          */
         public Builder appKey(AppKey appKey) {
             this.appKey = appKey;
@@ -75,7 +75,10 @@ public class DescribePdnsAppKeyResponseBody extends TeaModel {
         }
 
         /**
-         * RequestId.
+         * <p>The ID of the request.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>536E9CAD-DB30-4647-AC87-AA5CC38C5382</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -193,7 +196,10 @@ public class DescribePdnsAppKeyResponseBody extends TeaModel {
             } 
 
             /**
-             * AppKeyId.
+             * <p>The ID of the Public DNS AppKey.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>123456_789012</p>
              */
             public Builder appKeyId(String appKeyId) {
                 this.appKeyId = appKeyId;
@@ -201,7 +207,10 @@ public class DescribePdnsAppKeyResponseBody extends TeaModel {
             }
 
             /**
-             * AppKeySecret.
+             * <p>The AppKey secret used to call Public DNS. Keep it secure.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>0123456789ab****0123456789abcdef</p>
              */
             public Builder appKeySecret(String appKeySecret) {
                 this.appKeySecret = appKeySecret;
@@ -209,7 +218,10 @@ public class DescribePdnsAppKeyResponseBody extends TeaModel {
             }
 
             /**
-             * CreateDate.
+             * <p>The time when the AppKey was created. The time is in UTC+8 and formatted as yyyy-MM-dd HH:mm:ss.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>2024-06-14 08:00:00</p>
              */
             public Builder createDate(String createDate) {
                 this.createDate = createDate;
@@ -217,7 +229,10 @@ public class DescribePdnsAppKeyResponseBody extends TeaModel {
             }
 
             /**
-             * CreateTimestamp.
+             * <p>The timestamp of when the AppKey was created, in milliseconds.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1527690629357</p>
              */
             public Builder createTimestamp(Long createTimestamp) {
                 this.createTimestamp = createTimestamp;
@@ -225,7 +240,10 @@ public class DescribePdnsAppKeyResponseBody extends TeaModel {
             }
 
             /**
-             * Remark.
+             * <p>The remark specified when the AppKey was created or modified.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Test remark</p>
              */
             public Builder remark(String remark) {
                 this.remark = remark;
@@ -233,7 +251,10 @@ public class DescribePdnsAppKeyResponseBody extends TeaModel {
             }
 
             /**
-             * State.
+             * <p>The status of the AppKey. Valid values: OPENED: Enabled. CLOSED: Disabled.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>OPENED</p>
              */
             public Builder state(String state) {
                 this.state = state;

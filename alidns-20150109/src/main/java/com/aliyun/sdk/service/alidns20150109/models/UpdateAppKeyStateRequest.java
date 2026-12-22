@@ -87,7 +87,10 @@ public class UpdateAppKeyStateRequest extends Request {
         } 
 
         /**
-         * AppKeyId.
+         * <p>The ID of the public DNS AppKey to query or operate.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>123456_789012</p>
          */
         public Builder appKeyId(String appKeyId) {
             this.putQueryParameter("AppKeyId", appKeyId);
@@ -96,7 +99,10 @@ public class UpdateAppKeyStateRequest extends Request {
         }
 
         /**
-         * Lang.
+         * <p>Specifies the language for requests and responses. Valid values: zh for Chinese, en for English. Default value: zh.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>zh</p>
          */
         public Builder lang(String lang) {
             this.putQueryParameter("Lang", lang);
@@ -105,7 +111,10 @@ public class UpdateAppKeyStateRequest extends Request {
         }
 
         /**
-         * State.
+         * <p>The target status of the AppKey. Valid values: OPENED indicates that the AppKey is enabled, and CLOSED indicates that the AppKey is disabled.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>OPENED</p>
          */
         public Builder state(String state) {
             this.putQueryParameter("State", state);

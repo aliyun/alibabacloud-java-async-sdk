@@ -74,7 +74,13 @@ public class DescribeAtiRegistrantRequest extends Request {
         } 
 
         /**
-         * ClientToken.
+         * <p>Ensures the idempotence of the request. You can generate a parameter value from your client to ensure that the value is unique across different requests. The ClientToken supports only ASCII characters and can be up to 64 characters in length.</p>
+         * <blockquote>
+         * <p>If you do not specify this parameter, the system automatically uses the RequestId of the API request as the ClientToken. The RequestId of each API request may be different.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>eyJhbGciOiJIUzI1NiIsInR5cC.....</p>
          */
         public Builder clientToken(String clientToken) {
             this.putQueryParameter("ClientToken", clientToken);
@@ -83,6 +89,7 @@ public class DescribeAtiRegistrantRequest extends Request {
         }
 
         /**
+         * <p>The ID of the real-name verified registrant.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

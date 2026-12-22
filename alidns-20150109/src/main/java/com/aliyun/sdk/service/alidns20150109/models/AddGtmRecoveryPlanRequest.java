@@ -103,7 +103,7 @@ public class AddGtmRecoveryPlanRequest extends Request {
         } 
 
         /**
-         * <p>The IDs of faulty address pools.</p>
+         * <p>The list of fault address pool IDs.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -116,7 +116,7 @@ public class AddGtmRecoveryPlanRequest extends Request {
         }
 
         /**
-         * <p>The language.</p>
+         * <p>The user language.</p>
          * 
          * <strong>example:</strong>
          * <p>en</p>
@@ -141,7 +141,7 @@ public class AddGtmRecoveryPlanRequest extends Request {
         }
 
         /**
-         * <p>The description of the disaster recovery plan.</p>
+         * <p>The remarks.</p>
          * 
          * <strong>example:</strong>
          * <p>remark</p>

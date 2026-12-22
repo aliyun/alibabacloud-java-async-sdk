@@ -223,7 +223,10 @@ public class DescribeRecursionRecordResponseBody extends TeaModel {
         } 
 
         /**
-         * CreateTime.
+         * <p>The creation time in UTC in the YYYY-MM-DDTHH:mmZ format.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2024-03-23T13:09Z</p>
          */
         public Builder createTime(String createTime) {
             this.createTime = createTime;
@@ -231,7 +234,10 @@ public class DescribeRecursionRecordResponseBody extends TeaModel {
         }
 
         /**
-         * CreateTimestamp.
+         * <p>The creation timestamp.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1527690629357</p>
          */
         public Builder createTimestamp(Long createTimestamp) {
             this.createTimestamp = createTimestamp;
@@ -239,7 +245,10 @@ public class DescribeRecursionRecordResponseBody extends TeaModel {
         }
 
         /**
-         * Priority.
+         * <p>The priority of the MX record.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
          */
         public Builder priority(Integer priority) {
             this.priority = priority;
@@ -258,7 +267,10 @@ public class DescribeRecursionRecordResponseBody extends TeaModel {
         }
 
         /**
-         * Remark.
+         * <p>The remark.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>test</p>
          */
         public Builder remark(String remark) {
             this.remark = remark;
@@ -266,7 +278,10 @@ public class DescribeRecursionRecordResponseBody extends TeaModel {
         }
 
         /**
-         * RequestId.
+         * <p>The request ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>6856BCF6-11D6-4D7E-AC53-FD579933522B</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -274,7 +289,10 @@ public class DescribeRecursionRecordResponseBody extends TeaModel {
         }
 
         /**
-         * Rr.
+         * <p>The host record.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>test</p>
          */
         public Builder rr(String rr) {
             this.rr = rr;
@@ -293,7 +311,10 @@ public class DescribeRecursionRecordResponseBody extends TeaModel {
         }
 
         /**
-         * Type.
+         * <p>The DNS record type.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>A</p>
          */
         public Builder type(String type) {
             this.type = type;
@@ -301,7 +322,10 @@ public class DescribeRecursionRecordResponseBody extends TeaModel {
         }
 
         /**
-         * UpdateTime.
+         * <p>The update time in UTC in the YYYY-MM-DDTHH:mmZ format.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2024-03-29T13:20Z</p>
          */
         public Builder updateTime(String updateTime) {
             this.updateTime = updateTime;
@@ -309,7 +333,10 @@ public class DescribeRecursionRecordResponseBody extends TeaModel {
         }
 
         /**
-         * UpdateTimestamp.
+         * <p>The update timestamp.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1527690629357</p>
          */
         public Builder updateTimestamp(Long updateTimestamp) {
             this.updateTimestamp = updateTimestamp;
@@ -317,7 +344,10 @@ public class DescribeRecursionRecordResponseBody extends TeaModel {
         }
 
         /**
-         * Value.
+         * <p>The DNS record value.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1.1.XX.XX</p>
          */
         public Builder value(String value) {
             this.value = value;
@@ -325,7 +355,10 @@ public class DescribeRecursionRecordResponseBody extends TeaModel {
         }
 
         /**
-         * Weight.
+         * <p>The weight.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2</p>
          */
         public Builder weight(Integer weight) {
             this.weight = weight;

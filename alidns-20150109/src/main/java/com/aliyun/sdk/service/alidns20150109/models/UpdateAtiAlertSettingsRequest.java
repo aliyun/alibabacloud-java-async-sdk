@@ -87,7 +87,10 @@ public class UpdateAtiAlertSettingsRequest extends Request {
         } 
 
         /**
-         * AlertConfig.
+         * <p>The list of alert configurations.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>&quot;[{&quot;NoticeType&quot;:&quot;identity_cert_expiring&quot;,&quot;SmsNotice&quot;:true,&quot;EmailNotice&quot;:true,&quot;DingtalkNotice&quot;:true},{&quot;NoticeType&quot;:&quot;server_cert_expiring&quot;,&quot;SmsNotice&quot;:true,&quot;EmailNotice&quot;:true,&quot;DingtalkNotice&quot;:true}]&quot;</p>
          */
         public Builder alertConfig(String alertConfig) {
             this.putQueryParameter("AlertConfig", alertConfig);
@@ -96,7 +99,10 @@ public class UpdateAtiAlertSettingsRequest extends Request {
         }
 
         /**
-         * AlertGroup.
+         * <p>The list of alert notification groups.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>[&quot;Cloud account alert contacts&quot;]</p>
          */
         public Builder alertGroup(String alertGroup) {
             this.putQueryParameter("AlertGroup", alertGroup);
@@ -105,7 +111,10 @@ public class UpdateAtiAlertSettingsRequest extends Request {
         }
 
         /**
-         * ClientToken.
+         * <p>Ensures the idempotence of the request. You can generate the value from your client, but you must ensure that it is unique among different requests. The ClientToken parameter supports only ASCII characters and cannot exceed 64 characters in length. If you do not specify this parameter, the system automatically uses the RequestId of the API request as the client token. The RequestId of each API request may be different.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>eyJhbGciOiJIUzI1NiIsInR5cC.....</p>
          */
         public Builder clientToken(String clientToken) {
             this.putQueryParameter("ClientToken", clientToken);

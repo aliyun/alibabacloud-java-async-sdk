@@ -67,7 +67,7 @@ public class DescribePdnsThreatStatisticResponseBody extends TeaModel {
         } 
 
         /**
-         * Data.
+         * <p>The list of threat statistics data for Public DNS.</p>
          */
         public Builder data(java.util.List<Data> data) {
             this.data = data;
@@ -75,7 +75,10 @@ public class DescribePdnsThreatStatisticResponseBody extends TeaModel {
         }
 
         /**
-         * RequestId.
+         * <p>The unique request ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>536E9CAD-DB30-4647-AC87-AA5CC38C5382</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -193,7 +196,10 @@ public class DescribePdnsThreatStatisticResponseBody extends TeaModel {
             } 
 
             /**
-             * DohTotalCount.
+             * <p>The number of DoH threat requests.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>0</p>
              */
             public Builder dohTotalCount(Long dohTotalCount) {
                 this.dohTotalCount = dohTotalCount;
@@ -201,7 +207,10 @@ public class DescribePdnsThreatStatisticResponseBody extends TeaModel {
             }
 
             /**
-             * ThreatLevel.
+             * <p>The threat level.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>HIGH</p>
              */
             public Builder threatLevel(String threatLevel) {
                 this.threatLevel = threatLevel;
@@ -209,7 +218,10 @@ public class DescribePdnsThreatStatisticResponseBody extends TeaModel {
             }
 
             /**
-             * ThreatType.
+             * <p>The threat type.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>MALICIOUS</p>
              */
             public Builder threatType(String threatType) {
                 this.threatType = threatType;
@@ -217,7 +229,10 @@ public class DescribePdnsThreatStatisticResponseBody extends TeaModel {
             }
 
             /**
-             * Timestamp.
+             * <p>The statistical timestamp. Unit: milliseconds.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1706716800000</p>
              */
             public Builder timestamp(Long timestamp) {
                 this.timestamp = timestamp;
@@ -225,7 +240,10 @@ public class DescribePdnsThreatStatisticResponseBody extends TeaModel {
             }
 
             /**
-             * TotalCount.
+             * <p>The total number of threat requests.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>0</p>
              */
             public Builder totalCount(Long totalCount) {
                 this.totalCount = totalCount;
@@ -233,7 +251,10 @@ public class DescribePdnsThreatStatisticResponseBody extends TeaModel {
             }
 
             /**
-             * UdpTotalCount.
+             * <p>The number of UDP threat requests.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>0</p>
              */
             public Builder udpTotalCount(Long udpTotalCount) {
                 this.udpTotalCount = udpTotalCount;

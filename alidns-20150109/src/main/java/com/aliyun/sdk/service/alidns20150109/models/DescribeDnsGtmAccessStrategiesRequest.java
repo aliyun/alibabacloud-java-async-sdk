@@ -118,11 +118,12 @@ public class DescribeDnsGtmAccessStrategiesRequest extends Request {
         } 
 
         /**
-         * <p>The ID of the instance.</p>
+         * <p>The instance ID. &lt;props=&quot;china&quot;&gt;You can call the <a href="https://www.alibabacloud.com/help/en/dns/api-alidns-2015-01-09-describednsgtminstances">DescribeDnsGtmInstances</a> operation to obtain the instance ID.
+         * &lt;props=&quot;intl&quot;&gt;You can call the <a href="https://www.alibabacloud.com/help/zh/dns/api-alidns-2015-01-09-describednsgtminstances?spm=a2c63.p38356.help-menu-search-29697.d_0">DescribeDnsGtmInstances</a> operation to obtain the instance ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>instance1</p>
+         * <p>gtm-cn-wwo3a3hbz**</p>
          */
         public Builder instanceId(String instanceId) {
             this.putQueryParameter("InstanceId", instanceId);
@@ -131,7 +132,7 @@ public class DescribeDnsGtmAccessStrategiesRequest extends Request {
         }
 
         /**
-         * <p>The language to return some response parameters. Default value: en. Valid values: en, zh, and ja.</p>
+         * <p>The language of specific response parameters. Default value: en. Valid values: en, zh, and ja.</p>
          * 
          * <strong>example:</strong>
          * <p>en</p>
@@ -143,7 +144,7 @@ public class DescribeDnsGtmAccessStrategiesRequest extends Request {
         }
 
         /**
-         * <p>The number of the page to return.</p>
+         * <p>The page number. Default value: <strong>1</strong>. Pages start from <strong>1</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -155,7 +156,7 @@ public class DescribeDnsGtmAccessStrategiesRequest extends Request {
         }
 
         /**
-         * <p>The number of entries to return on each page.</p>
+         * <p>The paging Settings for the number of entries to return on each page in a paged query. Maximum value: 100. Default value: 20.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -169,13 +170,13 @@ public class DescribeDnsGtmAccessStrategiesRequest extends Request {
         /**
          * <p>The type of the access policy. Valid values:</p>
          * <ul>
-         * <li>GEO: geographical location-based</li>
-         * <li>LATENCY: latency-based</li>
+         * <li>GEO: geo-based access policy</li>
+         * <li>LATENCY: latency-based access policy</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>geo</p>
+         * <p>GEO</p>
          */
         public Builder strategyMode(String strategyMode) {
             this.putQueryParameter("StrategyMode", strategyMode);

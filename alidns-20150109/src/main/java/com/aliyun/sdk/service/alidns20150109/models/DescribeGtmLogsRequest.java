@@ -144,10 +144,10 @@ public class DescribeGtmLogsRequest extends Request {
         } 
 
         /**
-         * <p>The timestamp that specifies the end of the time range to query.</p>
+         * <p>The end time of the query. The value is a timestamp.</p>
          * 
          * <strong>example:</strong>
-         * <p>1363453350000</p>
+         * <p>1363453340000</p>
          */
         public Builder endTimestamp(Long endTimestamp) {
             this.putQueryParameter("EndTimestamp", endTimestamp);
@@ -156,7 +156,7 @@ public class DescribeGtmLogsRequest extends Request {
         }
 
         /**
-         * <p>The ID of the GTM instance whose logs you want to query.</p>
+         * <p>The instance ID.</p>
          * 
          * <strong>example:</strong>
          * <p>gtm-cn-xxxxx</p>
@@ -168,7 +168,7 @@ public class DescribeGtmLogsRequest extends Request {
         }
 
         /**
-         * <p>The keyword for searching logs, in case-insensitive &quot;%Keyword%&quot; format.</p>
+         * <p>The keyword. The search is case-insensitive and follows the &quot;%Keyword%&quot; pattern.</p>
          * 
          * <strong>example:</strong>
          * <p>test</p>
@@ -180,7 +180,7 @@ public class DescribeGtmLogsRequest extends Request {
         }
 
         /**
-         * <p>The language used by the user.</p>
+         * <p>The user language.</p>
          * 
          * <strong>example:</strong>
          * <p>en</p>
@@ -192,7 +192,7 @@ public class DescribeGtmLogsRequest extends Request {
         }
 
         /**
-         * <p>The number of the page to return. Pages start from page <strong>1</strong>. Default value: <strong>1</strong>.</p>
+         * <p>The page number. Pages start from <strong>1</strong>. Default value: <strong>1</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -204,7 +204,7 @@ public class DescribeGtmLogsRequest extends Request {
         }
 
         /**
-         * <p>The number of entries to return on each page. Maximum value: <strong>100</strong>. Default value: <strong>20</strong>.</p>
+         * <p>The number of entries per page in the paging Settings for a paged query. Maximum value: <strong>100</strong>. Default value: <strong>20</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -216,7 +216,7 @@ public class DescribeGtmLogsRequest extends Request {
         }
 
         /**
-         * <p>The beginning of the time range to query.</p>
+         * <p>The start time of the query. The value is a timestamp.</p>
          * 
          * <strong>example:</strong>
          * <p>1363453340000</p>

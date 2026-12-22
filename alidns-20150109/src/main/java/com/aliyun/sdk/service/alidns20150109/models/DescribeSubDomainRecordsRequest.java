@@ -171,10 +171,10 @@ public class DescribeSubDomainRecordsRequest extends Request {
         }
 
         /**
-         * <p>The language of the content within the request and response. Default value: <strong>zh</strong>. Valid values:</p>
+         * <p>Specifies the language type for requests and responses. Default value: <strong>zh</strong>. Valid values:</p>
          * <ul>
-         * <li><strong>zh</strong>: Chinese</li>
-         * <li><strong>en</strong>: English</li>
+         * <li><strong>zh</strong>: Chinese.</li>
+         * <li><strong>en</strong>: English.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -199,7 +199,7 @@ public class DescribeSubDomainRecordsRequest extends Request {
         }
 
         /**
-         * <p>The page number. Pages start from page <strong>1</strong>. Default value: <strong>1</strong>.</p>
+         * <p>The page number. Pages start from <strong>1</strong>. Default value: <strong>1</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -211,7 +211,7 @@ public class DescribeSubDomainRecordsRequest extends Request {
         }
 
         /**
-         * <p>The number of entries per page. Valid values: <strong>1 to 100</strong>. Default value: <strong>20</strong>.</p>
+         * <p>The paging Settings for the number of entries per page in a paged query. Maximum value: <strong>100</strong>. Default value: <strong>20</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -223,8 +223,10 @@ public class DescribeSubDomainRecordsRequest extends Request {
         }
 
         /**
-         * <p>If you set SubDomain to <code>a.www.example.com</code> and leave</p>
-         * <p>DomainName empty, the system returns the DNS records that contain the hostname <code>a.www</code> for the domain name example.com. If you set SubDomain to a.<a href="http://www.example.com">www.example.com</a> and set DomainName to <a href="http://www.example.com">www.example.com</a>, the system returns the DNS records that contain the hostname <code>a</code> for the domain name <a href="http://www.example.com">www.example.com</a>. If you set SubDomain to a.<a href="http://www.example.com">www.example.com</a> and set DomainName to a.<a href="http://www.example.com">www.example.com</a>, the system returns the DNS records that contain the hostname <code>@</code> for the domain name a.<a href="http://www.example.com">www.example.com</a>.</p>
+         * <p><code>For example, if the SubDomain parameter is set to &quot;a.www.example.com&quot;:</code></p>
+         * <p><code>If the DomainName parameter is left empty, the DNS records for the domain name example.com and the host record &quot;a.www&quot; are queried.</code>
+         * <code>If the DomainName parameter is set to &quot;www.example.com&quot;, the DNS records for the domain name &quot;www.example.com&quot; and the host record &quot;a&quot; are queried.</code>
+         * <code>If the DomainName parameter is set to &quot;a.www.example.com&quot;, the DNS records for the domain name &quot;a.www.example.com&quot; and the host record &quot;@&quot; are queried.</code></p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -237,8 +239,8 @@ public class DescribeSubDomainRecordsRequest extends Request {
         }
 
         /**
-         * <p>The type of DNS records. If you do not specify this parameter, all types of DNS records for the subdomain name are returned.</p>
-         * <p>Valid values: <strong>A, MX, CNAME, TXT, REDIRECT_URL, FORWORD_URL, NS, AAAA, and SRV</strong>.</p>
+         * <p>The type of the DNS record. If you do not specify this parameter, all DNS record types for the subdomain are returned.</p>
+         * <p>Valid DNS record types (case-insensitive): <strong>A, MX, CNAME, TXT, REDIRECT_URL, FORWORD_URL, NS, AAAA, and SRV</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>MX</p>

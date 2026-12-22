@@ -119,7 +119,7 @@ public class DescribeIspFlushCacheInstancesResponseBody extends TeaModel {
         } 
 
         /**
-         * IspFlushCacheInstances.
+         * <p>The ISP cache refresh instances that match the query conditions.</p>
          */
         public Builder ispFlushCacheInstances(java.util.List<IspFlushCacheInstances> ispFlushCacheInstances) {
             this.ispFlushCacheInstances = ispFlushCacheInstances;
@@ -127,7 +127,10 @@ public class DescribeIspFlushCacheInstancesResponseBody extends TeaModel {
         }
 
         /**
-         * PageNumber.
+         * <p>The current page number.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
          */
         public Builder pageNumber(Integer pageNumber) {
             this.pageNumber = pageNumber;
@@ -135,7 +138,10 @@ public class DescribeIspFlushCacheInstancesResponseBody extends TeaModel {
         }
 
         /**
-         * PageSize.
+         * <p>The number of entries returned per page.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>20</p>
          */
         public Builder pageSize(Integer pageSize) {
             this.pageSize = pageSize;
@@ -143,7 +149,10 @@ public class DescribeIspFlushCacheInstancesResponseBody extends TeaModel {
         }
 
         /**
-         * RequestId.
+         * <p>The ID of the request.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>536E9CAD-DB30-4647-AC87-AA5CC38C5382</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -151,7 +160,10 @@ public class DescribeIspFlushCacheInstancesResponseBody extends TeaModel {
         }
 
         /**
-         * TotalItems.
+         * <p>The total number of entries that match the query conditions.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
          */
         public Builder totalItems(Integer totalItems) {
             this.totalItems = totalItems;
@@ -159,7 +171,10 @@ public class DescribeIspFlushCacheInstancesResponseBody extends TeaModel {
         }
 
         /**
-         * TotalPages.
+         * <p>The total number of pages that match the query conditions.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
          */
         public Builder totalPages(Integer totalPages) {
             this.totalPages = totalPages;
@@ -225,7 +240,10 @@ public class DescribeIspFlushCacheInstancesResponseBody extends TeaModel {
             } 
 
             /**
-             * InstanceQuota.
+             * <p>The total cache refresh quota available to the instance.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>0</p>
              */
             public Builder instanceQuota(Integer instanceQuota) {
                 this.instanceQuota = instanceQuota;
@@ -233,7 +251,10 @@ public class DescribeIspFlushCacheInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * InstanceQuotaUsed.
+             * <p>The used cache refresh quota of the instance.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>0</p>
              */
             public Builder instanceQuotaUsed(Integer instanceQuotaUsed) {
                 this.instanceQuotaUsed = instanceQuotaUsed;
@@ -378,7 +399,10 @@ public class DescribeIspFlushCacheInstancesResponseBody extends TeaModel {
             } 
 
             /**
-             * ExpireTime.
+             * <p>The time when the instance expires. The time is in UTC and follows the yyyy-MM-ddTHH:mmZ format.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>2024-06-14T00:00Z</p>
              */
             public Builder expireTime(String expireTime) {
                 this.expireTime = expireTime;
@@ -386,7 +410,10 @@ public class DescribeIspFlushCacheInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * ExpireTimestamp.
+             * <p>The UNIX timestamp in milliseconds when the instance expires.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1718323200000</p>
              */
             public Builder expireTimestamp(Long expireTimestamp) {
                 this.expireTimestamp = expireTimestamp;
@@ -394,7 +421,10 @@ public class DescribeIspFlushCacheInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * InstanceId.
+             * <p>The ID of the cache refresh instance.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>instance-123</p>
              */
             public Builder instanceId(String instanceId) {
                 this.instanceId = instanceId;
@@ -402,7 +432,10 @@ public class DescribeIspFlushCacheInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * InstanceName.
+             * <p>The name of the cache refresh instance.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>updated-name</p>
              */
             public Builder instanceName(String instanceName) {
                 this.instanceName = instanceName;
@@ -410,7 +443,10 @@ public class DescribeIspFlushCacheInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * Isp.
+             * <p>The ISP to which the instance belongs. Valid values: TELECOM.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>TELECOM</p>
              */
             public Builder isp(String isp) {
                 this.isp = isp;
@@ -418,7 +454,7 @@ public class DescribeIspFlushCacheInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * QuotaInfo.
+             * <p>The cache refresh quota information for the instance.</p>
              */
             public Builder quotaInfo(QuotaInfo quotaInfo) {
                 this.quotaInfo = quotaInfo;
@@ -426,7 +462,10 @@ public class DescribeIspFlushCacheInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * Status.
+             * <p>The instance status. Valid values: NORMAL for normal, EXHAUSTED for quota exhausted, and EXPIRED for expired.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>NORMAL</p>
              */
             public Builder status(String status) {
                 this.status = status;
@@ -434,7 +473,10 @@ public class DescribeIspFlushCacheInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * VersionCode.
+             * <p>The version code of the plan associated with the instance.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1.0</p>
              */
             public Builder versionCode(String versionCode) {
                 this.versionCode = versionCode;

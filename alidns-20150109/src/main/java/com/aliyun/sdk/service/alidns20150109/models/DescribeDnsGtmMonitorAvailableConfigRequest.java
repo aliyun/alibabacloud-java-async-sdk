@@ -59,7 +59,7 @@ public class DescribeDnsGtmMonitorAvailableConfigRequest extends Request {
         } 
 
         /**
-         * <p>The language of the values of specific response parameters. Default value: en. Valid values: en, zh, and ja.</p>
+         * <p>The language for specific response parameters. Default value: en. Valid values: en, zh, and ja.</p>
          * 
          * <strong>example:</strong>
          * <p>en</p>

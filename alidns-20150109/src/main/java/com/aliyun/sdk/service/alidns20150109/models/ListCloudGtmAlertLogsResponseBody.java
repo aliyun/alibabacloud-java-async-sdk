@@ -119,7 +119,7 @@ public class ListCloudGtmAlertLogsResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The alert logs.</p>
+         * Logs.
          */
         public Builder logs(Logs logs) {
             this.logs = logs;
@@ -127,7 +127,7 @@ public class ListCloudGtmAlertLogsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Current page number, starting from 1, default is 1.</p>
+         * <p>The current page number. The value starts from 1. The default value is 1.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -138,7 +138,7 @@ public class ListCloudGtmAlertLogsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The number of rows per page when paginating queries, with a maximum value of 100 and a default of 20.</p>
+         * <p>The number of entries returned on each page. The maximum value is 100. The default value is 20.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -149,7 +149,7 @@ public class ListCloudGtmAlertLogsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Unique request identification code.</p>
+         * <p>The unique request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>536E9CAD-DB30-4647-AC87-AA5CC38C5382</p>
@@ -160,7 +160,7 @@ public class ListCloudGtmAlertLogsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Total number of alarm log entries.</p>
+         * <p>The total number of alert logs.</p>
          * 
          * <strong>example:</strong>
          * <p>15</p>
@@ -171,7 +171,7 @@ public class ListCloudGtmAlertLogsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Total number of pages.</p>
+         * <p>The total number of pages.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -266,14 +266,7 @@ public class ListCloudGtmAlertLogsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Alert type:</p>
-             * <ul>
-             * <li>ALERT</li>
-             * <li>RESUME</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>ALERT</p>
+             * ActionType.
              */
             public Builder actionType(String actionType) {
                 this.actionType = actionType;
@@ -281,10 +274,7 @@ public class ListCloudGtmAlertLogsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The alert content.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>The alert content.</p>
+             * Content.
              */
             public Builder content(String content) {
                 this.content = content;
@@ -292,16 +282,7 @@ public class ListCloudGtmAlertLogsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Alarm object types:</p>
-             * <ul>
-             * <li>GTM_ADDRESS: Address</li>
-             * <li>GTM_ADDRESS_POOL: Address Pool</li>
-             * <li>GTM_INSTANCE: Instance</li>
-             * <li>GTM_MONITOR_TEMPLATE: Health Check Template</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>GTM_ADDRESS</p>
+             * EntityType.
              */
             public Builder entityType(String entityType) {
                 this.entityType = entityType;
@@ -309,10 +290,7 @@ public class ListCloudGtmAlertLogsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Alert log time (timestamp).</p>
-             * 
-             * <strong>example:</strong>
-             * <p>1711328826977</p>
+             * Timestamp.
              */
             public Builder timestamp(Long timestamp) {
                 this.timestamp = timestamp;

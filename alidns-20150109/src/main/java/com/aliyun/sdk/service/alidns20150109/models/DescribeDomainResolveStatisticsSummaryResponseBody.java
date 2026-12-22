@@ -119,7 +119,7 @@ public class DescribeDomainResolveStatisticsSummaryResponseBody extends TeaModel
         } 
 
         /**
-         * <p>The page number. Pages start from page <strong>1</strong>. Default value: <strong>1</strong>.</p>
+         * <p>The page number. Pages start from <strong>1</strong>. Default value: <strong>1</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -130,10 +130,10 @@ public class DescribeDomainResolveStatisticsSummaryResponseBody extends TeaModel
         }
 
         /**
-         * <p>The number of entries per page. Maximum value: <strong>100</strong>. Default value: <strong>20</strong>.</p>
+         * <p>The number of entries per page in the paging Settings for a paged query. Maximum value: <strong>100</strong>. Default value: <strong>20</strong>.</p>
          * 
          * <strong>example:</strong>
-         * <p>10</p>
+         * <p>20</p>
          */
         public Builder pageSize(Integer pageSize) {
             this.pageSize = pageSize;
@@ -152,7 +152,7 @@ public class DescribeDomainResolveStatisticsSummaryResponseBody extends TeaModel
         }
 
         /**
-         * <p>The statistics.</p>
+         * <p>The list of statistics.</p>
          */
         public Builder statistics(java.util.List<Statistics> statistics) {
             this.statistics = statistics;
@@ -160,7 +160,7 @@ public class DescribeDomainResolveStatisticsSummaryResponseBody extends TeaModel
         }
 
         /**
-         * <p>The total number of entries returned.</p>
+         * <p>The total number of entries.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -171,7 +171,7 @@ public class DescribeDomainResolveStatisticsSummaryResponseBody extends TeaModel
         }
 
         /**
-         * <p>The total number of pages returned.</p>
+         * <p>The total number of pages.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -253,7 +253,7 @@ public class DescribeDomainResolveStatisticsSummaryResponseBody extends TeaModel
             } 
 
             /**
-             * <p>The number of DNS requests.</p>
+             * <p>The request volume.</p>
              * 
              * <strong>example:</strong>
              * <p>35509014</p>
@@ -275,10 +275,10 @@ public class DescribeDomainResolveStatisticsSummaryResponseBody extends TeaModel
             }
 
             /**
-             * <p>The type of the domain name. Valid values:</p>
+             * <p>The domain name type. Valid values:</p>
              * <ul>
-             * <li>PUBLIC: hosted public domain name</li>
-             * <li>CACHE: cache-accelerated domain name</li>
+             * <li>PUBLIC: authoritative hosted domain name.</li>
+             * <li>CACHE: authoritative proxy domain name.</li>
              * </ul>
              * 
              * <strong>example:</strong>

@@ -93,7 +93,7 @@ public class AddDomainBackupRequest extends Request {
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>test.aliyun.com</p>
+         * <p>dns-example.top</p>
          */
         public Builder domainName(String domainName) {
             this.putQueryParameter("DomainName", domainName);
@@ -104,8 +104,8 @@ public class AddDomainBackupRequest extends Request {
         /**
          * <p>The language of the response. Valid values:</p>
          * <ul>
-         * <li>zh: Chinese</li>
-         * <li>en: English</li>
+         * <li>zh: Chinese.</li>
+         * <li>en: English.</li>
          * </ul>
          * <p>Default value: en.</p>
          * 
@@ -121,8 +121,8 @@ public class AddDomainBackupRequest extends Request {
         /**
          * <p>The backup cycle. Valid values:</p>
          * <ul>
-         * <li>DAY: backs up data on a daily basis.</li>
-         * <li>HOUR: backs up data on an hourly basis.</li>
+         * <li>DAY: Once a day.</li>
+         * <li>HOUR: Once an hour.</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 

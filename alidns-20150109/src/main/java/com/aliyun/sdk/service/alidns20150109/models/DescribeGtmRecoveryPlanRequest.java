@@ -91,11 +91,12 @@ public class DescribeGtmRecoveryPlanRequest extends Request {
         }
 
         /**
-         * <p>The ID of the disaster recovery plan.</p>
+         * <p>The ID of the disaster recovery plan. &lt;props=&quot;china&quot;&gt;You can obtain the ID by calling the <a href="https://www.alibabacloud.com/help/en/dns/api-alidns-2015-01-09-describegtmrecoveryplans">DescribeGtmRecoveryPlans</a> operation.
+         * &lt;props=&quot;intl&quot;&gt;You can obtain the ID by calling the <a href="https://www.alibabacloud.com/help/zh/dns/api-alidns-2015-01-09-describegtmrecoveryplans?spm=a2c63.p38356.help-menu-search-29697.d_0">DescribeGtmRecoveryPlans</a> operation.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>100</p>
+         * <p>10*****</p>
          */
         public Builder recoveryPlanId(Long recoveryPlanId) {
             this.putQueryParameter("RecoveryPlanId", recoveryPlanId);

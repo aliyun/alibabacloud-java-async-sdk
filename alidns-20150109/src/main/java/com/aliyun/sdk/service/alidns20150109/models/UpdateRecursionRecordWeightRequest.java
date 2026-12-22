@@ -88,7 +88,10 @@ public class UpdateRecursionRecordWeightRequest extends Request {
         } 
 
         /**
-         * ClientToken.
+         * <p>The client token that ensures the idempotence of the request. Generate a unique token for each request. The token can be up to 64 ASCII characters in length.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>21079fa016944979537637959d09bc</p>
          */
         public Builder clientToken(String clientToken) {
             this.putQueryParameter("ClientToken", clientToken);
@@ -97,6 +100,7 @@ public class UpdateRecursionRecordWeightRequest extends Request {
         }
 
         /**
+         * <p>The unique ID of the DNS record.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -109,7 +113,10 @@ public class UpdateRecursionRecordWeightRequest extends Request {
         }
 
         /**
-         * Weight.
+         * <p>The weight. The value can be an integer from 0 to 100.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
          */
         public Builder weight(Integer weight) {
             this.putQueryParameter("Weight", weight);

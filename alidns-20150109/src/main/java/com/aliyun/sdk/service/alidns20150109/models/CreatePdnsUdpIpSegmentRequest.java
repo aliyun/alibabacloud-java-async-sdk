@@ -101,7 +101,10 @@ public class CreatePdnsUdpIpSegmentRequest extends Request {
         } 
 
         /**
-         * Ip.
+         * <p>The IP address of the Public DNS enterprise recursive gateway.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>39.165.97.159</p>
          */
         public Builder ip(String ip) {
             this.putQueryParameter("Ip", ip);
@@ -110,7 +113,10 @@ public class CreatePdnsUdpIpSegmentRequest extends Request {
         }
 
         /**
-         * IpToken.
+         * <p>The client IP validation token. The service uses this token to look up the cached client IP address. If a cache miss occurs, the client IP address in the request is used.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>test_token</p>
          */
         public Builder ipToken(String ipToken) {
             this.putQueryParameter("IpToken", ipToken);
@@ -119,7 +125,10 @@ public class CreatePdnsUdpIpSegmentRequest extends Request {
         }
 
         /**
-         * Lang.
+         * <p>Specifies the language for the response.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>zh</p>
          */
         public Builder lang(String lang) {
             this.putQueryParameter("Lang", lang);
@@ -128,7 +137,10 @@ public class CreatePdnsUdpIpSegmentRequest extends Request {
         }
 
         /**
-         * Name.
+         * <p>The name of the IP address range.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>ali</p>
          */
         public Builder name(String name) {
             this.putQueryParameter("Name", name);

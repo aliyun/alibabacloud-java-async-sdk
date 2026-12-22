@@ -145,8 +145,8 @@ public class UpdateCloudGtmInstanceConfigAlertRequest extends Request {
         /**
          * <p>The language of the response. Valid values:</p>
          * <ul>
-         * <li>zh-CN: Chinese</li>
-         * <li>en-US: English</li>
+         * <li>zh-CN: Chinese.</li>
+         * <li>en-US: English.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -159,7 +159,7 @@ public class UpdateCloudGtmInstanceConfigAlertRequest extends Request {
         }
 
         /**
-         * <p>The alert configurations.</p>
+         * <p>The list of alert configurations.</p>
          */
         public Builder alertConfig(java.util.List<AlertConfig> alertConfig) {
             String alertConfigShrink = shrink(alertConfig, "AlertConfig", "json");
@@ -169,7 +169,7 @@ public class UpdateCloudGtmInstanceConfigAlertRequest extends Request {
         }
 
         /**
-         * <p>The alert contact groups.</p>
+         * <p>The list of alert notification groups.</p>
          */
         public Builder alertGroup(java.util.List<String> alertGroup) {
             String alertGroupShrink = shrink(alertGroup, "AlertGroup", "json");
@@ -181,8 +181,10 @@ public class UpdateCloudGtmInstanceConfigAlertRequest extends Request {
         /**
          * <p>The alert configuration mode of the instance. Valid values:</p>
          * <ul>
-         * <li>global: global alert configuration</li>
-         * <li>instance_config: custom alert configuration</li>
+         * <li><p>global: Inherits the instance alert configuration. The instance uses the instance alert configuration.</p>
+         * </li>
+         * <li><p>instance_config: Uses a custom alert configuration.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -195,7 +197,7 @@ public class UpdateCloudGtmInstanceConfigAlertRequest extends Request {
         }
 
         /**
-         * <p>The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.</p>
+         * <p>The client token that is used to ensure the idempotence of the request. You can use the client to generate the token. Make sure that the token is unique among different requests. The token can contain a maximum of 64 ASCII characters.</p>
          * 
          * <strong>example:</strong>
          * <p>1ae05db4-10e7-11ef-b126-00163e24**22</p>
@@ -207,7 +209,7 @@ public class UpdateCloudGtmInstanceConfigAlertRequest extends Request {
         }
 
         /**
-         * <p>The configuration ID of the access domain name. Two configuration IDs exist when an A record and an AAAA record are configured for the access domain name that is bound to the GTM instance. This ID uniquely identifies a configuration.</p>
+         * <p>The ID of the domain name instance configuration. You can configure both A and AAAA records for the same access domain name and GTM instance. In this case, two domain name instance configurations are generated for the GTM instance. The ConfigId uniquely identifies a domain name instance configuration.</p>
          * 
          * <strong>example:</strong>
          * <p>Config-000**11</p>
@@ -316,10 +318,12 @@ public class UpdateCloudGtmInstanceConfigAlertRequest extends Request {
             } 
 
             /**
-             * <p>Specifies whether to configure DingTalk notifications. Valid values:</p>
+             * <p>Specifies whether to configure DingTalk alert notifications. Valid values:</p>
              * <ul>
-             * <li>true: configures DingTalk notifications. DingTalk notifications are sent when alerts are triggered.</li>
-             * <li>false: does not configure DingTalk notifications.</li>
+             * <li><p>true: Configured. A DingTalk notification is sent when an alert event occurs.</p>
+             * </li>
+             * <li><p>false: Not configured.</p>
+             * </li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -331,10 +335,12 @@ public class UpdateCloudGtmInstanceConfigAlertRequest extends Request {
             }
 
             /**
-             * <p>Specifies whether to configure email notifications. Valid values:</p>
+             * <p>Specifies whether to configure email alert notifications. Valid values:</p>
              * <ul>
-             * <li>true: configures email notifications. Emails are sent when alerts are triggered.</li>
-             * <li>false: does not configure email notifications.</li>
+             * <li><p>true: Configured. An email notification is sent when an alert event occurs.</p>
+             * </li>
+             * <li><p>false: Not configured.</p>
+             * </li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -346,12 +352,16 @@ public class UpdateCloudGtmInstanceConfigAlertRequest extends Request {
             }
 
             /**
-             * <p>The type of the alert event. Valid values:</p>
+             * <p>The alert event type. Valid values:</p>
              * <ul>
-             * <li>addr_alert: The address is unavailable.</li>
-             * <li>addr_resume: The address becomes available.</li>
-             * <li>addr_pool_unavailable: The address pool is unavailable.</li>
-             * <li>addr_pool_available: The address pool becomes available.</li>
+             * <li><p>addr_alert: The address is unavailable.</p>
+             * </li>
+             * <li><p>addr_resume: The address recovers to active.</p>
+             * </li>
+             * <li><p>addr_pool_unavailable: The IPAM pool is unavailable.</p>
+             * </li>
+             * <li><p>addr_pool_available: The IPAM pool recovers to active.</p>
+             * </li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -363,12 +373,14 @@ public class UpdateCloudGtmInstanceConfigAlertRequest extends Request {
             }
 
             /**
-             * <p>Specifies whether to configure text message notifications. Valid values:</p>
+             * <p>Specifies whether to configure SMS alert notifications. Valid values:</p>
              * <ul>
-             * <li>true: configures text message notifications. Text messages are sent when alerts are triggered.</li>
-             * <li>false: does not configure text message notifications.</li>
+             * <li><p>true: Configured. An SMS notification is sent when an alert event occurs.</p>
+             * </li>
+             * <li><p>false: Not configured.</p>
+             * </li>
              * </ul>
-             * <p>Only the China site (aliyun.com) supports text message notifications.</p>
+             * <p>SMS notifications are supported only on the China site and are not supported on the International site.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>

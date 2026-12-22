@@ -89,7 +89,7 @@ public class MoveDomainResourceGroupRequest extends Request {
         } 
 
         /**
-         * <p>The language of the values of specific response parameters. Default value: en. Valid values: en, zh, and ja.</p>
+         * <p>The language of the response. The default value is en. Valid values: en, zh, and ja.</p>
          * 
          * <strong>example:</strong>
          * <p>en</p>
@@ -106,7 +106,7 @@ public class MoveDomainResourceGroupRequest extends Request {
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>rg-aekzzk7hx3glaoq</p>
+         * <p>rg-aek*******</p>
          */
         public Builder newResourceGroupId(String newResourceGroupId) {
             this.putQueryParameter("NewResourceGroupId", newResourceGroupId);

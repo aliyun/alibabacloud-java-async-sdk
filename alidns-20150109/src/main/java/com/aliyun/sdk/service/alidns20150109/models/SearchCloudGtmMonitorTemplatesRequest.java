@@ -133,12 +133,12 @@ public class SearchCloudGtmMonitorTemplatesRequest extends Request {
         /**
          * <p>The language of the response. Valid values:</p>
          * <ul>
-         * <li>zh-CN: Chinese</li>
-         * <li>en-US (default): English</li>
+         * <li>zh-CN: Chinese.</li>
+         * <li>en-US: English. This is the default value.</li>
          * </ul>
          * 
          * <strong>example:</strong>
-         * <p>en-US</p>
+         * <p>zh-CN</p>
          */
         public Builder acceptLanguage(String acceptLanguage) {
             this.putQueryParameter("AcceptLanguage", acceptLanguage);
@@ -147,10 +147,10 @@ public class SearchCloudGtmMonitorTemplatesRequest extends Request {
         }
 
         /**
-         * <p>The IP address type of health check nodes. An exact search is performed based on the IP address type. Valid values:</p>
+         * <p>The IP address type of the probe node for exact search. Valid values:</p>
          * <ul>
-         * <li>IPv4: applicable when the destination address of health checks is an IPv4 address</li>
-         * <li>IPv6: applicable when the destination address of health checks is an IPv6 address</li>
+         * <li>IPv4: Applicable when the destination address type is IPv4.</li>
+         * <li>IPv6: Applicable when the destination address type is IPv6.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -163,7 +163,10 @@ public class SearchCloudGtmMonitorTemplatesRequest extends Request {
         }
 
         /**
-         * Name.
+         * <p>The name of the health check template. Fuzzy search is performed based on the specified keyword.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>IPv4-Ping</p>
          */
         public Builder name(String name) {
             this.putQueryParameter("Name", name);
@@ -172,6 +175,7 @@ public class SearchCloudGtmMonitorTemplatesRequest extends Request {
         }
 
         /**
+         * <p>The number of the current page. Pages start from 1. Default value: 1.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -184,6 +188,7 @@ public class SearchCloudGtmMonitorTemplatesRequest extends Request {
         }
 
         /**
+         * <p>The Settings for the number of entries per page during paging in a paged query. Maximum value: <strong>100</strong>. Default value: <strong>20</strong>.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -196,7 +201,16 @@ public class SearchCloudGtmMonitorTemplatesRequest extends Request {
         }
 
         /**
-         * Protocol.
+         * <p>The probe protocol type for exact search. Valid values:</p>
+         * <ul>
+         * <li>ping</li>
+         * <li>tcp</li>
+         * <li>http</li>
+         * <li>https</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>ping</p>
          */
         public Builder protocol(String protocol) {
             this.putQueryParameter("Protocol", protocol);

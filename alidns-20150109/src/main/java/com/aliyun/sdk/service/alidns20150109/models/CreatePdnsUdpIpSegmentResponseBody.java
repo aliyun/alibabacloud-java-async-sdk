@@ -67,7 +67,10 @@ public class CreatePdnsUdpIpSegmentResponseBody extends TeaModel {
         } 
 
         /**
-         * RequestId.
+         * <p>The ID of the request.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>536E9CAD-DB30-4647-AC87-AA5CC38C5382</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -75,7 +78,10 @@ public class CreatePdnsUdpIpSegmentResponseBody extends TeaModel {
         }
 
         /**
-         * ValidMessage.
+         * <p>The validation result code returned when the IP address range is created. This parameter is empty if the validation succeeds.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>PdnsUdpIpSegment.Ip.Overlapped</p>
          */
         public Builder validMessage(String validMessage) {
             this.validMessage = validMessage;

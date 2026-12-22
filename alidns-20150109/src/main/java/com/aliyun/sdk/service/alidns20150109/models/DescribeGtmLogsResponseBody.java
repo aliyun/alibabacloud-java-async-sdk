@@ -119,7 +119,7 @@ public class DescribeGtmLogsResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The list of logs returned.</p>
+         * Logs.
          */
         public Builder logs(Logs logs) {
             this.logs = logs;
@@ -127,7 +127,7 @@ public class DescribeGtmLogsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The page number of the returned page.</p>
+         * <p>The page number.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -138,7 +138,7 @@ public class DescribeGtmLogsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The number of entries returned per page.</p>
+         * <p>The page size.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -149,7 +149,7 @@ public class DescribeGtmLogsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the request.</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>50C60A29-2E93-425A-ABA8-068686E28873</p>
@@ -160,7 +160,7 @@ public class DescribeGtmLogsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of entries returned on all pages.</p>
+         * <p>The total number of entries.</p>
          * 
          * <strong>example:</strong>
          * <p>224</p>
@@ -171,7 +171,7 @@ public class DescribeGtmLogsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of pages returned.</p>
+         * <p>The total number of pages.</p>
          * 
          * <strong>example:</strong>
          * <p>224</p>
@@ -331,10 +331,7 @@ public class DescribeGtmLogsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The formatted message content.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>addtest-pool-1</p>
+             * Content.
              */
             public Builder content(String content) {
                 this.content = content;
@@ -342,10 +339,7 @@ public class DescribeGtmLogsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the object that was operated on.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>121212</p>
+             * EntityId.
              */
             public Builder entityId(String entityId) {
                 this.entityId = entityId;
@@ -353,10 +347,7 @@ public class DescribeGtmLogsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the object that was operated on.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>test-pool-1</p>
+             * EntityName.
              */
             public Builder entityName(String entityName) {
                 this.entityName = entityName;
@@ -364,10 +355,7 @@ public class DescribeGtmLogsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the object that was operated on.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>POOL</p>
+             * EntityType.
              */
             public Builder entityType(String entityType) {
                 this.entityType = entityType;
@@ -375,10 +363,7 @@ public class DescribeGtmLogsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the log record.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>6726</p>
+             * Id.
              */
             public Builder id(Long id) {
                 this.id = id;
@@ -386,10 +371,7 @@ public class DescribeGtmLogsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The operation performed.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>add</p>
+             * OperAction.
              */
             public Builder operAction(String operAction) {
                 this.operAction = operAction;
@@ -397,10 +379,7 @@ public class DescribeGtmLogsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The IP address subject to the operation.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>106.11.34.X</p>
+             * OperIp.
              */
             public Builder operIp(String operIp) {
                 this.operIp = operIp;
@@ -408,10 +387,7 @@ public class DescribeGtmLogsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the operation was performed.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>2018-01-24T07:35Z</p>
+             * OperTime.
              */
             public Builder operTime(String operTime) {
                 this.operTime = operTime;
@@ -419,10 +395,7 @@ public class DescribeGtmLogsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>A timestamp that indicates the time when the operation was performed.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>1516779348000</p>
+             * OperTimestamp.
              */
             public Builder operTimestamp(Long operTimestamp) {
                 this.operTimestamp = operTimestamp;

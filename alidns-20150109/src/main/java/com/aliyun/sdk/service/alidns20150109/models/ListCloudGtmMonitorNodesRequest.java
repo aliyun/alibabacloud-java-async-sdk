@@ -75,12 +75,14 @@ public class ListCloudGtmMonitorNodesRequest extends Request {
         /**
          * <p>The language of the response. Valid values:</p>
          * <ul>
-         * <li><strong>zh-CN</strong>: Chinese</li>
-         * <li><strong>en-US</strong> (default): English</li>
+         * <li><p><strong>zh-CN</strong>: Chinese.</p>
+         * </li>
+         * <li><p><strong>en-US</strong> (default): English.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
-         * <p>en-US</p>
+         * <p>zh-CN</p>
          */
         public Builder acceptLanguage(String acceptLanguage) {
             this.putQueryParameter("AcceptLanguage", acceptLanguage);
@@ -89,7 +91,7 @@ public class ListCloudGtmMonitorNodesRequest extends Request {
         }
 
         /**
-         * ShowDisabledNodes.
+         * <p>Specifies whether the result list includes disabled nodes.</p>
          */
         public Builder showDisabledNodes(Boolean showDisabledNodes) {
             this.putQueryParameter("ShowDisabledNodes", showDisabledNodes);

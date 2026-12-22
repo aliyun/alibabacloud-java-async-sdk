@@ -104,10 +104,12 @@ public class TagResourcesRequest extends Request {
         } 
 
         /**
-         * <p>The language of the content within the request and response. Default value: <strong>zh</strong>. Valid values:</p>
+         * <p>The language of the request and response. Default value: <strong>zh</strong>. Valid values:</p>
          * <ul>
-         * <li><strong>zh</strong>: Chinese</li>
-         * <li><strong>en</strong>: English</li>
+         * <li><p><strong>zh</strong>: Chinese</p>
+         * </li>
+         * <li><p><strong>en</strong>: English</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -120,7 +122,7 @@ public class TagResourcesRequest extends Request {
         }
 
         /**
-         * <p>The ID of the resource.</p>
+         * <p>The IDs of the resources.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -133,7 +135,7 @@ public class TagResourcesRequest extends Request {
         }
 
         /**
-         * <p>The type of the resource. Valid values:</p>
+         * <p>The resource type. Valid value:</p>
          * <ul>
          * <li><strong>DOMAIN</strong>: domain name</li>
          * </ul>
@@ -149,7 +151,7 @@ public class TagResourcesRequest extends Request {
         }
 
         /**
-         * <p>The tags.</p>
+         * <p>An array of tag key-value pairs.</p>
          * <p>This parameter is required.</p>
          */
         public Builder tag(java.util.List<Tag> tag) {
@@ -218,7 +220,7 @@ public class TagResourcesRequest extends Request {
             } 
 
             /**
-             * <p>The tag key. The tag key can be up to 20 characters in length and cannot start with <code>acs:</code> or<code>aliyun</code>.</p>
+             * <p>The tag key. The key cannot start with <code>acs:</code> or <code>aliyun</code> and cannot be longer than 20 bytes.</p>
              * 
              * <strong>example:</strong>
              * <p>abcd</p>
@@ -229,7 +231,7 @@ public class TagResourcesRequest extends Request {
             }
 
             /**
-             * <p>The tag value. The tag value can be up to 20 bytes in length.</p>
+             * <p>The tag value. The value cannot be longer than 20 bytes.</p>
              * 
              * <strong>example:</strong>
              * <p>abcd</p>

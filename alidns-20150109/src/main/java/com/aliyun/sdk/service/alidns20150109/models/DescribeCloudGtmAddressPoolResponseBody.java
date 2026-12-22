@@ -249,12 +249,16 @@ public class DescribeCloudGtmAddressPoolResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>Load balancing policy among addresses in the address pool:</p>
+         * <p>The load balancing policy for the addresses in the address pool. Valid values:</p>
          * <ul>
-         * <li>round_robin: Round-robin, where for any source of DNS resolution requests, all addresses are returned, with a rotation of the order for every request.</li>
-         * <li>sequence: Sequential, where for any source of DNS resolution requests, the address with the lower sequence number (indicating a higher priority, the smaller the number, the higher the priority) is returned. If the address with the lower sequence number is unavailable, the next address with a lower sequence number is returned.</li>
-         * <li>weight: Weighted, supporting the setting of different weight values for each address to realize returning addresses according to the weight ratio of query resolutions.</li>
-         * <li>source_nearest: Source-nearest, also known as intelligent resolution, where GTM can return different addresses based on the source of different DNS resolution requests, achieving the effect of users accessing nearby servers.</li>
+         * <li><p>round_robin: For a DNS request from any source, all addresses are returned. The addresses are rotated in each response.</p>
+         * </li>
+         * <li><p>sequence: For a DNS request from any source, the address with the highest priority is returned. Priority is determined by the `SerialNumber`, where a smaller value indicates a higher priority. If the highest-priority address is unavailable, the address with the next highest priority is returned.</p>
+         * </li>
+         * <li><p>weight: A weight can be set for each address. DNS requests are resolved based on the specified weight ratio.</p>
+         * </li>
+         * <li><p>source_nearest: Global Traffic Manager (GTM) returns an address based on the source of the DNS request. This implements proximity-based access for users.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -266,10 +270,10 @@ public class DescribeCloudGtmAddressPoolResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the address pool. This ID uniquely identifies the address pool.</p>
+         * <p>The unique ID of the address pool.</p>
          * 
          * <strong>example:</strong>
-         * <p>pool-89564674533755**96</p>
+         * <p>pool-89564674533755****</p>
          */
         public Builder addressPoolId(String addressPoolId) {
             this.addressPoolId = addressPoolId;
@@ -277,7 +281,7 @@ public class DescribeCloudGtmAddressPoolResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Address pool name.</p>
+         * <p>The name of the address pool.</p>
          * 
          * <strong>example:</strong>
          * <p>AddressPool-1</p>
@@ -288,11 +292,14 @@ public class DescribeCloudGtmAddressPoolResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Address pool type:</p>
+         * <p>The type of the address pool. Valid values:</p>
          * <ul>
-         * <li>IPv4</li>
-         * <li>IPv6</li>
-         * <li>domain</li>
+         * <li><p>IPv4</p>
+         * </li>
+         * <li><p>IPv6</p>
+         * </li>
+         * <li><p>domain</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -304,7 +311,7 @@ public class DescribeCloudGtmAddressPoolResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The addresses.</p>
+         * Addresses.
          */
         public Builder addresses(Addresses addresses) {
             this.addresses = addresses;
@@ -312,10 +319,12 @@ public class DescribeCloudGtmAddressPoolResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Address pool availability status:</p>
+         * <p>The availability status of the address pool. Valid values:</p>
          * <ul>
-         * <li>available: Available</li>
-         * <li>unavailable: Unavailable</li>
+         * <li><p>available: Available.</p>
+         * </li>
+         * <li><p>unavailable: Unavailable.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -327,7 +336,7 @@ public class DescribeCloudGtmAddressPoolResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Address pool creation time.</p>
+         * <p>The time when the address pool was created.</p>
          * 
          * <strong>example:</strong>
          * <p>2024-03-15T01:46Z</p>
@@ -338,7 +347,7 @@ public class DescribeCloudGtmAddressPoolResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Address pool creation time (timestamp).</p>
+         * <p>The timestamp that indicates when the address pool was created.</p>
          * 
          * <strong>example:</strong>
          * <p>1527690629357</p>
@@ -349,10 +358,12 @@ public class DescribeCloudGtmAddressPoolResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Address pool status:</p>
+         * <p>The status of the address pool. Valid values:</p>
          * <ul>
-         * <li>enable: Enabled status</li>
-         * <li>disable: Disabled status</li>
+         * <li><p>enable: Enabled</p>
+         * </li>
+         * <li><p>disable: Disabled</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -364,13 +375,18 @@ public class DescribeCloudGtmAddressPoolResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The condition for determining the health status of the address pool. Valid values:</p>
+         * <p>The condition used to determine the health status of the address pool. Valid values:</p>
          * <ul>
-         * <li>any_ok: At least one address in the address pool is available.</li>
-         * <li>p30_ok: At least 30% of the addresses in the address pool are available.</li>
-         * <li>p50_ok: At least 50% of the addresses in the address pool are available.</li>
-         * <li>p70_ok: At least 70% of the addresses in the address pool are available.</li>
-         * <li>all_ok: All addresses in the address pool are available.</li>
+         * <li><p>any_ok: At least one address is available.</p>
+         * </li>
+         * <li><p>p30_ok: At least 30% of the addresses are available.</p>
+         * </li>
+         * <li><p>p50_ok: At least 50% of the addresses are available.</p>
+         * </li>
+         * <li><p>p70_ok: At least 70% of the addresses are available.</p>
+         * </li>
+         * <li><p>all_ok: All addresses are available.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -382,11 +398,14 @@ public class DescribeCloudGtmAddressPoolResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The health state of the address pool. Valid values:</p>
+         * <p>The health status of the address pool. Valid values:</p>
          * <ul>
-         * <li>ok: The health state of the address pool is normal and all addresses that are referenced by the address pool are available.</li>
-         * <li>ok_alert: The health state of the address pool is warning and some of the addresses that are referenced by the address pool are unavailable. However, the address pool is deemed normal. In this case, only the available addresses are returned for Domain Name System (DNS) requests.</li>
-         * <li>exceptional: The health state of the address pool is abnormal and some or all of the addresses that are referenced by the address pool are unavailable. In this case, the address pool is deemed abnormal.</li>
+         * <li><p>ok: The address pool is healthy. All addresses in the address pool are available.</p>
+         * </li>
+         * <li><p>ok_alert: The address pool is in an alert state. Some addresses are unavailable, but the address pool is still considered healthy. In this state, DNS resolution is performed for available addresses, but not for unavailable addresses.</p>
+         * </li>
+         * <li><p>exceptional: The address pool is unhealthy. Some or all addresses are unavailable, and the address pool is considered unhealthy.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -398,7 +417,7 @@ public class DescribeCloudGtmAddressPoolResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Remarks for the address.</p>
+         * <p>The notes on the address.</p>
          * 
          * <strong>example:</strong>
          * <p>test</p>
@@ -409,7 +428,7 @@ public class DescribeCloudGtmAddressPoolResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Unique request identification code.</p>
+         * <p>The unique ID of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>6856BCF6-11D6-4D7E-AC53-FD579933522B</p>
@@ -420,10 +439,12 @@ public class DescribeCloudGtmAddressPoolResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The mode used if the address with the smallest sequence number is recovered. This parameter is returned only when the policy for load balancing between addresses is sequence. Valid values:</p>
+         * <p>The service recovery mode for a primary address that becomes available again when the load balancing policy is set to `sequence`. Valid values:</p>
          * <ul>
-         * <li>preemptive: The address with the smallest sequence number is preferentially used if this address is recovered.</li>
-         * <li>non_preemptive: The current address is still used even if the address with the smallest sequence number is recovered.</li>
+         * <li><p>preemptive: The system preferentially uses the address with a smaller `SerialNumber`.</p>
+         * </li>
+         * <li><p>non_preemptive: The system continues to use the current address.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -435,7 +456,7 @@ public class DescribeCloudGtmAddressPoolResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The last modification time of the address pool.</p>
+         * <p>The time when the address pool was last modified.</p>
          * 
          * <strong>example:</strong>
          * <p>2024-03-15T01:46Z</p>
@@ -446,7 +467,7 @@ public class DescribeCloudGtmAddressPoolResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Last modification time of the address pool (timestamp).</p>
+         * <p>The timestamp that indicates when the address pool was last modified.</p>
          * 
          * <strong>example:</strong>
          * <p>1527690629357</p>
@@ -528,10 +549,7 @@ public class DescribeCloudGtmAddressPoolResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The target service port for health check probes. When the health check protocol is set to Ping, configuration of the service port is not supported.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>80</p>
+             * Port.
              */
             public Builder port(Integer port) {
                 this.port = port;
@@ -539,10 +557,7 @@ public class DescribeCloudGtmAddressPoolResponseBody extends TeaModel {
             }
 
             /**
-             * <p>ID of the health check template associated with the address.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>mtp-89518052425100**80</p>
+             * TemplateId.
              */
             public Builder templateId(String templateId) {
                 this.templateId = templateId;
@@ -550,10 +565,7 @@ public class DescribeCloudGtmAddressPoolResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Health check template name.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>IPv4-Ping</p>
+             * TemplateName.
              */
             public Builder templateName(String templateName) {
                 this.templateName = templateName;
@@ -975,10 +987,7 @@ public class DescribeCloudGtmAddressPoolResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>IP address or domain name.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>223.5.XX.XX</p>
+             * Address.
              */
             public Builder address(String address) {
                 this.address = address;
@@ -986,10 +995,7 @@ public class DescribeCloudGtmAddressPoolResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The address ID. This ID uniquely identifies the address.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>addr-89518218114368**92</p>
+             * AddressId.
              */
             public Builder addressId(String addressId) {
                 this.addressId = addressId;
@@ -997,10 +1003,7 @@ public class DescribeCloudGtmAddressPoolResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Address ownership information, not supported in the current version.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>Not supported in the current version.</p>
+             * AttributeInfo.
              */
             public Builder attributeInfo(String attributeInfo) {
                 this.attributeInfo = attributeInfo;
@@ -1008,14 +1011,7 @@ public class DescribeCloudGtmAddressPoolResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The failover method that is used if the address fails health checks. Valid values:</p>
-             * <ul>
-             * <li>auto: the automatic mode. The system determines whether to return an address based on the health check results. If the address fails health checks, the system does not return the address. If the address passes health checks, the system returns the address.</li>
-             * <li>manual: the manual mode. If an address is in the unavailable state, the address is not returned for DNS requests even if the address passes health checks. If an address is in the available state, the address is returned for DNS requests even if an alert is triggered when the address fails health checks.</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>auto</p>
+             * AvailableMode.
              */
             public Builder availableMode(String availableMode) {
                 this.availableMode = availableMode;
@@ -1023,10 +1019,12 @@ public class DescribeCloudGtmAddressPoolResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Address availability status:</p>
+             * <p>The availability status of the address pool. Valid values:</p>
              * <ul>
-             * <li>available: Address available</li>
-             * <li>unavailable: Address unavailable</li>
+             * <li><p>available: Available.</p>
+             * </li>
+             * <li><p>unavailable: Unavailable.</p>
+             * </li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1038,7 +1036,7 @@ public class DescribeCloudGtmAddressPoolResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Address creation time.</p>
+             * <p>The time when the address pool was created.</p>
              * 
              * <strong>example:</strong>
              * <p>2024-03-15T01:46Z</p>
@@ -1049,7 +1047,7 @@ public class DescribeCloudGtmAddressPoolResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Address creation time (timestamp).</p>
+             * <p>The timestamp that indicates when the address pool was created.</p>
              * 
              * <strong>example:</strong>
              * <p>1527690629357</p>
@@ -1060,10 +1058,12 @@ public class DescribeCloudGtmAddressPoolResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Address enable status, indicating whether the address is currently available:</p>
+             * <p>The status of the address pool. Valid values:</p>
              * <ul>
-             * <li>enable: Enabled status</li>
-             * <li>disable: Disabled status</li>
+             * <li><p>enable: Enabled</p>
+             * </li>
+             * <li><p>disable: Disabled</p>
+             * </li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1075,13 +1075,18 @@ public class DescribeCloudGtmAddressPoolResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The condition for determining the health status of the address. Valid values:</p>
+             * <p>The condition used to determine the health status of the address pool. Valid values:</p>
              * <ul>
-             * <li>any_ok: The health check results of at least one health check template are normal.</li>
-             * <li>p30_ok: The health check results of at least 30% of health check templates are normal.</li>
-             * <li>p50_ok: The health check results of at least 50% of health check templates are normal.</li>
-             * <li>p70_ok: The health check results of at least 70% of health check templates are normal.</li>
-             * <li>all_ok: The health check results of all health check templates are normal.</li>
+             * <li><p>any_ok: At least one address is available.</p>
+             * </li>
+             * <li><p>p30_ok: At least 30% of the addresses are available.</p>
+             * </li>
+             * <li><p>p50_ok: At least 50% of the addresses are available.</p>
+             * </li>
+             * <li><p>p70_ok: At least 70% of the addresses are available.</p>
+             * </li>
+             * <li><p>all_ok: All addresses are available.</p>
+             * </li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1093,12 +1098,14 @@ public class DescribeCloudGtmAddressPoolResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The health check state of the address. Valid values:</p>
+             * <p>The health status of the address pool. Valid values:</p>
              * <ul>
-             * <li>ok: The address passes all health checks of the referenced health check templates.</li>
-             * <li>ok_alert: The address fails some health checks of the referenced health check templates but the address is deemed normal.</li>
-             * <li>ok_no_monitor: The address does not reference a health check template and is normal.</li>
-             * <li>exceptional: The address fails some or all health checks of the referenced health check templates and the address is deemed abnormal.</li>
+             * <li><p>ok: The address pool is healthy. All addresses in the address pool are available.</p>
+             * </li>
+             * <li><p>ok_alert: The address pool is in an alert state. Some addresses are unavailable, but the address pool is still considered healthy. In this state, DNS resolution is performed for available addresses, but not for unavailable addresses.</p>
+             * </li>
+             * <li><p>exceptional: The address pool is unhealthy. Some or all addresses are unavailable, and the address pool is considered unhealthy.</p>
+             * </li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1110,7 +1117,7 @@ public class DescribeCloudGtmAddressPoolResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Health check task list.</p>
+             * HealthTasks.
              */
             public Builder healthTasks(HealthTasks healthTasks) {
                 this.healthTasks = healthTasks;
@@ -1118,14 +1125,7 @@ public class DescribeCloudGtmAddressPoolResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The availability state of the address when AvailableMode is set to manual. Valid values:</p>
-             * <ul>
-             * <li>available: The address is normal. In this state, the address is returned for DNS requests even if an alert is triggered when the address fails health checks.</li>
-             * <li>unavailable: The address is abnormal. In this state, the address is not returned for DNS requests even if the address passes health checks.</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>available</p>
+             * ManualAvailableStatus.
              */
             public Builder manualAvailableStatus(String manualAvailableStatus) {
                 this.manualAvailableStatus = manualAvailableStatus;
@@ -1133,10 +1133,7 @@ public class DescribeCloudGtmAddressPoolResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Address name.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>Address-1</p>
+             * Name.
              */
             public Builder name(String name) {
                 this.name = name;
@@ -1144,7 +1141,7 @@ public class DescribeCloudGtmAddressPoolResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Remarks for the address.</p>
+             * <p>The notes on the address.</p>
              * 
              * <strong>example:</strong>
              * <p>test</p>
@@ -1155,7 +1152,7 @@ public class DescribeCloudGtmAddressPoolResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The request source list.</p>
+             * RequestSource.
              */
             public Builder requestSource(RequestSource requestSource) {
                 this.requestSource = requestSource;
@@ -1163,10 +1160,7 @@ public class DescribeCloudGtmAddressPoolResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether it is a sequential (non-preemptive) scheduling object for hybrid cloud management scenarios: - true: yes - false: no</p>
-             * 
-             * <strong>example:</strong>
-             * <p>false</p>
+             * SeqNonPreemptiveSchedule.
              */
             public Builder seqNonPreemptiveSchedule(Boolean seqNonPreemptiveSchedule) {
                 this.seqNonPreemptiveSchedule = seqNonPreemptiveSchedule;
@@ -1174,10 +1168,7 @@ public class DescribeCloudGtmAddressPoolResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Sequence number, indicating the priority of address return, where smaller numbers have higher priority.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>1</p>
+             * SerialNumber.
              */
             public Builder serialNumber(Integer serialNumber) {
                 this.serialNumber = serialNumber;
@@ -1185,15 +1176,7 @@ public class DescribeCloudGtmAddressPoolResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The address type. Valid values:</p>
-             * <ul>
-             * <li>IPv4: IPv4 address</li>
-             * <li>IPv6: IPv6 address</li>
-             * <li>domain: domain name</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>IPv4</p>
+             * Type.
              */
             public Builder type(String type) {
                 this.type = type;
@@ -1201,7 +1184,7 @@ public class DescribeCloudGtmAddressPoolResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The last time the address was modified.</p>
+             * <p>The time when the address pool was last modified.</p>
              * 
              * <strong>example:</strong>
              * <p>2024-03-15T01:46Z</p>
@@ -1212,7 +1195,7 @@ public class DescribeCloudGtmAddressPoolResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The last modification time of the address (timestamp).</p>
+             * <p>The timestamp that indicates when the address pool was last modified.</p>
              * 
              * <strong>example:</strong>
              * <p>1527690629357</p>
@@ -1223,10 +1206,7 @@ public class DescribeCloudGtmAddressPoolResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Weight value (an integer between 1 and 100, inclusive), allowing different weight values to be set for each address, enabling resolution queries to return addresses according to the weighted ratio.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>1</p>
+             * WeightValue.
              */
             public Builder weightValue(Integer weightValue) {
                 this.weightValue = weightValue;
@@ -1280,10 +1260,7 @@ public class DescribeCloudGtmAddressPoolResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>IP address or domain name.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>223.5.XX.XX</p>
+             * Address.
              */
             public Builder address(java.util.List<Address> address) {
                 this.address = address;

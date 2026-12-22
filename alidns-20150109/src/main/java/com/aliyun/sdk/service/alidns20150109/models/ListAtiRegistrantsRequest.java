@@ -145,7 +145,13 @@ public class ListAtiRegistrantsRequest extends Request {
         } 
 
         /**
-         * ClientToken.
+         * <p>Ensures the idempotence of the request. Generate a unique value from your client to ensure that the value is unique across different requests. ClientToken supports only ASCII characters and can be up to 64 characters in length.</p>
+         * <ul>
+         * <li>If you do not specify this parameter, the system automatically uses the RequestId of the API request as the ClientToken. The RequestId of each API request may be different.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>eyJhbGciOiJIUzI1NiIsInR5cC.....</p>
          */
         public Builder clientToken(String clientToken) {
             this.putQueryParameter("ClientToken", clientToken);
@@ -154,7 +160,10 @@ public class ListAtiRegistrantsRequest extends Request {
         }
 
         /**
-         * MaxResults.
+         * <p>The maximum number of entries to return for the current request.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>500</p>
          */
         public Builder maxResults(Integer maxResults) {
             this.putQueryParameter("MaxResults", maxResults);
@@ -163,7 +172,10 @@ public class ListAtiRegistrantsRequest extends Request {
         }
 
         /**
-         * Name.
+         * <p>The name of the real-name verified registrant.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Zhang xx</p>
          */
         public Builder name(String name) {
             this.putQueryParameter("Name", name);
@@ -172,7 +184,10 @@ public class ListAtiRegistrantsRequest extends Request {
         }
 
         /**
-         * NextToken.
+         * <p>The token for the next query.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>4698691</p>
          */
         public Builder nextToken(String nextToken) {
             this.putQueryParameter("NextToken", nextToken);
@@ -181,6 +196,7 @@ public class ListAtiRegistrantsRequest extends Request {
         }
 
         /**
+         * <p>The page number. Pages start from page <strong>1</strong>. Default value: <strong>1</strong>.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -193,6 +209,7 @@ public class ListAtiRegistrantsRequest extends Request {
         }
 
         /**
+         * <p>The paging Settings for the number of entries to return on each page during a paged query. Maximum value: 100. Default value: 20.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -205,7 +222,15 @@ public class ListAtiRegistrantsRequest extends Request {
         }
 
         /**
-         * Status.
+         * <p>The real-name verification review status. Valid values:</p>
+         * <ul>
+         * <li>Approved</li>
+         * <li>Under review</li>
+         * <li>Rejected</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>Approved</p>
          */
         public Builder status(String status) {
             this.putQueryParameter("Status", status);

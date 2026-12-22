@@ -173,10 +173,12 @@ public class ListCloudGtmInstanceConfigsRequest extends Request {
         } 
 
         /**
-         * <p>The language of the response. Valid values:</p>
+         * <p>The language of the returned values. Valid values:</p>
          * <ul>
-         * <li>zh-CN: Chinese</li>
-         * <li>en-US (default): English</li>
+         * <li><p>zh-CN: Chinese.</p>
+         * </li>
+         * <li><p>en-US: English. This is the default value.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -189,10 +191,10 @@ public class ListCloudGtmInstanceConfigsRequest extends Request {
         }
 
         /**
-         * <p>The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.</p>
+         * <p>The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must ensure that it is unique among different requests. The token can contain a maximum of 64 ASCII characters.</p>
          * 
          * <strong>example:</strong>
-         * <p>1ae05db4-10e7-11ef-b126-00163e24**22</p>
+         * <p>1ae05db4-10e7-11ef-b126-00163e24****</p>
          */
         public Builder clientToken(String clientToken) {
             this.putQueryParameter("ClientToken", clientToken);
@@ -201,10 +203,12 @@ public class ListCloudGtmInstanceConfigsRequest extends Request {
         }
 
         /**
-         * <p>The enabling state of the access domain name. Valid values:</p>
+         * <p>The enable status of the domain name instance. Valid values:</p>
          * <ul>
-         * <li>enable: The access domain name is enabled and the intelligent scheduling policy of the GTM instance takes effect.</li>
-         * <li>disable: The access domain name is disabled and the intelligent scheduling policy of the GTM instance does not take effect.</li>
+         * <li><p>enable: Enabled. The intelligent scheduling policy of the GTM instance takes effect.</p>
+         * </li>
+         * <li><p>disable: Disabled. The intelligent scheduling policy of the GTM instance is unavailable.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -217,10 +221,10 @@ public class ListCloudGtmInstanceConfigsRequest extends Request {
         }
 
         /**
-         * <p>The ID of the GTM 3.0 instance.</p>
+         * <p>The instance ID of the Global Traffic Manager (GTM) 3.0.</p>
          * 
          * <strong>example:</strong>
-         * <p>gtm-cn-wwo3a3hbz**</p>
+         * <p>gtm-cn-wwo3a3h****</p>
          */
         public Builder instanceId(String instanceId) {
             this.putQueryParameter("InstanceId", instanceId);
@@ -229,7 +233,7 @@ public class ListCloudGtmInstanceConfigsRequest extends Request {
         }
 
         /**
-         * <p>Current page number, starting at <strong>1</strong>, default is <strong>1</strong>.</p>
+         * <p>The page number. Starting value: <strong>1</strong>. Default value: <strong>1</strong>.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -242,7 +246,7 @@ public class ListCloudGtmInstanceConfigsRequest extends Request {
         }
 
         /**
-         * <p>The number of rows per page when paginating queries, with a maximum value of <strong>100</strong>, and a default of <strong>20</strong>.</p>
+         * <p>The paging Settings for the number of entries per page in a paged query. Maximum value: <strong>100</strong>. Default value: <strong>20</strong>.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -255,7 +259,7 @@ public class ListCloudGtmInstanceConfigsRequest extends Request {
         }
 
         /**
-         * <p>Remarks.</p>
+         * <p>The remarks.</p>
          * 
          * <strong>example:</strong>
          * <p>test</p>
@@ -267,7 +271,7 @@ public class ListCloudGtmInstanceConfigsRequest extends Request {
         }
 
         /**
-         * <p>The GTM access domain name. The value of this parameter is composed of the value of ScheduleHostname and the value of ScheduleZoneName.</p>
+         * <p>The GTM access domain name. The format is the host record of the access domain name (the value of the ScheduleHostname parameter) followed by the root domain or subdomain (the value of the ScheduleZoneName parameter).</p>
          * 
          * <strong>example:</strong>
          * <p><a href="http://www.example.com">www.example.com</a></p>
@@ -279,7 +283,7 @@ public class ListCloudGtmInstanceConfigsRequest extends Request {
         }
 
         /**
-         * <p>The zone (such as example.com) or subzone (such as a.example.com) of the GTM access domain name. In most cases, the zone or subzone is hosted in Authoritative DNS Resolution of the Alibaba Cloud DNS console within the account to which the GTM instance belongs.</p>
+         * <p>The root domain (such as example.com) or subdomain (such as a.example.com) of the GTM access domain name. In most cases, this is a domain name hosted in the authoritative resolution feature of the Alibaba Cloud DNS console to parse and manage under the account to which the GTM instance belongs.</p>
          * 
          * <strong>example:</strong>
          * <p>example.com</p>

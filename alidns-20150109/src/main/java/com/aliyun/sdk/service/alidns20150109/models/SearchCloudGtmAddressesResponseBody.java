@@ -119,7 +119,7 @@ public class SearchCloudGtmAddressesResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The addresses.</p>
+         * Addresses.
          */
         public Builder addresses(Addresses addresses) {
             this.addresses = addresses;
@@ -127,7 +127,7 @@ public class SearchCloudGtmAddressesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Current page number, starting from <strong>1</strong>, default is <strong>1</strong>.</p>
+         * <p>The current page number. The value starts from <strong>1</strong>. The default value is <strong>1</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -138,7 +138,7 @@ public class SearchCloudGtmAddressesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The number of rows per page when paginating queries, with a maximum value of <strong>100</strong> and a default of <strong>20</strong>.</p>
+         * <p>The number of entries returned on each page for a paged query. The maximum value is <strong>100</strong>. The default value is <strong>20</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -149,7 +149,7 @@ public class SearchCloudGtmAddressesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Unique request identification code.</p>
+         * <p>The unique request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>536E9CAD-DB30-4647-AC87-AA5CC38C5382</p>
@@ -160,7 +160,7 @@ public class SearchCloudGtmAddressesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Total number of address entries that meet the query conditions.</p>
+         * <p>The total number of addresses that meet the query conditions.</p>
          * 
          * <strong>example:</strong>
          * <p>15</p>
@@ -171,7 +171,7 @@ public class SearchCloudGtmAddressesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Total number of pages.</p>
+         * <p>The total number of pages.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -266,15 +266,7 @@ public class SearchCloudGtmAddressesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The state of the health check task. Valid values:</p>
-             * <ul>
-             * <li>ok: The task is normal.</li>
-             * <li>alert: The task has an alert.</li>
-             * <li>no_data: No data is available. In most cases, the health check task is newly created and no data is collected.</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>ok</p>
+             * MonitorStatus.
              */
             public Builder monitorStatus(String monitorStatus) {
                 this.monitorStatus = monitorStatus;
@@ -282,10 +274,7 @@ public class SearchCloudGtmAddressesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The target service port for health check probes. When the health check protocol is set to Ping, configuration of the service port is not supported.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>80</p>
+             * Port.
              */
             public Builder port(Integer port) {
                 this.port = port;
@@ -293,10 +282,7 @@ public class SearchCloudGtmAddressesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the health check template associated with the address.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>mtp-895180524251002880</p>
+             * TemplateId.
              */
             public Builder templateId(String templateId) {
                 this.templateId = templateId;
@@ -304,10 +290,7 @@ public class SearchCloudGtmAddressesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Health check template name.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>IPv4-Ping</p>
+             * TemplateName.
              */
             public Builder templateName(String templateName) {
                 this.templateName = templateName;
@@ -623,10 +606,7 @@ public class SearchCloudGtmAddressesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>IP address or domain name.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>223.5.XX.XX</p>
+             * Address.
              */
             public Builder address(String address) {
                 this.address = address;
@@ -634,10 +614,7 @@ public class SearchCloudGtmAddressesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>ID of the address, unique identifier for the address.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>addr-89518218114368**92</p>
+             * AddressId.
              */
             public Builder addressId(String addressId) {
                 this.addressId = addressId;
@@ -645,10 +622,7 @@ public class SearchCloudGtmAddressesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Address ownership information, not supported in the current version.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>The parameter should be none.</p>
+             * AttributeInfo.
              */
             public Builder attributeInfo(String attributeInfo) {
                 this.attributeInfo = attributeInfo;
@@ -656,14 +630,7 @@ public class SearchCloudGtmAddressesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The failover method that is used if the address fails health checks. Valid values:</p>
-             * <ul>
-             * <li>auto: the automatic mode. The system determines whether to return an address based on the health check results. If the address fails health checks, the system does not return the address. If the address passes health checks, the system returns the address.</li>
-             * <li>manual: the manual mode. If an address is in the unavailable state, the address is not returned for Domain Name System (DNS) requests even if the address passes health checks. If an address is in the available state, the address is returned for DNS requests even if an alert is triggered when the address fails health checks.</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>auto</p>
+             * AvailableMode.
              */
             public Builder availableMode(String availableMode) {
                 this.availableMode = availableMode;
@@ -671,14 +638,7 @@ public class SearchCloudGtmAddressesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The availability state of the address when AvailableMode is set to manual. Valid values:</p>
-             * <ul>
-             * <li>available: The address is normal. In this state, the address is returned for DNS requests even if an alert is triggered when the address fails health checks.</li>
-             * <li>unavailable: The address is abnormal. In this state, the address is not returned for DNS requests even if the address passes health checks.</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>available</p>
+             * AvailableStatus.
              */
             public Builder availableStatus(String availableStatus) {
                 this.availableStatus = availableStatus;
@@ -686,10 +646,7 @@ public class SearchCloudGtmAddressesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Creation time of the address.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>2024-03-23T13:09Z</p>
+             * CreateTime.
              */
             public Builder createTime(String createTime) {
                 this.createTime = createTime;
@@ -697,10 +654,7 @@ public class SearchCloudGtmAddressesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Creation time of the address (timestamp).</p>
-             * 
-             * <strong>example:</strong>
-             * <p>1527690629357</p>
+             * CreateTimestamp.
              */
             public Builder createTimestamp(Long createTimestamp) {
                 this.createTimestamp = createTimestamp;
@@ -708,14 +662,7 @@ public class SearchCloudGtmAddressesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Current activation status of the address:</p>
-             * <ul>
-             * <li>enable: Enabled status</li>
-             * <li>disable: Disabled status</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>enable</p>
+             * EnableStatus.
              */
             public Builder enableStatus(String enableStatus) {
                 this.enableStatus = enableStatus;
@@ -723,17 +670,7 @@ public class SearchCloudGtmAddressesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The condition for determining the health status of the address. Valid values:</p>
-             * <ul>
-             * <li>any_ok: The health check results of at least one health check template are normal.</li>
-             * <li>p30_ok: The health check results of at least 30% of health check templates are normal.</li>
-             * <li>p50_ok: The health check results of at least 50% of health check templates are normal.</li>
-             * <li>p70_ok: The health check results of at least 70% of health check templates are normal.</li>
-             * <li>all_ok: The health check results of all health check templates are normal.</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>p50_ok</p>
+             * HealthJudgement.
              */
             public Builder healthJudgement(String healthJudgement) {
                 this.healthJudgement = healthJudgement;
@@ -741,16 +678,7 @@ public class SearchCloudGtmAddressesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The health check state of the address. Valid values:</p>
-             * <ul>
-             * <li>ok: The address passes all health checks of the referenced health check templates.</li>
-             * <li>ok_alert: The address fails some health checks of the referenced health check templates, but the address is deemed available.</li>
-             * <li>ok_no_monitor: The address does not reference any health check template.</li>
-             * <li>exceptional: The address fails some or all health checks of the referenced health check templates, and the address is deemed unavailable.</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>ok</p>
+             * HealthStatus.
              */
             public Builder healthStatus(String healthStatus) {
                 this.healthStatus = healthStatus;
@@ -758,7 +686,7 @@ public class SearchCloudGtmAddressesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The health check tasks.</p>
+             * HealthTasks.
              */
             public Builder healthTasks(HealthTasks healthTasks) {
                 this.healthTasks = healthTasks;
@@ -766,14 +694,7 @@ public class SearchCloudGtmAddressesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The availability state of the address when AvailableMode is set to manual. Valid values:</p>
-             * <ul>
-             * <li>available: The address is normal. In this state, the address is returned for DNS requests even if an alert is triggered when the address fails health checks.</li>
-             * <li>unavailable: The address is abnormal. In this state, the address is not returned for DNS requests even if the address passes health checks.</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>available</p>
+             * ManualAvailableStatus.
              */
             public Builder manualAvailableStatus(String manualAvailableStatus) {
                 this.manualAvailableStatus = manualAvailableStatus;
@@ -781,10 +702,7 @@ public class SearchCloudGtmAddressesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Address name.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>Address-1</p>
+             * Name.
              */
             public Builder name(String name) {
                 this.name = name;
@@ -792,10 +710,7 @@ public class SearchCloudGtmAddressesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Remarks.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>test</p>
+             * Remark.
              */
             public Builder remark(String remark) {
                 this.remark = remark;
@@ -803,13 +718,7 @@ public class SearchCloudGtmAddressesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Address type:</p>
-             * <ul>
-             * <li>IPv4: ipv4 address - IPv6: ipv6 address - domain: domain name</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>IPv4</p>
+             * Type.
              */
             public Builder type(String type) {
                 this.type = type;
@@ -817,10 +726,7 @@ public class SearchCloudGtmAddressesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The last modification time of the address.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>2024-03-29T13:20Z</p>
+             * UpdateTime.
              */
             public Builder updateTime(String updateTime) {
                 this.updateTime = updateTime;
@@ -828,10 +734,7 @@ public class SearchCloudGtmAddressesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The last modification time of the address (timestamp).</p>
-             * 
-             * <strong>example:</strong>
-             * <p>1527690629357</p>
+             * UpdateTimestamp.
              */
             public Builder updateTimestamp(Long updateTimestamp) {
                 this.updateTimestamp = updateTimestamp;
@@ -885,10 +788,7 @@ public class SearchCloudGtmAddressesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>IP address or domain name.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>223.5.XX.XX</p>
+             * Address.
              */
             public Builder address(java.util.List<Address> address) {
                 this.address = address;

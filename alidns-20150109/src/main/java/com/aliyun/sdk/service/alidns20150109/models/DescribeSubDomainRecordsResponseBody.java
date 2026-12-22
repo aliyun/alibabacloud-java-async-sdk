@@ -106,7 +106,7 @@ public class DescribeSubDomainRecordsResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The returned Domain Name System (DNS) records.</p>
+         * DomainRecords.
          */
         public Builder domainRecords(DomainRecords domainRecords) {
             this.domainRecords = domainRecords;
@@ -114,7 +114,7 @@ public class DescribeSubDomainRecordsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The page number. Pages start from page <strong>1</strong>. Default value: <strong>1</strong>.</p>
+         * <p>The page number. Pages start from <strong>1</strong>. Default value: <strong>1</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -125,7 +125,7 @@ public class DescribeSubDomainRecordsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The number of entries per page.</p>
+         * <p>The number of DNS records returned in this query.</p>
          * 
          * <strong>example:</strong>
          * <p>2</p>
@@ -147,7 +147,7 @@ public class DescribeSubDomainRecordsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of entries returned.</p>
+         * <p>The total number of DNS records.</p>
          * 
          * <strong>example:</strong>
          * <p>2</p>
@@ -346,10 +346,7 @@ public class DescribeSubDomainRecordsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The domain name.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>example.com</p>
+             * DomainName.
              */
             public Builder domainName(String domainName) {
                 this.domainName = domainName;
@@ -357,10 +354,7 @@ public class DescribeSubDomainRecordsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The DNS resolution line.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>default</p>
+             * Line.
              */
             public Builder line(String line) {
                 this.line = line;
@@ -368,10 +362,7 @@ public class DescribeSubDomainRecordsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The lock status of the DNS record.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>false</p>
+             * Locked.
              */
             public Builder locked(Boolean locked) {
                 this.locked = locked;
@@ -379,10 +370,7 @@ public class DescribeSubDomainRecordsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The priority of the mail exchanger (MX) record.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>2</p>
+             * Priority.
              */
             public Builder priority(Long priority) {
                 this.priority = priority;
@@ -390,10 +378,7 @@ public class DescribeSubDomainRecordsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The hostname.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>www</p>
+             * RR.
              */
             public Builder rr(String rr) {
                 this.rr = rr;
@@ -401,10 +386,7 @@ public class DescribeSubDomainRecordsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the DNS record.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>9999985</p>
+             * RecordId.
              */
             public Builder recordId(String recordId) {
                 this.recordId = recordId;
@@ -412,10 +394,7 @@ public class DescribeSubDomainRecordsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The description of the DNS record.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>test</p>
+             * Remark.
              */
             public Builder remark(String remark) {
                 this.remark = remark;
@@ -423,10 +402,7 @@ public class DescribeSubDomainRecordsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The status of the DNS record.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>Enable</p>
+             * Status.
              */
             public Builder status(String status) {
                 this.status = status;
@@ -434,10 +410,7 @@ public class DescribeSubDomainRecordsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time-to-live (TTL) of the DNS record.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>600</p>
+             * TTL.
              */
             public Builder TTL(Long TTL) {
                 this.TTL = TTL;
@@ -445,10 +418,7 @@ public class DescribeSubDomainRecordsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the DNS record.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>CNAME</p>
+             * Type.
              */
             public Builder type(String type) {
                 this.type = type;
@@ -456,10 +426,7 @@ public class DescribeSubDomainRecordsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The record value.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>example.net</p>
+             * Value.
              */
             public Builder value(String value) {
                 this.value = value;
@@ -467,10 +434,7 @@ public class DescribeSubDomainRecordsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The weight of the DNS record.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>10</p>
+             * Weight.
              */
             public Builder weight(Integer weight) {
                 this.weight = weight;

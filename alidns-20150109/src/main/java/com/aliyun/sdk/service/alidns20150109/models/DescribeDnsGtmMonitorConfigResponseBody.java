@@ -197,7 +197,7 @@ public class DescribeDnsGtmMonitorConfigResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The time when the health check configuration was created. The time follows the ISO 8601 standard in the YYYY-MM-DDThh:mm:ss format. The time is displayed in UTC.</p>
+         * <p>The creation time. The time is displayed in UTC in the YYYY-MM-DDTHH:mmZ format.</p>
          * 
          * <strong>example:</strong>
          * <p>2017-12-28T13:08Z</p>
@@ -208,7 +208,7 @@ public class DescribeDnsGtmMonitorConfigResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The time when the health check configuration was created. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.</p>
+         * <p>The creation timestamp.</p>
          * 
          * <strong>example:</strong>
          * <p>1527690629357</p>
@@ -222,7 +222,7 @@ public class DescribeDnsGtmMonitorConfigResponseBody extends TeaModel {
          * <p>The number of consecutive failures.</p>
          * 
          * <strong>example:</strong>
-         * <p>1</p>
+         * <p>3</p>
          */
         public Builder evaluationCount(Integer evaluationCount) {
             this.evaluationCount = evaluationCount;
@@ -241,7 +241,7 @@ public class DescribeDnsGtmMonitorConfigResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The health check nodes.</p>
+         * IspCityNodes.
          */
         public Builder ispCityNodes(IspCityNodes ispCityNodes) {
             this.ispCityNodes = ispCityNodes;
@@ -252,7 +252,7 @@ public class DescribeDnsGtmMonitorConfigResponseBody extends TeaModel {
          * <p>The ID of the health check configuration.</p>
          * 
          * <strong>example:</strong>
-         * <p>MonitorConfigId1</p>
+         * <p>Monit*********</p>
          */
         public Builder monitorConfigId(String monitorConfigId) {
             this.monitorConfigId = monitorConfigId;
@@ -260,28 +260,21 @@ public class DescribeDnsGtmMonitorConfigResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The extended information. The required parameters vary based on the value of ProtocolType.</p>
+         * <p>The extended information. This includes the parameters required for health checks of different protocols:</p>
          * <ul>
-         * <li><p>HTTP or HTTPS</p>
+         * <li><p>HTTP(S):</p>
          * <ul>
-         * <li><p>port: the port that you want to check</p>
-         * </li>
-         * <li><p>host: the host settings</p>
-         * </li>
-         * <li><p>path: the URL path</p>
-         * </li>
-         * <li><p>code: the response code. The health check result is deemed abnormal if the returned value is greater than the specified value.</p>
-         * </li>
-         * <li><p>failureRate: the failure rate</p>
-         * </li>
-         * <li><p>sni: specifies whether to enable server name indication (SNI). This parameter is available only when ProtocolType is set to HTTPS. Valid values:</p>
-         * <ul>
-         * <li>true: enables SNI.</li>
-         * <li>false: disables SNI.</li>
+         * <li>port: Health Check Port.</li>
+         * <li>host: the host setting.</li>
+         * <li>path: the URL path.</li>
+         * <li>code: the return code threshold.</li>
+         * <li>failureRate: the failure rate.</li>
+         * <li>sni: specifies whether to enable SNI. This parameter applies only to the HTTPS protocol.<ul>
+         * <li>true: enabled.</li>
+         * <li>false: disabled.</li>
          * </ul>
          * </li>
-         * <li><p>nodeType: the type of the node for monitoring when the address pool type is domain name. Valid values:</p>
-         * <ul>
+         * <li>nodeType: the type of the health check monitoring node when the address pool type is DOMAIN. Valid values:<ul>
          * <li>IPV4</li>
          * <li>IPV6</li>
          * </ul>
@@ -290,28 +283,21 @@ public class DescribeDnsGtmMonitorConfigResponseBody extends TeaModel {
          * </li>
          * <li><p>PING:</p>
          * <ul>
-         * <li><p>failureRate: the failure rate</p>
-         * </li>
-         * <li><p>packetNum: the number of ping packets</p>
-         * </li>
-         * <li><p>packetLossRate: the loss rate of ping packets</p>
-         * </li>
-         * <li><p>nodeType: the type of the node for monitoring when the address pool type is domain name. Valid values:</p>
-         * <ul>
+         * <li>failureRate: the failure rate.</li>
+         * <li>packetNum: the number of ping packets.</li>
+         * <li>packetLossRate: the ping packet loss rate.</li>
+         * <li>nodeType: the type of the health check monitoring node when the address pool type is DOMAIN. Valid values:<ul>
          * <li>IPV4</li>
          * <li>IPV6</li>
          * </ul>
          * </li>
          * </ul>
          * </li>
-         * <li><p>TCP</p>
+         * <li><p>TCP:</p>
          * <ul>
-         * <li><p>port: the port that you want to check</p>
-         * </li>
-         * <li><p>failureRate: the failure rate</p>
-         * </li>
-         * <li><p>nodeType: the type of the node for monitoring when the address pool type is domain name. Valid values:</p>
-         * <ul>
+         * <li>port: Health Check Port.</li>
+         * <li>failureRate: the failure rate.</li>
+         * <li>nodeType: the type of the health check monitoring node when the address pool type is DOMAIN. Valid values:<ul>
          * <li>IPV4</li>
          * <li>IPV6</li>
          * </ul>
@@ -338,7 +324,7 @@ public class DescribeDnsGtmMonitorConfigResponseBody extends TeaModel {
          * </ul>
          * 
          * <strong>example:</strong>
-         * <p>http</p>
+         * <p>TCP</p>
          */
         public Builder protocolType(String protocolType) {
             this.protocolType = protocolType;
@@ -346,7 +332,7 @@ public class DescribeDnsGtmMonitorConfigResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID.</p>
+         * <p>The ID of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>6856BCF6-11D6-4D7E-AC53-FD579933522B</p>
@@ -368,7 +354,7 @@ public class DescribeDnsGtmMonitorConfigResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The time when the health check configuration was updated. The time follows the ISO 8601 standard in the YYYY-MM-DDThh:mm:ss format. The time is displayed in UTC.</p>
+         * <p>The update time. The time is displayed in UTC in the YYYY-MM-DDTHH:mmZ format.</p>
          * 
          * <strong>example:</strong>
          * <p>2018-01-03T08:57Z</p>
@@ -379,7 +365,7 @@ public class DescribeDnsGtmMonitorConfigResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The time when the health check configuration was updated. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.</p>
+         * <p>The update timestamp.</p>
          * 
          * <strong>example:</strong>
          * <p>1527690629357</p>
@@ -500,10 +486,7 @@ public class DescribeDnsGtmMonitorConfigResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The city code.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>572</p>
+             * CityCode.
              */
             public Builder cityCode(String cityCode) {
                 this.cityCode = cityCode;
@@ -511,10 +494,7 @@ public class DescribeDnsGtmMonitorConfigResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The display name of the city.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>Qingdao</p>
+             * CityName.
              */
             public Builder cityName(String cityName) {
                 this.cityName = cityName;
@@ -522,10 +502,7 @@ public class DescribeDnsGtmMonitorConfigResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The code of the country or region.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>001</p>
+             * CountryCode.
              */
             public Builder countryCode(String countryCode) {
                 this.countryCode = countryCode;
@@ -533,10 +510,7 @@ public class DescribeDnsGtmMonitorConfigResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The display name of the country or region.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>China</p>
+             * CountryName.
              */
             public Builder countryName(String countryName) {
                 this.countryName = countryName;
@@ -544,10 +518,7 @@ public class DescribeDnsGtmMonitorConfigResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The Internet service provider (ISP) code.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>123</p>
+             * IspCode.
              */
             public Builder ispCode(String ispCode) {
                 this.ispCode = ispCode;
@@ -555,10 +526,7 @@ public class DescribeDnsGtmMonitorConfigResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The display name of the ISP.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>Alibaba</p>
+             * IspName.
              */
             public Builder ispName(String ispName) {
                 this.ispName = ispName;

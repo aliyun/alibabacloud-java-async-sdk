@@ -119,7 +119,7 @@ public class DescribeGtmInstanceAddressPoolsResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The returned list of address pools of the GTM instance.</p>
+         * AddrPools.
          */
         public Builder addrPools(AddrPools addrPools) {
             this.addrPools = addrPools;
@@ -127,7 +127,7 @@ public class DescribeGtmInstanceAddressPoolsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The number of the page returned.</p>
+         * <p>The page number. Pages start from 1. Default value: 1.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -138,7 +138,7 @@ public class DescribeGtmInstanceAddressPoolsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The number of entries returned per page.</p>
+         * <p>The paging Settings that specify the number of entries per page for a paged query. Maximum value: <strong>100</strong>. Default value: <strong>20</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -160,7 +160,7 @@ public class DescribeGtmInstanceAddressPoolsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of entries returned on all pages.</p>
+         * <p>The total number of entries.</p>
          * 
          * <strong>example:</strong>
          * <p>2</p>
@@ -171,7 +171,7 @@ public class DescribeGtmInstanceAddressPoolsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of pages returned.</p>
+         * <p>The total number of pages.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -370,10 +370,7 @@ public class DescribeGtmInstanceAddressPoolsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The number of addresses in the address pool.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>2</p>
+             * AddrCount.
              */
             public Builder addrCount(Integer addrCount) {
                 this.addrCount = addrCount;
@@ -381,10 +378,7 @@ public class DescribeGtmInstanceAddressPoolsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the address pool.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>1234abc</p>
+             * AddrPoolId.
              */
             public Builder addrPoolId(String addrPoolId) {
                 this.addrPoolId = addrPoolId;
@@ -392,10 +386,7 @@ public class DescribeGtmInstanceAddressPoolsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when this address pool was created.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>2017-12-28T13:08Z</p>
+             * CreateTime.
              */
             public Builder createTime(String createTime) {
                 this.createTime = createTime;
@@ -411,10 +402,7 @@ public class DescribeGtmInstanceAddressPoolsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The minimum number of available addresses in the address pool.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>2</p>
+             * MinAvailableAddrNum.
              */
             public Builder minAvailableAddrNum(Integer minAvailableAddrNum) {
                 this.minAvailableAddrNum = minAvailableAddrNum;
@@ -422,10 +410,7 @@ public class DescribeGtmInstanceAddressPoolsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The health check ID of the address pool.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>100abc</p>
+             * MonitorConfigId.
              */
             public Builder monitorConfigId(String monitorConfigId) {
                 this.monitorConfigId = monitorConfigId;
@@ -433,15 +418,7 @@ public class DescribeGtmInstanceAddressPoolsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether health check was enabled for the address pool. Valid values:</p>
-             * <ul>
-             * <li><strong>OPEN</strong>: Enabled</li>
-             * <li><strong>CLOSE</strong>: Disabled</li>
-             * <li><strong>UNCONFIGURED</strong>: Not configured</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>OPEN</p>
+             * MonitorStatus.
              */
             public Builder monitorStatus(String monitorStatus) {
                 this.monitorStatus = monitorStatus;
@@ -449,7 +426,7 @@ public class DescribeGtmInstanceAddressPoolsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the address pool.</p>
+             * Name.
              */
             public Builder name(String name) {
                 this.name = name;
@@ -457,14 +434,7 @@ public class DescribeGtmInstanceAddressPoolsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The availability status of the address pool. Valid values:</p>
-             * <ul>
-             * <li><strong>AVAILABLE</strong>: Available</li>
-             * <li><strong>NOT_AVAILABLE</strong>: Unavailable</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>AVAILABLE</p>
+             * Status.
              */
             public Builder status(String status) {
                 this.status = status;
@@ -472,14 +442,7 @@ public class DescribeGtmInstanceAddressPoolsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the address pool. Valid values:</p>
-             * <ul>
-             * <li><strong>IP</strong>: IP address</li>
-             * <li><strong>DOMAIN</strong>: Domain name</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>IP</p>
+             * Type.
              */
             public Builder type(String type) {
                 this.type = type;
@@ -487,10 +450,7 @@ public class DescribeGtmInstanceAddressPoolsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The last time when the address pool was updated.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>2017-12-28T13:08Z</p>
+             * UpdateTime.
              */
             public Builder updateTime(String updateTime) {
                 this.updateTime = updateTime;
@@ -498,10 +458,7 @@ public class DescribeGtmInstanceAddressPoolsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>A timestamp that indicates the last time the address pool was updated.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>1527690629357</p>
+             * UpdateTimestamp.
              */
             public Builder updateTimestamp(Long updateTimestamp) {
                 this.updateTimestamp = updateTimestamp;

@@ -148,7 +148,7 @@ public class DescribeDnsGtmLogsRequest extends Request {
         } 
 
         /**
-         * <p>The timestamp that specifies the end of the time range to query.</p>
+         * <p>The end time of the query. The value is a timestamp.</p>
          * 
          * <strong>example:</strong>
          * <p>1516779348000</p>
@@ -160,11 +160,12 @@ public class DescribeDnsGtmLogsRequest extends Request {
         }
 
         /**
-         * <p>The ID of the instance.</p>
+         * <p>The instance ID. &lt;props=&quot;china&quot;&gt;You can call the <a href="https://www.alibabacloud.com/help/en/dns/api-alidns-2015-01-09-describednsgtminstances">DescribeDnsGtmInstances</a> operation to obtain the instance ID.
+         * &lt;props=&quot;intl&quot;&gt;You can call the <a href="https://www.alibabacloud.com/help/zh/dns/api-alidns-2015-01-09-describednsgtminstances?spm=a2c63.p38356.help-menu-search-29697.d_0">DescribeDnsGtmInstances</a> operation to obtain the instance ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>instance1</p>
+         * <p>gtm-cn-wwo3a3hbz**</p>
          */
         public Builder instanceId(String instanceId) {
             this.putQueryParameter("InstanceId", instanceId);
@@ -173,7 +174,7 @@ public class DescribeDnsGtmLogsRequest extends Request {
         }
 
         /**
-         * <p>The keyword for searches in &quot;%KeyWord%&quot; mode. The value is not case-sensitive.</p>
+         * <p>The keyword. The search is performed in the &quot;%Keyword%&quot; pattern and is case-insensitive.</p>
          * 
          * <strong>example:</strong>
          * <p>demo</p>
@@ -185,7 +186,7 @@ public class DescribeDnsGtmLogsRequest extends Request {
         }
 
         /**
-         * <p>The language to return some response parameters. Default value: en. Valid values: en, zh, and ja.</p>
+         * <p>The language of some response parameters. Default value: en. Valid values: en, zh, and ja.</p>
          * 
          * <strong>example:</strong>
          * <p>en</p>
@@ -197,7 +198,7 @@ public class DescribeDnsGtmLogsRequest extends Request {
         }
 
         /**
-         * <p>The number of the page to return. Pages start from page 1. Default value: 1.</p>
+         * <p>The page number. Pages start from 1. Default value: 1.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -209,10 +210,10 @@ public class DescribeDnsGtmLogsRequest extends Request {
         }
 
         /**
-         * <p>The number of entries to return on each page. Maximum value: 100. Default value: 20.</p>
+         * <p>The paging Settings for the number of entries per page in a paged query. Maximum value: 100. Default value: 20.</p>
          * 
          * <strong>example:</strong>
-         * <p>1</p>
+         * <p>20</p>
          */
         public Builder pageSize(Integer pageSize) {
             this.putQueryParameter("PageSize", pageSize);
@@ -221,7 +222,7 @@ public class DescribeDnsGtmLogsRequest extends Request {
         }
 
         /**
-         * <p>The timestamp that specifies the beginning of the time range to query.</p>
+         * <p>The start time of the query. The value is a timestamp.</p>
          * 
          * <strong>example:</strong>
          * <p>1516779348000</p>

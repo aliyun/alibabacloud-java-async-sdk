@@ -67,7 +67,7 @@ public class UpdateCloudGtmInstanceConfigEnableStatusResponseBody extends TeaMod
         } 
 
         /**
-         * <p>Unique request identification code.</p>
+         * <p>The ID of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>29D0F8F8-5499-4F6C-9FDC-1EE13BF55925</p>
@@ -78,10 +78,10 @@ public class UpdateCloudGtmInstanceConfigEnableStatusResponseBody extends TeaMod
         }
 
         /**
-         * <p>Indicates whether the operation was successful: </p>
+         * <p>Indicates whether the operation was successful. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: The call succeeded. </li>
-         * <li><strong>false</strong>: The call failed.</li>
+         * <li><strong>true</strong>: The operation was successful.</li>
+         * <li><strong>false</strong>: The operation failed.</li>
          * </ul>
          * 
          * <strong>example:</strong>

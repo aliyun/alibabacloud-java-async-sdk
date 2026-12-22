@@ -106,7 +106,7 @@ public class DescribePdnsThreatStatisticsResponseBody extends TeaModel {
         } 
 
         /**
-         * Data.
+         * <p>The list of Public DNS threat statistics.</p>
          */
         public Builder data(java.util.List<Data> data) {
             this.data = data;
@@ -114,7 +114,10 @@ public class DescribePdnsThreatStatisticsResponseBody extends TeaModel {
         }
 
         /**
-         * PageNumber.
+         * <p>The page number.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
          */
         public Builder pageNumber(Long pageNumber) {
             this.pageNumber = pageNumber;
@@ -122,7 +125,10 @@ public class DescribePdnsThreatStatisticsResponseBody extends TeaModel {
         }
 
         /**
-         * PageSize.
+         * <p>The number of entries returned per page.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>10</p>
          */
         public Builder pageSize(Long pageSize) {
             this.pageSize = pageSize;
@@ -130,7 +136,10 @@ public class DescribePdnsThreatStatisticsResponseBody extends TeaModel {
         }
 
         /**
-         * RequestId.
+         * <p>The request ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>536E9CAD-DB30-4647-AC87-AA5CC38C5382</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -138,7 +147,10 @@ public class DescribePdnsThreatStatisticsResponseBody extends TeaModel {
         }
 
         /**
-         * TotalCount.
+         * <p>The total number of entries that meet the query conditions.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>49</p>
          */
         public Builder totalCount(Long totalCount) {
             this.totalCount = totalCount;
@@ -321,7 +333,10 @@ public class DescribePdnsThreatStatisticsResponseBody extends TeaModel {
             } 
 
             /**
-             * DohTotalCount.
+             * <p>The number of DoH threat requests.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>0</p>
              */
             public Builder dohTotalCount(Long dohTotalCount) {
                 this.dohTotalCount = dohTotalCount;
@@ -329,7 +344,10 @@ public class DescribePdnsThreatStatisticsResponseBody extends TeaModel {
             }
 
             /**
-             * DomainCount.
+             * <p>The number of domain names involved.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>0</p>
              */
             public Builder domainCount(Long domainCount) {
                 this.domainCount = domainCount;
@@ -337,7 +355,10 @@ public class DescribePdnsThreatStatisticsResponseBody extends TeaModel {
             }
 
             /**
-             * DomainName.
+             * <p>The domain name involved in threat requests.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>test.com</p>
              */
             public Builder domainName(String domainName) {
                 this.domainName = domainName;
@@ -345,7 +366,10 @@ public class DescribePdnsThreatStatisticsResponseBody extends TeaModel {
             }
 
             /**
-             * LatestThreatTime.
+             * <p>The timestamp of the latest threat access in milliseconds.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1706716800000</p>
              */
             public Builder latestThreatTime(Long latestThreatTime) {
                 this.latestThreatTime = latestThreatTime;
@@ -353,7 +377,10 @@ public class DescribePdnsThreatStatisticsResponseBody extends TeaModel {
             }
 
             /**
-             * MaxThreatLevel.
+             * <p>The highest threat level in the statistics.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>HIGH</p>
              */
             public Builder maxThreatLevel(String maxThreatLevel) {
                 this.maxThreatLevel = maxThreatLevel;
@@ -361,7 +388,10 @@ public class DescribePdnsThreatStatisticsResponseBody extends TeaModel {
             }
 
             /**
-             * SourceIp.
+             * <p>The source IP address of the threat request.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>192.168.1.1</p>
              */
             public Builder sourceIp(String sourceIp) {
                 this.sourceIp = sourceIp;
@@ -369,7 +399,10 @@ public class DescribePdnsThreatStatisticsResponseBody extends TeaModel {
             }
 
             /**
-             * SubDomain.
+             * <p>The subdomain name involved in threat requests.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>sub.test.com</p>
              */
             public Builder subDomain(String subDomain) {
                 this.subDomain = subDomain;
@@ -377,7 +410,10 @@ public class DescribePdnsThreatStatisticsResponseBody extends TeaModel {
             }
 
             /**
-             * ThreatLevel.
+             * <p>The threat level.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>HIGH</p>
              */
             public Builder threatLevel(String threatLevel) {
                 this.threatLevel = threatLevel;
@@ -385,7 +421,10 @@ public class DescribePdnsThreatStatisticsResponseBody extends TeaModel {
             }
 
             /**
-             * ThreatType.
+             * <p>The threat type.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>MALICIOUS</p>
              */
             public Builder threatType(String threatType) {
                 this.threatType = threatType;
@@ -393,7 +432,10 @@ public class DescribePdnsThreatStatisticsResponseBody extends TeaModel {
             }
 
             /**
-             * TotalCount.
+             * <p>The total number of threat requests.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>0</p>
              */
             public Builder totalCount(Long totalCount) {
                 this.totalCount = totalCount;
@@ -401,7 +443,10 @@ public class DescribePdnsThreatStatisticsResponseBody extends TeaModel {
             }
 
             /**
-             * UdpTotalCount.
+             * <p>The number of UDP threat requests.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>0</p>
              */
             public Builder udpTotalCount(Long udpTotalCount) {
                 this.udpTotalCount = udpTotalCount;

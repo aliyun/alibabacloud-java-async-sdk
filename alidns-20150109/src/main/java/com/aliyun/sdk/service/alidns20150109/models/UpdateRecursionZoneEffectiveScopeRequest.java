@@ -88,7 +88,10 @@ public class UpdateRecursionZoneEffectiveScopeRequest extends Request {
         } 
 
         /**
-         * ClientToken.
+         * <p>A client-generated token to ensure request idempotence. The token must be unique for each request. It can contain a maximum of 64 ASCII characters.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>21079fa016944979537637959d09bc</p>
          */
         public Builder clientToken(String clientToken) {
             this.putQueryParameter("ClientToken", clientToken);
@@ -97,7 +100,7 @@ public class UpdateRecursionZoneEffectiveScopeRequest extends Request {
         }
 
         /**
-         * EffectiveScopes.
+         * <p>A list of effective scopes.</p>
          */
         public Builder effectiveScopes(java.util.List<EffectiveScopes> effectiveScopes) {
             String effectiveScopesShrink = shrink(effectiveScopes, "EffectiveScopes", "json");
@@ -107,6 +110,7 @@ public class UpdateRecursionZoneEffectiveScopeRequest extends Request {
         }
 
         /**
+         * <p>The unique ID of the zone.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -178,7 +182,10 @@ public class UpdateRecursionZoneEffectiveScopeRequest extends Request {
             } 
 
             /**
-             * EffectiveType.
+             * <p>The type of the effective scope. Valid value: <em>account</em>.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>account</p>
              */
             public Builder effectiveType(String effectiveType) {
                 this.effectiveType = effectiveType;
@@ -186,7 +193,7 @@ public class UpdateRecursionZoneEffectiveScopeRequest extends Request {
             }
 
             /**
-             * Scope.
+             * <p>The values for the scope, which depend on the value of <code>EffectiveType</code>. If <code>EffectiveType</code> is set to <code>account</code>, this parameter is a list of account IDs.</p>
              */
             public Builder scope(java.util.List<String> scope) {
                 this.scope = scope;

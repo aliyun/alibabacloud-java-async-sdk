@@ -74,11 +74,11 @@ public class DescribeGtmInstanceSystemCnameRequest extends Request {
         } 
 
         /**
-         * <p>The ID of the Global Traffic Manager (GTM) instance.</p>
+         * <p>The instance ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>instance1</p>
+         * <p>gtm-cn-wwo3a3hbz**</p>
          */
         public Builder instanceId(String instanceId) {
             this.putQueryParameter("InstanceId", instanceId);
@@ -87,7 +87,7 @@ public class DescribeGtmInstanceSystemCnameRequest extends Request {
         }
 
         /**
-         * <p>The language used by the user.</p>
+         * <p>The user language.</p>
          * 
          * <strong>example:</strong>
          * <p>en</p>

@@ -50,6 +50,9 @@ public class DescribeDomainInfoResponseBody extends TeaModel {
     @com.aliyun.core.annotation.NameInMap("InClean")
     private Boolean inClean;
 
+    @com.aliyun.core.annotation.NameInMap("InstanceEndTime")
+    private String instanceEndTime;
+
     @com.aliyun.core.annotation.NameInMap("InstanceId")
     private String instanceId;
 
@@ -104,6 +107,7 @@ public class DescribeDomainInfoResponseBody extends TeaModel {
         this.groupName = builder.groupName;
         this.inBlackHole = builder.inBlackHole;
         this.inClean = builder.inClean;
+        this.instanceEndTime = builder.instanceEndTime;
         this.instanceId = builder.instanceId;
         this.lineType = builder.lineType;
         this.minTtl = builder.minTtl;
@@ -207,6 +211,13 @@ public class DescribeDomainInfoResponseBody extends TeaModel {
      */
     public Boolean getInClean() {
         return this.inClean;
+    }
+
+    /**
+     * @return instanceEndTime
+     */
+    public String getInstanceEndTime() {
+        return this.instanceEndTime;
     }
 
     /**
@@ -319,6 +330,7 @@ public class DescribeDomainInfoResponseBody extends TeaModel {
         private String groupName; 
         private Boolean inBlackHole; 
         private Boolean inClean; 
+        private String instanceEndTime; 
         private String instanceId; 
         private String lineType; 
         private Long minTtl; 
@@ -349,6 +361,7 @@ public class DescribeDomainInfoResponseBody extends TeaModel {
             this.groupName = model.groupName;
             this.inBlackHole = model.inBlackHole;
             this.inClean = model.inClean;
+            this.instanceEndTime = model.instanceEndTime;
             this.instanceId = model.instanceId;
             this.lineType = model.lineType;
             this.minTtl = model.minTtl;
@@ -366,7 +379,7 @@ public class DescribeDomainInfoResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>Indicates whether the domain name was registered in Alibaba Cloud.</p>
+         * <p>Indicates whether the domain name is an Alibaba Cloud domain name.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -377,7 +390,7 @@ public class DescribeDomainInfoResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The available time to live (TTL) values that can be configured for the domain name. Available TTL values are not returned by default. If you want to query such information, set NeedDetailAttributes to true.</p>
+         * AvailableTtls.
          */
         public Builder availableTtls(AvailableTtls availableTtls) {
             this.availableTtls = availableTtls;
@@ -385,7 +398,7 @@ public class DescribeDomainInfoResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The time when the domain name was created.</p>
+         * <p>The creation time. The time is displayed in UTC. Format: YYYY-MM-DDTHH:mmZ.</p>
          * 
          * <strong>example:</strong>
          * <p>2015-12-12T09:23Z</p>
@@ -396,7 +409,7 @@ public class DescribeDomainInfoResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The DNS servers that are used to resolve the domain name.</p>
+         * DnsServers.
          */
         public Builder dnsServers(DnsServers dnsServers) {
             this.dnsServers = dnsServers;
@@ -407,7 +420,7 @@ public class DescribeDomainInfoResponseBody extends TeaModel {
          * <p>The ID of the domain name.</p>
          * 
          * <strong>example:</strong>
-         * <p>00efd71a-770e-4255-b54e-6fe5659baffe</p>
+         * <p>00efd71a-7************</p>
          */
         public Builder domainId(String domainId) {
             this.domainId = domainId;
@@ -415,7 +428,11 @@ public class DescribeDomainInfoResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the DNS traffic analysis feature is enabled. Valid values:</p>
+         * <p>The status of the log switch.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>CLOSE: Disabled status
+         * OPEN: Enabling status</p>
          */
         public Builder domainLoggingSwitchStatus(String domainLoggingSwitchStatus) {
             this.domainLoggingSwitchStatus = domainLoggingSwitchStatus;
@@ -437,7 +454,7 @@ public class DescribeDomainInfoResponseBody extends TeaModel {
          * <p>The ID of the domain name group.</p>
          * 
          * <strong>example:</strong>
-         * <p>2223</p>
+         * <p>2***</p>
          */
         public Builder groupId(String groupId) {
             this.groupId = groupId;
@@ -456,7 +473,7 @@ public class DescribeDomainInfoResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether blackhole filtering was triggered.</p>
+         * <p>Indicates whether the domain name is under blackhole filtering.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -467,7 +484,7 @@ public class DescribeDomainInfoResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether traffic scrubbing was in progress.</p>
+         * <p>Indicates whether the domain name is under traffic scrubbing.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -478,10 +495,21 @@ public class DescribeDomainInfoResponseBody extends TeaModel {
         }
 
         /**
+         * <p>The time when the subscription instance expires. The time is displayed in UTC in the YYYY-MM-DDTHH:mmZ format.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2015-12-12T09:23Z</p>
+         */
+        public Builder instanceEndTime(String instanceEndTime) {
+            this.instanceEndTime = instanceEndTime;
+            return this;
+        }
+
+        /**
          * <p>The ID of the Alibaba Cloud DNS instance.</p>
          * 
          * <strong>example:</strong>
-         * <p>i-7bg</p>
+         * <p>i-7**</p>
          */
         public Builder instanceId(String instanceId) {
             this.instanceId = instanceId;
@@ -489,7 +517,7 @@ public class DescribeDomainInfoResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The type of the DNS request line.</p>
+         * <p>The type of the source line for DNS resolution requests.</p>
          * 
          * <strong>example:</strong>
          * <p>region_province</p>
@@ -500,7 +528,7 @@ public class DescribeDomainInfoResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The minimum TTL value.</p>
+         * <p>The minimum TTL.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -511,7 +539,7 @@ public class DescribeDomainInfoResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The Punycode for the domain name. This parameter is returned only for Chinese domain names.</p>
+         * <p>The Punycode of the domain name. This parameter is returned only for Chinese domain names.</p>
          * 
          * <strong>example:</strong>
          * <p>example.com</p>
@@ -522,7 +550,7 @@ public class DescribeDomainInfoResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The tree-structure DNS request lines.</p>
+         * <p>The tree-structured list of source lines for DNS resolution requests.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;default&quot;:{},&quot;unicom&quot;:{},&quot;telecom&quot;:{},&quot;mobile&quot;:{},&quot;edu&quot;:{},&quot;oversea&quot;:{},&quot;baidu&quot;:{},&quot;biying&quot;:{},&quot;google&quot;:{}}</p>
@@ -533,7 +561,7 @@ public class DescribeDomainInfoResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The DNS request lines.</p>
+         * RecordLines.
          */
         public Builder recordLines(RecordLines recordLines) {
             this.recordLines = recordLines;
@@ -541,7 +569,7 @@ public class DescribeDomainInfoResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the DNS request lines are regional lines.</p>
+         * <p>Indicates whether the line is a regional line.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -552,7 +580,7 @@ public class DescribeDomainInfoResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The description.</p>
+         * <p>The remark.</p>
          * 
          * <strong>example:</strong>
          * <p>remark</p>
@@ -563,7 +591,7 @@ public class DescribeDomainInfoResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID.</p>
+         * <p>The unique request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>536E9CAD-DB30-4647-AC87-AA5CC38C5382</p>
@@ -577,7 +605,7 @@ public class DescribeDomainInfoResponseBody extends TeaModel {
          * <p>The ID of the resource group.</p>
          * 
          * <strong>example:</strong>
-         * <p>rg-aek3dj3wvclgcxo</p>
+         * <p>rg-aek3dj3******</p>
          */
         public Builder resourceGroupId(String resourceGroupId) {
             this.resourceGroupId = resourceGroupId;
@@ -585,7 +613,7 @@ public class DescribeDomainInfoResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether secondary DNS is supported.</p>
+         * <p>Indicates whether secondary DNS is allowed.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -596,7 +624,7 @@ public class DescribeDomainInfoResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the queried domain name is a hosted subdomain name. Valid values:</p>
+         * <p>Indicates whether the queried domain name is a hosted subdomain. Valid values:</p>
          * <ul>
          * <li>true</li>
          * <li>false</li>
@@ -611,10 +639,15 @@ public class DescribeDomainInfoResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The version ID of Alibaba Cloud DNS.</p>
+         * <p>The edition ID of Alibaba Cloud DNS. Valid values:</p>
+         * <ul>
+         * <li>version_enterprise_advanced: Enterprise Ultimate Edition.</li>
+         * <li>version_personal: Personal Edition.</li>
+         * <li>mianfei: Free Edition.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
-         * <p>version1</p>
+         * <p>mianfei</p>
          */
         public Builder versionCode(String versionCode) {
             this.versionCode = versionCode;
@@ -622,7 +655,10 @@ public class DescribeDomainInfoResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The edition of Alibaba Cloud DNS.</p>
+         * <p>The edition name of Alibaba Cloud DNS.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Enterprise Ultimate Edition</p>
          */
         public Builder versionName(String versionName) {
             this.versionName = versionName;
@@ -822,10 +858,7 @@ public class DescribeDomainInfoResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The code of the parent line. This parameter is not returned if the line has no parent line.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>internal</p>
+             * FatherCode.
              */
             public Builder fatherCode(String fatherCode) {
                 this.fatherCode = fatherCode;
@@ -833,10 +866,7 @@ public class DescribeDomainInfoResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The code of the line.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>cn_region_xibei</p>
+             * LineCode.
              */
             public Builder lineCode(String lineCode) {
                 this.lineCode = lineCode;
@@ -844,7 +874,7 @@ public class DescribeDomainInfoResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the parent line.</p>
+             * LineDisplayName.
              */
             public Builder lineDisplayName(String lineDisplayName) {
                 this.lineDisplayName = lineDisplayName;
@@ -852,7 +882,7 @@ public class DescribeDomainInfoResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the line.</p>
+             * LineName.
              */
             public Builder lineName(String lineName) {
                 this.lineName = lineName;

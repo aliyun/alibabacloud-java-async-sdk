@@ -227,7 +227,10 @@ public class DescribePdnsThreatStatisticsRequest extends Request {
         } 
 
         /**
-         * Direction.
+         * <p>The sort order. Valid values: ASC for ascending order and DESC for descending order.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>DESC</p>
          */
         public Builder direction(String direction) {
             this.putQueryParameter("Direction", direction);
@@ -236,7 +239,10 @@ public class DescribePdnsThreatStatisticsRequest extends Request {
         }
 
         /**
-         * DomainName.
+         * <p>The primary domain name.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>example.com</p>
          */
         public Builder domainName(String domainName) {
             this.putQueryParameter("DomainName", domainName);
@@ -245,7 +251,10 @@ public class DescribePdnsThreatStatisticsRequest extends Request {
         }
 
         /**
-         * EndDate.
+         * <p>The end date of the query. Format: YYYY-MM-DD.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2024-07-01</p>
          */
         public Builder endDate(String endDate) {
             this.putQueryParameter("EndDate", endDate);
@@ -254,7 +263,10 @@ public class DescribePdnsThreatStatisticsRequest extends Request {
         }
 
         /**
-         * Lang.
+         * <p>Specifies the language of the request and response. Valid values: zh for Chinese and en for English. Default value: zh.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>zh</p>
          */
         public Builder lang(String lang) {
             this.putQueryParameter("Lang", lang);
@@ -263,7 +275,10 @@ public class DescribePdnsThreatStatisticsRequest extends Request {
         }
 
         /**
-         * OrderBy.
+         * <p>The field used to sort results. Valid values: totalCount, domainCount, latestThreatTime, and timestamp.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>totalCount</p>
          */
         public Builder orderBy(String orderBy) {
             this.putQueryParameter("OrderBy", orderBy);
@@ -272,7 +287,10 @@ public class DescribePdnsThreatStatisticsRequest extends Request {
         }
 
         /**
-         * PageNumber.
+         * <p>The page number. Pages start from 1.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
          */
         public Builder pageNumber(Long pageNumber) {
             this.putQueryParameter("PageNumber", pageNumber);
@@ -281,7 +299,10 @@ public class DescribePdnsThreatStatisticsRequest extends Request {
         }
 
         /**
-         * PageSize.
+         * <p>The number of entries to return per page in a paging query.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>20</p>
          */
         public Builder pageSize(Long pageSize) {
             this.putQueryParameter("PageSize", pageSize);
@@ -290,7 +311,10 @@ public class DescribePdnsThreatStatisticsRequest extends Request {
         }
 
         /**
-         * StartDate.
+         * <p>The start date of the query. Format: YYYY-MM-DD.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2024-06-14</p>
          */
         public Builder startDate(String startDate) {
             this.putQueryParameter("StartDate", startDate);
@@ -299,7 +323,10 @@ public class DescribePdnsThreatStatisticsRequest extends Request {
         }
 
         /**
-         * SubDomain.
+         * <p>The subdomain name.</p>
+         * 
+         * <strong>example:</strong>
+         * <p><a href="http://www.example.com">www.example.com</a></p>
          */
         public Builder subDomain(String subDomain) {
             this.putQueryParameter("SubDomain", subDomain);
@@ -308,7 +335,10 @@ public class DescribePdnsThreatStatisticsRequest extends Request {
         }
 
         /**
-         * ThreatLevel.
+         * <p>The threat level used to filter results.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>HIGH</p>
          */
         public Builder threatLevel(String threatLevel) {
             this.putQueryParameter("ThreatLevel", threatLevel);
@@ -317,7 +347,10 @@ public class DescribePdnsThreatStatisticsRequest extends Request {
         }
 
         /**
-         * ThreatSourceIp.
+         * <p>The source IP address of the threat request used to filter results.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>192.168.1.1</p>
          */
         public Builder threatSourceIp(String threatSourceIp) {
             this.putQueryParameter("ThreatSourceIp", threatSourceIp);
@@ -326,7 +359,10 @@ public class DescribePdnsThreatStatisticsRequest extends Request {
         }
 
         /**
-         * ThreatType.
+         * <p>The threat type used to filter results.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>MALWARE</p>
          */
         public Builder threatType(String threatType) {
             this.putQueryParameter("ThreatType", threatType);
@@ -335,7 +371,10 @@ public class DescribePdnsThreatStatisticsRequest extends Request {
         }
 
         /**
-         * Type.
+         * <p>The type of the threat statistics list. Valid values: DOMAIN, SUB_DOMAIN, THREAT_EVENT, THREAT_SOURCE, and THREAT_DETAIL.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>DOMAIN</p>
          */
         public Builder type(String type) {
             this.putQueryParameter("Type", type);

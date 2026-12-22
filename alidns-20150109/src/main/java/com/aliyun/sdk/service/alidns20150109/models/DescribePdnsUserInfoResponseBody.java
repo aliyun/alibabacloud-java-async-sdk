@@ -67,7 +67,7 @@ public class DescribePdnsUserInfoResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The ID of the request.</p>
+         * <p>The unique request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>FD552816-FCC8-4832-B4A2-2DA0C2BA1688</p>
@@ -78,7 +78,7 @@ public class DescribePdnsUserInfoResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The information about the user.</p>
+         * <p>The user information.</p>
          */
         public Builder userInfo(UserInfo userInfo) {
             this.userInfo = userInfo;
@@ -222,7 +222,7 @@ public class DescribePdnsUserInfoResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The enabled access security types.</p>
+             * <p>The enabled access security types. INSECURE indicates unencrypted access, and SECURE indicates encrypted access.</p>
              * 
              * <strong>example:</strong>
              * <p>SECURE</p>
@@ -233,7 +233,7 @@ public class DescribePdnsUserInfoResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The enabled public recursive DNS service.</p>
+             * <p>The enabled Public DNS services.</p>
              * 
              * <strong>example:</strong>
              * <p>HTTP,HTTPS</p>
@@ -244,10 +244,10 @@ public class DescribePdnsUserInfoResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The configuration ID of the users in public recursive DNS.</p>
+             * <p>The dedicated configuration ID for Public DNS.</p>
              * 
              * <strong>example:</strong>
-             * <p>10001</p>
+             * <p>1***1</p>
              */
             public Builder pdnsId(Long pdnsId) {
                 this.pdnsId = pdnsId;
@@ -255,10 +255,10 @@ public class DescribePdnsUserInfoResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The SecretKey configured for a UDP-based CIDR block.</p>
+             * <p>The SecretKey for configuring the IP address range for UDP access.</p>
              * 
              * <strong>example:</strong>
-             * <p>1c092d715b7a48de</p>
+             * <p>1c09*******</p>
              */
             public Builder secretKey(String secretKey) {
                 this.secretKey = secretKey;
@@ -266,7 +266,7 @@ public class DescribePdnsUserInfoResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the public recursive DNS service.</p>
+             * <p>The service type of Public DNS.</p>
              * 
              * <strong>example:</strong>
              * <p>normal</p>
@@ -277,7 +277,7 @@ public class DescribePdnsUserInfoResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The status of the public recursive DNS service.</p>
+             * <p>The service status of Public DNS.</p>
              * 
              * <strong>example:</strong>
              * <p>AVAILABLE</p>
@@ -288,7 +288,7 @@ public class DescribePdnsUserInfoResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The status of the traffic analysis switch for the user in public recursive DNS service.</p>
+             * <p>The status of the network traffic analysis switch for public recursion.</p>
              * 
              * <strong>example:</strong>
              * <p>CLOSED</p>
@@ -299,7 +299,10 @@ public class DescribePdnsUserInfoResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The disabled public recursive DNS service.</p>
+             * <p>The disabled Public DNS services.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>ALL</p>
              */
             public Builder stoppedService(String stoppedService) {
                 this.stoppedService = stoppedService;

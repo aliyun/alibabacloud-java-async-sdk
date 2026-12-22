@@ -106,7 +106,7 @@ public class DescribePdnsOperateLogsResponseBody extends TeaModel {
         } 
 
         /**
-         * Logs.
+         * <p>The list of operation logs for Public DNS.</p>
          */
         public Builder logs(java.util.List<Logs> logs) {
             this.logs = logs;
@@ -114,7 +114,10 @@ public class DescribePdnsOperateLogsResponseBody extends TeaModel {
         }
 
         /**
-         * PageNumber.
+         * <p>The page number of the returned result.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
          */
         public Builder pageNumber(Long pageNumber) {
             this.pageNumber = pageNumber;
@@ -122,7 +125,10 @@ public class DescribePdnsOperateLogsResponseBody extends TeaModel {
         }
 
         /**
-         * PageSize.
+         * <p>The number of entries returned on each page.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>10</p>
          */
         public Builder pageSize(Long pageSize) {
             this.pageSize = pageSize;
@@ -130,7 +136,10 @@ public class DescribePdnsOperateLogsResponseBody extends TeaModel {
         }
 
         /**
-         * RequestId.
+         * <p>The ID of the request.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>536E9CAD-DB30-4647-AC87-AA5CC38C5382</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -138,7 +147,10 @@ public class DescribePdnsOperateLogsResponseBody extends TeaModel {
         }
 
         /**
-         * TotalCount.
+         * <p>The total number of entries that match the query conditions.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>49</p>
          */
         public Builder totalCount(Long totalCount) {
             this.totalCount = totalCount;
@@ -230,7 +242,10 @@ public class DescribePdnsOperateLogsResponseBody extends TeaModel {
             } 
 
             /**
-             * Action.
+             * <p>The operation action. For example, ADD indicates creation.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>ADD</p>
              */
             public Builder action(String action) {
                 this.action = action;
@@ -238,7 +253,10 @@ public class DescribePdnsOperateLogsResponseBody extends TeaModel {
             }
 
             /**
-             * OperateTime.
+             * <p>The time when the operation occurred. The time is in UTC+8. Format: yyyy-MM-dd HH:mm:ss.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>2024-06-14 08:00:00</p>
              */
             public Builder operateTime(String operateTime) {
                 this.operateTime = operateTime;
@@ -246,7 +264,10 @@ public class DescribePdnsOperateLogsResponseBody extends TeaModel {
             }
 
             /**
-             * Type.
+             * <p>The type of the business resource involved in the operation.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>APP_KEY</p>
              */
             public Builder type(String type) {
                 this.type = type;
@@ -254,7 +275,10 @@ public class DescribePdnsOperateLogsResponseBody extends TeaModel {
             }
 
             /**
-             * content.
+             * <p>The content of the operation log.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Operation log content</p>
              */
             public Builder content(String content) {
                 this.content = content;

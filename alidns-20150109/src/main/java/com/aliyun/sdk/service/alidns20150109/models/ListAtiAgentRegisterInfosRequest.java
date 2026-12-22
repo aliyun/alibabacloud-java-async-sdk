@@ -187,7 +187,10 @@ public class ListAtiAgentRegisterInfosRequest extends Request {
         } 
 
         /**
-         * AgentDisplayName.
+         * <p>The display name of the agent.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>TestAgent</p>
          */
         public Builder agentDisplayName(String agentDisplayName) {
             this.putQueryParameter("AgentDisplayName", agentDisplayName);
@@ -196,7 +199,10 @@ public class ListAtiAgentRegisterInfosRequest extends Request {
         }
 
         /**
-         * AgentHost.
+         * <p>The host address of the agent.</p>
+         * 
+         * <strong>example:</strong>
+         * <p><a href="http://www.example.com">www.example.com</a></p>
          */
         public Builder agentHost(String agentHost) {
             this.putQueryParameter("AgentHost", agentHost);
@@ -205,7 +211,10 @@ public class ListAtiAgentRegisterInfosRequest extends Request {
         }
 
         /**
-         * AgentId.
+         * <p>The agent ID. The ID is assigned by China Internet Network Information Center (CNNIC) after real-name verification. The agent ID serves as the unique identifier that binds the agent to the real-name verified registrant.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>liuq@azt400</p>
          */
         public Builder agentId(String agentId) {
             this.putQueryParameter("AgentId", agentId);
@@ -214,7 +223,10 @@ public class ListAtiAgentRegisterInfosRequest extends Request {
         }
 
         /**
-         * AgentVersion.
+         * <p>The version of the agent.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1.0.0</p>
          */
         public Builder agentVersion(String agentVersion) {
             this.putQueryParameter("AgentVersion", agentVersion);
@@ -223,7 +235,10 @@ public class ListAtiAgentRegisterInfosRequest extends Request {
         }
 
         /**
-         * ClientToken.
+         * <p>The client token that is used to ensure the idempotence of the request. You can generate the value on your client, but you must ensure that it is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>eyJhbGciOiJIUzI1NiIsInR5cC.....</p>
          */
         public Builder clientToken(String clientToken) {
             this.putQueryParameter("ClientToken", clientToken);
@@ -232,7 +247,10 @@ public class ListAtiAgentRegisterInfosRequest extends Request {
         }
 
         /**
-         * MaxResults.
+         * <p>The maximum number of entries to return for the current request.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>100</p>
          */
         public Builder maxResults(Integer maxResults) {
             this.putQueryParameter("MaxResults", maxResults);
@@ -241,7 +259,10 @@ public class ListAtiAgentRegisterInfosRequest extends Request {
         }
 
         /**
-         * NextToken.
+         * <p>The token that is used to start the next query.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>4698691</p>
          */
         public Builder nextToken(String nextToken) {
             this.putQueryParameter("NextToken", nextToken);
@@ -250,6 +271,7 @@ public class ListAtiAgentRegisterInfosRequest extends Request {
         }
 
         /**
+         * <p>The number of the page to return. Pages start from page 1. Default value: 1.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -262,6 +284,7 @@ public class ListAtiAgentRegisterInfosRequest extends Request {
         }
 
         /**
+         * <p>The paging size of the paged query.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -274,7 +297,10 @@ public class ListAtiAgentRegisterInfosRequest extends Request {
         }
 
         /**
-         * Status.
+         * <p>The status of the agent.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Active</p>
          */
         public Builder status(String status) {
             this.putQueryParameter("Status", status);

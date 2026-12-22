@@ -67,7 +67,7 @@ public class DescribeDnsGtmAddrAttributeInfoResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The address in the address pool.</p>
+         * Addr.
          */
         public Builder addr(Addr addr) {
             this.addr = addr;
@@ -75,7 +75,7 @@ public class DescribeDnsGtmAddrAttributeInfoResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID.</p>
+         * <p>The unique ID of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>6856BCF6-11D6-4D7E-AC53-FD579933522B</p>
@@ -183,10 +183,7 @@ public class DescribeDnsGtmAddrAttributeInfoResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The parent line code of the source region.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>telecom</p>
+             * FatherCode.
              */
             public Builder fatherCode(String fatherCode) {
                 this.fatherCode = fatherCode;
@@ -194,10 +191,7 @@ public class DescribeDnsGtmAddrAttributeInfoResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The code of the source region group.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>DEFAULT</p>
+             * GroupCode.
              */
             public Builder groupCode(String groupCode) {
                 this.groupCode = groupCode;
@@ -205,10 +199,7 @@ public class DescribeDnsGtmAddrAttributeInfoResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the source region group.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>Global</p>
+             * GroupName.
              */
             public Builder groupName(String groupName) {
                 this.groupName = groupName;
@@ -216,10 +207,7 @@ public class DescribeDnsGtmAddrAttributeInfoResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The line code of the source region.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>default</p>
+             * LineCode.
              */
             public Builder lineCode(String lineCode) {
                 this.lineCode = lineCode;
@@ -227,10 +215,7 @@ public class DescribeDnsGtmAddrAttributeInfoResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The line name of the source region.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>Global</p>
+             * LineName.
              */
             public Builder lineName(String lineName) {
                 this.lineName = lineName;
@@ -297,10 +282,7 @@ public class DescribeDnsGtmAddrAttributeInfoResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The address in the address pool.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>1.1.1.1</p>
+             * Addr.
              */
             public Builder addr(String addr) {
                 this.addr = addr;
@@ -308,7 +290,7 @@ public class DescribeDnsGtmAddrAttributeInfoResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The information about the source region of the address.</p>
+             * AttributeInfo.
              */
             public Builder attributeInfo(AttributeInfo attributeInfo) {
                 this.attributeInfo = attributeInfo;
@@ -362,10 +344,7 @@ public class DescribeDnsGtmAddrAttributeInfoResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The address in the address pool.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>1.1.1.1</p>
+             * Addr.
              */
             public Builder addr(java.util.List<AddrAddr> addr) {
                 this.addr = addr;

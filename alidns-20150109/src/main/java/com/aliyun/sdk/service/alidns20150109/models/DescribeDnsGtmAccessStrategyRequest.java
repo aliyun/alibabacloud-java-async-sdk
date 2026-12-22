@@ -74,7 +74,7 @@ public class DescribeDnsGtmAccessStrategyRequest extends Request {
         } 
 
         /**
-         * <p>The language to return some response parameters. Default value: en. Valid values: en, zh, and ja.</p>
+         * <p>The language of specific response parameters. Default value: en. Valid values: en, zh, and ja.</p>
          * 
          * <strong>example:</strong>
          * <p>en</p>
@@ -86,11 +86,11 @@ public class DescribeDnsGtmAccessStrategyRequest extends Request {
         }
 
         /**
-         * <p>The ID of the access policy.</p>
+         * <p>The ID of the access policy. You can call the <a href="https://help.aliyun.com/document_detail/2357191.html">DescribeDnsGtmAccessStrategies</a> operation to obtain the ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>strategyId1</p>
+         * <p>hr****</p>
          */
         public Builder strategyId(String strategyId) {
             this.putQueryParameter("StrategyId", strategyId);

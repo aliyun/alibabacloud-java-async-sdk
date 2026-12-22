@@ -177,7 +177,8 @@ public class AddDomainRecordRequest extends Request {
         } 
 
         /**
-         * <p>The domain name. You can call the <a href="https://www.alibabacloud.com/help/zh/dns/api-alidns-2015-01-09-describedomains?spm=a2c63.p38356.help-menu-search-29697.d_0">DescribeDomains</a> operation to obtain the domain name.</p>
+         * <p>The domain name. &lt;props=&quot;china&quot;&gt;You can call the <a href="https://www.alibabacloud.com/help/en/dns/api-alidns-2015-01-09-describedomains">DescribeDomains</a> operation to query domain names.
+         * &lt;props=&quot;intl&quot;&gt;You can call the <a href="https://www.alibabacloud.com/help/zh/dns/api-alidns-2015-01-09-describedomains?spm=a2c63.p38356.help-menu-search-29697.d_0">DescribeDomains</a> operation to query domain names.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -190,10 +191,11 @@ public class AddDomainRecordRequest extends Request {
         }
 
         /**
-         * <p>The language of the content within the request and response. Valid values:</p>
+         * <p>Specifies the language of the request and response. Valid values:</p>
          * <ul>
-         * <li><strong>zh</strong>: Chinese</li>
-         * <li><strong>en</strong>: English Default: <strong>zh</strong></li>
+         * <li><strong>zh</strong>: Chinese.</li>
+         * <li><strong>en</strong>: English.
+         * Default value: <strong>zh</strong>.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -206,8 +208,9 @@ public class AddDomainRecordRequest extends Request {
         }
 
         /**
-         * <p>The resolution line. Default value: <strong>default</strong>. For more information, see</p>
-         * <p><a href="https://www.alibabacloud.com/help/zh/doc-detail/29807.htm">DNS resolution lines</a>.</p>
+         * <p>The DNS line. Default value: <strong>default</strong>. For more information, see:</p>
+         * <p>&lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/document_detail/29807.html">DNS lines</a></p>
+         * <p>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/zh/doc-detail/29807.htm">DNS lines</a></p>
          * 
          * <strong>example:</strong>
          * <p>default</p>
@@ -219,8 +222,8 @@ public class AddDomainRecordRequest extends Request {
         }
 
         /**
-         * <p>The priority of the mail exchanger (MX) record. Valid values: <code>1 to 50</code>.</p>
-         * <p>This parameter is required if the type of the DNS record is MX. A smaller value indicates a higher priority.</p>
+         * <p>The priority of the MX record. Valid values: <code>[1,50]</code>.</p>
+         * <p>This parameter is required when the record type is MX. A lower value indicates a higher priority.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -232,8 +235,8 @@ public class AddDomainRecordRequest extends Request {
         }
 
         /**
-         * <p>The hostname.</p>
-         * <p>For example, to resolve @.example.com, you must set this parameter to an at sign (@). You cannot leave this parameter empty.</p>
+         * <p>The host record.</p>
+         * <p>To resolve example.com, set the host record to &quot;@&quot; instead of leaving it empty.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -246,8 +249,9 @@ public class AddDomainRecordRequest extends Request {
         }
 
         /**
-         * <p>The time to live (TTL) period of the Alibaba Cloud DNS (DNS) record. Default value: 600. Unit: seconds. For more information, see</p>
-         * <p><a href="https://www.alibabacloud.com/help/zh/doc-detail/29806.htm">TTL definition</a>.</p>
+         * <p>The effective period of the parse. Default value: 600 seconds (10 minutes). For more information, see:</p>
+         * <p>&lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/document_detail/29806.html">TTL definition</a></p>
+         * <p>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/zh/doc-detail/29806.htm">TTL definition</a></p>
          * 
          * <strong>example:</strong>
          * <p>600</p>
@@ -259,8 +263,9 @@ public class AddDomainRecordRequest extends Request {
         }
 
         /**
-         * <p>The type of the DNS record. For more information, see</p>
-         * <p><a href="https://www.alibabacloud.com/help/zh/doc-detail/29805.htm">DNS record types</a>.</p>
+         * <p>The DNS record type. For more information, see:</p>
+         * <p>&lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/document_detail/29805.html">DNS record types</a></p>
+         * <p>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/zh/doc-detail/29805.htm">DNS record types</a></p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -273,10 +278,10 @@ public class AddDomainRecordRequest extends Request {
         }
 
         /**
-         * <p>The IP address of the client.</p>
+         * <p>The client IP address.</p>
          * 
          * <strong>example:</strong>
-         * <p>192.0.2.0</p>
+         * <p>192.0.2.1</p>
          */
         public Builder userClientIp(String userClientIp) {
             this.putQueryParameter("UserClientIp", userClientIp);
@@ -285,11 +290,11 @@ public class AddDomainRecordRequest extends Request {
         }
 
         /**
-         * <p>The value of the DNS record.</p>
+         * <p>The record value.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>192.0.2.254</p>
+         * <p>192.168.0.1</p>
          */
         public Builder value(String value) {
             this.putQueryParameter("Value", value);

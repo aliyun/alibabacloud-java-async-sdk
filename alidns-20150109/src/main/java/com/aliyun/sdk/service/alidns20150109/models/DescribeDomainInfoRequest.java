@@ -88,11 +88,11 @@ public class DescribeDomainInfoRequest extends Request {
         } 
 
         /**
-         * <p>The domain name.</p>
+         * <p>The domain name. You can call <a href="https://help.aliyun.com/document_detail/2357286.html">DescribeDomains</a> to obtain the domain name.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>dns-example.com</p>
+         * <p>example.com</p>
          */
         public Builder domainName(String domainName) {
             this.putQueryParameter("DomainName", domainName);
@@ -101,7 +101,12 @@ public class DescribeDomainInfoRequest extends Request {
         }
 
         /**
-         * <p>The language type.</p>
+         * <p>The language of the response. Valid values:</p>
+         * <ul>
+         * <li>zh: Chinese.</li>
+         * <li>en: English.</li>
+         * </ul>
+         * <p>Default value: en.</p>
          * 
          * <strong>example:</strong>
          * <p>en</p>
@@ -113,8 +118,13 @@ public class DescribeDomainInfoRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether detailed attributes are required. Default value: <strong>false</strong>, which indicates that detailed attributes are not returned.</p>
-         * <p>If you set this parameter to <strong>true</strong>, the values of the following parameters are returned: LineType, MinTtl, RecordLineTreeJson, RecordLines, LineCode, LineDisplayName, LineName, RegionLines, and SlaveDns.</p>
+         * <p>Specifies whether to return detailed attributes of the domain name. Valid values:</p>
+         * <ul>
+         * <li>true: Returns detailed attributes.</li>
+         * <li>false: Does not return detailed attributes.</li>
+         * </ul>
+         * <p>Default value: false. Detailed attributes are not returned.</p>
+         * <p>If the value is set to <strong>true</strong>, the following data is returned: lineType, minTtl, recordLineTreeJson, recordLines, lineCode, lineDisplayName, lineName, regionLines, and slaveDns.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>

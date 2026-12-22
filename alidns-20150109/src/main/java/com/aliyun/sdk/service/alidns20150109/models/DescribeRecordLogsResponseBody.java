@@ -106,7 +106,7 @@ public class DescribeRecordLogsResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The page number.</p>
+         * <p>The current page number.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -117,7 +117,7 @@ public class DescribeRecordLogsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The number of entries per page.</p>
+         * <p>The number of log entries returned in the current query.</p>
          * 
          * <strong>example:</strong>
          * <p>2</p>
@@ -128,7 +128,7 @@ public class DescribeRecordLogsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The operation logs.</p>
+         * RecordLogs.
          */
         public Builder recordLogs(RecordLogs recordLogs) {
             this.recordLogs = recordLogs;
@@ -147,7 +147,7 @@ public class DescribeRecordLogsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of entries returned.</p>
+         * <p>The total number of log entries.</p>
          * 
          * <strong>example:</strong>
          * <p>2</p>
@@ -255,7 +255,7 @@ public class DescribeRecordLogsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The operation that you performed.</p>
+             * Action.
              */
             public Builder action(String action) {
                 this.action = action;
@@ -263,10 +263,7 @@ public class DescribeRecordLogsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when you performed the operation.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>2015-12-12T09:23Z</p>
+             * ActionTime.
              */
             public Builder actionTime(String actionTime) {
                 this.actionTime = actionTime;
@@ -274,10 +271,7 @@ public class DescribeRecordLogsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when you performed the operation. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>134514540000</p>
+             * ActionTimestamp.
              */
             public Builder actionTimestamp(Long actionTimestamp) {
                 this.actionTimestamp = actionTimestamp;
@@ -285,10 +279,7 @@ public class DescribeRecordLogsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The IP address of the operator.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>182.92.253.XX</p>
+             * ClientIp.
              */
             public Builder clientIp(String clientIp) {
                 this.clientIp = clientIp;
@@ -296,7 +287,7 @@ public class DescribeRecordLogsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The operation message.</p>
+             * Message.
              */
             public Builder message(String message) {
                 this.message = message;

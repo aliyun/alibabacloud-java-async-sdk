@@ -145,10 +145,12 @@ public class ListCloudGtmInstancesRequest extends Request {
         } 
 
         /**
-         * <p>Return language value. Options:</p>
+         * <p>The language of the response. Valid values:</p>
          * <ul>
-         * <li>zh-CN: Chinese.</li>
-         * <li>en-US: English.</li>
+         * <li><p>zh-CN: Chinese</p>
+         * </li>
+         * <li><p>en-US: English</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -161,7 +163,10 @@ public class ListCloudGtmInstancesRequest extends Request {
         }
 
         /**
-         * ChargeType.
+         * <p>The billing method of the instance.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>postpay/prepay</p>
          */
         public Builder chargeType(String chargeType) {
             this.putQueryParameter("ChargeType", chargeType);
@@ -170,10 +175,10 @@ public class ListCloudGtmInstancesRequest extends Request {
         }
 
         /**
-         * <p>The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.</p>
+         * <p>The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must make sure that the value is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.</p>
          * 
          * <strong>example:</strong>
-         * <p>1ae05db4-10e7-11ef-b126-00163e24**22</p>
+         * <p>1ae05db4-10e7-11ef-b126-00163e24****</p>
          */
         public Builder clientToken(String clientToken) {
             this.putQueryParameter("ClientToken", clientToken);
@@ -182,10 +187,10 @@ public class ListCloudGtmInstancesRequest extends Request {
         }
 
         /**
-         * <p>The ID of the GTM instance.</p>
+         * <p>The GTM instance ID.</p>
          * 
          * <strong>example:</strong>
-         * <p>gtm-cn-jmp3qnw**03</p>
+         * <p>gtm-cn-jmp3qnw****</p>
          */
         public Builder instanceId(String instanceId) {
             this.putQueryParameter("InstanceId", instanceId);
@@ -194,7 +199,7 @@ public class ListCloudGtmInstancesRequest extends Request {
         }
 
         /**
-         * <p>Instance name, used to distinguish the business purpose of the instance.</p>
+         * <p>The name of the instance, which helps identify the business purpose of the instance.</p>
          * 
          * <strong>example:</strong>
          * <p>test</p>
@@ -206,7 +211,7 @@ public class ListCloudGtmInstancesRequest extends Request {
         }
 
         /**
-         * <p>Current page number, starting from <strong>1</strong>, default is <strong>1</strong>.</p>
+         * <p>The page number. Starting value: <strong>1</strong>. Default value: <strong>1</strong>.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -219,7 +224,7 @@ public class ListCloudGtmInstancesRequest extends Request {
         }
 
         /**
-         * <p>The number of rows per page when paginating queries, with a maximum value of <strong>100</strong>, and a default of <strong>20</strong>.</p>
+         * <p>The paging Settings for a paged query specify the number of entries per page. Maximum value: <strong>100</strong>. Default value: <strong>20</strong>.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

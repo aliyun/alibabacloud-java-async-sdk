@@ -106,7 +106,7 @@ public class UpdateRspDomainServerProhibitStatusForGatewayResponseBody extends T
         } 
 
         /**
-         * AccessDeniedDetail.
+         * <p>The details about the access denial. This field is returned only when Resource Access Management (RAM) authentication fails.</p>
          */
         public Builder accessDeniedDetail(AccessDeniedDetail accessDeniedDetail) {
             this.accessDeniedDetail = accessDeniedDetail;
@@ -114,7 +114,7 @@ public class UpdateRspDomainServerProhibitStatusForGatewayResponseBody extends T
         }
 
         /**
-         * Data.
+         * <p>The returned data.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -122,7 +122,10 @@ public class UpdateRspDomainServerProhibitStatusForGatewayResponseBody extends T
         }
 
         /**
-         * RecoverableError.
+         * <p>Indicates whether the request can be retried if it fails. true: The request can be retried. false: The request cannot be retried.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder recoverableError(Boolean recoverableError) {
             this.recoverableError = recoverableError;
@@ -130,7 +133,10 @@ public class UpdateRspDomainServerProhibitStatusForGatewayResponseBody extends T
         }
 
         /**
-         * RequestId.
+         * <p>The unique ID of the request.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>0629502C-6224-5DC9-A8ED-2ED73A2E3931</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -138,7 +144,10 @@ public class UpdateRspDomainServerProhibitStatusForGatewayResponseBody extends T
         }
 
         /**
-         * Success.
+         * <p>Indicates whether the request was successful. true: The request was successful. false: The request failed.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder success(Boolean success) {
             this.success = success;
@@ -269,7 +278,10 @@ public class UpdateRspDomainServerProhibitStatusForGatewayResponseBody extends T
             } 
 
             /**
-             * AuthAction.
+             * <p>The unauthorized operation that was attempted.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>UpdateRspDomainServerProhibitStatusForGateway</p>
              */
             public Builder authAction(String authAction) {
                 this.authAction = authAction;
@@ -277,7 +289,10 @@ public class UpdateRspDomainServerProhibitStatusForGatewayResponseBody extends T
             }
 
             /**
-             * AuthPrincipalDisplayName.
+             * <p>The display name of the authorized entity.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>2015555733387XXXX</p>
              */
             public Builder authPrincipalDisplayName(String authPrincipalDisplayName) {
                 this.authPrincipalDisplayName = authPrincipalDisplayName;
@@ -285,7 +300,10 @@ public class UpdateRspDomainServerProhibitStatusForGatewayResponseBody extends T
             }
 
             /**
-             * AuthPrincipalOwnerId.
+             * <p>The ID of the owner of the authorized entity.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>10469733312XXX</p>
              */
             public Builder authPrincipalOwnerId(String authPrincipalOwnerId) {
                 this.authPrincipalOwnerId = authPrincipalOwnerId;
@@ -293,7 +311,10 @@ public class UpdateRspDomainServerProhibitStatusForGatewayResponseBody extends T
             }
 
             /**
-             * AuthPrincipalType.
+             * <p>The identity type.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>SubUser</p>
              */
             public Builder authPrincipalType(String authPrincipalType) {
                 this.authPrincipalType = authPrincipalType;
@@ -301,7 +322,10 @@ public class UpdateRspDomainServerProhibitStatusForGatewayResponseBody extends T
             }
 
             /**
-             * EncodedDiagnosticMessage.
+             * <p>The encrypted complete diagnostic information.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>AQFohtp4aIbaeEXXXXQxNjFDLUIzMzgtNTXXXX05NkFCLUI2RkY5XXXXzAzQQ==</p>
              */
             public Builder encodedDiagnosticMessage(String encodedDiagnosticMessage) {
                 this.encodedDiagnosticMessage = encodedDiagnosticMessage;
@@ -309,7 +333,16 @@ public class UpdateRspDomainServerProhibitStatusForGatewayResponseBody extends T
             }
 
             /**
-             * NoPermissionType.
+             * <p>The reason why authentication failed. Valid values:</p>
+             * <ul>
+             * <li><p>ExplicitDeny: The access is explicitly denied.</p>
+             * </li>
+             * <li><p>ImplicitDeny: The access is implicitly denied.</p>
+             * </li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>ImplicitDeny</p>
              */
             public Builder noPermissionType(String noPermissionType) {
                 this.noPermissionType = noPermissionType;
@@ -317,7 +350,10 @@ public class UpdateRspDomainServerProhibitStatusForGatewayResponseBody extends T
             }
 
             /**
-             * PolicyType.
+             * <p>The policy type.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>DlpSend</p>
              */
             public Builder policyType(String policyType) {
                 this.policyType = policyType;
@@ -397,7 +433,10 @@ public class UpdateRspDomainServerProhibitStatusForGatewayResponseBody extends T
             } 
 
             /**
-             * DomainName.
+             * <p>The domain name.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>uptp.test.abchina.com.cn</p>
              */
             public Builder domainName(String domainName) {
                 this.domainName = domainName;
@@ -405,7 +444,10 @@ public class UpdateRspDomainServerProhibitStatusForGatewayResponseBody extends T
             }
 
             /**
-             * Status.
+             * <p>The current status of the domain name.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>serverUpdateProhibited</p>
              */
             public Builder status(String status) {
                 this.status = status;
@@ -413,7 +455,10 @@ public class UpdateRspDomainServerProhibitStatusForGatewayResponseBody extends T
             }
 
             /**
-             * StatusMsg.
+             * <p>The message for the domain name status.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>实名认证未通过，增加serverUpdateProhibited状态</p>
              */
             public Builder statusMsg(String statusMsg) {
                 this.statusMsg = statusMsg;
@@ -480,7 +525,10 @@ public class UpdateRspDomainServerProhibitStatusForGatewayResponseBody extends T
             } 
 
             /**
-             * DomainName.
+             * <p>The domain name.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>example.com</p>
              */
             public Builder domainName(String domainName) {
                 this.domainName = domainName;
@@ -488,7 +536,7 @@ public class UpdateRspDomainServerProhibitStatusForGatewayResponseBody extends T
             }
 
             /**
-             * StatusList.
+             * <p>The status information of the task.</p>
              */
             public Builder statusList(java.util.List<StatusList> statusList) {
                 this.statusList = statusList;

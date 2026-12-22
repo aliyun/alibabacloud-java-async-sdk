@@ -106,7 +106,7 @@ public class AddRspDomainServerHoldStatusForGatewayOteResponseBody extends TeaMo
         } 
 
         /**
-         * AccessDeniedDetail.
+         * <p>The details of the access denial. This field is returned only when RAM authentication fails.</p>
          */
         public Builder accessDeniedDetail(AccessDeniedDetail accessDeniedDetail) {
             this.accessDeniedDetail = accessDeniedDetail;
@@ -114,7 +114,7 @@ public class AddRspDomainServerHoldStatusForGatewayOteResponseBody extends TeaMo
         }
 
         /**
-         * Data.
+         * <p>The list of returned data.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -122,7 +122,14 @@ public class AddRspDomainServerHoldStatusForGatewayOteResponseBody extends TeaMo
         }
 
         /**
-         * RecoverableError.
+         * <p>Indicates whether the request can be retried if it fails. Valid values:</p>
+         * <ul>
+         * <li>true: The request can be retried.</li>
+         * <li>false: The request cannot be retried.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder recoverableError(Boolean recoverableError) {
             this.recoverableError = recoverableError;
@@ -130,7 +137,10 @@ public class AddRspDomainServerHoldStatusForGatewayOteResponseBody extends TeaMo
         }
 
         /**
-         * RequestId.
+         * <p>The unique ID of the request.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>0629502C-6224-5DC9-A8ED-2ED73A2E3931</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -138,7 +148,14 @@ public class AddRspDomainServerHoldStatusForGatewayOteResponseBody extends TeaMo
         }
 
         /**
-         * Success.
+         * <p>Indicates whether the request is successful. Valid values:</p>
+         * <ul>
+         * <li>true: Successful.</li>
+         * <li>false: Failed.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder success(Boolean success) {
             this.success = success;
@@ -269,7 +286,10 @@ public class AddRspDomainServerHoldStatusForGatewayOteResponseBody extends TeaMo
             } 
 
             /**
-             * AuthAction.
+             * <p>The unauthorized action that was attempted.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>AddRspDomainServerHoldStatusForGatewayOte</p>
              */
             public Builder authAction(String authAction) {
                 this.authAction = authAction;
@@ -277,7 +297,10 @@ public class AddRspDomainServerHoldStatusForGatewayOteResponseBody extends TeaMo
             }
 
             /**
-             * AuthPrincipalDisplayName.
+             * <p>The display name of the principal.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>2015555733387XXXX</p>
              */
             public Builder authPrincipalDisplayName(String authPrincipalDisplayName) {
                 this.authPrincipalDisplayName = authPrincipalDisplayName;
@@ -285,7 +308,10 @@ public class AddRspDomainServerHoldStatusForGatewayOteResponseBody extends TeaMo
             }
 
             /**
-             * AuthPrincipalOwnerId.
+             * <p>The owner ID of the principal.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>10469733312XXX</p>
              */
             public Builder authPrincipalOwnerId(String authPrincipalOwnerId) {
                 this.authPrincipalOwnerId = authPrincipalOwnerId;
@@ -293,7 +319,10 @@ public class AddRspDomainServerHoldStatusForGatewayOteResponseBody extends TeaMo
             }
 
             /**
-             * AuthPrincipalType.
+             * <p>The identity type.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>SubUser</p>
              */
             public Builder authPrincipalType(String authPrincipalType) {
                 this.authPrincipalType = authPrincipalType;
@@ -301,7 +330,10 @@ public class AddRspDomainServerHoldStatusForGatewayOteResponseBody extends TeaMo
             }
 
             /**
-             * EncodedDiagnosticMessage.
+             * <p>The encoded full diagnostic message.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>AQFohtp4aIbaeEXXXXQxNjFDLUIzMzgtNTXXXX05NkFCLUI2RkY5XXXXzAzQQ==</p>
              */
             public Builder encodedDiagnosticMessage(String encodedDiagnosticMessage) {
                 this.encodedDiagnosticMessage = encodedDiagnosticMessage;
@@ -309,7 +341,14 @@ public class AddRspDomainServerHoldStatusForGatewayOteResponseBody extends TeaMo
             }
 
             /**
-             * NoPermissionType.
+             * <p>The cause of the authentication failure. Valid values:</p>
+             * <ul>
+             * <li>ExplicitDeny: Explicitly denied.</li>
+             * <li>ImplicitDeny: Implicitly denied.</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>ImplicitDeny</p>
              */
             public Builder noPermissionType(String noPermissionType) {
                 this.noPermissionType = noPermissionType;
@@ -317,7 +356,10 @@ public class AddRspDomainServerHoldStatusForGatewayOteResponseBody extends TeaMo
             }
 
             /**
-             * PolicyType.
+             * <p>The policy type.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>DlpSend</p>
              */
             public Builder policyType(String policyType) {
                 this.policyType = policyType;
@@ -371,7 +413,10 @@ public class AddRspDomainServerHoldStatusForGatewayOteResponseBody extends TeaMo
             } 
 
             /**
-             * DomainName.
+             * <p>The domain name.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>example.com</p>
              */
             public Builder domainName(String domainName) {
                 this.domainName = domainName;

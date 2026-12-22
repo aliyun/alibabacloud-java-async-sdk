@@ -116,10 +116,12 @@ public class ListTagResourcesRequest extends Request {
         } 
 
         /**
-         * <p>The language of the content within the request and response. Default value: <strong>zh</strong>. Valid values:</p>
+         * <p>The language of the request and response. Default value: <strong>zh</strong>. Valid values:</p>
          * <ul>
-         * <li><strong>zh</strong>: Chinese</li>
-         * <li><strong>en</strong>: English</li>
+         * <li><p><strong>zh</strong>: Chinese</p>
+         * </li>
+         * <li><p><strong>en</strong>: English</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -132,7 +134,7 @@ public class ListTagResourcesRequest extends Request {
         }
 
         /**
-         * <p>The pagination token. It can be used in the next request to retrieve a new page of results.</p>
+         * <p>The token used to start the next query.</p>
          * 
          * <strong>example:</strong>
          * <p>4698691</p>
@@ -144,7 +146,7 @@ public class ListTagResourcesRequest extends Request {
         }
 
         /**
-         * <p>The ID of the resource.</p>
+         * <p>The resource ID.</p>
          */
         public Builder resourceId(java.util.List<String> resourceId) {
             this.putQueryParameter("ResourceId", resourceId);
@@ -153,7 +155,7 @@ public class ListTagResourcesRequest extends Request {
         }
 
         /**
-         * <p>The type of the resource. Valid values:</p>
+         * <p>The resource type. Valid value:</p>
          * <ul>
          * <li><strong>DOMAIN</strong>: domain name</li>
          * </ul>
@@ -169,7 +171,7 @@ public class ListTagResourcesRequest extends Request {
         }
 
         /**
-         * <p>The tags.</p>
+         * <p>An array of tag key-value pairs.</p>
          */
         public Builder tag(java.util.List<Tag> tag) {
             this.putQueryParameter("Tag", tag);
@@ -248,7 +250,7 @@ public class ListTagResourcesRequest extends Request {
             }
 
             /**
-             * <p>The key value.</p>
+             * <p>The tag value.</p>
              * 
              * <strong>example:</strong>
              * <p>abcd</p>

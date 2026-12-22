@@ -158,10 +158,10 @@ public class DescribeDnsProductInstancesRequest extends Request {
         } 
 
         /**
-         * <p>The order in which you want to sort returned entries. Valid values:</p>
+         * <p>The sorting order. Valid values:</p>
          * <ul>
-         * <li>DESC: Returned entries are sorted in descending order. If this parameter is left empty, returned entries are sorted in descending order by default.</li>
-         * <li>ASC: Returned entries are sorted in ascending order.</li>
+         * <li>DESC: descending order. If this parameter is left empty, the instances are sorted in descending order by default. </li>
+         * <li>ASC: ascending order.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -174,10 +174,12 @@ public class DescribeDnsProductInstancesRequest extends Request {
         }
 
         /**
-         * <p>The type of the domain name. Valid values:</p>
+         * <p>The domain name type. This parameter is not case-sensitive. Valid values:</p>
          * <ul>
-         * <li>PUBLIC (default): hosted public domain name</li>
-         * <li>CACHE: cached public domain name</li>
+         * <li><p>PUBLIC: authoritative hosted domain name. Default value.</p>
+         * </li>
+         * <li><p>CACHE: authoritative proxy domain name.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -192,10 +194,10 @@ public class DescribeDnsProductInstancesRequest extends Request {
         /**
          * <p>The language of the response. Valid values:</p>
          * <ul>
-         * <li>zh: Chinese</li>
-         * <li>en: English</li>
+         * <li>zh: Chinese.</li>
+         * <li>en: English.</li>
          * </ul>
-         * <p>Default value: en</p>
+         * <p>Default value: en.</p>
          * 
          * <strong>example:</strong>
          * <p>en</p>
@@ -207,10 +209,10 @@ public class DescribeDnsProductInstancesRequest extends Request {
         }
 
         /**
-         * <p>The method that is used to sort returned entries. Valid values:</p>
+         * <p>The sorting parameter. Valid values:</p>
          * <ul>
-         * <li>createDate: sorts returned entries by creation time. If this parameter is left empty, returned entries are sorted by creation time by default.</li>
-         * <li>expireDate: sorts returned entries by expiration time.</li>
+         * <li>createDate: sorts by creation time. If this parameter is left empty, the instances are sorted by creation time by default.</li>
+         * <li>expireDate: sorts by expiration time.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -223,7 +225,7 @@ public class DescribeDnsProductInstancesRequest extends Request {
         }
 
         /**
-         * <p>The number of the page to return. Pages start from page <strong>1</strong>. Default value: <strong>1</strong>.</p>
+         * <p>The page number. Pages start from <strong>1</strong>. Default value: <strong>1</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -235,7 +237,7 @@ public class DescribeDnsProductInstancesRequest extends Request {
         }
 
         /**
-         * <p>The number of entries to return on each page. Maximum value: <strong>100</strong>. Default value: <strong>20</strong>.</p>
+         * <p>The paging Settings for the number of entries to return on each page in a paged query. Maximum value: <strong>100</strong>. Default value: <strong>20</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -259,7 +261,7 @@ public class DescribeDnsProductInstancesRequest extends Request {
         }
 
         /**
-         * <p>The version code of the Alibaba Cloud DNS instance.</p>
+         * <p>The code of the Alibaba Cloud DNS product.</p>
          * 
          * <strong>example:</strong>
          * <p>version1</p>

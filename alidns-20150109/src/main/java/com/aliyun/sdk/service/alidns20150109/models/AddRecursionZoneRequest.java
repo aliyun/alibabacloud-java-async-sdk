@@ -87,7 +87,10 @@ public class AddRecursionZoneRequest extends Request {
         } 
 
         /**
-         * ClientToken.
+         * <p>A client token that ensures the idempotence of the request. You can specify a custom value. Make sure that the value is unique among different requests. The value can contain up to 64 ASCII characters.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1ae05db4-10e7-11ef-b126-00163e24**22</p>
          */
         public Builder clientToken(String clientToken) {
             this.putQueryParameter("ClientToken", clientToken);
@@ -96,7 +99,11 @@ public class AddRecursionZoneRequest extends Request {
         }
 
         /**
-         * ProxyPattern.
+         * <p>Specifies whether to enable recursive proxy for subdomains. Valid values:</p>
+         * <p>zone: Disables recursive proxy. An NXDOMAIN response is returned for non-existent subdomains. record: Enables recursive proxy. For non-existent subdomains, the system queries the forwarding and recursion modules in sequence and returns the final result.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>record</p>
          */
         public Builder proxyPattern(String proxyPattern) {
             this.putQueryParameter("ProxyPattern", proxyPattern);
@@ -105,7 +112,10 @@ public class AddRecursionZoneRequest extends Request {
         }
 
         /**
-         * ZoneName.
+         * <p>The name of the zone.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>example.com</p>
          */
         public Builder zoneName(String zoneName) {
             this.putQueryParameter("ZoneName", zoneName);

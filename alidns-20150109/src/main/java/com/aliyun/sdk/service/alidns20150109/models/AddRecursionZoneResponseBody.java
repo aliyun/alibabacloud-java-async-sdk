@@ -80,7 +80,10 @@ public class AddRecursionZoneResponseBody extends TeaModel {
         } 
 
         /**
-         * RequestId.
+         * <p>The unique request ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>51899B6F-04A5-5B96-977D-340673091ACA</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -88,7 +91,16 @@ public class AddRecursionZoneResponseBody extends TeaModel {
         }
 
         /**
-         * Success.
+         * <p>Indicates whether the operation was successful. Valid values:</p>
+         * <ul>
+         * <li><p>true: The operation was successful.</p>
+         * </li>
+         * <li><p>false: The operation failed.</p>
+         * </li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder success(Boolean success) {
             this.success = success;
@@ -96,7 +108,7 @@ public class AddRecursionZoneResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Zone ID。</p>
+         * <p>The zone ID.</p>
          * 
          * <strong>example:</strong>
          * <p>173671468000011</p>

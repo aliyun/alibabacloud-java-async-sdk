@@ -132,6 +132,7 @@ public class UpdateGtmAddressPoolRequest extends Request {
         } 
 
         /**
+         * <p>The list of addresses in the address pool.</p>
          * <p>This parameter is required.</p>
          */
         public Builder addr(java.util.List<Addr> addr) {
@@ -141,7 +142,7 @@ public class UpdateGtmAddressPoolRequest extends Request {
         }
 
         /**
-         * <p>The ID of the address pool that you want to modify.</p>
+         * <p>The ID of the address pool.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -154,7 +155,7 @@ public class UpdateGtmAddressPoolRequest extends Request {
         }
 
         /**
-         * <p>The language used by the user.</p>
+         * <p>The language.</p>
          * 
          * <strong>example:</strong>
          * <p>en</p>
@@ -166,7 +167,7 @@ public class UpdateGtmAddressPoolRequest extends Request {
         }
 
         /**
-         * <p>The minimum number of available addresses in the address pool.</p>
+         * <p>The minimum number of available addresses.</p>
          * 
          * <strong>example:</strong>
          * <p>2</p>
@@ -178,7 +179,10 @@ public class UpdateGtmAddressPoolRequest extends Request {
         }
 
         /**
-         * <p>The name of the address pool that you want to modify.</p>
+         * <p>The name of the address pool.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Name</p>
          */
         public Builder name(String name) {
             this.putQueryParameter("Name", name);
@@ -187,7 +191,11 @@ public class UpdateGtmAddressPoolRequest extends Request {
         }
 
         /**
-         * <p>The type of the address pool that you want to modify.</p>
+         * <p>The type of the address pool. Valid values:</p>
+         * <ul>
+         * <li>IP: IPv4 address</li>
+         * <li>DOMAIN: domain name</li>
+         * </ul>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -272,7 +280,7 @@ public class UpdateGtmAddressPoolRequest extends Request {
             } 
 
             /**
-             * <p>The weight of the address pool that you want to modify.</p>
+             * <p>The weight of the address.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -283,11 +291,11 @@ public class UpdateGtmAddressPoolRequest extends Request {
             }
 
             /**
-             * <p>The mode of the address pool that you want to modify.</p>
+             * <p>The mode. Valid values:</p>
              * <ul>
-             * <li><strong>SMART</strong>: Intelligent return</li>
-             * <li><strong>ONLINE</strong>: Always online</li>
-             * <li><strong>OFFLINE</strong>: Always offline</li>
+             * <li><strong>SMART</strong>: intelligent return</li>
+             * <li><strong>ONLINE</strong>: always online</li>
+             * <li><strong>OFFLINE</strong>: always offline</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -299,10 +307,10 @@ public class UpdateGtmAddressPoolRequest extends Request {
             }
 
             /**
-             * <p>The addresses in the address pool.</p>
+             * <p>The address in the address pool.</p>
              * 
              * <strong>example:</strong>
-             * <p>1.1.1.1</p>
+             * <p>1.1.XX.XX</p>
              */
             public Builder value(String value) {
                 this.value = value;

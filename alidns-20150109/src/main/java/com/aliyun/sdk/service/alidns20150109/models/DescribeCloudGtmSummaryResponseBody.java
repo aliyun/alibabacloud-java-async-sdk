@@ -93,7 +93,7 @@ public class DescribeCloudGtmSummaryResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The total number of instances within the current account.</p>
+         * <p>The total number of instances under the current account.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -104,7 +104,7 @@ public class DescribeCloudGtmSummaryResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of configured health check tasks.</p>
+         * <p>The total number of monitoring tasks configured by the user.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -115,7 +115,7 @@ public class DescribeCloudGtmSummaryResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The quota on the number of health check tasks.</p>
+         * <p>The quota for the number of monitoring tasks.</p>
          * 
          * <strong>example:</strong>
          * <p>101</p>
@@ -126,7 +126,7 @@ public class DescribeCloudGtmSummaryResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID.</p>
+         * <p>The ID of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>199C3699-9A7B-41A1-BB5A-F1E862D3CB38</p>

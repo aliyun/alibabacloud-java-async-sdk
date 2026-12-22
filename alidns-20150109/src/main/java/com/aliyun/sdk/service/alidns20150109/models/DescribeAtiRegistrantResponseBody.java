@@ -249,7 +249,7 @@ public class DescribeAtiRegistrantResponseBody extends TeaModel {
         } 
 
         /**
-         * AccessDeniedDetail.
+         * <p>The details of the access denial. This field is returned only when RAM authentication fails.</p>
          */
         public Builder accessDeniedDetail(AccessDeniedDetail accessDeniedDetail) {
             this.accessDeniedDetail = accessDeniedDetail;
@@ -257,7 +257,10 @@ public class DescribeAtiRegistrantResponseBody extends TeaModel {
         }
 
         /**
-         * Cc.
+         * <p>The country.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>China</p>
          */
         public Builder cc(String cc) {
             this.cc = cc;
@@ -265,7 +268,10 @@ public class DescribeAtiRegistrantResponseBody extends TeaModel {
         }
 
         /**
-         * City.
+         * <p>The city. Default value: Hangzhou.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Hangzhou</p>
          */
         public Builder city(String city) {
             this.city = city;
@@ -273,7 +279,10 @@ public class DescribeAtiRegistrantResponseBody extends TeaModel {
         }
 
         /**
-         * CreateTimestamp.
+         * <p>The creation time (timestamp).</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1533773400000</p>
          */
         public Builder createTimestamp(String createTimestamp) {
             this.createTimestamp = createTimestamp;
@@ -281,7 +290,10 @@ public class DescribeAtiRegistrantResponseBody extends TeaModel {
         }
 
         /**
-         * DocumentCode.
+         * <p>The identity document number of the registrant. The number can be up to 50 characters in length.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>110123456789122341</p>
          */
         public Builder documentCode(String documentCode) {
             this.documentCode = documentCode;
@@ -289,7 +301,10 @@ public class DescribeAtiRegistrantResponseBody extends TeaModel {
         }
 
         /**
-         * DocumentType.
+         * <p>The type of the identity document of the registrant. For more information, see the appendix for identity document types.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>SFZ</p>
          */
         public Builder documentType(String documentType) {
             this.documentType = documentType;
@@ -297,7 +312,10 @@ public class DescribeAtiRegistrantResponseBody extends TeaModel {
         }
 
         /**
-         * Email.
+         * <p>The email address. The email address can be up to 300 characters in length.</p>
+         * 
+         * <strong>example:</strong>
+         * <p><a href="mailto:example@example.com">example@example.com</a></p>
          */
         public Builder email(String email) {
             this.email = email;
@@ -305,7 +323,10 @@ public class DescribeAtiRegistrantResponseBody extends TeaModel {
         }
 
         /**
-         * Name.
+         * <p>The name of the registrant. The name can be up to 255 characters in length.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Zhang xx</p>
          */
         public Builder name(String name) {
             this.name = name;
@@ -313,7 +334,10 @@ public class DescribeAtiRegistrantResponseBody extends TeaModel {
         }
 
         /**
-         * Phone.
+         * <p>The phone number of the registrant. The phone number can be up to 128 characters in length. If the country is China, the area code for non-mobile phone numbers must match the city.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>13112345678</p>
          */
         public Builder phone(String phone) {
             this.phone = phone;
@@ -321,7 +345,10 @@ public class DescribeAtiRegistrantResponseBody extends TeaModel {
         }
 
         /**
-         * RegistrantId.
+         * <p>The ID of the real-name verified registrant.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2072277378616354816</p>
          */
         public Builder registrantId(String registrantId) {
             this.registrantId = registrantId;
@@ -329,7 +356,10 @@ public class DescribeAtiRegistrantResponseBody extends TeaModel {
         }
 
         /**
-         * RejectReason.
+         * <p>The reason for real-name verification rejection.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Subject to the actual response</p>
          */
         public Builder rejectReason(String rejectReason) {
             this.rejectReason = rejectReason;
@@ -337,7 +367,10 @@ public class DescribeAtiRegistrantResponseBody extends TeaModel {
         }
 
         /**
-         * RequestId.
+         * <p>The unique request ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>B57C121B-A45F-44D8-A9B2-13E5A5044195</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -345,7 +378,10 @@ public class DescribeAtiRegistrantResponseBody extends TeaModel {
         }
 
         /**
-         * State.
+         * <p>The province or state.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Zhejiang Province</p>
          */
         public Builder state(String state) {
             this.state = state;
@@ -353,7 +389,15 @@ public class DescribeAtiRegistrantResponseBody extends TeaModel {
         }
 
         /**
-         * Status.
+         * <p>The real-name verification review status. Valid values:</p>
+         * <ul>
+         * <li>Approved</li>
+         * <li>Under review</li>
+         * <li>Rejected</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>Approved</p>
          */
         public Builder status(String status) {
             this.status = status;
@@ -361,7 +405,10 @@ public class DescribeAtiRegistrantResponseBody extends TeaModel {
         }
 
         /**
-         * Street.
+         * <p>The street.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>xx District, xx Street</p>
          */
         public Builder street(String street) {
             this.street = street;
@@ -369,7 +416,10 @@ public class DescribeAtiRegistrantResponseBody extends TeaModel {
         }
 
         /**
-         * UpdateTimestamp.
+         * <p>The update time (timestamp).</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1527690629357</p>
          */
         public Builder updateTimestamp(String updateTimestamp) {
             this.updateTimestamp = updateTimestamp;
@@ -500,7 +550,10 @@ public class DescribeAtiRegistrantResponseBody extends TeaModel {
             } 
 
             /**
-             * AuthAction.
+             * <p>The unauthorized action that was attempted.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>RemoveRspDomainServerHoldStatusForGatewayOte</p>
              */
             public Builder authAction(String authAction) {
                 this.authAction = authAction;
@@ -508,7 +561,10 @@ public class DescribeAtiRegistrantResponseBody extends TeaModel {
             }
 
             /**
-             * AuthPrincipalDisplayName.
+             * <p>The display name of the authorized principal.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>2015555733387XXXX</p>
              */
             public Builder authPrincipalDisplayName(String authPrincipalDisplayName) {
                 this.authPrincipalDisplayName = authPrincipalDisplayName;
@@ -516,7 +572,10 @@ public class DescribeAtiRegistrantResponseBody extends TeaModel {
             }
 
             /**
-             * AuthPrincipalOwnerId.
+             * <p>The ID of the owner of the authorized principal.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>10469733312XXX</p>
              */
             public Builder authPrincipalOwnerId(String authPrincipalOwnerId) {
                 this.authPrincipalOwnerId = authPrincipalOwnerId;
@@ -524,7 +583,10 @@ public class DescribeAtiRegistrantResponseBody extends TeaModel {
             }
 
             /**
-             * AuthPrincipalType.
+             * <p>The identity type.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>SubUser</p>
              */
             public Builder authPrincipalType(String authPrincipalType) {
                 this.authPrincipalType = authPrincipalType;
@@ -532,7 +594,10 @@ public class DescribeAtiRegistrantResponseBody extends TeaModel {
             }
 
             /**
-             * EncodedDiagnosticMessage.
+             * <p>The encoded complete diagnostic message.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>AQEAAAAAaNIARXXXXUQwNjE0LUQzN0XXXXVEQy1BQzExLTMzXXXXNTkxRjk1Ng==</p>
              */
             public Builder encodedDiagnosticMessage(String encodedDiagnosticMessage) {
                 this.encodedDiagnosticMessage = encodedDiagnosticMessage;
@@ -540,7 +605,14 @@ public class DescribeAtiRegistrantResponseBody extends TeaModel {
             }
 
             /**
-             * NoPermissionType.
+             * <p>The cause of the authentication failure. Valid values:</p>
+             * <ul>
+             * <li>ExplicitDeny: Explicit denial.</li>
+             * <li>ImplicitDeny: Implicit denial.</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>ImplicitDeny</p>
              */
             public Builder noPermissionType(String noPermissionType) {
                 this.noPermissionType = noPermissionType;
@@ -548,7 +620,10 @@ public class DescribeAtiRegistrantResponseBody extends TeaModel {
             }
 
             /**
-             * PolicyType.
+             * <p>The policy type.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>DlpSend</p>
              */
             public Builder policyType(String policyType) {
                 this.policyType = policyType;

@@ -159,7 +159,10 @@ public class DescribeIspFlushCacheTasksRequest extends Request {
         } 
 
         /**
-         * Direction.
+         * <p>The sort order. Valid values: ASC for ascending order and DESC for descending order.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>DESC</p>
          */
         public Builder direction(String direction) {
             this.putQueryParameter("Direction", direction);
@@ -168,7 +171,10 @@ public class DescribeIspFlushCacheTasksRequest extends Request {
         }
 
         /**
-         * DomainName.
+         * <p>Filters tasks by the domain name to refresh.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>example.com</p>
          */
         public Builder domainName(String domainName) {
             this.putQueryParameter("DomainName", domainName);
@@ -177,7 +183,10 @@ public class DescribeIspFlushCacheTasksRequest extends Request {
         }
 
         /**
-         * InstanceId.
+         * <p>Filters tasks by the ID of the cache refresh instance.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>instance-123</p>
          */
         public Builder instanceId(String instanceId) {
             this.putQueryParameter("InstanceId", instanceId);
@@ -186,7 +195,10 @@ public class DescribeIspFlushCacheTasksRequest extends Request {
         }
 
         /**
-         * Isp.
+         * <p>Filters tasks by Internet service provider (ISP). Valid values: TELECOM (China Telecom).</p>
+         * 
+         * <strong>example:</strong>
+         * <p>TELECOM</p>
          */
         public Builder isp(String isp) {
             this.putQueryParameter("Isp", isp);
@@ -195,7 +207,10 @@ public class DescribeIspFlushCacheTasksRequest extends Request {
         }
 
         /**
-         * Lang.
+         * <p>The language of the returned information. Valid values: zh for Chinese and en for English.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>zh</p>
          */
         public Builder lang(String lang) {
             this.putQueryParameter("Lang", lang);
@@ -204,7 +219,10 @@ public class DescribeIspFlushCacheTasksRequest extends Request {
         }
 
         /**
-         * OrderBy.
+         * <p>The field by which to sort the task list. Valid values: CREATE_DATE.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>CREATE_DATE</p>
          */
         public Builder orderBy(String orderBy) {
             this.putQueryParameter("OrderBy", orderBy);
@@ -213,7 +231,10 @@ public class DescribeIspFlushCacheTasksRequest extends Request {
         }
 
         /**
-         * PageNumber.
+         * <p>The page number. Pages start from 1.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
          */
         public Builder pageNumber(Integer pageNumber) {
             this.putQueryParameter("PageNumber", pageNumber);
@@ -222,7 +243,10 @@ public class DescribeIspFlushCacheTasksRequest extends Request {
         }
 
         /**
-         * PageSize.
+         * <p>The number of entries to return on each page.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>20</p>
          */
         public Builder pageSize(Integer pageSize) {
             this.putQueryParameter("PageSize", pageSize);

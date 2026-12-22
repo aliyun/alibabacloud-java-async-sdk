@@ -83,7 +83,7 @@ public class AddDnsGtmAddressPoolResponseBody extends TeaModel {
          * <p>The ID of the address pool.</p>
          * 
          * <strong>example:</strong>
-         * <p>testpool1</p>
+         * <p>hrbv**</p>
          */
         public Builder addrPoolId(String addrPoolId) {
             this.addrPoolId = addrPoolId;
@@ -94,7 +94,7 @@ public class AddDnsGtmAddressPoolResponseBody extends TeaModel {
          * <p>The ID of the health check configuration.</p>
          * 
          * <strong>example:</strong>
-         * <p>test1</p>
+         * <p>hra**a</p>
          */
         public Builder monitorConfigId(String monitorConfigId) {
             this.monitorConfigId = monitorConfigId;
@@ -102,10 +102,10 @@ public class AddDnsGtmAddressPoolResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID.</p>
+         * <p>The unique ID of the request.</p>
          * 
          * <strong>example:</strong>
-         * <p>6856BCF6-11D6-4D7E-AC53-FD579933522B</p>
+         * <p>6856BCF6-11D6-4D7E-AC53-FD5799335**B</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;

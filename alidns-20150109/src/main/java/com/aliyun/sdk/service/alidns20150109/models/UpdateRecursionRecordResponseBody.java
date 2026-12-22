@@ -67,7 +67,10 @@ public class UpdateRecursionRecordResponseBody extends TeaModel {
         } 
 
         /**
-         * RecordId.
+         * <p>The ID of the DNS record.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>12*****</p>
          */
         public Builder recordId(String recordId) {
             this.recordId = recordId;
@@ -75,7 +78,10 @@ public class UpdateRecursionRecordResponseBody extends TeaModel {
         }
 
         /**
-         * RequestId.
+         * <p>The ID of the request.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>6856BCF6-11D6-4D7E-AC53-FD579933522B</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;

@@ -106,7 +106,7 @@ public class DescribePdnsRequestStatisticsResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The statistics on the DNS requests.</p>
+         * <p>The list of request volume data.</p>
          */
         public Builder data(java.util.List<Data> data) {
             this.data = data;
@@ -114,7 +114,7 @@ public class DescribePdnsRequestStatisticsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The page number. Pages start from page <strong>1</strong>. Default value: <strong>1</strong>.</p>
+         * <p>The page number. Pages start from <strong>1</strong>. Default value: <strong>1</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -125,7 +125,7 @@ public class DescribePdnsRequestStatisticsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The number of entries per page. Default value: <strong>20</strong>. Valid values: <strong>1 to 100</strong>.</p>
+         * <p>The paging Settings for the number of entries per page in a paged query. Maximum value: <strong>100</strong>. Default value: <strong>20</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -216,7 +216,7 @@ public class DescribePdnsRequestStatisticsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The current version does not support this parameter.</p>
+             * <p>This parameter is not supported in the current version.</p>
              * 
              * <strong>example:</strong>
              * <ul>
@@ -229,7 +229,7 @@ public class DescribePdnsRequestStatisticsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The current version does not support this parameter.</p>
+             * <p>This parameter is not supported in the current version.</p>
              * 
              * <strong>example:</strong>
              * <ul>
@@ -496,7 +496,7 @@ public class DescribePdnsRequestStatisticsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The total number of DoH requests, including the HTTP and HTTPS requests.</p>
+             * <p>The total number of DoH requests. The total number of DoH requests includes the total number of HTTP and HTTPS requests.</p>
              * 
              * <strong>example:</strong>
              * <p>0</p>
@@ -529,7 +529,7 @@ public class DescribePdnsRequestStatisticsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of HTTPS requests. On the Traffic Analysis tab of the public DNS console, the value of this parameter includes the number of DNS over HTTPs (DoH) requests. Therefore, the number of DoH requests is not separately displayed in the console.</p>
+             * <p>The number of HTTPS requests. However, on the network traffic analysis tab of the Public DNS console, this parameter includes the number of DNS over HTTPS (DoH) requests. Therefore, the number of DoH requests is not displayed separately in the console.</p>
              * 
              * <strong>example:</strong>
              * <p>0</p>
@@ -551,7 +551,7 @@ public class DescribePdnsRequestStatisticsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The current version does not support this parameter.</p>
+             * <p>This parameter is not supported in the current version.</p>
              * 
              * <strong>example:</strong>
              * <ul>
@@ -575,7 +575,7 @@ public class DescribePdnsRequestStatisticsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The current version does not support this parameter.</p>
+             * <p>This parameter is not supported in the current version.</p>
              * 
              * <strong>example:</strong>
              * <ul>
@@ -588,7 +588,7 @@ public class DescribePdnsRequestStatisticsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The current version does not support this parameter.</p>
+             * <p>This parameter is not supported in the current version.</p>
              */
             public Builder threatInfo(java.util.List<ThreatInfo> threatInfo) {
                 this.threatInfo = threatInfo;
@@ -618,7 +618,7 @@ public class DescribePdnsRequestStatisticsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of IPv4-based requests.</p>
+             * <p>The number of IPv4 requests.</p>
              * 
              * <strong>example:</strong>
              * <p>0</p>
@@ -629,7 +629,7 @@ public class DescribePdnsRequestStatisticsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of IPv4-based HTTP requests.</p>
+             * <p>The number of IPv4 HTTP requests.</p>
              * 
              * <strong>example:</strong>
              * <p>0</p>
@@ -640,7 +640,7 @@ public class DescribePdnsRequestStatisticsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of IPv4-based HTTPS requests.</p>
+             * <p>The number of IPv4 HTTPS requests.</p>
              * 
              * <strong>example:</strong>
              * <p>0</p>
@@ -651,7 +651,7 @@ public class DescribePdnsRequestStatisticsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of IPv6-based requests.</p>
+             * <p>The number of IPv6 requests.</p>
              * 
              * <strong>example:</strong>
              * <p>0</p>
@@ -662,7 +662,7 @@ public class DescribePdnsRequestStatisticsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of IPv6-based HTTP requests.</p>
+             * <p>The number of IPv6 HTTP requests.</p>
              * 
              * <strong>example:</strong>
              * <p>0</p>
@@ -673,7 +673,7 @@ public class DescribePdnsRequestStatisticsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of IPv6-based HTTPS requests.</p>
+             * <p>The number of IPv6 HTTPS requests.</p>
              * 
              * <strong>example:</strong>
              * <p>0</p>

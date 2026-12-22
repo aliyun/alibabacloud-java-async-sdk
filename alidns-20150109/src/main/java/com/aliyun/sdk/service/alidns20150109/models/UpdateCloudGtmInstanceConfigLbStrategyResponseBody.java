@@ -67,7 +67,10 @@ public class UpdateCloudGtmInstanceConfigLbStrategyResponseBody extends TeaModel
         } 
 
         /**
-         * RequestId.
+         * <p>The unique identifier for the request.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>0F32959D-417B-4D66-8463-68606605E3E2</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -75,7 +78,16 @@ public class UpdateCloudGtmInstanceConfigLbStrategyResponseBody extends TeaModel
         }
 
         /**
-         * Success.
+         * <p>Indicates whether the operation was successful. Valid values:</p>
+         * <ul>
+         * <li><p><strong>true</strong>: The operation was successful.</p>
+         * </li>
+         * <li><p><strong>false</strong>: The operation failed.</p>
+         * </li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder success(Boolean success) {
             this.success = success;

@@ -119,7 +119,7 @@ public class PreviewGtmRecoveryPlanResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The page number of the returned page.</p>
+         * <p>The page number. The value starts from <strong>1</strong>. Default: <strong>1</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -130,7 +130,7 @@ public class PreviewGtmRecoveryPlanResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The number of entries returned per page.</p>
+         * <p>The number of entries returned per page. Maximum value: <strong>100</strong>. Default: <strong>20</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>5</p>
@@ -141,7 +141,7 @@ public class PreviewGtmRecoveryPlanResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The returned preview information of the disaster recovery plan.</p>
+         * Previews.
          */
         public Builder previews(Previews previews) {
             this.previews = previews;
@@ -149,7 +149,7 @@ public class PreviewGtmRecoveryPlanResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the request.</p>
+         * <p>The unique request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>853805EA-3D47-47D5-9A1A-A45C24313ABD</p>
@@ -160,7 +160,7 @@ public class PreviewGtmRecoveryPlanResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of entries returned on all pages.</p>
+         * <p>The total number of entries.</p>
          * 
          * <strong>example:</strong>
          * <p>15</p>
@@ -171,7 +171,7 @@ public class PreviewGtmRecoveryPlanResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of pages returned.</p>
+         * <p>The total number of pages.</p>
          * 
          * <strong>example:</strong>
          * <p>3</p>
@@ -240,7 +240,7 @@ public class PreviewGtmRecoveryPlanResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The formatted message content.</p>
+             * Content.
              */
             public Builder content(String content) {
                 this.content = content;
@@ -248,10 +248,7 @@ public class PreviewGtmRecoveryPlanResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the switching policy for address pools.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>strategy-name-example-1</p>
+             * StrategyName.
              */
             public Builder strategyName(String strategyName) {
                 this.strategyName = strategyName;
@@ -398,10 +395,7 @@ public class PreviewGtmRecoveryPlanResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The ID of the GTM instance to which the previewed disaster recovery plan belongs.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>instance-example</p>
+             * InstanceId.
              */
             public Builder instanceId(String instanceId) {
                 this.instanceId = instanceId;
@@ -409,10 +403,7 @@ public class PreviewGtmRecoveryPlanResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the GTM instance to which the previewed disaster recovery plan belongs.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>name-example</p>
+             * Name.
              */
             public Builder name(String name) {
                 this.name = name;
@@ -420,7 +411,7 @@ public class PreviewGtmRecoveryPlanResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The returned information of the switching policies for address pools.</p>
+             * SwitchInfos.
              */
             public Builder switchInfos(SwitchInfos switchInfos) {
                 this.switchInfos = switchInfos;
@@ -428,10 +419,7 @@ public class PreviewGtmRecoveryPlanResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The user&quot;s domain name or domain name list.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>30.yyy.com</p>
+             * UserDomainName.
              */
             public Builder userDomainName(String userDomainName) {
                 this.userDomainName = userDomainName;

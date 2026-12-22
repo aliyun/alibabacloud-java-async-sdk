@@ -89,6 +89,7 @@ public class RemoveRspDomainServerHoldStatusForGatewayOteRequest extends Request
         } 
 
         /**
+         * <p>Idempotency token</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -101,6 +102,7 @@ public class RemoveRspDomainServerHoldStatusForGatewayOteRequest extends Request
         }
 
         /**
+         * <p>Domain name</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -113,7 +115,10 @@ public class RemoveRspDomainServerHoldStatusForGatewayOteRequest extends Request
         }
 
         /**
-         * StatusMsg.
+         * <p>Description of the status change</p>
+         * 
+         * <strong>example:</strong>
+         * <p>实名认证通过，解除serverHold状态</p>
          */
         public Builder statusMsg(String statusMsg) {
             this.putQueryParameter("StatusMsg", statusMsg);

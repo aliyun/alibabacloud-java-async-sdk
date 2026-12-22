@@ -73,7 +73,14 @@ public class DeleteAtiRegistrantRequest extends Request {
         } 
 
         /**
-         * ClientToken.
+         * <p>The client token that is used to ensure the idempotence of the request.</p>
+         * <p>You can generate the value from your client and ensure that the value is unique across different requests. ClientToken supports only ASCII characters.</p>
+         * <blockquote>
+         * <p>If you do not specify this parameter, the system automatically uses the <strong>RequestId</strong> of the API request as the <strong>ClientToken</strong>. The <strong>RequestId</strong> of each API request is unique.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>eyJhbGciOiJIUzI1NiIsInR5cC.....</p>
          */
         public Builder clientToken(String clientToken) {
             this.putQueryParameter("ClientToken", clientToken);
@@ -82,7 +89,10 @@ public class DeleteAtiRegistrantRequest extends Request {
         }
 
         /**
-         * RegistrantId.
+         * <p>The ID of the real-name registrant.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2072277378616354816</p>
          */
         public Builder registrantId(String registrantId) {
             this.putQueryParameter("RegistrantId", registrantId);

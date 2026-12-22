@@ -88,7 +88,8 @@ public class DescribeDnsProductInstanceRequest extends Request {
         } 
 
         /**
-         * <p>The ID of the DNS instance. . You can call the <a href="https://www.alibabacloud.com/help/zh/dns/api-alidns-2015-01-09-describedomaininfo?spm=a2c63.p38356.help-menu-search-29697.d_0">DescribeDomainInfo</a> operation to obtain the ID.</p>
+         * <p>The instance ID. &lt;props=&quot;china&quot;&gt;You can retrieve the instance ID by calling <a href="https://www.alibabacloud.com/help/en/dns/api-alidns-2015-01-09-describedomaininfo">DescribeDomainInfo</a>.
+         * &lt;props=&quot;intl&quot;&gt;You can retrieve the instance ID by calling <a href="https://www.alibabacloud.com/help/zh/dns/api-alidns-2015-01-09-describedomaininfo?spm=a2c63.p38356.help-menu-search-29697.d_0">DescribeDomainInfo</a>.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -106,7 +107,7 @@ public class DescribeDnsProductInstanceRequest extends Request {
          * <li>zh: Chinese</li>
          * <li>en: English</li>
          * </ul>
-         * <p>Default value: en</p>
+         * <p>Default value: en.</p>
          * 
          * <strong>example:</strong>
          * <p>en</p>
@@ -118,7 +119,7 @@ public class DescribeDnsProductInstanceRequest extends Request {
         }
 
         /**
-         * <p>The IP address of the client.</p>
+         * <p>The client IP address.</p>
          * 
          * <strong>example:</strong>
          * <p>192.0.2.0</p>

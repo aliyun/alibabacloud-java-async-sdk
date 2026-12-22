@@ -93,7 +93,7 @@ public class DescribeGtmAccessStrategyAvailableConfigResponseBody extends TeaMod
         } 
 
         /**
-         * <p>The address pools.</p>
+         * AddrPools.
          */
         public Builder addrPools(AddrPools addrPools) {
             this.addrPools = addrPools;
@@ -101,7 +101,7 @@ public class DescribeGtmAccessStrategyAvailableConfigResponseBody extends TeaMod
         }
 
         /**
-         * <p>The Domain Name System (DNS) request sources.</p>
+         * Lines.
          */
         public Builder lines(Lines lines) {
             this.lines = lines;
@@ -109,7 +109,7 @@ public class DescribeGtmAccessStrategyAvailableConfigResponseBody extends TeaMod
         }
 
         /**
-         * <p>The request ID.</p>
+         * <p>The unique request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>C2851BA9-CE56-49AF-8D12-4FC6A49EE688</p>
@@ -120,7 +120,7 @@ public class DescribeGtmAccessStrategyAvailableConfigResponseBody extends TeaMod
         }
 
         /**
-         * <p>Indicates whether the global line is recommended.</p>
+         * <p>Indicates whether a global line is suggested.</p>
          * 
          * <strong>example:</strong>
          * <p>True</p>
@@ -189,10 +189,7 @@ public class DescribeGtmAccessStrategyAvailableConfigResponseBody extends TeaMod
             } 
 
             /**
-             * <p>The ID of the address pool.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>hra0ix</p>
+             * AddrPoolId.
              */
             public Builder addrPoolId(String addrPoolId) {
                 this.addrPoolId = addrPoolId;
@@ -200,10 +197,7 @@ public class DescribeGtmAccessStrategyAvailableConfigResponseBody extends TeaMod
             }
 
             /**
-             * <p>The name of the address pool.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>test</p>
+             * AddrPoolName.
              */
             public Builder addrPoolName(String addrPoolName) {
                 this.addrPoolName = addrPoolName;
@@ -376,10 +370,7 @@ public class DescribeGtmAccessStrategyAvailableConfigResponseBody extends TeaMod
             } 
 
             /**
-             * <p>The code of the parent line. No value is returned if no parent line exists.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>telecom</p>
+             * FatherCode.
              */
             public Builder fatherCode(String fatherCode) {
                 this.fatherCode = fatherCode;
@@ -387,10 +378,7 @@ public class DescribeGtmAccessStrategyAvailableConfigResponseBody extends TeaMod
             }
 
             /**
-             * <p>The group number of the DNS request source.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>ISP</p>
+             * GroupCode.
              */
             public Builder groupCode(String groupCode) {
                 this.groupCode = groupCode;
@@ -398,10 +386,7 @@ public class DescribeGtmAccessStrategyAvailableConfigResponseBody extends TeaMod
             }
 
             /**
-             * <p>The group name of the DNS request source.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>Mainland China</p>
+             * GroupName.
              */
             public Builder groupName(String groupName) {
                 this.groupName = groupName;
@@ -409,10 +394,7 @@ public class DescribeGtmAccessStrategyAvailableConfigResponseBody extends TeaMod
             }
 
             /**
-             * <p>The code of the DNS request source.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>cn_telecom_hubei</p>
+             * LineCode.
              */
             public Builder lineCode(String lineCode) {
                 this.lineCode = lineCode;
@@ -420,10 +402,7 @@ public class DescribeGtmAccessStrategyAvailableConfigResponseBody extends TeaMod
             }
 
             /**
-             * <p>The name of the DNS request source.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>South China</p>
+             * LineName.
              */
             public Builder lineName(String lineName) {
                 this.lineName = lineName;
@@ -431,14 +410,7 @@ public class DescribeGtmAccessStrategyAvailableConfigResponseBody extends TeaMod
             }
 
             /**
-             * <p>The state of the line. Valid values:</p>
-             * <ul>
-             * <li><strong>FORBIDDEN</strong>: The line is unavailable.</li>
-             * <li><strong>OPTIONAL</strong>: The line is available.</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>FORBIDDEN</p>
+             * Status.
              */
             public Builder status(String status) {
                 this.status = status;

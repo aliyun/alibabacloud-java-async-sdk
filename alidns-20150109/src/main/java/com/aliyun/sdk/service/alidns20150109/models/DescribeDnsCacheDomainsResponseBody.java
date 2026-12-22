@@ -106,7 +106,7 @@ public class DescribeDnsCacheDomainsResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The domain names.</p>
+         * <p>The list of domain names retrieved in this request.</p>
          */
         public Builder domains(java.util.List<Domains> domains) {
             this.domains = domains;
@@ -114,7 +114,7 @@ public class DescribeDnsCacheDomainsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The page number. Pages start from page <strong>1</strong>. Default value: <strong>1</strong>.</p>
+         * <p>The page number. Pages start from <strong>1</strong>. Default value: <strong>1</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -125,7 +125,7 @@ public class DescribeDnsCacheDomainsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The number of entries per page. Valid values: 1 to 100. Default value: 20.</p>
+         * <p>The paging Settings for the number of entries per page during a paged query. Maximum value: 100. Default value: 20.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -136,7 +136,7 @@ public class DescribeDnsCacheDomainsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID.</p>
+         * <p>The unique request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>57121A9C-CDCF-541F-AD39-275D89099420</p>
@@ -147,7 +147,7 @@ public class DescribeDnsCacheDomainsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of entries returned.</p>
+         * <p>The total number of domain names.</p>
          * 
          * <strong>example:</strong>
          * <p>3</p>
@@ -216,7 +216,7 @@ public class DescribeDnsCacheDomainsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The domain name or IP address of the origin DNS server.</p>
+             * <p>The domain name or IP address of the origin server.</p>
              * 
              * <strong>example:</strong>
              * <p>ns8.alidns.com</p>
@@ -227,7 +227,7 @@ public class DescribeDnsCacheDomainsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The port of the origin DNS server.</p>
+             * <p>The Server Port of the origin DNS server.</p>
              * 
              * <strong>example:</strong>
              * <p>53</p>
@@ -479,7 +479,7 @@ public class DescribeDnsCacheDomainsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The maximum time-to-live (TTL) period of the cached data retrieved from the origin DNS server. Unit: seconds. Valid values: 30 to 86400.</p>
+             * <p>The maximum time-to-live (TTL) of back-to-origin cached data. Valid values: 30 to 86400.</p>
              * 
              * <strong>example:</strong>
              * <p>86400</p>
@@ -490,7 +490,7 @@ public class DescribeDnsCacheDomainsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The minimum TTL period of the cached data retrieved from the origin DNS server. Unit: seconds. Valid values: 30 to 86400.</p>
+             * <p>The minimum time-to-live (TTL) of back-to-origin cached data. Valid values: 30 to 86400.</p>
              * 
              * <strong>example:</strong>
              * <p>30</p>
@@ -501,7 +501,7 @@ public class DescribeDnsCacheDomainsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the domain name was added. The time follows the ISO 8601 standard in the YYYY-MM-DDThh:mm:ss format. The time is displayed in UTC.</p>
+             * <p>The time when the domain name was added. The time is displayed in UTC in the YYYY-MM-DDTHH:mmZ format.</p>
              * 
              * <strong>example:</strong>
              * <p>2022-10-17T06:13Z</p>
@@ -512,7 +512,7 @@ public class DescribeDnsCacheDomainsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the domain name was added. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.</p>
+             * <p>The time when the domain name was added (timestamp).</p>
              * 
              * <strong>example:</strong>
              * <p>1660546144000</p>
@@ -523,10 +523,10 @@ public class DescribeDnsCacheDomainsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the cache-accelerated domain name.</p>
+             * <p>The ID of the authoritative proxy domain name.</p>
              * 
              * <strong>example:</strong>
-             * <p>00efd71a-770e-4255-b54e-6fe5659baffe</p>
+             * <p>00efd71a-770e-*****************</p>
              */
             public Builder domainId(String domainId) {
                 this.domainId = domainId;
@@ -534,10 +534,10 @@ public class DescribeDnsCacheDomainsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The cache-accelerated domain name.</p>
+             * <p>The name of the authoritative proxy domain name.</p>
              * 
              * <strong>example:</strong>
-             * <p>dns-example.top</p>
+             * <p>example.com</p>
              */
             public Builder domainName(String domainName) {
                 this.domainName = domainName;
@@ -545,7 +545,7 @@ public class DescribeDnsCacheDomainsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the instance expires. The time follows the ISO 8601 standard in the YYYY-MM-DDThh:mm:ss format. The time is displayed in UTC.</p>
+             * <p>The expiration time of the instance. The time is displayed in UTC in the YYYY-MM-DDTHH:mmZ format.</p>
              * 
              * <strong>example:</strong>
              * <p>2022-12-02T16:00Z</p>
@@ -556,7 +556,7 @@ public class DescribeDnsCacheDomainsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the instance expires. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.</p>
+             * <p>The expiration time of the instance (timestamp).</p>
              * 
              * <strong>example:</strong>
              * <p>1692374400000</p>
@@ -567,10 +567,10 @@ public class DescribeDnsCacheDomainsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The instance ID of the cache-accelerated domain name.</p>
+             * <p>The instance ID of the authoritative proxy domain name.</p>
              * 
              * <strong>example:</strong>
-             * <p>i-7bg</p>
+             * <p>i-7***</p>
              */
             public Builder instanceId(String instanceId) {
                 this.instanceId = instanceId;
@@ -578,7 +578,7 @@ public class DescribeDnsCacheDomainsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The description of the domain name.</p>
+             * <p>The remark.</p>
              * 
              * <strong>example:</strong>
              * <p>remark</p>
@@ -589,7 +589,7 @@ public class DescribeDnsCacheDomainsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The origin DNS servers.</p>
+             * <p>The list of origin DNS servers.</p>
              */
             public Builder sourceDnsServers(java.util.List<SourceDnsServers> sourceDnsServers) {
                 this.sourceDnsServers = sourceDnsServers;
@@ -597,7 +597,11 @@ public class DescribeDnsCacheDomainsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Specifies whether the origin Domain Name System (DNS) server supports Extension Mechanisms for DNS (EDNS). Valid values: NOT_SUPPORT and SUPPORT.</p>
+             * <p>Specifies whether the origin server supports EDNS. Valid values:</p>
+             * <ul>
+             * <li>NOT_SUPPORT: Not supported.</li>
+             * <li>SUPPORT: Supported.</li>
+             * </ul>
              * 
              * <strong>example:</strong>
              * <p>SUPPORT</p>
@@ -608,7 +612,7 @@ public class DescribeDnsCacheDomainsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The origin protocol policy. Valid values: TCP and UDP. Default value: UDP.</p>
+             * <p>The back-to-origin protocol. Valid values: TCP and UDP. Default value: UDP.</p>
              * 
              * <strong>example:</strong>
              * <p>UDP</p>
@@ -619,7 +623,7 @@ public class DescribeDnsCacheDomainsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the configurations of the domain name were updated. The time follows the ISO 8601 standard in the YYYY-MM-DDThh:mm:ss format. The time is displayed in UTC.</p>
+             * <p>The last update time. The time is displayed in UTC in the YYYY-MM-DDTHH:mmZ format.</p>
              * 
              * <strong>example:</strong>
              * <p>2023-05-22T03:40Z</p>
@@ -630,7 +634,7 @@ public class DescribeDnsCacheDomainsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the configurations of the domain name were updated. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.</p>
+             * <p>The last update time (timestamp).</p>
              * 
              * <strong>example:</strong>
              * <p>1671690491000</p>
@@ -641,7 +645,7 @@ public class DescribeDnsCacheDomainsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The edition code of Alibaba Cloud DNS.</p>
+             * <p>The version code of Alibaba Cloud DNS.</p>
              * 
              * <strong>example:</strong>
              * <p>ultimate</p>

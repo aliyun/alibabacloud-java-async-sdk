@@ -119,7 +119,7 @@ public class DescribePdnsUdpIpSegmentsResponseBody extends TeaModel {
         } 
 
         /**
-         * IpSegments.
+         * <p>The list of IP address segments.</p>
          */
         public Builder ipSegments(java.util.List<IpSegments> ipSegments) {
             this.ipSegments = ipSegments;
@@ -127,7 +127,10 @@ public class DescribePdnsUdpIpSegmentsResponseBody extends TeaModel {
         }
 
         /**
-         * PageNumber.
+         * <p>The current page number.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
          */
         public Builder pageNumber(Long pageNumber) {
             this.pageNumber = pageNumber;
@@ -135,7 +138,10 @@ public class DescribePdnsUdpIpSegmentsResponseBody extends TeaModel {
         }
 
         /**
-         * PageSize.
+         * <p>The number of entries per page.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2</p>
          */
         public Builder pageSize(Long pageSize) {
             this.pageSize = pageSize;
@@ -143,7 +149,10 @@ public class DescribePdnsUdpIpSegmentsResponseBody extends TeaModel {
         }
 
         /**
-         * RequestId.
+         * <p>The request ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>536E9CAD-DB30-4647-AC87-AA5CC38C5382</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -151,7 +160,10 @@ public class DescribePdnsUdpIpSegmentsResponseBody extends TeaModel {
         }
 
         /**
-         * TotalCount.
+         * <p>The total number of records.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>3</p>
          */
         public Builder totalCount(Long totalCount) {
             this.totalCount = totalCount;
@@ -159,7 +171,10 @@ public class DescribePdnsUdpIpSegmentsResponseBody extends TeaModel {
         }
 
         /**
-         * TotalPages.
+         * <p>The total number of pages.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
          */
         public Builder totalPages(String totalPages) {
             this.totalPages = totalPages;
@@ -316,7 +331,10 @@ public class DescribePdnsUdpIpSegmentsResponseBody extends TeaModel {
             } 
 
             /**
-             * CreateDate.
+             * <p>The creation time.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>2025-04-30 19:08:23</p>
              */
             public Builder createDate(String createDate) {
                 this.createDate = createDate;
@@ -324,7 +342,10 @@ public class DescribePdnsUdpIpSegmentsResponseBody extends TeaModel {
             }
 
             /**
-             * CreateTimestamp.
+             * <p>The creation UNIX timestamp.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1718092411000</p>
              */
             public Builder createTimestamp(Long createTimestamp) {
                 this.createTimestamp = createTimestamp;
@@ -332,7 +353,10 @@ public class DescribePdnsUdpIpSegmentsResponseBody extends TeaModel {
             }
 
             /**
-             * Id.
+             * <p>The record ID.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>210910498000011</p>
              */
             public Builder id(String id) {
                 this.id = id;
@@ -340,7 +364,10 @@ public class DescribePdnsUdpIpSegmentsResponseBody extends TeaModel {
             }
 
             /**
-             * Ip.
+             * <p>The IP address.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>39.165.97.159</p>
              */
             public Builder ip(String ip) {
                 this.ip = ip;
@@ -348,7 +375,10 @@ public class DescribePdnsUdpIpSegmentsResponseBody extends TeaModel {
             }
 
             /**
-             * Mask.
+             * <p>The subnet mask.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>MD5</p>
              */
             public Builder mask(Long mask) {
                 this.mask = mask;
@@ -356,7 +386,10 @@ public class DescribePdnsUdpIpSegmentsResponseBody extends TeaModel {
             }
 
             /**
-             * Name.
+             * <p>The name of the IP address segment.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>ali</p>
              */
             public Builder name(String name) {
                 this.name = name;
@@ -364,7 +397,10 @@ public class DescribePdnsUdpIpSegmentsResponseBody extends TeaModel {
             }
 
             /**
-             * SecretKey.
+             * <p>The SecretKey for the UDP access IP address segment configuration.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>5cpxVpnSA-whK0lZzdfVJg</p>
              */
             public Builder secretKey(String secretKey) {
                 this.secretKey = secretKey;
@@ -372,7 +408,14 @@ public class DescribePdnsUdpIpSegmentsResponseBody extends TeaModel {
             }
 
             /**
-             * State.
+             * <p>The status of the IP address segment. Valid values:</p>
+             * <ul>
+             * <li><strong>active</strong>: active.</li>
+             * <li><strong>inuse</strong>: in use.</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>finacialLocked</p>
              */
             public Builder state(String state) {
                 this.state = state;
@@ -380,7 +423,10 @@ public class DescribePdnsUdpIpSegmentsResponseBody extends TeaModel {
             }
 
             /**
-             * UpdateDate.
+             * <p>The update time.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>2025-05-30 20:08:23</p>
              */
             public Builder updateDate(String updateDate) {
                 this.updateDate = updateDate;

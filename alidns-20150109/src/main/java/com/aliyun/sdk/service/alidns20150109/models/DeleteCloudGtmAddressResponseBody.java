@@ -67,7 +67,7 @@ public class DeleteCloudGtmAddressResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>Unique request identification code.</p>
+         * <p>The unique ID of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>6856BCF6-11D6-4D7E-AC53-FD579933522B</p>
@@ -78,10 +78,12 @@ public class DeleteCloudGtmAddressResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the address deletion operation was successful:</p>
+         * <p>Indicates whether the operation was successful. Valid values:</p>
          * <ul>
-         * <li>true: Operation successful</li>
-         * <li>false: Operation failed</li>
+         * <li><p>true: The operation was successful.</p>
+         * </li>
+         * <li><p>false: The operation failed.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>

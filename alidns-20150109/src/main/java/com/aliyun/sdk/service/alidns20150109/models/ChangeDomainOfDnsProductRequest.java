@@ -116,10 +116,10 @@ public class ChangeDomainOfDnsProductRequest extends Request {
         } 
 
         /**
-         * <p>Specifies whether to forcibly bind a domain name to the instance. Valid values:</p>
+         * <p>Specifies whether to forcibly bind the domain name. Valid values:</p>
          * <ul>
-         * <li><strong>false</strong><strong>: no</strong></li>
-         * <li><strong>true</strong>: <strong>yes</strong></li>
+         * <li><strong>false</strong>: No.</li>
+         * <li><strong>true</strong>: Yes.</li>
          * </ul>
          * <p>Default value: <strong>false</strong>.</p>
          * 
@@ -133,12 +133,13 @@ public class ChangeDomainOfDnsProductRequest extends Request {
         }
 
         /**
-         * <p>The ID of the Alibaba Cloud Domain Name System (DNS) instance.</p>
-         * <p>You can call the <a href="https://www.alibabacloud.com/help/zh/dns/api-alidns-2015-01-09-listcloudgtminstances?spm=a2c63.p38356.help-menu-search-29697.d_0">ListCloudGtmInstances </a>operation to obtain the ID.</p>
+         * <p>The ID of the Alibaba Cloud DNS instance.
+         * &lt;props=&quot;china&quot;&gt;You can obtain the ID by calling the <a href="https://www.alibabacloud.com/help/en/dns/api-alidns-2015-01-09-listcloudgtminstances">ListCloudGtmInstances</a> operation.
+         * &lt;props=&quot;intl&quot;&gt;You can obtain the ID by calling the <a href="https://www.alibabacloud.com/help/zh/dns/api-alidns-2015-01-09-listcloudgtminstances?spm=a2c63.p38356.help-menu-search-29697.d_0">ListCloudGtmInstances </a> operation.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>i-7sb</p>
+         * <p>i-7XX</p>
          */
         public Builder instanceId(String instanceId) {
             this.putQueryParameter("InstanceId", instanceId);
@@ -147,10 +148,10 @@ public class ChangeDomainOfDnsProductRequest extends Request {
         }
 
         /**
-         * <p>The language of the content within the request and response. Valid values:</p>
+         * <p>The language of the request and response. Valid values:</p>
          * <ul>
-         * <li><strong>zh</strong>: Chinese</li>
-         * <li><strong>en</strong>: English</li>
+         * <li><strong>zh</strong>: Chinese.</li>
+         * <li><strong>en</strong>: English.</li>
          * </ul>
          * <p>Default value: <strong>zh</strong>.</p>
          * 
@@ -164,10 +165,10 @@ public class ChangeDomainOfDnsProductRequest extends Request {
         }
 
         /**
-         * <p>The domain name that you want to bind to the instance. If you leave this parameter empty, the domain name that is bound to the instance is unbound from the instance.</p>
+         * <p>The target domain name to bind. If this parameter is left empty, the domain name is unbound.</p>
          * 
          * <strong>example:</strong>
-         * <p>newdomain.com</p>
+         * <p>example.com</p>
          */
         public Builder newDomain(String newDomain) {
             this.putQueryParameter("NewDomain", newDomain);
@@ -179,7 +180,7 @@ public class ChangeDomainOfDnsProductRequest extends Request {
          * <p>The IP address of the client.</p>
          * 
          * <strong>example:</strong>
-         * <p>1.1.1.1</p>
+         * <p>1.1.XX.XX</p>
          */
         public Builder userClientIp(String userClientIp) {
             this.putQueryParameter("UserClientIp", userClientIp);

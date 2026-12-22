@@ -122,7 +122,7 @@ public class DescribeCustomLineResponseBody extends TeaModel {
          * <p>The code of the custom line.</p>
          * 
          * <strong>example:</strong>
-         * <p>hra0yc-597</p>
+         * <p>hra0yc-*********</p>
          */
         public Builder code(String code) {
             this.code = code;
@@ -141,10 +141,10 @@ public class DescribeCustomLineResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID/Name of the custom line.</p>
+         * <p>The ID of the custom line.</p>
          * 
          * <strong>example:</strong>
-         * <p>597</p>
+         * <p>5*******</p>
          */
         public Builder id(Long id) {
             this.id = id;
@@ -152,7 +152,7 @@ public class DescribeCustomLineResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The CIDR blocks. Separate IP addresses with a hyphen (-). Enter a CIDR block in each row. You can enter 1 to 50 CIDR blocks at a time. If a CIDR block contains only one IP address, enter the IP address in the format of IP1-IP1. Different CIDR blocks cannot be overlapped.</p>
+         * <p>The list of IP address segments. Use a hyphen (-) to separate the start and end IP addresses. Each line represents one segment. You can specify from 1 to 50 segments. For a single IP address, use the format IP1-IP1. IP address segments cannot overlap.</p>
          */
         public Builder ipSegmentList(java.util.List<IpSegmentList> ipSegmentList) {
             this.ipSegmentList = ipSegmentList;
@@ -161,6 +161,9 @@ public class DescribeCustomLineResponseBody extends TeaModel {
 
         /**
          * <p>The name of the custom line.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>测试线路</p>
          */
         public Builder name(String name) {
             this.name = name;
@@ -168,7 +171,7 @@ public class DescribeCustomLineResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID.</p>
+         * <p>The unique request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>B57C121B-A45F-44D8-A9B2-13E5A5044195</p>
@@ -237,10 +240,10 @@ public class DescribeCustomLineResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The end IP address of the CIDR block.</p>
+             * <p>The end IP address of the segment.</p>
              * 
              * <strong>example:</strong>
-             * <p>11.1.1.3</p>
+             * <p>1.1.XX.XX</p>
              */
             public Builder endIp(String endIp) {
                 this.endIp = endIp;
@@ -248,10 +251,10 @@ public class DescribeCustomLineResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The start IP address of the CIDR block.</p>
+             * <p>The start IP address of the segment.</p>
              * 
              * <strong>example:</strong>
-             * <p>11.1.1.2</p>
+             * <p>1.2.XX.XX</p>
              */
             public Builder startIp(String startIp) {
                 this.startIp = startIp;

@@ -132,7 +132,7 @@ public class DescribeGtmInstanceStatusResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The number of unavailable addresses.</p>
+         * <p>The number of faulty addresses.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -154,7 +154,7 @@ public class DescribeGtmInstanceStatusResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID.</p>
+         * <p>The ID of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>389DFFA3-77A5-4A9E-BF3D-147C6F98A5BA</p>
@@ -165,10 +165,10 @@ public class DescribeGtmInstanceStatusResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The state of the instance. Valid values:</p>
+         * <p>The instance status. Valid values:</p>
          * <ul>
-         * <li>ALLOW: The operation on the instance is allowed.</li>
-         * <li>DENY: The operation on the instance is not allowed.</li>
+         * <li>ALLOW: Operations are allowed.</li>
+         * <li>DENY: Operations are denied.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -180,9 +180,9 @@ public class DescribeGtmInstanceStatusResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The reasons why the instance is in the current state. Valid values:</p>
+         * <p>The list of reasons for the instance status. Valid values:</p>
          * <ul>
-         * <li>INSTANCE_OPERATE_BLACK_LIST: The operation on the instance is not allowed.</li>
+         * <li>INSTANCE_OPERATE_BLACK_LIST: The instance is blacklisted.</li>
          * <li>BETA_INSTANCE: The instance is in public preview.</li>
          * </ul>
          * 
@@ -195,7 +195,7 @@ public class DescribeGtmInstanceStatusResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The number of unavailable access policies.</p>
+         * <p>The number of access policies whose currently effective address pools are unavailable.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -206,7 +206,7 @@ public class DescribeGtmInstanceStatusResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The number of access policies switched to the secondary address pool.</p>
+         * <p>The number of access policies that are switched to the secondary address pool.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>

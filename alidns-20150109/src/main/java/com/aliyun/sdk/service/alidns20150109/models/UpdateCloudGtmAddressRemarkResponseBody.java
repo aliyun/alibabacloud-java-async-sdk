@@ -67,7 +67,7 @@ public class UpdateCloudGtmAddressRemarkResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>Unique request identification code.</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>B57C121B-A45F-44D8-A9B2-13E5A5044195</p>
@@ -78,10 +78,12 @@ public class UpdateCloudGtmAddressRemarkResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the modification operation was successful:</p>
+         * <p>Indicates whether the operation was successful.</p>
          * <ul>
-         * <li>true: Operation was successful</li>
-         * <li>false: Operation was failed</li>
+         * <li><p>true: The operation was successful.</p>
+         * </li>
+         * <li><p>false: The operation failed.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>

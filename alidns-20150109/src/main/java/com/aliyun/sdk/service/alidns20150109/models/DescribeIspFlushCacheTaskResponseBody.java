@@ -171,7 +171,10 @@ public class DescribeIspFlushCacheTaskResponseBody extends TeaModel {
         } 
 
         /**
-         * CreateTime.
+         * <p>The time when the task was created. The time is displayed in UTC in the yyyy-MM-ddTHH:mmZ format.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2024-06-14T00:00Z</p>
          */
         public Builder createTime(String createTime) {
             this.createTime = createTime;
@@ -179,7 +182,10 @@ public class DescribeIspFlushCacheTaskResponseBody extends TeaModel {
         }
 
         /**
-         * CreateTimestamp.
+         * <p>The timestamp of the task creation time in milliseconds.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1718323200000</p>
          */
         public Builder createTimestamp(Long createTimestamp) {
             this.createTimestamp = createTimestamp;
@@ -187,7 +193,10 @@ public class DescribeIspFlushCacheTaskResponseBody extends TeaModel {
         }
 
         /**
-         * DomainName.
+         * <p>The domain name refreshed by the task.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>example.com</p>
          */
         public Builder domainName(String domainName) {
             this.domainName = domainName;
@@ -195,7 +204,7 @@ public class DescribeIspFlushCacheTaskResponseBody extends TeaModel {
         }
 
         /**
-         * FlushCacheResults.
+         * <p>The list of cache refresh results returned by region.</p>
          */
         public Builder flushCacheResults(java.util.List<FlushCacheResults> flushCacheResults) {
             this.flushCacheResults = flushCacheResults;
@@ -203,7 +212,10 @@ public class DescribeIspFlushCacheTaskResponseBody extends TeaModel {
         }
 
         /**
-         * InstanceId.
+         * <p>The ID of the cache refresh instance to which the task belongs.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>instance-123</p>
          */
         public Builder instanceId(String instanceId) {
             this.instanceId = instanceId;
@@ -211,7 +223,10 @@ public class DescribeIspFlushCacheTaskResponseBody extends TeaModel {
         }
 
         /**
-         * InstanceName.
+         * <p>The name of the cache refresh instance to which the task belongs.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>updated-name</p>
          */
         public Builder instanceName(String instanceName) {
             this.instanceName = instanceName;
@@ -219,7 +234,10 @@ public class DescribeIspFlushCacheTaskResponseBody extends TeaModel {
         }
 
         /**
-         * Isp.
+         * <p>The ISP refreshed by the task. A value of TELECOM indicates China Telecom.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>TELECOM</p>
          */
         public Builder isp(String isp) {
             this.isp = isp;
@@ -227,7 +245,10 @@ public class DescribeIspFlushCacheTaskResponseBody extends TeaModel {
         }
 
         /**
-         * RequestId.
+         * <p>The unique request ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>536E9CAD-DB30-4647-AC87-AA5CC38C5382</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -235,7 +256,10 @@ public class DescribeIspFlushCacheTaskResponseBody extends TeaModel {
         }
 
         /**
-         * TaskId.
+         * <p>The ID of the cache refresh task.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>123</p>
          */
         public Builder taskId(String taskId) {
             this.taskId = taskId;
@@ -243,7 +267,10 @@ public class DescribeIspFlushCacheTaskResponseBody extends TeaModel {
         }
 
         /**
-         * TaskStatus.
+         * <p>The status of the task. Valid values: EXECUTING, SUCCESSFUL, and FAILED.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>EXECUTING</p>
          */
         public Builder taskStatus(String taskStatus) {
             this.taskStatus = taskStatus;
@@ -335,7 +362,10 @@ public class DescribeIspFlushCacheTaskResponseBody extends TeaModel {
             } 
 
             /**
-             * Name.
+             * <p>The domain name of the DNS record.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>example.com</p>
              */
             public Builder name(String name) {
                 this.name = name;
@@ -343,7 +373,10 @@ public class DescribeIspFlushCacheTaskResponseBody extends TeaModel {
             }
 
             /**
-             * Record.
+             * <p>The value of the DNS record.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>192.0.2.1</p>
              */
             public Builder record(String record) {
                 this.record = record;
@@ -351,7 +384,10 @@ public class DescribeIspFlushCacheTaskResponseBody extends TeaModel {
             }
 
             /**
-             * Ttl.
+             * <p>The TTL of the DNS record, in seconds.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>600</p>
              */
             public Builder ttl(Long ttl) {
                 this.ttl = ttl;
@@ -359,7 +395,10 @@ public class DescribeIspFlushCacheTaskResponseBody extends TeaModel {
             }
 
             /**
-             * Type.
+             * <p>The type of the DNS record, such as an A record.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>A</p>
              */
             public Builder type(String type) {
                 this.type = type;
@@ -452,7 +491,7 @@ public class DescribeIspFlushCacheTaskResponseBody extends TeaModel {
             } 
 
             /**
-             * Answers.
+             * <p>The list of DNS records returned by the DNS node.</p>
              */
             public Builder answers(java.util.List<Answers> answers) {
                 this.answers = answers;
@@ -460,7 +499,10 @@ public class DescribeIspFlushCacheTaskResponseBody extends TeaModel {
             }
 
             /**
-             * NodeIp.
+             * <p>The IP address of the DNS node.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>192.0.2.1</p>
              */
             public Builder nodeIp(String nodeIp) {
                 this.nodeIp = nodeIp;
@@ -468,7 +510,10 @@ public class DescribeIspFlushCacheTaskResponseBody extends TeaModel {
             }
 
             /**
-             * SpName.
+             * <p>The name of the ISP to which the DNS node belongs.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>China Telecom</p>
              */
             public Builder spName(String spName) {
                 this.spName = spName;
@@ -476,7 +521,10 @@ public class DescribeIspFlushCacheTaskResponseBody extends TeaModel {
             }
 
             /**
-             * Status.
+             * <p>The cache refresh status of the DNS node.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>NOERROR</p>
              */
             public Builder status(String status) {
                 this.status = status;
@@ -543,7 +591,7 @@ public class DescribeIspFlushCacheTaskResponseBody extends TeaModel {
             } 
 
             /**
-             * DnsNodes.
+             * <p>The list of DNS node refresh results in the region.</p>
              */
             public Builder dnsNodes(java.util.List<DnsNodes> dnsNodes) {
                 this.dnsNodes = dnsNodes;
@@ -551,7 +599,10 @@ public class DescribeIspFlushCacheTaskResponseBody extends TeaModel {
             }
 
             /**
-             * Province.
+             * <p>The province to which the DNS node belongs.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Zhejiang Province</p>
              */
             public Builder province(String province) {
                 this.province = province;

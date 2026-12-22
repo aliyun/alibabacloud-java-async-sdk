@@ -159,7 +159,8 @@ public class DescribeRecordLogsRequest extends Request {
         } 
 
         /**
-         * <p>The domain name. You can call the <a href="https://www.alibabacloud.com/help/zh/dns/api-alidns-2015-01-09-describedomains?spm=a2c63.p38356.help-menu-search-29697.d_0">DescribeDomains</a> operation to obtain the domain name.</p>
+         * <p>The domain name. &lt;props=&quot;china&quot;&gt;You can call the <a href="https://www.alibabacloud.com/help/en/dns/api-alidns-2015-01-09-describedomains">DescribeDomains</a> operation to query domain names.
+         * &lt;props=&quot;intl&quot;&gt;You can call the <a href="https://www.alibabacloud.com/help/zh/dns/api-alidns-2015-01-09-describedomains?spm=a2c63.p38356.help-menu-search-29697.d_0">DescribeDomains</a> operation to query domain names.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -172,7 +173,7 @@ public class DescribeRecordLogsRequest extends Request {
         }
 
         /**
-         * <p>The keyword for searches in &quot;%KeyWord%&quot; mode. The value is not case-sensitive.</p>
+         * <p>The keyword. The search is performed in the <code>%KeyWord%</code> format and is case-insensitive.</p>
          * 
          * <strong>example:</strong>
          * <p>test</p>
@@ -184,7 +185,11 @@ public class DescribeRecordLogsRequest extends Request {
         }
 
         /**
-         * <p>The language.</p>
+         * <p>Specifies the language for the request and response. Default value: <strong>zh</strong>. Valid values:</p>
+         * <ul>
+         * <li><strong>zh</strong>: Chinese</li>
+         * <li><strong>en</strong>: English</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>en</p>
@@ -196,7 +201,7 @@ public class DescribeRecordLogsRequest extends Request {
         }
 
         /**
-         * <p>The page number. Pages start from page <strong>1</strong>. Default value: <strong>1</strong>.</p>
+         * <p>The number of the current page. Pages start from <strong>1</strong>. Default value: <strong>1</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -208,7 +213,7 @@ public class DescribeRecordLogsRequest extends Request {
         }
 
         /**
-         * <p>The number of entries per page. Valid values: <strong>1 to 100</strong>. Default value: <strong>20</strong>.</p>
+         * <p>The paging Settings for the number of entries to return on each page in a paged query. Maximum value: <strong>100</strong>. Default value: <strong>20</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -220,7 +225,7 @@ public class DescribeRecordLogsRequest extends Request {
         }
 
         /**
-         * <p>The start date of the query. Specify the start date in the <strong>YYYY-MM-DD</strong> format.</p>
+         * <p>The start time of the query. Format: <strong>YYYY-MM-DD</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>2015-12-12</p>
@@ -235,7 +240,7 @@ public class DescribeRecordLogsRequest extends Request {
          * <p>The IP address of the client.</p>
          * 
          * <strong>example:</strong>
-         * <p>1.1.1.1</p>
+         * <p>192.0.2.1</p>
          */
         public Builder userClientIp(String userClientIp) {
             this.putQueryParameter("UserClientIp", userClientIp);
@@ -244,7 +249,7 @@ public class DescribeRecordLogsRequest extends Request {
         }
 
         /**
-         * <p>The end date of the query. Specify the end date in the <strong>YYYY-MM-DD</strong> format.</p>
+         * <p>The end time of the query. Format: <strong>YYYY-MM-DD</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>2015-12-12</p>

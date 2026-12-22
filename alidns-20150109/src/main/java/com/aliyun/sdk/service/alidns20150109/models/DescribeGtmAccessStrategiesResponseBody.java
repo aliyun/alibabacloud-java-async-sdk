@@ -119,7 +119,7 @@ public class DescribeGtmAccessStrategiesResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The number of the page returned.</p>
+         * <p>The current page number. Pages start from 1. Default value: 1.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -130,7 +130,7 @@ public class DescribeGtmAccessStrategiesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The number of entries returned per page.</p>
+         * <p>The number of entries per page in the paging Settings for a paged query. Maximum value: 100. Default value: 20.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -141,7 +141,7 @@ public class DescribeGtmAccessStrategiesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the request.</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>0CCC9971-CEC9-4132-824B-4AE611C07623</p>
@@ -152,7 +152,7 @@ public class DescribeGtmAccessStrategiesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The returned list of access policies of the GTM instance.</p>
+         * Strategies.
          */
         public Builder strategies(Strategies strategies) {
             this.strategies = strategies;
@@ -160,7 +160,7 @@ public class DescribeGtmAccessStrategiesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of entries returned on all pages.</p>
+         * <p>The total number of entries.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -171,7 +171,7 @@ public class DescribeGtmAccessStrategiesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of pages returned.</p>
+         * <p>The total number of pages.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -266,10 +266,7 @@ public class DescribeGtmAccessStrategiesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The code of the access region group.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>DEFAULT</p>
+             * GroupCode.
              */
             public Builder groupCode(String groupCode) {
                 this.groupCode = groupCode;
@@ -277,7 +274,7 @@ public class DescribeGtmAccessStrategiesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the access region group.</p>
+             * GroupName.
              */
             public Builder groupName(String groupName) {
                 this.groupName = groupName;
@@ -285,10 +282,7 @@ public class DescribeGtmAccessStrategiesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The code for the line of the access region.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>default</p>
+             * LineCode.
              */
             public Builder lineCode(String lineCode) {
                 this.lineCode = lineCode;
@@ -296,7 +290,7 @@ public class DescribeGtmAccessStrategiesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name for the line of the access region.</p>
+             * LineName.
              */
             public Builder lineName(String lineName) {
                 this.lineName = lineName;
@@ -612,15 +606,7 @@ public class DescribeGtmAccessStrategiesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The access policy. Valid values:</p>
-             * <ul>
-             * <li><strong>AUTO</strong>: Automatic switch</li>
-             * <li><strong>DEFAULT</strong>: Default address pool</li>
-             * <li><strong>FAILOVER</strong>: Failover address pool</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>DEFAULT</p>
+             * AccessMode.
              */
             public Builder accessMode(String accessMode) {
                 this.accessMode = accessMode;
@@ -628,14 +614,7 @@ public class DescribeGtmAccessStrategiesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The access status. Valid values:</p>
-             * <ul>
-             * <li><strong>DEFAULT</strong>: The default address pool is currently accessed.</li>
-             * <li><strong>FAILOVER</strong>: The failover address pool is currently accessed.</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>DEFAULT</p>
+             * AccessStatus.
              */
             public Builder accessStatus(String accessStatus) {
                 this.accessStatus = accessStatus;
@@ -643,10 +622,7 @@ public class DescribeGtmAccessStrategiesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the access policy was created.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>2018-08-09T00:10Z</p>
+             * CreateTime.
              */
             public Builder createTime(String createTime) {
                 this.createTime = createTime;
@@ -662,10 +638,7 @@ public class DescribeGtmAccessStrategiesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the default address pool.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>hra0i1</p>
+             * DefaultAddrPoolId.
              */
             public Builder defaultAddrPoolId(String defaultAddrPoolId) {
                 this.defaultAddrPoolId = defaultAddrPoolId;
@@ -673,15 +646,7 @@ public class DescribeGtmAccessStrategiesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether health check was enabled for the default address pool. Valid values:</p>
-             * <ul>
-             * <li><strong>OPEN</strong>: Enabled</li>
-             * <li><strong>CLOSE</strong>: Disabled</li>
-             * <li><strong>UNCONFIGURED</strong>: Not configured</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>OPEN</p>
+             * DefaultAddrPoolMonitorStatus.
              */
             public Builder defaultAddrPoolMonitorStatus(String defaultAddrPoolMonitorStatus) {
                 this.defaultAddrPoolMonitorStatus = defaultAddrPoolMonitorStatus;
@@ -689,7 +654,7 @@ public class DescribeGtmAccessStrategiesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the default address pool.</p>
+             * DefaultAddrPoolName.
              */
             public Builder defaultAddrPoolName(String defaultAddrPoolName) {
                 this.defaultAddrPoolName = defaultAddrPoolName;
@@ -697,14 +662,7 @@ public class DescribeGtmAccessStrategiesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The availability status of the default address pool. Valid values:</p>
-             * <ul>
-             * <li><strong>AVAILABLE</strong>: Available</li>
-             * <li><strong>NOT_AVAILABLE</strong>: Unavailable</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>AVAILABLE</p>
+             * DefaultAddrPoolStatus.
              */
             public Builder defaultAddrPoolStatus(String defaultAddrPoolStatus) {
                 this.defaultAddrPoolStatus = defaultAddrPoolStatus;
@@ -712,10 +670,7 @@ public class DescribeGtmAccessStrategiesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the failover address pool.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>hra0i2</p>
+             * FailoverAddrPoolId.
              */
             public Builder failoverAddrPoolId(String failoverAddrPoolId) {
                 this.failoverAddrPoolId = failoverAddrPoolId;
@@ -723,10 +678,7 @@ public class DescribeGtmAccessStrategiesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether health check was enabled for the failover address pool.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>OPEN</p>
+             * FailoverAddrPoolMonitorStatus.
              */
             public Builder failoverAddrPoolMonitorStatus(String failoverAddrPoolMonitorStatus) {
                 this.failoverAddrPoolMonitorStatus = failoverAddrPoolMonitorStatus;
@@ -734,7 +686,7 @@ public class DescribeGtmAccessStrategiesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the failover address pool.</p>
+             * FailoverAddrPoolName.
              */
             public Builder failoverAddrPoolName(String failoverAddrPoolName) {
                 this.failoverAddrPoolName = failoverAddrPoolName;
@@ -742,10 +694,7 @@ public class DescribeGtmAccessStrategiesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The availability status of the failover address pool.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>AVAILABLE</p>
+             * FailoverAddrPoolStatus.
              */
             public Builder failoverAddrPoolStatus(String failoverAddrPoolStatus) {
                 this.failoverAddrPoolStatus = failoverAddrPoolStatus;
@@ -753,10 +702,7 @@ public class DescribeGtmAccessStrategiesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the GTM instance whose access policies you want to query.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>instance1</p>
+             * InstanceId.
              */
             public Builder instanceId(String instanceId) {
                 this.instanceId = instanceId;
@@ -764,7 +710,7 @@ public class DescribeGtmAccessStrategiesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The returned lines of access regions.</p>
+             * Lines.
              */
             public Builder lines(Lines lines) {
                 this.lines = lines;
@@ -772,10 +718,7 @@ public class DescribeGtmAccessStrategiesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the access policy.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>hra0hs</p>
+             * StrategyId.
              */
             public Builder strategyId(String strategyId) {
                 this.strategyId = strategyId;
@@ -783,10 +726,7 @@ public class DescribeGtmAccessStrategiesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The mode of the access policy. <strong>SELF_DEFINED</strong> indicates that the access policy is user-defined.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>SELF_DEFINED</p>
+             * StrategyMode.
              */
             public Builder strategyMode(String strategyMode) {
                 this.strategyMode = strategyMode;
@@ -794,7 +734,7 @@ public class DescribeGtmAccessStrategiesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the access policy.</p>
+             * StrategyName.
              */
             public Builder strategyName(String strategyName) {
                 this.strategyName = strategyName;

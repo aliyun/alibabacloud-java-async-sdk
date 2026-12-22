@@ -103,7 +103,7 @@ public class UpdateDNSSLBWeightRequest extends Request {
         } 
 
         /**
-         * <p>The language of the content within the request and response. Default value: <strong>zh</strong>. Valid values:</p>
+         * <p>Specifies the language of the request and response. Default value: <strong>zh</strong>. Valid values:</p>
          * <ul>
          * <li><strong>zh</strong>: Chinese</li>
          * <li><strong>en</strong>: English</li>
@@ -119,11 +119,11 @@ public class UpdateDNSSLBWeightRequest extends Request {
         }
 
         /**
-         * <p>The ID of the DNS record. You can call the <a href="https://www.alibabacloud.com/help/en/dns/api-alidns-2015-01-09-describedomainrecords?spm=a2c63.p38356.help-menu-search-29697.d_0">DescribeDomainRecords</a> operation to obtain the ID.</p>
+         * <p>The ID of the DNS record. &lt;props=&quot;china&quot;&gt;You can call the <a href="https://www.alibabacloud.com/help/en/dns/api-alidns-2015-01-09-describedomainrecords">DescribeDomainRecords</a> operation to retrieve the ID.&lt;props=&quot;intl&quot;&gt;You can call the <a href="https://www.alibabacloud.com/help/zh/dns/api-alidns-2015-01-09-describedomainrecords?spm=a2c63.p38356.help-menu-search-29697.d_0">DescribeDomainRecords</a> operation to retrieve the ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>9999985</p>
+         * <p>9********</p>
          */
         public Builder recordId(String recordId) {
             this.putQueryParameter("RecordId", recordId);
@@ -132,10 +132,10 @@ public class UpdateDNSSLBWeightRequest extends Request {
         }
 
         /**
-         * <p>The IP address of the client.</p>
+         * <p>The IP address of the user.</p>
          * 
          * <strong>example:</strong>
-         * <p>1.1.1.1</p>
+         * <p>192.0.2.1</p>
          */
         public Builder userClientIp(String userClientIp) {
             this.putQueryParameter("UserClientIp", userClientIp);
@@ -144,7 +144,7 @@ public class UpdateDNSSLBWeightRequest extends Request {
         }
 
         /**
-         * <p>The weight of the DNS record that you want to specify. Valid values: <code>1 to 100</code>.</p>
+         * <p>The new weight. Valid values: 1 to 100.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

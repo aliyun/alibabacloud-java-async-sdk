@@ -59,10 +59,10 @@ public class DescribeGtmRecoveryPlanAvailableConfigRequest extends Request {
         } 
 
         /**
-         * <p>The language in which the returned results are displayed. Valid values:</p>
+         * <p>The language of the response. Valid values:</p>
          * <ul>
-         * <li>zh: Chinese</li>
-         * <li>en: English</li>
+         * <li>zh: Chinese.</li>
+         * <li>en: English.</li>
          * </ul>
          * <p>Default value: en.</p>
          * 

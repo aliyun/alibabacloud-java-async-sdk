@@ -158,7 +158,7 @@ public class DescribeDnsGtmAccessStrategyAvailableConfigResponseBody extends Tea
         } 
 
         /**
-         * <p>The available address pools of the domain name type.</p>
+         * DomainAddrPools.
          */
         public Builder domainAddrPools(DomainAddrPools domainAddrPools) {
             this.domainAddrPools = domainAddrPools;
@@ -166,7 +166,7 @@ public class DescribeDnsGtmAccessStrategyAvailableConfigResponseBody extends Tea
         }
 
         /**
-         * <p>The available address pools of the IPv4 type.</p>
+         * Ipv4AddrPools.
          */
         public Builder ipv4AddrPools(Ipv4AddrPools ipv4AddrPools) {
             this.ipv4AddrPools = ipv4AddrPools;
@@ -174,7 +174,7 @@ public class DescribeDnsGtmAccessStrategyAvailableConfigResponseBody extends Tea
         }
 
         /**
-         * <p>The available address pools of the IPv6 type.</p>
+         * Ipv6AddrPools.
          */
         public Builder ipv6AddrPools(Ipv6AddrPools ipv6AddrPools) {
             this.ipv6AddrPools = ipv6AddrPools;
@@ -182,7 +182,7 @@ public class DescribeDnsGtmAccessStrategyAvailableConfigResponseBody extends Tea
         }
 
         /**
-         * <p>The source regions.</p>
+         * Lines.
          */
         public Builder lines(Lines lines) {
             this.lines = lines;
@@ -190,7 +190,7 @@ public class DescribeDnsGtmAccessStrategyAvailableConfigResponseBody extends Tea
         }
 
         /**
-         * <p>The ID of the request.</p>
+         * <p>The unique request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>C2851BA9-CE56-49AF-8D12-4FC6A49EE688</p>
@@ -225,7 +225,7 @@ public class DescribeDnsGtmAccessStrategyAvailableConfigResponseBody extends Tea
         }
 
         /**
-         * <p>Indicates whether we recommend that you set the source region to global.</p>
+         * <p>Indicates whether it is recommended to set a default line.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -307,10 +307,7 @@ public class DescribeDnsGtmAccessStrategyAvailableConfigResponseBody extends Tea
             } 
 
             /**
-             * <p>The number of addresses in the address pool.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>1</p>
+             * AddrCount.
              */
             public Builder addrCount(Integer addrCount) {
                 this.addrCount = addrCount;
@@ -318,10 +315,7 @@ public class DescribeDnsGtmAccessStrategyAvailableConfigResponseBody extends Tea
             }
 
             /**
-             * <p>The ID of the address pool.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>pool1</p>
+             * Id.
              */
             public Builder id(String id) {
                 this.id = id;
@@ -329,10 +323,7 @@ public class DescribeDnsGtmAccessStrategyAvailableConfigResponseBody extends Tea
             }
 
             /**
-             * <p>The name of the address pool.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>testpool</p>
+             * Name.
              */
             public Builder name(String name) {
                 this.name = name;
@@ -466,10 +457,7 @@ public class DescribeDnsGtmAccessStrategyAvailableConfigResponseBody extends Tea
             } 
 
             /**
-             * <p>The number of addresses in the address pool.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>1</p>
+             * AddrCount.
              */
             public Builder addrCount(Integer addrCount) {
                 this.addrCount = addrCount;
@@ -477,10 +465,7 @@ public class DescribeDnsGtmAccessStrategyAvailableConfigResponseBody extends Tea
             }
 
             /**
-             * <p>The ID of the address pool.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>pool1</p>
+             * Id.
              */
             public Builder id(String id) {
                 this.id = id;
@@ -488,10 +473,7 @@ public class DescribeDnsGtmAccessStrategyAvailableConfigResponseBody extends Tea
             }
 
             /**
-             * <p>The name of the address pool.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>testpool</p>
+             * Name.
              */
             public Builder name(String name) {
                 this.name = name;
@@ -625,10 +607,7 @@ public class DescribeDnsGtmAccessStrategyAvailableConfigResponseBody extends Tea
             } 
 
             /**
-             * <p>The number of addresses in the address pool.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>1</p>
+             * AddrCount.
              */
             public Builder addrCount(Integer addrCount) {
                 this.addrCount = addrCount;
@@ -636,10 +615,7 @@ public class DescribeDnsGtmAccessStrategyAvailableConfigResponseBody extends Tea
             }
 
             /**
-             * <p>The ID of the address pool.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>pool1</p>
+             * Id.
              */
             public Builder id(String id) {
                 this.id = id;
@@ -647,10 +623,7 @@ public class DescribeDnsGtmAccessStrategyAvailableConfigResponseBody extends Tea
             }
 
             /**
-             * <p>The name of the address pool.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>testpool</p>
+             * Name.
              */
             public Builder name(String name) {
                 this.name = name;
@@ -810,10 +783,7 @@ public class DescribeDnsGtmAccessStrategyAvailableConfigResponseBody extends Tea
             } 
 
             /**
-             * <p>The parent line code of the source region. Leave it blank if no parent line exists.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>telecom</p>
+             * FatherCode.
              */
             public Builder fatherCode(String fatherCode) {
                 this.fatherCode = fatherCode;
@@ -821,10 +791,7 @@ public class DescribeDnsGtmAccessStrategyAvailableConfigResponseBody extends Tea
             }
 
             /**
-             * <p>The line name of the source region.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>default</p>
+             * GroupCode.
              */
             public Builder groupCode(String groupCode) {
                 this.groupCode = groupCode;
@@ -832,10 +799,7 @@ public class DescribeDnsGtmAccessStrategyAvailableConfigResponseBody extends Tea
             }
 
             /**
-             * <p>The name of the source region group.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>global</p>
+             * GroupName.
              */
             public Builder groupName(String groupName) {
                 this.groupName = groupName;
@@ -843,10 +807,7 @@ public class DescribeDnsGtmAccessStrategyAvailableConfigResponseBody extends Tea
             }
 
             /**
-             * <p>The line code of the source region.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>default</p>
+             * LineCode.
              */
             public Builder lineCode(String lineCode) {
                 this.lineCode = lineCode;
@@ -854,10 +815,7 @@ public class DescribeDnsGtmAccessStrategyAvailableConfigResponseBody extends Tea
             }
 
             /**
-             * <p>The code of the source region group.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>global</p>
+             * LineName.
              */
             public Builder lineName(String lineName) {
                 this.lineName = lineName;

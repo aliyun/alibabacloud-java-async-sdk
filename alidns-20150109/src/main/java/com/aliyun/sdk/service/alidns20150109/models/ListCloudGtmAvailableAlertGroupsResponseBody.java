@@ -67,7 +67,7 @@ public class ListCloudGtmAvailableAlertGroupsResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The alert contact groups.</p>
+         * AlertGroups.
          */
         public Builder alertGroups(AlertGroups alertGroups) {
             this.alertGroups = alertGroups;
@@ -75,7 +75,7 @@ public class ListCloudGtmAvailableAlertGroupsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID.</p>
+         * <p>The unique request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>536E9CAD-DB30-4647-AC87-AA5CC38C5382</p>
@@ -131,10 +131,7 @@ public class ListCloudGtmAvailableAlertGroupsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The name of the alert contact group.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>[&quot;Default&quot;]</p>
+             * GroupName.
              */
             public Builder groupName(String groupName) {
                 this.groupName = groupName;

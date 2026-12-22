@@ -106,7 +106,7 @@ public class AddDomainRequest extends Request {
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>dns-example.top</p>
+         * <p>example.com</p>
          */
         public Builder domainName(String domainName) {
             this.putQueryParameter("DomainName", domainName);
@@ -115,10 +115,10 @@ public class AddDomainRequest extends Request {
         }
 
         /**
-         * <p>The ID of the group to which the domain name will belong. The default value is the ID of the default group.</p>
+         * <p>The ID of the domain name group. If this parameter is left empty, set to an empty string, or set to defaultGroup, the domain name is added to the default group. You can obtain the group ID by calling the AddDomainGroup operation.</p>
          * 
          * <strong>example:</strong>
-         * <p>2223</p>
+         * <p>defaultGroup</p>
          */
         public Builder groupId(String groupId) {
             this.putQueryParameter("GroupId", groupId);
@@ -144,10 +144,10 @@ public class AddDomainRequest extends Request {
         }
 
         /**
-         * <p>The ID of the resource group.</p>
+         * <p>The ID of the resource group to which the domain name belongs in Resource Management. If this parameter is left empty, the domain name belongs to the default resource group.</p>
          * 
          * <strong>example:</strong>
-         * <p>rg-resourcegroupid</p>
+         * <p>******resourcegroupid</p>
          */
         public Builder resourceGroupId(String resourceGroupId) {
             this.putQueryParameter("ResourceGroupId", resourceGroupId);

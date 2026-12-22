@@ -67,7 +67,7 @@ public class DescribeInterAuthStatisticsZoneOverviewResponseBody extends TeaMode
         } 
 
         /**
-         * Data.
+         * <p>The list of returned data.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -157,7 +157,10 @@ public class DescribeInterAuthStatisticsZoneOverviewResponseBody extends TeaMode
             } 
 
             /**
-             * RefusedDomainCount.
+             * <p>The number of domain names with refused responses.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>6</p>
              */
             public Builder refusedDomainCount(Long refusedDomainCount) {
                 this.refusedDomainCount = refusedDomainCount;
@@ -165,7 +168,10 @@ public class DescribeInterAuthStatisticsZoneOverviewResponseBody extends TeaMode
             }
 
             /**
-             * SuddenDropDomainCount.
+             * <p>The number of domain names with a sudden drop in QPS.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>66</p>
              */
             public Builder suddenDropDomainCount(Long suddenDropDomainCount) {
                 this.suddenDropDomainCount = suddenDropDomainCount;
@@ -173,7 +179,10 @@ public class DescribeInterAuthStatisticsZoneOverviewResponseBody extends TeaMode
             }
 
             /**
-             * SuddenIncreaseDomainCount.
+             * <p>The number of domain names with a sudden increase in QPS.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>56</p>
              */
             public Builder suddenIncreaseDomainCount(Long suddenIncreaseDomainCount) {
                 this.suddenIncreaseDomainCount = suddenIncreaseDomainCount;

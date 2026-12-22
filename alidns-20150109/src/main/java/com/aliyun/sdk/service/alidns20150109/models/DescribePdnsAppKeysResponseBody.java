@@ -67,7 +67,7 @@ public class DescribePdnsAppKeysResponseBody extends TeaModel {
         } 
 
         /**
-         * AppKeys.
+         * <p>The list of Public DNS AppKeys.</p>
          */
         public Builder appKeys(java.util.List<AppKeys> appKeys) {
             this.appKeys = appKeys;
@@ -75,7 +75,10 @@ public class DescribePdnsAppKeysResponseBody extends TeaModel {
         }
 
         /**
-         * RequestId.
+         * <p>The ID of the request.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>536E9CAD-DB30-4647-AC87-AA5CC38C5382</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -154,7 +157,10 @@ public class DescribePdnsAppKeysResponseBody extends TeaModel {
             } 
 
             /**
-             * ClusterId.
+             * <p>The ID of the edge DNS cluster.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>cluster1</p>
              */
             public Builder clusterId(String clusterId) {
                 this.clusterId = clusterId;
@@ -162,7 +168,10 @@ public class DescribePdnsAppKeysResponseBody extends TeaModel {
             }
 
             /**
-             * ClusterName.
+             * <p>The name of the edge DNS cluster.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>dns-cluster-example</p>
              */
             public Builder clusterName(String clusterName) {
                 this.clusterName = clusterName;
@@ -170,7 +179,10 @@ public class DescribePdnsAppKeysResponseBody extends TeaModel {
             }
 
             /**
-             * ClusterUserId.
+             * <p>The ID of the user to which the edge DNS cluster belongs.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1</p>
              */
             public Builder clusterUserId(String clusterUserId) {
                 this.clusterUserId = clusterUserId;
@@ -289,7 +301,10 @@ public class DescribePdnsAppKeysResponseBody extends TeaModel {
             } 
 
             /**
-             * AppKeyId.
+             * <p>The ID of the Public DNS AppKey.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>123456_789012</p>
              */
             public Builder appKeyId(String appKeyId) {
                 this.appKeyId = appKeyId;
@@ -297,7 +312,7 @@ public class DescribePdnsAppKeysResponseBody extends TeaModel {
             }
 
             /**
-             * BindEdgeDnsClusters.
+             * <p>The list of edge DNS clusters bound to the AppKey.</p>
              */
             public Builder bindEdgeDnsClusters(java.util.List<BindEdgeDnsClusters> bindEdgeDnsClusters) {
                 this.bindEdgeDnsClusters = bindEdgeDnsClusters;
@@ -305,7 +320,10 @@ public class DescribePdnsAppKeysResponseBody extends TeaModel {
             }
 
             /**
-             * CreateDate.
+             * <p>The time when the AppKey was created. The time is displayed in UTC+8 in the yyyy-MM-dd HH:mm:ss format.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>2024-06-14 08:00:00</p>
              */
             public Builder createDate(String createDate) {
                 this.createDate = createDate;
@@ -313,7 +331,10 @@ public class DescribePdnsAppKeysResponseBody extends TeaModel {
             }
 
             /**
-             * CreateTimestamp.
+             * <p>The time when the AppKey was created, represented as a timestamp in milliseconds.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1527690629357</p>
              */
             public Builder createTimestamp(Long createTimestamp) {
                 this.createTimestamp = createTimestamp;
@@ -321,7 +342,10 @@ public class DescribePdnsAppKeysResponseBody extends TeaModel {
             }
 
             /**
-             * Remark.
+             * <p>The remark entered when the AppKey was created or modified.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Test remark</p>
              */
             public Builder remark(String remark) {
                 this.remark = remark;
@@ -329,7 +353,10 @@ public class DescribePdnsAppKeysResponseBody extends TeaModel {
             }
 
             /**
-             * State.
+             * <p>The status of the AppKey. Valid values: OPENED: enabled. CLOSED: disabled.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>OPENED</p>
              */
             public Builder state(String state) {
                 this.state = state;

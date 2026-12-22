@@ -67,7 +67,7 @@ public class DescribeSupportLinesResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The Alibaba Cloud DNS lines.</p>
+         * RecordLines.
          */
         public Builder recordLines(RecordLines recordLines) {
             this.recordLines = recordLines;
@@ -75,7 +75,10 @@ public class DescribeSupportLinesResponseBody extends TeaModel {
         }
 
         /**
-         * RequestId.
+         * <p>The request ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>CFDA0830-7D6E-4C13-8632-B57C7EDCF079</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -167,10 +170,7 @@ public class DescribeSupportLinesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The code of the parent line. Currently, no data is returned.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>unicom</p>
+             * FatherCode.
              */
             public Builder fatherCode(String fatherCode) {
                 this.fatherCode = fatherCode;
@@ -178,10 +178,7 @@ public class DescribeSupportLinesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The code of the child line.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>cn_unicom_shanxi</p>
+             * LineCode.
              */
             public Builder lineCode(String lineCode) {
                 this.lineCode = lineCode;
@@ -189,10 +186,7 @@ public class DescribeSupportLinesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The display name of the line.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>China Unicom</p>
+             * LineDisplayName.
              */
             public Builder lineDisplayName(String lineDisplayName) {
                 this.lineDisplayName = lineDisplayName;
@@ -200,10 +194,7 @@ public class DescribeSupportLinesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the child line.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>China Unicom_Shanxi</p>
+             * LineName.
              */
             public Builder lineName(String lineName) {
                 this.lineName = lineName;

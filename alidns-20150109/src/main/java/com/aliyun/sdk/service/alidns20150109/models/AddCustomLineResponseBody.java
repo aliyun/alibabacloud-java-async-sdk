@@ -83,7 +83,7 @@ public class AddCustomLineResponseBody extends TeaModel {
          * <p>The code of the custom line.</p>
          * 
          * <strong>example:</strong>
-         * <p>hra0yc-597</p>
+         * <p>hra0yc-5******</p>
          */
         public Builder lineCode(String lineCode) {
             this.lineCode = lineCode;
@@ -94,7 +94,7 @@ public class AddCustomLineResponseBody extends TeaModel {
          * <p>The unique ID of the custom line.</p>
          * 
          * <strong>example:</strong>
-         * <p>597</p>
+         * <p>5*****</p>
          */
         public Builder lineId(Long lineId) {
             this.lineId = lineId;

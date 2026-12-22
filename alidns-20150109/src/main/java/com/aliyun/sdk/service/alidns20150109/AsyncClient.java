@@ -21,8 +21,8 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>In each CIDR block, the end IP address must be greater than or equal to the start IP address.\
-     * The CIDR blocks that are specified for all custom lines of a domain name cannot be overlapped.</p>
+     * <p>The IP addresses in each IP address segment must meet the following condition: EndIp &gt;= StartIp.
+     * The IP address ranges of all IP address segments in all custom lines under a domain name must not overlap.</p>
      * 
      * @param request the request parameters of AddCustomLine  AddCustomLineRequest
      * @return AddCustomLineResponse
@@ -49,7 +49,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>**</p>
+     * <hr>
      * 
      * @param request the request parameters of AddDnsGtmMonitor  AddDnsGtmMonitorRequest
      * @return AddDnsGtmMonitorResponse
@@ -58,8 +58,9 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>For more information about how to check whether a domain name is valid, see
-     * <a href="https://www.alibabacloud.com/help/zh/doc-detail/67788.htm">Domain name validity</a>.</p>
+     * <p>For information about domain name validity, see:
+     * &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/document_detail/67788.html">Domain name validity</a>.
+     * &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/zh/doc-detail/67788.htm">Domain name validity</a>.</p>
      * 
      * @param request the request parameters of AddDomain  AddDomainRequest
      * @return AddDomainResponse
@@ -109,12 +110,24 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<AddGtmRecoveryPlanResponse> addGtmRecoveryPlan(AddGtmRecoveryPlanRequest request);
 
     /**
+     * <b>description</b> :
+     * <ul>
+     * <li>You can specify the domain name (DomainName), page number (PageNumber), and number of entries per page (PageSize) to query the DNS record list of a domain name.</li>
+     * <li>You can specify the host record keyword (RRKeyWord), record type keyword (TypeKeyWord), or record value keyword (ValueKeyWord) to query DNS records that contain the specified keyword.</li>
+     * <li>By default, the DNS record list is sorted in descending order of the time when the records were added.</li>
+     * <li>You can specify the ID of a domain name group (GroupId). All domain names represent all domain names, and the default group represents domain names that are not assigned to any group.</li>
+     * </ul>
+     * 
      * @param request the request parameters of AddRecursionRecord  AddRecursionRecordRequest
      * @return AddRecursionRecordResponse
      */
     CompletableFuture<AddRecursionRecordResponse> addRecursionRecord(AddRecursionRecordRequest request);
 
     /**
+     * <b>description</b> :
+     * <p>The end IP address of each IP range must be greater than or equal to the start IP address.
+     * The IP address ranges of all IP ranges in all custom lines for a domain name cannot overlap.</p>
+     * 
      * @param request the request parameters of AddRecursionZone  AddRecursionZoneRequest
      * @return AddRecursionZoneResponse
      */
@@ -122,13 +135,9 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <h2>请求说明</h2>
+     * <h2>Request description</h2>
      * <ul>
-     * <li>本接口专为注册局用户设计，允许他们更新指定顶级域名（TLD）的各种属性。</li>
-     * <li>必须提供<code>RegistryId</code>和<code>Tld</code>参数以标识要修改的具体TLD。</li>
-     * <li>可选参数包括但不限于宽限期设置、DNS解析缓存时间、价格设定等，这些都可根据需要进行调整。</li>
-     * <li>环境(<code>Env</code>)参数指定了API调用的目标环境，默认值为“DAILY”表示日常测试环境；正式上线前，请确保已正确设置此参数。</li>
-     * <li>某些时间戳字段如<code>SunriseStartTimeStamp</code>要求输入Unix时间戳格式的数据。</li>
+     * <li>This operation adds the serverHold attribute for a specified domain name.</li>
      * </ul>
      * 
      * @param request the request parameters of AddRspDomainServerHoldStatusForGateway  AddRspDomainServerHoldStatusForGatewayRequest
@@ -138,13 +147,9 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <h2>请求说明</h2>
+     * <h2>Operation description</h2>
      * <ul>
-     * <li>本接口专为注册局用户设计，允许他们更新指定顶级域名（TLD）的各种属性。</li>
-     * <li>必须提供<code>RegistryId</code>和<code>Tld</code>参数以标识要修改的具体TLD。</li>
-     * <li>可选参数包括但不限于宽限期设置、DNS解析缓存时间、价格设定等，这些都可根据需要进行调整。</li>
-     * <li>环境(<code>Env</code>)参数指定了API调用的目标环境，默认值为“DAILY”表示日常测试环境；正式上线前，请确保已正确设置此参数。</li>
-     * <li>某些时间戳字段如<code>SunriseStartTimeStamp</code>要求输入Unix时间戳格式的数据。</li>
+     * <li>This operation adds the serverHold status information for a specified domain name.</li>
      * </ul>
      * 
      * @param request the request parameters of AddRspDomainServerHoldStatusForGatewayOte  AddRspDomainServerHoldStatusForGatewayOteRequest
@@ -154,8 +159,8 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>A paid Alibaba Cloud DNS instance whose ID starts with dns is an instance of the new version. You can call this API operation to bind multiple domain names to the instance. If the upper limit is exceeded, an error message is returned.\
-     * A paid Alibaba Cloud DNS instance whose ID does not start with dns is an instance of the old version. You can call this API operation to bind only one domain name to the instance. However, if the instance is already bound to a domain name, you must unbind the original domain name from the instance and bind the desired domain name to the instance.</p>
+     * <p>An instance is considered a new instance if its ID starts with \&quot;dns-\&quot;. New instances support multiple domain names. You can call this operation to bind domain names directly to the instance. An error occurs if the number of domain names exceeds the instance\&quot;s limit.
+     * An instance is considered a legacy instance if its ID does not start with \&quot;dns-\&quot;. Legacy instances support only one domain name. If you call this operation on a legacy instance that already has a domain name, the existing domain name is replaced.</p>
      * 
      * @param request the request parameters of BindInstanceDomains  BindInstanceDomainsRequest
      * @return BindInstanceDomainsResponse
@@ -164,7 +169,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>You can specify GroupId to move a domain name to a specific domain name group. You can move the domain name to the group that contains all domain names or the default group.</p>
+     * <p>You can specify the ID of a domain name group (GroupId). The All Domains group contains all domain names, while the Default group contains domain names that are not assigned to any group.</p>
      * 
      * @param request the request parameters of ChangeDomainGroup  ChangeDomainGroupRequest
      * @return ChangeDomainGroupResponse
@@ -173,9 +178,9 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>  <strong>You can call this operation regardless of whether the Alibaba Cloud DNS instance is bound to a domain name. You can also call this operation to unbind the domain name from the Alibaba Cloud DNS instance by leaving the NewDomain parameter empty.</strong></p>
      * <ul>
-     * <li>**This operation applies to instances of the custom edition. To change the domain name that is bound to an Alibaba Cloud DNS instance of Personal Edition, Enterprise Standard Edition, or Enterprise Ultimate Edition, call the BindInstanceDomains operation.</li>
+     * <li><strong>Call this operation regardless of whether the Alibaba Cloud DNS instance is currently bound to a domain name. To unbind a domain name from the instance, also call this operation and leave NewDomain empty.</strong></li>
+     * <li><strong>This operation applies to legacy instances. For instances of new editions, such as Personal Edition, Enterprise Standard Edition, and Enterprise Ultimate Edition, call the BindInstanceDomains operation.</strong></li>
      * </ul>
      * 
      * @param request the request parameters of ChangeDomainOfDnsProduct  ChangeDomainOfDnsProductRequest
@@ -312,7 +317,7 @@ public interface AsyncClient extends SdkAutoCloseable {
     /**
      * <b>description</b> :
      * <blockquote>
-     * <p> The default group cannot be deleted.</p>
+     * <p>The default group cannot be deleted.</p>
      * </blockquote>
      * 
      * @param request the request parameters of DeleteDomainGroup  DeleteDomainGroupRequest
@@ -351,6 +356,9 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<DeleteRecursionRecordResponse> deleteRecursionRecord(DeleteRecursionRecordRequest request);
 
     /**
+     * <b>description</b> :
+     * <p>If a zone contains locked DNS records, this operation does not delete them.</p>
+     * 
      * @param request the request parameters of DeleteRecursionZone  DeleteRecursionZoneRequest
      * @return DeleteRecursionZoneResponse
      */
@@ -358,7 +366,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>If the DNS records to be deleted contain locked DNS records, the locked DNS records will not be deleted.</p>
+     * <p>Locked DNS records will not be deleted.</p>
      * 
      * @param request the request parameters of DeleteSubDomainRecords  DeleteSubDomainRecordsRequest
      * @return DeleteSubDomainRecordsResponse
@@ -403,7 +411,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Before you call this operation, make sure that the batch operation task is complete.</p>
+     * <p><em>Prerequisite: You can call this operation after the batch task is complete.</em>*</p>
      * 
      * @param request the request parameters of DescribeBatchResultDetail  DescribeBatchResultDetailRequest
      * @return DescribeBatchResultDetailResponse
@@ -593,7 +601,7 @@ public interface AsyncClient extends SdkAutoCloseable {
     /**
      * <b>description</b> :
      * <blockquote>
-     * <p> If the response parameters of an Alibaba Cloud DNS instance do not contain domain names, no domain names are bound to the instance.</p>
+     * <p><strong>If no domain name is included in the response parameters, it indicates that no domain name is bound to the Alibaba Cloud DNS product.</strong></p>
      * </blockquote>
      * 
      * @param request the request parameters of DescribeDnsProductInstances  DescribeDnsProductInstancesRequest
@@ -651,7 +659,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>In this example, the domain name is bound to an instance of Alibaba Cloud DNS Enterprise Ultimate Edition. For more information about valid Domain Name System (DNS) request lines, see the return values of the RecordLines parameter.</p>
+     * <p>In this example, the instance bound to the domain name is Enterprise Ultimate Edition. For line enumeration information, refer to the return value of RecordLines.</p>
      * 
      * @param request the request parameters of DescribeDomainInfo  DescribeDomainInfoRequest
      * @return DescribeDomainInfoResponse
@@ -667,7 +675,7 @@ public interface AsyncClient extends SdkAutoCloseable {
     /**
      * <b>description</b> :
      * <blockquote>
-     * <p> You can call this operation to query the authoritative servers of a domain name registry to obtain the name servers for a domain name. If the domain name is in an invalid state, such as serverHold or clientHold, an error may be returned.</p>
+     * <p>This operation directly queries the authoritative server of the domain name registry to retrieve the DNS server names for the domain name. An error may be returned if the domain name is inactive. For example, if the domain name has a serverHold or clientHold status, or has not passed identity verification.</p>
      * </blockquote>
      * 
      * @param request the request parameters of DescribeDomainNs  DescribeDomainNsRequest
@@ -676,10 +684,6 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<DescribeDomainNsResponse> describeDomainNs(DescribeDomainNsRequest request);
 
     /**
-     * <b>description</b> :
-     * <h2>Debugging</h2>
-     * <p><a href="https://api.aliyun.com/#product=Alidns%5C&api=DescribeDomainRecordInfo%5C&type=RPC%5C&version=2015-01-09">OpenAPI Explorer automatically calculates the signature value. For your convenience, we recommend that you call this operation in OpenAPI Explorer. OpenAPI Explorer dynamically generates the sample code of the operation for different SDKs.</a></p>
-     * 
      * @param request the request parameters of DescribeDomainRecordInfo  DescribeDomainRecordInfoRequest
      * @return DescribeDomainRecordInfoResponse
      */
@@ -687,11 +691,11 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>  You can specify DomainName, PageNumber, and PageSize to query the DNS records of the specified domain names.</p>
      * <ul>
-     * <li>You can also specify RRKeyWord, TypeKeyWord, or ValueKeyWord to query the DNS records that contain the specified keyword.</li>
-     * <li>By default, the DNS records are sorted in reverse chronological order based on the time when they were added.</li>
-     * <li>You can specify GroupId to query the DNS records of the specified domain names based on the group ID. You can query the DNS records of all domain names and the domain names in the default group.</li>
+     * <li>You can specify the domain name (DomainName), page number (PageNumber), and page size (PageSize) to retrieve a list of DNS records.</li>
+     * <li>You can specify a keyword for the host record (RRKeyWord), record type (TypeKeyWord), or record value (ValueKeyWord) to query DNS records that contain the keyword.</li>
+     * <li>By default, DNS records are sorted in descending order by the time they were added.</li>
+     * <li>You can specify a domain group ID (GroupId) to query the DNS records in a specific group.</li>
      * </ul>
      * 
      * @param request the request parameters of DescribeDomainRecords  DescribeDomainRecordsRequest
@@ -707,7 +711,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Real-time data is collected per hour.</p>
+     * <p>The statistical dimension for real-time data is hourly.</p>
      * 
      * @param request the request parameters of DescribeDomainStatistics  DescribeDomainStatisticsRequest
      * @return DescribeDomainStatisticsResponse
@@ -722,12 +726,12 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>  You can specify the PageNumber and PageSize parameters to query domain names.</p>
-     * <ul>
-     * <li>You can specify the KeyWord parameter to query domain names that contain the specified keyword.</li>
-     * <li>By default, the domain names in a list are sorted in descending order of the time they were added.</li>
-     * <li>You can specify the GroupId parameter. If you do not specify this parameter, all domain names are queried by default.</li>
-     * </ul>
+     * <ol>
+     * <li>You can specify the page number (PageNumber) and the number of entries per page (PageSize) to retrieve the domain name list.</li>
+     * <li>You can specify a keyword (KeyWord) to query domain names that contain the keyword.</li>
+     * <li>By default, the domain name list is sorted in descending order of the time when the domain names were added.</li>
+     * <li>You can specify a domain name group ID (GroupId). All domain names represent all domains, and the default group represents domain names that are not assigned to any group.</li>
+     * </ol>
      * 
      * @param request the request parameters of DescribeDomains  DescribeDomainsRequest
      * @return DescribeDomainsResponse
@@ -837,24 +841,42 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<DescribeInstanceDomainsResponse> describeInstanceDomains(DescribeInstanceDomainsRequest request);
 
     /**
+     * <b>description</b> :
+     * <p>Only customers who are added to the whitelist can call this API operation. If you need to use this API operation, contact your Alibaba Cloud account manager or apply for whitelist access by submitting a ticket.</p>
+     * 
      * @param request the request parameters of DescribeInterAuthStatisticsGlobalOverview  DescribeInterAuthStatisticsGlobalOverviewRequest
      * @return DescribeInterAuthStatisticsGlobalOverviewResponse
      */
     CompletableFuture<DescribeInterAuthStatisticsGlobalOverviewResponse> describeInterAuthStatisticsGlobalOverview(DescribeInterAuthStatisticsGlobalOverviewRequest request);
 
     /**
+     * <b>description</b> :
+     * <ul>
+     * <li>The statistical dimension for real-time data is hourly.</li>
+     * <li>This API operation can only be invoked by customers added to the whitelist. To use this API operation, contact your Alibaba Cloud account manager or submit a ticket to apply for whitelist access permissions.</li>
+     * </ul>
+     * 
      * @param request the request parameters of DescribeInterAuthStatisticsHistory  DescribeInterAuthStatisticsHistoryRequest
      * @return DescribeInterAuthStatisticsHistoryResponse
      */
     CompletableFuture<DescribeInterAuthStatisticsHistoryResponse> describeInterAuthStatisticsHistory(DescribeInterAuthStatisticsHistoryRequest request);
 
     /**
+     * <b>description</b> :
+     * <ul>
+     * <li>The statistical dimension for real-time data is by hour.</li>
+     * <li>This API operation can only be invoked by customers who have been added to the whitelist. If you need to use this API operation, contact your Alibaba Cloud account manager or submit a ticket to apply for whitelist access permissions.</li>
+     * </ul>
+     * 
      * @param request the request parameters of DescribeInterAuthStatisticsSummary  DescribeInterAuthStatisticsSummaryRequest
      * @return DescribeInterAuthStatisticsSummaryResponse
      */
     CompletableFuture<DescribeInterAuthStatisticsSummaryResponse> describeInterAuthStatisticsSummary(DescribeInterAuthStatisticsSummaryRequest request);
 
     /**
+     * <b>description</b> :
+     * <p>Only customers who have been added to the whitelist can invoke this API operation. To use this API operation, contact your Alibaba Cloud account manager or submit a ticket to apply for whitelist access permissions.</p>
+     * 
      * @param request the request parameters of DescribeInterAuthStatisticsZoneOverview  DescribeInterAuthStatisticsZoneOverviewRequest
      * @return DescribeInterAuthStatisticsZoneOverviewResponse
      */
@@ -945,6 +967,14 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<DescribePdnsThreatStatisticsResponse> describePdnsThreatStatistics(DescribePdnsThreatStatisticsRequest request);
 
     /**
+     * <b>description</b> :
+     * <ol>
+     * <li>You can specify the page number (PageNumber) and the number of entries per page (PageSize) to retrieve the domain name list.</li>
+     * <li>You can specify a keyword (KeyWord) to query domain names that contain the keyword.</li>
+     * <li>By default, the domain name list is sorted by the time when domain names were added, from the most recent to the earliest.</li>
+     * <li>You can specify the ID of a domain name group (GroupId). All domain names represent all domain names, and the default group represents domain names that are not assigned to any group.</li>
+     * </ol>
+     * 
      * @param request the request parameters of DescribePdnsUdpIpSegments  DescribePdnsUdpIpSegmentsRequest
      * @return DescribePdnsUdpIpSegmentsResponse
      */
@@ -970,7 +1000,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Real-time data is collected per hour.</p>
+     * <p>Real-time data is collected hourly.</p>
      * 
      * @param request the request parameters of DescribeRecordStatistics  DescribeRecordStatisticsRequest
      * @return DescribeRecordStatisticsResponse
@@ -990,6 +1020,9 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<DescribeRecursionRecordResponse> describeRecursionRecord(DescribeRecursionRecordRequest request);
 
     /**
+     * <b>description</b> :
+     * <p>Real-time data is aggregated on an hourly basis.</p>
+     * 
      * @param request the request parameters of DescribeRecursionZone  DescribeRecursionZoneRequest
      * @return DescribeRecursionZoneResponse
      */
@@ -1027,8 +1060,9 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>For more information about the difference between primary domain names and subdomain names, see
-     * <a href="https://www.alibabacloud.com/help/zh/faq-detail/39803.htm">Subdomain levels</a>. For example, if you enter <code>www.abc.com</code>, abc.com is obtained.</p>
+     * <p>For more information about primary and subdomain name levels, see
+     * &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/document_detail/39803.html?spm=a2c4g.2357293.0.0.211f41ffUR1cPb">Domain name levels</a>. For example, if you enter <code>www.abc.com</code>, the output is abc.com.
+     * &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/zh/faq-detail/39803.htm">Domain name levels</a>. For example, if you enter <code>www.abc.com</code>, the output is abc.com.</p>
      * 
      * @param request the request parameters of GetMainDomainName  GetMainDomainNameRequest
      * @return GetMainDomainNameResponse
@@ -1114,6 +1148,14 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<ListRecursionRecordsResponse> listRecursionRecords(ListRecursionRecordsRequest request);
 
     /**
+     * <b>description</b> :
+     * <ul>
+     * <li>Specify at least one of the ResourceId.N or Tag.N (Tag.N.Key and Tag.N.Value) parameters in the request to determine the objects to retrieve.</li>
+     * <li>Tag.N is a tag of a resource and consists of a key-value pair. If you specify only Tag.N.Key, all tag values associated with the tag key are returned. If you specify only Tag.N.Value, an error is reported.</li>
+     * <li>If you specify both Tag.N and ResourceId.N to filter tags, the ResourceId.N parameter must meet all the specified tag key-value pairs.</li>
+     * <li>If you specify multiple tag key-value pairs, the returned resources contain all the specified key-value pairs.</li>
+     * </ul>
+     * 
      * @param request the request parameters of ListRecursionZones  ListRecursionZonesRequest
      * @return ListRecursionZonesResponse
      */
@@ -1121,11 +1163,11 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>  Set ResourceId.N or Tag.N that consists of Tag.N.Key and Tag.N.Value in the request to specify the object to be queried.</p>
      * <ul>
-     * <li>Tag.N is a resource tag that consists of a key-value pair. If you set only Tag.N.Key, all tag values that are assigned to the specified key are returned. If you set only Tag.N.Value, an error message is returned.</li>
-     * <li>If you set both Tag.N and ResourceId.N to filter tags, ResourceId.N must match all specified key-value pairs.</li>
-     * <li>If you specify multiple key-value pairs, resources that contain these key-value pairs are returned.</li>
+     * <li>To specify the objects to retrieve, your request must contain at least one of the following parameters: <code>ResourceId.N</code> or <code>Tag.N</code> (which consists of Tag.N.Key and Tag.N.Value).</li>
+     * <li>Tag.N is a resource tag that consists of a key-value pair. If you specify only Tag.N.Key, all tag values associated with that tag key are returned. An error occurs if you specify only Tag.N.Value.</li>
+     * <li>If you specify both Tag.N and ResourceId.N to filter resources, only the resources that are specified by ResourceId.N and match all the specified tag key-value pairs are returned.</li>
+     * <li>If you specify multiple tag key-value pairs, only the resources that have all the specified key-value pairs are returned.</li>
      * </ul>
      * 
      * @param request the request parameters of ListTagResources  ListTagResourcesRequest
@@ -1135,9 +1177,9 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>If the operation succeeds, the names of DNS servers change to those of Alibaba Cloud DNS servers (ending with hichina.com).</p>
+     * <p>After the operation is successful, the DNS servers are changed to Alibaba Cloud DNS servers. The names of these new servers end with hichina.com.</p>
      * <blockquote>
-     * <p> **Before you call this operation, make sure that your domain name has been registered with Alibaba Cloud and the DNS servers in use are not Alibaba Cloud DNS servers.</p>
+     * <p><strong>Prerequisite: This operation applies to domain names that are registered with Alibaba Cloud and currently use third-party DNS servers.</strong></p>
      * </blockquote>
      * 
      * @param request the request parameters of ModifyHichinaDomainDNS  ModifyHichinaDomainDNSRequest
@@ -1159,7 +1201,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Scenario: You need to execute a large number of tasks related to DNS resolution and you do not have high requirements for efficiency.</p>
+     * <p>Scenarios: You have a large number of parse operation nodes to execute, but do not require high efficiency for node execution.</p>
      * 
      * @param request the request parameters of OperateBatchDomain  OperateBatchDomainRequest
      * @return OperateBatchDomainResponse
@@ -1192,13 +1234,9 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <h2>请求说明</h2>
+     * <h2>Description</h2>
      * <ul>
-     * <li>本接口专为注册局用户设计，允许他们更新指定顶级域名（TLD）的各种属性。</li>
-     * <li>必须提供<code>RegistryId</code>和<code>Tld</code>参数以标识要修改的具体TLD。</li>
-     * <li>可选参数包括但不限于宽限期设置、DNS解析缓存时间、价格设定等，这些都可根据需要进行调整。</li>
-     * <li>环境(<code>Env</code>)参数指定了API调用的目标环境，默认值为“DAILY”表示日常测试环境；正式上线前，请确保已正确设置此参数。</li>
-     * <li>某些时间戳字段如<code>SunriseStartTimeStamp</code>要求输入Unix时间戳格式的数据。</li>
+     * <li>This operation removes the serverHold status of a specified domain name.</li>
      * </ul>
      * 
      * @param request the request parameters of RemoveRspDomainServerHoldStatusForGateway  RemoveRspDomainServerHoldStatusForGatewayRequest
@@ -1208,13 +1246,9 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <h2>请求说明</h2>
+     * <h2>Description</h2>
      * <ul>
-     * <li>本接口专为注册局用户设计，允许他们更新指定顶级域名（TLD）的各种属性。</li>
-     * <li>必须提供<code>RegistryId</code>和<code>Tld</code>参数以标识要修改的具体TLD。</li>
-     * <li>可选参数包括但不限于宽限期设置、DNS解析缓存时间、价格设定等，这些都可根据需要进行调整。</li>
-     * <li>环境(<code>Env</code>)参数指定了API调用的目标环境，默认值为“DAILY”表示日常测试环境；正式上线前，请确保已正确设置此参数。</li>
-     * <li>某些时间戳字段如<code>SunriseStartTimeStamp</code>要求输入Unix时间戳格式的数据。</li>
+     * <li>This operation removes the serverHold status for a specified domain name.</li>
      * </ul>
      * 
      * @param request the request parameters of RemoveRspDomainServerHoldStatusForGatewayOte  RemoveRspDomainServerHoldStatusForGatewayOteRequest
@@ -1242,7 +1276,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>To retrieve a domain name, you must verify a text (TXT) record. Therefore, before you call this API operation to retrieve a domain name, call the <a href="https://www.alibabacloud.com/help/en/alibaba-cloud-dns/latest/generating-a-txt-record">GetTxtRecordForVerify</a> operation to generate a TXT record.</p>
+     * <p>Before you can retrieve a domain name, you must verify it using a TXT record. Use this operation in conjunction with the &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/document_detail/145533.html">Generate a TXT record</a> &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/zh/alibaba-cloud-dns/latest/generating-a-txt-record">Generate a TXT record</a> operation.</p>
      * 
      * @param request the request parameters of RetrieveDomain  RetrieveDomainRequest
      * @return RetrieveDomainResponse
@@ -1310,6 +1344,14 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<SearchRecursionRecordsResponse> searchRecursionRecords(SearchRecursionRecordsRequest request);
 
     /**
+     * <b>description</b> :
+     * <ul>
+     * <li>Specify at least the ResourceId.N or Tag.N (Tag.N.Key and Tag.N.Value) parameter in the request to determine the objects to retrieve.</li>
+     * <li>Tag.N is a resource tag and consists of a key-value pair. If you specify only Tag.N.Key, all tag values associated with the tag key are returned. If you specify only Tag.N.Value, an error is returned.</li>
+     * <li>If you specify both Tag.N and ResourceId.N to filter tags, the ResourceId.N values must meet all the specified tag key-value pairs.</li>
+     * <li>If you specify multiple tag key-value pairs, the returned resources contain all the specified key-value pairs.</li>
+     * </ul>
+     * 
      * @param request the request parameters of SearchRecursionZones  SearchRecursionZonesRequest
      * @return SearchRecursionZonesResponse
      */
@@ -1329,7 +1371,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <hr>
+     * <p>**</p>
      * 
      * @param request the request parameters of SetDnsGtmAccessMode  SetDnsGtmAccessModeRequest
      * @return SetDnsGtmAccessModeResponse
@@ -1398,8 +1440,8 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>A paid Alibaba Cloud DNS instance whose ID starts with dns is an instance of the new version. You can call an API operation to bind multiple domain names to the instance. If the upper limit is exceeded, an error message is returned.\
-     * A paid Alibaba Cloud DNS instance whose ID does not start with dns is an instance of the old version. You can call an API operation to bind only one domain name to the instance. However, if the instance that you want to bind to the desired domain name is already bound to a domain name, you can call this operation to unbind the original domain name from the instance and then bind the desired domain name to the instance.</p>
+     * <p>An instance with an ID that starts with \<code>dns-\\</code> is a new version instance. New version instances support attaching multiple domain names. You can call an API operation to attach domain names directly to an instance. An error is returned if the number of domain names exceeds the instance limit.
+     * An instance with an ID that does not start with \<code>dns-\\</code> is a legacy instance. Legacy instances support only one domain name. Therefore, if you call this operation for an instance that already has a domain name attached, the domain name is replaced.</p>
      * 
      * @param request the request parameters of UnbindInstanceDomains  UnbindInstanceDomainsRequest
      * @return UnbindInstanceDomainsResponse
@@ -1444,9 +1486,9 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>  If an address is <strong>enabled</strong> and the health status of the address is <strong>Normal</strong>, the availability status of the address is <strong>Available</strong>.</p>
      * <ul>
-     * <li>If an address is <strong>disabled</strong> or the health status of the address is <strong>Abnormal</strong>, the availability status of the address is <strong>Unavailable</strong>.</li>
+     * <li>The service status of an address is <strong>active</strong> if the address is <strong>enabled</strong> and its health check status is <strong>Normal</strong>.</li>
+     * <li>The service status of an address is <strong>unavailable</strong> if the address is <strong>disabled</strong> or its health check status is <strong>abnormal</strong>.</li>
      * </ul>
      * 
      * @param request the request parameters of UpdateCloudGtmAddressEnableStatus  UpdateCloudGtmAddressEnableStatusRequest
@@ -1468,9 +1510,9 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>  If an address pool is <strong>enabled</strong> and the health status of the address pool is <strong>Normal</strong>, the availability status of the address pool is <strong>Available</strong>.</p>
      * <ul>
-     * <li>If an address pool is <strong>disabled</strong> or the health status of the address pool is <strong>Abnormal</strong>, the availability status of the address pool is <strong>unavailable</strong>.</li>
+     * <li>An address pool is considered <strong>active</strong> if it is <strong>enabled</strong> and its health check status is <strong>Normal</strong>.</li>
+     * <li>An address pool is considered <strong>unavailable</strong> if it is <strong>disabled</strong> or its health check status is <strong>abnormal</strong>.</li>
      * </ul>
      * 
      * @param request the request parameters of UpdateCloudGtmAddressPoolEnableStatus  UpdateCloudGtmAddressPoolEnableStatusRequest
@@ -1516,9 +1558,9 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>  If an access domain name is <strong>enabled</strong> and the health state is <strong>normal</strong>, the access domain name is deemed <strong>available</strong>.</p>
      * <ul>
-     * <li>If an access domain name is <strong>disabled</strong> or the health state is <strong>abnormal</strong>, the access domain name is deemed <strong>unavailable</strong>.</li>
+     * <li>If the domain name is <strong>enabled</strong> and the health status is <strong>Normal</strong>, the service availability status of the accessed domain name is <strong>Available</strong>.</li>
+     * <li>If the domain name is <strong>disabled</strong> or the health status is <strong>Abnormal</strong>, the service availability status of the accessed domain name is <strong>Unavailable</strong>.</li>
      * </ul>
      * 
      * @param request the request parameters of UpdateCloudGtmInstanceConfigEnableStatus  UpdateCloudGtmInstanceConfigEnableStatusRequest
@@ -1558,8 +1600,8 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>In each CIDR block, the end IP address must be greater than or equal to the start IP address.\
-     * The CIDR blocks that are specified for all custom lines of a domain name cannot be overlapped.</p>
+     * <p>For each IP range, the value of EndIp must be greater than or equal to the value of StartIp.
+     * The IP ranges of IP ranges cannot overlap across all custom lines for a domain name.</p>
      * 
      * @param request the request parameters of UpdateCustomLine  UpdateCustomLineRequest
      * @return UpdateCustomLineResponse
@@ -1610,7 +1652,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Modifies the name of an existing domain name group.</p>
+     * <p>This operation modifies the name of an existing domain name group.</p>
      * 
      * @param request the request parameters of UpdateDomainGroup  UpdateDomainGroupRequest
      * @return UpdateDomainGroupResponse
@@ -1672,6 +1714,9 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<UpdateIspFlushCacheInstanceConfigResponse> updateIspFlushCacheInstanceConfig(UpdateIspFlushCacheInstanceConfigRequest request);
 
     /**
+     * <b>description</b> :
+     * <p>If a DNS record is locked, it cannot be deleted.</p>
+     * 
      * @param request the request parameters of UpdateRecursionRecord  UpdateRecursionRecordRequest
      * @return UpdateRecursionRecordResponse
      */
@@ -1708,12 +1753,20 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<UpdateRecursionZoneEffectiveScopeResponse> updateRecursionZoneEffectiveScope(UpdateRecursionZoneEffectiveScopeRequest request);
 
     /**
+     * <b>description</b> :
+     * <p>The IP addresses in each IP address range must meet the following requirement: EndIp &gt;= StartIp.
+     * The IP address ranges in all custom lines under a domain name must not overlap.</p>
+     * 
      * @param request the request parameters of UpdateRecursionZoneProxyPattern  UpdateRecursionZoneProxyPatternRequest
      * @return UpdateRecursionZoneProxyPatternResponse
      */
     CompletableFuture<UpdateRecursionZoneProxyPatternResponse> updateRecursionZoneProxyPattern(UpdateRecursionZoneProxyPatternRequest request);
 
     /**
+     * <b>description</b> :
+     * <p>The end IP address of each IP segment must be greater than or equal to the start IP address.
+     * For a domain name, the IP address ranges of all IP segments in all custom lines cannot overlap.</p>
+     * 
      * @param request the request parameters of UpdateRecursionZoneRemark  UpdateRecursionZoneRemarkRequest
      * @return UpdateRecursionZoneRemarkResponse
      */
@@ -1721,13 +1774,9 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <h2>请求说明</h2>
+     * <h2>Request description</h2>
      * <ul>
-     * <li>本接口专为注册局用户设计，允许他们更新指定顶级域名（TLD）的各种属性。</li>
-     * <li>必须提供<code>RegistryId</code>和<code>Tld</code>参数以标识要修改的具体TLD。</li>
-     * <li>可选参数包括但不限于宽限期设置、DNS解析缓存时间、价格设定等，这些都可根据需要进行调整。</li>
-     * <li>环境(<code>Env</code>)参数指定了API调用的目标环境，默认值为“DAILY”表示日常测试环境；正式上线前，请确保已正确设置此参数。</li>
-     * <li>某些时间戳字段如<code>SunriseStartTimeStamp</code>要求输入Unix时间戳格式的数据。</li>
+     * <li>This operation updates the server-side status of a domain name.</li>
      * </ul>
      * 
      * @param request the request parameters of UpdateRspDomainServerProhibitStatusForGateway  UpdateRspDomainServerProhibitStatusForGatewayRequest
@@ -1737,14 +1786,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <h2>请求说明</h2>
-     * <ul>
-     * <li>本接口专为注册局用户设计，允许他们更新指定顶级域名（TLD）的各种属性。</li>
-     * <li>必须提供<code>RegistryId</code>和<code>Tld</code>参数以标识要修改的具体TLD。</li>
-     * <li>可选参数包括但不限于宽限期设置、DNS解析缓存时间、价格设定等，这些都可根据需要进行调整。</li>
-     * <li>环境(<code>Env</code>)参数指定了API调用的目标环境，默认值为“DAILY”表示日常测试环境；正式上线前，请确保已正确设置此参数。</li>
-     * <li>某些时间戳字段如<code>SunriseStartTimeStamp</code>要求输入Unix时间戳格式的数据。</li>
-     * </ul>
+     * <p>This operation updates the server status of a domain name.</p>
      * 
      * @param request the request parameters of UpdateRspDomainServerProhibitStatusForGatewayOte  UpdateRspDomainServerProhibitStatusForGatewayOteRequest
      * @return UpdateRspDomainServerProhibitStatusForGatewayOteResponse

@@ -157,7 +157,10 @@ public class DescribePdnsOperateLogsRequest extends Request {
         } 
 
         /**
-         * ActionType.
+         * <p>The operation type. Valid values: ADD, UPDATE, and DELETE.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>ADD</p>
          */
         public Builder actionType(String actionType) {
             this.putQueryParameter("ActionType", actionType);
@@ -166,7 +169,10 @@ public class DescribePdnsOperateLogsRequest extends Request {
         }
 
         /**
-         * EndDate.
+         * <p>The end date for the query. Format: YYYY-MM-DD.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2024-07-01</p>
          */
         public Builder endDate(String endDate) {
             this.putQueryParameter("EndDate", endDate);
@@ -175,7 +181,10 @@ public class DescribePdnsOperateLogsRequest extends Request {
         }
 
         /**
-         * Keyword.
+         * <p>The keyword used to filter operations by content.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>test</p>
          */
         public Builder keyword(String keyword) {
             this.putQueryParameter("Keyword", keyword);
@@ -184,7 +193,10 @@ public class DescribePdnsOperateLogsRequest extends Request {
         }
 
         /**
-         * Lang.
+         * <p>Specifies the language for the request and response. Valid values: zh for Chinese and en for English. Default value: zh.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>zh</p>
          */
         public Builder lang(String lang) {
             this.putQueryParameter("Lang", lang);
@@ -193,7 +205,10 @@ public class DescribePdnsOperateLogsRequest extends Request {
         }
 
         /**
-         * PageNumber.
+         * <p>The page number. Pages start from 1.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
          */
         public Builder pageNumber(Long pageNumber) {
             this.putQueryParameter("PageNumber", pageNumber);
@@ -202,7 +217,10 @@ public class DescribePdnsOperateLogsRequest extends Request {
         }
 
         /**
-         * PageSize.
+         * <p>The number of entries to return on each page in a paging query.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>20</p>
          */
         public Builder pageSize(Long pageSize) {
             this.putQueryParameter("PageSize", pageSize);
@@ -211,7 +229,10 @@ public class DescribePdnsOperateLogsRequest extends Request {
         }
 
         /**
-         * ResourceType.
+         * <p>The resource type. Valid values: HTTPDNS and UDP.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>HTTPDNS</p>
          */
         public Builder resourceType(String resourceType) {
             this.putQueryParameter("ResourceType", resourceType);
@@ -220,7 +241,10 @@ public class DescribePdnsOperateLogsRequest extends Request {
         }
 
         /**
-         * StartDate.
+         * <p>The start date for the query. Format: YYYY-MM-DD.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2024-06-14</p>
          */
         public Builder startDate(String startDate) {
             this.putQueryParameter("StartDate", startDate);

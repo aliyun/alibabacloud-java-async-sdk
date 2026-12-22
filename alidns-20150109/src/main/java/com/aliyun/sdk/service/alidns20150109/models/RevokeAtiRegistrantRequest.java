@@ -73,7 +73,10 @@ public class RevokeAtiRegistrantRequest extends Request {
         } 
 
         /**
-         * ClientToken.
+         * <p>The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must make sure that it is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length. If you do not specify this parameter, the system automatically uses the RequestId of the API request as the ClientToken. The RequestId of each API request may be different.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>eyJhbGciOiJIUzI1NiIsInR5cC.....</p>
          */
         public Builder clientToken(String clientToken) {
             this.putQueryParameter("ClientToken", clientToken);
@@ -82,7 +85,10 @@ public class RevokeAtiRegistrantRequest extends Request {
         }
 
         /**
-         * RegistrantId.
+         * <p>The ID of the registrant.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2072277378616354816</p>
          */
         public Builder registrantId(String registrantId) {
             this.putQueryParameter("RegistrantId", registrantId);

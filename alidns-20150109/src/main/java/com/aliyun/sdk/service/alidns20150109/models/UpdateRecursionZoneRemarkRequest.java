@@ -87,7 +87,10 @@ public class UpdateRecursionZoneRemarkRequest extends Request {
         } 
 
         /**
-         * ClientToken.
+         * <p>The client token that is used to ensure the idempotence of the request. You must generate a unique value for this parameter. The client token can contain only ASCII characters and cannot exceed 64 characters in length.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>21079fa016944979537637959d09bc</p>
          */
         public Builder clientToken(String clientToken) {
             this.putQueryParameter("ClientToken", clientToken);
@@ -96,7 +99,10 @@ public class UpdateRecursionZoneRemarkRequest extends Request {
         }
 
         /**
-         * Remark.
+         * <p>The remarks.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>备注</p>
          */
         public Builder remark(String remark) {
             this.putQueryParameter("Remark", remark);
@@ -105,7 +111,10 @@ public class UpdateRecursionZoneRemarkRequest extends Request {
         }
 
         /**
-         * ZoneId.
+         * <p>The zone ID. This is the unique identifier of the zone.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>173671468000011</p>
          */
         public Builder zoneId(String zoneId) {
             this.putQueryParameter("ZoneId", zoneId);

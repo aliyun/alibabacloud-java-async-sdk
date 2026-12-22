@@ -102,10 +102,10 @@ public class DescribeDnsCacheDomainsRequest extends Request {
         } 
 
         /**
-         * <p>The keyword for searches in &quot;%KeyWord%&quot; mode. The value is not case-sensitive.</p>
+         * <p>The keyword. The search is performed in the &quot;%Keyword%&quot; pattern and is case-insensitive.</p>
          * 
          * <strong>example:</strong>
-         * <p>a&quot;&quot;</p>
+         * <p>a</p>
          */
         public Builder keyword(String keyword) {
             this.putQueryParameter("Keyword", keyword);
@@ -114,7 +114,12 @@ public class DescribeDnsCacheDomainsRequest extends Request {
         }
 
         /**
-         * <p>The language.</p>
+         * <p>Specifies the language type for requests and responses. Valid values:</p>
+         * <ul>
+         * <li><strong>zh</strong>: Chinese.</li>
+         * <li><strong>en</strong>: English.
+         * Default value: <strong>zh</strong>.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>zh</p>
@@ -126,7 +131,7 @@ public class DescribeDnsCacheDomainsRequest extends Request {
         }
 
         /**
-         * <p>The page number. Pages start from page 1. Default value: 1.</p>
+         * <p>The page number. Pages start from 1. Default value: 1.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -138,7 +143,7 @@ public class DescribeDnsCacheDomainsRequest extends Request {
         }
 
         /**
-         * <p>The number of entries per page. Maximum value: <strong>100</strong>. Default value: <strong>20</strong>.</p>
+         * <p>The paging Settings for the number of entries per page during a paged query. Maximum value: <strong>100</strong>. Default value: <strong>20</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>

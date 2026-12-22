@@ -74,11 +74,11 @@ public class DeleteDnsGtmAddressPoolRequest extends Request {
         } 
 
         /**
-         * <p>The ID of the address pool.</p>
+         * <p>The ID of the address pool. To obtain the ID, call <a href="https://www.alibabacloud.com/help/en/dns/latest/api-alidns-2015-01-09-describednsgtminstanceaddresspools">DescribeDnsGtmInstanceAddressPools</a>.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>testpool1</p>
+         * <p>testp******</p>
          */
         public Builder addrPoolId(String addrPoolId) {
             this.putQueryParameter("AddrPoolId", addrPoolId);
@@ -87,7 +87,7 @@ public class DeleteDnsGtmAddressPoolRequest extends Request {
         }
 
         /**
-         * <p>The language to return some response parameters. Default value: en. Valid values: en, zh, and ja.</p>
+         * <p>The language for some returned parameters. Default: en. Valid values: en, zh, and ja.</p>
          * 
          * <strong>example:</strong>
          * <p>en</p>
