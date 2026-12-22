@@ -253,6 +253,183 @@ public class GetGenerationTaskResponseBody extends TeaModel {
      *
      * <p>GetGenerationTaskResponseBody</p>
      */
+    public static class Usage extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("duration")
+        private Double duration;
+
+        @com.aliyun.core.annotation.NameInMap("inputVideoDuration")
+        private Double inputVideoDuration;
+
+        @com.aliyun.core.annotation.NameInMap("outputVideoDuration")
+        private Double outputVideoDuration;
+
+        @com.aliyun.core.annotation.NameInMap("ratio")
+        private String ratio;
+
+        @com.aliyun.core.annotation.NameInMap("sr")
+        private Integer sr;
+
+        @com.aliyun.core.annotation.NameInMap("videoCount")
+        private Integer videoCount;
+
+        private Usage(Builder builder) {
+            this.duration = builder.duration;
+            this.inputVideoDuration = builder.inputVideoDuration;
+            this.outputVideoDuration = builder.outputVideoDuration;
+            this.ratio = builder.ratio;
+            this.sr = builder.sr;
+            this.videoCount = builder.videoCount;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static Usage create() {
+            return builder().build();
+        }
+
+        /**
+         * @return duration
+         */
+        public Double getDuration() {
+            return this.duration;
+        }
+
+        /**
+         * @return inputVideoDuration
+         */
+        public Double getInputVideoDuration() {
+            return this.inputVideoDuration;
+        }
+
+        /**
+         * @return outputVideoDuration
+         */
+        public Double getOutputVideoDuration() {
+            return this.outputVideoDuration;
+        }
+
+        /**
+         * @return ratio
+         */
+        public String getRatio() {
+            return this.ratio;
+        }
+
+        /**
+         * @return sr
+         */
+        public Integer getSr() {
+            return this.sr;
+        }
+
+        /**
+         * @return videoCount
+         */
+        public Integer getVideoCount() {
+            return this.videoCount;
+        }
+
+        public static final class Builder {
+            private Double duration; 
+            private Double inputVideoDuration; 
+            private Double outputVideoDuration; 
+            private String ratio; 
+            private Integer sr; 
+            private Integer videoCount; 
+
+            private Builder() {
+            } 
+
+            private Builder(Usage model) {
+                this.duration = model.duration;
+                this.inputVideoDuration = model.inputVideoDuration;
+                this.outputVideoDuration = model.outputVideoDuration;
+                this.ratio = model.ratio;
+                this.sr = model.sr;
+                this.videoCount = model.videoCount;
+            } 
+
+            /**
+             * <p>The sum of the input video duration and the output video duration, in seconds.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>10.75</p>
+             */
+            public Builder duration(Double duration) {
+                this.duration = duration;
+                return this;
+            }
+
+            /**
+             * <p>The total duration of the input videos, in seconds. For viral video replication, only the main video is counted.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>5.23</p>
+             */
+            public Builder inputVideoDuration(Double inputVideoDuration) {
+                this.inputVideoDuration = inputVideoDuration;
+                return this;
+            }
+
+            /**
+             * <p>The total duration of the actually generated videos, in seconds.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>5.52</p>
+             */
+            public Builder outputVideoDuration(Double outputVideoDuration) {
+                this.outputVideoDuration = outputVideoDuration;
+                return this;
+            }
+
+            /**
+             * <p>The aspect ratio of the output video.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>16:9</p>
+             */
+            public Builder ratio(String ratio) {
+                this.ratio = ratio;
+                return this;
+            }
+
+            /**
+             * <p>The output resolution tier. For example, 720 indicates 720p.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>720</p>
+             */
+            public Builder sr(Integer sr) {
+                this.sr = sr;
+                return this;
+            }
+
+            /**
+             * <p>The number of generated videos.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1</p>
+             */
+            public Builder videoCount(Integer videoCount) {
+                this.videoCount = videoCount;
+                return this;
+            }
+
+            public Usage build() {
+                return new Usage(this);
+            } 
+
+        } 
+
+    }
+    /**
+     * 
+     * {@link GetGenerationTaskResponseBody} extends {@link TeaModel}
+     *
+     * <p>GetGenerationTaskResponseBody</p>
+     */
     public static class Data extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("code")
         private String code;
@@ -278,6 +455,9 @@ public class GetGenerationTaskResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("taskType")
         private String taskType;
 
+        @com.aliyun.core.annotation.NameInMap("usage")
+        private Usage usage;
+
         private Data(Builder builder) {
             this.code = builder.code;
             this.endTime = builder.endTime;
@@ -287,6 +467,7 @@ public class GetGenerationTaskResponseBody extends TeaModel {
             this.taskId = builder.taskId;
             this.taskStatus = builder.taskStatus;
             this.taskType = builder.taskType;
+            this.usage = builder.usage;
         }
 
         public static Builder builder() {
@@ -353,6 +534,13 @@ public class GetGenerationTaskResponseBody extends TeaModel {
             return this.taskType;
         }
 
+        /**
+         * @return usage
+         */
+        public Usage getUsage() {
+            return this.usage;
+        }
+
         public static final class Builder {
             private String code; 
             private String endTime; 
@@ -362,6 +550,7 @@ public class GetGenerationTaskResponseBody extends TeaModel {
             private String taskId; 
             private String taskStatus; 
             private String taskType; 
+            private Usage usage; 
 
             private Builder() {
             } 
@@ -375,6 +564,7 @@ public class GetGenerationTaskResponseBody extends TeaModel {
                 this.taskId = model.taskId;
                 this.taskStatus = model.taskStatus;
                 this.taskType = model.taskType;
+                this.usage = model.usage;
             } 
 
             /**
@@ -459,6 +649,14 @@ public class GetGenerationTaskResponseBody extends TeaModel {
              */
             public Builder taskType(String taskType) {
                 this.taskType = taskType;
+                return this;
+            }
+
+            /**
+             * <p>The usage information returned after a video is generated or a viral video is successfully replicated. Durations are rounded to two decimal places, and fields that cannot be retrieved are omitted.</p>
+             */
+            public Builder usage(Usage usage) {
+                this.usage = usage;
                 return this;
             }
 
