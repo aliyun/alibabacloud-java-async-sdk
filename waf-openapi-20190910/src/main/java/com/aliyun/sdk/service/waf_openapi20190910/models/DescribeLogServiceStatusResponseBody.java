@@ -1,18 +1,24 @@
 // This file is auto-generated, don't edit it. Thanks.
 package com.aliyun.sdk.service.waf_openapi20190910.models;
 
+import com.aliyun.sdk.gateway.pop.*;
+import darabonba.core.*;
+import darabonba.core.async.*;
+import darabonba.core.sync.*;
+import darabonba.core.client.*;
 import darabonba.core.RequestModel;
 import darabonba.core.TeaModel;
 import com.aliyun.sdk.gateway.pop.models.*;
 
 /**
+ * 
  * {@link DescribeLogServiceStatusResponseBody} extends {@link TeaModel}
  *
  * <p>DescribeLogServiceStatusResponseBody</p>
  */
 public class DescribeLogServiceStatusResponseBody extends TeaModel {
     @com.aliyun.core.annotation.NameInMap("DomainStatus")
-    private java.util.List < DomainStatus> domainStatus;
+    private java.util.List<DomainStatus> domainStatus;
 
     @com.aliyun.core.annotation.NameInMap("RequestId")
     private String requestId;
@@ -34,10 +40,14 @@ public class DescribeLogServiceStatusResponseBody extends TeaModel {
         return builder().build();
     }
 
+    public Builder toBuilder() {
+        return new Builder(this);
+    }
+
     /**
      * @return domainStatus
      */
-    public java.util.List < DomainStatus> getDomainStatus() {
+    public java.util.List<DomainStatus> getDomainStatus() {
         return this.domainStatus;
     }
 
@@ -56,20 +66,32 @@ public class DescribeLogServiceStatusResponseBody extends TeaModel {
     }
 
     public static final class Builder {
-        private java.util.List < DomainStatus> domainStatus; 
+        private java.util.List<DomainStatus> domainStatus; 
         private String requestId; 
         private Integer totalCount; 
 
+        private Builder() {
+        } 
+
+        private Builder(DescribeLogServiceStatusResponseBody model) {
+            this.domainStatus = model.domainStatus;
+            this.requestId = model.requestId;
+            this.totalCount = model.totalCount;
+        } 
+
         /**
-         * DomainStatus.
+         * <p>The log collection status of the domain names, indicating whether log collection is enabled.</p>
          */
-        public Builder domainStatus(java.util.List < DomainStatus> domainStatus) {
+        public Builder domainStatus(java.util.List<DomainStatus> domainStatus) {
             this.domainStatus = domainStatus;
             return this;
         }
 
         /**
-         * RequestId.
+         * <p>The ID of the request.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>D7861F61-5B61-46CE-A47C-6B19****5EB0</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -77,7 +99,10 @@ public class DescribeLogServiceStatusResponseBody extends TeaModel {
         }
 
         /**
-         * TotalCount.
+         * <p>The total number of returned entries.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>63</p>
          */
         public Builder totalCount(Integer totalCount) {
             this.totalCount = totalCount;
@@ -90,6 +115,12 @@ public class DescribeLogServiceStatusResponseBody extends TeaModel {
 
     } 
 
+    /**
+     * 
+     * {@link DescribeLogServiceStatusResponseBody} extends {@link TeaModel}
+     *
+     * <p>DescribeLogServiceStatusResponseBody</p>
+     */
     public static class DomainStatus extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("Domain")
         private String domain;
@@ -128,8 +159,19 @@ public class DescribeLogServiceStatusResponseBody extends TeaModel {
             private String domain; 
             private Integer slsLogActive; 
 
+            private Builder() {
+            } 
+
+            private Builder(DomainStatus model) {
+                this.domain = model.domain;
+                this.slsLogActive = model.slsLogActive;
+            } 
+
             /**
-             * Domain.
+             * <p>The domain name.</p>
+             * 
+             * <strong>example:</strong>
+             * <p><a href="http://www.aliyun.com">www.aliyun.com</a></p>
              */
             public Builder domain(String domain) {
                 this.domain = domain;
@@ -137,7 +179,14 @@ public class DescribeLogServiceStatusResponseBody extends TeaModel {
             }
 
             /**
-             * SlsLogActive.
+             * <p>Indicates whether log collection is enabled for the domain name. Valid values:</p>
+             * <ul>
+             * <li><strong>1</strong>: enabled.</li>
+             * <li><strong>0</strong>: disabled.</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>1</p>
              */
             public Builder slsLogActive(Integer slsLogActive) {
                 this.slsLogActive = slsLogActive;

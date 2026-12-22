@@ -1,11 +1,17 @@
 // This file is auto-generated, don't edit it. Thanks.
 package com.aliyun.sdk.service.waf_openapi20190910.models;
 
+import com.aliyun.sdk.gateway.pop.*;
+import darabonba.core.*;
+import darabonba.core.async.*;
+import darabonba.core.sync.*;
+import darabonba.core.client.*;
 import darabonba.core.RequestModel;
 import darabonba.core.TeaModel;
 import com.aliyun.sdk.gateway.pop.models.*;
 
 /**
+ * 
  * {@link DescribeRulesRequest} extends {@link RequestModel}
  *
  * <p>DescribeRulesRequest</p>
@@ -95,7 +101,7 @@ public class DescribeRulesRequest extends Request {
         return builder().build();
     }
 
-    @Override
+@Override
     public Builder toBuilder() {
         return new Builder(this);
     }
@@ -237,7 +243,35 @@ public class DescribeRulesRequest extends Request {
         } 
 
         /**
-         * ApplicationType.
+         * <p>The application type. Valid values:</p>
+         * <ul>
+         * <li><strong>0</strong>: general</li>
+         * <li><strong>1</strong>: WordPress</li>
+         * <li><strong>2</strong>: DedeCMS</li>
+         * <li><strong>3</strong>: Discuz</li>
+         * <li><strong>4</strong>: phpCMS</li>
+         * <li><strong>5</strong>: ECShop</li>
+         * <li><strong>6</strong>: ShopEx</li>
+         * <li><strong>7</strong>: Drupal</li>
+         * <li><strong>8</strong>: Joomla</li>
+         * <li><strong>9</strong>: MetInfo</li>
+         * <li><strong>10</strong>: Struts2</li>
+         * <li><strong>11</strong>: SpringBoot</li>
+         * <li><strong>12</strong>: JBoss</li>
+         * <li><strong>13</strong>: WebLogic</li>
+         * <li><strong>14</strong>: WebSphere</li>
+         * <li><strong>15</strong>: Tomcat</li>
+         * <li><strong>16</strong>: ES</li>
+         * <li><strong>17</strong>: ThinkPHP</li>
+         * <li><strong>18</strong>: Fastjson</li>
+         * <li><strong>19</strong>: ImageMagick</li>
+         * <li><strong>20</strong>: PHPWind</li>
+         * <li><strong>21</strong>: PHPAdmin</li>
+         * <li><strong>99</strong>: other</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>0</p>
          */
         public Builder applicationType(Integer applicationType) {
             this.putQueryParameter("ApplicationType", applicationType);
@@ -246,7 +280,10 @@ public class DescribeRulesRequest extends Request {
         }
 
         /**
-         * CVE ID
+         * <p>CVE ID</p>
+         * 
+         * <strong>example:</strong>
+         * <p>CVE-*-*5</p>
          */
         public Builder cveIdKey(String cveIdKey) {
             this.putQueryParameter("CveIdKey", cveIdKey);
@@ -255,7 +292,14 @@ public class DescribeRulesRequest extends Request {
         }
 
         /**
-         * InstanceId.
+         * <p>Instance ID of the Web Application Firewall (WAF) instance.</p>
+         * <blockquote>
+         * <p>You can call the <a href="https://help.aliyun.com/document_detail/433756.html">DescribeInstance</a> operation to query instance ID of the WAF instance.</p>
+         * </blockquote>
+         * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>waf-cn-*</p>
          */
         public Builder instanceId(String instanceId) {
             this.putQueryParameter("InstanceId", instanceId);
@@ -264,7 +308,14 @@ public class DescribeRulesRequest extends Request {
         }
 
         /**
-         * Lang.
+         * <p>The language of the rule name. Valid values:</p>
+         * <ul>
+         * <li><strong>zh</strong>: Chinese</li>
+         * <li><strong>en</strong>: English</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>zh</p>
          */
         public Builder lang(String lang) {
             this.putQueryParameter("Lang", lang);
@@ -273,7 +324,10 @@ public class DescribeRulesRequest extends Request {
         }
 
         /**
-         * PageNumber.
+         * <p>The page number. Default value: <strong>1</strong>.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
          */
         public Builder pageNumber(Integer pageNumber) {
             this.putQueryParameter("PageNumber", pageNumber);
@@ -282,7 +336,10 @@ public class DescribeRulesRequest extends Request {
         }
 
         /**
-         * PageSize.
+         * <p>The number of entries to return on each page during paging for a paged query. Default value: <strong>10</strong>.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>10</p>
          */
         public Builder pageSize(Integer pageSize) {
             this.putQueryParameter("PageSize", pageSize);
@@ -291,7 +348,22 @@ public class DescribeRulesRequest extends Request {
         }
 
         /**
-         * ProtectionType.
+         * <p>The protection type. Valid values:</p>
+         * <ul>
+         * <li><strong>11</strong>: SQL injection      </li>
+         * <li><strong>12</strong>: cross-site scripting (XSS)              </li>
+         * <li><strong>13</strong>: code execute    </li>
+         * <li><strong>14</strong>: CRLF      </li>
+         * <li><strong>15</strong>: local file inclusion (LFI) </li>
+         * <li><strong>16</strong>: remote file inclusion (RFI)</li>
+         * <li><strong>17</strong>: webshell             </li>
+         * <li><strong>19</strong>: cross-site request forgery            </li>
+         * <li><strong>20</strong>: other               </li>
+         * <li><strong>21</strong>: SEMA</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>11</p>
          */
         public Builder protectionType(Integer protectionType) {
             this.putQueryParameter("ProtectionType", protectionType);
@@ -300,7 +372,14 @@ public class DescribeRulesRequest extends Request {
         }
 
         /**
-         * Region.
+         * <p>The region ID. Valid values: </p>
+         * <ul>
+         * <li><strong>cn</strong>: Chinese mainland (default)</li>
+         * <li><strong>cn-hongkong</strong>: outside the Chinese mainland</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>cn</p>
          */
         public Builder region(String region) {
             this.putQueryParameter("Region", region);
@@ -309,7 +388,16 @@ public class DescribeRulesRequest extends Request {
         }
 
         /**
-         * RegionId.
+         * <p>The region where the WAF instance resides. Valid values:</p>
+         * <ul>
+         * <li><p><strong>cn-hangzhou</strong>: Chinese mainland</p>
+         * </li>
+         * <li><p><strong>ap-southeast-1</strong>: outside the Chinese mainland</p>
+         * </li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>cn-hangzhou</p>
          */
         public Builder regionId(String regionId) {
             this.putQueryParameter("RegionId", regionId);
@@ -318,7 +406,11 @@ public class DescribeRulesRequest extends Request {
         }
 
         /**
-         * ResourceGroupId.
+         * <p>The ID of the resource group to which the WAF instance belongs in Resource Management. Default value: empty, which indicates the default resource group.</p>
+         * <p>For more information about resource groups, see <a href="https://help.aliyun.com/document_detail/94485.html">Create a resource group</a>.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>rg-*</p>
          */
         public Builder resourceGroupId(String resourceGroupId) {
             this.putQueryParameter("ResourceGroupId", resourceGroupId);
@@ -327,7 +419,15 @@ public class DescribeRulesRequest extends Request {
         }
 
         /**
-         * RiskLevel.
+         * <p>The risk level of the check item to query. Valid values:</p>
+         * <ul>
+         * <li><strong>0</strong>: high risk</li>
+         * <li><strong>1</strong>: medium risk</li>
+         * <li><strong>2</strong>: low risk</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>0</p>
          */
         public Builder riskLevel(Integer riskLevel) {
             this.putQueryParameter("RiskLevel", riskLevel);
@@ -336,7 +436,11 @@ public class DescribeRulesRequest extends Request {
         }
 
         /**
-         * RuleGroupId.
+         * <p>The ID of the regular expression rule group.</p>
+         * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1012</p>
          */
         public Builder ruleGroupId(Long ruleGroupId) {
             this.putQueryParameter("RuleGroupId", ruleGroupId);
@@ -345,7 +449,10 @@ public class DescribeRulesRequest extends Request {
         }
 
         /**
-         * RuleIdKey.
+         * <p>The ID of the rule. Fuzzy search is supported.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1131*0</p>
          */
         public Builder ruleIdKey(String ruleIdKey) {
             this.putQueryParameter("RuleIdKey", ruleIdKey);
@@ -354,7 +461,10 @@ public class DescribeRulesRequest extends Request {
         }
 
         /**
-         * SourceIp.
+         * <p>The source IP address of the request. You do not need to specify this parameter. The system automatically obtains the value.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>42.84.<em>.</em></p>
          */
         public Builder sourceIp(String sourceIp) {
             this.putQueryParameter("SourceIp", sourceIp);

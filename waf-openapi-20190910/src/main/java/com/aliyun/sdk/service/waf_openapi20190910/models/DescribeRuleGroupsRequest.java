@@ -1,11 +1,17 @@
 // This file is auto-generated, don't edit it. Thanks.
 package com.aliyun.sdk.service.waf_openapi20190910.models;
 
+import com.aliyun.sdk.gateway.pop.*;
+import darabonba.core.*;
+import darabonba.core.async.*;
+import darabonba.core.sync.*;
+import darabonba.core.client.*;
 import darabonba.core.RequestModel;
 import darabonba.core.TeaModel;
 import com.aliyun.sdk.gateway.pop.models.*;
 
 /**
+ * 
  * {@link DescribeRuleGroupsRequest} extends {@link RequestModel}
  *
  * <p>DescribeRuleGroupsRequest</p>
@@ -79,7 +85,7 @@ public class DescribeRuleGroupsRequest extends Request {
         return builder().build();
     }
 
-    @Override
+@Override
     public Builder toBuilder() {
         return new Builder(this);
     }
@@ -194,7 +200,10 @@ public class DescribeRuleGroupsRequest extends Request {
         } 
 
         /**
-         * CurrentPage.
+         * <p>The page number. Default value: <strong>1</strong>.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
          */
         public Builder currentPage(Integer currentPage) {
             this.putQueryParameter("CurrentPage", currentPage);
@@ -203,7 +212,14 @@ public class DescribeRuleGroupsRequest extends Request {
         }
 
         /**
-         * InstanceId.
+         * <p>The ID of the Web Application Firewall (WAF) instance.</p>
+         * <blockquote>
+         * <p>You can call the <a href="https://help.aliyun.com/document_detail/140857.html">DescribeInstanceInfo</a> operation to query the ID of the WAF instance.</p>
+         * </blockquote>
+         * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>waf_cdnsdf3****</p>
          */
         public Builder instanceId(String instanceId) {
             this.putQueryParameter("InstanceId", instanceId);
@@ -212,7 +228,14 @@ public class DescribeRuleGroupsRequest extends Request {
         }
 
         /**
-         * Lang.
+         * <p>The language of the response message. Valid values:</p>
+         * <ul>
+         * <li><strong>zh</strong> (default): Chinese</li>
+         * <li><strong>en</strong>: English</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>zh</p>
          */
         public Builder lang(String lang) {
             this.putQueryParameter("Lang", lang);
@@ -221,7 +244,10 @@ public class DescribeRuleGroupsRequest extends Request {
         }
 
         /**
-         * PageSize.
+         * <p>The number of entries to return on each page. Default value: <strong>10</strong>.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>10</p>
          */
         public Builder pageSize(Integer pageSize) {
             this.putQueryParameter("PageSize", pageSize);
@@ -230,7 +256,10 @@ public class DescribeRuleGroupsRequest extends Request {
         }
 
         /**
-         * PolicyId.
+         * <p>The ID of the rule group. Only a single ID is supported.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1011</p>
          */
         public Builder policyId(Long policyId) {
             this.putQueryParameter("PolicyId", policyId);
@@ -239,7 +268,14 @@ public class DescribeRuleGroupsRequest extends Request {
         }
 
         /**
-         * Region.
+         * <p>The region ID. Valid values: </p>
+         * <ul>
+         * <li><strong>cn</strong>: the Chinese mainland (default)</li>
+         * <li><strong>cn-hongkong</strong>: outside the Chinese mainland</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>cn</p>
          */
         public Builder region(String region) {
             this.putQueryParameter("Region", region);
@@ -248,7 +284,16 @@ public class DescribeRuleGroupsRequest extends Request {
         }
 
         /**
-         * RegionId.
+         * <p>The region where the WAF instance resides. Valid values:</p>
+         * <ul>
+         * <li><p><strong>cn-hangzhou</strong>: the Chinese mainland</p>
+         * </li>
+         * <li><p><strong>ap-southeast-1</strong>: outside the Chinese mainland</p>
+         * </li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>cn-hangzhou</p>
          */
         public Builder regionId(String regionId) {
             this.putQueryParameter("RegionId", regionId);
@@ -257,7 +302,11 @@ public class DescribeRuleGroupsRequest extends Request {
         }
 
         /**
-         * ResourceGroupId.
+         * <p>The ID of the resource group to which the WAF instance belongs in Resource Management.</p>
+         * <p>If you do not specify this parameter, the default resource group is used.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>rg-aek2**</p>
          */
         public Builder resourceGroupId(String resourceGroupId) {
             this.putQueryParameter("ResourceGroupId", resourceGroupId);
@@ -266,7 +315,10 @@ public class DescribeRuleGroupsRequest extends Request {
         }
 
         /**
-         * SourceIp.
+         * <p>The source IP address of the request. You do not need to specify this parameter. The system automatically obtains the value.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>60.208.<em>.</em></p>
          */
         public Builder sourceIp(String sourceIp) {
             this.putQueryParameter("SourceIp", sourceIp);
@@ -275,7 +327,15 @@ public class DescribeRuleGroupsRequest extends Request {
         }
 
         /**
-         * Type.
+         * <p>The type of the rule group. Valid values:</p>
+         * <ul>
+         * <li>Empty: default value</li>
+         * <li><strong>10</strong>: system rule group</li>
+         * <li><strong>1</strong>: custom rule group</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>10</p>
          */
         public Builder type(Integer type) {
             this.putQueryParameter("Type", type);
@@ -284,7 +344,14 @@ public class DescribeRuleGroupsRequest extends Request {
         }
 
         /**
-         * WafLang.
+         * <p>The language of the response message. Valid values:</p>
+         * <ul>
+         * <li><strong>ZH</strong> (default): Chinese</li>
+         * <li><strong>EN</strong>: English</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>ZH</p>
          */
         public Builder wafLang(String wafLang) {
             this.putQueryParameter("WafLang", wafLang);

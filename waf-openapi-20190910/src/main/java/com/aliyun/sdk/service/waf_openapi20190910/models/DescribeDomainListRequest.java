@@ -1,11 +1,17 @@
 // This file is auto-generated, don't edit it. Thanks.
 package com.aliyun.sdk.service.waf_openapi20190910.models;
 
+import com.aliyun.sdk.gateway.pop.*;
+import darabonba.core.*;
+import darabonba.core.async.*;
+import darabonba.core.sync.*;
+import darabonba.core.client.*;
 import darabonba.core.RequestModel;
 import darabonba.core.TeaModel;
 import com.aliyun.sdk.gateway.pop.models.*;
 
 /**
+ * 
  * {@link DescribeDomainListRequest} extends {@link RequestModel}
  *
  * <p>DescribeDomainListRequest</p>
@@ -17,7 +23,7 @@ public class DescribeDomainListRequest extends Request {
 
     @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("DomainNames")
-    private java.util.List < String > domainNames;
+    private java.util.List<String> domainNames;
 
     @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("InstanceId")
@@ -64,7 +70,7 @@ public class DescribeDomainListRequest extends Request {
         return builder().build();
     }
 
-    @Override
+@Override
     public Builder toBuilder() {
         return new Builder(this);
     }
@@ -79,7 +85,7 @@ public class DescribeDomainListRequest extends Request {
     /**
      * @return domainNames
      */
-    public java.util.List < String > getDomainNames() {
+    public java.util.List<String> getDomainNames() {
         return this.domainNames;
     }
 
@@ -127,7 +133,7 @@ public class DescribeDomainListRequest extends Request {
 
     public static final class Builder extends Request.Builder<DescribeDomainListRequest, Builder> {
         private String domainName; 
-        private java.util.List < String > domainNames; 
+        private java.util.List<String> domainNames; 
         private String instanceId; 
         private Integer isSub; 
         private Integer pageNumber; 
@@ -152,7 +158,11 @@ public class DescribeDomainListRequest extends Request {
         } 
 
         /**
-         * DomainName.
+         * <p>The domain name to query.</p>
+         * <p>You can specify this parameter to check whether a domain name is added to WAF protection by using prefix matching.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>example.com</p>
          */
         public Builder domainName(String domainName) {
             this.putQueryParameter("DomainName", domainName);
@@ -161,16 +171,27 @@ public class DescribeDomainListRequest extends Request {
         }
 
         /**
-         * DomainNames.
+         * <p>The domain names to query.</p>
+         * <p>You can specify this parameter to check whether multiple domain names are added to WAF protection by using fuzzy match.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>example.com</p>
          */
-        public Builder domainNames(java.util.List < String > domainNames) {
+        public Builder domainNames(java.util.List<String> domainNames) {
             this.putQueryParameter("DomainNames", domainNames);
             this.domainNames = domainNames;
             return this;
         }
 
         /**
-         * InstanceId.
+         * <p>The ID of the WAF instance.</p>
+         * <blockquote>
+         * <p>You can call the <a href="https://help.aliyun.com/document_detail/140857.html">DescribeInstanceInfo</a> operation to query the ID of the WAF instance.</p>
+         * </blockquote>
+         * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>waf-cn-7pp26f1****</p>
          */
         public Builder instanceId(String instanceId) {
             this.putQueryParameter("InstanceId", instanceId);
@@ -179,7 +200,14 @@ public class DescribeDomainListRequest extends Request {
         }
 
         /**
-         * IsSub.
+         * <p>The type of domain names to query. Valid values:</p>
+         * <ul>
+         * <li><strong>0</strong> (default): Queries all domain names, including exact domain names and wildcard domain names.</li>
+         * <li><strong>1</strong>: Queries only exact domain names.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>0</p>
          */
         public Builder isSub(Integer isSub) {
             this.putQueryParameter("IsSub", isSub);
@@ -188,7 +216,10 @@ public class DescribeDomainListRequest extends Request {
         }
 
         /**
-         * PageNumber.
+         * <p>The number of the page to return for a paged query when paging is used. Default value: <strong>1</strong>, which indicates the first page.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
          */
         public Builder pageNumber(Integer pageNumber) {
             this.putQueryParameter("PageNumber", pageNumber);
@@ -197,7 +228,10 @@ public class DescribeDomainListRequest extends Request {
         }
 
         /**
-         * PageSize.
+         * <p>The number of entries to return on each page for a paged query when paging is used. Default value: <strong>10</strong>, which indicates 10 entries per page.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>10</p>
          */
         public Builder pageSize(Integer pageSize) {
             this.putQueryParameter("PageSize", pageSize);
@@ -206,7 +240,16 @@ public class DescribeDomainListRequest extends Request {
         }
 
         /**
-         * RegionId.
+         * <p>The region where the WAF instance resides. Valid values:</p>
+         * <ul>
+         * <li><p><strong>cn-hangzhou</strong>: the Chinese mainland</p>
+         * </li>
+         * <li><p><strong>ap-southeast-1</strong>: outside the Chinese mainland</p>
+         * </li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>cn-hangzhou</p>
          */
         public Builder regionId(String regionId) {
             this.putQueryParameter("RegionId", regionId);
@@ -215,7 +258,11 @@ public class DescribeDomainListRequest extends Request {
         }
 
         /**
-         * ResourceGroupId.
+         * <p>The ID of the resource group to which the WAF instance belongs in Resource Management. By default, this parameter is empty, which indicates the default resource group.</p>
+         * <p>For more information about resource groups, see <a href="https://help.aliyun.com/document_detail/94485.html">Create a resource group</a>.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>rg-acfm2pz25js****</p>
          */
         public Builder resourceGroupId(String resourceGroupId) {
             this.putQueryParameter("ResourceGroupId", resourceGroupId);

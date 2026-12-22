@@ -1,11 +1,17 @@
 // This file is auto-generated, don't edit it. Thanks.
 package com.aliyun.sdk.service.waf_openapi20190910.models;
 
+import com.aliyun.sdk.gateway.pop.*;
+import darabonba.core.*;
+import darabonba.core.async.*;
+import darabonba.core.sync.*;
+import darabonba.core.client.*;
 import darabonba.core.RequestModel;
 import darabonba.core.TeaModel;
 import com.aliyun.sdk.gateway.pop.models.*;
 
 /**
+ * 
  * {@link DescribeProtectionModuleModeRequest} extends {@link RequestModel}
  *
  * <p>DescribeProtectionModuleModeRequest</p>
@@ -51,7 +57,7 @@ public class DescribeProtectionModuleModeRequest extends Request {
         return builder().build();
     }
 
-    @Override
+@Override
     public Builder toBuilder() {
         return new Builder(this);
     }
@@ -112,7 +118,18 @@ public class DescribeProtectionModuleModeRequest extends Request {
         } 
 
         /**
-         * DefenseType.
+         * <p>The protection module whose pattern you want to query. Valid values:</p>
+         * <ul>
+         * <li><strong>waf</strong>: the rule protection engine.</li>
+         * <li><strong>dld</strong>: the deep learning engine.</li>
+         * <li><strong>ac_cc</strong>: HTTP flood protection.</li>
+         * <li><strong>antifraud</strong>: data risk control.</li>
+         * <li><strong>normalized</strong>: proactive defense.</li>
+         * </ul>
+         * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>waf</p>
          */
         public Builder defenseType(String defenseType) {
             this.putQueryParameter("DefenseType", defenseType);
@@ -121,7 +138,14 @@ public class DescribeProtectionModuleModeRequest extends Request {
         }
 
         /**
-         * Domain.
+         * <p>The domain name of the website to query.</p>
+         * <blockquote>
+         * <p>The domain name must be added to WAF for protection. You can call the <a href="https://help.aliyun.com/document_detail/255880.html">DescribeDomainList</a> operation to query all domain names that are added to WAF.</p>
+         * </blockquote>
+         * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p><a href="http://www.aliyundoc.com">www.aliyundoc.com</a></p>
          */
         public Builder domain(String domain) {
             this.putQueryParameter("Domain", domain);
@@ -130,7 +154,14 @@ public class DescribeProtectionModuleModeRequest extends Request {
         }
 
         /**
-         * InstanceId.
+         * <p>The ID of the WAF instance.</p>
+         * <blockquote>
+         * <p>You can call the <a href="https://help.aliyun.com/document_detail/140857.html">DescribeInstanceInfo</a> operation to query the ID of the WAF instance.</p>
+         * </blockquote>
+         * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>waf-cn-tl32ast****</p>
          */
         public Builder instanceId(String instanceId) {
             this.putQueryParameter("InstanceId", instanceId);
@@ -139,7 +170,10 @@ public class DescribeProtectionModuleModeRequest extends Request {
         }
 
         /**
-         * RegionId.
+         * <p>The region where the WAF instance resides. Valid values: cn-hangzhou (the Chinese mainland) and ap-southeast-1 (outside the Chinese mainland).</p>
+         * 
+         * <strong>example:</strong>
+         * <p>cn-hangzhou</p>
          */
         public Builder regionId(String regionId) {
             this.putQueryParameter("RegionId", regionId);
@@ -148,7 +182,10 @@ public class DescribeProtectionModuleModeRequest extends Request {
         }
 
         /**
-         * ResourceGroupId.
+         * <p>The ID of the resource group to which the domain name belongs in Resource Management. If you do not specify this parameter, the default resource group is used.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>rg-atstuj3rtop****</p>
          */
         public Builder resourceGroupId(String resourceGroupId) {
             this.putQueryParameter("ResourceGroupId", resourceGroupId);

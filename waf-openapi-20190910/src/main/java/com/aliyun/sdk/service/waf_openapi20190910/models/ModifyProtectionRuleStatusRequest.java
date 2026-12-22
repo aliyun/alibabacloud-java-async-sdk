@@ -1,11 +1,17 @@
 // This file is auto-generated, don't edit it. Thanks.
 package com.aliyun.sdk.service.waf_openapi20190910.models;
 
+import com.aliyun.sdk.gateway.pop.*;
+import darabonba.core.*;
+import darabonba.core.async.*;
+import darabonba.core.sync.*;
+import darabonba.core.client.*;
 import darabonba.core.RequestModel;
 import darabonba.core.TeaModel;
 import com.aliyun.sdk.gateway.pop.models.*;
 
 /**
+ * 
  * {@link ModifyProtectionRuleStatusRequest} extends {@link RequestModel}
  *
  * <p>ModifyProtectionRuleStatusRequest</p>
@@ -69,7 +75,7 @@ public class ModifyProtectionRuleStatusRequest extends Request {
         return builder().build();
     }
 
-    @Override
+@Override
     public Builder toBuilder() {
         return new Builder(this);
     }
@@ -157,7 +163,23 @@ public class ModifyProtectionRuleStatusRequest extends Request {
         } 
 
         /**
-         * DefenseType.
+         * <p>The protection feature module. Valid values:</p>
+         * <ul>
+         * <li><p><strong>tamperproof</strong>: web tamper-proofing</p>
+         * </li>
+         * <li><p><strong>bot_crawler</strong>: the legitimate search engine whitelist in the legitimate crawlers feature module</p>
+         * </li>
+         * <li><p><strong>bot_intelligence</strong>: crawler threat intelligence</p>
+         * </li>
+         * <li><p><strong>ac_custom</strong>: custom protection policy</p>
+         * </li>
+         * <li><p><strong>whitelist</strong>: website whitelist</p>
+         * </li>
+         * </ul>
+         * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>tamperproof</p>
          */
         public Builder defenseType(String defenseType) {
             this.putQueryParameter("DefenseType", defenseType);
@@ -166,7 +188,11 @@ public class ModifyProtectionRuleStatusRequest extends Request {
         }
 
         /**
-         * Domain.
+         * <p>The domain name that has been added.</p>
+         * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p><a href="http://www.example.com">www.example.com</a></p>
          */
         public Builder domain(String domain) {
             this.putQueryParameter("Domain", domain);
@@ -175,7 +201,14 @@ public class ModifyProtectionRuleStatusRequest extends Request {
         }
 
         /**
-         * InstanceId.
+         * <p>Instance ID of the WAF instance.</p>
+         * <blockquote>
+         * <p>You can call the <a href="https://help.aliyun.com/document_detail/140857.html">DescribeInstanceInfo</a> operation to query instance ID of the current WAF instance.</p>
+         * </blockquote>
+         * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>waf_elasticity-cn-0xldbqt****</p>
          */
         public Builder instanceId(String instanceId) {
             this.putQueryParameter("InstanceId", instanceId);
@@ -184,7 +217,11 @@ public class ModifyProtectionRuleStatusRequest extends Request {
         }
 
         /**
-         * LockVersion.
+         * <p>The version number of the rule configuration record.</p>
+         * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2</p>
          */
         public Builder lockVersion(Long lockVersion) {
             this.putQueryParameter("LockVersion", lockVersion);
@@ -193,7 +230,16 @@ public class ModifyProtectionRuleStatusRequest extends Request {
         }
 
         /**
-         * RegionId.
+         * <p>The region where the WAF instance is deployed. Valid values:</p>
+         * <ul>
+         * <li><p><strong>cn-hangzhou</strong>: the Chinese mainland.</p>
+         * </li>
+         * <li><p><strong>ap-southeast-1</strong>: outside the Chinese mainland.</p>
+         * </li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>cn-hangzhou</p>
          */
         public Builder regionId(String regionId) {
             this.putQueryParameter("RegionId", regionId);
@@ -202,7 +248,11 @@ public class ModifyProtectionRuleStatusRequest extends Request {
         }
 
         /**
-         * ResourceGroupId.
+         * <p>The ID of the resource group to which the WAF instance belongs in Resource Management. By default, this parameter is empty, which indicates that the instance belongs to the default resource group.</p>
+         * <p>For more information about resource groups, see <a href="https://help.aliyun.com/document_detail/94485.html">Create a resource group</a>.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>rg-atstuj3rtop****</p>
          */
         public Builder resourceGroupId(String resourceGroupId) {
             this.putQueryParameter("ResourceGroupId", resourceGroupId);
@@ -211,7 +261,14 @@ public class ModifyProtectionRuleStatusRequest extends Request {
         }
 
         /**
-         * RuleId.
+         * <p>The ID of the protection rule.</p>
+         * <blockquote>
+         * <p>You can call the <a href="https://help.aliyun.com/document_detail/100398.html">DescribeProtectionModuleRules</a> operation to query all rule IDs.</p>
+         * </blockquote>
+         * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>42755</p>
          */
         public Builder ruleId(Long ruleId) {
             this.putQueryParameter("RuleId", ruleId);
@@ -220,7 +277,15 @@ public class ModifyProtectionRuleStatusRequest extends Request {
         }
 
         /**
-         * RuleStatus.
+         * <p>The status of the protection rule. Valid values:</p>
+         * <ul>
+         * <li><strong>0</strong>: disabled</li>
+         * <li><strong>1</strong>: enabled.</li>
+         * </ul>
+         * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
          */
         public Builder ruleStatus(Integer ruleStatus) {
             this.putQueryParameter("RuleStatus", ruleStatus);

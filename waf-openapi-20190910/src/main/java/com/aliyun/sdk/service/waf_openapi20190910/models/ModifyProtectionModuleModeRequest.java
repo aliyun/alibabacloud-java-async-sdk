@@ -1,11 +1,17 @@
 // This file is auto-generated, don't edit it. Thanks.
 package com.aliyun.sdk.service.waf_openapi20190910.models;
 
+import com.aliyun.sdk.gateway.pop.*;
+import darabonba.core.*;
+import darabonba.core.async.*;
+import darabonba.core.sync.*;
+import darabonba.core.client.*;
 import darabonba.core.RequestModel;
 import darabonba.core.TeaModel;
 import com.aliyun.sdk.gateway.pop.models.*;
 
 /**
+ * 
  * {@link ModifyProtectionModuleModeRequest} extends {@link RequestModel}
  *
  * <p>ModifyProtectionModuleModeRequest</p>
@@ -57,7 +63,7 @@ public class ModifyProtectionModuleModeRequest extends Request {
         return builder().build();
     }
 
-    @Override
+@Override
     public Builder toBuilder() {
         return new Builder(this);
     }
@@ -127,7 +133,23 @@ public class ModifyProtectionModuleModeRequest extends Request {
         } 
 
         /**
-         * DefenseType.
+         * <p>The protection module. Valid values:</p>
+         * <ul>
+         * <li><p><strong>waf</strong>: RegEx protection engine</p>
+         * </li>
+         * <li><p><strong>dld</strong>: big data deep learning engine</p>
+         * </li>
+         * <li><p><strong>ac_cc</strong>: CC attack protection</p>
+         * </li>
+         * <li><p><strong>antifraud</strong>: data risk control</p>
+         * </li>
+         * <li><p><strong>normalized</strong>: proactive defense.</p>
+         * </li>
+         * </ul>
+         * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>waf</p>
          */
         public Builder defenseType(String defenseType) {
             this.putQueryParameter("DefenseType", defenseType);
@@ -136,7 +158,11 @@ public class ModifyProtectionModuleModeRequest extends Request {
         }
 
         /**
-         * Domain.
+         * <p>The domain name that has been added to WAF.</p>
+         * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p><a href="http://www.example.com">www.example.com</a></p>
          */
         public Builder domain(String domain) {
             this.putQueryParameter("Domain", domain);
@@ -145,7 +171,14 @@ public class ModifyProtectionModuleModeRequest extends Request {
         }
 
         /**
-         * InstanceId.
+         * <p>The ID of the WAF instance.</p>
+         * <blockquote>
+         * <p>You can call the <a href="https://help.aliyun.com/document_detail/140857.html">DescribeInstanceInfo</a> operation to query the ID of the current WAF instance.</p>
+         * </blockquote>
+         * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>waf_elasticity-cn-0xldbqt****</p>
          */
         public Builder instanceId(String instanceId) {
             this.putQueryParameter("InstanceId", instanceId);
@@ -154,7 +187,42 @@ public class ModifyProtectionModuleModeRequest extends Request {
         }
 
         /**
-         * Mode.
+         * <p>The protection mode.</p>
+         * <blockquote>
+         * <p>The meaning of the <strong>Mode</strong> value varies depending on the specified protection module (<strong>DefenseType</strong>).</p>
+         * </blockquote>
+         * <ul>
+         * <li>RegEx protection engine (<strong>waf</strong>)<ul>
+         * <li><strong>0</strong>: Block mode.</li>
+         * <li><strong>1</strong>: Warn mode.</li>
+         * </ul>
+         * </li>
+         * <li>Big data deep learning engine (<strong>dld</strong>)<ul>
+         * <li><strong>0</strong>: Warn mode.</li>
+         * <li><strong>1</strong>: Block mode.</li>
+         * </ul>
+         * </li>
+         * <li>CC attack protection (<strong>ac_cc</strong>)<ul>
+         * <li><strong>0</strong>: Protection mode.</li>
+         * <li><strong>1</strong>: Protection-emergency mode.</li>
+         * </ul>
+         * </li>
+         * <li>Data risk control (<strong>antifraud</strong>)<ul>
+         * <li><strong>0</strong>: Warn mode.</li>
+         * <li><strong>1</strong>: Block mode.</li>
+         * <li><strong>2</strong>: Strict block mode.</li>
+         * </ul>
+         * </li>
+         * <li>Proactive defense (<strong>normalized</strong>)<ul>
+         * <li><strong>1</strong>: Block mode.</li>
+         * <li><strong>0</strong>: Warn mode.</li>
+         * </ul>
+         * </li>
+         * </ul>
+         * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>0</p>
          */
         public Builder mode(Integer mode) {
             this.putQueryParameter("Mode", mode);
@@ -163,7 +231,16 @@ public class ModifyProtectionModuleModeRequest extends Request {
         }
 
         /**
-         * RegionId.
+         * <p>The region where the WAF instance is deployed. Valid values:</p>
+         * <ul>
+         * <li><p><strong>cn-hangzhou</strong>: Chinese mainland.</p>
+         * </li>
+         * <li><p><strong>ap-southeast-1</strong>: outside the Chinese mainland.</p>
+         * </li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>cn-hangzhou</p>
          */
         public Builder regionId(String regionId) {
             this.putQueryParameter("RegionId", regionId);
@@ -172,7 +249,11 @@ public class ModifyProtectionModuleModeRequest extends Request {
         }
 
         /**
-         * ResourceGroupId.
+         * <p>The ID of the resource group to which the WAF instance belongs in Resource Management. Default value: empty, which indicates the default resource group.</p>
+         * <p>For more information about resource groups, see <a href="https://help.aliyun.com/document_detail/94485.html">Create a resource group</a>.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>rg-atstuj3rtop****</p>
          */
         public Builder resourceGroupId(String resourceGroupId) {
             this.putQueryParameter("ResourceGroupId", resourceGroupId);

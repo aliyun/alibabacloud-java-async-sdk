@@ -1,11 +1,17 @@
 // This file is auto-generated, don't edit it. Thanks.
 package com.aliyun.sdk.service.waf_openapi20190910.models;
 
+import com.aliyun.sdk.gateway.pop.*;
+import darabonba.core.*;
+import darabonba.core.async.*;
+import darabonba.core.sync.*;
+import darabonba.core.client.*;
 import darabonba.core.RequestModel;
 import darabonba.core.TeaModel;
 import com.aliyun.sdk.gateway.pop.models.*;
 
 /**
+ * 
  * {@link DescribeInstanceInfoResponseBody} extends {@link TeaModel}
  *
  * <p>DescribeInstanceInfoResponseBody</p>
@@ -30,6 +36,10 @@ public class DescribeInstanceInfoResponseBody extends TeaModel {
         return builder().build();
     }
 
+    public Builder toBuilder() {
+        return new Builder(this);
+    }
+
     /**
      * @return instanceInfo
      */
@@ -48,8 +58,16 @@ public class DescribeInstanceInfoResponseBody extends TeaModel {
         private InstanceInfo instanceInfo; 
         private String requestId; 
 
+        private Builder() {
+        } 
+
+        private Builder(DescribeInstanceInfoResponseBody model) {
+            this.instanceInfo = model.instanceInfo;
+            this.requestId = model.requestId;
+        } 
+
         /**
-         * The information about the WAF instance.
+         * <p>The details of the WAF instance.</p>
          */
         public Builder instanceInfo(InstanceInfo instanceInfo) {
             this.instanceInfo = instanceInfo;
@@ -57,7 +75,10 @@ public class DescribeInstanceInfoResponseBody extends TeaModel {
         }
 
         /**
-         * The ID of the request.
+         * <p>The ID of the request.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>D7861F61-5B61-46CE-A47C-6B19160D5EB0</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -70,6 +91,12 @@ public class DescribeInstanceInfoResponseBody extends TeaModel {
 
     } 
 
+    /**
+     * 
+     * {@link DescribeInstanceInfoResponseBody} extends {@link TeaModel}
+     *
+     * <p>DescribeInstanceInfoResponseBody</p>
+     */
     public static class InstanceInfo extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("EndDate")
         private Long endDate;
@@ -204,11 +231,30 @@ public class DescribeInstanceInfoResponseBody extends TeaModel {
             private Integer trial; 
             private String version; 
 
+            private Builder() {
+            } 
+
+            private Builder(InstanceInfo model) {
+                this.endDate = model.endDate;
+                this.inDebt = model.inDebt;
+                this.instanceId = model.instanceId;
+                this.payType = model.payType;
+                this.region = model.region;
+                this.remainDay = model.remainDay;
+                this.status = model.status;
+                this.subscriptionType = model.subscriptionType;
+                this.trial = model.trial;
+                this.version = model.version;
+            } 
+
             /**
-             * The expiration time of the WAF instance. This value is a UNIX timestamp. Unit: seconds.
-             * <p>
+             * <p>The expiration time of the WAF instance. The value is a UNIX timestamp. Unit: seconds.</p>
+             * <blockquote>
+             * <p>This parameter is not returned when <strong>PayType</strong> is set to <strong>0</strong>, which indicates that no WAF instance is activated.</p>
+             * </blockquote>
              * 
-             * >  If the value of **PayType** is **0**, this parameter is not returned. The value 0 indicates that no WAF instances are purchased.
+             * <strong>example:</strong>
+             * <p>1512921600</p>
              */
             public Builder endDate(Long endDate) {
                 this.endDate = endDate;
@@ -216,13 +262,17 @@ public class DescribeInstanceInfoResponseBody extends TeaModel {
             }
 
             /**
-             * Indicates whether the WAF instance has overdue payments. Valid values:
-             * <p>
+             * <p>Indicates whether the WAF instance has an overdue payment. Valid values:</p>
+             * <ul>
+             * <li><strong>0</strong>: The instance has an overdue payment.</li>
+             * <li><strong>1</strong>: The instance does not have an overdue payment.</li>
+             * </ul>
+             * <blockquote>
+             * <p>This parameter is not returned when <strong>PayType</strong> is set to <strong>0</strong>, which indicates that no WAF instance is activated.</p>
+             * </blockquote>
              * 
-             * *   **0**: The instance has overdue payments.
-             * *   **1**: The instance does not have overdue payments.
-             * 
-             * >  If the value of **PayType** is **0**, this parameter is not returned. The value 0 indicates that no WAF instances are purchased.
+             * <strong>example:</strong>
+             * <p>1</p>
              */
             public Builder inDebt(Integer inDebt) {
                 this.inDebt = inDebt;
@@ -230,10 +280,13 @@ public class DescribeInstanceInfoResponseBody extends TeaModel {
             }
 
             /**
-             * The ID of the WAF instance.
-             * <p>
+             * <p>The ID of the WAF instance.</p>
+             * <blockquote>
+             * <p>This parameter is not returned when <strong>PayType</strong> is set to <strong>0</strong>, which indicates that no WAF instance is activated.</p>
+             * </blockquote>
              * 
-             * >  If the value of **PayType** is **0**, this parameter is not returned. The value 0 indicates that no WAF instances are purchased.
+             * <strong>example:</strong>
+             * <p>waf-cn-tl32ast****</p>
              */
             public Builder instanceId(String instanceId) {
                 this.instanceId = instanceId;
@@ -241,11 +294,15 @@ public class DescribeInstanceInfoResponseBody extends TeaModel {
             }
 
             /**
-             * The activation status of WAF. Valid values:
-             * <p>
+             * <p>The activation status of the WAF instance. Valid values:</p>
+             * <ul>
+             * <li><strong>0</strong>: No WAF instance is activated within the current Alibaba Cloud account.</li>
+             * <li><strong>1</strong>: A WAF subscription instance is active within the current Alibaba Cloud account.
+             * &lt;props=&quot;china&quot;&gt;- <strong>2</strong>: A WAF instance that uses the pay-as-you-go billing method is active within the current Alibaba Cloud account.</li>
+             * </ul>
              * 
-             * *   **0**: No WAF instances are purchased within the Alibaba Cloud account.
-             * *   **1**: A subscription WAF instance is purchased within the Alibaba Cloud account.
+             * <strong>example:</strong>
+             * <p>1</p>
              */
             public Builder payType(Integer payType) {
                 this.payType = payType;
@@ -253,13 +310,17 @@ public class DescribeInstanceInfoResponseBody extends TeaModel {
             }
 
             /**
-             * The region in which the WAF instance resides. Valid values:
-             * <p>
+             * <p>The region of the WAF instance. Valid values:</p>
+             * <ul>
+             * <li><strong>cn</strong>: the Chinese mainland.</li>
+             * <li><strong>cn-hongkong</strong>: outside the Chinese mainland.</li>
+             * </ul>
+             * <blockquote>
+             * <p>This parameter is not returned when <strong>PayType</strong> is set to <strong>0</strong>, which indicates that no WAF instance is activated.</p>
+             * </blockquote>
              * 
-             * *   **cn**: a region in the Chinese mainland
-             * *   **cn-hongkong**: a region outside the Chinese mainland
-             * 
-             * >  If the value of **PayType** is **0**, this parameter is not returned. The value 0 indicates that no WAF instances are purchased.
+             * <strong>example:</strong>
+             * <p>cn</p>
              */
             public Builder region(String region) {
                 this.region = region;
@@ -267,10 +328,13 @@ public class DescribeInstanceInfoResponseBody extends TeaModel {
             }
 
             /**
-             * The number of remaining days before the trial period of the WAF instance ends.
-             * <p>
+             * <p>The available days of the trial WAF instance.</p>
+             * <blockquote>
+             * <p>This parameter is returned only when <strong>Trial</strong> is set to <strong>1</strong>, which indicates that a trial WAF instance is active.</p>
+             * </blockquote>
              * 
-             * >  This parameter is returned only if the value of **Trial** is **1**. The value 1 indicates that the free trial of a WAF instance is activated.
+             * <strong>example:</strong>
+             * <p>1</p>
              */
             public Builder remainDay(Integer remainDay) {
                 this.remainDay = remainDay;
@@ -278,13 +342,17 @@ public class DescribeInstanceInfoResponseBody extends TeaModel {
             }
 
             /**
-             * Indicates whether the WAF instance expires. Valid values:
-             * <p>
+             * <p>Indicates whether the WAF instance has expired. Valid values:</p>
+             * <ul>
+             * <li><strong>0</strong>: The instance has expired.</li>
+             * <li><strong>1</strong>: The instance has not expired.</li>
+             * </ul>
+             * <blockquote>
+             * <p>This parameter is not returned when <strong>PayType</strong> is set to <strong>0</strong>, which indicates that no WAF instance is activated.</p>
+             * </blockquote>
              * 
-             * *   **0**: The instance expires.
-             * *   **1**: The instance does not expire.
-             * 
-             * >  If the value of **PayType** is **0**, this parameter is not returned. The value 0 indicates that no WAF instances are purchased.
+             * <strong>example:</strong>
+             * <p>1</p>
              */
             public Builder status(Integer status) {
                 this.status = status;
@@ -292,10 +360,16 @@ public class DescribeInstanceInfoResponseBody extends TeaModel {
             }
 
             /**
-             * The billing method of the WAF instance: The value is fixed as **Subscription**.
-             * <p>
+             * <p>&lt;props=&quot;china&quot;&gt;The billing method of the WAF instance. Valid values:
+             * &lt;props=&quot;china&quot;&gt;- <strong>Subscription</strong>: subscription.
+             * &lt;props=&quot;china&quot;&gt;- <strong>PayAsYouGo</strong>: pay-as-you-go billing method.</p>
+             * <p>&lt;props=&quot;intl&quot;&gt;The billing method of the WAF instance. The value is fixed to <strong>Subscription</strong>, which indicates the subscription billing method.</p>
+             * <blockquote>
+             * <p>This parameter is not returned when <strong>PayType</strong> is set to <strong>0</strong>, which indicates that no WAF instance is activated.</p>
+             * </blockquote>
              * 
-             * >  If the value of **PayType** is **0**, this parameter is not returned. The value 0 indicates that no WAF instances are purchased.
+             * <strong>example:</strong>
+             * <p>Subscription</p>
              */
             public Builder subscriptionType(String subscriptionType) {
                 this.subscriptionType = subscriptionType;
@@ -303,13 +377,17 @@ public class DescribeInstanceInfoResponseBody extends TeaModel {
             }
 
             /**
-             * Indicates whether a WAF instance of the free trial edition is activated within the Alibaba Cloud account. Valid values:
-             * <p>
+             * <p>Indicates whether a trial WAF instance is activated within the current Alibaba Cloud account. Valid values:</p>
+             * <ul>
+             * <li><strong>0</strong>: No.</li>
+             * <li><strong>1</strong>: Yes.</li>
+             * </ul>
+             * <blockquote>
+             * <p>This parameter is returned only when a trial WAF instance is activated within the current Alibaba Cloud account.</p>
+             * </blockquote>
              * 
-             * *   **0**: no
-             * *   **1**: yes
-             * 
-             * >  This parameter is returned only if a WAF instance of the free trial edition is activated within the Alibaba Cloud account.
+             * <strong>example:</strong>
+             * <p>1</p>
              */
             public Builder trial(Integer trial) {
                 this.trial = trial;
@@ -317,23 +395,37 @@ public class DescribeInstanceInfoResponseBody extends TeaModel {
             }
 
             /**
-             * The edition of the WAF instance. Valid values:
-             * <p>
+             * <p>The edition of the WAF instance. Valid values:</p>
+             * <p>&lt;props=&quot;china&quot;&gt;- <strong>version_3</strong>: Premium Edition in the Chinese mainland.
+             * &lt;props=&quot;china&quot;&gt;- <strong>version_4</strong>: Business Edition in the Chinese mainland.
+             * &lt;props=&quot;china&quot;&gt;- <strong>version_5</strong>: Ultimate Edition in the Chinese mainland.
+             * &lt;props=&quot;china&quot;&gt;- <strong>version_exclusive_cluster</strong>: Virtual Exclusive Cluster Edition in the Chinese mainland.
+             * &lt;props=&quot;china&quot;&gt;- <strong>version_hybrid_cloud_standard</strong>: Hybrid Cloud WAF in the Chinese mainland.
+             * &lt;props=&quot;china&quot;&gt;- <strong>version_pro_asia</strong>: Premium Edition outside the Chinese mainland.
+             * &lt;props=&quot;china&quot;&gt;- <strong>version_business_asia</strong>: Business Edition outside the Chinese mainland.
+             * &lt;props=&quot;china&quot;&gt;- <strong>version_enterprise_asia</strong>: Ultimate Edition outside the Chinese mainland.
+             * &lt;props=&quot;china&quot;&gt;- <strong>version_exclusive_cluster_asia</strong>: Virtual Exclusive Cluster Edition outside the Chinese mainland.
+             * &lt;props=&quot;china&quot;&gt;- <strong>version_hybrid_cloud_standard_asia</strong>: Hybrid Cloud WAF outside the Chinese mainland.
+             * &lt;props=&quot;china&quot;&gt;- <strong>version_elastic_bill</strong>: pay-as-you-go billing method edition.
+             * &lt;props=&quot;china&quot;&gt;- <strong>version_elastic_bill_new</strong>: pay-as-you-go billing method 2.0 edition.</p>
+             * <p>&lt;props=&quot;china&quot;&gt;If the returned value of the version parameter is not in the preceding list, confirm that you are using an Alibaba Cloud account on the Alibaba Cloud China site. </p>
+             * <p>&lt;props=&quot;intl&quot;&gt;- <strong>version_pro_china</strong>: Premium Edition in the Chinese mainland.
+             * &lt;props=&quot;intl&quot;&gt;- <strong>version_business_china</strong>: Business Edition in the Chinese mainland.
+             * &lt;props=&quot;intl&quot;&gt;- <strong>version_enterprise_china</strong>: Ultimate Edition in the Chinese mainland.
+             * &lt;props=&quot;intl&quot;&gt;- <strong>version_exclusive_china</strong>: Virtual Exclusive Cluster Edition in the Chinese mainland.
+             * &lt;props=&quot;intl&quot;&gt;- <strong>version_hybrid_cloud_standard_china</strong>: Hybrid Cloud WAF in the Chinese mainland.
+             * &lt;props=&quot;intl&quot;&gt;- <strong>version_pro</strong>: Premium Edition outside the Chinese mainland.
+             * &lt;props=&quot;intl&quot;&gt;- <strong>version_business</strong>: Business Edition outside the Chinese mainland.
+             * &lt;props=&quot;intl&quot;&gt;- <strong>version_enterprise</strong>: Ultimate Edition outside the Chinese mainland.
+             * &lt;props=&quot;intl&quot;&gt;- <strong>version_exclusive</strong>: Virtual Exclusive Cluster Edition outside the Chinese mainland.
+             * &lt;props=&quot;intl&quot;&gt;- <strong>version_hybrid_cloud_standard</strong>: Hybrid Cloud WAF outside the Chinese mainland.</p>
+             * <p>&lt;props=&quot;intl&quot;&gt;If the returned value of the version parameter is not in the preceding list, confirm that you are using an Alibaba Cloud account on the Alibaba Cloud International site.</p>
+             * <blockquote>
+             * <p>This parameter is not returned when <strong>PayType</strong> is set to <strong>0</strong>, which indicates that no WAF instance is activated.</p>
+             * </blockquote>
              * 
-             * *   **version_pro_china**: a WAF Pro instance in the Chinese mainland
-             * *   **version_business_china**: a WAF Business instance in the Chinese mainland
-             * *   **version_enterprise_china**: a WAF Enterprise instance in the Chinese mainland
-             * *   **version_exclusive_china**: a WAF Exclusive instance in the Chinese mainland
-             * *   **version_hybrid_cloud_standard_china**: a Hybrid Cloud WAF instance in the Chinese mainland
-             * *   **version_pro_china**: a WAF Pro instance outside the Chinese mainland
-             * *   **version_business**: a WAF Business instance outside the Chinese mainland
-             * *   **version_enterprise**: a WAF Enterprise instance outside the Chinese mainland
-             * *   **version_exclusive**: a WAF Exclusive instance outside the Chinese mainland
-             * *   **version_hybrid_cloud_standard**: a Hybrid Cloud WAF instance outside the Chinese mainland
-             * 
-             * The preceding list contains all the editions of WAF instances within accounts that are created at the International site. If the returned version is not in the list, check whether your account is created at the International site.
-             * 
-             * >  If the value of **PayType** is **0**, this parameter is not returned. The value 0 indicates that no WAF instances are purchased.
+             * <strong>example:</strong>
+             * <p>version_3</p>
              */
             public Builder version(String version) {
                 this.version = version;

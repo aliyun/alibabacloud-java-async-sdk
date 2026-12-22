@@ -1,18 +1,24 @@
 // This file is auto-generated, don't edit it. Thanks.
 package com.aliyun.sdk.service.waf_openapi20190910.models;
 
+import com.aliyun.sdk.gateway.pop.*;
+import darabonba.core.*;
+import darabonba.core.async.*;
+import darabonba.core.sync.*;
+import darabonba.core.client.*;
 import darabonba.core.RequestModel;
 import darabonba.core.TeaModel;
 import com.aliyun.sdk.gateway.pop.models.*;
 
 /**
+ * 
  * {@link DescribeDomainAdvanceConfigsResponseBody} extends {@link TeaModel}
  *
  * <p>DescribeDomainAdvanceConfigsResponseBody</p>
  */
 public class DescribeDomainAdvanceConfigsResponseBody extends TeaModel {
     @com.aliyun.core.annotation.NameInMap("DomainConfigs")
-    private java.util.List < DomainConfigs> domainConfigs;
+    private java.util.List<DomainConfigs> domainConfigs;
 
     @com.aliyun.core.annotation.NameInMap("RequestId")
     private String requestId;
@@ -30,10 +36,14 @@ public class DescribeDomainAdvanceConfigsResponseBody extends TeaModel {
         return builder().build();
     }
 
+    public Builder toBuilder() {
+        return new Builder(this);
+    }
+
     /**
      * @return domainConfigs
      */
-    public java.util.List < DomainConfigs> getDomainConfigs() {
+    public java.util.List<DomainConfigs> getDomainConfigs() {
         return this.domainConfigs;
     }
 
@@ -45,19 +55,30 @@ public class DescribeDomainAdvanceConfigsResponseBody extends TeaModel {
     }
 
     public static final class Builder {
-        private java.util.List < DomainConfigs> domainConfigs; 
+        private java.util.List<DomainConfigs> domainConfigs; 
         private String requestId; 
 
+        private Builder() {
+        } 
+
+        private Builder(DescribeDomainAdvanceConfigsResponseBody model) {
+            this.domainConfigs = model.domainConfigs;
+            this.requestId = model.requestId;
+        } 
+
         /**
-         * DomainConfigs.
+         * <p>The detailed configuration information of the domain names.</p>
          */
-        public Builder domainConfigs(java.util.List < DomainConfigs> domainConfigs) {
+        public Builder domainConfigs(java.util.List<DomainConfigs> domainConfigs) {
             this.domainConfigs = domainConfigs;
             return this;
         }
 
         /**
-         * RequestId.
+         * <p>The ID of the request.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>D7861F61-5B61-46CE-A47C-6B19160D5EB0</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -70,6 +91,12 @@ public class DescribeDomainAdvanceConfigsResponseBody extends TeaModel {
 
     } 
 
+    /**
+     * 
+     * {@link DescribeDomainAdvanceConfigsResponseBody} extends {@link TeaModel}
+     *
+     * <p>DescribeDomainAdvanceConfigsResponseBody</p>
+     */
     public static class Profile extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("CertStatus")
         private Integer certStatus;
@@ -87,13 +114,13 @@ public class DescribeDomainAdvanceConfigsResponseBody extends TeaModel {
         private String GSLBStatus;
 
         @com.aliyun.core.annotation.NameInMap("Http2Port")
-        private java.util.List < Integer > http2Port;
+        private java.util.List<Integer> http2Port;
 
         @com.aliyun.core.annotation.NameInMap("HttpPort")
-        private java.util.List < Integer > httpPort;
+        private java.util.List<Integer> httpPort;
 
         @com.aliyun.core.annotation.NameInMap("HttpsPort")
-        private java.util.List < Integer > httpsPort;
+        private java.util.List<Integer> httpsPort;
 
         @com.aliyun.core.annotation.NameInMap("Ipv6Status")
         private Integer ipv6Status;
@@ -102,7 +129,7 @@ public class DescribeDomainAdvanceConfigsResponseBody extends TeaModel {
         private Integer resolvedType;
 
         @com.aliyun.core.annotation.NameInMap("Rs")
-        private java.util.List < String > rs;
+        private java.util.List<String> rs;
 
         @com.aliyun.core.annotation.NameInMap("VipServiceStatus")
         private Integer vipServiceStatus;
@@ -168,21 +195,21 @@ public class DescribeDomainAdvanceConfigsResponseBody extends TeaModel {
         /**
          * @return http2Port
          */
-        public java.util.List < Integer > getHttp2Port() {
+        public java.util.List<Integer> getHttp2Port() {
             return this.http2Port;
         }
 
         /**
          * @return httpPort
          */
-        public java.util.List < Integer > getHttpPort() {
+        public java.util.List<Integer> getHttpPort() {
             return this.httpPort;
         }
 
         /**
          * @return httpsPort
          */
-        public java.util.List < Integer > getHttpsPort() {
+        public java.util.List<Integer> getHttpsPort() {
             return this.httpsPort;
         }
 
@@ -203,7 +230,7 @@ public class DescribeDomainAdvanceConfigsResponseBody extends TeaModel {
         /**
          * @return rs
          */
-        public java.util.List < String > getRs() {
+        public java.util.List<String> getRs() {
             return this.rs;
         }
 
@@ -220,16 +247,43 @@ public class DescribeDomainAdvanceConfigsResponseBody extends TeaModel {
             private String cname; 
             private Integer exclusiveVipStatus; 
             private String GSLBStatus; 
-            private java.util.List < Integer > http2Port; 
-            private java.util.List < Integer > httpPort; 
-            private java.util.List < Integer > httpsPort; 
+            private java.util.List<Integer> http2Port; 
+            private java.util.List<Integer> httpPort; 
+            private java.util.List<Integer> httpsPort; 
             private Integer ipv6Status; 
             private Integer resolvedType; 
-            private java.util.List < String > rs; 
+            private java.util.List<String> rs; 
             private Integer vipServiceStatus; 
 
+            private Builder() {
+            } 
+
+            private Builder(Profile model) {
+                this.certStatus = model.certStatus;
+                this.clusterType = model.clusterType;
+                this.cname = model.cname;
+                this.exclusiveVipStatus = model.exclusiveVipStatus;
+                this.GSLBStatus = model.GSLBStatus;
+                this.http2Port = model.http2Port;
+                this.httpPort = model.httpPort;
+                this.httpsPort = model.httpsPort;
+                this.ipv6Status = model.ipv6Status;
+                this.resolvedType = model.resolvedType;
+                this.rs = model.rs;
+                this.vipServiceStatus = model.vipServiceStatus;
+            } 
+
             /**
-             * CertStatus.
+             * <p>The certificate status, which indicates the HTTPS protocol status. Valid values:</p>
+             * <ul>
+             * <li><p><strong>0</strong>: abnormal, such as no certificate uploaded or the uploaded certificate is invalid</p>
+             * </li>
+             * <li><p><strong>1</strong>: normal, which indicates that a valid certificate is uploaded</p>
+             * </li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>1</p>
              */
             public Builder certStatus(Integer certStatus) {
                 this.certStatus = certStatus;
@@ -237,7 +291,16 @@ public class DescribeDomainAdvanceConfigsResponseBody extends TeaModel {
             }
 
             /**
-             * ClusterType.
+             * <p>The cluster type of the WAF instance. Valid values:</p>
+             * <ul>
+             * <li><p><strong>0</strong> (default): physical cluster</p>
+             * </li>
+             * <li><p><strong>1</strong>: virtual cluster, which refers to a WAF exclusive cluster</p>
+             * </li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>0</p>
              */
             public Builder clusterType(Integer clusterType) {
                 this.clusterType = clusterType;
@@ -245,7 +308,10 @@ public class DescribeDomainAdvanceConfigsResponseBody extends TeaModel {
             }
 
             /**
-             * Cname.
+             * <p>The CNAME address assigned by the WAF instance for the domain name configuration.</p>
+             * 
+             * <strong>example:</strong>
+             * <p><strong><strong>dsbpkt75zeiok5mta2j5l7hggcrm.</strong></strong>.com</p>
              */
             public Builder cname(String cname) {
                 this.cname = cname;
@@ -253,7 +319,16 @@ public class DescribeDomainAdvanceConfigsResponseBody extends TeaModel {
             }
 
             /**
-             * ExclusiveVipStatus.
+             * <p>Specifies whether an exclusive IP address is used. Valid values:</p>
+             * <ul>
+             * <li><p><strong>0</strong>: no</p>
+             * </li>
+             * <li><p><strong>1</strong>: yes</p>
+             * </li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>0</p>
              */
             public Builder exclusiveVipStatus(Integer exclusiveVipStatus) {
                 this.exclusiveVipStatus = exclusiveVipStatus;
@@ -261,7 +336,16 @@ public class DescribeDomainAdvanceConfigsResponseBody extends TeaModel {
             }
 
             /**
-             * GSLBStatus.
+             * <p>Specifies whether intelligent load balancing is enabled. Valid values:</p>
+             * <ul>
+             * <li><p><strong>off</strong>: no</p>
+             * </li>
+             * <li><p><strong>on</strong>: yes</p>
+             * </li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>on</p>
              */
             public Builder GSLBStatus(String GSLBStatus) {
                 this.GSLBStatus = GSLBStatus;
@@ -269,31 +353,40 @@ public class DescribeDomainAdvanceConfigsResponseBody extends TeaModel {
             }
 
             /**
-             * Http2Port.
+             * <p>The list of HTTP 2.0 ports.</p>
              */
-            public Builder http2Port(java.util.List < Integer > http2Port) {
+            public Builder http2Port(java.util.List<Integer> http2Port) {
                 this.http2Port = http2Port;
                 return this;
             }
 
             /**
-             * HttpPort.
+             * <p>The list of HTTP ports.</p>
              */
-            public Builder httpPort(java.util.List < Integer > httpPort) {
+            public Builder httpPort(java.util.List<Integer> httpPort) {
                 this.httpPort = httpPort;
                 return this;
             }
 
             /**
-             * HttpsPort.
+             * <p>The list of HTTPS ports.</p>
              */
-            public Builder httpsPort(java.util.List < Integer > httpsPort) {
+            public Builder httpsPort(java.util.List<Integer> httpsPort) {
                 this.httpsPort = httpsPort;
                 return this;
             }
 
             /**
-             * Ipv6Status.
+             * <p>Specifies whether IPv6 security protection is started. Valid values:</p>
+             * <ul>
+             * <li><p><strong>0</strong>: shutdown</p>
+             * </li>
+             * <li><p><strong>1</strong>: started</p>
+             * </li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>1</p>
              */
             public Builder ipv6Status(Integer ipv6Status) {
                 this.ipv6Status = ipv6Status;
@@ -301,7 +394,18 @@ public class DescribeDomainAdvanceConfigsResponseBody extends TeaModel {
             }
 
             /**
-             * ResolvedType.
+             * <p>The type of the CNAME parse record. Valid values:</p>
+             * <ul>
+             * <li><p><strong>-1</strong>: points to the origin server</p>
+             * </li>
+             * <li><p><strong>0</strong>: points to the IP address of the WAF instance</p>
+             * </li>
+             * <li><p><strong>1</strong>: points to the virtual cluster IP address of WAF</p>
+             * </li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>0</p>
              */
             public Builder resolvedType(Integer resolvedType) {
                 this.resolvedType = resolvedType;
@@ -309,15 +413,29 @@ public class DescribeDomainAdvanceConfigsResponseBody extends TeaModel {
             }
 
             /**
-             * Rs.
+             * <p>The list of origin server addresses.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>[&quot;39.XX.XX.197&quot;]</p>
              */
-            public Builder rs(java.util.List < String > rs) {
+            public Builder rs(java.util.List<String> rs) {
                 this.rs = rs;
                 return this;
             }
 
             /**
-             * VipServiceStatus.
+             * <p>The service status of the IP address of the WAF instance or the virtual cluster IP address of WAF that is currently in use. Valid values:</p>
+             * <ul>
+             * <li><p><strong>0</strong>: normal</p>
+             * </li>
+             * <li><p><strong>1</strong>: scrubs traffic</p>
+             * </li>
+             * <li><p><strong>2</strong>: blackhole filtering status</p>
+             * </li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>0</p>
              */
             public Builder vipServiceStatus(Integer vipServiceStatus) {
                 this.vipServiceStatus = vipServiceStatus;
@@ -331,6 +449,12 @@ public class DescribeDomainAdvanceConfigsResponseBody extends TeaModel {
         } 
 
     }
+    /**
+     * 
+     * {@link DescribeDomainAdvanceConfigsResponseBody} extends {@link TeaModel}
+     *
+     * <p>DescribeDomainAdvanceConfigsResponseBody</p>
+     */
     public static class DomainConfigs extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("Domain")
         private String domain;
@@ -369,8 +493,19 @@ public class DescribeDomainAdvanceConfigsResponseBody extends TeaModel {
             private String domain; 
             private Profile profile; 
 
+            private Builder() {
+            } 
+
+            private Builder(DomainConfigs model) {
+                this.domain = model.domain;
+                this.profile = model.profile;
+            } 
+
             /**
-             * Domain.
+             * <p>The domain name.</p>
+             * 
+             * <strong>example:</strong>
+             * <p><a href="http://www.aliyundoc.com">www.aliyundoc.com</a></p>
              */
             public Builder domain(String domain) {
                 this.domain = domain;
@@ -378,7 +513,7 @@ public class DescribeDomainAdvanceConfigsResponseBody extends TeaModel {
             }
 
             /**
-             * Profile.
+             * <p>The domain configuration.</p>
              */
             public Builder profile(Profile profile) {
                 this.profile = profile;

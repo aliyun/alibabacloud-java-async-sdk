@@ -1,11 +1,17 @@
 // This file is auto-generated, don't edit it. Thanks.
 package com.aliyun.sdk.service.waf_openapi20190910.models;
 
+import com.aliyun.sdk.gateway.pop.*;
+import darabonba.core.*;
+import darabonba.core.async.*;
+import darabonba.core.sync.*;
+import darabonba.core.client.*;
 import darabonba.core.RequestModel;
 import darabonba.core.TeaModel;
 import com.aliyun.sdk.gateway.pop.models.*;
 
 /**
+ * 
  * {@link DescribeProtectionModuleCodeConfigRequest} extends {@link RequestModel}
  *
  * <p>DescribeProtectionModuleCodeConfigRequest</p>
@@ -50,7 +56,7 @@ public class DescribeProtectionModuleCodeConfigRequest extends Request {
         return builder().build();
     }
 
-    @Override
+@Override
     public Builder toBuilder() {
         return new Builder(this);
     }
@@ -111,7 +117,11 @@ public class DescribeProtectionModuleCodeConfigRequest extends Request {
         } 
 
         /**
-         * CodeType.
+         * <p>The type of code to query. Set the value to <strong>14</strong>, which indicates region codes applicable to the region-level IP blacklist configuration of WAF.</p>
+         * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>14</p>
          */
         public Builder codeType(Integer codeType) {
             this.putQueryParameter("CodeType", codeType);
@@ -120,7 +130,15 @@ public class DescribeProtectionModuleCodeConfigRequest extends Request {
         }
 
         /**
-         * CodeValue.
+         * <p>The type of region code to query. Valid values:</p>
+         * <ul>
+         * <li><strong>0</strong>: queries region codes for regions inside the Chinese mainland.</li>
+         * <li><strong>1</strong>: queries region codes for regions outside the Chinese mainland.</li>
+         * </ul>
+         * <p>If you do not specify this parameter, region codes of all types are queried.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>0</p>
          */
         public Builder codeValue(Integer codeValue) {
             this.putQueryParameter("CodeValue", codeValue);
@@ -129,7 +147,14 @@ public class DescribeProtectionModuleCodeConfigRequest extends Request {
         }
 
         /**
-         * InstanceId.
+         * <p>The ID of the WAF instance.</p>
+         * <blockquote>
+         * <p>You can call the <a href="https://help.aliyun.com/document_detail/140857.html">DescribeInstanceInfo</a> operation to query the ID of the WAF instance.</p>
+         * </blockquote>
+         * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>waf-cn-tl32ast****</p>
          */
         public Builder instanceId(String instanceId) {
             this.putQueryParameter("InstanceId", instanceId);
@@ -138,7 +163,10 @@ public class DescribeProtectionModuleCodeConfigRequest extends Request {
         }
 
         /**
-         * RegionId.
+         * <p>The region where the WAF instance resides. Valid values: cn-hangzhou for the Chinese mainland, and ap-southeast-1 for regions outside the Chinese mainland.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>cn-hangzhou</p>
          */
         public Builder regionId(String regionId) {
             this.putQueryParameter("RegionId", regionId);
@@ -147,7 +175,10 @@ public class DescribeProtectionModuleCodeConfigRequest extends Request {
         }
 
         /**
-         * ResourceGroupId.
+         * <p>The ID of the resource group to which the website domain name belongs in Resource Management. If you do not specify this parameter, the default resource group is used.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>rg-acfm2pz25js****</p>
          */
         public Builder resourceGroupId(String resourceGroupId) {
             this.putQueryParameter("ResourceGroupId", resourceGroupId);

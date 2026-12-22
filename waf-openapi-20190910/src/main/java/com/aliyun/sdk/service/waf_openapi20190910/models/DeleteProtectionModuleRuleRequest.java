@@ -1,11 +1,17 @@
 // This file is auto-generated, don't edit it. Thanks.
 package com.aliyun.sdk.service.waf_openapi20190910.models;
 
+import com.aliyun.sdk.gateway.pop.*;
+import darabonba.core.*;
+import darabonba.core.async.*;
+import darabonba.core.sync.*;
+import darabonba.core.client.*;
 import darabonba.core.RequestModel;
 import darabonba.core.TeaModel;
 import com.aliyun.sdk.gateway.pop.models.*;
 
 /**
+ * 
  * {@link DeleteProtectionModuleRuleRequest} extends {@link RequestModel}
  *
  * <p>DeleteProtectionModuleRuleRequest</p>
@@ -57,7 +63,7 @@ public class DeleteProtectionModuleRuleRequest extends Request {
         return builder().build();
     }
 
-    @Override
+@Override
     public Builder toBuilder() {
         return new Builder(this);
     }
@@ -127,7 +133,35 @@ public class DeleteProtectionModuleRuleRequest extends Request {
         } 
 
         /**
-         * DefenseType.
+         * <p>The protection feature module to which the rule to be deleted belongs. Valid values:</p>
+         * <ul>
+         * <li><p><strong>waf-codec</strong>: the decoding settings of the rule protection DPI engine</p>
+         * </li>
+         * <li><p><strong>tamperproof</strong>: the website tamper-proofing rule configurations</p>
+         * </li>
+         * <li><p><strong>dlp</strong>: the sensitive information leak prevention rule configurations</p>
+         * </li>
+         * <li><p><strong>ng_account</strong>: the account security rule configurations</p>
+         * </li>
+         * <li><p><strong>antifraud</strong>: the data risk control protection request configurations</p>
+         * </li>
+         * <li><p><strong>antifraud_js</strong>: the JavaScript (JS) insertion page configurations for data risk control</p>
+         * </li>
+         * <li><p><strong>bot_algorithm</strong>: the intelligent algorithm rules for bot management</p>
+         * </li>
+         * <li><p><strong>bot_wxbb_pkg</strong>: the version protection rules for app protection</p>
+         * </li>
+         * <li><p><strong>bot_wxbb</strong>: the path protection rules for app protection</p>
+         * </li>
+         * <li><p><strong>ac_custom</strong>: the custom mitigation policy rule configurations</p>
+         * </li>
+         * <li><p><strong>whitelist</strong>: the whitelist rule configurations</p>
+         * </li>
+         * </ul>
+         * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>ac_custom</p>
          */
         public Builder defenseType(String defenseType) {
             this.putQueryParameter("DefenseType", defenseType);
@@ -136,7 +170,14 @@ public class DeleteProtectionModuleRuleRequest extends Request {
         }
 
         /**
-         * Domain.
+         * <p>The domain name for which you want to delete the protection rule.</p>
+         * <blockquote>
+         * <p>You can call <a href="https://help.aliyun.com/document_detail/255880.html">DescribeDomainList</a> to query all domain names that are added to WAF.</p>
+         * </blockquote>
+         * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p><a href="http://www.aliyundoc.com">www.aliyundoc.com</a></p>
          */
         public Builder domain(String domain) {
             this.putQueryParameter("Domain", domain);
@@ -145,7 +186,14 @@ public class DeleteProtectionModuleRuleRequest extends Request {
         }
 
         /**
-         * InstanceId.
+         * <p>The ID of the WAF instance.</p>
+         * <blockquote>
+         * <p>You can call <a href="https://help.aliyun.com/document_detail/140857.html">DescribeInstanceInfo</a> to query the ID of the WAF instance.</p>
+         * </blockquote>
+         * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>waf-cn-mp9153****</p>
          */
         public Builder instanceId(String instanceId) {
             this.putQueryParameter("InstanceId", instanceId);
@@ -154,7 +202,16 @@ public class DeleteProtectionModuleRuleRequest extends Request {
         }
 
         /**
-         * RegionId.
+         * <p>The region where the WAF instance resides. Valid values:</p>
+         * <ul>
+         * <li><p><strong>cn-hangzhou</strong>: the Chinese mainland</p>
+         * </li>
+         * <li><p><strong>ap-southeast-1</strong>: outside the Chinese mainland</p>
+         * </li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>cn-hangzhou</p>
          */
         public Builder regionId(String regionId) {
             this.putQueryParameter("RegionId", regionId);
@@ -163,7 +220,11 @@ public class DeleteProtectionModuleRuleRequest extends Request {
         }
 
         /**
-         * ResourceGroupId.
+         * <p>The ID of the resource group to which the WAF instance belongs in Resource Management. Default value: empty, which indicates the default resource group.</p>
+         * <p>For more information about resource groups, see <a href="https://help.aliyun.com/document_detail/94485.html">Create a resource group</a>.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>rg-acfm2pz25js****</p>
          */
         public Builder resourceGroupId(String resourceGroupId) {
             this.putQueryParameter("ResourceGroupId", resourceGroupId);
@@ -172,7 +233,14 @@ public class DeleteProtectionModuleRuleRequest extends Request {
         }
 
         /**
-         * RuleId.
+         * <p>The ID of the protection rule to be deleted.</p>
+         * <blockquote>
+         * <p>You can call <a href="https://help.aliyun.com/document_detail/100398.html">DescribeProtectionModuleRules</a> to query the IDs of all rules in a specified protection module.</p>
+         * </blockquote>
+         * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>42754</p>
          */
         public Builder ruleId(Long ruleId) {
             this.putQueryParameter("RuleId", ruleId);

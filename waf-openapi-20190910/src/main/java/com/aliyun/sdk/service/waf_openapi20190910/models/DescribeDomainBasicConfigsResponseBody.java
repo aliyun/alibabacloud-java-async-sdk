@@ -1,18 +1,24 @@
 // This file is auto-generated, don't edit it. Thanks.
 package com.aliyun.sdk.service.waf_openapi20190910.models;
 
+import com.aliyun.sdk.gateway.pop.*;
+import darabonba.core.*;
+import darabonba.core.async.*;
+import darabonba.core.sync.*;
+import darabonba.core.client.*;
 import darabonba.core.RequestModel;
 import darabonba.core.TeaModel;
 import com.aliyun.sdk.gateway.pop.models.*;
 
 /**
+ * 
  * {@link DescribeDomainBasicConfigsResponseBody} extends {@link TeaModel}
  *
  * <p>DescribeDomainBasicConfigsResponseBody</p>
  */
 public class DescribeDomainBasicConfigsResponseBody extends TeaModel {
     @com.aliyun.core.annotation.NameInMap("DomainConfigs")
-    private java.util.List < DomainConfigs> domainConfigs;
+    private java.util.List<DomainConfigs> domainConfigs;
 
     @com.aliyun.core.annotation.NameInMap("RequestId")
     private String requestId;
@@ -34,10 +40,14 @@ public class DescribeDomainBasicConfigsResponseBody extends TeaModel {
         return builder().build();
     }
 
+    public Builder toBuilder() {
+        return new Builder(this);
+    }
+
     /**
      * @return domainConfigs
      */
-    public java.util.List < DomainConfigs> getDomainConfigs() {
+    public java.util.List<DomainConfigs> getDomainConfigs() {
         return this.domainConfigs;
     }
 
@@ -56,20 +66,32 @@ public class DescribeDomainBasicConfigsResponseBody extends TeaModel {
     }
 
     public static final class Builder {
-        private java.util.List < DomainConfigs> domainConfigs; 
+        private java.util.List<DomainConfigs> domainConfigs; 
         private String requestId; 
         private Integer totalCount; 
 
+        private Builder() {
+        } 
+
+        private Builder(DescribeDomainBasicConfigsResponseBody model) {
+            this.domainConfigs = model.domainConfigs;
+            this.requestId = model.requestId;
+            this.totalCount = model.totalCount;
+        } 
+
         /**
-         * DomainConfigs.
+         * <p>The list of domain configuration details.</p>
          */
-        public Builder domainConfigs(java.util.List < DomainConfigs> domainConfigs) {
+        public Builder domainConfigs(java.util.List<DomainConfigs> domainConfigs) {
             this.domainConfigs = domainConfigs;
             return this;
         }
 
         /**
-         * RequestId.
+         * <p>The ID of the request.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>D7861F61-5B61-46CE-A47C-6B19160D5EB0</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -77,7 +99,10 @@ public class DescribeDomainBasicConfigsResponseBody extends TeaModel {
         }
 
         /**
-         * TotalCount.
+         * <p>The total number of queried domain configurations.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
          */
         public Builder totalCount(Integer totalCount) {
             this.totalCount = totalCount;
@@ -90,6 +115,12 @@ public class DescribeDomainBasicConfigsResponseBody extends TeaModel {
 
     } 
 
+    /**
+     * 
+     * {@link DescribeDomainBasicConfigsResponseBody} extends {@link TeaModel}
+     *
+     * <p>DescribeDomainBasicConfigsResponseBody</p>
+     */
     public static class DomainConfigs extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("AccessType")
         private String accessType;
@@ -224,8 +255,31 @@ public class DescribeDomainBasicConfigsResponseBody extends TeaModel {
             private Integer wafMode; 
             private Integer wafStatus; 
 
+            private Builder() {
+            } 
+
+            private Builder(DomainConfigs model) {
+                this.accessType = model.accessType;
+                this.aclStatus = model.aclStatus;
+                this.ccMode = model.ccMode;
+                this.ccStatus = model.ccStatus;
+                this.domain = model.domain;
+                this.owner = model.owner;
+                this.status = model.status;
+                this.version = model.version;
+                this.wafMode = model.wafMode;
+                this.wafStatus = model.wafStatus;
+            } 
+
             /**
-             * AccessType.
+             * <p>The access mode of the domain name. Valid values:</p>
+             * <ul>
+             * <li><strong>waf-cloud-dns</strong>: CNAME access.</li>
+             * <li><strong>waf-cloud-native</strong>: transparent access.</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>waf-cloud-dns</p>
              */
             public Builder accessType(String accessType) {
                 this.accessType = accessType;
@@ -233,7 +287,14 @@ public class DescribeDomainBasicConfigsResponseBody extends TeaModel {
             }
 
             /**
-             * AclStatus.
+             * <p>The status of the custom mitigation policy feature. Valid values:</p>
+             * <ul>
+             * <li><strong>0</strong>: disabled.</li>
+             * <li><strong>1</strong>: enabled.</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>1</p>
              */
             public Builder aclStatus(Integer aclStatus) {
                 this.aclStatus = aclStatus;
@@ -241,7 +302,14 @@ public class DescribeDomainBasicConfigsResponseBody extends TeaModel {
             }
 
             /**
-             * CcMode.
+             * <p>The mode of the HTTP flood protection feature. Valid values:</p>
+             * <ul>
+             * <li><strong>0</strong>: <strong>Protection</strong> mode.</li>
+             * <li><strong>1</strong>: <strong>Protection-Emergency</strong> mode.</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>0</p>
              */
             public Builder ccMode(Integer ccMode) {
                 this.ccMode = ccMode;
@@ -249,7 +317,14 @@ public class DescribeDomainBasicConfigsResponseBody extends TeaModel {
             }
 
             /**
-             * CcStatus.
+             * <p>The status of the HTTP flood protection feature. Valid values:</p>
+             * <ul>
+             * <li><strong>0</strong>: disabled.</li>
+             * <li><strong>1</strong>: enabled.</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>1</p>
              */
             public Builder ccStatus(Integer ccStatus) {
                 this.ccStatus = ccStatus;
@@ -257,7 +332,10 @@ public class DescribeDomainBasicConfigsResponseBody extends TeaModel {
             }
 
             /**
-             * Domain.
+             * <p>The domain name.</p>
+             * 
+             * <strong>example:</strong>
+             * <p><a href="http://www.aliyundoc.com">www.aliyundoc.com</a></p>
              */
             public Builder domain(String domain) {
                 this.domain = domain;
@@ -265,7 +343,10 @@ public class DescribeDomainBasicConfigsResponseBody extends TeaModel {
             }
 
             /**
-             * Owner.
+             * <p>The source of the domain configuration. The value is fixed as <strong>WAF</strong>, which indicates that the domain is added through the Web Application Firewall (WAF) service.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>WAF</p>
              */
             public Builder owner(String owner) {
                 this.owner = owner;
@@ -273,7 +354,17 @@ public class DescribeDomainBasicConfigsResponseBody extends TeaModel {
             }
 
             /**
-             * Status.
+             * <p>The status of the domain configuration. Valid values:</p>
+             * <ul>
+             * <li><strong>0</strong>: invalid (deleted).</li>
+             * <li><strong>1</strong>: valid (created).</li>
+             * <li><strong>10</strong>: creating.</li>
+             * <li><strong>11</strong>: creation failed.</li>
+             * <li><strong>20</strong>: deleting.</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>1</p>
              */
             public Builder status(Integer status) {
                 this.status = status;
@@ -281,7 +372,10 @@ public class DescribeDomainBasicConfigsResponseBody extends TeaModel {
             }
 
             /**
-             * Version.
+             * <p>The version number of the current configuration.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>0</p>
              */
             public Builder version(Long version) {
                 this.version = version;
@@ -289,7 +383,14 @@ public class DescribeDomainBasicConfigsResponseBody extends TeaModel {
             }
 
             /**
-             * WafMode.
+             * <p>The mode of the rule protection engine feature. Valid values:</p>
+             * <ul>
+             * <li><strong>0</strong>: <strong>Block</strong> mode.</li>
+             * <li><strong>1</strong>: <strong>Alert</strong> mode.</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>0</p>
              */
             public Builder wafMode(Integer wafMode) {
                 this.wafMode = wafMode;
@@ -297,7 +398,14 @@ public class DescribeDomainBasicConfigsResponseBody extends TeaModel {
             }
 
             /**
-             * WafStatus.
+             * <p>The status of the rule protection engine feature. Valid values:</p>
+             * <ul>
+             * <li><strong>0</strong>: disabled.</li>
+             * <li><strong>1</strong>: enabled.</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>1</p>
              */
             public Builder wafStatus(Integer wafStatus) {
                 this.wafStatus = wafStatus;

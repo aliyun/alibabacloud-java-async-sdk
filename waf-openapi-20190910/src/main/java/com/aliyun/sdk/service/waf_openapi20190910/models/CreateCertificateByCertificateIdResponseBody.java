@@ -1,11 +1,17 @@
 // This file is auto-generated, don't edit it. Thanks.
 package com.aliyun.sdk.service.waf_openapi20190910.models;
 
+import com.aliyun.sdk.gateway.pop.*;
+import darabonba.core.*;
+import darabonba.core.async.*;
+import darabonba.core.sync.*;
+import darabonba.core.client.*;
 import darabonba.core.RequestModel;
 import darabonba.core.TeaModel;
 import com.aliyun.sdk.gateway.pop.models.*;
 
 /**
+ * 
  * {@link CreateCertificateByCertificateIdResponseBody} extends {@link TeaModel}
  *
  * <p>CreateCertificateByCertificateIdResponseBody</p>
@@ -30,6 +36,10 @@ public class CreateCertificateByCertificateIdResponseBody extends TeaModel {
         return builder().build();
     }
 
+    public Builder toBuilder() {
+        return new Builder(this);
+    }
+
     /**
      * @return certificateId
      */
@@ -48,8 +58,19 @@ public class CreateCertificateByCertificateIdResponseBody extends TeaModel {
         private Long certificateId; 
         private String requestId; 
 
+        private Builder() {
+        } 
+
+        private Builder(CreateCertificateByCertificateIdResponseBody model) {
+            this.certificateId = model.certificateId;
+            this.requestId = model.requestId;
+        } 
+
         /**
-         * CertificateId.
+         * <p>The ID of the added certificate.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>3384669</p>
          */
         public Builder certificateId(Long certificateId) {
             this.certificateId = certificateId;
@@ -57,7 +78,10 @@ public class CreateCertificateByCertificateIdResponseBody extends TeaModel {
         }
 
         /**
-         * RequestId.
+         * <p>The ID of the request.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>D7861F61-5B61-46CE-A47C-6B19160D5EB0</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;

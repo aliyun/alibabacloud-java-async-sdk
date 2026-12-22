@@ -1,11 +1,17 @@
 // This file is auto-generated, don't edit it. Thanks.
 package com.aliyun.sdk.service.waf_openapi20190910.models;
 
+import com.aliyun.sdk.gateway.pop.*;
+import darabonba.core.*;
+import darabonba.core.async.*;
+import darabonba.core.sync.*;
+import darabonba.core.client.*;
 import darabonba.core.RequestModel;
 import darabonba.core.TeaModel;
 import com.aliyun.sdk.gateway.pop.models.*;
 
 /**
+ * 
  * {@link DescribeRulesResponseBody} extends {@link TeaModel}
  *
  * <p>DescribeRulesResponseBody</p>
@@ -27,7 +33,7 @@ public class DescribeRulesResponseBody extends TeaModel {
     private String ruleGroupTemplateName;
 
     @com.aliyun.core.annotation.NameInMap("Rules")
-    private java.util.List < Rules> rules;
+    private java.util.List<Rules> rules;
 
     @com.aliyun.core.annotation.NameInMap("TotalCount")
     private Integer totalCount;
@@ -48,6 +54,10 @@ public class DescribeRulesResponseBody extends TeaModel {
 
     public static DescribeRulesResponseBody create() {
         return builder().build();
+    }
+
+    public Builder toBuilder() {
+        return new Builder(this);
     }
 
     /**
@@ -88,7 +98,7 @@ public class DescribeRulesResponseBody extends TeaModel {
     /**
      * @return rules
      */
-    public java.util.List < Rules> getRules() {
+    public java.util.List<Rules> getRules() {
         return this.rules;
     }
 
@@ -105,11 +115,33 @@ public class DescribeRulesResponseBody extends TeaModel {
         private String ruleGroupName; 
         private String ruleGroupTemplateId; 
         private String ruleGroupTemplateName; 
-        private java.util.List < Rules> rules; 
+        private java.util.List<Rules> rules; 
         private Integer totalCount; 
 
+        private Builder() {
+        } 
+
+        private Builder(DescribeRulesResponseBody model) {
+            this.isSubscribe = model.isSubscribe;
+            this.requestId = model.requestId;
+            this.ruleGroupName = model.ruleGroupName;
+            this.ruleGroupTemplateId = model.ruleGroupTemplateId;
+            this.ruleGroupTemplateName = model.ruleGroupTemplateName;
+            this.rules = model.rules;
+            this.totalCount = model.totalCount;
+        } 
+
         /**
-         * IsSubscribe.
+         * <p>The automatic update status of the rule group. Valid values:</p>
+         * <ul>
+         * <li><p>1: automatic update</p>
+         * </li>
+         * <li><p>2: no automatic update</p>
+         * </li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
          */
         public Builder isSubscribe(Long isSubscribe) {
             this.isSubscribe = isSubscribe;
@@ -117,7 +149,10 @@ public class DescribeRulesResponseBody extends TeaModel {
         }
 
         /**
-         * RequestId.
+         * <p>The ID of the request.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>D7861F61-5B61-46CE-A47C-*</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -125,7 +160,10 @@ public class DescribeRulesResponseBody extends TeaModel {
         }
 
         /**
-         * RuleGroupName.
+         * <p>The name of the regular expression rule group.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>test111</p>
          */
         public Builder ruleGroupName(String ruleGroupName) {
             this.ruleGroupName = ruleGroupName;
@@ -133,7 +171,10 @@ public class DescribeRulesResponseBody extends TeaModel {
         }
 
         /**
-         * RuleGroupTemplateId.
+         * <p>The ID of the regular expression rule group.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1012</p>
          */
         public Builder ruleGroupTemplateId(String ruleGroupTemplateId) {
             this.ruleGroupTemplateId = ruleGroupTemplateId;
@@ -141,7 +182,10 @@ public class DescribeRulesResponseBody extends TeaModel {
         }
 
         /**
-         * RuleGroupTemplateName.
+         * <p>The name of the rule group.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>rule_group_test</p>
          */
         public Builder ruleGroupTemplateName(String ruleGroupTemplateName) {
             this.ruleGroupTemplateName = ruleGroupTemplateName;
@@ -149,15 +193,18 @@ public class DescribeRulesResponseBody extends TeaModel {
         }
 
         /**
-         * Rules.
+         * <p>The list of rules.</p>
          */
-        public Builder rules(java.util.List < Rules> rules) {
+        public Builder rules(java.util.List<Rules> rules) {
             this.rules = rules;
             return this;
         }
 
         /**
-         * TotalCount.
+         * <p>The total number of rules returned.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
          */
         public Builder totalCount(Integer totalCount) {
             this.totalCount = totalCount;
@@ -170,6 +217,12 @@ public class DescribeRulesResponseBody extends TeaModel {
 
     } 
 
+    /**
+     * 
+     * {@link DescribeRulesResponseBody} extends {@link TeaModel}
+     *
+     * <p>DescribeRulesResponseBody</p>
+     */
     public static class Rules extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("ApplicationType")
         private Integer applicationType;
@@ -292,8 +345,51 @@ public class DescribeRulesResponseBody extends TeaModel {
             private String ruleName; 
             private Long updateTime; 
 
+            private Builder() {
+            } 
+
+            private Builder(Rules model) {
+                this.applicationType = model.applicationType;
+                this.cveId = model.cveId;
+                this.cveUrl = model.cveUrl;
+                this.description = model.description;
+                this.protectionType = model.protectionType;
+                this.riskLevel = model.riskLevel;
+                this.ruleId = model.ruleId;
+                this.ruleName = model.ruleName;
+                this.updateTime = model.updateTime;
+            } 
+
             /**
-             * ApplicationType.
+             * <p>The application type. Valid values:</p>
+             * <ul>
+             * <li><strong>0</strong>: general</li>
+             * <li><strong>1</strong>: WordPress</li>
+             * <li><strong>2</strong>: DedeCMS</li>
+             * <li><strong>3</strong>: Discuz</li>
+             * <li><strong>4</strong>: phpCMS</li>
+             * <li><strong>5</strong>: ECShop</li>
+             * <li><strong>6</strong>: ShopEx</li>
+             * <li><strong>7</strong>: Drupal</li>
+             * <li><strong>8</strong>: Joomla</li>
+             * <li><strong>9</strong>: MetInfo</li>
+             * <li><strong>10</strong>: Struts2</li>
+             * <li><strong>11</strong>: SpringBoot</li>
+             * <li><strong>12</strong>: JBoss</li>
+             * <li><strong>13</strong>: WebLogic</li>
+             * <li><strong>14</strong>: WebSphere</li>
+             * <li><strong>15</strong>: Tomcat</li>
+             * <li><strong>16</strong>: ES</li>
+             * <li><strong>17</strong>: ThinkPHP</li>
+             * <li><strong>18</strong>: Fastjson</li>
+             * <li><strong>19</strong>: ImageMagick</li>
+             * <li><strong>20</strong>: PHPWind</li>
+             * <li><strong>21</strong>: PHPAdmin</li>
+             * <li><strong>99</strong>: other</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>15</p>
              */
             public Builder applicationType(Integer applicationType) {
                 this.applicationType = applicationType;
@@ -301,7 +397,10 @@ public class DescribeRulesResponseBody extends TeaModel {
             }
 
             /**
-             * CVE ID。
+             * <p>The CVE ID.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>CVE-2021-*</p>
              */
             public Builder cveId(String cveId) {
                 this.cveId = cveId;
@@ -309,7 +408,10 @@ public class DescribeRulesResponseBody extends TeaModel {
             }
 
             /**
-             * CveUrl.
+             * <p>The CVE link.</p>
+             * 
+             * <strong>example:</strong>
+             * <p><a href="https://avd.aliyun.com/">https://avd.aliyun.com/</a></p>
              */
             public Builder cveUrl(String cveUrl) {
                 this.cveUrl = cveUrl;
@@ -317,7 +419,10 @@ public class DescribeRulesResponseBody extends TeaModel {
             }
 
             /**
-             * Description.
+             * <p>The description of the rule.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Default</p>
              */
             public Builder description(String description) {
                 this.description = description;
@@ -325,7 +430,22 @@ public class DescribeRulesResponseBody extends TeaModel {
             }
 
             /**
-             * ProtectionType.
+             * <p>The protection type. Valid values:</p>
+             * <ul>
+             * <li><strong>11</strong>: SQL injection      </li>
+             * <li><strong>12</strong>: cross-site scripting (XSS)              </li>
+             * <li><strong>13</strong>: code execute    </li>
+             * <li><strong>14</strong>: CRLF      </li>
+             * <li><strong>15</strong>: local file inclusion (LFI) </li>
+             * <li><strong>16</strong>: remote file inclusion (RFI)</li>
+             * <li><strong>17</strong>: webshell             </li>
+             * <li><strong>19</strong>: cross-site request forgery            </li>
+             * <li><strong>20</strong>: other               </li>
+             * <li><strong>21</strong>: SEMA</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>11</p>
              */
             public Builder protectionType(Integer protectionType) {
                 this.protectionType = protectionType;
@@ -333,7 +453,15 @@ public class DescribeRulesResponseBody extends TeaModel {
             }
 
             /**
-             * RiskLevel.
+             * <p>The risk level of the rule. Valid values:</p>
+             * <ul>
+             * <li><strong>0</strong>: high risk</li>
+             * <li><strong>1</strong>: medium risk</li>
+             * <li><strong>2</strong>: low risk</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>0</p>
              */
             public Builder riskLevel(Integer riskLevel) {
                 this.riskLevel = riskLevel;
@@ -341,7 +469,10 @@ public class DescribeRulesResponseBody extends TeaModel {
             }
 
             /**
-             * RuleId.
+             * <p>The ID of the rule.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>42755</p>
              */
             public Builder ruleId(Long ruleId) {
                 this.ruleId = ruleId;
@@ -349,7 +480,10 @@ public class DescribeRulesResponseBody extends TeaModel {
             }
 
             /**
-             * RuleName.
+             * <p>The name of the rule.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>rules_41</p>
              */
             public Builder ruleName(String ruleName) {
                 this.ruleName = ruleName;
@@ -357,7 +491,10 @@ public class DescribeRulesResponseBody extends TeaModel {
             }
 
             /**
-             * UpdateTime.
+             * <p>The time when the rule was updated.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1684120148.0</p>
              */
             public Builder updateTime(Long updateTime) {
                 this.updateTime = updateTime;

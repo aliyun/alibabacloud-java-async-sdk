@@ -1,11 +1,17 @@
 // This file is auto-generated, don't edit it. Thanks.
 package com.aliyun.sdk.service.waf_openapi20190910.models;
 
+import com.aliyun.sdk.gateway.pop.*;
+import darabonba.core.*;
+import darabonba.core.async.*;
+import darabonba.core.sync.*;
+import darabonba.core.client.*;
 import darabonba.core.RequestModel;
 import darabonba.core.TeaModel;
 import com.aliyun.sdk.gateway.pop.models.*;
 
 /**
+ * 
  * {@link ModifyLogRetrievalStatusRequest} extends {@link RequestModel}
  *
  * <p>ModifyLogRetrievalStatusRequest</p>
@@ -51,7 +57,7 @@ public class ModifyLogRetrievalStatusRequest extends Request {
         return builder().build();
     }
 
-    @Override
+@Override
     public Builder toBuilder() {
         return new Builder(this);
     }
@@ -112,7 +118,14 @@ public class ModifyLogRetrievalStatusRequest extends Request {
         } 
 
         /**
-         * Domain.
+         * <p>The name of the added domain name.</p>
+         * <blockquote>
+         * <p>You can call the <a href="https://help.aliyun.com/document_detail/86373.html">DescribeDomainNames</a> operation to query all added domain names.</p>
+         * </blockquote>
+         * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p><a href="http://www.example.com">www.example.com</a></p>
          */
         public Builder domain(String domain) {
             this.putQueryParameter("Domain", domain);
@@ -121,7 +134,20 @@ public class ModifyLogRetrievalStatusRequest extends Request {
         }
 
         /**
-         * Enabled.
+         * <p>Specifies whether to enable the log search feature. Valid values:</p>
+         * <ul>
+         * <li><p><strong>0</strong>: disables the feature.</p>
+         * </li>
+         * <li><p><strong>1</strong>: enables the feature.</p>
+         * </li>
+         * </ul>
+         * <blockquote>
+         * <p>WAF records access request logs for a domain name only after the log search feature is enabled for the domain name. If you disable the log search feature, access request logs during the disabled period are not recorded. Even if you re-enable the log search feature, you cannot query the access request logs generated during the disabled period.</p>
+         * </blockquote>
+         * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
          */
         public Builder enabled(Integer enabled) {
             this.putQueryParameter("Enabled", enabled);
@@ -130,7 +156,14 @@ public class ModifyLogRetrievalStatusRequest extends Request {
         }
 
         /**
-         * InstanceId.
+         * <p>Instance ID of the WAF instance.</p>
+         * <blockquote>
+         * <p>You can call the <a href="https://help.aliyun.com/document_detail/140857.html">DescribeInstanceInfo</a> operation to query instance ID of the WAF instance.</p>
+         * </blockquote>
+         * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>waf_elasticity-cn-0xldbqt****</p>
          */
         public Builder instanceId(String instanceId) {
             this.putQueryParameter("InstanceId", instanceId);
@@ -139,7 +172,10 @@ public class ModifyLogRetrievalStatusRequest extends Request {
         }
 
         /**
-         * RegionId.
+         * <p>The region where the WAF instance resides.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>cn-hangzhou</p>
          */
         public Builder regionId(String regionId) {
             this.putQueryParameter("RegionId", regionId);
@@ -148,7 +184,11 @@ public class ModifyLogRetrievalStatusRequest extends Request {
         }
 
         /**
-         * ResourceGroupId.
+         * <p>The ID of the resource group to which the WAF instance belongs in Resource Management.</p>
+         * <p>If you do not specify this parameter, the default resource group is used.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>rg-acfm2pz25js****</p>
          */
         public Builder resourceGroupId(String resourceGroupId) {
             this.putQueryParameter("ResourceGroupId", resourceGroupId);

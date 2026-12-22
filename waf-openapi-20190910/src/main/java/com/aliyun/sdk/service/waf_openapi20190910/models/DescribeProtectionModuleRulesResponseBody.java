@@ -1,11 +1,17 @@
 // This file is auto-generated, don't edit it. Thanks.
 package com.aliyun.sdk.service.waf_openapi20190910.models;
 
+import com.aliyun.sdk.gateway.pop.*;
+import darabonba.core.*;
+import darabonba.core.async.*;
+import darabonba.core.sync.*;
+import darabonba.core.client.*;
 import darabonba.core.RequestModel;
 import darabonba.core.TeaModel;
 import com.aliyun.sdk.gateway.pop.models.*;
 
 /**
+ * 
  * {@link DescribeProtectionModuleRulesResponseBody} extends {@link TeaModel}
  *
  * <p>DescribeProtectionModuleRulesResponseBody</p>
@@ -15,7 +21,7 @@ public class DescribeProtectionModuleRulesResponseBody extends TeaModel {
     private String requestId;
 
     @com.aliyun.core.annotation.NameInMap("Rules")
-    private java.util.List < Rules> rules;
+    private java.util.List<Rules> rules;
 
     @com.aliyun.core.annotation.NameInMap("TotalCount")
     private Integer totalCount;
@@ -34,6 +40,10 @@ public class DescribeProtectionModuleRulesResponseBody extends TeaModel {
         return builder().build();
     }
 
+    public Builder toBuilder() {
+        return new Builder(this);
+    }
+
     /**
      * @return requestId
      */
@@ -44,7 +54,7 @@ public class DescribeProtectionModuleRulesResponseBody extends TeaModel {
     /**
      * @return rules
      */
-    public java.util.List < Rules> getRules() {
+    public java.util.List<Rules> getRules() {
         return this.rules;
     }
 
@@ -57,11 +67,23 @@ public class DescribeProtectionModuleRulesResponseBody extends TeaModel {
 
     public static final class Builder {
         private String requestId; 
-        private java.util.List < Rules> rules; 
+        private java.util.List<Rules> rules; 
         private Integer totalCount; 
 
+        private Builder() {
+        } 
+
+        private Builder(DescribeProtectionModuleRulesResponseBody model) {
+            this.requestId = model.requestId;
+            this.rules = model.rules;
+            this.totalCount = model.totalCount;
+        } 
+
         /**
-         * RequestId.
+         * <p>The ID of the request.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>D7861F61-5B61-46CE-A47C-6B19160D5EB0</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -69,15 +91,18 @@ public class DescribeProtectionModuleRulesResponseBody extends TeaModel {
         }
 
         /**
-         * Rules.
+         * <p>The rule configuration information, including the rule ID, creation time, and status.</p>
          */
-        public Builder rules(java.util.List < Rules> rules) {
+        public Builder rules(java.util.List<Rules> rules) {
             this.rules = rules;
             return this;
         }
 
         /**
-         * TotalCount.
+         * <p>The total number of queried rule configurations.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
          */
         public Builder totalCount(Integer totalCount) {
             this.totalCount = totalCount;
@@ -90,9 +115,15 @@ public class DescribeProtectionModuleRulesResponseBody extends TeaModel {
 
     } 
 
+    /**
+     * 
+     * {@link DescribeProtectionModuleRulesResponseBody} extends {@link TeaModel}
+     *
+     * <p>DescribeProtectionModuleRulesResponseBody</p>
+     */
     public static class Rules extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("Content")
-        private java.util.Map < String, ? > content;
+        private java.util.Map<String, ?> content;
 
         @com.aliyun.core.annotation.NameInMap("RuleId")
         private Long ruleId;
@@ -125,7 +156,7 @@ public class DescribeProtectionModuleRulesResponseBody extends TeaModel {
         /**
          * @return content
          */
-        public java.util.Map < String, ? > getContent() {
+        public java.util.Map<String, ?> getContent() {
             return this.content;
         }
 
@@ -158,22 +189,42 @@ public class DescribeProtectionModuleRulesResponseBody extends TeaModel {
         }
 
         public static final class Builder {
-            private java.util.Map < String, ? > content; 
+            private java.util.Map<String, ?> content; 
             private Long ruleId; 
             private Long status; 
             private Long time; 
             private Long version; 
 
+            private Builder() {
+            } 
+
+            private Builder(Rules model) {
+                this.content = model.content;
+                this.ruleId = model.ruleId;
+                this.status = model.status;
+                this.time = model.time;
+                this.version = model.version;
+            } 
+
             /**
-             * Content.
+             * <p>The configuration content of the rule, which is converted into a JSON string constructed by a series of parameters.</p>
+             * <blockquote>
+             * <p>The specific parameters involved vary based on the specified protection feature module configuration (<strong>DefenseType</strong>). For more information, see the specific description of the <strong>Content</strong> parameter.</p>
+             * </blockquote>
+             * 
+             * <strong>example:</strong>
+             * <p>{&quot;count&quot;:60,&quot;interval&quot;:60,&quot;ttl&quot;:300}</p>
              */
-            public Builder content(java.util.Map < String, ? > content) {
+            public Builder content(java.util.Map<String, ?> content) {
                 this.content = content;
                 return this;
             }
 
             /**
-             * RuleId.
+             * <p>The ID of the rule.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>42755</p>
              */
             public Builder ruleId(Long ruleId) {
                 this.ruleId = ruleId;
@@ -181,7 +232,16 @@ public class DescribeProtectionModuleRulesResponseBody extends TeaModel {
             }
 
             /**
-             * Status.
+             * <p>The status of the rule. Valid values:</p>
+             * <ul>
+             * <li><p><strong>0</strong>: disabled.</p>
+             * </li>
+             * <li><p><strong>1</strong>: enabled.</p>
+             * </li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>1</p>
              */
             public Builder status(Long status) {
                 this.status = status;
@@ -189,7 +249,10 @@ public class DescribeProtectionModuleRulesResponseBody extends TeaModel {
             }
 
             /**
-             * Time.
+             * <p>The time when the rule was created. The value is a UNIX timestamp. Unit: seconds.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1570700044</p>
              */
             public Builder time(Long time) {
                 this.time = time;
@@ -197,7 +260,10 @@ public class DescribeProtectionModuleRulesResponseBody extends TeaModel {
             }
 
             /**
-             * Version.
+             * <p>The version number of the current rule configuration.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>2</p>
              */
             public Builder version(Long version) {
                 this.version = version;

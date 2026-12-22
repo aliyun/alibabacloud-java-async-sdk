@@ -1,18 +1,24 @@
 // This file is auto-generated, don't edit it. Thanks.
 package com.aliyun.sdk.service.waf_openapi20190910.models;
 
+import com.aliyun.sdk.gateway.pop.*;
+import darabonba.core.*;
+import darabonba.core.async.*;
+import darabonba.core.sync.*;
+import darabonba.core.client.*;
 import darabonba.core.RequestModel;
 import darabonba.core.TeaModel;
 import com.aliyun.sdk.gateway.pop.models.*;
 
 /**
+ * 
  * {@link DescribeCertificatesResponseBody} extends {@link TeaModel}
  *
  * <p>DescribeCertificatesResponseBody</p>
  */
 public class DescribeCertificatesResponseBody extends TeaModel {
     @com.aliyun.core.annotation.NameInMap("Certificates")
-    private java.util.List < Certificates> certificates;
+    private java.util.List<Certificates> certificates;
 
     @com.aliyun.core.annotation.NameInMap("RequestId")
     private String requestId;
@@ -30,10 +36,14 @@ public class DescribeCertificatesResponseBody extends TeaModel {
         return builder().build();
     }
 
+    public Builder toBuilder() {
+        return new Builder(this);
+    }
+
     /**
      * @return certificates
      */
-    public java.util.List < Certificates> getCertificates() {
+    public java.util.List<Certificates> getCertificates() {
         return this.certificates;
     }
 
@@ -45,19 +55,30 @@ public class DescribeCertificatesResponseBody extends TeaModel {
     }
 
     public static final class Builder {
-        private java.util.List < Certificates> certificates; 
+        private java.util.List<Certificates> certificates; 
         private String requestId; 
 
+        private Builder() {
+        } 
+
+        private Builder(DescribeCertificatesResponseBody model) {
+            this.certificates = model.certificates;
+            this.requestId = model.requestId;
+        } 
+
         /**
-         * Certificates.
+         * <p>The information about the SSL certificates associated with the domain name.</p>
          */
-        public Builder certificates(java.util.List < Certificates> certificates) {
+        public Builder certificates(java.util.List<Certificates> certificates) {
             this.certificates = certificates;
             return this;
         }
 
         /**
-         * RequestId.
+         * <p>The ID of the request.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>ECF65091-3704-55D5-BC88-EC208B0E238C</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -70,6 +91,12 @@ public class DescribeCertificatesResponseBody extends TeaModel {
 
     } 
 
+    /**
+     * 
+     * {@link DescribeCertificatesResponseBody} extends {@link TeaModel}
+     *
+     * <p>DescribeCertificatesResponseBody</p>
+     */
     public static class Certificates extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("CertificateId")
         private Long certificateId;
@@ -87,7 +114,7 @@ public class DescribeCertificatesResponseBody extends TeaModel {
         private Boolean isUsing;
 
         @com.aliyun.core.annotation.NameInMap("Sans")
-        private java.util.List < String > sans;
+        private java.util.List<String> sans;
 
         private Certificates(Builder builder) {
             this.certificateId = builder.certificateId;
@@ -144,7 +171,7 @@ public class DescribeCertificatesResponseBody extends TeaModel {
         /**
          * @return sans
          */
-        public java.util.List < String > getSans() {
+        public java.util.List<String> getSans() {
             return this.sans;
         }
 
@@ -154,10 +181,25 @@ public class DescribeCertificatesResponseBody extends TeaModel {
             private String commonName; 
             private Long endTime; 
             private Boolean isUsing; 
-            private java.util.List < String > sans; 
+            private java.util.List<String> sans; 
+
+            private Builder() {
+            } 
+
+            private Builder(Certificates model) {
+                this.certificateId = model.certificateId;
+                this.certificateName = model.certificateName;
+                this.commonName = model.commonName;
+                this.endTime = model.endTime;
+                this.isUsing = model.isUsing;
+                this.sans = model.sans;
+            } 
 
             /**
-             * CertificateId.
+             * <p>The ID of the certificate.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>2329260</p>
              */
             public Builder certificateId(Long certificateId) {
                 this.certificateId = certificateId;
@@ -165,7 +207,10 @@ public class DescribeCertificatesResponseBody extends TeaModel {
             }
 
             /**
-             * CertificateName.
+             * <p>The name of the certificate.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>*.aliyundoc.com</p>
              */
             public Builder certificateName(String certificateName) {
                 this.certificateName = certificateName;
@@ -173,7 +218,10 @@ public class DescribeCertificatesResponseBody extends TeaModel {
             }
 
             /**
-             * CommonName.
+             * <p>The domain name bound to the certificate.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>*.aliyundoc.com</p>
              */
             public Builder commonName(String commonName) {
                 this.commonName = commonName;
@@ -181,7 +229,10 @@ public class DescribeCertificatesResponseBody extends TeaModel {
             }
 
             /**
-             * EndTime.
+             * <p>The expiration time of the certificate. The value is a UNIX timestamp in milliseconds. The time is displayed in UTC.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1971273600000</p>
              */
             public Builder endTime(Long endTime) {
                 this.endTime = endTime;
@@ -189,7 +240,14 @@ public class DescribeCertificatesResponseBody extends TeaModel {
             }
 
             /**
-             * IsUsing.
+             * <p>Specifies whether the certificate is currently used by the domain name. Valid values:</p>
+             * <ul>
+             * <li><strong>true</strong>: yes.</li>
+             * <li><strong>false</strong>: no.</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>false</p>
              */
             public Builder isUsing(Boolean isUsing) {
                 this.isUsing = isUsing;
@@ -197,9 +255,9 @@ public class DescribeCertificatesResponseBody extends TeaModel {
             }
 
             /**
-             * Sans.
+             * <p>The list of SAN extension attributes of the certificate.</p>
              */
-            public Builder sans(java.util.List < String > sans) {
+            public Builder sans(java.util.List<String> sans) {
                 this.sans = sans;
                 return this;
             }

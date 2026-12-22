@@ -1,11 +1,17 @@
 // This file is auto-generated, don't edit it. Thanks.
 package com.aliyun.sdk.service.waf_openapi20190910.models;
 
+import com.aliyun.sdk.gateway.pop.*;
+import darabonba.core.*;
+import darabonba.core.async.*;
+import darabonba.core.sync.*;
+import darabonba.core.client.*;
 import darabonba.core.RequestModel;
 import darabonba.core.TeaModel;
 import com.aliyun.sdk.gateway.pop.models.*;
 
 /**
+ * 
  * {@link DescribeDomainBasicConfigsRequest} extends {@link RequestModel}
  *
  * <p>DescribeDomainBasicConfigsRequest</p>
@@ -64,7 +70,7 @@ public class DescribeDomainBasicConfigsRequest extends Request {
         return builder().build();
     }
 
-    @Override
+@Override
     public Builder toBuilder() {
         return new Builder(this);
     }
@@ -152,7 +158,15 @@ public class DescribeDomainBasicConfigsRequest extends Request {
         } 
 
         /**
-         * AccessType.
+         * <p>The access mode of the domain name. This parameter is used to query domain configurations that are added to WAF for protection by using the specified access mode. Valid values:</p>
+         * <ul>
+         * <li><strong>waf-cloud-dns</strong>: CNAME access.</li>
+         * <li><strong>waf-cloud-native</strong>: transparent access.</li>
+         * </ul>
+         * <p>If you do not specify this parameter, all domain configurations are queried.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>waf-cloud-dns</p>
          */
         public Builder accessType(String accessType) {
             this.putQueryParameter("AccessType", accessType);
@@ -161,7 +175,16 @@ public class DescribeDomainBasicConfigsRequest extends Request {
         }
 
         /**
-         * CloudNativeProductId.
+         * <p>The origin server type. This parameter is used to query domain configurations that are added to WAF for protection in transparent access mode by using the specified origin server type. Valid values:</p>
+         * <ul>
+         * <li><strong>0</strong>: ECS instance.</li>
+         * <li><strong>1</strong>: CLB instance.</li>
+         * <li><strong>2</strong>: ALB instance.</li>
+         * </ul>
+         * <p>If you do not specify this parameter, all domain configurations are queried.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>0</p>
          */
         public Builder cloudNativeProductId(Integer cloudNativeProductId) {
             this.putQueryParameter("CloudNativeProductId", cloudNativeProductId);
@@ -170,7 +193,11 @@ public class DescribeDomainBasicConfigsRequest extends Request {
         }
 
         /**
-         * DomainKey.
+         * <p>The keyword of the domain name. This parameter is used to query domain configurations that contain the specified keyword.</p>
+         * <p>If you do not specify this parameter, all domain configurations are queried.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>aliyundoc</p>
          */
         public Builder domainKey(String domainKey) {
             this.putQueryParameter("DomainKey", domainKey);
@@ -179,7 +206,14 @@ public class DescribeDomainBasicConfigsRequest extends Request {
         }
 
         /**
-         * InstanceId.
+         * <p>The ID of the WAF instance.</p>
+         * <blockquote>
+         * <p>You can call the <a href="https://help.aliyun.com/document_detail/140857.html">DescribeInstanceInfo</a> operation to query the ID of the current WAF instance.</p>
+         * </blockquote>
+         * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>waf-cn-tl32ast****</p>
          */
         public Builder instanceId(String instanceId) {
             this.putQueryParameter("InstanceId", instanceId);
@@ -188,7 +222,10 @@ public class DescribeDomainBasicConfigsRequest extends Request {
         }
 
         /**
-         * PageNumber.
+         * <p>The page number for a paging query. Default value: <strong>1</strong>.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
          */
         public Builder pageNumber(Integer pageNumber) {
             this.putQueryParameter("PageNumber", pageNumber);
@@ -197,7 +234,10 @@ public class DescribeDomainBasicConfigsRequest extends Request {
         }
 
         /**
-         * PageSize.
+         * <p>The number of entries to return on each page for a paging query. Default value: <strong>10</strong>.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>10</p>
          */
         public Builder pageSize(Integer pageSize) {
             this.putQueryParameter("PageSize", pageSize);
@@ -206,7 +246,16 @@ public class DescribeDomainBasicConfigsRequest extends Request {
         }
 
         /**
-         * RegionId.
+         * <p>The region where the WAF instance resides. Valid values:</p>
+         * <ul>
+         * <li><p><strong>cn-hangzhou</strong>: the Chinese mainland.</p>
+         * </li>
+         * <li><p><strong>ap-southeast-1</strong>: outside the Chinese mainland.</p>
+         * </li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>cn-hangzhou</p>
          */
         public Builder regionId(String regionId) {
             this.putQueryParameter("RegionId", regionId);
@@ -215,7 +264,11 @@ public class DescribeDomainBasicConfigsRequest extends Request {
         }
 
         /**
-         * ResourceGroupId.
+         * <p>The ID of the resource group to which the website domain belongs in Resource Management.</p>
+         * <p>If you do not specify this parameter, the default resource group is used.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>rg-acfm2pz25js****</p>
          */
         public Builder resourceGroupId(String resourceGroupId) {
             this.putQueryParameter("ResourceGroupId", resourceGroupId);
