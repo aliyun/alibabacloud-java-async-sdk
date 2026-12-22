@@ -231,7 +231,7 @@ public class RunAgentTaskRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to write the task artifacts to your OSS.</p>
+         * <p>Specifies whether to write the task artifacts to the user&quot;s OSS.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -312,9 +312,177 @@ public class RunAgentTaskRequest extends Request {
      *
      * <p>RunAgentTaskRequest</p>
      */
+    public static class Artifact extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("Type")
+        private String type;
+
+        @com.aliyun.core.annotation.NameInMap("Uri")
+        private String uri;
+
+        private Artifact(Builder builder) {
+            this.type = builder.type;
+            this.uri = builder.uri;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static Artifact create() {
+            return builder().build();
+        }
+
+        /**
+         * @return type
+         */
+        public String getType() {
+            return this.type;
+        }
+
+        /**
+         * @return uri
+         */
+        public String getUri() {
+            return this.uri;
+        }
+
+        public static final class Builder {
+            private String type; 
+            private String uri; 
+
+            private Builder() {
+            } 
+
+            private Builder(Artifact model) {
+                this.type = model.type;
+                this.uri = model.uri;
+            } 
+
+            /**
+             * <p>The artifact destination type: OSS, CLOUD_PHONE_LOCAL, or OSSFS_MOUNT. If this parameter is omitted, only OSS is identified by the Uri prefix, and the device path must be explicitly declared. OSSFS_MOUNT is currently rolled out as a canary release feature based on the account whitelist. If a non-whitelisted account specifies this type, the request is synchronously rejected before the task is created, and the UnsupportedOssfsArtifactTarget error code is returned. CLOUD_PHONE_LOCAL is not subject to the whitelist restriction.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>OSS</p>
+             */
+            public Builder type(String type) {
+                this.type = type;
+                return this;
+            }
+
+            /**
+             * <p>The artifact target directory. When Type is set to OSS, the value is in the oss://bucket/prefix/ format and must be the same as the bound workspace storage. Custom artifact buckets are not supported in the current phase. When Type is set to a local or mounted path, the value is the absolute directory on the device.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>oss://bucket/tasks/task-1/</p>
+             */
+            public Builder uri(String uri) {
+                this.uri = uri;
+                return this;
+            }
+
+            public Artifact build() {
+                return new Artifact(this);
+            } 
+
+        } 
+
+    }
+    /**
+     * 
+     * {@link RunAgentTaskRequest} extends {@link TeaModel}
+     *
+     * <p>RunAgentTaskRequest</p>
+     */
+    public static class InputFiles extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("SourceType")
+        private String sourceType;
+
+        @com.aliyun.core.annotation.NameInMap("Uri")
+        private String uri;
+
+        private InputFiles(Builder builder) {
+            this.sourceType = builder.sourceType;
+            this.uri = builder.uri;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static InputFiles create() {
+            return builder().build();
+        }
+
+        /**
+         * @return sourceType
+         */
+        public String getSourceType() {
+            return this.sourceType;
+        }
+
+        /**
+         * @return uri
+         */
+        public String getUri() {
+            return this.uri;
+        }
+
+        public static final class Builder {
+            private String sourceType; 
+            private String uri; 
+
+            private Builder() {
+            } 
+
+            private Builder(InputFiles model) {
+                this.sourceType = model.sourceType;
+                this.uri = model.uri;
+            } 
+
+            /**
+             * <p>The attachment source type: OSS, CLOUD_PHONE_LOCAL, or OSSFS_MOUNT. The attachment source does not verify the account whitelist. The path visibility of OSSFS_MOUNT is determined by the client-side runtime.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>OSS</p>
+             */
+            public Builder sourceType(String sourceType) {
+                this.sourceType = sourceType;
+                return this;
+            }
+
+            /**
+             * <p>The attachment address. When SourceType is set to OSS, this is an HTTPS presigned download URL that supports the GET method. When SourceType is set to CLOUD_PHONE_LOCAL or OSSFS_MOUNT, this is the absolute path on the device.</p>
+             * 
+             * <strong>example:</strong>
+             * <p><a href="https://bucket.oss-cn-hangzhou.aliyuncs.com/uid/task-input/req/a.png?Expires=..&Signature=">https://bucket.oss-cn-hangzhou.aliyuncs.com/uid/task-input/req/a.png?Expires=..&amp;Signature=</a>..</p>
+             */
+            public Builder uri(String uri) {
+                this.uri = uri;
+                return this;
+            }
+
+            public InputFiles build() {
+                return new InputFiles(this);
+            } 
+
+        } 
+
+    }
+    /**
+     * 
+     * {@link RunAgentTaskRequest} extends {@link TeaModel}
+     *
+     * <p>RunAgentTaskRequest</p>
+     */
     public static class RunConfig extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("AgentId")
         private String agentId;
+
+        @com.aliyun.core.annotation.NameInMap("Artifact")
+        private Artifact artifact;
+
+        @com.aliyun.core.annotation.NameInMap("InputFiles")
+        private java.util.List<InputFiles> inputFiles;
 
         @com.aliyun.core.annotation.NameInMap("ModelId")
         private String modelId;
@@ -324,6 +492,8 @@ public class RunAgentTaskRequest extends Request {
 
         private RunConfig(Builder builder) {
             this.agentId = builder.agentId;
+            this.artifact = builder.artifact;
+            this.inputFiles = builder.inputFiles;
             this.modelId = builder.modelId;
             this.skills = builder.skills;
         }
@@ -344,6 +514,20 @@ public class RunAgentTaskRequest extends Request {
         }
 
         /**
+         * @return artifact
+         */
+        public Artifact getArtifact() {
+            return this.artifact;
+        }
+
+        /**
+         * @return inputFiles
+         */
+        public java.util.List<InputFiles> getInputFiles() {
+            return this.inputFiles;
+        }
+
+        /**
          * @return modelId
          */
         public String getModelId() {
@@ -359,6 +543,8 @@ public class RunAgentTaskRequest extends Request {
 
         public static final class Builder {
             private String agentId; 
+            private Artifact artifact; 
+            private java.util.List<InputFiles> inputFiles; 
             private String modelId; 
             private java.util.List<String> skills; 
 
@@ -367,6 +553,8 @@ public class RunAgentTaskRequest extends Request {
 
             private Builder(RunConfig model) {
                 this.agentId = model.agentId;
+                this.artifact = model.artifact;
+                this.inputFiles = model.inputFiles;
                 this.modelId = model.modelId;
                 this.skills = model.skills;
             } 
@@ -379,6 +567,28 @@ public class RunAgentTaskRequest extends Request {
              */
             public Builder agentId(String agentId) {
                 this.agentId = agentId;
+                return this;
+            }
+
+            /**
+             * <p>The artifact destination. This parameter is optional. If this parameter is not specified, the existing semantics of SaveArtifacts are used, and artifacts are saved to the default instance directory of the bound workspace bucket. When Type is set to OSSFS_MOUNT, it is a canary release feature and is currently available only to user accounts. If a non-user account specifies this type, the request is synchronously rejected before the task is created, and the UnsupportedOssfsArtifactTarget error code is returned. CLOUD_PHONE_LOCAL is not subject to this restriction. Only version 2612W1 is supported.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>{&quot;Type&quot;:&quot;OSSFS_MOUNT&quot;,&quot;Uri&quot;:&quot;/mnt/qwen/output/&quot;}</p>
+             */
+            public Builder artifact(Artifact artifact) {
+                this.artifact = artifact;
+                return this;
+            }
+
+            /**
+             * <p>The list of task attachments. The SourceType of all attachments within the same task must be consistent, with a maximum of 5 attachments. By default, 15 file types are allowed: videos (mp4, mov, mkv, avi), images (jpg, jpeg, png), and plain text (txt, md, html, json, csv, xml, yaml, log), and the whitelist can be extended online. The size of a single file is validated by the frontend (videos and images ≤ 100 MB, plain text ≤ 500 MB). Authorization is borne by the address itself, and no AccessToken is required. Only version 2612W1 is supported.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>[{&quot;SourceType&quot;:&quot;OSS&quot;,&quot;Uri&quot;:&quot;<a href="https://bucket.oss-cn-hangzhou.aliyuncs.com/uid/task-input/req/a.png?Expires=..&Signature=..%22,%22Name%22:%22a.png%22%7D%5D">https://bucket.oss-cn-hangzhou.aliyuncs.com/uid/task-input/req/a.png?Expires=..&amp;Signature=..&quot;,&quot;Name&quot;:&quot;a.png&quot;}]</a></p>
+             */
+            public Builder inputFiles(java.util.List<InputFiles> inputFiles) {
+                this.inputFiles = inputFiles;
                 return this;
             }
 

@@ -182,15 +182,23 @@ public class DescribeAgentTaskResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("Size")
         private Long size;
 
+        @com.aliyun.core.annotation.NameInMap("StorageType")
+        private String storageType;
+
         @com.aliyun.core.annotation.NameInMap("UpdatedTime")
         private String updatedTime;
+
+        @com.aliyun.core.annotation.NameInMap("Uri")
+        private String uri;
 
         private Artifacts(Builder builder) {
             this.contentType = builder.contentType;
             this.downloadUrl = builder.downloadUrl;
             this.name = builder.name;
             this.size = builder.size;
+            this.storageType = builder.storageType;
             this.updatedTime = builder.updatedTime;
+            this.uri = builder.uri;
         }
 
         public static Builder builder() {
@@ -230,10 +238,24 @@ public class DescribeAgentTaskResponseBody extends TeaModel {
         }
 
         /**
+         * @return storageType
+         */
+        public String getStorageType() {
+            return this.storageType;
+        }
+
+        /**
          * @return updatedTime
          */
         public String getUpdatedTime() {
             return this.updatedTime;
+        }
+
+        /**
+         * @return uri
+         */
+        public String getUri() {
+            return this.uri;
         }
 
         public static final class Builder {
@@ -241,7 +263,9 @@ public class DescribeAgentTaskResponseBody extends TeaModel {
             private String downloadUrl; 
             private String name; 
             private Long size; 
+            private String storageType; 
             private String updatedTime; 
+            private String uri; 
 
             private Builder() {
             } 
@@ -251,7 +275,9 @@ public class DescribeAgentTaskResponseBody extends TeaModel {
                 this.downloadUrl = model.downloadUrl;
                 this.name = model.name;
                 this.size = model.size;
+                this.storageType = model.storageType;
                 this.updatedTime = model.updatedTime;
+                this.uri = model.uri;
             } 
 
             /**
@@ -266,7 +292,7 @@ public class DescribeAgentTaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The presigned OSS download URL.</p>
+             * <p>The OSS presigned download URL.</p>
              * 
              * <strong>example:</strong>
              * <p><a href="https://bucket.oss-cn-hangzhou.aliyuncs.com/">https://bucket.oss-cn-hangzhou.aliyuncs.com/</a>...</p>
@@ -299,6 +325,17 @@ public class DescribeAgentTaskResponseBody extends TeaModel {
             }
 
             /**
+             * <p>The destination type of the artifact. Valid values: OSS, CLOUD_PHONE_LOCAL, and OSSFS_MOUNT. This field helps the frontend distinguish downloadable OSS artifacts from local or ossfs artifacts that only return device paths. Supported only in version 2612W1.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>CLOUD_PHONE_LOCAL</p>
+             */
+            public Builder storageType(String storageType) {
+                this.storageType = storageType;
+                return this;
+            }
+
+            /**
              * <p>The time when the artifact was uploaded, in ISO 8601 format.</p>
              * 
              * <strong>example:</strong>
@@ -309,8 +346,220 @@ public class DescribeAgentTaskResponseBody extends TeaModel {
                 return this;
             }
 
+            /**
+             * <p>The actual address of the artifact. For OSS destinations, it returns the full OSS URI (oss://bucket/key). For CLOUD_PHONE_LOCAL or OSSFS_MOUNT destinations, it returns the absolute file path on the device and does not return DownloadUrl. Supported only in version 2612W1.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>oss://demo-bucket/tasks/task-1/output.pptx</p>
+             */
+            public Builder uri(String uri) {
+                this.uri = uri;
+                return this;
+            }
+
             public Artifacts build() {
                 return new Artifacts(this);
+            } 
+
+        } 
+
+    }
+    /**
+     * 
+     * {@link DescribeAgentTaskResponseBody} extends {@link TeaModel}
+     *
+     * <p>DescribeAgentTaskResponseBody</p>
+     */
+    public static class InputFiles extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("Bucket")
+        private String bucket;
+
+        @com.aliyun.core.annotation.NameInMap("DownloadUrl")
+        private String downloadUrl;
+
+        @com.aliyun.core.annotation.NameInMap("Name")
+        private String name;
+
+        @com.aliyun.core.annotation.NameInMap("ObjectKey")
+        private String objectKey;
+
+        @com.aliyun.core.annotation.NameInMap("SourceType")
+        private String sourceType;
+
+        @com.aliyun.core.annotation.NameInMap("Type")
+        private String type;
+
+        @com.aliyun.core.annotation.NameInMap("Uri")
+        private String uri;
+
+        private InputFiles(Builder builder) {
+            this.bucket = builder.bucket;
+            this.downloadUrl = builder.downloadUrl;
+            this.name = builder.name;
+            this.objectKey = builder.objectKey;
+            this.sourceType = builder.sourceType;
+            this.type = builder.type;
+            this.uri = builder.uri;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static InputFiles create() {
+            return builder().build();
+        }
+
+        /**
+         * @return bucket
+         */
+        public String getBucket() {
+            return this.bucket;
+        }
+
+        /**
+         * @return downloadUrl
+         */
+        public String getDownloadUrl() {
+            return this.downloadUrl;
+        }
+
+        /**
+         * @return name
+         */
+        public String getName() {
+            return this.name;
+        }
+
+        /**
+         * @return objectKey
+         */
+        public String getObjectKey() {
+            return this.objectKey;
+        }
+
+        /**
+         * @return sourceType
+         */
+        public String getSourceType() {
+            return this.sourceType;
+        }
+
+        /**
+         * @return type
+         */
+        public String getType() {
+            return this.type;
+        }
+
+        /**
+         * @return uri
+         */
+        public String getUri() {
+            return this.uri;
+        }
+
+        public static final class Builder {
+            private String bucket; 
+            private String downloadUrl; 
+            private String name; 
+            private String objectKey; 
+            private String sourceType; 
+            private String type; 
+            private String uri; 
+
+            private Builder() {
+            } 
+
+            private Builder(InputFiles model) {
+                this.bucket = model.bucket;
+                this.downloadUrl = model.downloadUrl;
+                this.name = model.name;
+                this.objectKey = model.objectKey;
+                this.sourceType = model.sourceType;
+                this.type = model.type;
+                this.uri = model.uri;
+            } 
+
+            /**
+             * <p>The name of the OSS bucket. This field is not returned for device attachments.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>aic-task-input-hangzhou</p>
+             */
+            public Builder bucket(String bucket) {
+                this.bucket = bucket;
+                return this;
+            }
+
+            /**
+             * <p>The freshly signed OSS GET download URL with an expiration time, issued by the control plane. This field is not returned for device attachments or when the signing process fails.</p>
+             * 
+             * <strong>example:</strong>
+             * <p><a href="https://aic-task-input-hangzhou.oss-cn-hangzhou.aliyuncs.com/...?x-oss-signature=">https://aic-task-input-hangzhou.oss-cn-hangzhou.aliyuncs.com/...?x-oss-signature=</a>...</p>
+             */
+            public Builder downloadUrl(String downloadUrl) {
+                this.downloadUrl = downloadUrl;
+                return this;
+            }
+
+            /**
+             * <p>The display name of the attachment. It is provided by the frontend or derived by the control plane from the last segment of the address.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>test-photo.png</p>
+             */
+            public Builder name(String name) {
+                this.name = name;
+                return this;
+            }
+
+            /**
+             * <p>The key of the OSS object (the pure key after URL decoding). This field is not returned for device attachments.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1234567890123456/task-input/req-abc/photo.png</p>
+             */
+            public Builder objectKey(String objectKey) {
+                this.objectKey = objectKey;
+                return this;
+            }
+
+            /**
+             * <p>The source type of the attachment. Valid values: OSS, CLOUD_PHONE_LOCAL, and OSSFS_MOUNT.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>OSS</p>
+             */
+            public Builder sourceType(String sourceType) {
+                this.sourceType = sourceType;
+                return this;
+            }
+
+            /**
+             * <p>The ownership type of the attachment. Valid values: platform (attachments uploaded and managed by the platform, where DownloadUrl is issued by the system) and user (attachments provided by the caller, echoed as-is without DownloadUrl).</p>
+             * 
+             * <strong>example:</strong>
+             * <p>platform</p>
+             */
+            public Builder type(String type) {
+                this.type = type;
+                return this;
+            }
+
+            /**
+             * <p>The address of the attachment. For OSS destinations, it returns oss://bucket/objectKey. For CLOUD_PHONE_LOCAL or OSSFS_MOUNT destinations, it returns the absolute path on the device.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>oss://aic-task-input-hangzhou/1234567890123456/task-input/req-abc/photo.png</p>
+             */
+            public Builder uri(String uri) {
+                this.uri = uri;
+                return this;
+            }
+
+            public InputFiles build() {
+                return new InputFiles(this);
             } 
 
         } 
@@ -337,6 +586,12 @@ public class DescribeAgentTaskResponseBody extends TeaModel {
 
         @com.aliyun.core.annotation.NameInMap("DigestSource")
         private String digestSource;
+
+        @com.aliyun.core.annotation.NameInMap("FailedReason")
+        private String failedReason;
+
+        @com.aliyun.core.annotation.NameInMap("InputFiles")
+        private java.util.List<InputFiles> inputFiles;
 
         @com.aliyun.core.annotation.NameInMap("InstanceId")
         private String instanceId;
@@ -371,6 +626,8 @@ public class DescribeAgentTaskResponseBody extends TeaModel {
             this.artifacts = builder.artifacts;
             this.currentStatus = builder.currentStatus;
             this.digestSource = builder.digestSource;
+            this.failedReason = builder.failedReason;
+            this.inputFiles = builder.inputFiles;
             this.instanceId = builder.instanceId;
             this.reason = builder.reason;
             this.runningAt = builder.runningAt;
@@ -423,6 +680,20 @@ public class DescribeAgentTaskResponseBody extends TeaModel {
          */
         public String getDigestSource() {
             return this.digestSource;
+        }
+
+        /**
+         * @return failedReason
+         */
+        public String getFailedReason() {
+            return this.failedReason;
+        }
+
+        /**
+         * @return inputFiles
+         */
+        public java.util.List<InputFiles> getInputFiles() {
+            return this.inputFiles;
         }
 
         /**
@@ -494,6 +765,8 @@ public class DescribeAgentTaskResponseBody extends TeaModel {
             private java.util.List<Artifacts> artifacts; 
             private String currentStatus; 
             private String digestSource; 
+            private String failedReason; 
+            private java.util.List<InputFiles> inputFiles; 
             private String instanceId; 
             private String reason; 
             private String runningAt; 
@@ -513,6 +786,8 @@ public class DescribeAgentTaskResponseBody extends TeaModel {
                 this.artifacts = model.artifacts;
                 this.currentStatus = model.currentStatus;
                 this.digestSource = model.digestSource;
+                this.failedReason = model.failedReason;
+                this.inputFiles = model.inputFiles;
                 this.instanceId = model.instanceId;
                 this.reason = model.reason;
                 this.runningAt = model.runningAt;
@@ -593,6 +868,25 @@ public class DescribeAgentTaskResponseBody extends TeaModel {
              */
             public Builder digestSource(String digestSource) {
                 this.digestSource = digestSource;
+                return this;
+            }
+
+            /**
+             * <p>The reason for the task failure. This field is empty if the task succeeds. It exposes task_info.failed_reason to display failure details to users. Supported only in version 2612W1.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Command execution failed</p>
+             */
+            public Builder failedReason(String failedReason) {
+                this.failedReason = failedReason;
+                return this;
+            }
+
+            /**
+             * <p>The list of task attachments. This list persists after a page refresh. The control plane stores stable references and returns freshly signed download URLs with the attachment role when this field is returned. This field is an empty array if no attachments exist. Supported only in version 2612W1.</p>
+             */
+            public Builder inputFiles(java.util.List<InputFiles> inputFiles) {
+                this.inputFiles = inputFiles;
                 return this;
             }
 

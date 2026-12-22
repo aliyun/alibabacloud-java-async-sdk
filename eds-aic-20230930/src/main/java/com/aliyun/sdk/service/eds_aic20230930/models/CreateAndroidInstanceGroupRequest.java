@@ -584,7 +584,7 @@ public class CreateAndroidInstanceGroupRequest extends Request {
          * </blockquote>
          * 
          * <strong>example:</strong>
-         * <p>null</p>
+         * <p>false</p>
          */
         public Builder enableIpv6(Boolean enableIpv6) {
             this.putQueryParameter("EnableIpv6", enableIpv6);
@@ -620,11 +620,11 @@ public class CreateAndroidInstanceGroupRequest extends Request {
         /**
          * <p>The name of the instance group.</p>
          * <blockquote>
-         * <p>The name can be up to 30 characters in length. It must start with a letter or a Chinese character, and cannot start with <code>http://</code> or <code>https://</code>. It can contain only Chinese characters, letters, digits, colons (:), underscores (_), periods (.), and hyphens (-).</p>
+         * <p>The name can be up to 30 characters in length. It must start with a letter or a Chinese character and cannot start with <code>http://</code> or <code>https://</code>. It can contain only Chinese characters, letters, digits, colons (:), underscores (_), periods (.), and hyphens (-).</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
-         * <p>Cloud Phone A</p>
+         * <p>CloudPhoneA</p>
          */
         public Builder instanceGroupName(String instanceGroupName) {
             this.putQueryParameter("InstanceGroupName", instanceGroupName);
@@ -633,7 +633,7 @@ public class CreateAndroidInstanceGroupRequest extends Request {
         }
 
         /**
-         * <p>The specifications of the instance group. You can call the <a href="~~DescribeSpec~~">DescribeSpec</a> operation to query the available specifications for cloud phones.</p>
+         * <p>The instance group specifications. You can call the <a href="~~DescribeSpec~~">DescribeSpec</a> operation to query the specifications available for cloud phones.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -646,7 +646,7 @@ public class CreateAndroidInstanceGroupRequest extends Request {
         }
 
         /**
-         * <p>The instance version. A value of basic indicates a Wuying cloud phone instance, and a value of EnterpriseAi indicates a JVS Mobile instance.</p>
+         * <p>The instance version. A value of basic indicates a Wuying Cloud Phone instance, and a value of EnterpriseAi indicates a JVS Mobile instance.</p>
          * 
          * <strong>example:</strong>
          * <p>EnterpriseAi</p>
@@ -663,7 +663,7 @@ public class CreateAndroidInstanceGroupRequest extends Request {
          * </blockquote>
          * 
          * <strong>example:</strong>
-         * <p>null</p>
+         * <p>20</p>
          */
         public Builder ipv6Bandwidth(Integer ipv6Bandwidth) {
             this.putQueryParameter("Ipv6Bandwidth", ipv6Bandwidth);
@@ -672,7 +672,7 @@ public class CreateAndroidInstanceGroupRequest extends Request {
         }
 
         /**
-         * <p>The key pair ID. When creating an instance group, if you specify a valid key pair ID, the key pair is bound to all successfully created instances, and you do not need to call the binding API operation again.</p>
+         * <p>The key pair ID. When you create an instance group, if you specify a valid key pair ID, the key pair is bound to all successfully created instances. You do not need to call the binding operation again.</p>
          * <blockquote>
          * <p>Binding key pairs during scale-out is not supported.</p>
          * </blockquote>
@@ -723,9 +723,9 @@ public class CreateAndroidInstanceGroupRequest extends Request {
         /**
          * <p>The network ID.</p>
          * <ul>
-         * <li><p>To create a shared network instance: The network ID is optional. Enter the network ID of the <strong>Shared Network</strong> type on the <a href="https://wya.wuying.aliyun.com/network">Cloud Phone Console &gt; Network</a> page. If no shared network is available in the console, you can leave this parameter empty, and automatic creation of a shared network is triggered when the instance group is created.</p>
+         * <li><p>To create a shared network instance: The network ID is optional. Enter the network ID of the <strong>Shared Network</strong> type on the <a href="https://wya.wuying.aliyun.com/network">Cloud Phone Console &gt; Network</a> page. If no shared network is available in the console, you can leave this parameter empty, and automatic creation of a shared network is performed when the instance group is created.</p>
          * </li>
-         * <li><p>To create a VPC network instance: The network ID is required. Enter the network ID of the <strong>VPC Network</strong> type on the <a href="https://wya.wuying.aliyun.com/network">Cloud Phone Console &gt; Network</a> page. If no VPC network is available in the console, you must create a network first.</p>
+         * <li><p>To create a VPC network instance: The network ID is required. Enter the network ID of the <strong>VPC Network</strong> type on the <a href="https://wya.wuying.aliyun.com/network">Cloud Phone Console &gt; Network</a> page. If no VPC network is available in the console, you must create one first.</p>
          * </li>
          * </ul>
          * 
@@ -751,7 +751,7 @@ public class CreateAndroidInstanceGroupRequest extends Request {
         }
 
         /**
-         * <p>The subscription duration of the resource. The unit is specified by PeriodUnit.</p>
+         * <p>The subscription period of the resource. The unit is specified by PeriodUnit.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -763,7 +763,7 @@ public class CreateAndroidInstanceGroupRequest extends Request {
         }
 
         /**
-         * <p>The unit of the subscription duration.</p>
+         * <p>The unit of the subscription period.</p>
          * 
          * <strong>example:</strong>
          * <p>Month</p>
@@ -787,7 +787,7 @@ public class CreateAndroidInstanceGroupRequest extends Request {
         }
 
         /**
-         * <p>The promotion activity ID.</p>
+         * <p>The promotion ID.</p>
          * 
          * <strong>example:</strong>
          * <p>50003308011****</p>
@@ -811,7 +811,7 @@ public class CreateAndroidInstanceGroupRequest extends Request {
         }
 
         /**
-         * <p>The streaming mode of the instances in the instance group. If this parameter is not specified, the default mode is preemptive mode.</p>
+         * <p>The streaming mode of the instances in the instance group. If this parameter is not specified, the preemptive mode is used by default.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -1107,7 +1107,7 @@ public class CreateAndroidInstanceGroupRequest extends Request {
              * <p>&lt;props=&quot;china&quot;&gt;</p>
              * <ul>
              * <li><strong>PayByBandwidth</strong> (default): pay-by-bandwidth.</li>
-             * <li><strong>PayBy95</strong>: pay-by-traditional-95th-percentile. By default, IPv6 Internet bandwidth does not support the pay-by-traditional-95th-percentile billing method. To use this billing method, contact your account manager.</li>
+             * <li><strong>PayBy95</strong>: pay-by-traditional-95th-percentile. IPv6 Internet bandwidth does not support pay-by-traditional-95th-percentile by default. To use this billing method, contact your account manager.</li>
              * </ul>
              * <p>&lt;props=&quot;intl&quot;&gt;</p>
              * <ul>
@@ -1145,7 +1145,7 @@ public class CreateAndroidInstanceGroupRequest extends Request {
             }
 
             /**
-             * <p>The peak bandwidth limit of the bandwidth plan, in Mbit/s. The total bandwidth of all instances using this bandwidth plan is subject to this limit.</p>
+             * <p>The peak bandwidth limit of the bandwidth plan. Unit: Mbit/s. The total bandwidth of all instances that use this bandwidth plan is subject to this limit.</p>
              * 
              * <strong>example:</strong>
              * <p>200</p>
@@ -1178,7 +1178,7 @@ public class CreateAndroidInstanceGroupRequest extends Request {
             }
 
             /**
-             * <p>The subscription duration of the resource. The unit is specified by PeriodUnit.</p>
+             * <p>The subscription period of the resource. The unit is specified by PeriodUnit.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -1189,7 +1189,7 @@ public class CreateAndroidInstanceGroupRequest extends Request {
             }
 
             /**
-             * <p>The unit of the subscription duration.</p>
+             * <p>The unit of the subscription period.</p>
              * 
              * <strong>example:</strong>
              * <p>Month</p>
@@ -1200,7 +1200,7 @@ public class CreateAndroidInstanceGroupRequest extends Request {
             }
 
             /**
-             * <p>The promotion activity ID.</p>
+             * <p>The promotion ID.</p>
              * 
              * <strong>example:</strong>
              * <p>50003308011****</p>

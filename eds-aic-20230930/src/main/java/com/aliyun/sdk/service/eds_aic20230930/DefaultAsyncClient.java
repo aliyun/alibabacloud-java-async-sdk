@@ -295,10 +295,10 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>&lt;props=&quot;china&quot;&gt;Before creating a cloud phone instance group, you must complete real-name verification. For more information, see <a href="https://help.aliyun.com/document_detail/48263.html">Individual real-name verification</a>.
-     * When creating a cloud phone instance group, note that resource billing is involved. We recommend that you understand the <a href="https://help.aliyun.com/document_detail/2807121.html">Billable methods</a> of cloud phone instance groups in advance.</p>
+     * <p>&lt;props=&quot;china&quot;&gt;Before you create a cloud phone instance group, you must complete real-name verification. For more information, see <a href="https://help.aliyun.com/document_detail/48263.html">Real-name verification for individual accounts</a>.
+     * When you create a cloud phone instance group, note that resource billing is involved. Understand the <a href="https://help.aliyun.com/document_detail/2807121.html">Billable methods</a> of cloud phone instance groups in advance.</p>
      * <ul>
-     * <li>If the billing method of the instance group is subscription (PrePaid), the default value of AutoPay (automatic payment) is false. After you invoke the API operation, you must go to &lt;props=&quot;china&quot;&gt;<a href="https://usercenter2.aliyun.com/order/list">Expenses and Costs</a>&lt;props=&quot;intl&quot;&gt;<a href="https://usercenter2-intl.aliyun.com/order/list">Expenses and Costs</a> to manually pay the order.</li>
+     * <li>If the billing method of the instance group is subscription (PrePaid), the default value of AutoPay (automatic payment) is false. After you invoke this operation, you must go to the &lt;props=&quot;china&quot;&gt;<a href="https://usercenter2.aliyun.com/order/list">Expenses and Costs</a>&lt;props=&quot;intl&quot;&gt;<a href="https://usercenter2-intl.aliyun.com/order/list">Expenses and Costs</a> console to manually pay the order.</li>
      * <li>If you want to enable automatic payment, change the Settings of AutoPay to true.</li>
      * </ul>
      * 
