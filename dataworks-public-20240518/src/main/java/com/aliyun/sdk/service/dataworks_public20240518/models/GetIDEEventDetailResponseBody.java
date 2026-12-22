@@ -666,7 +666,8 @@ public class GetIDEEventDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The IDs of the nodes on which the current file depends when <code>DependentType</code> is set to <code>USER_DEFINE</code>. Separate multiple IDs with commas (,). In the scheduling dependencies of a data development task, this corresponds to selecting Other Nodes for Cross-cycle Dependencies (previously Previous Cycle).</p>
+             * <p>The IDs of the nodes on which the current file depends. This parameter is used for the Settings of the specific node IDs on which the current file depends when the DependentType parameter settings are set to USER_DEFINE. Separate multiple node IDs with commas (,).</p>
+             * <p>This parameter corresponds to the Settings in &quot;Scheduling Settings &gt; Scheduling dependencies &gt; Cross-epoch dependencies (formerly Previous epoch)&quot; for data development tasks in the <a href="https://workbench.data.aliyun.com/console">DataWorks console</a> when &quot;Other nodes&quot; is selected for the dependent item.</p>
              * 
              * <strong>example:</strong>
              * <p>5,10,15,20</p>
@@ -1944,7 +1945,8 @@ public class GetIDEEventDetailResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The snapshot captured when a file is committed or deployed. This field applies only to <code>IDE_FILE_SUBMIT_BEFORE</code> and <code>IDE_FILE_DEPLOY_BEFORE</code> messages.</p>
+             * <p>The snapshot when a file is committed and deployed.</p>
+             * <p>This field is valid only when the Message type is IDE_FILE_SUBMIT_BEFORE or IDE_FILE_DEPLOY_BEFORE.</p>
              */
             public Builder committedFile(CommittedFile committedFile) {
                 this.committedFile = committedFile;
@@ -1968,7 +1970,7 @@ public class GetIDEEventDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The snapshot captured when a table is committed or deployed. This field applies to <code>IDE_TABLE_SUBMIT_BEFORE</code> and <code>IDE_TABLE_DEPLOY_BEFORE</code> messages.</p>
+             * <p>The snapshot when a table is committed and deployed. This field is valid when the Message type is IDE_TABLE_SUBMIT_BEFORE or IDE_TABLE_DEPLOY_BEFORE.</p>
              */
             public Builder tableModel(TableModel tableModel) {
                 this.tableModel = tableModel;

@@ -34,6 +34,10 @@ public class UpdateAgentRequest extends Request {
     private String displayName;
 
     @com.aliyun.core.annotation.Body
+    @com.aliyun.core.annotation.NameInMap("EnvVars")
+    private java.util.Map<String, String> envVars;
+
+    @com.aliyun.core.annotation.Body
     @com.aliyun.core.annotation.NameInMap("ExpectedVersion")
     private Integer expectedVersion;
 
@@ -88,6 +92,7 @@ public class UpdateAgentRequest extends Request {
         this.callableAgents = builder.callableAgents;
         this.description = builder.description;
         this.displayName = builder.displayName;
+        this.envVars = builder.envVars;
         this.expectedVersion = builder.expectedVersion;
         this.expertSuites = builder.expertSuites;
         this.initialConfigOptions = builder.initialConfigOptions;
@@ -141,6 +146,13 @@ public class UpdateAgentRequest extends Request {
      */
     public String getDisplayName() {
         return this.displayName;
+    }
+
+    /**
+     * @return envVars
+     */
+    public java.util.Map<String, String> getEnvVars() {
+        return this.envVars;
     }
 
     /**
@@ -232,6 +244,7 @@ public class UpdateAgentRequest extends Request {
         private java.util.List<CallableAgents> callableAgents; 
         private String description; 
         private String displayName; 
+        private java.util.Map<String, String> envVars; 
         private Integer expectedVersion; 
         private java.util.List<ExpertSuites> expertSuites; 
         private InitialConfigOptions initialConfigOptions; 
@@ -255,6 +268,7 @@ public class UpdateAgentRequest extends Request {
             this.callableAgents = request.callableAgents;
             this.description = request.description;
             this.displayName = request.displayName;
+            this.envVars = request.envVars;
             this.expectedVersion = request.expectedVersion;
             this.expertSuites = request.expertSuites;
             this.initialConfigOptions = request.initialConfigOptions;
@@ -312,6 +326,19 @@ public class UpdateAgentRequest extends Request {
         public Builder displayName(String displayName) {
             this.putBodyParameter("DisplayName", displayName);
             this.displayName = displayName;
+            return this;
+        }
+
+        /**
+         * <p>The optional workspace environment variables. If omitted, the original values are retained. Passing an empty object clears the values, and passing a non-empty object replaces them entirely. The changes take effect for new managed sessions after publication. Both keys and values are strings. Variables are stored in plaintext. Do not store secrets or other sensitive information.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;reportMode&quot;:&quot;compact&quot;}</p>
+         */
+        public Builder envVars(java.util.Map<String, String> envVars) {
+            String envVarsShrink = shrink(envVars, "EnvVars", "json");
+            this.putBodyParameter("EnvVars", envVarsShrink);
+            this.envVars = envVars;
             return this;
         }
 

@@ -155,7 +155,7 @@ public class TagDataAssetsRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to enable automatic data lineage backtracking.</p>
+         * <p>Specifies whether to enable automatic lineage tracing.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -178,10 +178,12 @@ public class TagDataAssetsRequest extends Request {
         }
 
         /**
-         * <p>The data asset type.</p>
+         * <p>The data asset type. Valid values:</p>
          * <ul>
-         * <li>DataWorks table (<code>ACS::DataWorks::Table</code>)</li>
-         * <li>DataWorks scheduled task (<code>ACS::DataWorks::Task</code>)</li>
+         * <li><p>Data table (ACS::DataWorks::Table)</p>
+         * </li>
+         * <li><p>Scheduling node (ACS::DataWorks::Task)</p>
+         * </li>
          * </ul>
          * <p>This parameter is required.</p>
          * 
@@ -197,8 +199,8 @@ public class TagDataAssetsRequest extends Request {
         /**
          * <p>The workspace environment to which the data asset belongs. Valid values:</p>
          * <ul>
-         * <li>Dev (development environment)</li>
-         * <li>Prod (production environment)</li>
+         * <li>Dev: development environment.</li>
+         * <li>Prod: production environment.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -223,7 +225,7 @@ public class TagDataAssetsRequest extends Request {
         }
 
         /**
-         * <p>The list of tags to attach to the data assets.</p>
+         * <p>The list of data asset tags to be attached.</p>
          * <p>This parameter is required.</p>
          */
         public Builder tags(java.util.List<Tags> tags) {

@@ -384,9 +384,9 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <h2>请求说明</h2>
+     * <h2>Request description</h2>
      * <ul>
-     * <li><strong>Filter</strong> 参数是必需的，且必须为 JSON 格式字符串，至少包含 <code>table</code> 字段来指定要查询的表名。</li>
+     * <li>The <strong>Filter</strong> parameter is required and must be a JSON-formatted string that contains at least the <code>table</code> field to specify the name of the table to be queried.</li>
      * </ul>
      * 
      * @param request the request parameters of BatchGetDataSourceTables  BatchGetDataSourceTablesRequest
@@ -602,6 +602,9 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Specify the workspace by using ProjectId or ProjectIdentifier, and set the flow name by using BusinessName. You can also specify the flow description, owner, and business flow type during creation.</p>
+     * 
      * @param request the request parameters of CreateBusiness  CreateBusinessRequest
      * @return CreateBusinessResponse
      */
@@ -1139,6 +1142,9 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Use FileName and FileType to specify the file name and type. You can also provide the folder path, file content, and scheduling configuration. For automatic creation of missing folders, configure the Settings for CreateFolderIfNotExists.</p>
+     * 
      * @param request the request parameters of CreateFile  CreateFileRequest
      * @return CreateFileResponse
      */
@@ -1157,6 +1163,9 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Creates a folder at the path specified by FolderPath. After the folder is created, use the folder ID in the Data field of the response to query, rename, or delete the folder.</p>
+     * 
      * @param request the request parameters of CreateFolder  CreateFolderRequest
      * @return CreateFolderResponse
      */
@@ -1833,6 +1842,9 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Creates a function file. You must specify the function file name, function type, implementation class name, and referenced resources. You can also provide the parameter description, return value description, and call examples. The Data field in the response returns the function file ID.</p>
+     * 
      * @param request the request parameters of CreateUdfFile  CreateUdfFileRequest
      * @return CreateUdfFileResponse
      */
@@ -1959,6 +1971,9 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Uses BusinessId to locate the business process to be deleted. You can specify the workspace by using ProjectId or ProjectIdentifier. Before calling this operation, you can call GetBusiness to query the target process.</p>
+     * 
      * @param request the request parameters of DeleteBusiness  DeleteBusinessRequest
      * @return DeleteBusinessResponse
      */
@@ -2403,6 +2418,9 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Locates the file to delete by using FileId. If the deletion generates a deployment package, you can use DeploymentId in the response to query the status of the associated deployment package.</p>
+     * 
      * @param request the request parameters of DeleteFile  DeleteFileRequest
      * @return DeleteFileResponse
      */
@@ -2421,6 +2439,9 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Deletes a folder specified by FolderId. If only the folder path is available, call the GetFolder operation to query the folder ID first.</p>
+     * 
      * @param request the request parameters of DeleteFolder  DeleteFolderRequest
      * @return DeleteFolderResponse
      */
@@ -3101,6 +3122,9 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <p>You can specify the file to deploy by using FileId or NodeId. The Data parameter in the response indicates the deployment package ID. You can use this ID to call GetDeploymentPackage to query the deployment status and the deployment results for the file.</p>
+     * 
      * @param request the request parameters of DeployFile  DeployFileRequest
      * @return DeployFileResponse
      */
@@ -3769,6 +3793,9 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Locates the target business flow by using BusinessId. The returned Data includes the flow name, description, owner, and business flow type, which can be used to confirm the target to be updated or deleted.</p>
+     * 
      * @param request the request parameters of GetBusiness  GetBusinessRequest
      * @return GetBusinessResponse
      */
@@ -4498,6 +4525,9 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Retrieves the details of a file in the target workspace by using FileId or NodeId. The response returns file properties and, depending on the file type, may also return file content, scheduling configurations, or resource download links.</p>
+     * 
      * @param request the request parameters of GetFile  GetFileRequest
      * @return GetFileResponse
      */
@@ -4516,6 +4546,9 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Locates a submitted file version by using FileId and FileVersion. The response includes the file content of the version, the submitter, the submission time, and whether it is the current production version.</p>
+     * 
      * @param request the request parameters of GetFileVersion  GetFileVersionRequest
      * @return GetFileVersionResponse
      */
@@ -4534,6 +4567,9 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <p>使用 FolderId 或 FolderPath 定位目录。响应返回目录 ID 和目录路径，可用于确认重命名或删除操作的目标。</p>
+     * 
      * @param request the request parameters of GetFolder  GetFolderRequest
      * @return GetFolderResponse
      */
@@ -4624,6 +4660,9 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Locates the event by using ProjectId and the MessageId received by the extension point. The content of EventDetail varies depending on the event type, such as submitted files, deleted files, or commands to be executed.</p>
+     * 
      * @param request the request parameters of GetIDEEventDetail  GetIDEEventDetailRequest
      * @return GetIDEEventDetailResponse
      */
@@ -6427,7 +6466,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>DataWorks Enterprise Edition or later is required.</p>
+     * <p>Requires DataWorks Enterprise Edition or higher.</p>
      * 
      * @param request the request parameters of ListDataAssetTags  ListDataAssetTagsRequest
      * @return ListDataAssetTagsResponse
@@ -6448,7 +6487,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>You must purchase DataWorks Enterprise Edition or higher to use this feature.</p>
+     * <p>You must purchase DataWorks Enterprise Edition or a later edition to use this feature.</p>
      * 
      * @param request the request parameters of ListDataAssets  ListDataAssetsRequest
      * @return ListDataAssetsResponse
@@ -6685,8 +6724,8 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <h2>请求说明</h2>
-     * <p>通过提供DataWorks工作空间ID、数据源ID以及资源组唯一标识等参数，可以查询到相关的数据集成同步表信息。支持通过过滤条件（如数据库名、schema名或表名）进一步筛选结果。默认情况下，每页显示10条记录。</p>
+     * <h2>Request description</h2>
+     * <p>You can query information about Data Integration synchronization tables by providing parameters such as the DataWorks workspace ID, data source ID, and unique identifier of the resource group. You can further filter the results by database name, schema name, or table name. By default, 10 records are displayed per page.</p>
      * 
      * @param request the request parameters of ListDataSourceTables  ListDataSourceTablesRequest
      * @return ListDataSourceTablesResponse
@@ -6793,6 +6832,9 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <p>可按业务流程、提交时间范围、提交人、文件类型或变更类型筛选。PagingInfo 返回匹配的文件版本，并标记该版本是否与当前生产版本相同。</p>
+     * 
      * @param request the request parameters of ListDeploymentPackageFiles  ListDeploymentPackageFilesRequest
      * @return ListDeploymentPackageFilesResponse
      */
@@ -6984,6 +7026,9 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Filters files by directory path, keyword, file type, or owner. To include the file content in the response, set NeedContent to true.</p>
+     * 
      * @param request the request parameters of ListFiles  ListFilesRequest
      * @return ListFilesResponse
      */
@@ -8914,7 +8959,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>DataWorks Basic Edition or higher is required.</p>
+     * <p>You must purchase DataWorks Basic Edition or higher to use this operation.</p>
      * 
      * @param request the request parameters of ResumeTaskInstances  ResumeTaskInstancesRequest
      * @return ResumeTaskInstancesResponse
@@ -8935,7 +8980,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Searches one or more knowledge bases that the caller is authorized to access and returns knowledge point summaries, relationship paths, and candidates for ambiguous matches.</p>
+     * <p>Retrieves knowledge points from one or more knowledge bases within the authorization scope of the current caller, and returns knowledge point summaries, relationship paths, and ambiguity candidates.</p>
      * 
      * @param request the request parameters of RetrieveKnowledgePoints  RetrieveKnowledgePointsRequest
      * @return RetrieveKnowledgePointsResponse
@@ -9442,6 +9487,9 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <p>通过 FileId 指定需要提交的文件，可附带提交说明。响应中的 Data 为发布包 ID，可用于查询本次提交的执行状态。</p>
+     * 
      * @param request the request parameters of SubmitFile  SubmitFileRequest
      * @return SubmitFileResponse
      */
@@ -9482,7 +9530,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>DataWorks Enterprise Edition or later is required.</p>
+     * <p>Requires DataWorks Enterprise Edition or higher.</p>
      * 
      * @param request the request parameters of TagDataAssets  TagDataAssetsRequest
      * @return TagDataAssetsResponse
@@ -9632,6 +9680,9 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <p>使用 BusinessId 定位流程，按需传入新的业务流程名称、描述或负责人。可先调用 GetBusiness 查询当前配置。</p>
+     * 
      * @param request the request parameters of UpdateBusiness  UpdateBusinessRequest
      * @return UpdateBusinessResponse
      */
@@ -10086,6 +10137,9 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <p>使用 FileId 定位已有文件。请求可包含新的文件内容、说明或负责人，也可调整调度周期、上下游依赖和运行参数。</p>
+     * 
      * @param request the request parameters of UpdateFile  UpdateFileRequest
      * @return UpdateFileResponse
      */
@@ -10104,6 +10158,9 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <p>通过 FolderId 定位目标目录，使用 FolderName 指定新的目录名称。如果手头只有目录路径，可先调用 GetFolder 查询目录 ID。</p>
+     * 
      * @param request the request parameters of UpdateFolder  UpdateFolderRequest
      * @return UpdateFolderResponse
      */
@@ -10158,6 +10215,9 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Identifies the callback by using the MessageId of the event and the ExtensionCode of the extension, and passes in CheckResult. To provide the cause of a check failure or additional information, specify CheckResultTip.</p>
+     * 
      * @param request the request parameters of UpdateIDEEventResult  UpdateIDEEventResultRequest
      * @return UpdateIDEEventResultResponse
      */
@@ -10683,6 +10743,9 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <p>通过 FileId 定位已有函数文件，并提供 FunctionType、ClassName 和 Resources。可同时更新参数说明、返回值说明和调用示例。</p>
+     * 
      * @param request the request parameters of UpdateUdfFile  UpdateUdfFileRequest
      * @return UpdateUdfFileResponse
      */

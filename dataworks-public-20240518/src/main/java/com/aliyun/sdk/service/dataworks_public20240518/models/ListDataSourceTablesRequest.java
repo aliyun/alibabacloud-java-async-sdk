@@ -183,6 +183,7 @@ public class ListDataSourceTablesRequest extends Request {
         }
 
         /**
+         * <p>The ID of the data source.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -195,7 +196,10 @@ public class ListDataSourceTablesRequest extends Request {
         }
 
         /**
-         * Database.
+         * <p>The database name. Fuzzy match is supported for some data source types.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>test_db_1</p>
          */
         public Builder database(String database) {
             this.putBodyParameter("Database", database);
@@ -204,7 +208,10 @@ public class ListDataSourceTablesRequest extends Request {
         }
 
         /**
-         * PageNumber.
+         * <p>The page number. Minimum value: 1. Default value: 1.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
          */
         public Builder pageNumber(Long pageNumber) {
             this.putBodyParameter("PageNumber", pageNumber);
@@ -213,7 +220,10 @@ public class ListDataSourceTablesRequest extends Request {
         }
 
         /**
-         * PageSize.
+         * <p>The number of entries to return per page. Default value: 10. Maximum value: 100.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>10</p>
          */
         public Builder pageSize(Long pageSize) {
             this.putBodyParameter("PageSize", pageSize);
@@ -222,6 +232,7 @@ public class ListDataSourceTablesRequest extends Request {
         }
 
         /**
+         * <p>The ID of the DataWorks workspace. You can click the wrench icon in the upper-right corner of the page to go to the workspace management page and view the ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -234,6 +245,7 @@ public class ListDataSourceTablesRequest extends Request {
         }
 
         /**
+         * <p>The unique identifier of the resource group.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -246,7 +258,10 @@ public class ListDataSourceTablesRequest extends Request {
         }
 
         /**
-         * Schema.
+         * <p>The schema name. Fuzzy match is supported for some data source types.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>test_schema_1</p>
          */
         public Builder schema(String schema) {
             this.putBodyParameter("Schema", schema);
@@ -255,7 +270,10 @@ public class ListDataSourceTablesRequest extends Request {
         }
 
         /**
-         * Table.
+         * <p>The table name. Fuzzy match is supported.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>test_table_1</p>
          */
         public Builder table(String table) {
             this.putBodyParameter("Table", table);

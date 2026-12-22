@@ -34,6 +34,10 @@ public class CreateAgentRequest extends Request {
     private String displayName;
 
     @com.aliyun.core.annotation.Body
+    @com.aliyun.core.annotation.NameInMap("EnvVars")
+    private java.util.Map<String, String> envVars;
+
+    @com.aliyun.core.annotation.Body
     @com.aliyun.core.annotation.NameInMap("ExpertSuites")
     private java.util.List<ExpertSuites> expertSuites;
 
@@ -84,6 +88,7 @@ public class CreateAgentRequest extends Request {
         this.callableAgents = builder.callableAgents;
         this.description = builder.description;
         this.displayName = builder.displayName;
+        this.envVars = builder.envVars;
         this.expertSuites = builder.expertSuites;
         this.initialConfigOptions = builder.initialConfigOptions;
         this.metadata = builder.metadata;
@@ -136,6 +141,13 @@ public class CreateAgentRequest extends Request {
      */
     public String getDisplayName() {
         return this.displayName;
+    }
+
+    /**
+     * @return envVars
+     */
+    public java.util.Map<String, String> getEnvVars() {
+        return this.envVars;
     }
 
     /**
@@ -220,6 +232,7 @@ public class CreateAgentRequest extends Request {
         private java.util.List<CallableAgents> callableAgents; 
         private String description; 
         private String displayName; 
+        private java.util.Map<String, String> envVars; 
         private java.util.List<ExpertSuites> expertSuites; 
         private InitialConfigOptions initialConfigOptions; 
         private java.util.Map<String, ?> metadata; 
@@ -242,6 +255,7 @@ public class CreateAgentRequest extends Request {
             this.callableAgents = request.callableAgents;
             this.description = request.description;
             this.displayName = request.displayName;
+            this.envVars = request.envVars;
             this.expertSuites = request.expertSuites;
             this.initialConfigOptions = request.initialConfigOptions;
             this.metadata = request.metadata;
@@ -265,7 +279,7 @@ public class CreateAgentRequest extends Request {
         }
 
         /**
-         * <p>The list of sub-agents that this agent can call.</p>
+         * <p>The list of child agents that can be called by this agent.</p>
          */
         public Builder callableAgents(java.util.List<CallableAgents> callableAgents) {
             String callableAgentsShrink = shrink(callableAgents, "CallableAgents", "json");
@@ -295,6 +309,19 @@ public class CreateAgentRequest extends Request {
         public Builder displayName(String displayName) {
             this.putBodyParameter("DisplayName", displayName);
             this.displayName = displayName;
+            return this;
+        }
+
+        /**
+         * <p>The optional workspace environment variables. They take effect on newly created managed sessions after being published. Both keys and values are strings. Variables are stored in plaintext. Do not store secrets or other sensitive information.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;reportMode&quot;:&quot;compact&quot;}</p>
+         */
+        public Builder envVars(java.util.Map<String, String> envVars) {
+            String envVarsShrink = shrink(envVars, "EnvVars", "json");
+            this.putBodyParameter("EnvVars", envVarsShrink);
+            this.envVars = envVars;
             return this;
         }
 
@@ -1018,7 +1045,7 @@ public class CreateAgentRequest extends Request {
             }
 
             /**
-             * <p>The MCP service name. Required when Kind is MCP_TOOLSET. Must be a service that the current user has permission to reference and that has an available published version.</p>
+             * <p>The MCP service name. Required when Kind is MCP_TOOLSET. Must be a service that the current user has permission to invoke and that has an active published version.</p>
              * 
              * <strong>example:</strong>
              * <p>mcp-a</p>

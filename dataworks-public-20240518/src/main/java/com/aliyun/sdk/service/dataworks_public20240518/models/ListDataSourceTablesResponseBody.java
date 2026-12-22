@@ -67,7 +67,7 @@ public class ListDataSourceTablesResponseBody extends TeaModel {
         } 
 
         /**
-         * PagingInfo.
+         * <p>The pagination information.</p>
          */
         public Builder pagingInfo(PagingInfo pagingInfo) {
             this.pagingInfo = pagingInfo;
@@ -75,7 +75,10 @@ public class ListDataSourceTablesResponseBody extends TeaModel {
         }
 
         /**
-         * RequestId.
+         * <p>The request ID. You can use the ID to locate logs and troubleshoot issues.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>0000-ABCD-EFG****</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -154,7 +157,10 @@ public class ListDataSourceTablesResponseBody extends TeaModel {
             } 
 
             /**
-             * Database.
+             * <p>The database name.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>test_database_1</p>
              */
             public Builder database(String database) {
                 this.database = database;
@@ -162,7 +168,10 @@ public class ListDataSourceTablesResponseBody extends TeaModel {
             }
 
             /**
-             * Schema.
+             * <p>The schema name.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>test_schema_1</p>
              */
             public Builder schema(String schema) {
                 this.schema = schema;
@@ -170,7 +179,10 @@ public class ListDataSourceTablesResponseBody extends TeaModel {
             }
 
             /**
-             * Table.
+             * <p>The table name.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>test_table_1</p>
              */
             public Builder table(String table) {
                 this.table = table;
@@ -263,7 +275,7 @@ public class ListDataSourceTablesResponseBody extends TeaModel {
             } 
 
             /**
-             * DataSourceTables.
+             * <p>The list of tables in the data source.</p>
              */
             public Builder dataSourceTables(java.util.List<DataSourceTables> dataSourceTables) {
                 this.dataSourceTables = dataSourceTables;
@@ -271,7 +283,10 @@ public class ListDataSourceTablesResponseBody extends TeaModel {
             }
 
             /**
-             * PageNumber.
+             * <p>The page number.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1</p>
              */
             public Builder pageNumber(Long pageNumber) {
                 this.pageNumber = pageNumber;
@@ -279,7 +294,10 @@ public class ListDataSourceTablesResponseBody extends TeaModel {
             }
 
             /**
-             * PageSize.
+             * <p>The number of entries returned per page.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>10</p>
              */
             public Builder pageSize(Long pageSize) {
                 this.pageSize = pageSize;
@@ -287,7 +305,10 @@ public class ListDataSourceTablesResponseBody extends TeaModel {
             }
 
             /**
-             * TotalCount.
+             * <p>The total number of entries. Some data source types do not return the total number of entries.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1</p>
              */
             public Builder totalCount(Long totalCount) {
                 this.totalCount = totalCount;

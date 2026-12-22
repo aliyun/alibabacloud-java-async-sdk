@@ -67,7 +67,7 @@ public class BatchGetDataSourceTablesResponseBody extends TeaModel {
         } 
 
         /**
-         * DataSourceTables.
+         * <p>The list of tables in the data source.</p>
          */
         public Builder dataSourceTables(java.util.List<DataSourceTables> dataSourceTables) {
             this.dataSourceTables = dataSourceTables;
@@ -75,7 +75,10 @@ public class BatchGetDataSourceTablesResponseBody extends TeaModel {
         }
 
         /**
-         * RequestId.
+         * <p>The ID of the request. You can use the ID to locate logs and troubleshoot issues.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>E6F0DBDD-5AD****</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -193,7 +196,10 @@ public class BatchGetDataSourceTablesResponseBody extends TeaModel {
             } 
 
             /**
-             * Comment.
+             * <p>The comment of the column.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>unique id</p>
              */
             public Builder comment(String comment) {
                 this.comment = comment;
@@ -201,7 +207,10 @@ public class BatchGetDataSourceTablesResponseBody extends TeaModel {
             }
 
             /**
-             * DataType.
+             * <p>The data type of the column.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>bigint</p>
              */
             public Builder dataType(String dataType) {
                 this.dataType = dataType;
@@ -209,7 +218,10 @@ public class BatchGetDataSourceTablesResponseBody extends TeaModel {
             }
 
             /**
-             * Name.
+             * <p>The name of the column.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>id</p>
              */
             public Builder name(String name) {
                 this.name = name;
@@ -217,7 +229,10 @@ public class BatchGetDataSourceTablesResponseBody extends TeaModel {
             }
 
             /**
-             * Nullable.
+             * <p>Indicates whether the column is nullable.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>false</p>
              */
             public Builder nullable(Boolean nullable) {
                 this.nullable = nullable;
@@ -225,7 +240,14 @@ public class BatchGetDataSourceTablesResponseBody extends TeaModel {
             }
 
             /**
-             * PartitionKey.
+             * <p>Indicates whether the column is a partition key column. Valid values:</p>
+             * <ul>
+             * <li>true: Yes.</li>
+             * <li>false: No.</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>false</p>
              */
             public Builder partitionKey(Boolean partitionKey) {
                 this.partitionKey = partitionKey;
@@ -233,7 +255,14 @@ public class BatchGetDataSourceTablesResponseBody extends TeaModel {
             }
 
             /**
-             * PrimaryKey.
+             * <p>Indicates whether the column is a primary key column. Valid values:</p>
+             * <ul>
+             * <li>true: Yes.</li>
+             * <li>false: No.</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>true</p>
              */
             public Builder primaryKey(Boolean primaryKey) {
                 this.primaryKey = primaryKey;
@@ -300,7 +329,10 @@ public class BatchGetDataSourceTablesResponseBody extends TeaModel {
             } 
 
             /**
-             * Key.
+             * <p>The name of the property.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>key1</p>
              */
             public Builder key(String key) {
                 this.key = key;
@@ -308,7 +340,10 @@ public class BatchGetDataSourceTablesResponseBody extends TeaModel {
             }
 
             /**
-             * Value.
+             * <p>The value of the property.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>value1</p>
              */
             public Builder value(String value) {
                 this.value = value;
@@ -440,7 +475,7 @@ public class BatchGetDataSourceTablesResponseBody extends TeaModel {
             } 
 
             /**
-             * Columns.
+             * <p>The column information.</p>
              */
             public Builder columns(java.util.List<Columns> columns) {
                 this.columns = columns;
@@ -448,7 +483,10 @@ public class BatchGetDataSourceTablesResponseBody extends TeaModel {
             }
 
             /**
-             * Comment.
+             * <p>The comment of the table.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>table for testing</p>
              */
             public Builder comment(String comment) {
                 this.comment = comment;
@@ -456,7 +494,10 @@ public class BatchGetDataSourceTablesResponseBody extends TeaModel {
             }
 
             /**
-             * Database.
+             * <p>The name of the database.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>test_db_1</p>
              */
             public Builder database(String database) {
                 this.database = database;
@@ -464,7 +505,14 @@ public class BatchGetDataSourceTablesResponseBody extends TeaModel {
             }
 
             /**
-             * Exist.
+             * <p>Indicates whether the table exists. Valid values:</p>
+             * <ul>
+             * <li>true: The table exists.</li>
+             * <li>false: The table does not exist.</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>true</p>
              */
             public Builder exist(String exist) {
                 this.exist = exist;
@@ -472,7 +520,7 @@ public class BatchGetDataSourceTablesResponseBody extends TeaModel {
             }
 
             /**
-             * Properties.
+             * <p>The properties of the table.</p>
              */
             public Builder properties(java.util.List<Properties> properties) {
                 this.properties = properties;
@@ -480,7 +528,10 @@ public class BatchGetDataSourceTablesResponseBody extends TeaModel {
             }
 
             /**
-             * Schema.
+             * <p>The name of the schema.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>test_schema_1</p>
              */
             public Builder schema(String schema) {
                 this.schema = schema;
@@ -488,7 +539,10 @@ public class BatchGetDataSourceTablesResponseBody extends TeaModel {
             }
 
             /**
-             * Table.
+             * <p>The name of the table.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>test_table_1</p>
              */
             public Builder table(String table) {
                 this.table = table;

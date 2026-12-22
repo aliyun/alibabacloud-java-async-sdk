@@ -155,7 +155,7 @@ public class ListAlertRulesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The incompletion time, in the hh:mm format. The value of hh ranges from 0 to 47, and the value of mm ranges from 0 to 59.</p>
+             * <p>The time for triggering an unfinished-cycle alert, in hh:mm format. Valid values for hh: 0 to 47. Valid values for mm: 0 to 59.</p>
              * 
              * <strong>example:</strong>
              * <p>01:00</p>
@@ -344,7 +344,7 @@ public class ListAlertRulesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The number of errored task instances. Valid values: 1 to 10000.</p>
+             * <p>The number of failed task instances. Valid values: 1 to 10000.</p>
              * 
              * <strong>example:</strong>
              * <p>10</p>
@@ -401,7 +401,7 @@ public class ListAlertRulesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The percentage of errored instances. Valid values: 1 to 100.</p>
+             * <p>The percentage of failed instances. Valid values: 1 to 100.</p>
              * 
              * <strong>example:</strong>
              * <p>10</p>
@@ -471,7 +471,7 @@ public class ListAlertRulesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The fluctuation percentage of transferred instances. Valid values: 1 to 100.</p>
+             * <p>The percentage of the task-to-instance transfer count fluctuation. Valid values: 1 to 100.</p>
              * 
              * <strong>example:</strong>
              * <p>10</p>
@@ -482,7 +482,7 @@ public class ListAlertRulesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The fluctuation type of transferred instances. Valid values:</p>
+             * <p>The type of the task-to-instance transfer count fluctuation. Valid values:</p>
              * <ul>
              * <li>abs: absolute value</li>
              * <li>increase: increase</li>
@@ -601,7 +601,7 @@ public class ListAlertRulesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The incompletion time, in the hh:mm format. The value of hh ranges from 0 to 47, and the value of mm ranges from 0 to 59.</p>
+             * <p>The time for triggering an unfinished-instance alert, in hh:mm format. Valid values for hh: 0 to 47. Valid values for mm: 0 to 59.</p>
              * 
              * <strong>example:</strong>
              * <p>12:00</p>
@@ -736,7 +736,7 @@ public class ListAlertRulesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The alert configuration for uncompleted cycles.</p>
+             * <p>The alert configuration for unfinished cycles.</p>
              */
             public Builder cycleUnfinished(CycleUnfinished cycleUnfinished) {
                 this.cycleUnfinished = cycleUnfinished;
@@ -752,7 +752,7 @@ public class ListAlertRulesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The alert configuration for the number of errored task instances.</p>
+             * <p>The alert configuration for the number of failed task instances.</p>
              */
             public Builder instanceErrorCount(InstanceErrorCount instanceErrorCount) {
                 this.instanceErrorCount = instanceErrorCount;
@@ -760,7 +760,7 @@ public class ListAlertRulesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The alert configuration for the percentage of errored task instances.</p>
+             * <p>The alert configuration for the percentage of failed task instances.</p>
              */
             public Builder instanceErrorPercentage(InstanceErrorPercentage instanceErrorPercentage) {
                 this.instanceErrorPercentage = instanceErrorPercentage;
@@ -768,7 +768,7 @@ public class ListAlertRulesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The alert configuration for the fluctuation in the number of transferred instances.</p>
+             * <p>The task-to-instance transfer count fluctuation alert configuration.</p>
              */
             public Builder instanceTransferFluctuate(InstanceTransferFluctuate instanceTransferFluctuate) {
                 this.instanceTransferFluctuate = instanceTransferFluctuate;
@@ -784,7 +784,7 @@ public class ListAlertRulesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The uncompleted alert configuration.</p>
+             * <p>The alert configuration for unfinished instances.</p>
              */
             public Builder unFinished(UnFinished unFinished) {
                 this.unFinished = unFinished;
@@ -987,17 +987,17 @@ public class ListAlertRulesResponseBody extends TeaModel {
             /**
              * <p>The alert trigger type. Valid values:</p>
              * <ul>
-             * <li>Finished: instance completion</li>
-             * <li>UnFinished: instance incompletion</li>
-             * <li>Error: instance error</li>
-             * <li>CycleUnfinished: uncompleted instance cycle</li>
+             * <li>Finished: instance completed</li>
+             * <li>UnFinished: instance not completed</li>
+             * <li>Error: instance failed</li>
+             * <li>CycleUnfinished: instance cycle not completed</li>
              * <li>Timeout: instance timeout</li>
-             * <li>InstanceTransferComplete: completed task-to-instance transfer</li>
-             * <li>InstanceTransferFluctuate: instance quantity fluctuation</li>
-             * <li>ExhaustedError: error after automatic reruns</li>
-             * <li>InstanceKeyword: keyword in errored instance</li>
-             * <li>InstanceErrorCount: number of errored instances</li>
-             * <li>InstanceErrorPercentage: percentage of errored instances </li>
+             * <li>InstanceTransferComplete: task-to-instance transfer completed</li>
+             * <li>InstanceTransferFluctuate: instance count fluctuation</li>
+             * <li>ExhaustedError: error persists after automatic reruns</li>
+             * <li>InstanceKeyword: failed instance contains a keyword</li>
+             * <li>InstanceErrorCount: number of failed instances</li>
+             * <li>InstanceErrorPercentage: percentage of failed instances</li>
              * <li>ResourceGroupPercentage: resource group utilization rate</li>
              * <li>ResourceGroupWaitCount: number of instances waiting for resources in the resource group</li>
              * </ul>
@@ -1246,7 +1246,7 @@ public class ListAlertRulesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The list of alert rules that meet the query conditions. You can pass the Id of a list item to <a href="https://api.aliyun.com/document/dataworks-public/2024-05-18/GetAlertRule">GetAlertRule</a> to query details such as the notification configuration.</p>
+             * <p>The list of alert rules that meet the query conditions. You can pass the <code>Id</code> of a list item to the <a href="https://api.aliyun.com/document/dataworks-public/2024-05-18/GetAlertRule">GetAlertRule</a> operation to query details such as the notification configuration.</p>
              */
             public Builder alertRules(java.util.List<AlertRules> alertRules) {
                 this.alertRules = alertRules;

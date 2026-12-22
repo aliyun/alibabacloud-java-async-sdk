@@ -190,7 +190,7 @@ public class CreateBusinessRequest extends Request {
         }
 
         /**
-         * <p>The DataWorks workspace ID. You can find it on the workspace management page in the DataWorks console.</p>
+         * <p>The ID of the DataWorks workspace. You can logon to the <a href="https://workbench.data.aliyun.com/console">DataWorks console</a> and go to the storage management page to view the ID.</p>
          * 
          * <strong>example:</strong>
          * <p>10000</p>
@@ -214,7 +214,11 @@ public class CreateBusinessRequest extends Request {
         }
 
         /**
-         * <p>The functional module to which the workflow belongs. Valid values: <code>NORMAL</code> (Data Studio) and <code>MANUAL_BIZ</code> (manual workflow).</p>
+         * <p>The functional module to which the workflow belongs. Valid values:</p>
+         * <ul>
+         * <li>NORMAL: DataStudio.</li>
+         * <li>MANUAL_BIZ: Manual workflow.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>NORMAL</p>

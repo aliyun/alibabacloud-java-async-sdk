@@ -408,7 +408,7 @@ public class GetAgentResponseBody extends TeaModel {
             }
 
             /**
-             * <p>An optional suite summary field. Not returned by current new Data Agent applications. A missing value does not indicate version 0. This field cannot be used as the Version parameter for UpdateAgent and must be omitted during write-back. For the fixed version of an official artifact, read PackageVersion.</p>
+             * <p>An optional suite summary field. Not returned by current new DataAgent applications. A missing value does not indicate version 0. This field cannot be used as the Version parameter for UpdateAgent and must be omitted during write-back. For the fixed version of an official artifact, read PackageVersion.</p>
              * 
              * <strong>example:</strong>
              * <p>1.2.0</p>
@@ -1151,6 +1151,9 @@ public class GetAgentResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("DisplayName")
         private String displayName;
 
+        @com.aliyun.core.annotation.NameInMap("EnvVars")
+        private java.util.Map<String, String> envVars;
+
         @com.aliyun.core.annotation.NameInMap("ExpertSuites")
         private java.util.List<ExpertSuites> expertSuites;
 
@@ -1199,6 +1202,7 @@ public class GetAgentResponseBody extends TeaModel {
             this.creatorId = builder.creatorId;
             this.description = builder.description;
             this.displayName = builder.displayName;
+            this.envVars = builder.envVars;
             this.expertSuites = builder.expertSuites;
             this.gmtCreateTime = builder.gmtCreateTime;
             this.gmtModifiedTime = builder.gmtModifiedTime;
@@ -1256,6 +1260,13 @@ public class GetAgentResponseBody extends TeaModel {
          */
         public String getDisplayName() {
             return this.displayName;
+        }
+
+        /**
+         * @return envVars
+         */
+        public java.util.Map<String, String> getEnvVars() {
+            return this.envVars;
         }
 
         /**
@@ -1362,6 +1373,7 @@ public class GetAgentResponseBody extends TeaModel {
             private String creatorId; 
             private String description; 
             private String displayName; 
+            private java.util.Map<String, String> envVars; 
             private java.util.List<ExpertSuites> expertSuites; 
             private Long gmtCreateTime; 
             private Long gmtModifiedTime; 
@@ -1386,6 +1398,7 @@ public class GetAgentResponseBody extends TeaModel {
                 this.creatorId = model.creatorId;
                 this.description = model.description;
                 this.displayName = model.displayName;
+                this.envVars = model.envVars;
                 this.expertSuites = model.expertSuites;
                 this.gmtCreateTime = model.gmtCreateTime;
                 this.gmtModifiedTime = model.gmtModifiedTime;
@@ -1451,6 +1464,17 @@ public class GetAgentResponseBody extends TeaModel {
              */
             public Builder displayName(String displayName) {
                 this.displayName = displayName;
+                return this;
+            }
+
+            /**
+             * <p>The workspace environment variables configured for this version. This field may not be returned if no variables are configured. Both keys and values are strings. Variables are stored in plaintext. Do not store secrets or other sensitive information.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>{&quot;reportMode&quot;:&quot;compact&quot;}</p>
+             */
+            public Builder envVars(java.util.Map<String, String> envVars) {
+                this.envVars = envVars;
                 return this;
             }
 

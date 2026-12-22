@@ -127,6 +127,7 @@ public class BatchGetDataSourceTablesRequest extends Request {
         }
 
         /**
+         * <p>The ID of the data source.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -139,6 +140,7 @@ public class BatchGetDataSourceTablesRequest extends Request {
         }
 
         /**
+         * <p>The ID of the DataWorks workspace. You can click the wrench icon in the upper-right corner of the page to go to the workspace management page and view the ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -151,6 +153,7 @@ public class BatchGetDataSourceTablesRequest extends Request {
         }
 
         /**
+         * <p>The unique identifier of the resource group.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -163,7 +166,7 @@ public class BatchGetDataSourceTablesRequest extends Request {
         }
 
         /**
-         * Tables.
+         * <p>The table query conditions. Some data source types such as MySQL, Hologres, and MaxCompute support batch queries, with a maximum of 100 tables per batch. Some data source types support only single-table queries.</p>
          */
         public Builder tables(java.util.List<Tables> tables) {
             String tablesShrink = shrink(tables, "Tables", "json");
@@ -245,7 +248,10 @@ public class BatchGetDataSourceTablesRequest extends Request {
             } 
 
             /**
-             * Database.
+             * <p>The name of the database. Exact match.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>test_db_1</p>
              */
             public Builder database(String database) {
                 this.database = database;
@@ -253,7 +259,10 @@ public class BatchGetDataSourceTablesRequest extends Request {
             }
 
             /**
-             * Schema.
+             * <p>The name of the schema. Exact match.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>test_schema_1</p>
              */
             public Builder schema(String schema) {
                 this.schema = schema;
@@ -261,7 +270,10 @@ public class BatchGetDataSourceTablesRequest extends Request {
             }
 
             /**
-             * Table.
+             * <p>The name of the table. Exact match.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>test_table_1</p>
              */
             public Builder table(String table) {
                 this.table = table;

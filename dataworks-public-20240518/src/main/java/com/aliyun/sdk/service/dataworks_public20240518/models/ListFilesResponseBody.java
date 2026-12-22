@@ -581,7 +581,7 @@ public class ListFilesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Deprecated. Call <code>GetFile</code> to retrieve the file content.</p>
+             * <p><strong>[Deprecated]</strong> This parameter is deprecated. You can call the <a href="https://help.aliyun.com/document_detail/173954.html">GetFile</a> operation to query the file content.</p>
              * 
              * <strong>example:</strong>
              * <p>SHOW TABLES;</p>
