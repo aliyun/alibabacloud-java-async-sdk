@@ -342,7 +342,7 @@ public class CustomerQuotaRecordListResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The method used to submit the operation, such as API or ACPN.</p>
+             * <p>The method used to initiate the operation, such as API or ACPN.</p>
              * 
              * <strong>example:</strong>
              * <p>ACPN</p>
@@ -364,7 +364,12 @@ public class CustomerQuotaRecordListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The code of the change type. Valid values: all: All, quota_create: Create, quota_amount_adjust: Quota adjustment.</p>
+             * <p>The code of the change type. Valid values:</p>
+             * <ul>
+             * <li>all: All.</li>
+             * <li>quota_create: Quota creation.</li>
+             * <li>quota_amount_adjust: Quota amount adjustment.</li>
+             * </ul>
              * 
              * <strong>example:</strong>
              * <p>quota_amount_adjust</p>
@@ -386,7 +391,7 @@ public class CustomerQuotaRecordListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The UID of the operator.</p>
+             * <p>The ID of the operator.</p>
              * 
              * <strong>example:</strong>
              * <p>5113766248601929</p>
@@ -408,7 +413,7 @@ public class CustomerQuotaRecordListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The changed amount.</p>
+             * <p>The adjusted amount.</p>
              * 
              * <strong>example:</strong>
              * <p>-100.00</p>

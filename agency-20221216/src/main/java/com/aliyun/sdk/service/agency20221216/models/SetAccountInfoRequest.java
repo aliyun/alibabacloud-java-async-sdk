@@ -105,7 +105,7 @@ public class SetAccountInfoRequest extends Request {
          * <p>The nickname of the sub-account. For enterprise customers, this is the company name. For T2 partners, this is the partner name.</p>
          * 
          * <strong>example:</strong>
-         * <p>我的账号</p>
+         * <p>My account</p>
          */
         public Builder accountNickname(String accountNickname) {
             this.putQueryParameter("AccountNickname", accountNickname);
@@ -117,7 +117,7 @@ public class SetAccountInfoRequest extends Request {
          * <p>The customer business manager. Maximum length: 50 characters.</p>
          * 
          * <strong>example:</strong>
-         * <p>张三</p>
+         * <p>Zhang San</p>
          */
         public Builder customerBd(String customerBd) {
             this.putQueryParameter("CustomerBd", customerBd);
@@ -129,7 +129,7 @@ public class SetAccountInfoRequest extends Request {
          * <p>The description of the sub-account.</p>
          * 
          * <strong>example:</strong>
-         * <p>测试的账号</p>
+         * <p>Test account</p>
          */
         public Builder remark(String remark) {
             this.putQueryParameter("Remark", remark);

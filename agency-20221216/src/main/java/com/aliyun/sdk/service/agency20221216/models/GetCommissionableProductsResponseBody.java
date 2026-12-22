@@ -132,7 +132,7 @@ public class GetCommissionableProductsResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The status code of the response. A value of 200 indicates success.</p>
+         * <p>The status code of the returned result. A value of 200 indicates success.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -143,7 +143,7 @@ public class GetCommissionableProductsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The list of returned data.</p>
+         * <p>The returned data list.</p>
          */
         public Builder data(java.util.List<Data> data) {
             this.data = data;
@@ -184,7 +184,7 @@ public class GetCommissionableProductsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the API call is successful. Valid values: True and False. This parameter indicates only the success of the API call and does not indicate the success of subsequent business operations.</p>
+         * <p>Indicates whether the API call is successful. This does not indicate whether subsequent business operations are successful. Valid values: true and false.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -427,7 +427,7 @@ public class GetCommissionableProductsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Specifies whether the commodity is eligible for commission.</p>
+             * <p>Indicates whether the product is eligible for commission.</p>
              * 
              * <strong>example:</strong>
              * <p>Yes</p>
@@ -438,7 +438,7 @@ public class GetCommissionableProductsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Specifies whether the commodity is eligible for discounts.</p>
+             * <p>Indicates whether the product is eligible for a discount.</p>
              * 
              * <strong>example:</strong>
              * <p>Yes</p>
@@ -449,7 +449,7 @@ public class GetCommissionableProductsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Specifies whether the commodity is counted towards performance.</p>
+             * <p>Indicates whether the product counts towards performance.</p>
              * 
              * <strong>example:</strong>
              * <p>Yes</p>
@@ -471,7 +471,7 @@ public class GetCommissionableProductsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Specifies whether the commodity is a product line incentive commodity.</p>
+             * <p>Indicates whether the product is a product line incentive commodity.</p>
              * 
              * <strong>example:</strong>
              * <p>Yes</p>
@@ -504,7 +504,7 @@ public class GetCommissionableProductsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Specifies whether the product is a core product.</p>
+             * <p>Indicates whether the product is a core product.</p>
              * 
              * <strong>example:</strong>
              * <p>Yes</p>
@@ -515,7 +515,7 @@ public class GetCommissionableProductsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The display status of the product.</p>
+             * <p>The product display status.</p>
              * 
              * <strong>example:</strong>
              * <p>“ONLINE”</p>

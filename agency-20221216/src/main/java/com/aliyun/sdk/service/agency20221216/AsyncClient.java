@@ -189,6 +189,12 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<GetDailyBillResponse> getDailyBill(GetDailyBillRequest request);
 
     /**
+     * @param request the request parameters of GetIntlCommissionDetailFileList  GetIntlCommissionDetailFileListRequest
+     * @return GetIntlCommissionDetailFileListResponse
+     */
+    CompletableFuture<GetIntlCommissionDetailFileListResponse> getIntlCommissionDetailFileList(GetIntlCommissionDetailFileListRequest request);
+
+    /**
      * @param request the request parameters of GetInviteStatus  GetInviteStatusRequest
      * @return GetInviteStatusResponse
      */
@@ -341,32 +347,32 @@ public interface AsyncClient extends SdkAutoCloseable {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>Ensure that the caller is an Alibaba Cloud international master reseller partner.</li>
-     * <li>A user can subscribe to one type of bill file at a time.</li>
-     * <li>After subscription, bill files generated on the previous day are pushed daily starting from the next day. On the 5th of each month, full bill files for the previous billing cycle are pushed.</li>
-     * <li>Bill files generated on a daily basis may be delayed. Delayed bill files are pushed the day after they are generated and may include bills that were delayed from earlier days. Pull the full files for the previous month at the beginning of each month.</li>
-     * <li>Grant the <a href="https://ram.console.aliyun.com/?spm=api-workbench.API%20Document.0.0.68c71e0fhmTSJp#/role/authorize?request=%7B%22Requests%22:%20%7B%22request1%22:%20%7B%22RoleName%22:%20%22AliyunConsumeDump2OSSRole%22,%20%22TemplateId%22:%20%22Dump2OSSRole%22%7D%7D,%20%22ReturnUrl%22:%20%22https:%2F%2Fusercenter2.aliyun.com%22,%20%22Service%22:%20%22Consume%22%7D">AliyunConsumeDump2OSSRole</a> permission to the subscribing user.</li>
-     * <li>File names.</li>
+     * <li>Ensure that the caller is an international Alibaba Cloud master distributor partner.</li>
+     * <li>A user can subscribe to only one type of bill file at a time.</li>
+     * <li>After the subscription, the bill files generated on the previous day are pushed daily starting from the next day. The full bill files for the entire billing cycle of the previous month are pushed on the 5th day of each month.</li>
+     * <li>Bill files generated on a daily basis may be delayed. Delayed bills are pushed on the day after they are generated, and may also include bills that were delayed and generated on the previous day. Pull the full files for the previous month at the beginning of each month.</li>
+     * <li>Grant the <a href="https://ram.console.aliyun.com/?spm=api-workbench.API%20Document.0.0.68c71e0fhmTSJp#/role/authorize?request=%7B%22Requests%22:%20%7B%22request1%22:%20%7B%22RoleName%22:%20%22AliyunConsumeDump2OSSRole%22,%20%22TemplateId%22:%20%22Dump2OSSRole%22%7D%7D,%20%22ReturnUrl%22:%20%22https:%2F%2Fusercenter2.aliyun.com%22,%20%22Service%22:%20%22Consume%22%7D">AliyunConsumeDump2OSSRole</a> permission to the user.</li>
+     * <li>File names</li>
      * </ul>
-     * <pre><code class="language-.">BillingItemDetailForBillingPeriod   (Billing item detail)
+     * <pre><code>EndUserInstanceMonthly (Customer instance monthly bill)
      *   
-     * Daily push file name format: UID_PartnerBillingItemDetail_YYYYMMDD_SquenceNo_fileNo. Example: 169**_BillingItemDetail_20190310_0001_01.
+     * Format of the daily pushed file name: UID_EndUserInstanceMonthly_YYYYMMDD_SquenceNo_fileNo. Example: 169**_EndUserInstanceMonthly_20190310_0001_01.
      *   
-     * Full file name format at the beginning of the next month: UID_PartnerBillingItemDetail_YYYYMM_SquenceNo_fileNo. Example: 169**_BillingItemDetail_201903_0001_01.
-     * InstanceDetailForBillingPeriod  (Instance bill detail)
+     * Format of the complete file name at the beginning of the next month: UID_EndUserInstanceMonthly_YYYYMM_SquenceNo_fileNo. Example: 169**_EndUserInstanceMonthly_201903_0001_01.
+     * PartnerInstanceMonthly (Partner instance monthly bill)
      *  
-     *  Daily push file name format: UID_PartnerInstanceDetail_YYYYMMDD_SquenceNo_fileNo. Example: 169**_InstanceDetail_20190310_0001_01.
+     * Format of the daily pushed file name: UID_PartnerInstanceMonthly_YYYYMMDD_SquenceNo_fileNo. Example: 169**_PartnerInstanceMonthly_20190310_0001_01.
      *   
-     * Full file name format at the beginning of the next month: UID_PartnerInstanceDetail_YYYYMM_SquenceNo_fileNo. Example: 169**_InstanceDetail_201903_1999-0001_01.
-     * BillingItemDetailMonthly   (Billing item monthly bill)
+     * Format of the complete file name at the beginning of the next month: UID_PartnerInstanceMonthly_YYYYMM_SquenceNo_fileNo. Example: 169**_PartnerInstanceMonthly_201903_1999-0001_01.
+     * EndUserInstanceDaily (Customer instance daily bill)
      *   
-     * Daily push file name format: UID_PartnerBillingItemDetailMonthly_YYYYMM_SquenceNo_fileNo. Example: 169**_BillingItemDetailMonthly_201903_0001_01. This file is updated daily with full data from the beginning of the month to the current day, until the 5th of the next month.
-     * InstanceDetailMonthly  (Instance monthly bill)
+     * Format of the daily pushed file name: UID_EndUserInstanceDaily_YYYYMM_SquenceNo_fileNo. Example: 169**_EndUserInstanceDaily_201903_0001_01. This file is updated daily with the full data from the beginning of the month to the current day until the 5th day of the next month.
+     * PartnerInstanceDaily (Partner instance daily bill)
      *   
-     * Daily push file name format: UID_PartnerInstanceDetailMonthly_YYYYMM_SquenceNo_fileNo. Example: 169**_InstanceDetailMonthly_201903_0001_01. This file is updated daily with full data from the beginning of the month to the current day, until the 5th of the next month.
-     * fileNo exists only when the number of bill rows reaches the split threshold and the file is split.
+     * Format of the daily pushed file name: UID_PartnerInstanceDaily_YYYYMM_SquenceNo_fileNo. Example: 169**_PartnerInstanceDaily_201903_0001_01. This file is updated daily with the full data from the beginning of the month to the current day until the 5th day of the next month.
+     * The fileNo parameter exists only when the number of bill rows reaches the splitting threshold and the file is split.
      * </code></pre>
-     * <p><strong>This content is published only on the Chinese site.</strong>.</p>
+     * <p><strong>This content is published only on the international site.</strong></p>
      * 
      * @param request the request parameters of SubscriptionBill  SubscriptionBillRequest
      * @return SubscriptionBillResponse

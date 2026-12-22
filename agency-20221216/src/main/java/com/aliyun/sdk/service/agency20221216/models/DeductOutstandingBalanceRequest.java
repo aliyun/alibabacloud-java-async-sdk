@@ -88,7 +88,7 @@ public class DeductOutstandingBalanceRequest extends Request {
         }
 
         /**
-         * <p>The UID of the reseller\&quot;s customer account.</p>
+         * <p>The UID of the reseller&quot;s customer account.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

@@ -116,7 +116,7 @@ public class ResendEmailResponseBody extends TeaModel {
          * <p>The result message.</p>
          * 
          * <strong>example:</strong>
-         * <p>成功</p>
+         * <p>Success</p>
          */
         public Builder message(String message) {
             this.message = message;

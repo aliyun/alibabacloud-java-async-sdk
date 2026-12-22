@@ -143,7 +143,7 @@ public class GetUnassociatedCustomerResponseBody extends TeaModel {
          * <p>The message information.</p>
          * 
          * <strong>example:</strong>
-         * <p>成功</p>
+         * <p>Success</p>
          */
         public Builder message(String message) {
             this.message = message;

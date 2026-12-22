@@ -235,7 +235,7 @@ public class InviteSubAccountRequest extends Request {
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
-             * <p>XXX技术有限公司</p>
+             * <p>XXX Technology Co., Ltd.</p>
              */
             public Builder accountNickname(String accountNickname) {
                 this.accountNickname = accountNickname;
@@ -258,7 +258,7 @@ public class InviteSubAccountRequest extends Request {
              * <p>The account manager of the customer. Maximum length: 50 characters.</p>
              * 
              * <strong>example:</strong>
-             * <p>张三</p>
+             * <p>Zhang San</p>
              */
             public Builder customerBd(String customerBd) {
                 this.customerBd = customerBd;
@@ -309,7 +309,7 @@ public class InviteSubAccountRequest extends Request {
              * <p>The description of the distribution customer.</p>
              * 
              * <strong>example:</strong>
-             * <p>发展xx为客户的邀请</p>
+             * <p>Invitation to develop xx as a customer</p>
              */
             public Builder remark(String remark) {
                 this.remark = remark;

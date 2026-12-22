@@ -117,7 +117,7 @@ public class IssueCouponForCustomerResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The error message.</p>
+         * <p>The message.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -150,7 +150,7 @@ public class IssueCouponForCustomerResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The returned data.</p>
+         * <p>The returned result.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -229,7 +229,7 @@ public class IssueCouponForCustomerResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The ID of the coupon template.</p>
+             * <p>The coupon template ID.</p>
              * 
              * <strong>example:</strong>
              * <p>5075915</p>
@@ -240,7 +240,7 @@ public class IssueCouponForCustomerResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The creation time. The time is in the YYYY-MM-DD HH:mm:ss format.</p>
+             * <p>The creation time. Format: YYYY-MM-DD HH:mm:ss.</p>
              * 
              * <strong>example:</strong>
              * <p>2024-03-05 18:24:07</p>

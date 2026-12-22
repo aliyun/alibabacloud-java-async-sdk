@@ -131,7 +131,7 @@ public class EditEndUserStatusResponseBody extends TeaModel {
          * <p>The prompt message.</p>
          * 
          * <strong>example:</strong>
-         * <p>成功</p>
+         * <p>Success</p>
          */
         public Builder message(String message) {
             this.message = message;

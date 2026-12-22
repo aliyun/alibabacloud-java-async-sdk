@@ -124,7 +124,7 @@ public class ProcessApprovalRequest extends Request {
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>同意</p>
+         * <p>Approved</p>
          */
         public Builder approvalComments(String approvalComments) {
             this.putQueryParameter("ApprovalComments", approvalComments);
