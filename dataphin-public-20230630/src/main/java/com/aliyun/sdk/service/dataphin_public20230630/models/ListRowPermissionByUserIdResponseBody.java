@@ -119,7 +119,7 @@ public class ListRowPermissionByUserIdResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The error code. OK indicates that the request is successful.</p>
+         * <p>The error code. A value of OK indicates that the request is successful.</p>
          * 
          * <strong>example:</strong>
          * <p>OK</p>
@@ -276,7 +276,7 @@ public class ListRowPermissionByUserIdResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The name of the mapped field.</p>
+             * <p>The name of the mapped column.</p>
              * 
              * <strong>example:</strong>
              * <p>business_id</p>
@@ -371,7 +371,7 @@ public class ListRowPermissionByUserIdResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The ID of the account bound to the rule.</p>
+             * <p>The ID of the bound account.</p>
              * 
              * <strong>example:</strong>
              * <p>30008888</p>
@@ -441,7 +441,7 @@ public class ListRowPermissionByUserIdResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The type of the account bound to the rule.</p>
+             * <p>The type of the bound account.</p>
              * 
              * <strong>example:</strong>
              * <p>PERSONAL</p>
@@ -738,7 +738,7 @@ public class ListRowPermissionByUserIdResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the mapped field.</p>
+             * <p>The name of the mapped column.</p>
              * 
              * <strong>example:</strong>
              * <p>Interception rule</p>
@@ -1014,7 +1014,7 @@ public class ListRowPermissionByUserIdResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The query results.</p>
+             * <p>The query result.</p>
              */
             public Builder data(java.util.List<Data> data) {
                 this.data = data;

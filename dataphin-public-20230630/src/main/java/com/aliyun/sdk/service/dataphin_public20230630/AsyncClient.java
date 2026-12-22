@@ -86,6 +86,15 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<AssignQualityRuleOfAllRuleScopeSchedulesResponse> assignQualityRuleOfAllRuleScopeSchedules(AssignQualityRuleOfAllRuleScopeSchedulesRequest request);
 
     /**
+     * <b>description</b> :
+     * <p>Creates one or more automatically calculated derived metric drafts at a time without autocommit. First, use ListStatPeriods to select an epoch, and then invoke GetDerivedIndexOptions for each AtomicIndexId and StatPeriodId. The system matches or generates an aggregate table based on the selected granularity, so you do not need to pass the aggregate table ID. Upon success, read Data.Items in the input order, extract the DerivedIndexId of each item to form an array, and pass it to SubmitDerivedIndex. If the invocation fails, use ListDerivedIndex to verify by name before deciding whether to retry.</p>
+     * 
+     * @param request the request parameters of BatchCreateDerivedIndexes  BatchCreateDerivedIndexesRequest
+     * @return BatchCreateDerivedIndexesResponse
+     */
+    CompletableFuture<BatchCreateDerivedIndexesResponse> batchCreateDerivedIndexes(BatchCreateDerivedIndexesRequest request);
+
+    /**
      * @param request the request parameters of BatchCreateKgEntity  BatchCreateKgEntityRequest
      * @return BatchCreateKgEntityResponse
      */
@@ -161,6 +170,15 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<CreateAdHocFileResponse> createAdHocFile(CreateAdHocFileRequest request);
 
     /**
+     * <b>description</b> :
+     * <p>创建原生原子指标草稿。为已上线业务实体的每种所需时效提供一条计算逻辑。来源是事件事实表时可省略时间字段，流程事实表需提供事件时间字段，维度表和快照事实表还要提供时间格式。创建后用 Data.AtomicIndexId 调用 UpdateAtomicIndex 或 SubmitAtomicIndex。</p>
+     * 
+     * @param request the request parameters of CreateAtomicIndex  CreateAtomicIndexRequest
+     * @return CreateAtomicIndexResponse
+     */
+    CompletableFuture<CreateAtomicIndexResponse> createAtomicIndex(CreateAtomicIndexRequest request);
+
+    /**
      * @param request the request parameters of CreateBasicProject  CreateBasicProjectRequest
      * @return CreateBasicProjectResponse
      */
@@ -179,6 +197,15 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<CreateBatchTemplateResponse> createBatchTemplate(CreateBatchTemplateRequest request);
 
     /**
+     * <b>description</b> :
+     * <p>Creates a basic business condition draft for an online business entity. Specify a filter expression for each source instead of a complete query statement. After creation, use Data.BizConditionId to call UpdateBizCondition or SubmitBizCondition. To combine existing business conditions, use CreateCompositeBizCondition.</p>
+     * 
+     * @param request the request parameters of CreateBizCondition  CreateBizConditionRequest
+     * @return CreateBizConditionResponse
+     */
+    CompletableFuture<CreateBizConditionResponse> createBizCondition(CreateBizConditionRequest request);
+
+    /**
      * @param request the request parameters of CreateBizEntity  CreateBizEntityRequest
      * @return CreateBizEntityResponse
      */
@@ -195,6 +222,15 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return CreateBizUnitResponse
      */
     CompletableFuture<CreateBizUnitResponse> createBizUnit(CreateBizUnitRequest request);
+
+    /**
+     * <b>description</b> :
+     * <p>Combines at least two submitted business conditions under the same business entity into a new condition by using AND or OR. All references must share exactly one set of common source tables and timeliness. After the operation succeeds, use Data.BizConditionId to call UpdateCompositeBizCondition or SubmitBizCondition.</p>
+     * 
+     * @param request the request parameters of CreateCompositeBizCondition  CreateCompositeBizConditionRequest
+     * @return CreateCompositeBizConditionResponse
+     */
+    CompletableFuture<CreateCompositeBizConditionResponse> createCompositeBizCondition(CreateCompositeBizConditionRequest request);
 
     /**
      * @param request the request parameters of CreateComputeCluster  CreateComputeClusterRequest
@@ -257,16 +293,43 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<CreateDatasetResponse> createDataset(CreateDatasetRequest request);
 
     /**
+     * <b>description</b> :
+     * <p>Writes a formula by using the English names of submitted atomic metrics in the current business unit to create a draft derived atomic metric. At least one available common computing timeliness must exist. After the operation succeeds, use Data.AtomicIndexId to call UpdateDerivedAtomicIndex or SubmitAtomicIndex. To create derived metrics by statistical period, dimension, and qualifier, use BatchCreateDerivedIndexes instead.</p>
+     * 
+     * @param request the request parameters of CreateDerivedAtomicIndex  CreateDerivedAtomicIndexRequest
+     * @return CreateDerivedAtomicIndexResponse
+     */
+    CompletableFuture<CreateDerivedAtomicIndexResponse> createDerivedAtomicIndex(CreateDerivedAtomicIndexRequest request);
+
+    /**
      * @param request the request parameters of CreateDevProdProject  CreateDevProdProjectRequest
      * @return CreateDevProdProjectResponse
      */
     CompletableFuture<CreateDevProdProjectResponse> createDevProdProject(CreateDevProdProjectRequest request);
 
     /**
+     * <b>description</b> :
+     * <p>Creates a common, enumeration, or virtual dimension draft for an online business object. You must specify the validity period for a common dimension, provide complete enumeration values for an enumeration dimension, and no source configuration is required for a virtual dimension. After saving, call GetDimTable with Data.ModelId and set QueryDraft to true. For a common dimension, use UpdateDimTable to complete fields and scheduling. For an enumeration dimension, use UpdateEnumDimTable. For a virtual dimension, you can only modify basic information. Call SubmitDimTable when the draft is ready.</p>
+     * 
+     * @param request the request parameters of CreateDimTable  CreateDimTableRequest
+     * @return CreateDimTableResponse
+     */
+    CompletableFuture<CreateDimTableResponse> createDimTable(CreateDimTableRequest request);
+
+    /**
      * @param request the request parameters of CreateDirectory  CreateDirectoryRequest
      * @return CreateDirectoryResponse
      */
     CompletableFuture<CreateDirectoryResponse> createDirectory(CreateDirectoryRequest request);
+
+    /**
+     * <b>description</b> :
+     * <p>Creates a draft of an event, snapshot, or process fact table by using an online business activity. Specify the full table name and time granularity. After the operation succeeds, call GetFactTable with the Data.ModelId value and set QueryDraft to true. Then, call UpdateFactTable to save the fields, sources, and scheduling configurations. After checking the dependencies, call SubmitFactTable.</p>
+     * 
+     * @param request the request parameters of CreateFactTable  CreateFactTableRequest
+     * @return CreateFactTableResponse
+     */
+    CompletableFuture<CreateFactTableResponse> createFactTable(CreateFactTableRequest request);
 
     /**
      * @param request the request parameters of CreateKgEntity  CreateKgEntityRequest
@@ -428,10 +491,28 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<DeleteAdHocFileResponse> deleteAdHocFile(DeleteAdHocFileRequest request);
 
     /**
+     * <b>description</b> :
+     * <p>Deletes the draft and submitted versions of a specified atomic metric. If a submitted version exists, it is also taken offline without the need to call the offline API first. Verify the target ID and downstream impacts before proceeding. This operation applies to native and derived atomic metrics. A successful call only indicates that the request is accepted. To query the result, pass Data.SubmissionId as is to GetModelAsyncResult, using the same tenant, operating user, and ProjectId. If the status is RUNNING, retry the query later instead of initiating the operation again.</p>
+     * 
+     * @param request the request parameters of DeleteAtomicIndex  DeleteAtomicIndexRequest
+     * @return DeleteAtomicIndexResponse
+     */
+    CompletableFuture<DeleteAtomicIndexResponse> deleteAtomicIndex(DeleteAtomicIndexRequest request);
+
+    /**
      * @param request the request parameters of DeleteBatchTask  DeleteBatchTaskRequest
      * @return DeleteBatchTaskResponse
      */
     CompletableFuture<DeleteBatchTaskResponse> deleteBatchTask(DeleteBatchTaskRequest request);
+
+    /**
+     * <b>description</b> :
+     * <p>Deletes the draft and submitted versions of a specified business filter. If a submitted version exists, it is also taken offline without the need to call the offline API first. Verify the target ID and downstream impacts before proceeding. This operation applies to basic and composite business filters. A successful call only indicates that the request is accepted. To query the result, pass Data.SubmissionId as is to GetModelAsyncResult, using the same tenant, operating user, and ProjectId. If the status is RUNNING, retry the query later instead of initiating the operation again.</p>
+     * 
+     * @param request the request parameters of DeleteBizCondition  DeleteBizConditionRequest
+     * @return DeleteBizConditionResponse
+     */
+    CompletableFuture<DeleteBizConditionResponse> deleteBizCondition(DeleteBizConditionRequest request);
 
     /**
      * @param request the request parameters of DeleteBizEntity  DeleteBizEntityRequest
@@ -494,10 +575,37 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<DeleteDatasetResponse> deleteDataset(DeleteDatasetRequest request);
 
     /**
+     * <b>description</b> :
+     * <p>Deletes the draft and submitted versions of the specified derived metrics. If a submitted version exists, it is also taken offline without the need to call the offline API first. Verify the target IDs and downstream impacts before proceeding. You can process multiple derived metrics in the same project at a time, but registered and attached metrics are not supported. Check the results of each item based on the ModelId in the returned details. A successful call only indicates that the request is accepted. To query the result, pass the original Data.SubmissionId to GetModelAsyncResult along with the same tenant, operating user, and ProjectId. If the status is RUNNING, query again later and do not initiate the operation repeatedly.</p>
+     * 
+     * @param request the request parameters of DeleteDerivedIndex  DeleteDerivedIndexRequest
+     * @return DeleteDerivedIndexResponse
+     */
+    CompletableFuture<DeleteDerivedIndexResponse> deleteDerivedIndex(DeleteDerivedIndexRequest request);
+
+    /**
+     * <b>description</b> :
+     * <p>Deletes the draft and submitted versions of a specified dimension table. If a submitted version exists, it is also taken offline without the need to call the offline API first. Verify the target ID and downstream impacts before proceeding. This operation applies to common, enumeration, and virtual dimensions. A successful call only indicates that the request is accepted. To query the result, pass Data.SubmissionId as is to GetModelAsyncResult, using the same tenant, operating user, and ProjectId. If the status is RUNNING, retry the query later instead of initiating the operation again.</p>
+     * 
+     * @param request the request parameters of DeleteDimTable  DeleteDimTableRequest
+     * @return DeleteDimTableResponse
+     */
+    CompletableFuture<DeleteDimTableResponse> deleteDimTable(DeleteDimTableRequest request);
+
+    /**
      * @param request the request parameters of DeleteDirectory  DeleteDirectoryRequest
      * @return DeleteDirectoryResponse
      */
     CompletableFuture<DeleteDirectoryResponse> deleteDirectory(DeleteDirectoryRequest request);
+
+    /**
+     * <b>description</b> :
+     * <p>Deletes the draft and submitted versions of a specified fact table. If a submitted version exists, it is also taken offline without the need to call the offline API first. Confirm the target ID and downstream impacts before proceeding. This operation applies to logical fact tables. A successful call only indicates that the request is accepted. To query the result, pass the Data.SubmissionId as is to GetModelAsyncResult, using the same tenant, operating user, and ProjectId. If the status is RUNNING, query again later instead of initiating the operation repeatedly.</p>
+     * 
+     * @param request the request parameters of DeleteFactTable  DeleteFactTableRequest
+     * @return DeleteFactTableResponse
+     */
+    CompletableFuture<DeleteFactTableResponse> deleteFactTable(DeleteFactTableRequest request);
 
     /**
      * @param request the request parameters of DeleteKgEntity  DeleteKgEntityRequest
@@ -624,6 +732,15 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return DeleteStandardWordRootResponse
      */
     CompletableFuture<DeleteStandardWordRootResponse> deleteStandardWordRoot(DeleteStandardWordRootRequest request);
+
+    /**
+     * <b>description</b> :
+     * <p>Deletes the draft and submitted versions of a specified aggregate table. If a submitted version exists, it is also taken offline without the need to call the offline API first. Verify the target ID and downstream impact before proceeding. Use ListSummaryTables or GetSummaryTable to confirm the ProjectId and ModelId. A successful call only indicates that the request is accepted. Pass the Data.SubmissionId as is to GetModelAsyncResult along with the same tenant, operating user, and ProjectId to query the result. If the status is RUNNING, query again later and do not repeat the operation.</p>
+     * 
+     * @param request the request parameters of DeleteSummaryTable  DeleteSummaryTableRequest
+     * @return DeleteSummaryTableResponse
+     */
+    CompletableFuture<DeleteSummaryTableResponse> deleteSummaryTable(DeleteSummaryTableRequest request);
 
     /**
      * @param request the request parameters of DeleteUdf  DeleteUdfRequest
@@ -959,6 +1076,15 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<GetDatasetResponse> getDataset(GetDatasetRequest request);
 
     /**
+     * <b>description</b> :
+     * <p>Before creating a derived metric, query the available sources, business conditions, and dimension paths based on a submitted atomic metric and a statistical period. A native atomic metric returns itself, while a derived atomic metric can return multiple deduplicated sources. Place the input parameters AtomicIndexId and StatPeriodId in each Items element of BatchCreateDerivedIndexes, and then configure the conditions and dimensions by using the AtomicIndexId of each source in Data.Parents. Re-query after changing the statistical period or atomic metric.</p>
+     * 
+     * @param request the request parameters of GetDerivedIndexOptions  GetDerivedIndexOptionsRequest
+     * @return GetDerivedIndexOptionsResponse
+     */
+    CompletableFuture<GetDerivedIndexOptionsResponse> getDerivedIndexOptions(GetDerivedIndexOptionsRequest request);
+
+    /**
      * @param request the request parameters of GetDevObjectDependency  GetDevObjectDependencyRequest
      * @return GetDevObjectDependencyResponse
      */
@@ -1044,6 +1170,15 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return GetLlmModelProvidersResponse
      */
     CompletableFuture<GetLlmModelProvidersResponse> getLlmModelProviders(GetLlmModelProvidersRequest request);
+
+    /**
+     * <b>description</b> :
+     * <p>Tracks modeling submissions, offline operations, or deletions. Use the tenant ID, operating user ID, and ProjectId from when the operation was initiated, and pass the returned Data.SubmissionId exactly as is. Check whether the request is successful before checking Data.Status. If the status is RUNNING, requery using the same credential later. If the status is WAITING_APPROVAL, wait for approval. If the status is INTERRUPTED, resolve the issues in the details first. For terminal states, check Data.Items item by item to avoid duplicate operations on successful objects. If the submission is successful and PublishRequired is true, you must also publish it separately.</p>
+     * 
+     * @param request the request parameters of GetModelAsyncResult  GetModelAsyncResultRequest
+     * @return GetModelAsyncResultResponse
+     */
+    CompletableFuture<GetModelAsyncResultResponse> getModelAsyncResult(GetModelAsyncResultRequest request);
 
     /**
      * @param request the request parameters of GetMyRoles  GetMyRolesRequest
@@ -1376,6 +1511,15 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<GetStreamTaskResponse> getStreamTask(GetStreamTaskRequest request);
 
     /**
+     * <b>description</b> :
+     * <p>Queries the current working version of an aggregate table in a specified environment, including the project, statistical granularity, primary key, partitions, and physical fields. Use the BizUnitId and ModelId returned by ListSummaryTables, and keep the same Env as the list query. You do not need to provide ProjectId or QueryDraft.</p>
+     * 
+     * @param request the request parameters of GetSummaryTable  GetSummaryTableRequest
+     * @return GetSummaryTableResponse
+     */
+    CompletableFuture<GetSummaryTableResponse> getSummaryTable(GetSummaryTableRequest request);
+
+    /**
      * @param request the request parameters of GetSupplementDagrun  GetSupplementDagrunRequest
      * @return GetSupplementDagrunResponse
      */
@@ -1537,7 +1681,7 @@ public interface AsyncClient extends SdkAutoCloseable {
     /**
      * <b>description</b> :
      * <h2>Request description</h2>
-     * <p>This API operation allows you to query the APIs authorized to an application by providing the tenant ID, the AppKey of the data service application, or a keyword in the application name. Paged queries are supported. The returned data includes the API ID, name, associated project, authorization validity period (for the development and production environments), permission type, and field lists for the production and development environments (including field or parameter name, parameter type, description, example value, and authorization status). Note that pagination parameters are required.</p>
+     * <p>This API allows you to query APIs authorized to an application by providing the tenant ID, AppKey, or keywords of the application name. Paged queries are supported. The returned data includes the API ID, name, associated project, authorization validity periods for the development and production environments, permission type, and field lists for the production and development environments (including field or parameter name, parameter type, description, example value, and authorization status). Note that paging parameters are required.</p>
      * 
      * @param request the request parameters of ListAuthorizedDataServiceApiDetails  ListAuthorizedDataServiceApiDetailsRequest
      * @return ListAuthorizedDataServiceApiDetailsResponse
@@ -1698,6 +1842,15 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return ListKgRelationResponse
      */
     CompletableFuture<ListKgRelationResponse> listKgRelation(ListKgRelationRequest request);
+
+    /**
+     * <b>description</b> :
+     * <p>Searches for dimension tables and fact tables that you have permissions to access within a project by page. To search by name, pass Query.Keyword, and then select GetDimTable or GetFactTable based on the returned TableType. Pass the original ProjectId, Env, and the ModelId of each row to the detail API. To read a recently saved draft, pass QueryDraft=true to the detail API. For aggregate tables, use ListSummaryTables.</p>
+     * 
+     * @param request the request parameters of ListLogicalTables  ListLogicalTablesRequest
+     * @return ListLogicalTablesResponse
+     */
+    CompletableFuture<ListLogicalTablesResponse> listLogicalTables(ListLogicalTablesRequest request);
 
     /**
      * @param request the request parameters of ListNodeDownStream  ListNodeDownStreamRequest
@@ -1865,6 +2018,15 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
+     * <p>Performs a paging query on the statistical periods of the current tenant and returns them in ascending order of statistical period ID. Use Query.Keyword to match the English or Chinese name. After selecting a period, pass StatPeriodId along with the submitted AtomicIndexId to GetDerivedIndexOptions, and use the same pair of IDs when creating a derived metric.</p>
+     * 
+     * @param request the request parameters of ListStatPeriods  ListStatPeriodsRequest
+     * @return ListStatPeriodsResponse
+     */
+    CompletableFuture<ListStatPeriodsResponse> listStatPeriods(ListStatPeriodsRequest request);
+
+    /**
+     * <b>description</b> :
      * <p>Retrieves the list of historical running instances for a real-time task in the production environment.</p>
      * 
      * @param request the request parameters of ListStreamInstanceRecords  ListStreamInstanceRecordsRequest
@@ -1913,6 +2075,15 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return ListSubmitRecordsResponse
      */
     CompletableFuture<ListSubmitRecordsResponse> listSubmitRecords(ListSubmitRecordsRequest request);
+
+    /**
+     * <b>description</b> :
+     * <p>Performs a paging query on aggregate tables that you have permissions to view by business unit and environment. You can narrow down the scope by using Query.Keyword or Query.PeriodTypes. To query details, pass the BizUnitId, ModelId, and original Env of the current row to GetSummaryTable. To take the table offline or delete it, use the ProjectId and ModelId of the row.</p>
+     * 
+     * @param request the request parameters of ListSummaryTables  ListSummaryTablesRequest
+     * @return ListSummaryTablesResponse
+     */
+    CompletableFuture<ListSummaryTablesResponse> listSummaryTables(ListSummaryTablesRequest request);
 
     /**
      * @param request the request parameters of ListTables  ListTablesRequest
@@ -1965,16 +2136,61 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<ListUsersResponse> listUsers(ListUsersRequest request);
 
     /**
+     * <b>description</b> :
+     * <p>Takes a submitted atomic metric offline. You cannot take an atomic metric offline if it only has a draft. This operation applies to native and derived atomic metrics. A successful call only indicates that the request is accepted. To query the result, pass the original Data.SubmissionId to GetModelAsyncResult along with the same tenant, operating user, and ProjectId. If the status is RUNNING, query again later. Do not initiate the operation repeatedly.</p>
+     * 
+     * @param request the request parameters of OfflineAtomicIndex  OfflineAtomicIndexRequest
+     * @return OfflineAtomicIndexResponse
+     */
+    CompletableFuture<OfflineAtomicIndexResponse> offlineAtomicIndex(OfflineAtomicIndexRequest request);
+
+    /**
      * @param request the request parameters of OfflineBatchTask  OfflineBatchTaskRequest
      * @return OfflineBatchTaskResponse
      */
     CompletableFuture<OfflineBatchTaskResponse> offlineBatchTask(OfflineBatchTaskRequest request);
 
     /**
+     * <b>description</b> :
+     * <p>Takes a submitted business condition offline. A business condition cannot be taken offline if it only has a draft. This operation applies to basic and composite business conditions. A successful call only indicates that the request is accepted. To query the result, pass the Data.SubmissionId value as is to GetModelAsyncResult, along with the same tenant, operating user, and ProjectId. If the status is RUNNING, query again later. Do not initiate the operation repeatedly.</p>
+     * 
+     * @param request the request parameters of OfflineBizCondition  OfflineBizConditionRequest
+     * @return OfflineBizConditionResponse
+     */
+    CompletableFuture<OfflineBizConditionResponse> offlineBizCondition(OfflineBizConditionRequest request);
+
+    /**
      * @param request the request parameters of OfflineBizEntity  OfflineBizEntityRequest
      * @return OfflineBizEntityResponse
      */
     CompletableFuture<OfflineBizEntityResponse> offlineBizEntity(OfflineBizEntityRequest request);
+
+    /**
+     * <b>description</b> :
+     * <p>Takes submitted derived metrics offline. Derived metrics that exist only as drafts cannot be taken offline. You can take multiple derived metrics in the same project offline at a time. Registered and mounted metrics are not supported. Check the results of each item based on the ModelId returned in the details. A successful call only indicates that the request is accepted. To query the result, pass Data.SubmissionId as is to GetModelAsyncResult along with the same tenant, operation user, and ProjectId. If the status is RUNNING, query again later. Do not initiate the operation repeatedly.</p>
+     * 
+     * @param request the request parameters of OfflineDerivedIndex  OfflineDerivedIndexRequest
+     * @return OfflineDerivedIndexResponse
+     */
+    CompletableFuture<OfflineDerivedIndexResponse> offlineDerivedIndex(OfflineDerivedIndexRequest request);
+
+    /**
+     * <b>description</b> :
+     * <p>Takes a submitted dimension table offline. A dimension table cannot be taken offline if it only has a draft. This operation applies to common, enumeration, and virtual dimensions. A successful call only indicates that the request is accepted. To query the result, pass the Data.SubmissionId value as is to the GetModelAsyncResult operation, using the same tenant, operating user, and ProjectId. If the status is RUNNING, query the result again later. Do not initiate the operation repeatedly.</p>
+     * 
+     * @param request the request parameters of OfflineDimTable  OfflineDimTableRequest
+     * @return OfflineDimTableResponse
+     */
+    CompletableFuture<OfflineDimTableResponse> offlineDimTable(OfflineDimTableRequest request);
+
+    /**
+     * <b>description</b> :
+     * <p>下线已提交的事实表。仅有草稿时不能下线。适用于事实逻辑表。调用成功只表示已受理。用同一租户、操作用户和 ProjectId，将 Data.SubmissionId 原样传给 GetModelAsyncResult 查询结果。RUNNING 时稍后重查，不要重复发起操作。</p>
+     * 
+     * @param request the request parameters of OfflineFactTable  OfflineFactTableRequest
+     * @return OfflineFactTableResponse
+     */
+    CompletableFuture<OfflineFactTableResponse> offlineFactTable(OfflineFactTableRequest request);
 
     /**
      * @param request the request parameters of OfflinePipeline  OfflinePipelineRequest
@@ -1995,6 +2211,15 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<OfflineStandardResponse> offlineStandard(OfflineStandardRequest request);
 
     /**
+     * <b>description</b> :
+     * <p>Takes a submitted aggregate table offline. An aggregate table cannot be taken offline if it only has a draft. Use ListSummaryTables or GetSummaryTable to confirm the ProjectId and ModelId first. A successful call only indicates that the request is accepted. Pass Data.SubmissionId as is to GetModelAsyncResult along with the same tenant, operating user, and ProjectId to query the result. If the status is RUNNING, query again later and do not repeat the operation.</p>
+     * 
+     * @param request the request parameters of OfflineSummaryTable  OfflineSummaryTableRequest
+     * @return OfflineSummaryTableResponse
+     */
+    CompletableFuture<OfflineSummaryTableResponse> offlineSummaryTable(OfflineSummaryTableRequest request);
+
+    /**
      * @param request the request parameters of OnlineBizEntity  OnlineBizEntityRequest
      * @return OnlineBizEntityResponse
      */
@@ -2011,6 +2236,15 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return ParseBatchTaskDependencyResponse
      */
     CompletableFuture<ParseBatchTaskDependencyResponse> parseBatchTaskDependency(ParseBatchTaskDependencyRequest request);
+
+    /**
+     * <b>description</b> :
+     * <p>Resolves the scheduling dependencies of the current working version of a common dimension table or fact table. Save the source and field mappings before passing ProjectId and ModelId. This operation is read-only. It does not save data or automatically attach a root node. Save Data.UpstreamNodes as Command.Schedule.UpstreamNodes in UpdateDimTable or UpdateFactTable. If the result is empty, verify that no upstream dependencies exist. If a root node must be attached and Data.RootNode has a value, pass [Data.RootNode]. Do not directly write an empty array back to a table that already has dependencies.</p>
+     * 
+     * @param request the request parameters of ParseLogicalTableDependency  ParseLogicalTableDependencyRequest
+     * @return ParseLogicalTableDependencyResponse
+     */
+    CompletableFuture<ParseLogicalTableDependencyResponse> parseLogicalTableDependency(ParseLogicalTableDependencyRequest request);
 
     /**
      * @param request the request parameters of PausePhysicalNode  PausePhysicalNodeRequest
@@ -2163,6 +2397,15 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<SubmitAssetsOnShelveResponse> submitAssetsOnShelve(SubmitAssetsOnShelveRequest request);
 
     /**
+     * <b>description</b> :
+     * <p>Submits the current draft of an atomic metric. This operation applies to native and derived atomic metrics. After a successful submission, check the PublishRequired field. If the value is true, you must publish the metric separately. A successful call only indicates that the request is accepted. To query the result, pass the Data.SubmissionId value as is to the GetModelAsyncResult operation, using the same tenant, operating user, and ProjectId. If the status is RUNNING, query again later. Do not initiate the operation repeatedly.</p>
+     * 
+     * @param request the request parameters of SubmitAtomicIndex  SubmitAtomicIndexRequest
+     * @return SubmitAtomicIndexResponse
+     */
+    CompletableFuture<SubmitAtomicIndexResponse> submitAtomicIndex(SubmitAtomicIndexRequest request);
+
+    /**
      * @param request the request parameters of SubmitBatchTask  SubmitBatchTaskRequest
      * @return SubmitBatchTaskResponse
      */
@@ -2173,6 +2416,42 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return SubmitBatchTemplateResponse
      */
     CompletableFuture<SubmitBatchTemplateResponse> submitBatchTemplate(SubmitBatchTemplateRequest request);
+
+    /**
+     * <b>description</b> :
+     * <p>Submits the current draft of a business filter. This operation applies to basic and composite business filters. After a successful submission, check the PublishRequired field. If the value is true, you must publish the filter separately. A successful call only indicates that the request is accepted. To query the result, pass the original ProjectId, tenant ID, operator ID, and Data.SubmissionId to the GetModelAsyncResult operation. If the status is RUNNING, retry the query later. Do not initiate the operation repeatedly.</p>
+     * 
+     * @param request the request parameters of SubmitBizCondition  SubmitBizConditionRequest
+     * @return SubmitBizConditionResponse
+     */
+    CompletableFuture<SubmitBizConditionResponse> submitBizCondition(SubmitBizConditionRequest request);
+
+    /**
+     * <b>description</b> :
+     * <p>Submits the current draft of derived metrics. You can operate on multiple derived metrics in the same project at a time, but registering and mounting metrics is not supported. Verify each result based on the ModelId returned in the details. After a successful submission, check PublishRequired. If the value is true, you must publish the metrics separately. A successful call only indicates that the request is accepted. To query the result, pass Data.SubmissionId exactly as returned to GetModelAsyncResult, along with the same tenant, operating user, and ProjectId. If the status is RUNNING, query again later and do not repeatedly initiate the operation.</p>
+     * 
+     * @param request the request parameters of SubmitDerivedIndex  SubmitDerivedIndexRequest
+     * @return SubmitDerivedIndexResponse
+     */
+    CompletableFuture<SubmitDerivedIndexResponse> submitDerivedIndex(SubmitDerivedIndexRequest request);
+
+    /**
+     * <b>description</b> :
+     * <p>Submits the current draft of a dimension table. This operation applies to common, enumeration, and virtual dimensions. For tables with scheduling, save valid dependencies first. If approval is required, wait for the approval to complete before querying the status. After a successful submission, check the PublishRequired field. If the value is true, you must publish the table separately. A successful call only indicates that the request is accepted. To query the result, pass the Data.SubmissionId value as is to the GetModelAsyncResult operation, using the same tenant, operating user, and ProjectId. If the status is RUNNING, retry the query later. Do not initiate the operation repeatedly.</p>
+     * 
+     * @param request the request parameters of SubmitDimTable  SubmitDimTableRequest
+     * @return SubmitDimTableResponse
+     */
+    CompletableFuture<SubmitDimTableResponse> submitDimTable(SubmitDimTableRequest request);
+
+    /**
+     * <b>description</b> :
+     * <p>提交事实表的当前草稿。适用于事实逻辑表。有调度的表请先保存有效依赖。若需审批，等待审批完成后再查询。提交成功后检查 PublishRequired，值为 true 时还需另行发布。调用成功只表示已受理。用同一租户、操作用户和 ProjectId，将 Data.SubmissionId 原样传给 GetModelAsyncResult 查询结果。RUNNING 时稍后重查，不要重复发起操作。</p>
+     * 
+     * @param request the request parameters of SubmitFactTable  SubmitFactTableRequest
+     * @return SubmitFactTableResponse
+     */
+    CompletableFuture<SubmitFactTableResponse> submitFactTable(SubmitFactTableRequest request);
 
     /**
      * @param request the request parameters of SubmitPipelineAsync  SubmitPipelineAsyncRequest
@@ -2247,6 +2526,15 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<UpdateAssetAttributesResponse> updateAssetAttributes(UpdateAssetAttributesRequest request);
 
     /**
+     * <b>description</b> :
+     * <p>Saves the draft of a native atomic metric. You can modify the basic information other than the name, or completely replace the Logics configured by time granularity. Omitted fields retain their original values. For derived atomic metrics, use UpdateDerivedAtomicIndex. Call SubmitAtomicIndex after saving.</p>
+     * 
+     * @param request the request parameters of UpdateAtomicIndex  UpdateAtomicIndexRequest
+     * @return UpdateAtomicIndexResponse
+     */
+    CompletableFuture<UpdateAtomicIndexResponse> updateAtomicIndex(UpdateAtomicIndexRequest request);
+
+    /**
      * @param request the request parameters of UpdateBasicProject  UpdateBasicProjectRequest
      * @return UpdateBasicProjectResponse
      */
@@ -2271,6 +2559,15 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<UpdateBatchTemplateResponse> updateBatchTemplate(UpdateBatchTemplateRequest request);
 
     /**
+     * <b>description</b> :
+     * <p>Saves a basic business condition draft. You must pass BizEntityId even if you only modify basic information. When adjusting filter logic, pass the complete Logics for each time period. Existing segmented logic cannot be overwritten by this operation. Call SubmitBizCondition after saving.</p>
+     * 
+     * @param request the request parameters of UpdateBizCondition  UpdateBizConditionRequest
+     * @return UpdateBizConditionResponse
+     */
+    CompletableFuture<UpdateBizConditionResponse> updateBizCondition(UpdateBizConditionRequest request);
+
+    /**
      * @param request the request parameters of UpdateBizEntity  UpdateBizEntityRequest
      * @return UpdateBizEntityResponse
      */
@@ -2287,6 +2584,15 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return UpdateBizUnitResponse
      */
     CompletableFuture<UpdateBizUnitResponse> updateBizUnit(UpdateBizUnitRequest request);
+
+    /**
+     * <b>description</b> :
+     * <p>Saves a composite business condition draft. You must pass BizEntityId even if you only modify basic information. If you omit Expression, the original combination is retained. If you pass Expression, the entire expression is replaced. This operation cannot overwrite multi-validity period combinations or segmented logic. After saving, call SubmitBizCondition.</p>
+     * 
+     * @param request the request parameters of UpdateCompositeBizCondition  UpdateCompositeBizConditionRequest
+     * @return UpdateCompositeBizConditionResponse
+     */
+    CompletableFuture<UpdateCompositeBizConditionResponse> updateCompositeBizCondition(UpdateCompositeBizConditionRequest request);
 
     /**
      * @param request the request parameters of UpdateComputeCluster  UpdateComputeClusterRequest
@@ -2366,10 +2672,55 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<UpdateDatasetResponse> updateDataset(UpdateDatasetRequest request);
 
     /**
+     * <b>description</b> :
+     * <p>Saves the basic information, data domain, or calculation formula of a derived atomic metric. Omit the Expression parameter if you only modify the basic information. When you change the formula, ensure that at least one timeliness option is available. If downstream dependencies prevent the removal of a timeliness option, resolve the dependencies first. After saving, call SubmitAtomicIndex.</p>
+     * 
+     * @param request the request parameters of UpdateDerivedAtomicIndex  UpdateDerivedAtomicIndexRequest
+     * @return UpdateDerivedAtomicIndexResponse
+     */
+    CompletableFuture<UpdateDerivedAtomicIndexResponse> updateDerivedAtomicIndex(UpdateDerivedAtomicIndexRequest request);
+
+    /**
+     * <b>description</b> :
+     * <p>Saves only the working version of an automatically calculated derived metric. You can modify the basic information, business filters for each source, or scheduling configurations. Modifying the statistical period, atomic metric, statistical granularity, and path is not supported. Before modifying filters, call GetDerivedIndexOptions based on the original metric and period. After saving, add Data.DerivedIndexId to the DerivedIndexIdList parameter of SubmitDerivedIndex.</p>
+     * 
+     * @param request the request parameters of UpdateDerivedIndex  UpdateDerivedIndexRequest
+     * @return UpdateDerivedIndexResponse
+     */
+    CompletableFuture<UpdateDerivedIndexResponse> updateDerivedIndex(UpdateDerivedIndexRequest request);
+
+    /**
      * @param request the request parameters of UpdateDevProdProject  UpdateDevProdProjectRequest
      * @return UpdateDevProdProjectResponse
      */
     CompletableFuture<UpdateDevProdProjectResponse> updateDevProdProject(UpdateDevProdProjectRequest request);
+
+    /**
+     * <b>description</b> :
+     * <p>Saves the working version of a common dimension or virtual dimension. To modify only basic information, pass only DisplayName or Description. Before editing the structure of a common dimension, call GetDimTable to query the draft and retain the IDs of the primary key and system partition. For virtual dimensions, only basic information can be modified. For enumeration dimensions, use UpdateEnumDimTable. Hierarchy dimensions are not supported. After saving, you must call SubmitDimTable.</p>
+     * 
+     * @param request the request parameters of UpdateDimTable  UpdateDimTableRequest
+     * @return UpdateDimTableResponse
+     */
+    CompletableFuture<UpdateDimTableResponse> updateDimTable(UpdateDimTableRequest request);
+
+    /**
+     * <b>description</b> :
+     * <p>Saves the working version of an enumeration dimension table. You can modify only the basic information or replace the entire set of enumeration values. To add, modify, or remove a single enumeration value, first call GetDimTable to query the draft, merge the changes, and then pass the complete EnumValues. After saving, call SubmitDimTable.</p>
+     * 
+     * @param request the request parameters of UpdateEnumDimTable  UpdateEnumDimTableRequest
+     * @return UpdateEnumDimTableResponse
+     */
+    CompletableFuture<UpdateEnumDimTableResponse> updateEnumDimTable(UpdateEnumDimTableRequest request);
+
+    /**
+     * <b>description</b> :
+     * <p>保存事件、快照或流程事实表的工作版本。只改基本信息或调度时省略 Attributes 和 Sources。调整结构前先用 GetFactTable 查询草稿并保留原字段 ID。来源变更后可用 ParseLogicalTableDependency 重新解析并保存调度依赖。保存后调用 SubmitFactTable。不支持多事务事实表。</p>
+     * 
+     * @param request the request parameters of UpdateFactTable  UpdateFactTableRequest
+     * @return UpdateFactTableResponse
+     */
+    CompletableFuture<UpdateFactTableResponse> updateFactTable(UpdateFactTableRequest request);
 
     /**
      * @param request the request parameters of UpdateFileDirectory  UpdateFileDirectoryRequest

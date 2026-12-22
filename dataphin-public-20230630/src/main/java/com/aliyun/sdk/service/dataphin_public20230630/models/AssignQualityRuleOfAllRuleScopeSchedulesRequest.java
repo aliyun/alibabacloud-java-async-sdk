@@ -245,7 +245,7 @@ public class AssignQualityRuleOfAllRuleScopeSchedulesRequest extends Request {
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
-             * <p>Average</p>
+             * <p>948193027</p>
              */
             public Builder watchId(Long watchId) {
                 this.watchId = watchId;

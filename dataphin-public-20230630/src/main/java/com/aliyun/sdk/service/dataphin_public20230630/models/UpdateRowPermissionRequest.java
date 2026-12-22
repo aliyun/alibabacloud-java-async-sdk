@@ -222,7 +222,7 @@ public class UpdateRowPermissionRequest extends Request {
             } 
 
             /**
-             * <p>The description of the mapping column.</p>
+             * <p>The description of the mapped column.</p>
              * 
              * <strong>example:</strong>
              * <p>Business ID</p>
@@ -233,7 +233,7 @@ public class UpdateRowPermissionRequest extends Request {
             }
 
             /**
-             * <p>The name of the mapping column.</p>
+             * <p>The name of the mapped column.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -245,7 +245,7 @@ public class UpdateRowPermissionRequest extends Request {
             }
 
             /**
-             * <p>The type of the mapping column.</p>
+             * <p>The type of the mapped column.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -359,7 +359,7 @@ public class UpdateRowPermissionRequest extends Request {
             } 
 
             /**
-             * <p>The name of the mapping column.</p>
+             * <p>The name of the mapped column.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -371,7 +371,7 @@ public class UpdateRowPermissionRequest extends Request {
             }
 
             /**
-             * <p>The expression operator.</p>
+             * <p>The operator of the expression.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -392,7 +392,7 @@ public class UpdateRowPermissionRequest extends Request {
             }
 
             /**
-             * <p>The expression type.</p>
+             * <p>The type of the expression.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -404,7 +404,7 @@ public class UpdateRowPermissionRequest extends Request {
             }
 
             /**
-             * <p>The operand values of the expression.</p>
+             * <p>The values of the expression operands.</p>
              */
             public Builder values(java.util.List<String> values) {
                 this.values = values;
@@ -687,11 +687,11 @@ public class UpdateRowPermissionRequest extends Request {
             }
 
             /**
-             * <p>The rule name.</p>
+             * <p>The name of the rule.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
-             * <p>Control business ID greater than 100</p>
+             * <p>Control business IDs greater than 100</p>
              */
             public Builder ruleName(String ruleName) {
                 this.ruleName = ruleName;
@@ -699,7 +699,7 @@ public class UpdateRowPermissionRequest extends Request {
             }
 
             /**
-             * <p>The rule scope type.</p>
+             * <p>The scope type of the rule.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -711,7 +711,7 @@ public class UpdateRowPermissionRequest extends Request {
             }
 
             /**
-             * <p>The rule status.</p>
+             * <p>The status of the rule.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -805,7 +805,7 @@ public class UpdateRowPermissionRequest extends Request {
             } 
 
             /**
-             * <p>The table column.</p>
+             * <p>The column of the table.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -817,7 +817,7 @@ public class UpdateRowPermissionRequest extends Request {
             }
 
             /**
-             * <p>The name of the mapping column.</p>
+             * <p>The name of the mapped column.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -955,7 +955,7 @@ public class UpdateRowPermissionRequest extends Request {
             } 
 
             /**
-             * <p>The mapping columns.</p>
+             * <p>The mapped columns.</p>
              * <p>This parameter is required.</p>
              */
             public Builder mappingColumns(java.util.List<MappingColumns> mappingColumns) {

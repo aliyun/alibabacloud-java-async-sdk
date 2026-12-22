@@ -136,7 +136,7 @@ public class ListRowPermissionByUserIdRequest extends Request {
         }
 
         /**
-         * <p>The operator user ID.</p>
+         * <p>The operator ID.</p>
          * 
          * <strong>example:</strong>
          * <p>30001011</p>

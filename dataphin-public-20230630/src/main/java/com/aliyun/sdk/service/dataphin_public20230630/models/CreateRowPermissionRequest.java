@@ -222,7 +222,7 @@ public class CreateRowPermissionRequest extends Request {
             } 
 
             /**
-             * <p>The description of the mapped column.</p>
+             * <p>The description of the mapping column.</p>
              * 
              * <strong>example:</strong>
              * <p>Control the business ID field</p>
@@ -233,7 +233,7 @@ public class CreateRowPermissionRequest extends Request {
             }
 
             /**
-             * <p>The name of the mapped column.</p>
+             * <p>The name of the mapping column.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -245,7 +245,7 @@ public class CreateRowPermissionRequest extends Request {
             }
 
             /**
-             * <p>The type of the mapped column.</p>
+             * <p>The type of the mapping column.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -359,7 +359,7 @@ public class CreateRowPermissionRequest extends Request {
             } 
 
             /**
-             * <p>The name of the mapped column.</p>
+             * <p>The name of the mapping column.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -404,7 +404,7 @@ public class CreateRowPermissionRequest extends Request {
             }
 
             /**
-             * <p>The operand values of the expression.</p>
+             * <p>The operation values of the expression.</p>
              */
             public Builder values(java.util.List<String> values) {
                 this.values = values;
@@ -676,7 +676,7 @@ public class CreateRowPermissionRequest extends Request {
             }
 
             /**
-             * <p>Specifies whether the rule is deleted.</p>
+             * <p>Indicates whether the rule is deleted.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -691,7 +691,7 @@ public class CreateRowPermissionRequest extends Request {
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
-             * <p>Mid-end</p>
+             * <p>Middle platform</p>
              */
             public Builder ruleName(String ruleName) {
                 this.ruleName = ruleName;
@@ -805,7 +805,7 @@ public class CreateRowPermissionRequest extends Request {
             } 
 
             /**
-             * <p>The column of the table.</p>
+             * <p>The table column.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -817,7 +817,7 @@ public class CreateRowPermissionRequest extends Request {
             }
 
             /**
-             * <p>The name of the mapped column.</p>
+             * <p>The name of the mapping column.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -941,7 +941,7 @@ public class CreateRowPermissionRequest extends Request {
             } 
 
             /**
-             * <p>The mapped columns.</p>
+             * <p>The mapping columns.</p>
              * <p>This parameter is required.</p>
              */
             public Builder mappingColumns(java.util.List<MappingColumns> mappingColumns) {

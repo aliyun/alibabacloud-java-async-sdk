@@ -343,7 +343,7 @@ public class UpdateNodeOpsOwnerRequest extends Request {
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
-             * <p>123456</p>
+             * <p>[&quot;30010012&quot;]</p>
              */
             public Builder opsOwnerList(java.util.List<String> opsOwnerList) {
                 this.opsOwnerList = opsOwnerList;

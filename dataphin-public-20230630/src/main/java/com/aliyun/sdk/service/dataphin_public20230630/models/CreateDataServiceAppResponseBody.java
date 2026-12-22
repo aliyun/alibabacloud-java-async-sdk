@@ -133,7 +133,7 @@ public class CreateDataServiceAppResponseBody extends TeaModel {
          * <p>The application ID.</p>
          * 
          * <strong>example:</strong>
-         * <p>-809333788831</p>
+         * <p>770</p>
          */
         public Builder data(Integer data) {
             this.data = data;

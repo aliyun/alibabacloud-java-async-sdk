@@ -282,7 +282,7 @@ public class GetPhysicalNodeOperationLogResponseBody extends TeaModel {
              * <p>The log details.</p>
              * 
              * <strong>example:</strong>
-             * <p>xx</p>
+             * <p>gquag: 据务数例业示qrti_dkgg务务，示示数务，数业业业业</p>
              */
             public Builder context(String context) {
                 this.context = context;

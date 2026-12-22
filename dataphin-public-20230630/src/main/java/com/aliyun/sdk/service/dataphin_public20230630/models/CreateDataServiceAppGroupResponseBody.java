@@ -133,7 +133,7 @@ public class CreateDataServiceAppGroupResponseBody extends TeaModel {
          * <p>The group ID.</p>
          * 
          * <strong>example:</strong>
-         * <p>538893915703</p>
+         * <p>9346</p>
          */
         public Builder data(Integer data) {
             this.data = data;

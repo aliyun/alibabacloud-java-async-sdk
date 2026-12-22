@@ -1102,7 +1102,7 @@ public class GetSupplementDagrunInstanceResponseBody extends TeaModel {
              * <p>The business date. The format is YYYY-MM-DD.</p>
              * 
              * <strong>example:</strong>
-             * <p>2024-04-01</p>
+             * <p>1767323045000</p>
              */
             public Builder bizDate(Long bizDate) {
                 this.bizDate = bizDate;
@@ -1113,7 +1113,7 @@ public class GetSupplementDagrunInstanceResponseBody extends TeaModel {
              * <p>The scheduled date. The format is YYYY-MM-DD.</p>
              * 
              * <strong>example:</strong>
-             * <p>2024-04-02</p>
+             * <p>1767323045000</p>
              */
             public Builder dueTime(Long dueTime) {
                 this.dueTime = dueTime;
@@ -1135,7 +1135,7 @@ public class GetSupplementDagrunInstanceResponseBody extends TeaModel {
              * <p>The time when the execution ended.</p>
              * 
              * <strong>example:</strong>
-             * <p>2024-04-12 00:25:02</p>
+             * <p>1767323105000</p>
              */
             public Builder endExecuteTime(Long endExecuteTime) {
                 this.endExecuteTime = endExecuteTime;
@@ -1187,7 +1187,7 @@ public class GetSupplementDagrunInstanceResponseBody extends TeaModel {
              * <p>The time when the execution started.</p>
              * 
              * <strong>example:</strong>
-             * <p>2024-04-12 00:00:00</p>
+             * <p>1767323045000</p>
              */
             public Builder startExecuteTime(Long startExecuteTime) {
                 this.startExecuteTime = startExecuteTime;

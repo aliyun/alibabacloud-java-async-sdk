@@ -116,7 +116,7 @@ public class DeleteDataServiceAppGroupRequest extends Request {
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>550980364236</p>
+         * <p>2862</p>
          */
         public Builder groupId(Integer groupId) {
             this.putQueryParameter("GroupId", groupId);

@@ -580,7 +580,7 @@ public class GetProjectResponseBody extends TeaModel {
              * <p>The ID of the dependent data module.</p>
              * 
              * <strong>example:</strong>
-             * <p>Business unit ID</p>
+             * <p>8798110261502316</p>
              */
             public Builder bizUnitId(Long bizUnitId) {
                 this.bizUnitId = bizUnitId;
@@ -591,7 +591,7 @@ public class GetProjectResponseBody extends TeaModel {
              * <p>The compute source ID.</p>
              * 
              * <strong>example:</strong>
-             * <p>Dependent compute source ID</p>
+             * <p>2069892475239384</p>
              */
             public Builder computeSourceId(Long computeSourceId) {
                 this.computeSourceId = computeSourceId;
@@ -738,7 +738,7 @@ public class GetProjectResponseBody extends TeaModel {
              * <p>The real-time compute source ID.</p>
              * 
              * <strong>example:</strong>
-             * <p>Dependent real-time compute source ID</p>
+             * <p>2663991483850497</p>
              */
             public Builder streamComputeSourceId(Long streamComputeSourceId) {
                 this.streamComputeSourceId = streamComputeSourceId;
