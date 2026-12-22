@@ -38,6 +38,11 @@ public class ModifyDefenseResourceXffRequest extends Request {
     private java.util.List<String> customHeaders;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("Description")
+    @com.aliyun.core.annotation.Validation(maxLength = 128)
+    private String description;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("InstanceId")
     @com.aliyun.core.annotation.Validation(required = true)
     private String instanceId;
@@ -71,6 +76,7 @@ public class ModifyDefenseResourceXffRequest extends Request {
         this.acwV3SecureStatus = builder.acwV3SecureStatus;
         this.cookieConfig = builder.cookieConfig;
         this.customHeaders = builder.customHeaders;
+        this.description = builder.description;
         this.instanceId = builder.instanceId;
         this.regionId = builder.regionId;
         this.resource = builder.resource;
@@ -128,6 +134,13 @@ public class ModifyDefenseResourceXffRequest extends Request {
     }
 
     /**
+     * @return description
+     */
+    public String getDescription() {
+        return this.description;
+    }
+
+    /**
      * @return instanceId
      */
     public String getInstanceId() {
@@ -175,6 +188,7 @@ public class ModifyDefenseResourceXffRequest extends Request {
         private Integer acwV3SecureStatus; 
         private CookieConfig cookieConfig; 
         private java.util.List<String> customHeaders; 
+        private String description; 
         private String instanceId; 
         private String regionId; 
         private String resource; 
@@ -193,6 +207,7 @@ public class ModifyDefenseResourceXffRequest extends Request {
             this.acwV3SecureStatus = request.acwV3SecureStatus;
             this.cookieConfig = request.cookieConfig;
             this.customHeaders = request.customHeaders;
+            this.description = request.description;
             this.instanceId = request.instanceId;
             this.regionId = request.regionId;
             this.resource = request.resource;
@@ -274,6 +289,18 @@ public class ModifyDefenseResourceXffRequest extends Request {
         public Builder customHeaders(java.util.List<String> customHeaders) {
             this.putQueryParameter("CustomHeaders", customHeaders);
             this.customHeaders = customHeaders;
+            return this;
+        }
+
+        /**
+         * <p>The description of the protected object. The description can be up to 128 characters in length and can contain Chinese characters, English letters, digits, half-width spaces, underscores (_), colons (:), periods (.), and hyphens (-).</p>
+         * 
+         * <strong>example:</strong>
+         * <p>test: Web_01.-</p>
+         */
+        public Builder description(String description) {
+            this.putQueryParameter("Description", description);
+            this.description = description;
             return this;
         }
 

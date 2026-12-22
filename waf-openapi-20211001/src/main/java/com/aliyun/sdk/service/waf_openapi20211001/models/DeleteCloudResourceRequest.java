@@ -22,6 +22,10 @@ public class DeleteCloudResourceRequest extends Request {
     private String cloudResourceId;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("DryRun")
+    private Boolean dryRun;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("InstanceId")
     @com.aliyun.core.annotation.Validation(required = true)
     private String instanceId;
@@ -53,6 +57,7 @@ public class DeleteCloudResourceRequest extends Request {
     private DeleteCloudResourceRequest(Builder builder) {
         super(builder);
         this.cloudResourceId = builder.cloudResourceId;
+        this.dryRun = builder.dryRun;
         this.instanceId = builder.instanceId;
         this.port = builder.port;
         this.regionId = builder.regionId;
@@ -79,6 +84,13 @@ public class DeleteCloudResourceRequest extends Request {
      */
     public String getCloudResourceId() {
         return this.cloudResourceId;
+    }
+
+    /**
+     * @return dryRun
+     */
+    public Boolean getDryRun() {
+        return this.dryRun;
     }
 
     /**
@@ -125,6 +137,7 @@ public class DeleteCloudResourceRequest extends Request {
 
     public static final class Builder extends Request.Builder<DeleteCloudResourceRequest, Builder> {
         private String cloudResourceId; 
+        private Boolean dryRun; 
         private String instanceId; 
         private Integer port; 
         private String regionId; 
@@ -139,6 +152,7 @@ public class DeleteCloudResourceRequest extends Request {
         private Builder(DeleteCloudResourceRequest request) {
             super(request);
             this.cloudResourceId = request.cloudResourceId;
+            this.dryRun = request.dryRun;
             this.instanceId = request.instanceId;
             this.port = request.port;
             this.regionId = request.regionId;
@@ -159,6 +173,22 @@ public class DeleteCloudResourceRequest extends Request {
         public Builder cloudResourceId(String cloudResourceId) {
             this.putQueryParameter("CloudResourceId", cloudResourceId);
             this.cloudResourceId = cloudResourceId;
+            return this;
+        }
+
+        /**
+         * <p>Specifies whether to enable the dry run mode. If this parameter is not specified, a normal request is sent. Valid values:</p>
+         * <ul>
+         * <li><strong>true</strong>: Initiates a dry run request to check whether the request meets the execution conditions without performing the specified operation. If the dry run fails, the corresponding error code is returned. If the dry run succeeds, the error code Waf.Pullin.DryRunOperation is returned.</li>
+         * <li><strong>false</strong>: Initiates a normal request. The specified operation is performed after the check succeeds.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>false</p>
+         */
+        public Builder dryRun(Boolean dryRun) {
+            this.putQueryParameter("DryRun", dryRun);
+            this.dryRun = dryRun;
             return this;
         }
 

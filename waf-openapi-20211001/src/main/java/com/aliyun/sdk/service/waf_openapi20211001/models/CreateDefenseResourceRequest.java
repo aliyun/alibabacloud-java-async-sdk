@@ -23,12 +23,17 @@ public class CreateDefenseResourceRequest extends Request {
 
     @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("Description")
+    @com.aliyun.core.annotation.Validation(maxLength = 128)
     private String description;
 
     @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("Detail")
     @com.aliyun.core.annotation.Validation(required = true)
     private String detail;
+
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("DryRun")
+    private Boolean dryRun;
 
     @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("InstanceId")
@@ -83,6 +88,7 @@ public class CreateDefenseResourceRequest extends Request {
         this.customHeaders = builder.customHeaders;
         this.description = builder.description;
         this.detail = builder.detail;
+        this.dryRun = builder.dryRun;
         this.instanceId = builder.instanceId;
         this.ownerUserId = builder.ownerUserId;
         this.pattern = builder.pattern;
@@ -128,6 +134,13 @@ public class CreateDefenseResourceRequest extends Request {
      */
     public String getDetail() {
         return this.detail;
+    }
+
+    /**
+     * @return dryRun
+     */
+    public Boolean getDryRun() {
+        return this.dryRun;
     }
 
     /**
@@ -211,6 +224,7 @@ public class CreateDefenseResourceRequest extends Request {
         private java.util.List<String> customHeaders; 
         private String description; 
         private String detail; 
+        private Boolean dryRun; 
         private String instanceId; 
         private String ownerUserId; 
         private String pattern; 
@@ -232,6 +246,7 @@ public class CreateDefenseResourceRequest extends Request {
             this.customHeaders = request.customHeaders;
             this.description = request.description;
             this.detail = request.detail;
+            this.dryRun = request.dryRun;
             this.instanceId = request.instanceId;
             this.ownerUserId = request.ownerUserId;
             this.pattern = request.pattern;
@@ -259,7 +274,7 @@ public class CreateDefenseResourceRequest extends Request {
         }
 
         /**
-         * <p>The description of the protected object.</p>
+         * <p>The description of the protected object. The description can be up to 128 characters in length and can contain Chinese characters, English letters, digits, half-width spaces, underscores (_), colons (:), periods (.), and hyphens (-).</p>
          * 
          * <strong>example:</strong>
          * <p>ResourceTest</p>
@@ -286,6 +301,22 @@ public class CreateDefenseResourceRequest extends Request {
         public Builder detail(String detail) {
             this.putQueryParameter("Detail", detail);
             this.detail = detail;
+            return this;
+        }
+
+        /**
+         * <p>Specifies whether to enable dry run mode. If this parameter is not specified, a normal request is sent. Valid values:</p>
+         * <ul>
+         * <li><strong>true</strong>: Performs a dry run. The system only checks whether the request meets the execution conditions and does not perform the specified operation. If the dry run fails, the corresponding error code is returned. If the dry run succeeds, the error code Defense.Control.DryRunOperation is returned.</li>
+         * <li><strong>false</strong>: Sends a normal request. The specified operation is performed after the check succeeds.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>false</p>
+         */
+        public Builder dryRun(Boolean dryRun) {
+            this.putQueryParameter("DryRun", dryRun);
+            this.dryRun = dryRun;
             return this;
         }
 

@@ -105,7 +105,10 @@ public class ModifyUserWafLogStatusResponseBody extends TeaModel {
         }
 
         /**
-         * Project.
+         * <p>The name of the Simple Log Service project.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>wafng-project-xxxxxxx-cn-hangzhou</p>
          */
         public Builder project(String project) {
             this.project = project;
@@ -124,7 +127,7 @@ public class ModifyUserWafLogStatusResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the request.</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>D7861F61-5B61-<strong><strong>-A47C-6B19160</strong></strong>*</p>

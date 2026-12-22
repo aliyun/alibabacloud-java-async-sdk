@@ -30,6 +30,10 @@ public class ModifyDomainRequest extends Request {
     private String domainId;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("DryRun")
+    private Boolean dryRun;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("InstanceId")
     @com.aliyun.core.annotation.Validation(required = true)
     private String instanceId;
@@ -54,6 +58,7 @@ public class ModifyDomainRequest extends Request {
         this.accessType = builder.accessType;
         this.domain = builder.domain;
         this.domainId = builder.domainId;
+        this.dryRun = builder.dryRun;
         this.instanceId = builder.instanceId;
         this.listen = builder.listen;
         this.redirect = builder.redirect;
@@ -95,6 +100,13 @@ public class ModifyDomainRequest extends Request {
     }
 
     /**
+     * @return dryRun
+     */
+    public Boolean getDryRun() {
+        return this.dryRun;
+    }
+
+    /**
      * @return instanceId
      */
     public String getInstanceId() {
@@ -126,6 +138,7 @@ public class ModifyDomainRequest extends Request {
         private String accessType; 
         private String domain; 
         private String domainId; 
+        private Boolean dryRun; 
         private String instanceId; 
         private Listen listen; 
         private Redirect redirect; 
@@ -140,6 +153,7 @@ public class ModifyDomainRequest extends Request {
             this.accessType = request.accessType;
             this.domain = request.domain;
             this.domainId = request.domainId;
+            this.dryRun = request.dryRun;
             this.instanceId = request.instanceId;
             this.listen = request.listen;
             this.redirect = request.redirect;
@@ -185,6 +199,22 @@ public class ModifyDomainRequest extends Request {
         public Builder domainId(String domainId) {
             this.putQueryParameter("DomainId", domainId);
             this.domainId = domainId;
+            return this;
+        }
+
+        /**
+         * <p>Specifies whether to enable dry run mode. If this parameter is not specified, a regular request is sent. Valid values:</p>
+         * <ul>
+         * <li><strong>true</strong>: A dry run request is sent. The system only checks whether the request meets the execution conditions and does not perform the specified operation. If the dry run fails, the corresponding error code is returned. If the dry run succeeds, the error code Waf.Pullin.DryRunOperation is returned.</li>
+         * <li><strong>false</strong>: A regular request is sent. The specified operation is performed if the check succeeds.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>false</p>
+         */
+        public Builder dryRun(Boolean dryRun) {
+            this.putQueryParameter("DryRun", dryRun);
+            this.dryRun = dryRun;
             return this;
         }
 

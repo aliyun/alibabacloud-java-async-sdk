@@ -18,6 +18,10 @@ import com.aliyun.sdk.gateway.pop.models.*;
  */
 public class DeleteDefenseResourceRequest extends Request {
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("DryRun")
+    private Boolean dryRun;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("InstanceId")
     @com.aliyun.core.annotation.Validation(required = true)
     private String instanceId;
@@ -37,6 +41,7 @@ public class DeleteDefenseResourceRequest extends Request {
 
     private DeleteDefenseResourceRequest(Builder builder) {
         super(builder);
+        this.dryRun = builder.dryRun;
         this.instanceId = builder.instanceId;
         this.regionId = builder.regionId;
         this.resource = builder.resource;
@@ -54,6 +59,13 @@ public class DeleteDefenseResourceRequest extends Request {
 @Override
     public Builder toBuilder() {
         return new Builder(this);
+    }
+
+    /**
+     * @return dryRun
+     */
+    public Boolean getDryRun() {
+        return this.dryRun;
     }
 
     /**
@@ -85,6 +97,7 @@ public class DeleteDefenseResourceRequest extends Request {
     }
 
     public static final class Builder extends Request.Builder<DeleteDefenseResourceRequest, Builder> {
+        private Boolean dryRun; 
         private String instanceId; 
         private String regionId; 
         private String resource; 
@@ -96,11 +109,28 @@ public class DeleteDefenseResourceRequest extends Request {
 
         private Builder(DeleteDefenseResourceRequest request) {
             super(request);
+            this.dryRun = request.dryRun;
             this.instanceId = request.instanceId;
             this.regionId = request.regionId;
             this.resource = request.resource;
             this.resourceManagerResourceGroupId = request.resourceManagerResourceGroupId;
         } 
+
+        /**
+         * <p>Specifies whether to enable the dry run mode. If this parameter is not specified, a normal request is initiated. Valid values:</p>
+         * <ul>
+         * <li><strong>true</strong>: Initiates a dry run request to only check whether the request meets the execution conditions without performing the specified operation. If the dry run fails, the corresponding error code is returned. If the dry run succeeds, the error code Defense.Control.DryRunOperation is returned.</li>
+         * <li><strong>false</strong>: Initiates a normal request. The specified operation is performed if the check succeeds.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>false</p>
+         */
+        public Builder dryRun(Boolean dryRun) {
+            this.putQueryParameter("DryRun", dryRun);
+            this.dryRun = dryRun;
+            return this;
+        }
 
         /**
          * <p>The ID of the WAF instance.</p>

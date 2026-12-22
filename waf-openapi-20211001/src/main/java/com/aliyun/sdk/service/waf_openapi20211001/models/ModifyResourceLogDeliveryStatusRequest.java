@@ -132,9 +132,9 @@ public class ModifyResourceLogDeliveryStatusRequest extends Request {
         } 
 
         /**
-         * <p>The name of the log delivery configuration.</p>
+         * <p>The name of the external log delivery configuration.</p>
          * <blockquote>
-         * <p>This parameter is required when you enable log delivery by setting <strong>Status</strong> to <strong>true</strong>.</p>
+         * <p>If you enable external log delivery by setting <strong>Status</strong> to <strong>true</strong>, you must specify this parameter.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -149,7 +149,7 @@ public class ModifyResourceLogDeliveryStatusRequest extends Request {
         /**
          * <p>The ID of the WAF instance.</p>
          * <blockquote>
-         * <p>Call the <a href="https://help.aliyun.com/document_detail/433756.html">DescribeInstance</a> operation to query the ID of the WAF instance.</p>
+         * <p>You can call <a href="https://help.aliyun.com/document_detail/433756.html">DescribeInstance</a> to query the ID of the WAF instance.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -181,7 +181,7 @@ public class ModifyResourceLogDeliveryStatusRequest extends Request {
         }
 
         /**
-         * <p>The protected object for which you want to modify the log delivery status.</p>
+         * <p>The protected object to be modified.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -206,11 +206,11 @@ public class ModifyResourceLogDeliveryStatusRequest extends Request {
         }
 
         /**
-         * <p>Indicates whether to enable log delivery for the protected object. Valid values:</p>
+         * <p>The external log delivery status of the protected object. Valid values:</p>
          * <ul>
-         * <li><p><strong>true</strong>: enables log delivery.</p>
+         * <li><p><strong>true</strong>: enabled</p>
          * </li>
-         * <li><p><strong>false</strong>: disables log delivery.</p>
+         * <li><p><strong>false</strong>: shutdown</p>
          * </li>
          * </ul>
          * <p>This parameter is required.</p>

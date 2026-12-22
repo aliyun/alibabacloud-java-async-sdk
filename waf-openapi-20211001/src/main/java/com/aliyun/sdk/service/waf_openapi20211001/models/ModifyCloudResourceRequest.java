@@ -22,6 +22,10 @@ public class ModifyCloudResourceRequest extends Request {
     private String cloudResourceId;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("DryRun")
+    private Boolean dryRun;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("InstanceId")
     @com.aliyun.core.annotation.Validation(required = true)
     private String instanceId;
@@ -47,6 +51,7 @@ public class ModifyCloudResourceRequest extends Request {
     private ModifyCloudResourceRequest(Builder builder) {
         super(builder);
         this.cloudResourceId = builder.cloudResourceId;
+        this.dryRun = builder.dryRun;
         this.instanceId = builder.instanceId;
         this.listen = builder.listen;
         this.redirect = builder.redirect;
@@ -72,6 +77,13 @@ public class ModifyCloudResourceRequest extends Request {
      */
     public String getCloudResourceId() {
         return this.cloudResourceId;
+    }
+
+    /**
+     * @return dryRun
+     */
+    public Boolean getDryRun() {
+        return this.dryRun;
     }
 
     /**
@@ -111,6 +123,7 @@ public class ModifyCloudResourceRequest extends Request {
 
     public static final class Builder extends Request.Builder<ModifyCloudResourceRequest, Builder> {
         private String cloudResourceId; 
+        private Boolean dryRun; 
         private String instanceId; 
         private Listen listen; 
         private Redirect redirect; 
@@ -124,6 +137,7 @@ public class ModifyCloudResourceRequest extends Request {
         private Builder(ModifyCloudResourceRequest request) {
             super(request);
             this.cloudResourceId = request.cloudResourceId;
+            this.dryRun = request.dryRun;
             this.instanceId = request.instanceId;
             this.listen = request.listen;
             this.redirect = request.redirect;
@@ -143,6 +157,22 @@ public class ModifyCloudResourceRequest extends Request {
         public Builder cloudResourceId(String cloudResourceId) {
             this.putQueryParameter("CloudResourceId", cloudResourceId);
             this.cloudResourceId = cloudResourceId;
+            return this;
+        }
+
+        /**
+         * <p>Specifies whether to enable the dry run mode. If this parameter is not specified, a normal request is initiated. Valid values:</p>
+         * <ul>
+         * <li><strong>true</strong>: Initiates a dry run request. The system only checks whether the request meets the execution conditions and does not perform the specified operation. If the dry run fails, the corresponding error code is returned. If the dry run succeeds, the error code Waf.Pullin.DryRunOperation is returned.</li>
+         * <li><strong>false</strong>: Initiates a normal request. The specified operation is performed after the check succeeds.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>false</p>
+         */
+        public Builder dryRun(Boolean dryRun) {
+            this.putQueryParameter("DryRun", dryRun);
+            this.dryRun = dryRun;
             return this;
         }
 
@@ -940,13 +970,15 @@ public class ModifyCloudResourceRequest extends Request {
             }
 
             /**
-             * <p>The method that WAF uses to obtain the actual IP address of the client. Valid values:</p>
+             * <p>Specifies how WAF obtains the real IP address of the client. Valid values:</p>
              * <ul>
-             * <li><p><strong>0</strong>: The client access traffic is not forwarded by other Layer 7 proxies before it reaches WAF.</p>
+             * <li><p><strong>0</strong>: Client traffic is not forwarded by any other Layer 7 proxy before it reaches WAF.</p>
              * </li>
-             * <li><p><strong>1</strong>: WAF reads the first value of the X-Forwarded-For (XFF) header field in the request as the client IP address.</p>
+             * <li><p><strong>1</strong>: WAF reads the first value of the X-Forwarded-For (XFF) field in the request header as the client IP address.</p>
              * </li>
-             * <li><p><strong>2</strong>: WAF reads the value of a custom header field that you specify in the request as the client IP address.</p>
+             * <li><p><strong>2</strong>: WAF reads the value of a custom field that you configured in the request header as the client IP address.</p>
+             * </li>
+             * <li><p><strong>3</strong>: WAF reads the client IP address from the Proxy Protocol header.</p>
              * </li>
              * </ul>
              * 
