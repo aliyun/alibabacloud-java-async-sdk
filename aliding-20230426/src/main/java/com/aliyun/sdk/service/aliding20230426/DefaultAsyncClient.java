@@ -2013,6 +2013,24 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * @param request the request parameters of GetDwsEventSubscription  GetDwsEventSubscriptionRequest
+     * @return GetDwsEventSubscriptionResponse
+     */
+    @Override
+    public CompletableFuture<GetDwsEventSubscriptionResponse> getDwsEventSubscription(GetDwsEventSubscriptionRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("GetDwsEventSubscription").setMethod(HttpMethod.POST).setPathRegex("/ai/v1/dws/event/subscription/get").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(GetDwsEventSubscriptionResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<GetDwsEventSubscriptionResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
      * @param request the request parameters of GetEvent  GetEventRequest
      * @return GetEventResponse
      */
@@ -3377,6 +3395,24 @@ public final class DefaultAsyncClient implements AsyncClient {
             return this.handler.execute(params);
         } catch (Exception e) {
             CompletableFuture<ListDriveSpacesResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of ListDwsEventSubscriptions  ListDwsEventSubscriptionsRequest
+     * @return ListDwsEventSubscriptionsResponse
+     */
+    @Override
+    public CompletableFuture<ListDwsEventSubscriptionsResponse> listDwsEventSubscriptions(ListDwsEventSubscriptionsRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("ListDwsEventSubscriptions").setMethod(HttpMethod.POST).setPathRegex("/ai/v1/dws/event/subscription/list").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(ListDwsEventSubscriptionsResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<ListDwsEventSubscriptionsResponse> future = new CompletableFuture<>();
             future.completeExceptionally(e);
             return future;
         }
@@ -4823,6 +4859,24 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * @param request the request parameters of SubscribeDwsEvent  SubscribeDwsEventRequest
+     * @return SubscribeDwsEventResponse
+     */
+    @Override
+    public CompletableFuture<SubscribeDwsEventResponse> subscribeDwsEvent(SubscribeDwsEventRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("SubscribeDwsEvent").setMethod(HttpMethod.POST).setPathRegex("/ai/v1/dws/event/subscribe").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(SubscribeDwsEventResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<SubscribeDwsEventResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
      * @param request the request parameters of SubscribeEvent  SubscribeEventRequest
      * @return SubscribeEventResponse
      */
@@ -4925,6 +4979,24 @@ public final class DefaultAsyncClient implements AsyncClient {
             return this.handler.execute(params);
         } catch (Exception e) {
             CompletableFuture<UnsubscribeCalendarResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of UnsubscribeDwsEvent  UnsubscribeDwsEventRequest
+     * @return UnsubscribeDwsEventResponse
+     */
+    @Override
+    public CompletableFuture<UnsubscribeDwsEventResponse> unsubscribeDwsEvent(UnsubscribeDwsEventRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("UnsubscribeDwsEvent").setMethod(HttpMethod.POST).setPathRegex("/ai/v1/dws/event/unsubscribe").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(UnsubscribeDwsEventResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<UnsubscribeDwsEventResponse> future = new CompletableFuture<>();
             future.completeExceptionally(e);
             return future;
         }

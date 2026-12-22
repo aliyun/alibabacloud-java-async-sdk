@@ -676,6 +676,12 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<GetDocContentTakIdResponse> getDocContentTakId(GetDocContentTakIdRequest request);
 
     /**
+     * @param request the request parameters of GetDwsEventSubscription  GetDwsEventSubscriptionRequest
+     * @return GetDwsEventSubscriptionResponse
+     */
+    CompletableFuture<GetDwsEventSubscriptionResponse> getDwsEventSubscription(GetDwsEventSubscriptionRequest request);
+
+    /**
      * @param request the request parameters of GetEvent  GetEventRequest
      * @return GetEventResponse
      */
@@ -1128,6 +1134,12 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return ListDriveSpacesResponse
      */
     CompletableFuture<ListDriveSpacesResponse> listDriveSpaces(ListDriveSpacesRequest request);
+
+    /**
+     * @param request the request parameters of ListDwsEventSubscriptions  ListDwsEventSubscriptionsRequest
+     * @return ListDwsEventSubscriptionsResponse
+     */
+    CompletableFuture<ListDwsEventSubscriptionsResponse> listDwsEventSubscriptions(ListDwsEventSubscriptionsRequest request);
 
     /**
      * @param request the request parameters of ListEvents  ListEventsRequest
@@ -1610,6 +1622,12 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<SubscribeCalendarResponse> subscribeCalendar(SubscribeCalendarRequest request);
 
     /**
+     * @param request the request parameters of SubscribeDwsEvent  SubscribeDwsEventRequest
+     * @return SubscribeDwsEventResponse
+     */
+    CompletableFuture<SubscribeDwsEventResponse> subscribeDwsEvent(SubscribeDwsEventRequest request);
+
+    /**
      * @param request the request parameters of SubscribeEvent  SubscribeEventRequest
      * @return SubscribeEventResponse
      */
@@ -1644,6 +1662,12 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return UnsubscribeCalendarResponse
      */
     CompletableFuture<UnsubscribeCalendarResponse> unsubscribeCalendar(UnsubscribeCalendarRequest request);
+
+    /**
+     * @param request the request parameters of UnsubscribeDwsEvent  UnsubscribeDwsEventRequest
+     * @return UnsubscribeDwsEventResponse
+     */
+    CompletableFuture<UnsubscribeDwsEventResponse> unsubscribeDwsEvent(UnsubscribeDwsEventRequest request);
 
     /**
      * @param request the request parameters of UnsubscribeEvent  UnsubscribeEventRequest
