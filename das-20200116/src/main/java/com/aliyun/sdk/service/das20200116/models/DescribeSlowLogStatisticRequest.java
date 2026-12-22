@@ -202,7 +202,7 @@ public class DescribeSlowLogStatisticRequest extends Request {
         } 
 
         /**
-         * <p>Specifies whether to sort the results in ascending order. Default value: false.</p>
+         * <p>Specifies whether to sort results in ascending order. Default value: false.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -214,7 +214,7 @@ public class DescribeSlowLogStatisticRequest extends Request {
         }
 
         /**
-         * <p>The end time of the query. Specify the time as a UNIX timestamp in UTC. Unit: milliseconds.</p>
+         * <p>The end time of the query. The time is a UNIX timestamp in UTC. Unit: milliseconds.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -282,7 +282,7 @@ public class DescribeSlowLogStatisticRequest extends Request {
         }
 
         /**
-         * <p>The page number. Pages start from 1. Default value: 1.</p>
+         * <p>The page number of the query list. Pages start from 1. Default value: 1.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -294,7 +294,7 @@ public class DescribeSlowLogStatisticRequest extends Request {
         }
 
         /**
-         * <p>The number of entries per page. Default value: 10.</p>
+         * <p>The maximum number of entries per page. Default value: 10.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -306,7 +306,7 @@ public class DescribeSlowLogStatisticRequest extends Request {
         }
 
         /**
-         * <p>The start time of the query task. Specify the time as a UNIX timestamp in UTC. Unit: milliseconds.</p>
+         * <p>The start time of the query task. The time is a UNIX timestamp in UTC. Unit: milliseconds.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -331,18 +331,19 @@ public class DescribeSlowLogStatisticRequest extends Request {
         }
 
         /**
-         * <p>The task type.</p>
-         * <p>Specific to SQL engines:</p>
+         * <p>The task type. Valid values:</p>
+         * <p>Specific to the SQL engine:</p>
          * <p><strong>SlowLogRequestOrigin</strong>: aggregates logs by source IP address.</p>
          * <p><strong>SlowLogRequestUser</strong>: aggregates logs by source user.</p>
          * <p><strong>SQL</strong>: aggregates logs by SQL ID.</p>
-         * <p>Specific to MongoDB engines:</p>
+         * <p><strong>SlowLogRequestApp</strong>: aggregates logs by application identifier. This value is supported only for MySQL and PolarDB for MySQL.</p>
+         * <p>Specific to the MongoDB engine:</p>
          * <p><strong>SlowLogRequestOrigin</strong>: aggregates logs by source IP address.</p>
          * <p><strong>SlowLogRequestUser</strong>: aggregates logs by source user.</p>
          * <p><strong>SQL</strong>: aggregates logs by query ID.</p>
          * <p><strong>SlowLogRequestOpType</strong>: aggregates logs by operation type.</p>
          * <p><strong>SlowLogRequestNamespace</strong>: aggregates logs by namespace.</p>
-         * <p>Specific to Redis engines:</p>
+         * <p>Specific to the Redis engine:</p>
          * <p><strong>SlowLogRequestNodeId</strong>: aggregates logs by node ID.</p>
          * <p><strong>SlowLogRequestHostInsId</strong>: aggregates logs by host instance ID.</p>
          * 

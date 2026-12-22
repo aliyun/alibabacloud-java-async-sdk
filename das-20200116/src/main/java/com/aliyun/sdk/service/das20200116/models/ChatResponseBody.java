@@ -32,6 +32,9 @@ public class ChatResponseBody extends TeaModel {
     @com.aliyun.core.annotation.NameInMap("Delta")
     private String delta;
 
+    @com.aliyun.core.annotation.NameInMap("Id")
+    private Long id;
+
     @com.aliyun.core.annotation.NameInMap("Kind")
     private String kind;
 
@@ -98,6 +101,7 @@ public class ChatResponseBody extends TeaModel {
         this.code = builder.code;
         this.content = builder.content;
         this.delta = builder.delta;
+        this.id = builder.id;
         this.kind = builder.kind;
         this.label = builder.label;
         this.message = builder.message;
@@ -165,6 +169,13 @@ public class ChatResponseBody extends TeaModel {
      */
     public String getDelta() {
         return this.delta;
+    }
+
+    /**
+     * @return id
+     */
+    public Long getId() {
+        return this.id;
     }
 
     /**
@@ -313,6 +324,7 @@ public class ChatResponseBody extends TeaModel {
         private String code; 
         private String content; 
         private String delta; 
+        private Long id; 
         private String kind; 
         private String label; 
         private String message; 
@@ -343,6 +355,7 @@ public class ChatResponseBody extends TeaModel {
             this.code = model.code;
             this.content = model.content;
             this.delta = model.delta;
+            this.id = model.id;
             this.kind = model.kind;
             this.label = model.label;
             this.message = model.message;
@@ -417,6 +430,14 @@ public class ChatResponseBody extends TeaModel {
          */
         public Builder delta(String delta) {
             this.delta = delta;
+            return this;
+        }
+
+        /**
+         * Id.
+         */
+        public Builder id(Long id) {
+            this.id = id;
             return this;
         }
 
