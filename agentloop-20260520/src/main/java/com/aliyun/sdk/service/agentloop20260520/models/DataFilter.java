@@ -106,10 +106,7 @@ public class DataFilter extends TeaModel {
         } 
 
         /**
-         * <p>The maximum number of evaluation records. This parameter takes effect for both backfill and continuous runs. If this parameter is not specified, the backend does not apply an additional default value.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>10</p>
+         * maxRecords.
          */
         public Builder maxRecords(Integer maxRecords) {
             this.maxRecords = maxRecords;
@@ -117,10 +114,7 @@ public class DataFilter extends TeaModel {
         }
 
         /**
-         * <p>The single-shot input content for temporary evaluation, which is primarily used for one-shot tasks. Values are saved as strings. Object or array values are serialized into JSON strings.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>{&quot;input&quot;:&quot;User queries order status&quot;,&quot;output&quot;:&quot;Order status queried&quot;}</p>
+         * provided.
          */
         public Builder provided(java.util.Map<String, ?> provided) {
             this.provided = provided;
@@ -128,10 +122,7 @@ public class DataFilter extends TeaModel {
         }
 
         /**
-         * <p>The data query filter conditions that take effect together with the evaluator-level filters.query. For trace scenarios, you can specify filter expressions such as service name, environment, and tags.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>serviceName=&quot;checkout-service&quot;</p>
+         * query.
          */
         public Builder query(String query) {
             this.query = query;
@@ -139,10 +130,7 @@ public class DataFilter extends TeaModel {
         }
 
         /**
-         * <p>The sampling rate percentage. Valid values: 0 to 100. A value of 0 or an unspecified value indicates no sampling. A value of 100 indicates full sampling. If the value is less than 100, random sampling is performed first, and then the maxRecords limit is applied.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>100</p>
+         * samplingRate.
          */
         public Builder samplingRate(Integer samplingRate) {
             this.samplingRate = samplingRate;
@@ -150,10 +138,7 @@ public class DataFilter extends TeaModel {
         }
 
         /**
-         * <p>The list of service names used to restrict the services involved in data filtering.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>[&quot;checkout-service&quot;]</p>
+         * serviceNames.
          */
         public Builder serviceNames(java.util.List<String> serviceNames) {
             this.serviceNames = serviceNames;

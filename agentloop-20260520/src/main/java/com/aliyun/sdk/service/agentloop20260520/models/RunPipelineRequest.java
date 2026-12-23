@@ -26,6 +26,10 @@ public class RunPipelineRequest extends Request {
     private String pipelineName;
 
     @com.aliyun.core.annotation.Body
+    @com.aliyun.core.annotation.NameInMap("backfill")
+    private Backfill backfill;
+
+    @com.aliyun.core.annotation.Body
     @com.aliyun.core.annotation.NameInMap("fromTime")
     private Long fromTime;
 
@@ -41,6 +45,7 @@ public class RunPipelineRequest extends Request {
         super(builder);
         this.agentSpace = builder.agentSpace;
         this.pipelineName = builder.pipelineName;
+        this.backfill = builder.backfill;
         this.fromTime = builder.fromTime;
         this.output = builder.output;
         this.toTime = builder.toTime;
@@ -74,6 +79,13 @@ public class RunPipelineRequest extends Request {
     }
 
     /**
+     * @return backfill
+     */
+    public Backfill getBackfill() {
+        return this.backfill;
+    }
+
+    /**
      * @return fromTime
      */
     public Long getFromTime() {
@@ -97,6 +109,7 @@ public class RunPipelineRequest extends Request {
     public static final class Builder extends Request.Builder<RunPipelineRequest, Builder> {
         private String agentSpace; 
         private String pipelineName; 
+        private Backfill backfill; 
         private Long fromTime; 
         private Output output; 
         private Long toTime; 
@@ -109,6 +122,7 @@ public class RunPipelineRequest extends Request {
             super(request);
             this.agentSpace = request.agentSpace;
             this.pipelineName = request.pipelineName;
+            this.backfill = request.backfill;
             this.fromTime = request.fromTime;
             this.output = request.output;
             this.toTime = request.toTime;
@@ -135,6 +149,15 @@ public class RunPipelineRequest extends Request {
         public Builder pipelineName(String pipelineName) {
             this.putPathParameter("pipelineName", pipelineName);
             this.pipelineName = pipelineName;
+            return this;
+        }
+
+        /**
+         * <p>The backfill configuration. If provided, you must specify a start time and an end time, with a maximum span of 30 days. If omitted, the standard run semantics apply.</p>
+         */
+        public Builder backfill(Backfill backfill) {
+            this.putBodyParameter("backfill", backfill);
+            this.backfill = backfill;
             return this;
         }
 
@@ -178,6 +201,161 @@ public class RunPipelineRequest extends Request {
 
     } 
 
+    /**
+     * 
+     * {@link RunPipelineRequest} extends {@link TeaModel}
+     *
+     * <p>RunPipelineRequest</p>
+     */
+    public static class Backfill extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("backfillId")
+        private String backfillId;
+
+        @com.aliyun.core.annotation.NameInMap("clientToken")
+        private String clientToken;
+
+        @com.aliyun.core.annotation.NameInMap("expectedVersion")
+        private Integer expectedVersion;
+
+        @com.aliyun.core.annotation.NameInMap("keyColumns")
+        private java.util.List<String> keyColumns;
+
+        @com.aliyun.core.annotation.NameInMap("onConflict")
+        private String onConflict;
+
+        private Backfill(Builder builder) {
+            this.backfillId = builder.backfillId;
+            this.clientToken = builder.clientToken;
+            this.expectedVersion = builder.expectedVersion;
+            this.keyColumns = builder.keyColumns;
+            this.onConflict = builder.onConflict;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static Backfill create() {
+            return builder().build();
+        }
+
+        /**
+         * @return backfillId
+         */
+        public String getBackfillId() {
+            return this.backfillId;
+        }
+
+        /**
+         * @return clientToken
+         */
+        public String getClientToken() {
+            return this.clientToken;
+        }
+
+        /**
+         * @return expectedVersion
+         */
+        public Integer getExpectedVersion() {
+            return this.expectedVersion;
+        }
+
+        /**
+         * @return keyColumns
+         */
+        public java.util.List<String> getKeyColumns() {
+            return this.keyColumns;
+        }
+
+        /**
+         * @return onConflict
+         */
+        public String getOnConflict() {
+            return this.onConflict;
+        }
+
+        public static final class Builder {
+            private String backfillId; 
+            private String clientToken; 
+            private Integer expectedVersion; 
+            private java.util.List<String> keyColumns; 
+            private String onConflict; 
+
+            private Builder() {
+            } 
+
+            private Builder(Backfill model) {
+                this.backfillId = model.backfillId;
+                this.clientToken = model.clientToken;
+                this.expectedVersion = model.expectedVersion;
+                this.keyColumns = model.keyColumns;
+                this.onConflict = model.onConflict;
+            } 
+
+            /**
+             * <p>The UUID v4 for this confirmation, shared across all windows.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>e806cf4b-3548-45cc-9404-0f1567aa2147</p>
+             */
+            public Builder backfillId(String backfillId) {
+                this.backfillId = backfillId;
+                return this;
+            }
+
+            /**
+             * <p>The UUID v4 for single-window submission, which remains unchanged during network retries.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>239ec39b-ed3a-42ba-b41a-56034edc82d6</p>
+             */
+            public Builder clientToken(String clientToken) {
+                this.clientToken = clientToken;
+                return this;
+            }
+
+            /**
+             * <p>The saved pipeline version confirmed by the user.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>2</p>
+             */
+            public Builder expectedVersion(Integer expectedVersion) {
+                this.expectedVersion = expectedVersion;
+                return this;
+            }
+
+            /**
+             * <p>The business key columns used to match the original table. You must select at least one column. Records are considered identical only if the values of all selected columns are the same.</p>
+             */
+            public Builder keyColumns(java.util.List<String> keyColumns) {
+                this.keyColumns = keyColumns;
+                return this;
+            }
+
+            /**
+             * <p>The conflict resolution policy for business keys. Valid values:</p>
+             * <ul>
+             * <li>SkipExisting: Skips existing records.</li>
+             * <li>UpdateExisting: Updates only the changed writable columns when the business key uniquely matches.
+             * Both policies insert missing records. Default value: SkipExisting. When overwriting, you must retain at least one updatable non-business key field.</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>SkipExisting</p>
+             */
+            public Builder onConflict(String onConflict) {
+                this.onConflict = onConflict;
+                return this;
+            }
+
+            public Backfill build() {
+                return new Backfill(this);
+            } 
+
+        } 
+
+    }
     /**
      * 
      * {@link RunPipelineRequest} extends {@link TeaModel}

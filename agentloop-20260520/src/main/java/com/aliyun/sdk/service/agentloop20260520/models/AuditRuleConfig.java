@@ -139,7 +139,7 @@ public class AuditRuleConfig extends TeaModel {
         } 
 
         /**
-         * <p>Specifies whether the entire policy is enabled. When disabled, the specific configuration is retained.</p>
+         * <p>整条规则的总开关。关闭时保留专属配置。</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -151,7 +151,7 @@ public class AuditRuleConfig extends TeaModel {
         }
 
         /**
-         * <p>The unique and stable business identifier within the workspace.</p>
+         * <p>空间内唯一且稳定的业务标识。</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -163,11 +163,11 @@ public class AuditRuleConfig extends TeaModel {
         }
 
         /**
-         * <p>The display name, which must be 1 to 80 characters in length. The names of built-in policies are provided by the folder.</p>
+         * <p>展示名称，长度为 1～80 个字符。内置规则名称由目录提供。</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>Command risk detection</p>
+         * <p>指令风险检测</p>
          */
         public Builder name(String name) {
             this.name = name;
@@ -175,7 +175,7 @@ public class AuditRuleConfig extends TeaModel {
         }
 
         /**
-         * <p>The version number maintained by the server. The value is 0 for unsaved built-in policies.</p>
+         * <p>服务端维护的版本号，尚未保存的内置规则为 0。</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -187,7 +187,7 @@ public class AuditRuleConfig extends TeaModel {
         }
 
         /**
-         * <p>The display group of the policy.</p>
+         * <p>规则的展示分组。</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -199,7 +199,7 @@ public class AuditRuleConfig extends TeaModel {
         }
 
         /**
-         * <p>The open JSON object. Member names, nested structures, and business validations are defined by the corresponding policy module, and the API transmits them based on the original hierarchy.</p>
+         * <p>开放的 JSON 对象。成员名、嵌套结构和业务校验由对应规则模块定义，接口按原有层级传递。</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -211,7 +211,7 @@ public class AuditRuleConfig extends TeaModel {
         }
 
         /**
-         * <p>The policy type returned by the server. Valid values: builtIn: built-in policy, custom: custom policy.</p>
+         * <p>由服务端返回。builtIn 为内置规则，custom 为自定义规则。</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

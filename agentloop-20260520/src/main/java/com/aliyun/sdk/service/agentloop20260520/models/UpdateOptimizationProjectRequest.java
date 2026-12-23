@@ -144,7 +144,7 @@ public class UpdateOptimizationProjectRequest extends Request {
         }
 
         /**
-         * <p>The name of the optimization project specified during creation.</p>
+         * <p>The name of the project specified during creation.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -157,7 +157,7 @@ public class UpdateOptimizationProjectRequest extends Request {
         }
 
         /**
-         * <p>The project configuration. trajectoryFilter is the trajectory filtering object, and the automation switch takes effect independently.</p>
+         * <p>The project configurations. trajectoryFilter is the trajectory filter object, and the automation switch takes effect independently.</p>
          */
         public Builder config(java.util.Map<String, ?> config) {
             this.putBodyParameter("config", config);
@@ -166,7 +166,7 @@ public class UpdateOptimizationProjectRequest extends Request {
         }
 
         /**
-         * <p>The description can be up to 256 characters in length and cannot contain NUL characters. Pass an empty string to clear the description.</p>
+         * <p>The description can be up to 256 characters in length. NUL characters are not allowed. Pass an empty string to clear the description.</p>
          * 
          * <strong>example:</strong>
          * <p>Improve issue troubleshooting and answer accuracy</p>
@@ -190,7 +190,7 @@ public class UpdateOptimizationProjectRequest extends Request {
         }
 
         /**
-         * <p>Specifies the idempotency token used for request retries. The maximum length is 256 UTF-8 bytes after leading and trailing whitespaces are removed. The gateway also accepts values passed in the JSON request body by legacy clients. If the value is passed in both places, the values must be identical.</p>
+         * <p>The client token used for request retries. The value can be up to 256 UTF-8 bytes in length after leading and trailing whitespaces are removed. The gateway also accepts the value passed in the JSON request body by legacy clients. If the value is passed in both places, the values must be identical.</p>
          * 
          * <strong>example:</strong>
          * <p>a1b2c3d4-1234-5678-90ab-cdef12345678</p>

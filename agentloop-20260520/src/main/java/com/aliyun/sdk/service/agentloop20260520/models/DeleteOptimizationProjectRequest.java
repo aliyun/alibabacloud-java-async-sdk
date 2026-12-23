@@ -102,7 +102,7 @@ public class DeleteOptimizationProjectRequest extends Request {
         }
 
         /**
-         * <p>The name of the project specified during creation.</p>
+         * <p>The name of the optimization project specified during creation.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

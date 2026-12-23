@@ -3,6 +3,7 @@ package com.aliyun.sdk.service.agentloop20260520;
 
 import com.aliyun.core.http.*;
 import com.aliyun.sdk.service.agentloop20260520.models.*;
+import darabonba.core.sse.SSEHttpResponseHandler;
 import darabonba.core.utils.*;
 import com.aliyun.sdk.gateway.pop.*;
 import darabonba.core.*;
@@ -121,6 +122,67 @@ public final class DefaultAsyncClient implements AsyncClient {
             future.completeExceptionally(e);
             return future;
         }
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Before calling this operation, initialize <code>agentloop_bot</code> by using <code>CreateLoopieAgent</code> and call <code>CreateLoopieThread</code> to obtain the <code>threadId</code>. Use <code>action=create</code> for both the first question and follow-up questions. Read the SSE events one by one, parse the JSON in <code>data</code>, and concatenate the text fragments in <code>messages[].contents[]</code> in order. Failures before the stream starts are returned as HTTP error responses. After the stream starts, you must handle <code>error</code> events.
+     * Sending <code>create</code> concurrently in the same conversation aborts the previous generation. Disconnecting does not actively stop the conversation. To reconnect, set the action to <code>reconnect</code>. To stop the generation, set the action to <code>stop</code>.</p>
+     * 
+     * @param request the request parameters of CreateChat  CreateChatRequest
+     * @return CreateChatResponse
+     */
+    @Override
+    public CompletableFuture<CreateChatResponse> createChat(CreateChatRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("CreateChat").setMethod(HttpMethod.POST).setPathRegex("/chat").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(CreateChatResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<CreateChatResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    @Override
+    public CompletableFuture<CreateChatResponse> createChatWithRequestBody(CreateChatRequest request, RequestBody requestBody) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("CreateChat").setMethod(HttpMethod.POST).setPathRegex("/chat").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withRequestBody(requestBody).withOutput(CreateChatResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<CreateChatResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    @Override
+    public <ReturnT> CompletableFuture<ReturnT> createChatWithAsyncResponseHandler(CreateChatRequest request, AsyncResponseHandler<CreateChatResponse, ReturnT> responseHandler) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("CreateChat").setMethod(HttpMethod.POST).setPathRegex("/chat").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withResponseHandler(responseHandler).withOutput(CreateChatResponse.create());
+            return this.handler.execute(params)
+                    .thenCompose((output) -> CompletableFuture.completedFuture(responseHandler.transform((CreateChatResponse)output)));
+        } catch (Exception e) {
+            CompletableFuture<ReturnT> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    @Override
+    public ResponseIterable<CreateChatResponseBody> createChatWithResponseIterable(CreateChatRequest request) {
+        this.handler.validateRequestModel(request);
+        TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.SSE).setAction("CreateChat").setMethod(HttpMethod.POST).setPathRegex("/chat").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+        CreateChatResponseBodyIterator iterator = CreateChatResponseBodyIterator.create();
+        ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withHttpResponseHandler(new SSEHttpResponseHandler(iterator));
+        this.handler.execute(params);
+        return new ResponseIterable<>(iterator);
     }
 
     /**
@@ -314,6 +376,69 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <p>首次使用全局助手前调用一次，将 <code>name</code> 设为 <code>agentloop_bot</code>。同一主账号使用相同名称重复创建会返回成功并保留已有配置。创建后可调用 <code>GetLoopieAgent</code> 查询，或调用 <code>CreateLoopieThread</code> 创建会话。</p>
+     * 
+     * @param request the request parameters of CreateLoopieAgent  CreateLoopieAgentRequest
+     * @return CreateLoopieAgentResponse
+     */
+    @Override
+    public CompletableFuture<CreateLoopieAgentResponse> createLoopieAgent(CreateLoopieAgentRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("CreateLoopieAgent").setMethod(HttpMethod.POST).setPathRegex("/api/v1/agents").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(CreateLoopieAgentResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<CreateLoopieAgentResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Before the expire time, submit a form to the host by using OSS PostObject in multipart/form-data format. The file field must be placed at the end. Set the form key to the dir value concatenated with the file name. The artifact path used for subsequent queries and downloads is the artifactPath value concatenated with the file name. The file size cannot exceed maxSize. Files with the same name in the same directory are overwritten. Use a unique subdirectory or file name, keep the upload credentials secure, and do not write them to logs.</p>
+     * 
+     * @param request the request parameters of CreateLoopieArtifactUploadToken  CreateLoopieArtifactUploadTokenRequest
+     * @return CreateLoopieArtifactUploadTokenResponse
+     */
+    @Override
+    public CompletableFuture<CreateLoopieArtifactUploadTokenResponse> createLoopieArtifactUploadToken(CreateLoopieArtifactUploadTokenRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("CreateLoopieArtifactUploadToken").setMethod(HttpMethod.POST).setPathRegex("/api/v1/agent/artifact/uploadToken").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(CreateLoopieArtifactUploadTokenResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<CreateLoopieArtifactUploadTokenResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Before using this API for the first time, call CreateLoopieAgent to initialize agentloop_bot. The agentspace, entry_type (fixed to global_assistant), and business_region parameters are required in attributes. Save the returned threadId and reuse it in subsequent conversations. Repeated calls create multiple sessions.</p>
+     * 
+     * @param request the request parameters of CreateLoopieThread  CreateLoopieThreadRequest
+     * @return CreateLoopieThreadResponse
+     */
+    @Override
+    public CompletableFuture<CreateLoopieThreadResponse> createLoopieThread(CreateLoopieThreadRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("CreateLoopieThread").setMethod(HttpMethod.POST).setPathRegex("/api/v1/agents/{name}/threads").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(CreateLoopieThreadResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<CreateLoopieThreadResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
      * @param request the request parameters of CreateMultiModalTask  CreateMultiModalTaskRequest
      * @return CreateMultiModalTaskResponse
      */
@@ -333,7 +458,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Creates an optimization project and prepares associated resources. Returns 400 InvalidParameter if the parameters are invalid, 404 AgentSpaceNotExist if the space does not exist, and 409 OptimizationProjectAlreadyExist if the name or the canonicalized dataset key is already in use. Returns 409 IdempotentParameterMismatch if the same token is used for different requests. Returns 409 OptimizationProjectConflict if a resource status conflict occurs, and 409 AgentSpaceOperationInProgress if the AgentSpace is processing other resource operations. The error response includes requestId, code, and message.</p>
+     * <p>Creates an optimization project and prepares associated resources. Returns 400 InvalidParameter if a parameter is invalid, 404 AgentSpaceNotExist if the space does not exist, and 409 OptimizationProjectAlreadyExist if the name or canonicalized dataset key is already in use. Returns 409 IdempotentParameterMismatch if the same token is used for different requests. Returns 409 OptimizationProjectConflict if a resource status conflict occurs, and 409 AgentSpaceOperationInProgress if the AgentSpace is processing other resource operations. The error response includes requestId, code, and message.</p>
      * 
      * @param request the request parameters of CreateOptimizationProject  CreateOptimizationProjectRequest
      * @return CreateOptimizationProjectResponse
@@ -650,7 +775,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Deletes a project and its self-managed exclusive nodes by name. By default, self-managed exclusive datasets are also deleted. External or shared resources are retained. If a project with the same name is recreated, subsequent requests apply to the new project. If the project is already deleted or does not exist, the response still returns deleted=true. If the AgentSpace does not exist, a 404 AgentSpaceNotExist error is returned. If a resource status conflict occurs, a 409 OptimizationProjectConflict error is returned. If the AgentSpace is processing other resource operations, a 409 AgentSpaceOperationInProgress error is returned. The error response includes requestId, code, and message.</p>
+     * <p>Deletes a project and its self-managed exclusive nodes by name. By default, self-managed exclusive datasets are also deleted. External or shared resources are retained. If a project with the same name is recreated, subsequent requests apply to the new project. Returns deleted=true even if the project is already deleted or does not exist. Returns 404 AgentSpaceNotExist if the AgentSpace does not exist. Returns 409 OptimizationProjectConflict if a resource status conflict occurs, or 409 AgentSpaceOperationInProgress if the AgentSpace is processing other resource operations. The error response includes requestId, code, and message.</p>
      * 
      * @param request the request parameters of DeleteOptimizationProject  DeleteOptimizationProjectRequest
      * @return DeleteOptimizationProjectResponse
@@ -1003,7 +1128,91 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Queries a specified optimization project and its associated datasets, nodes, and evaluation configurations. If the AgentSpace or project does not exist, the system returns a 404 AgentSpaceNotExist or 404 OptimizationProjectNotExist error, respectively. The error response includes requestId, code, and message.</p>
+     * <p>Currently, the <code>name</code> parameter is fixed to <code>agentloop_bot</code>. Call <code>CreateLoopieAgent</code> to initialize the agent before the first use.</p>
+     * 
+     * @param request the request parameters of GetLoopieAgent  GetLoopieAgentRequest
+     * @return GetLoopieAgentResponse
+     */
+    @Override
+    public CompletableFuture<GetLoopieAgentResponse> getLoopieAgent(GetLoopieAgentRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("GetLoopieAgent").setMethod(HttpMethod.GET).setPathRegex("/api/v1/agents/{name}").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(GetLoopieAgentResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<GetLoopieAgentResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>请在返回的 <code>expire</code> 时间前使用下载地址。<code>artifactPath</code> 须指向具体文件（不能以 <code>/</code> 结尾）。地址包含签名信息，请勿写入日志或转发给无权访问的人员；失效后可重新申请。</p>
+     * 
+     * @param request the request parameters of GetLoopieArtifactDownloadUrl  GetLoopieArtifactDownloadUrlRequest
+     * @return GetLoopieArtifactDownloadUrlResponse
+     */
+    @Override
+    public CompletableFuture<GetLoopieArtifactDownloadUrlResponse> getLoopieArtifactDownloadUrl(GetLoopieArtifactDownloadUrlRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("GetLoopieArtifactDownloadUrl").setMethod(HttpMethod.GET).setPathRegex("/api/v1/agent/artifact/downloadUrl").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(GetLoopieArtifactDownloadUrlResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<GetLoopieArtifactDownloadUrlResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Obtain the <code>threadId</code> through <code>CreateLoopieThread</code> or <code>ListLoopieThreads</code>. To read historical messages, call <code>GetLoopieThreadData</code>.</p>
+     * 
+     * @param request the request parameters of GetLoopieThread  GetLoopieThreadRequest
+     * @return GetLoopieThreadResponse
+     */
+    @Override
+    public CompletableFuture<GetLoopieThreadResponse> getLoopieThread(GetLoopieThreadRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("GetLoopieThread").setMethod(HttpMethod.GET).setPathRegex("/api/v1/agents/{name}/threads/{threadId}").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(GetLoopieThreadResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<GetLoopieThreadResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Use the threadId returned by CreateLoopieThread or ListLoopieThreads. Omit nextToken in the first request. If a non-empty nextToken is returned, use it to query the next page of the same session. The structure of a single message is consistent with the CreateChat response. The text of a user\&quot;s historical message may start with the <code>&lt;entry_context&gt;...&lt;/entry_context&gt;</code> system context tag, which can be stripped during display as needed.</p>
+     * 
+     * @param request the request parameters of GetLoopieThreadData  GetLoopieThreadDataRequest
+     * @return GetLoopieThreadDataResponse
+     */
+    @Override
+    public CompletableFuture<GetLoopieThreadDataResponse> getLoopieThreadData(GetLoopieThreadDataRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("GetLoopieThreadData").setMethod(HttpMethod.GET).setPathRegex("/api/v1/agents/{name}/threads/{threadId}/data").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(GetLoopieThreadDataResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<GetLoopieThreadDataResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Queries a specified optimization project and its associated datasets, nodes, and evaluation configurations. If the workspace or project does not exist, the system returns a 404 AgentSpaceNotExist or 404 OptimizationProjectNotExist error, respectively. The error response includes the requestId, code, and message.</p>
      * 
      * @param request the request parameters of GetOptimizationProject  GetOptimizationProjectRequest
      * @return GetOptimizationProjectResponse
@@ -1388,7 +1597,49 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Performs a paged query for optimization projects in the Active state within an AgentSpace in ascending order by project name. Returns 400 InvalidParameter if the paging parameters are invalid, and 404 AgentSpaceNotExist if the space does not exist. Fault responses include requestId, code, and message.</p>
+     * <p>The session artifact folder uses <code>threads/{threadId}/</code>, and the upload folder uses <code>upload/</code> (replace the placeholder with the actual session ID). The path must not contain <code>..</code>, backslashes, or control characters. When downloading a file, pass the returned file <code>path</code> to <code>GetLoopieArtifactDownloadUrl</code>.</p>
+     * 
+     * @param request the request parameters of ListLoopieArtifacts  ListLoopieArtifactsRequest
+     * @return ListLoopieArtifactsResponse
+     */
+    @Override
+    public CompletableFuture<ListLoopieArtifactsResponse> listLoopieArtifacts(ListLoopieArtifactsRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("ListLoopieArtifacts").setMethod(HttpMethod.GET).setPathRegex("/api/v1/agents/{name}/artifacts").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(ListLoopieArtifactsResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<ListLoopieArtifactsResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Omit <code>nextToken</code> in the first request. If a non-empty <code>nextToken</code> is returned, keep the filter conditions unchanged and continue to paginate, even if the <code>threads</code> array on the current page is empty. When filtering for global assistant sessions, filter by <code>attributes.entry_type</code> being <code>global_assistant</code> in the returned items.</p>
+     * 
+     * @param request the request parameters of ListLoopieThreads  ListLoopieThreadsRequest
+     * @return ListLoopieThreadsResponse
+     */
+    @Override
+    public CompletableFuture<ListLoopieThreadsResponse> listLoopieThreads(ListLoopieThreadsRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("ListLoopieThreads").setMethod(HttpMethod.GET).setPathRegex("/api/v1/agents/{name}/threads").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(ListLoopieThreadsResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<ListLoopieThreadsResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Performs a paged query of optimization projects in the Active state within an AgentSpace in ascending order by project name. Returns a 400 InvalidParameter fault if the paging parameters are invalid, and a 404 AgentSpaceNotExist fault if the space does not exist. The fault response includes the requestId, code, and message.</p>
      * 
      * @param request the request parameters of ListOptimizationProjects  ListOptimizationProjectsRequest
      * @return ListOptimizationProjectsResponse
@@ -1938,7 +2189,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Updates the configurations explicitly passed in the request body and synchronizes only the task policies affected by the changes. Returns 400 InvalidParameter if a parameter is invalid, 404 AgentSpaceNotExist or 404 OptimizationProjectNotExist if the workspace or project does not exist. Returns 409 IdempotentParameterMismatch if the same token is used for different requests. Returns 409 OptimizationProjectConflict if a resource status conflict occurs, or 409 AgentSpaceOperationInProgress if the AgentSpace is processing other resource operations. The error response includes requestId, code, and message.</p>
+     * <p>Updates the configurations explicitly passed in the request body and synchronizes only the task policies affected by the changes. Returns 400 InvalidParameter if a parameter is invalid. Returns 404 AgentSpaceNotExist or 404 OptimizationProjectNotExist if the space or project does not exist. Returns 409 IdempotentParameterMismatch if the same token is used for different requests. Returns 409 OptimizationProjectConflict if a resource status conflict occurs. Returns 409 AgentSpaceOperationInProgress if the AgentSpace is processing other resource operations. The error response includes requestId, code, and message.</p>
      * 
      * @param request the request parameters of UpdateOptimizationProject  UpdateOptimizationProjectRequest
      * @return UpdateOptimizationProjectResponse

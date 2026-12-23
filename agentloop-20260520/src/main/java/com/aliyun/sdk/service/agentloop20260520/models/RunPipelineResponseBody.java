@@ -32,12 +32,16 @@ public class RunPipelineResponseBody extends TeaModel {
     @com.aliyun.core.annotation.NameInMap("status")
     private String status;
 
+    @com.aliyun.core.annotation.NameInMap("triggerType")
+    private String triggerType;
+
     private RunPipelineResponseBody(Builder builder) {
         this.agentSpaceName = builder.agentSpaceName;
         this.pipelineName = builder.pipelineName;
         this.requestId = builder.requestId;
         this.runId = builder.runId;
         this.status = builder.status;
+        this.triggerType = builder.triggerType;
     }
 
     public static Builder builder() {
@@ -87,12 +91,20 @@ public class RunPipelineResponseBody extends TeaModel {
         return this.status;
     }
 
+    /**
+     * @return triggerType
+     */
+    public String getTriggerType() {
+        return this.triggerType;
+    }
+
     public static final class Builder {
         private String agentSpaceName; 
         private String pipelineName; 
         private String requestId; 
         private String runId; 
         private String status; 
+        private String triggerType; 
 
         private Builder() {
         } 
@@ -103,6 +115,7 @@ public class RunPipelineResponseBody extends TeaModel {
             this.requestId = model.requestId;
             this.runId = model.runId;
             this.status = model.status;
+            this.triggerType = model.triggerType;
         } 
 
         /**
@@ -157,6 +170,17 @@ public class RunPipelineResponseBody extends TeaModel {
          */
         public Builder status(String status) {
             this.status = status;
+            return this;
+        }
+
+        /**
+         * <p>The trigger type. A standard run returns RunOnce, and a historical backfill returns Backfill. If a retry uses the same client token, the trigger type of the original run is returned.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Backfill</p>
+         */
+        public Builder triggerType(String triggerType) {
+            this.triggerType = triggerType;
             return this;
         }
 

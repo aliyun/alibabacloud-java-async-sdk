@@ -171,10 +171,7 @@ public class AnalysisTask extends TeaModel {
         } 
 
         /**
-         * <p>The time when the task was completed. The value is a UNIX timestamp in milliseconds.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>1789747260000</p>
+         * completedAt.
          */
         public Builder completedAt(Long completedAt) {
             this.completedAt = completedAt;
@@ -182,10 +179,7 @@ public class AnalysisTask extends TeaModel {
         }
 
         /**
-         * <p>The time when the task was created. The value is a UNIX timestamp in milliseconds.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>1789747200000</p>
+         * createdAt.
          */
         public Builder createdAt(Long createdAt) {
             this.createdAt = createdAt;
@@ -193,10 +187,7 @@ public class AnalysisTask extends TeaModel {
         }
 
         /**
-         * <p>The error code returned when the task fails.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>NO_VALID_ATTRIBUTION_LABEL</p>
+         * errorCode.
          */
         public Builder errorCode(String errorCode) {
             this.errorCode = errorCode;
@@ -204,10 +195,7 @@ public class AnalysisTask extends TeaModel {
         }
 
         /**
-         * <p>The error message returned when the task fails.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>No valid attribution label was found</p>
+         * errorMessage.
          */
         public Builder errorMessage(String errorMessage) {
             this.errorMessage = errorMessage;
@@ -215,15 +203,7 @@ public class AnalysisTask extends TeaModel {
         }
 
         /**
-         * <p>The generated analysis report. This field is typically not returned by list operations.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>{
-         *     &quot;rootReportId&quot;: &quot;ffwqdqwdqwdqef&quot;,
-         *     &quot;reportUri&quot;: &quot;<a href="https://test.test.test/">https://test.test.test/</a>&quot;,
-         *     &quot;reportSha256&quot;: &quot;adevfadcasdqwcf&quot;,
-         *     &quot;reportBytes&quot;: 12471952812412
-         * }</p>
+         * report.
          */
         public Builder report(java.util.Map<String, ?> report) {
             this.report = report;
@@ -231,10 +211,7 @@ public class AnalysisTask extends TeaModel {
         }
 
         /**
-         * <p>The number of evaluation details selected by the user.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>20</p>
+         * selectedCount.
          */
         public Builder selectedCount(Integer selectedCount) {
             this.selectedCount = selectedCount;
@@ -242,10 +219,7 @@ public class AnalysisTask extends TeaModel {
         }
 
         /**
-         * <p>The status of the task. Valid values: PENDING, RUNNING, SUCCEEDED, PARTIAL_SUCCEEDED, or FAILED.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>SUCCEEDED</p>
+         * status.
          */
         public Builder status(String status) {
             this.status = status;
@@ -253,10 +227,7 @@ public class AnalysisTask extends TeaModel {
         }
 
         /**
-         * <p>The ID of the analysis task.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>analysis-task-8b36f2e2b1f94f9c91ce7a4b0f6d9c25</p>
+         * taskId.
          */
         public Builder taskId(String taskId) {
             this.taskId = taskId;
@@ -264,10 +235,7 @@ public class AnalysisTask extends TeaModel {
         }
 
         /**
-         * <p>The name of the analysis task.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>Low-score sample attribution analysis</p>
+         * taskName.
          */
         public Builder taskName(String taskName) {
             this.taskName = taskName;
@@ -275,10 +243,7 @@ public class AnalysisTask extends TeaModel {
         }
 
         /**
-         * <p>The type of the analysis task.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>ATTRIBUTION_SUMMARY</p>
+         * taskType.
          */
         public Builder taskType(String taskType) {
             this.taskType = taskType;

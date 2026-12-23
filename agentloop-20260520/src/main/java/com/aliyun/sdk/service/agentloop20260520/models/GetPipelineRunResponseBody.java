@@ -26,6 +26,12 @@ public class GetPipelineRunResponseBody extends TeaModel {
     @com.aliyun.core.annotation.NameInMap("attempt")
     private Integer attempt;
 
+    @com.aliyun.core.annotation.NameInMap("backfill")
+    private Backfill backfill;
+
+    @com.aliyun.core.annotation.NameInMap("backfillStats")
+    private BackfillStats backfillStats;
+
     @com.aliyun.core.annotation.NameInMap("errorCode")
     private String errorCode;
 
@@ -90,6 +96,8 @@ public class GetPipelineRunResponseBody extends TeaModel {
         this.agentSpaceName = builder.agentSpaceName;
         this.asyncNodes = builder.asyncNodes;
         this.attempt = builder.attempt;
+        this.backfill = builder.backfill;
+        this.backfillStats = builder.backfillStats;
         this.errorCode = builder.errorCode;
         this.errorMessage = builder.errorMessage;
         this.finishTime = builder.finishTime;
@@ -143,6 +151,20 @@ public class GetPipelineRunResponseBody extends TeaModel {
      */
     public Integer getAttempt() {
         return this.attempt;
+    }
+
+    /**
+     * @return backfill
+     */
+    public Backfill getBackfill() {
+        return this.backfill;
+    }
+
+    /**
+     * @return backfillStats
+     */
+    public BackfillStats getBackfillStats() {
+        return this.backfillStats;
     }
 
     /**
@@ -289,6 +311,8 @@ public class GetPipelineRunResponseBody extends TeaModel {
         private String agentSpaceName; 
         private java.util.List<AsyncNodes> asyncNodes; 
         private Integer attempt; 
+        private Backfill backfill; 
+        private BackfillStats backfillStats; 
         private String errorCode; 
         private String errorMessage; 
         private String finishTime; 
@@ -317,6 +341,8 @@ public class GetPipelineRunResponseBody extends TeaModel {
             this.agentSpaceName = model.agentSpaceName;
             this.asyncNodes = model.asyncNodes;
             this.attempt = model.attempt;
+            this.backfill = model.backfill;
+            this.backfillStats = model.backfillStats;
             this.errorCode = model.errorCode;
             this.errorMessage = model.errorMessage;
             this.finishTime = model.finishTime;
@@ -366,6 +392,22 @@ public class GetPipelineRunResponseBody extends TeaModel {
          */
         public Builder attempt(Integer attempt) {
             this.attempt = attempt;
+            return this;
+        }
+
+        /**
+         * <p>The frozen configuration for the current backfill.</p>
+         */
+        public Builder backfill(Backfill backfill) {
+            this.backfill = backfill;
+            return this;
+        }
+
+        /**
+         * <p>The write statistics for the backfill. This applies only to backfills. It indicates the current progress during execution and may be omitted if statistics are not yet available.</p>
+         */
+        public Builder backfillStats(BackfillStats backfillStats) {
+            this.backfillStats = backfillStats;
             return this;
         }
 
@@ -577,7 +619,7 @@ public class GetPipelineRunResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The trigger type. Valid values: Scheduled, Manual, and RunOnce.</p>
+         * <p>The trigger type: Scheduled, Manual, or RunOnce.</p>
          * 
          * <strong>example:</strong>
          * <p>Scheduled</p>
@@ -1029,6 +1071,261 @@ public class GetPipelineRunResponseBody extends TeaModel {
 
             public AsyncNodes build() {
                 return new AsyncNodes(this);
+            } 
+
+        } 
+
+    }
+    /**
+     * 
+     * {@link GetPipelineRunResponseBody} extends {@link TeaModel}
+     *
+     * <p>GetPipelineRunResponseBody</p>
+     */
+    public static class Backfill extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("backfillId")
+        private String backfillId;
+
+        @com.aliyun.core.annotation.NameInMap("keyColumns")
+        private java.util.List<String> keyColumns;
+
+        @com.aliyun.core.annotation.NameInMap("onConflict")
+        private String onConflict;
+
+        private Backfill(Builder builder) {
+            this.backfillId = builder.backfillId;
+            this.keyColumns = builder.keyColumns;
+            this.onConflict = builder.onConflict;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static Backfill create() {
+            return builder().build();
+        }
+
+        /**
+         * @return backfillId
+         */
+        public String getBackfillId() {
+            return this.backfillId;
+        }
+
+        /**
+         * @return keyColumns
+         */
+        public java.util.List<String> getKeyColumns() {
+            return this.keyColumns;
+        }
+
+        /**
+         * @return onConflict
+         */
+        public String getOnConflict() {
+            return this.onConflict;
+        }
+
+        public static final class Builder {
+            private String backfillId; 
+            private java.util.List<String> keyColumns; 
+            private String onConflict; 
+
+            private Builder() {
+            } 
+
+            private Builder(Backfill model) {
+                this.backfillId = model.backfillId;
+                this.keyColumns = model.keyColumns;
+                this.onConflict = model.onConflict;
+            } 
+
+            /**
+             * <p>The UUID v4 confirmed for the current run, which is shared across all windows.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>e806cf4b-3548-45cc-9404-0f1567aa2147</p>
+             */
+            public Builder backfillId(String backfillId) {
+                this.backfillId = backfillId;
+                return this;
+            }
+
+            /**
+             * <p>The business key columns used to match the source table. At least one column must be selected. Records are considered identical only if the values in all selected columns are exactly the same.</p>
+             */
+            public Builder keyColumns(java.util.List<String> keyColumns) {
+                this.keyColumns = keyColumns;
+                return this;
+            }
+
+            /**
+             * <p>The policy for handling business key conflicts. Valid values: SkipExisting (skips existing records) and UpdateExisting (updates changed writable columns only when the business key uniquely matches). Both policies insert missing records.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>SkipExisting</p>
+             */
+            public Builder onConflict(String onConflict) {
+                this.onConflict = onConflict;
+                return this;
+            }
+
+            public Backfill build() {
+                return new Backfill(this);
+            } 
+
+        } 
+
+    }
+    /**
+     * 
+     * {@link GetPipelineRunResponseBody} extends {@link TeaModel}
+     *
+     * <p>GetPipelineRunResponseBody</p>
+     */
+    public static class BackfillStats extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("conflicts")
+        private Long conflicts;
+
+        @com.aliyun.core.annotation.NameInMap("inserted")
+        private Long inserted;
+
+        @com.aliyun.core.annotation.NameInMap("skipped")
+        private Long skipped;
+
+        @com.aliyun.core.annotation.NameInMap("unconfirmed")
+        private Long unconfirmed;
+
+        @com.aliyun.core.annotation.NameInMap("updated")
+        private Long updated;
+
+        private BackfillStats(Builder builder) {
+            this.conflicts = builder.conflicts;
+            this.inserted = builder.inserted;
+            this.skipped = builder.skipped;
+            this.unconfirmed = builder.unconfirmed;
+            this.updated = builder.updated;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static BackfillStats create() {
+            return builder().build();
+        }
+
+        /**
+         * @return conflicts
+         */
+        public Long getConflicts() {
+            return this.conflicts;
+        }
+
+        /**
+         * @return inserted
+         */
+        public Long getInserted() {
+            return this.inserted;
+        }
+
+        /**
+         * @return skipped
+         */
+        public Long getSkipped() {
+            return this.skipped;
+        }
+
+        /**
+         * @return unconfirmed
+         */
+        public Long getUnconfirmed() {
+            return this.unconfirmed;
+        }
+
+        /**
+         * @return updated
+         */
+        public Long getUpdated() {
+            return this.updated;
+        }
+
+        public static final class Builder {
+            private Long conflicts; 
+            private Long inserted; 
+            private Long skipped; 
+            private Long unconfirmed; 
+            private Long updated; 
+
+            private Builder() {
+            } 
+
+            private Builder(BackfillStats model) {
+                this.conflicts = model.conflicts;
+                this.inserted = model.inserted;
+                this.skipped = model.skipped;
+                this.unconfirmed = model.unconfirmed;
+                this.updated = model.updated;
+            } 
+
+            /**
+             * <p>The number of records that cannot be written due to invalid business keys, multiple row matches during overwrites, or different values for the same key on the same page.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>0</p>
+             */
+            public Builder conflicts(Long conflicts) {
+                this.conflicts = conflicts;
+                return this;
+            }
+
+            /**
+             * <p>The number of records that are confirmed to be inserted.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>9</p>
+             */
+            public Builder inserted(Long inserted) {
+                this.inserted = inserted;
+                return this;
+            }
+
+            /**
+             * <p>The number of records skipped based on the policy after an existing business key is matched. This includes duplicate inputs with identical content within the same batch.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>15</p>
+             */
+            public Builder skipped(Long skipped) {
+                this.skipped = skipped;
+                return this;
+            }
+
+            /**
+             * <p>The number of records whose write results cannot be confirmed. Verify the destination data first to prevent duplicate writes.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>0</p>
+             */
+            public Builder unconfirmed(Long unconfirmed) {
+                this.unconfirmed = unconfirmed;
+                return this;
+            }
+
+            /**
+             * <p>The number of records that are confirmed to be updated. This value is 0 when the SkipExisting policy is used.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>0</p>
+             */
+            public Builder updated(Long updated) {
+                this.updated = updated;
+                return this;
+            }
+
+            public BackfillStats build() {
+                return new BackfillStats(this);
             } 
 
         } 
