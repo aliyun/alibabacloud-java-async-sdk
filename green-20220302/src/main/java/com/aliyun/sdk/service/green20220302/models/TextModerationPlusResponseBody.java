@@ -93,7 +93,7 @@ public class TextModerationPlusResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The return code. A value of 200 indicates success.</p>
+         * <p>The status code. A value of 200 indicates success.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -205,10 +205,10 @@ public class TextModerationPlusResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The answer.</p>
+             * <p>The reply.</p>
              * 
              * <strong>example:</strong>
-             * <p>This is a sample answer</p>
+             * <p>This is a sample reply</p>
              */
             public Builder answer(String answer) {
                 this.answer = answer;
@@ -416,7 +416,7 @@ public class TextModerationPlusResponseBody extends TeaModel {
              * <p>The output content.</p>
              * 
              * <strong>example:</strong>
-             * <p>Normal. The text contains no risky content</p>
+             * <p>Normal. No risk content is detected in the text</p>
              */
             public Builder outputText(String outputText) {
                 this.outputText = outputText;
@@ -540,7 +540,7 @@ public class TextModerationPlusResponseBody extends TeaModel {
              * <p>The matched keywords, separated by commas.</p>
              * 
              * <strong>example:</strong>
-             * <p>Custom keywords</p>
+             * <p>Custom keyword</p>
              */
             public Builder keyWords(String keyWords) {
                 this.keyWords = keyWords;
@@ -642,7 +642,7 @@ public class TextModerationPlusResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The violating keyword.</p>
+             * <p>The non-compliant keyword.</p>
              * 
              * <strong>example:</strong>
              * <p>Word A</p>
@@ -786,7 +786,7 @@ public class TextModerationPlusResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The custom keyword matches.</p>
+             * <p>The matched custom keywords.</p>
              */
             public Builder customizedHit(java.util.List<CustomizedHit> customizedHit) {
                 this.customizedHit = customizedHit;
@@ -816,7 +816,7 @@ public class TextModerationPlusResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The position information of risk words.</p>
+             * <p>The position information of the risk words.</p>
              */
             public Builder riskPositions(java.util.List<RiskPositions> riskPositions) {
                 this.riskPositions = riskPositions;
@@ -1176,7 +1176,7 @@ public class TextModerationPlusResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The AccountId parameter specified in the request.</p>
+             * <p>The AccountId parameter provided in the request.</p>
              * 
              * <strong>example:</strong>
              * <p>123456789</p>
@@ -1216,7 +1216,7 @@ public class TextModerationPlusResponseBody extends TeaModel {
             /**
              * <p>The data ID of the moderated object.</p>
              * <blockquote>
-             * <p>If dataId is specified in the request parameters, the corresponding data ID is returned here.</p>
+             * <p>If you specify the dataId request parameter, the corresponding data ID is returned.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -1247,7 +1247,7 @@ public class TextModerationPlusResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the manual moderation task.</p>
+             * <p>The ID of the manual review task.</p>
              * 
              * <strong>example:</strong>
              * <p>xxxxx-xxxxx</p>

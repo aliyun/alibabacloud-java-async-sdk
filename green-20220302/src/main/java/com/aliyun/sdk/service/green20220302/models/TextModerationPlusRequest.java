@@ -76,7 +76,7 @@ public class TextModerationPlusRequest extends Request {
          * <p>The type of the moderation service.</p>
          * 
          * <strong>example:</strong>
-         * <p>ugc_moderation_byllm</p>
+         * <p>ugc_moderation_byllm_pro</p>
          */
         public Builder service(String service) {
             this.putBodyParameter("Service", service);
@@ -85,7 +85,7 @@ public class TextModerationPlusRequest extends Request {
         }
 
         /**
-         * <p>The parameter set required for the moderation service. The value is a JSON string.</p>
+         * <p>The parameter set required by the moderation service. The value is a JSON string.</p>
          * 
          * <strong>example:</strong>
          * <p>{
