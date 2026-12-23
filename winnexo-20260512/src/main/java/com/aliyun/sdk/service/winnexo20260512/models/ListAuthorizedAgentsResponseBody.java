@@ -23,6 +23,9 @@ public class ListAuthorizedAgentsResponseBody extends TeaModel {
     @com.aliyun.core.annotation.NameInMap("code")
     private String code;
 
+    @com.aliyun.core.annotation.NameInMap("items")
+    private java.util.List<Items> items;
+
     @com.aliyun.core.annotation.NameInMap("message")
     private String message;
 
@@ -32,6 +35,7 @@ public class ListAuthorizedAgentsResponseBody extends TeaModel {
     private ListAuthorizedAgentsResponseBody(Builder builder) {
         this.agentNames = builder.agentNames;
         this.code = builder.code;
+        this.items = builder.items;
         this.message = builder.message;
         this.requestId = builder.requestId;
     }
@@ -63,6 +67,13 @@ public class ListAuthorizedAgentsResponseBody extends TeaModel {
     }
 
     /**
+     * @return items
+     */
+    public java.util.List<Items> getItems() {
+        return this.items;
+    }
+
+    /**
      * @return message
      */
     public String getMessage() {
@@ -79,6 +90,7 @@ public class ListAuthorizedAgentsResponseBody extends TeaModel {
     public static final class Builder {
         private java.util.List<String> agentNames; 
         private String code; 
+        private java.util.List<Items> items; 
         private String message; 
         private String requestId; 
 
@@ -88,6 +100,7 @@ public class ListAuthorizedAgentsResponseBody extends TeaModel {
         private Builder(ListAuthorizedAgentsResponseBody model) {
             this.agentNames = model.agentNames;
             this.code = model.code;
+            this.items = model.items;
             this.message = model.message;
             this.requestId = model.requestId;
         } 
@@ -111,6 +124,14 @@ public class ListAuthorizedAgentsResponseBody extends TeaModel {
          */
         public Builder code(String code) {
             this.code = code;
+            return this;
+        }
+
+        /**
+         * <p>与 agentNames 同序的授权数字员工展示信息</p>
+         */
+        public Builder items(java.util.List<Items> items) {
+            this.items = items;
             return this;
         }
 
@@ -142,4 +163,109 @@ public class ListAuthorizedAgentsResponseBody extends TeaModel {
 
     } 
 
+    /**
+     * 
+     * {@link ListAuthorizedAgentsResponseBody} extends {@link TeaModel}
+     *
+     * <p>ListAuthorizedAgentsResponseBody</p>
+     */
+    public static class Items extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("avatarUrl")
+        private String avatarUrl;
+
+        @com.aliyun.core.annotation.NameInMap("displayName")
+        private String displayName;
+
+        @com.aliyun.core.annotation.NameInMap("operatingObjectName")
+        private String operatingObjectName;
+
+        private Items(Builder builder) {
+            this.avatarUrl = builder.avatarUrl;
+            this.displayName = builder.displayName;
+            this.operatingObjectName = builder.operatingObjectName;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static Items create() {
+            return builder().build();
+        }
+
+        /**
+         * @return avatarUrl
+         */
+        public String getAvatarUrl() {
+            return this.avatarUrl;
+        }
+
+        /**
+         * @return displayName
+         */
+        public String getDisplayName() {
+            return this.displayName;
+        }
+
+        /**
+         * @return operatingObjectName
+         */
+        public String getOperatingObjectName() {
+            return this.operatingObjectName;
+        }
+
+        public static final class Builder {
+            private String avatarUrl; 
+            private String displayName; 
+            private String operatingObjectName; 
+
+            private Builder() {
+            } 
+
+            private Builder(Items model) {
+                this.avatarUrl = model.avatarUrl;
+                this.displayName = model.displayName;
+                this.operatingObjectName = model.operatingObjectName;
+            } 
+
+            /**
+             * <p>头像地址，未配置或有歧义时返回空字符串</p>
+             * 
+             * <strong>example:</strong>
+             * <p><a href="https://example.com/avatar.png">https://example.com/avatar.png</a></p>
+             */
+            public Builder avatarUrl(String avatarUrl) {
+                this.avatarUrl = avatarUrl;
+                return this;
+            }
+
+            /**
+             * <p>展示名，缺失或有歧义时返回技术名</p>
+             * 
+             * <strong>example:</strong>
+             * <p>销售助手</p>
+             */
+            public Builder displayName(String displayName) {
+                this.displayName = displayName;
+                return this;
+            }
+
+            /**
+             * <p>数字员工技术名</p>
+             * 
+             * <strong>example:</strong>
+             * <p>sales</p>
+             */
+            public Builder operatingObjectName(String operatingObjectName) {
+                this.operatingObjectName = operatingObjectName;
+                return this;
+            }
+
+            public Items build() {
+                return new Items(this);
+            } 
+
+        } 
+
+    }
 }

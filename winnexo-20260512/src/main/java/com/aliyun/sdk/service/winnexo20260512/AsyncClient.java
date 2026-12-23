@@ -690,6 +690,24 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
+     * <p>Follow-up questions are supported only for general analysis, thumbs-up and thumbs-down analysis, and credit consumption. After the request is accepted, use the execution ID and turn ID to query the response.</p>
+     * 
+     * @param request the request parameters of CreateSessionScanMessage  CreateSessionScanMessageRequest
+     * @return CreateSessionScanMessageResponse
+     */
+    CompletableFuture<CreateSessionScanMessageResponse> createSessionScanMessage(CreateSessionScanMessageRequest request);
+
+    /**
+     * <b>description</b> :
+     * <p>Saves a manual or scheduled task. A manual task can be submitted for immediate first execution, while a scheduled task returns its enabled status and next run time.</p>
+     * 
+     * @param request the request parameters of CreateSessionScanTask  CreateSessionScanTaskRequest
+     * @return CreateSessionScanTaskResponse
+     */
+    CompletableFuture<CreateSessionScanTaskResponse> createSessionScanTask(CreateSessionScanTaskRequest request);
+
+    /**
+     * <b>description</b> :
      * <p>Creating an enterprise knowledge base root directory requires the knowledge base management feature permission. Creating a subdirectory requires the management permission of the associated knowledge base. The newly added digital employee association and version summary fields are supported only for standard enterprise knowledge base root directories and cannot be submitted together with a non-null parentId. The directory creation and these configurations are atomically saved in the same operation. After the directory is created, you can use the returned directoryId to call GetKnowledgeBaseConfiguration or the intelligent index configuration API. This API does not have an idempotency key. If a timeout occurs, verify the creation result first to avoid duplicate creations.</p>
      * 
      * @param request the request parameters of CreateTenantDirectory  CreateTenantDirectoryRequest
@@ -805,7 +823,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>删除指定 Session 对应的 CodeAgent 沙箱资源。该操作只清理 CodeAgent 侧资源，不删除 WINNEXO 平台会话记录或聊天消息。</p>
+     * <p>Deletes the CodeAgent sandbox resources associated with the specified session. This operation only cleans up resources on the CodeAgent side and does not delete session records or chat messages on the WINNEXO platform.</p>
      * 
      * @param request the request parameters of DeleteAgentSession  DeleteAgentSessionRequest
      * @return DeleteAgentSessionResponse
@@ -1268,6 +1286,33 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
+     * <p>Queries the status, progress, and whether follow-up questions are allowed for a specified execution.</p>
+     * 
+     * @param request the request parameters of GetSessionScanExecution  GetSessionScanExecutionRequest
+     * @return GetSessionScanExecutionResponse
+     */
+    CompletableFuture<GetSessionScanExecutionResponse> getSessionScanExecution(GetSessionScanExecutionRequest request);
+
+    /**
+     * <b>description</b> :
+     * <p>Retrieves semantic optimization suggestions accessible to the user in a paginated format. For custom analysis, returns the initial report by default or the response for a specified turn.</p>
+     * 
+     * @param request the request parameters of GetSessionScanResult  GetSessionScanResultRequest
+     * @return GetSessionScanResultResponse
+     */
+    CompletableFuture<GetSessionScanResultResponse> getSessionScanResult(GetSessionScanResultRequest request);
+
+    /**
+     * <b>description</b> :
+     * <p>Retrieves the current version, full configuration, and available operations of a task for confirmation before editing or running.</p>
+     * 
+     * @param request the request parameters of GetSessionScanTask  GetSessionScanTaskRequest
+     * @return GetSessionScanTaskResponse
+     */
+    CompletableFuture<GetSessionScanTaskResponse> getSessionScanTask(GetSessionScanTaskRequest request);
+
+    /**
+     * <b>description</b> :
      * <h2>Request description</h2>
      * <p>Queries skill details by SkillCode or SkillName, including metadata, input parameter schema, and SKILL.md summary.</p>
      * <ul>
@@ -1563,6 +1608,15 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
+     * <p>Queries the enterprise public connections visible to the current user and the connections bound to a specified digital worker. Query separately for multiple workers. After selecting an available connection, send the connection code and the applicable environment identifier with the message.</p>
+     * 
+     * @param request the request parameters of ListAgentConnections  ListAgentConnectionsRequest
+     * @return ListAgentConnectionsResponse
+     */
+    CompletableFuture<ListAgentConnectionsResponse> listAgentConnections(ListAgentConnectionsRequest request);
+
+    /**
+     * <b>description</b> :
      * <p>Queries all digital employees of a tenant, including deactivated ones.
      *     Business logic:
      *     1. Constructs an AuthContext from the identity.
@@ -1653,6 +1707,15 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return ListAuthorizedUsersResponse
      */
     CompletableFuture<ListAuthorizedUsersResponse> listAuthorizedUsers(ListAuthorizedUsersRequest request);
+
+    /**
+     * <b>description</b> :
+     * <p>Queries published business actions visible to the current user. Supports joint matching with multiple digital employees, where matched items take priority. This query does not execute actions. After an action is selected, the action ID, published version, and name are sent along with the chat message.</p>
+     * 
+     * @param request the request parameters of ListAvailableBusinessActions  ListAvailableBusinessActionsRequest
+     * @return ListAvailableBusinessActionsResponse
+     */
+    CompletableFuture<ListAvailableBusinessActionsResponse> listAvailableBusinessActions(ListAvailableBusinessActionsRequest request);
 
     /**
      * <b>description</b> :
@@ -1831,7 +1894,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>查询当前调用者有权管理的数字员工。支持按关键词、启停状态和图谱筛选，并按技术名及数字员工 ID 排序。可选字段的 null 按省略处理，分页沿用默认值。调用者须为当前租户的有效成员，否则返回 ERR.Robject.Auth.PermissionDenied。</p>
+     * <p>Queries the digital employees that the current caller is authorized to manage. This operation supports filtering by keyword, activation status, and graph, and sorts the results by technical name and digital employee ID. Null values for optional fields are treated as omitted, and pagination uses default values. The caller must be a valid member of the current tenant. Otherwise, the ERR.Robject.Auth.PermissionDenied error is returned.</p>
      * 
      * @param request the request parameters of ListManagedAgents  ListManagedAgentsRequest
      * @return ListManagedAgentsResponse
@@ -1921,6 +1984,33 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return ListScheduledTasksResponse
      */
     CompletableFuture<ListScheduledTasksResponse> listScheduledTasks(ListScheduledTasksRequest request);
+
+    /**
+     * <b>description</b> :
+     * <p>Lists execution records in descending order of creation time with pagination. You can filter records by task definition.</p>
+     * 
+     * @param request the request parameters of ListSessionScanExecutions  ListSessionScanExecutionsRequest
+     * @return ListSessionScanExecutionsResponse
+     */
+    CompletableFuture<ListSessionScanExecutionsResponse> listSessionScanExecutions(ListSessionScanExecutionsRequest request);
+
+    /**
+     * <b>description</b> :
+     * <p>Retrieves the conversation history and unaccepted failed turns of a specified custom analysis execution by cursor.</p>
+     * 
+     * @param request the request parameters of ListSessionScanMessages  ListSessionScanMessagesRequest
+     * @return ListSessionScanMessagesResponse
+     */
+    CompletableFuture<ListSessionScanMessagesResponse> listSessionScanMessages(ListSessionScanMessagesRequest request);
+
+    /**
+     * <b>description</b> :
+     * <p>Lists the tasks of the current tenant in descending order of update time with pagination and allows filtering by execution mode.</p>
+     * 
+     * @param request the request parameters of ListSessionScanTasks  ListSessionScanTasksRequest
+     * @return ListSessionScanTasksResponse
+     */
+    CompletableFuture<ListSessionScanTasksResponse> listSessionScanTasks(ListSessionScanTasksRequest request);
 
     /**
      * <b>description</b> :
@@ -2695,6 +2785,15 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
+     * <p>Performs an asynchronous commit for a scan with the current configuration. You can use the returned execute ID to query the progress.</p>
+     * 
+     * @param request the request parameters of RunSessionScanTask  RunSessionScanTaskRequest
+     * @return RunSessionScanTaskResponse
+     */
+    CompletableFuture<RunSessionScanTaskResponse> runSessionScanTask(RunSessionScanTaskRequest request);
+
+    /**
+     * <b>description</b> :
      * <h2>Request description</h2>
      * <p>This operation supports only the asynchronous mode. After a request is submitted, the system immediately returns <code>RunId</code> and <code>Status=Running</code>. The client polls for the final result by using <code>GetSkillRun</code>.</p>
      * <ul>
@@ -3171,6 +3270,15 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return UpdateScheduledTaskResponse
      */
     CompletableFuture<UpdateScheduledTaskResponse> updateScheduledTask(UpdateScheduledTaskRequest request);
+
+    /**
+     * <b>description</b> :
+     * <p>Replaces the configuration of a manual task by version without affecting historical execution records or triggering a run.</p>
+     * 
+     * @param request the request parameters of UpdateSessionScanTask  UpdateSessionScanTaskRequest
+     * @return UpdateSessionScanTaskResponse
+     */
+    CompletableFuture<UpdateSessionScanTaskResponse> updateSessionScanTask(UpdateSessionScanTaskRequest request);
 
     /**
      * <b>description</b> :

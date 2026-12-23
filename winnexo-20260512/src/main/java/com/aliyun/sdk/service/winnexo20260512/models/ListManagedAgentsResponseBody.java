@@ -132,7 +132,7 @@ public class ListManagedAgentsResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>业务执行状态码，成功时为 200</p>
+         * <p>The business execution status code. A value of 200 indicates success.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -143,7 +143,7 @@ public class ListManagedAgentsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>本页可管理的数字员工摘要，无结果时为空数组</p>
+         * <p>The summaries of the manageable digital employees on the current page. If no results are found, an empty array is returned.</p>
          */
         public Builder items(java.util.List<Items> items) {
             this.items = items;
@@ -151,7 +151,7 @@ public class ListManagedAgentsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>业务结果描述，失败时包含错误说明</p>
+         * <p>The business result description. If the request fails, this parameter contains the error message.</p>
          * 
          * <strong>example:</strong>
          * <p>success</p>
@@ -162,7 +162,7 @@ public class ListManagedAgentsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>当前页码。请求从 1 开始，默认第 1 页</p>
+         * <p>The current page number. Pages start from 1. Default value: 1.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -173,7 +173,7 @@ public class ListManagedAgentsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>每页条数，默认 20，最大 100</p>
+         * <p>The number of entries per page. Default value: 20. Maximum value: 100.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -184,7 +184,7 @@ public class ListManagedAgentsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>本次请求的追踪标识</p>
+         * <p>The tracking ID of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>019FF406-1B10-0065-A97D-2D1920C2A03D</p>
@@ -195,7 +195,7 @@ public class ListManagedAgentsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>授权范围和筛选条件内的总记录数</p>
+         * <p>The total number of records within the authorization scope and filter conditions.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -316,7 +316,7 @@ public class ListManagedAgentsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>数字员工 ID，使用十进制字符串</p>
+             * <p>The ID of the digital employee, represented as a decimal string.</p>
              * 
              * <strong>example:</strong>
              * <p>123456</p>
@@ -327,7 +327,7 @@ public class ListManagedAgentsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>使用授权模式，SPECIFIED_USERS 为指定用户，ALL_USERS 为所有用户</p>
+             * <p>The authorization mode. Valid values: SPECIFIED_USERS: Specified users. ALL_USERS: All users.</p>
              * 
              * <strong>example:</strong>
              * <p>SPECIFIED_USERS</p>
@@ -338,10 +338,10 @@ public class ListManagedAgentsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>数字员工展示名，最长 100 字符</p>
+             * <p>The display name of the digital employee. Maximum length: 100 characters.</p>
              * 
              * <strong>example:</strong>
-             * <p>销售助理</p>
+             * <p>Sales Assistant</p>
              */
             public Builder displayName(String displayName) {
                 this.displayName = displayName;
@@ -349,7 +349,7 @@ public class ListManagedAgentsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>图谱技术名。未绑定时为空</p>
+             * <p>The technical name of the graph. This parameter is empty when no graph is bound.</p>
              * 
              * <strong>example:</strong>
              * <p>sales_graph</p>
@@ -360,7 +360,7 @@ public class ListManagedAgentsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>数字员工是否启用</p>
+             * <p>Indicates whether the digital employee is enabled.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -371,7 +371,7 @@ public class ListManagedAgentsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>租户内唯一的数字员工技术名</p>
+             * <p>The technical name of the digital employee, which is unique within the tenant.</p>
              * 
              * <strong>example:</strong>
              * <p>sales_assistant</p>

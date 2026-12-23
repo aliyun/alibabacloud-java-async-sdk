@@ -1145,8 +1145,23 @@ public class SendChatMessageRequest extends Request {
      * <p>SendChatMessageRequest</p>
      */
     public static class Segments extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("actionId")
+        private String actionId;
+
+        @com.aliyun.core.annotation.NameInMap("code")
+        private String code;
+
+        @com.aliyun.core.annotation.NameInMap("connectionId")
+        private String connectionId;
+
         @com.aliyun.core.annotation.NameInMap("content")
         private String content;
+
+        @com.aliyun.core.annotation.NameInMap("graphName")
+        private String graphName;
+
+        @com.aliyun.core.annotation.NameInMap("isDir")
+        private Boolean isDir;
 
         @com.aliyun.core.annotation.NameInMap("mentionType")
         private String mentionType;
@@ -1160,20 +1175,33 @@ public class SendChatMessageRequest extends Request {
         @com.aliyun.core.annotation.NameInMap("objectType")
         private String objectType;
 
+        @com.aliyun.core.annotation.NameInMap("publishedVersion")
+        private Long publishedVersion;
+
         @com.aliyun.core.annotation.NameInMap("sessionType")
         private String sessionType;
 
         @com.aliyun.core.annotation.NameInMap("type")
         private String type;
 
+        @com.aliyun.core.annotation.NameInMap("versionId")
+        private String versionId;
+
         private Segments(Builder builder) {
+            this.actionId = builder.actionId;
+            this.code = builder.code;
+            this.connectionId = builder.connectionId;
             this.content = builder.content;
+            this.graphName = builder.graphName;
+            this.isDir = builder.isDir;
             this.mentionType = builder.mentionType;
             this.name = builder.name;
             this.objectId = builder.objectId;
             this.objectType = builder.objectType;
+            this.publishedVersion = builder.publishedVersion;
             this.sessionType = builder.sessionType;
             this.type = builder.type;
+            this.versionId = builder.versionId;
         }
 
         public static Builder builder() {
@@ -1185,10 +1213,45 @@ public class SendChatMessageRequest extends Request {
         }
 
         /**
+         * @return actionId
+         */
+        public String getActionId() {
+            return this.actionId;
+        }
+
+        /**
+         * @return code
+         */
+        public String getCode() {
+            return this.code;
+        }
+
+        /**
+         * @return connectionId
+         */
+        public String getConnectionId() {
+            return this.connectionId;
+        }
+
+        /**
          * @return content
          */
         public String getContent() {
             return this.content;
+        }
+
+        /**
+         * @return graphName
+         */
+        public String getGraphName() {
+            return this.graphName;
+        }
+
+        /**
+         * @return isDir
+         */
+        public Boolean getIsDir() {
+            return this.isDir;
         }
 
         /**
@@ -1220,6 +1283,13 @@ public class SendChatMessageRequest extends Request {
         }
 
         /**
+         * @return publishedVersion
+         */
+        public Long getPublishedVersion() {
+            return this.publishedVersion;
+        }
+
+        /**
          * @return sessionType
          */
         public String getSessionType() {
@@ -1233,27 +1303,81 @@ public class SendChatMessageRequest extends Request {
             return this.type;
         }
 
+        /**
+         * @return versionId
+         */
+        public String getVersionId() {
+            return this.versionId;
+        }
+
         public static final class Builder {
+            private String actionId; 
+            private String code; 
+            private String connectionId; 
             private String content; 
+            private String graphName; 
+            private Boolean isDir; 
             private String mentionType; 
             private String name; 
             private String objectId; 
             private String objectType; 
+            private Long publishedVersion; 
             private String sessionType; 
             private String type; 
+            private String versionId; 
 
             private Builder() {
             } 
 
             private Builder(Segments model) {
+                this.actionId = model.actionId;
+                this.code = model.code;
+                this.connectionId = model.connectionId;
                 this.content = model.content;
+                this.graphName = model.graphName;
+                this.isDir = model.isDir;
                 this.mentionType = model.mentionType;
                 this.name = model.name;
                 this.objectId = model.objectId;
                 this.objectType = model.objectType;
+                this.publishedVersion = model.publishedVersion;
                 this.sessionType = model.sessionType;
                 this.type = model.type;
+                this.versionId = model.versionId;
             } 
+
+            /**
+             * <p>业务动作 ID</p>
+             * 
+             * <strong>example:</strong>
+             * <p>208</p>
+             */
+            public Builder actionId(String actionId) {
+                this.actionId = actionId;
+                return this;
+            }
+
+            /**
+             * <p>技能或连接编码</p>
+             * 
+             * <strong>example:</strong>
+             * <p>quickbi</p>
+             */
+            public Builder code(String code) {
+                this.code = code;
+                return this;
+            }
+
+            /**
+             * <p>多环境连接标识</p>
+             * 
+             * <strong>example:</strong>
+             * <p>prod</p>
+             */
+            public Builder connectionId(String connectionId) {
+                this.connectionId = connectionId;
+                return this;
+            }
 
             /**
              * <p>The display content of the segment.</p>
@@ -1263,6 +1387,28 @@ public class SendChatMessageRequest extends Request {
              */
             public Builder content(String content) {
                 this.content = content;
+                return this;
+            }
+
+            /**
+             * <p>主对象所属图谱</p>
+             * 
+             * <strong>example:</strong>
+             * <p>crm</p>
+             */
+            public Builder graphName(String graphName) {
+                this.graphName = graphName;
+                return this;
+            }
+
+            /**
+             * <p>是否为目录</p>
+             * 
+             * <strong>example:</strong>
+             * <p>false</p>
+             */
+            public Builder isDir(Boolean isDir) {
+                this.isDir = isDir;
                 return this;
             }
 
@@ -1311,6 +1457,17 @@ public class SendChatMessageRequest extends Request {
             }
 
             /**
+             * <p>动作发布版本</p>
+             * 
+             * <strong>example:</strong>
+             * <p>3</p>
+             */
+            public Builder publishedVersion(Long publishedVersion) {
+                this.publishedVersion = publishedVersion;
+                return this;
+            }
+
+            /**
              * <p>The session type.</p>
              * 
              * <strong>example:</strong>
@@ -1329,6 +1486,17 @@ public class SendChatMessageRequest extends Request {
              */
             public Builder type(String type) {
                 this.type = type;
+                return this;
+            }
+
+            /**
+             * <p>指定产出版本</p>
+             * 
+             * <strong>example:</strong>
+             * <p>v1</p>
+             */
+            public Builder versionId(String versionId) {
+                this.versionId = versionId;
                 return this;
             }
 

@@ -148,6 +148,183 @@ public class GetWorkItemRunSummariesResponseBody extends TeaModel {
      *
      * <p>GetWorkItemRunSummariesResponseBody</p>
      */
+    public static class RunSummaryFile extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("artifactId")
+        private String artifactId;
+
+        @com.aliyun.core.annotation.NameInMap("contentType")
+        private String contentType;
+
+        @com.aliyun.core.annotation.NameInMap("downloadable")
+        private Boolean downloadable;
+
+        @com.aliyun.core.annotation.NameInMap("fileName")
+        private String fileName;
+
+        @com.aliyun.core.annotation.NameInMap("previewable")
+        private Boolean previewable;
+
+        @com.aliyun.core.annotation.NameInMap("refUrl")
+        private String refUrl;
+
+        private RunSummaryFile(Builder builder) {
+            this.artifactId = builder.artifactId;
+            this.contentType = builder.contentType;
+            this.downloadable = builder.downloadable;
+            this.fileName = builder.fileName;
+            this.previewable = builder.previewable;
+            this.refUrl = builder.refUrl;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static RunSummaryFile create() {
+            return builder().build();
+        }
+
+        /**
+         * @return artifactId
+         */
+        public String getArtifactId() {
+            return this.artifactId;
+        }
+
+        /**
+         * @return contentType
+         */
+        public String getContentType() {
+            return this.contentType;
+        }
+
+        /**
+         * @return downloadable
+         */
+        public Boolean getDownloadable() {
+            return this.downloadable;
+        }
+
+        /**
+         * @return fileName
+         */
+        public String getFileName() {
+            return this.fileName;
+        }
+
+        /**
+         * @return previewable
+         */
+        public Boolean getPreviewable() {
+            return this.previewable;
+        }
+
+        /**
+         * @return refUrl
+         */
+        public String getRefUrl() {
+            return this.refUrl;
+        }
+
+        public static final class Builder {
+            private String artifactId; 
+            private String contentType; 
+            private Boolean downloadable; 
+            private String fileName; 
+            private Boolean previewable; 
+            private String refUrl; 
+
+            private Builder() {
+            } 
+
+            private Builder(RunSummaryFile model) {
+                this.artifactId = model.artifactId;
+                this.contentType = model.contentType;
+                this.downloadable = model.downloadable;
+                this.fileName = model.fileName;
+                this.previewable = model.previewable;
+                this.refUrl = model.refUrl;
+            } 
+
+            /**
+             * <p>工作项文件 ID</p>
+             * 
+             * <strong>example:</strong>
+             * <p>art_1</p>
+             */
+            public Builder artifactId(String artifactId) {
+                this.artifactId = artifactId;
+                return this;
+            }
+
+            /**
+             * <p>文件内容类型</p>
+             * 
+             * <strong>example:</strong>
+             * <p>text/markdown</p>
+             */
+            public Builder contentType(String contentType) {
+                this.contentType = contentType;
+                return this;
+            }
+
+            /**
+             * <p>是否支持下载</p>
+             * 
+             * <strong>example:</strong>
+             * <p>true</p>
+             */
+            public Builder downloadable(Boolean downloadable) {
+                this.downloadable = downloadable;
+                return this;
+            }
+
+            /**
+             * <p>报告文件名</p>
+             * 
+             * <strong>example:</strong>
+             * <p>运行总结.md</p>
+             */
+            public Builder fileName(String fileName) {
+                this.fileName = fileName;
+                return this;
+            }
+
+            /**
+             * <p>是否支持在线预览</p>
+             * 
+             * <strong>example:</strong>
+             * <p>true</p>
+             */
+            public Builder previewable(Boolean previewable) {
+                this.previewable = previewable;
+                return this;
+            }
+
+            /**
+             * <p>需重新鉴权的文件访问入口</p>
+             * 
+             * <strong>example:</strong>
+             * <p>/api/v1/collaboration-groups/work-items/artifacts/access</p>
+             */
+            public Builder refUrl(String refUrl) {
+                this.refUrl = refUrl;
+                return this;
+            }
+
+            public RunSummaryFile build() {
+                return new RunSummaryFile(this);
+            } 
+
+        } 
+
+    }
+    /**
+     * 
+     * {@link GetWorkItemRunSummariesResponseBody} extends {@link TeaModel}
+     *
+     * <p>GetWorkItemRunSummariesResponseBody</p>
+     */
     public static class RunSummaryTools extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("name")
         private String name;
@@ -269,6 +446,9 @@ public class GetWorkItemRunSummariesResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("runSummaryError")
         private String runSummaryError;
 
+        @com.aliyun.core.annotation.NameInMap("runSummaryFile")
+        private RunSummaryFile runSummaryFile;
+
         @com.aliyun.core.annotation.NameInMap("runSummaryGeneratedAt")
         private String runSummaryGeneratedAt;
 
@@ -301,6 +481,7 @@ public class GetWorkItemRunSummariesResponseBody extends TeaModel {
             this.result = builder.result;
             this.runSummary = builder.runSummary;
             this.runSummaryError = builder.runSummaryError;
+            this.runSummaryFile = builder.runSummaryFile;
             this.runSummaryGeneratedAt = builder.runSummaryGeneratedAt;
             this.runSummarySources = builder.runSummarySources;
             this.runSummaryStatus = builder.runSummaryStatus;
@@ -409,6 +590,13 @@ public class GetWorkItemRunSummariesResponseBody extends TeaModel {
         }
 
         /**
+         * @return runSummaryFile
+         */
+        public RunSummaryFile getRunSummaryFile() {
+            return this.runSummaryFile;
+        }
+
+        /**
          * @return runSummaryGeneratedAt
          */
         public String getRunSummaryGeneratedAt() {
@@ -464,6 +652,7 @@ public class GetWorkItemRunSummariesResponseBody extends TeaModel {
             private Object result; 
             private Object runSummary; 
             private String runSummaryError; 
+            private RunSummaryFile runSummaryFile; 
             private String runSummaryGeneratedAt; 
             private java.util.List<?> runSummarySources; 
             private String runSummaryStatus; 
@@ -488,6 +677,7 @@ public class GetWorkItemRunSummariesResponseBody extends TeaModel {
                 this.result = model.result;
                 this.runSummary = model.runSummary;
                 this.runSummaryError = model.runSummaryError;
+                this.runSummaryFile = model.runSummaryFile;
                 this.runSummaryGeneratedAt = model.runSummaryGeneratedAt;
                 this.runSummarySources = model.runSummarySources;
                 this.runSummaryStatus = model.runSummaryStatus;
@@ -636,6 +826,17 @@ public class GetWorkItemRunSummariesResponseBody extends TeaModel {
              */
             public Builder runSummaryError(String runSummaryError) {
                 this.runSummaryError = runSummaryError;
+                return this;
+            }
+
+            /**
+             * <p>运行总结报告文件；历史文本总结或文件尚未生成时为空</p>
+             * 
+             * <strong>example:</strong>
+             * <p>{&quot;artifactId&quot;:&quot;art_1&quot;,&quot;fileName&quot;:&quot;运行总结.md&quot;,&quot;contentType&quot;:&quot;text/markdown&quot;,&quot;refUrl&quot;:&quot;/api/v1/collaboration-groups/work-items/artifacts/access?...&quot;,&quot;previewable&quot;:true,&quot;downloadable&quot;:true}</p>
+             */
+            public Builder runSummaryFile(RunSummaryFile runSummaryFile) {
+                this.runSummaryFile = runSummaryFile;
                 return this;
             }
 
