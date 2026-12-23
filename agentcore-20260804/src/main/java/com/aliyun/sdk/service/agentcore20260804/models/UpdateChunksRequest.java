@@ -105,8 +105,11 @@ public class UpdateChunksRequest extends Request {
         } 
 
         /**
-         * <p>由 Magic 从可信网关调用身份解析 tenantId 并校验工作空间归属；知识库在该租户及工作空间内创建或访问，不能仅凭 knowledgeBaseId 跨租户查询。</p>
+         * <p>The workspace ID. Magic resolves the tenantId from the trusted gateway and validates the workspace ownership. Knowledge bases are created or accessed within this tenant and workspace. Cross-tenant queries cannot be performed solely based on knowledgeBaseId.</p>
          * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>ws-2f5f9c5a8d0e4c3b</p>
          */
         public Builder workspaceId(String workspaceId) {
             this.putPathParameter("workspaceId", workspaceId);
@@ -115,7 +118,11 @@ public class UpdateChunksRequest extends Request {
         }
 
         /**
+         * <p>The unique identifier of the knowledge base to which the asset belongs.</p>
          * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>kb-2f5f9c5a8d0e4c3b</p>
          */
         public Builder knowledgeBaseId(String knowledgeBaseId) {
             this.putPathParameter("knowledgeBaseId", knowledgeBaseId);
@@ -124,7 +131,11 @@ public class UpdateChunksRequest extends Request {
         }
 
         /**
+         * <p>The stable identifier of the asset to which the chunks to be updated in batches belong.</p>
          * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>asset-001</p>
          */
         public Builder assetId(String assetId) {
             this.putPathParameter("assetId", assetId);
@@ -133,7 +144,7 @@ public class UpdateChunksRequest extends Request {
         }
 
         /**
-         * <p>同一资产内最多 100 条。</p>
+         * <p>A maximum of 100 items within the same asset.</p>
          * <p>This parameter is required.</p>
          */
         public Builder body(UpdateChunksRequestBody body) {
@@ -219,6 +230,7 @@ public class UpdateChunksRequest extends Request {
             } 
 
             /**
+             * <p>The logical sequence number of the chunk within the asset, starting from 1. This number must be returned together with the chunkToken of the item.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -230,7 +242,7 @@ public class UpdateChunksRequest extends Request {
             }
 
             /**
-             * <p>原样回传查询返回的 chunkToken，请求开始已过期返回 Chunk.VersionConflict。</p>
+             * <p>The chunk token returned by the query. Pass this value back as is. If the token has expired at the start of the request, Chunk.VersionConflict is returned.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -242,6 +254,12 @@ public class UpdateChunksRequest extends Request {
             }
 
             /**
+             * <p>Specifies whether to enable the chunk. Valid values:</p>
+             * <ul>
+             * <li>true: Enabled.</li>
+             * <li>false: Disabled.
+             * Only the published results determined at the start of the request are modified. Indexes are synchronized asynchronously, and retrieval may experience brief delays.</li>
+             * </ul>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -300,7 +318,7 @@ public class UpdateChunksRequest extends Request {
             } 
 
             /**
-             * <p>1 至 100 项，chunkSeq 不得重复。按请求开始读取的已发布结果校验所有令牌并固定写入目标。</p>
+             * <p>The list of chunks. 1 to 100 items are supported, and chunkSeq must be unique. All tokens are validated and write targets are fixed based on the published results read at the start of the request.</p>
              * <p>This parameter is required.</p>
              */
             public Builder chunks(java.util.List<Chunks> chunks) {

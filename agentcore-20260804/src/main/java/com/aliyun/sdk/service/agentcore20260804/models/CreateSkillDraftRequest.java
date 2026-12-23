@@ -116,6 +116,9 @@ public class CreateSkillDraftRequest extends Request {
         @com.aliyun.core.annotation.NameInMap("commitMsg")
         private String commitMsg;
 
+        @com.aliyun.core.annotation.NameInMap("displayName")
+        private String displayName;
+
         @com.aliyun.core.annotation.NameInMap("skillCard")
         private String skillCard;
 
@@ -129,6 +132,7 @@ public class CreateSkillDraftRequest extends Request {
         private CreateSkillDraftRequestBody(Builder builder) {
             this.basedOnVersion = builder.basedOnVersion;
             this.commitMsg = builder.commitMsg;
+            this.displayName = builder.displayName;
             this.skillCard = builder.skillCard;
             this.skillName = builder.skillName;
             this.targetVersion = builder.targetVersion;
@@ -157,6 +161,13 @@ public class CreateSkillDraftRequest extends Request {
         }
 
         /**
+         * @return displayName
+         */
+        public String getDisplayName() {
+            return this.displayName;
+        }
+
+        /**
          * @return skillCard
          */
         public String getSkillCard() {
@@ -180,6 +191,7 @@ public class CreateSkillDraftRequest extends Request {
         public static final class Builder {
             private String basedOnVersion; 
             private String commitMsg; 
+            private String displayName; 
             private String skillCard; 
             private String skillName; 
             private String targetVersion; 
@@ -190,6 +202,7 @@ public class CreateSkillDraftRequest extends Request {
             private Builder(CreateSkillDraftRequestBody model) {
                 this.basedOnVersion = model.basedOnVersion;
                 this.commitMsg = model.commitMsg;
+                this.displayName = model.displayName;
                 this.skillCard = model.skillCard;
                 this.skillName = model.skillName;
                 this.targetVersion = model.targetVersion;
@@ -214,6 +227,14 @@ public class CreateSkillDraftRequest extends Request {
              */
             public Builder commitMsg(String commitMsg) {
                 this.commitMsg = commitMsg;
+                return this;
+            }
+
+            /**
+             * displayName.
+             */
+            public Builder displayName(String displayName) {
+                this.displayName = displayName;
                 return this;
             }
 

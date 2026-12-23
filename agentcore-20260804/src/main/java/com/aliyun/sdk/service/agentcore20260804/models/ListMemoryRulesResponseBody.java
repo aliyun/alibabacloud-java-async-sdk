@@ -415,7 +415,7 @@ public class ListMemoryRulesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The time interval for triggering extraction. Timing starts when the server receives the earliest message to be extracted in the same session, and extraction is triggered when the specified interval is reached. Subsequent messages do not reset the timer. Extraction is not triggered when there are no messages to be extracted. Unit: seconds. Valid values: 10 to 3,000. Default value for custom settings: 20.</p>
+             * <p>Triggers extraction after a specified duration elapses, starting from the first new message in the same session. Valid values: 10 to 3,000 seconds.</p>
              * 
              * <strong>example:</strong>
              * <p>60</p>
@@ -426,7 +426,7 @@ public class ListMemoryRulesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The threshold for the number of messages to be extracted in the same session. Extraction is triggered when the cumulative number of messages reaches this value. Each message is counted once, regardless of the role and message type. Valid values: 1 to 50. Default value for custom settings: 6.</p>
+             * <p>Triggers extraction when the cumulative number of new messages in the same session reaches the specified count. Valid values: 1 to 50.</p>
              * 
              * <strong>example:</strong>
              * <p>5</p>
@@ -437,7 +437,7 @@ public class ListMemoryRulesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The threshold for the number of tokens in the text of messages to be extracted in the same session. Extraction is triggered when the cumulative number of tokens reaches this value. Valid values: 100 to 500,000. Default value for custom settings: 5,000.</p>
+             * <p>Triggers extraction when the cumulative number of tokens in the text of new messages within the same session reaches the specified threshold. Valid values: 100 to 500,000. If the message count is not configured, extraction is also triggered after 100 messages accumulate.</p>
              * 
              * <strong>example:</strong>
              * <p>1024</p>
@@ -682,7 +682,7 @@ public class ListMemoryRulesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The custom conditions with default values filled in. Extraction is triggered when any condition is met. This field is not returned when the system default strategy is used.</p>
+             * <p>The custom trigger conditions set in Settings. This field is not returned when the system default policy is used.</p>
              */
             public Builder trigger(Trigger trigger) {
                 this.trigger = trigger;

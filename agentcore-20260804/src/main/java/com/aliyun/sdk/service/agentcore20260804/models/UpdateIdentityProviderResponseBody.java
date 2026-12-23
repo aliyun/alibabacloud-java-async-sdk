@@ -483,7 +483,7 @@ public class UpdateIdentityProviderResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The absolute HTTPS URL required in manual mode. Do not specify this parameter in discovery mode.</p>
+             * <p>The authorization endpoint.</p>
              * 
              * <strong>example:</strong>
              * <p><a href="https://idp.example.com/authorize">https://idp.example.com/authorize</a></p>
@@ -494,7 +494,7 @@ public class UpdateIdentityProviderResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The default value is client_secret_post. If the value is none, PKCE must be enabled.</p>
+             * <p>The client authentication method.</p>
              * 
              * <strong>example:</strong>
              * <p>client_secret_post</p>
@@ -505,7 +505,7 @@ public class UpdateIdentityProviderResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The client identifier registered in the external IdP, which is different from the Matrix client. In-place replacement is not supported after configuration.</p>
+             * <p>The client ID of the external IdP.</p>
              * 
              * <strong>example:</strong>
              * <p>example-client</p>
@@ -516,7 +516,7 @@ public class UpdateIdentityProviderResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The absolute HTTPS discovery endpoint. This parameter is mutually exclusive with manually entered endpoints.</p>
+             * <p>The OIDC Discovery URL.</p>
              * 
              * <strong>example:</strong>
              * <p><a href="https://idp.example.com/.well-known/openid-configuration">https://idp.example.com/.well-known/openid-configuration</a></p>
@@ -527,7 +527,7 @@ public class UpdateIdentityProviderResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The absolute HTTPS issuer of the external IdP. In-place replacement is not supported after configuration.</p>
+             * <p>OIDC Issuer</p>
              * 
              * <strong>example:</strong>
              * <p><a href="https://idp.example.com">https://idp.example.com</a></p>
@@ -538,7 +538,7 @@ public class UpdateIdentityProviderResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The absolute HTTPS URL required in manual mode. Do not specify this parameter in discovery mode.</p>
+             * <p>The JWKS URL.</p>
              * 
              * <strong>example:</strong>
              * <p><a href="https://idp.example.com/jwks">https://idp.example.com/jwks</a></p>
@@ -549,7 +549,7 @@ public class UpdateIdentityProviderResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Specifies whether PKCE is enabled. The default value is true. This parameter must be set to true when no client authentication is used.</p>
+             * <p>Specifies whether to enable PKCE.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -560,7 +560,7 @@ public class UpdateIdentityProviderResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The array of strings. It must include openid. The default values are openid, profile, and email.</p>
+             * <p>OIDC Scopes</p>
              * 
              * <strong>example:</strong>
              * <p>[&quot;openid&quot;,&quot;profile&quot;,&quot;email&quot;]</p>
@@ -571,7 +571,7 @@ public class UpdateIdentityProviderResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The claim name in the ID token used to match the SCIM externalId. If omitted during the initial configuration, the default value is sub. If omitted during an update, the saved value is retained. For Azure, you can specify oid. The value must be non-empty and cannot contain whitespace characters. When queried, oidc returns the saved value, while oidcConfiguration returns the actual upstream value, which may be empty.</p>
+             * <p>The claim associated with the logon user.</p>
              * 
              * <strong>example:</strong>
              * <p>oid</p>
@@ -582,7 +582,7 @@ public class UpdateIdentityProviderResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The absolute HTTPS URL required in manual mode. Do not specify this parameter in discovery mode.</p>
+             * <p>The token endpoint.</p>
              * 
              * <strong>example:</strong>
              * <p><a href="https://idp.example.com/token">https://idp.example.com/token</a></p>
@@ -593,7 +593,7 @@ public class UpdateIdentityProviderResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The optional absolute HTTPS URL in manual mode. Do not specify this parameter in discovery mode.</p>
+             * <p>The UserInfo endpoint.</p>
              * 
              * <strong>example:</strong>
              * <p><a href="https://idp.example.com/userinfo">https://idp.example.com/userinfo</a></p>
@@ -985,7 +985,7 @@ public class UpdateIdentityProviderResponseBody extends TeaModel {
             }
 
             /**
-             * <p>General CRUD operations support DingTalk, Feishu, and CustomSSO. SP queries support only CustomSSO. The SCIM path uses the CustomSSO shared pool.</p>
+             * <p>The type of the external identity provider. DingTalk indicates DingTalk, Feishu indicates Lark, WeCom indicates WeCom, and CustomSSO indicates custom single sign-on.</p>
              * 
              * <strong>example:</strong>
              * <p>CustomSSO</p>
@@ -996,7 +996,7 @@ public class UpdateIdentityProviderResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Do not pass true during CustomSSO initialization. A valid SAML configuration must be saved before enabling. Disabling it does not delete the configuration. In the event of an asynchronous failure, this expected value does not indicate that it has taken effect upstream.</p>
+             * <p>Specifies the expected value of the saved logon switch. Disabling logon retains the existing SAML or OIDC configurations and does not disable SCIM. If an asynchronous update fails, this value alone cannot prove that the upstream configuration has taken effect.</p>
              */
             public Builder loginEnabled(Boolean loginEnabled) {
                 this.loginEnabled = loginEnabled;
@@ -1004,7 +1004,7 @@ public class UpdateIdentityProviderResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The security summary of the expected configuration, which does not include credentials. The original SAML fields and their meanings are retained.</p>
+             * <p>The OIDC public configuration summary.</p>
              */
             public Builder oidc(Oidc oidc) {
                 this.oidc = oidc;
@@ -1012,7 +1012,7 @@ public class UpdateIdentityProviderResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The logon protocol for CustomSSO. Currently, only SAML is supported. You can pass SAML when saving the SAML configuration. You can omit this parameter if you only modify loginEnabled. DingTalk and Feishu do not accept this field.</p>
+             * <p>The logon protocol currently used by CustomSSO. Valid values: SAML and OIDC.</p>
              * 
              * <strong>example:</strong>
              * <p>SAML</p>
@@ -1042,7 +1042,7 @@ public class UpdateIdentityProviderResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Specifies whether synchronization is enabled. Do not pass true during CustomSSO initialization. You can only update this value later by calling UpdateIdentityProviderSCIM. Evaluate the result in combination with operationStatus.</p>
+             * <p>Specifies the expected value of the address book synchronization switch. WeCom requires an address book callback to receive incremental events. Do not set this parameter to true during CustomSSO initialization. You can only update this value later by calling UpdateIdentityProviderSCIM, and you must determine the result based on operationStatus.</p>
              */
             public Builder syncEnabled(Boolean syncEnabled) {
                 this.syncEnabled = syncEnabled;
@@ -1050,7 +1050,7 @@ public class UpdateIdentityProviderResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Follows the definition of the department-based synchronization scope. If omitted during creation, the default value is AllAuthorized. The initial vendor synchronization is determined by syncOnBind. If omitted or set to null during an update, the original value is retained. Updating and saving the scope does not automatically execute full synchronization.</p>
+             * <p>The saved synchronization scope for DingTalk or Lark. WeCom does not support synchronization for specified departments.</p>
              */
             public Builder syncScope(SyncScope syncScope) {
                 this.syncScope = syncScope;

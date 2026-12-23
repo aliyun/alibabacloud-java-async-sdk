@@ -377,6 +377,9 @@ public class GetSkillDetailResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("description")
         private String description;
 
+        @com.aliyun.core.annotation.NameInMap("displayName")
+        private String displayName;
+
         @com.aliyun.core.annotation.NameInMap("downloadCount")
         private Long downloadCount;
 
@@ -431,6 +434,7 @@ public class GetSkillDetailResponseBody extends TeaModel {
         private Data(Builder builder) {
             this.bizTags = builder.bizTags;
             this.description = builder.description;
+            this.displayName = builder.displayName;
             this.downloadCount = builder.downloadCount;
             this.draftMode = builder.draftMode;
             this.editable = builder.editable;
@@ -470,6 +474,13 @@ public class GetSkillDetailResponseBody extends TeaModel {
          */
         public String getDescription() {
             return this.description;
+        }
+
+        /**
+         * @return displayName
+         */
+        public String getDisplayName() {
+            return this.displayName;
         }
 
         /**
@@ -594,6 +605,7 @@ public class GetSkillDetailResponseBody extends TeaModel {
         public static final class Builder {
             private String bizTags; 
             private String description; 
+            private String displayName; 
             private Long downloadCount; 
             private String draftMode; 
             private Boolean editable; 
@@ -618,6 +630,7 @@ public class GetSkillDetailResponseBody extends TeaModel {
             private Builder(Data model) {
                 this.bizTags = model.bizTags;
                 this.description = model.description;
+                this.displayName = model.displayName;
                 this.downloadCount = model.downloadCount;
                 this.draftMode = model.draftMode;
                 this.editable = model.editable;
@@ -656,6 +669,14 @@ public class GetSkillDetailResponseBody extends TeaModel {
              */
             public Builder description(String description) {
                 this.description = description;
+                return this;
+            }
+
+            /**
+             * displayName.
+             */
+            public Builder displayName(String displayName) {
+                this.displayName = displayName;
                 return this;
             }
 

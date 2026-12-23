@@ -192,12 +192,15 @@ public class InstallMcpMarketItemResponseBody extends TeaModel {
      */
     public static class AccessControl extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("credentialId")
+        @Deprecated
         private String credentialId;
 
         @com.aliyun.core.annotation.NameInMap("enabled")
+        @Deprecated
         private Boolean enabled;
 
         @com.aliyun.core.annotation.NameInMap("mode")
+        @Deprecated
         private String mode;
 
         private AccessControl(Builder builder) {
@@ -250,7 +253,7 @@ public class InstallMcpMarketItemResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>References an AgentCore credential when the mode is CREDENTIAL.</p>
+             * <p>References an AgentCore credential when mode is set to CREDENTIAL.</p>
              * 
              * <strong>example:</strong>
              * <p>credential-id</p>
@@ -261,7 +264,7 @@ public class InstallMcpMarketItemResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Specifies whether to enable entry access control.</p>
+             * <p>Specifies whether to enable entry point access control.</p>
              */
             public Builder enabled(Boolean enabled) {
                 this.enabled = enabled;
@@ -269,7 +272,7 @@ public class InstallMcpMarketItemResponseBody extends TeaModel {
             }
 
             /**
-             * <p>ANONYMOUS indicates anonymous access, and CREDENTIAL indicates the use of AgentCore access credentials.</p>
+             * <p>ANONYMOUS indicates anonymous access. CREDENTIAL indicates that AgentCore access credentials are used.</p>
              * 
              * <strong>example:</strong>
              * <p>CREDENTIAL</p>
@@ -425,10 +428,18 @@ public class InstallMcpMarketItemResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("language")
         private String language;
 
+        @com.aliyun.core.annotation.NameInMap("ossBucketName")
+        private String ossBucketName;
+
+        @com.aliyun.core.annotation.NameInMap("ossObjectName")
+        private String ossObjectName;
+
         private CodeConfiguration(Builder builder) {
             this.codePackageToken = builder.codePackageToken;
             this.command = builder.command;
             this.language = builder.language;
+            this.ossBucketName = builder.ossBucketName;
+            this.ossObjectName = builder.ossObjectName;
         }
 
         public static Builder builder() {
@@ -460,10 +471,26 @@ public class InstallMcpMarketItemResponseBody extends TeaModel {
             return this.language;
         }
 
+        /**
+         * @return ossBucketName
+         */
+        public String getOssBucketName() {
+            return this.ossBucketName;
+        }
+
+        /**
+         * @return ossObjectName
+         */
+        public String getOssObjectName() {
+            return this.ossObjectName;
+        }
+
         public static final class Builder {
             private String codePackageToken; 
             private java.util.List<String> command; 
             private String language; 
+            private String ossBucketName; 
+            private String ossObjectName; 
 
             private Builder() {
             } 
@@ -472,6 +499,8 @@ public class InstallMcpMarketItemResponseBody extends TeaModel {
                 this.codePackageToken = model.codePackageToken;
                 this.command = model.command;
                 this.language = model.language;
+                this.ossBucketName = model.ossBucketName;
+                this.ossObjectName = model.ossObjectName;
             } 
 
             /**
@@ -501,6 +530,28 @@ public class InstallMcpMarketItemResponseBody extends TeaModel {
              */
             public Builder language(String language) {
                 this.language = language;
+                return this;
+            }
+
+            /**
+             * <p>The name of the OSS bucket that belongs to the current Alibaba Cloud account, is in the same region as the workspace, and starts with agentcore-. This matches the default oss:GetObject authorization scope of AliyunServiceRoleForAgentCore. You must provide this parameter together with ossObjectName. This parameter is mutually exclusive with codePackageToken. Explicitly passing this parameter during an update triggers a new deployment generation. The value is returned as is during queries. The platform does not retain a copy.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>agentcore-my-bucket-hz</p>
+             */
+            public Builder ossBucketName(String ossBucketName) {
+                this.ossBucketName = ossBucketName;
+                return this;
+            }
+
+            /**
+             * <p>The relative object key of the ZIP code package in the customer-owned OSS bucket in the same region. The key must end with .zip and cannot start with / or . You must provide this parameter together with ossBucketName. Explicitly passing this parameter during an update triggers a new deployment generation. The value is returned as is during queries.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>mcp/releases/server-v1.zip</p>
+             */
+            public Builder ossObjectName(String ossObjectName) {
+                this.ossObjectName = ossObjectName;
                 return this;
             }
 
@@ -2564,6 +2615,7 @@ public class InstallMcpMarketItemResponseBody extends TeaModel {
      */
     public static class DeploymentConfig extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("accessControl")
+        @Deprecated
         private AccessControl accessControl;
 
         @com.aliyun.core.annotation.NameInMap("agentIdentityConfiguration")
@@ -2765,7 +2817,7 @@ public class InstallMcpMarketItemResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The MCP entry access control.</p>
+             * <p>The MCP entry point access control.</p>
              */
             public Builder accessControl(AccessControl accessControl) {
                 this.accessControl = accessControl;

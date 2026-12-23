@@ -1386,6 +1386,271 @@ public class CreateManagedAgentResponseBody extends TeaModel {
      *
      * <p>CreateManagedAgentResponseBody</p>
      */
+    public static class Mapping extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("agentId")
+        @com.aliyun.core.annotation.Validation(maxLength = 256)
+        private String agentId;
+
+        @com.aliyun.core.annotation.NameInMap("sessionId")
+        @com.aliyun.core.annotation.Validation(maxLength = 256)
+        private String sessionId;
+
+        @com.aliyun.core.annotation.NameInMap("teamId")
+        @com.aliyun.core.annotation.Validation(maxLength = 256)
+        private String teamId;
+
+        @com.aliyun.core.annotation.NameInMap("userId")
+        @com.aliyun.core.annotation.Validation(maxLength = 256)
+        private String userId;
+
+        private Mapping(Builder builder) {
+            this.agentId = builder.agentId;
+            this.sessionId = builder.sessionId;
+            this.teamId = builder.teamId;
+            this.userId = builder.userId;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static Mapping create() {
+            return builder().build();
+        }
+
+        /**
+         * @return agentId
+         */
+        public String getAgentId() {
+            return this.agentId;
+        }
+
+        /**
+         * @return sessionId
+         */
+        public String getSessionId() {
+            return this.sessionId;
+        }
+
+        /**
+         * @return teamId
+         */
+        public String getTeamId() {
+            return this.teamId;
+        }
+
+        /**
+         * @return userId
+         */
+        public String getUserId() {
+            return this.userId;
+        }
+
+        public static final class Builder {
+            private String agentId; 
+            private String sessionId; 
+            private String teamId; 
+            private String userId; 
+
+            private Builder() {
+            } 
+
+            private Builder(Mapping model) {
+                this.agentId = model.agentId;
+                this.sessionId = model.sessionId;
+                this.teamId = model.teamId;
+                this.userId = model.userId;
+            } 
+
+            /**
+             * <p>可选的单值 JSONPath（以 $ 开头，≤ 256 字节），用于从请求体提取记忆隔离的 agentId；未配置或未命中时省略。</p>
+             * 
+             * <strong>example:</strong>
+             * <p>$.forwardedProps.customer.agentId</p>
+             */
+            public Builder agentId(String agentId) {
+                this.agentId = agentId;
+                return this;
+            }
+
+            /**
+             * <p>预留字段，当前运行时不消费（sessionId 由系统自动管理）。可选的单值 JSONPath（以 $ 开头，≤ 256 字节）；控制面校验格式并保留存储与返回，不投影到运行时配置。</p>
+             * 
+             * <strong>example:</strong>
+             * <p>$.threadId</p>
+             */
+            public Builder sessionId(String sessionId) {
+                this.sessionId = sessionId;
+                return this;
+            }
+
+            /**
+             * <p>可选的单值 JSONPath（以 $ 开头，≤ 256 字节），用于从请求体提取记忆隔离的 teamId；未配置或未命中时省略。</p>
+             * 
+             * <strong>example:</strong>
+             * <p>$.forwardedProps.customer.teamId</p>
+             */
+            public Builder teamId(String teamId) {
+                this.teamId = teamId;
+                return this;
+            }
+
+            /**
+             * <p>可选的单值 JSONPath（以 $ 开头，≤ 256 字节），用于从请求体提取记忆隔离的 userId；未配置或未命中时省略。</p>
+             * 
+             * <strong>example:</strong>
+             * <p>$.forwardedProps.customer.uid</p>
+             */
+            public Builder userId(String userId) {
+                this.userId = userId;
+                return this;
+            }
+
+            public Mapping build() {
+                return new Mapping(this);
+            } 
+
+        } 
+
+    }
+    /**
+     * 
+     * {@link CreateManagedAgentResponseBody} extends {@link TeaModel}
+     *
+     * <p>CreateManagedAgentResponseBody</p>
+     */
+    public static class Scope extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("mapping")
+        private Mapping mapping;
+
+        @com.aliyun.core.annotation.NameInMap("mode")
+        private String mode;
+
+        private Scope(Builder builder) {
+            this.mapping = builder.mapping;
+            this.mode = builder.mode;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static Scope create() {
+            return builder().build();
+        }
+
+        /**
+         * @return mapping
+         */
+        public Mapping getMapping() {
+            return this.mapping;
+        }
+
+        /**
+         * @return mode
+         */
+        public String getMode() {
+            return this.mode;
+        }
+
+        public static final class Builder {
+            private Mapping mapping; 
+            private String mode; 
+
+            private Builder() {
+            } 
+
+            private Builder(Scope model) {
+                this.mapping = model.mapping;
+                this.mode = model.mode;
+            } 
+
+            /**
+             * <p>仅在 mode 为 custom_mapping 时有效（其他模式包括 custom 禁止传入）。通过单值 JSONPath 从请求体提取 agentId、userId、teamId（sessionId 为预留字段，当前运行时不消费，由系统自动管理）；省略、传 null 或 {} 时按 none 默认模式处理。</p>
+             */
+            public Builder mapping(Mapping mapping) {
+                this.mapping = mapping;
+                return this;
+            }
+
+            /**
+             * <p>记忆范围策略模式，支持 none（默认模式）、agent_identity（用户认证）、appflow（IM 集成）、custom（显式传参）、custom_mapping（参数指定）。</p>
+             * 
+             * <strong>example:</strong>
+             * <p>custom</p>
+             */
+            public Builder mode(String mode) {
+                this.mode = mode;
+                return this;
+            }
+
+            public Scope build() {
+                return new Scope(this);
+            } 
+
+        } 
+
+    }
+    /**
+     * 
+     * {@link CreateManagedAgentResponseBody} extends {@link TeaModel}
+     *
+     * <p>CreateManagedAgentResponseBody</p>
+     */
+    public static class Memory extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("scope")
+        private Scope scope;
+
+        private Memory(Builder builder) {
+            this.scope = builder.scope;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static Memory create() {
+            return builder().build();
+        }
+
+        /**
+         * @return scope
+         */
+        public Scope getScope() {
+            return this.scope;
+        }
+
+        public static final class Builder {
+            private Scope scope; 
+
+            private Builder() {
+            } 
+
+            private Builder(Memory model) {
+                this.scope = model.scope;
+            } 
+
+            /**
+             * <p>托管智能体的记忆范围配置，投影输出到 agent.yaml 的 spec.memory.scope。</p>
+             */
+            public Builder scope(Scope scope) {
+                this.scope = scope;
+                return this;
+            }
+
+            public Memory build() {
+                return new Memory(this);
+            } 
+
+        } 
+
+    }
+    /**
+     * 
+     * {@link CreateManagedAgentResponseBody} extends {@link TeaModel}
+     *
+     * <p>CreateManagedAgentResponseBody</p>
+     */
     public static class Quota extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("enabled")
         private Boolean enabled;
@@ -3267,6 +3532,9 @@ public class CreateManagedAgentResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("latestVersionStatus")
         private String latestVersionStatus;
 
+        @com.aliyun.core.annotation.NameInMap("memory")
+        private Memory memory;
+
         @com.aliyun.core.annotation.NameInMap("model")
         private Model model;
 
@@ -3330,6 +3598,7 @@ public class CreateManagedAgentResponseBody extends TeaModel {
             this.instruction = builder.instruction;
             this.latestSpecVersion = builder.latestSpecVersion;
             this.latestVersionStatus = builder.latestVersionStatus;
+            this.memory = builder.memory;
             this.model = builder.model;
             this.name = builder.name;
             this.network = builder.network;
@@ -3475,6 +3744,13 @@ public class CreateManagedAgentResponseBody extends TeaModel {
         }
 
         /**
+         * @return memory
+         */
+        public Memory getMemory() {
+            return this.memory;
+        }
+
+        /**
          * @return model
          */
         public Model getModel() {
@@ -3597,6 +3873,7 @@ public class CreateManagedAgentResponseBody extends TeaModel {
             private String instruction; 
             private Long latestSpecVersion; 
             private String latestVersionStatus; 
+            private Memory memory; 
             private Model model; 
             private String name; 
             private Network network; 
@@ -3634,6 +3911,7 @@ public class CreateManagedAgentResponseBody extends TeaModel {
                 this.instruction = model.instruction;
                 this.latestSpecVersion = model.latestSpecVersion;
                 this.latestVersionStatus = model.latestVersionStatus;
+                this.memory = model.memory;
                 this.model = model.model;
                 this.name = model.name;
                 this.network = model.network;
@@ -3814,6 +4092,14 @@ public class CreateManagedAgentResponseBody extends TeaModel {
              */
             public Builder latestVersionStatus(String latestVersionStatus) {
                 this.latestVersionStatus = latestVersionStatus;
+                return this;
+            }
+
+            /**
+             * <p>托管智能体已保存的记忆范围配置（memory.scope），由 CreateManagedAgent、UpdateManagedAgent 和 GetManagedAgent 返回。该字段反映控制面保存的目标配置，不代表运行时已生效。</p>
+             */
+            public Builder memory(Memory memory) {
+                this.memory = memory;
                 return this;
             }
 

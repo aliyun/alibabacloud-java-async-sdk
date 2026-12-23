@@ -113,6 +113,9 @@ public class UploadSkillViaOssRequest extends Request {
         @com.aliyun.core.annotation.NameInMap("commitMsg")
         private String commitMsg;
 
+        @com.aliyun.core.annotation.NameInMap("displayName")
+        private String displayName;
+
         @com.aliyun.core.annotation.NameInMap("ossObjectName")
         @com.aliyun.core.annotation.Validation(required = true)
         private String ossObjectName;
@@ -125,6 +128,7 @@ public class UploadSkillViaOssRequest extends Request {
 
         private UploadSkillViaOssRequestBody(Builder builder) {
             this.commitMsg = builder.commitMsg;
+            this.displayName = builder.displayName;
             this.ossObjectName = builder.ossObjectName;
             this.overwrite = builder.overwrite;
             this.targetVersion = builder.targetVersion;
@@ -143,6 +147,13 @@ public class UploadSkillViaOssRequest extends Request {
          */
         public String getCommitMsg() {
             return this.commitMsg;
+        }
+
+        /**
+         * @return displayName
+         */
+        public String getDisplayName() {
+            return this.displayName;
         }
 
         /**
@@ -168,6 +179,7 @@ public class UploadSkillViaOssRequest extends Request {
 
         public static final class Builder {
             private String commitMsg; 
+            private String displayName; 
             private String ossObjectName; 
             private Boolean overwrite; 
             private String targetVersion; 
@@ -177,6 +189,7 @@ public class UploadSkillViaOssRequest extends Request {
 
             private Builder(UploadSkillViaOssRequestBody model) {
                 this.commitMsg = model.commitMsg;
+                this.displayName = model.displayName;
                 this.ossObjectName = model.ossObjectName;
                 this.overwrite = model.overwrite;
                 this.targetVersion = model.targetVersion;
@@ -190,6 +203,17 @@ public class UploadSkillViaOssRequest extends Request {
              */
             public Builder commitMsg(String commitMsg) {
                 this.commitMsg = commitMsg;
+                return this;
+            }
+
+            /**
+             * <p>The display name of the skill. This parameter is optional. The name can be up to 128 Unicode characters in length and cannot contain line breaks or control characters.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Code Review Assistant</p>
+             */
+            public Builder displayName(String displayName) {
+                this.displayName = displayName;
                 return this;
             }
 
@@ -217,7 +241,7 @@ public class UploadSkillViaOssRequest extends Request {
             }
 
             /**
-             * <p>Specifies the target version number for the upload. This parameter is optional and serves as a fallback when no version information is included in the ZIP package.</p>
+             * <p>Specifies the target version for the upload. This parameter is optional and serves as a fallback when the ZIP file does not contain version information.</p>
              * 
              * <strong>example:</strong>
              * <p>1.0.0</p>

@@ -909,12 +909,15 @@ public class ListMcpsResponseBody extends TeaModel {
      */
     public static class AccessControl extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("credentialId")
+        @Deprecated
         private String credentialId;
 
         @com.aliyun.core.annotation.NameInMap("enabled")
+        @Deprecated
         private Boolean enabled;
 
         @com.aliyun.core.annotation.NameInMap("mode")
+        @Deprecated
         private String mode;
 
         private AccessControl(Builder builder) {
@@ -1142,10 +1145,18 @@ public class ListMcpsResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("language")
         private String language;
 
+        @com.aliyun.core.annotation.NameInMap("ossBucketName")
+        private String ossBucketName;
+
+        @com.aliyun.core.annotation.NameInMap("ossObjectName")
+        private String ossObjectName;
+
         private CodeConfiguration(Builder builder) {
             this.codePackageToken = builder.codePackageToken;
             this.command = builder.command;
             this.language = builder.language;
+            this.ossBucketName = builder.ossBucketName;
+            this.ossObjectName = builder.ossObjectName;
         }
 
         public static Builder builder() {
@@ -1177,10 +1188,26 @@ public class ListMcpsResponseBody extends TeaModel {
             return this.language;
         }
 
+        /**
+         * @return ossBucketName
+         */
+        public String getOssBucketName() {
+            return this.ossBucketName;
+        }
+
+        /**
+         * @return ossObjectName
+         */
+        public String getOssObjectName() {
+            return this.ossObjectName;
+        }
+
         public static final class Builder {
             private String codePackageToken; 
             private java.util.List<String> command; 
             private String language; 
+            private String ossBucketName; 
+            private String ossObjectName; 
 
             private Builder() {
             } 
@@ -1189,6 +1216,8 @@ public class ListMcpsResponseBody extends TeaModel {
                 this.codePackageToken = model.codePackageToken;
                 this.command = model.command;
                 this.language = model.language;
+                this.ossBucketName = model.ossBucketName;
+                this.ossObjectName = model.ossObjectName;
             } 
 
             /**
@@ -1218,6 +1247,28 @@ public class ListMcpsResponseBody extends TeaModel {
              */
             public Builder language(String language) {
                 this.language = language;
+                return this;
+            }
+
+            /**
+             * <p>当前阿里云账号下与工作空间同地域且以 agentcore- 开头的 OSS Bucket 名称（匹配 AliyunServiceRoleForAgentCore 默认 oss:GetObject 授权范围），需与 ossObjectName 成对提供，与 codePackageToken 互斥；更新时显式传入会触发新部署代次，查询时原样回显，平台不留存副本</p>
+             * 
+             * <strong>example:</strong>
+             * <p>agentcore-my-bucket-hz</p>
+             */
+            public Builder ossBucketName(String ossBucketName) {
+                this.ossBucketName = ossBucketName;
+                return this;
+            }
+
+            /**
+             * <p>客户自有同地域 OSS Bucket 中的 ZIP 代码包相对对象键（.zip 结尾，不以 / 或 \ 开头），需与 ossBucketName 成对提供；更新时显式传入会触发新部署代次，查询时原样回显</p>
+             * 
+             * <strong>example:</strong>
+             * <p>mcp/releases/server-v1.zip</p>
+             */
+            public Builder ossObjectName(String ossObjectName) {
+                this.ossObjectName = ossObjectName;
                 return this;
             }
 
@@ -3276,6 +3327,7 @@ public class ListMcpsResponseBody extends TeaModel {
      */
     public static class DeploymentConfig extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("accessControl")
+        @Deprecated
         private AccessControl accessControl;
 
         @com.aliyun.core.annotation.NameInMap("agentIdentityConfiguration")

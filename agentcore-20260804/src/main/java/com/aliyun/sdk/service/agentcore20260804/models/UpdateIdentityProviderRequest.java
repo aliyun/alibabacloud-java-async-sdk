@@ -102,7 +102,7 @@ public class UpdateIdentityProviderRequest extends Request {
         }
 
         /**
-         * <p>General CRUD operations support DingTalk, Feishu, and CustomSSO. SP queries support only CustomSSO. The SCIM path uses the CustomSSO shared pool.</p>
+         * <p>The type of the external identity provider. DingTalk indicates DingTalk, Feishu indicates Lark, WeCom indicates WeCom, and CustomSSO indicates custom single sign-on.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -301,7 +301,7 @@ public class UpdateIdentityProviderRequest extends Request {
             } 
 
             /**
-             * <p>The self-built application identifier used by WeCom. The merged WeCom configuration must contain this item. If omitted, the saved value is retained.</p>
+             * <p>The AgentId on the details page of the WeCom self-built application. Pass it as a string. If you omit this parameter, the saved value is used.</p>
              * 
              * <strong>example:</strong>
              * <p>1000001</p>
@@ -345,7 +345,7 @@ public class UpdateIdentityProviderRequest extends Request {
             }
 
             /**
-             * <p>The signature verification token for the WeCom address book event server. When WeCom incremental synchronization is enabled, the merged configuration must contain this item. If omitted, the saved value is retained. It is sensitive input and is not echoed in the response.</p>
+             * <p>When you configure incremental synchronization, enter the token of the WeCom address book event receiving server to verify the callback signature. If you omit this parameter, the saved value is used. The response does not echo this value.</p>
              * 
              * <strong>example:</strong>
              * <p>example-callback-token</p>
@@ -356,7 +356,7 @@ public class UpdateIdentityProviderRequest extends Request {
             }
 
             /**
-             * <p>The secret for WeCom address book synchronization. The merged WeCom configuration must contain this item. If omitted, the saved value is retained. It is sensitive input and is not echoed in the response.</p>
+             * <p>The secret in &quot;Management Tools &gt; Address Book Synchronization&quot; of WeCom. Configure it separately from the secret of the self-built application. If you omit this parameter, the saved value is used. The response does not echo this value.</p>
              * 
              * <strong>example:</strong>
              * <p>example-contact-sync-secret</p>
@@ -367,7 +367,7 @@ public class UpdateIdentityProviderRequest extends Request {
             }
 
             /**
-             * <p>The DingTalk enterprise CorpId. It can be omitted during an update to retain the saved value. The merged DingTalk configuration of the old and new values must contain this item.</p>
+             * <p>The enterprise ID of DingTalk or WeCom. If you omit this parameter, the saved value is used. The merged configuration must include this field.</p>
              * 
              * <strong>example:</strong>
              * <p>dingexamplecorpid01</p>
@@ -378,7 +378,7 @@ public class UpdateIdentityProviderRequest extends Request {
             }
 
             /**
-             * <p>The 43-character message encryption key for the WeCom address book event server. When WeCom incremental synchronization is enabled, the merged configuration must contain this item. If omitted, the saved value is retained. It is sensitive input and is not echoed in the response.</p>
+             * <p>When you configure incremental synchronization, enter the 43-character EncodingAESKey in the same server configuration to decrypt callback messages. If you omit this parameter, the saved value is used. The response does not echo this value.</p>
              * 
              * <strong>example:</strong>
              * <p>ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopq</p>
@@ -400,7 +400,7 @@ public class UpdateIdentityProviderRequest extends Request {
             }
 
             /**
-             * <p>The HTTP or HTTPS URL of the customer&quot;s self-built proxy, which is used to call the WeCom API. The merged WeCom configuration must contain this item. If omitted, the saved value is retained.</p>
+             * <p>The HTTP or HTTPS base URL used to proxy WeCom API requests. Use HTTPS, such as <a href="https://proxy.example.com">https://proxy.example.com</a>. Do not enter the address book callback path. If you omit this parameter, the saved value is used.</p>
              * 
              * <strong>example:</strong>
              * <p><a href="https://proxy.example.com">https://proxy.example.com</a></p>
@@ -624,7 +624,7 @@ public class UpdateIdentityProviderRequest extends Request {
             } 
 
             /**
-             * <p>The absolute HTTPS URL required in manual mode. Do not specify this parameter in discovery mode.</p>
+             * <p>The authorization endpoint.</p>
              * 
              * <strong>example:</strong>
              * <p><a href="https://idp.example.com/authorize">https://idp.example.com/authorize</a></p>
@@ -635,7 +635,7 @@ public class UpdateIdentityProviderRequest extends Request {
             }
 
             /**
-             * <p>The default value is client_secret_post. If the value is none, PKCE must be enabled.</p>
+             * <p>The client authentication method.</p>
              * 
              * <strong>example:</strong>
              * <p>client_secret_post</p>
@@ -646,7 +646,7 @@ public class UpdateIdentityProviderRequest extends Request {
             }
 
             /**
-             * <p>The client identifier registered in the external IdP, which is different from the Matrix client. In-place replacement is not supported after configuration.</p>
+             * <p>The client ID of the external IdP.</p>
              * 
              * <strong>example:</strong>
              * <p>example-client</p>
@@ -657,7 +657,7 @@ public class UpdateIdentityProviderRequest extends Request {
             }
 
             /**
-             * <p>The private key required for private_key_jwt authentication. If omitted during an update, the original value is retained. The value is not echoed in the response.</p>
+             * <p>The external client private key.</p>
              * 
              * <strong>example:</strong>
              * <p>-----BEGIN PRIVATE KEY-----\nEXAMPLE_ONLY_REPLACE_WITH_YOUR_PKCS8_PRIVATE_KEY\n-----END PRIVATE KEY-----</p>
@@ -668,7 +668,7 @@ public class UpdateIdentityProviderRequest extends Request {
             }
 
             /**
-             * <p>Required for post or basic authentication. If omitted during an update, the original value is retained. Blank or fully asterisk-masked values are not accepted. The value is not echoed in the response.</p>
+             * <p>The external client secret.</p>
              * 
              * <strong>example:</strong>
              * <p>example-client-secret-not-for-production</p>
@@ -679,7 +679,7 @@ public class UpdateIdentityProviderRequest extends Request {
             }
 
             /**
-             * <p>The absolute HTTPS discovery endpoint. This parameter is mutually exclusive with manually entered endpoints.</p>
+             * <p>The OIDC Discovery URL.</p>
              * 
              * <strong>example:</strong>
              * <p><a href="https://idp.example.com/.well-known/openid-configuration">https://idp.example.com/.well-known/openid-configuration</a></p>
@@ -690,7 +690,7 @@ public class UpdateIdentityProviderRequest extends Request {
             }
 
             /**
-             * <p>The absolute HTTPS issuer of the external IdP. In-place replacement is not supported after configuration.</p>
+             * <p>OIDC Issuer</p>
              * 
              * <strong>example:</strong>
              * <p><a href="https://idp.example.com">https://idp.example.com</a></p>
@@ -701,7 +701,7 @@ public class UpdateIdentityProviderRequest extends Request {
             }
 
             /**
-             * <p>The absolute HTTPS URL required in manual mode. Do not specify this parameter in discovery mode.</p>
+             * <p>The JWKS URL.</p>
              * 
              * <strong>example:</strong>
              * <p><a href="https://idp.example.com/jwks">https://idp.example.com/jwks</a></p>
@@ -712,7 +712,7 @@ public class UpdateIdentityProviderRequest extends Request {
             }
 
             /**
-             * <p>Specifies whether PKCE is enabled. The default value is true. This parameter must be set to true when no client authentication is used.</p>
+             * <p>Specifies whether to enable PKCE.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -723,7 +723,7 @@ public class UpdateIdentityProviderRequest extends Request {
             }
 
             /**
-             * <p>The array of strings. It must include openid. The default values are openid, profile, and email.</p>
+             * <p>OIDC Scopes</p>
              * 
              * <strong>example:</strong>
              * <p>[&quot;openid&quot;,&quot;profile&quot;,&quot;email&quot;]</p>
@@ -734,7 +734,7 @@ public class UpdateIdentityProviderRequest extends Request {
             }
 
             /**
-             * <p>The claim name in the ID token used to match the SCIM externalId. If omitted during the initial configuration, the default value is sub. If omitted during an update, the saved value is retained. For Azure, you can specify oid. The value must be non-empty and cannot contain whitespace characters. When queried, oidc returns the saved value, while oidcConfiguration returns the actual upstream value, which may be empty.</p>
+             * <p>The name of the ID token claim used to associate an OIDC logon user with an existing synchronized user. The value of this claim should be consistent with the externalId of the SCIM user. For example, Microsoft Entra ID can use oid and map the SCIM externalId to the objectId of the user.</p>
              * 
              * <strong>example:</strong>
              * <p>oid</p>
@@ -745,7 +745,7 @@ public class UpdateIdentityProviderRequest extends Request {
             }
 
             /**
-             * <p>The absolute HTTPS URL required in manual mode. Do not specify this parameter in discovery mode.</p>
+             * <p>The token endpoint.</p>
              * 
              * <strong>example:</strong>
              * <p><a href="https://idp.example.com/token">https://idp.example.com/token</a></p>
@@ -756,7 +756,7 @@ public class UpdateIdentityProviderRequest extends Request {
             }
 
             /**
-             * <p>The optional absolute HTTPS URL in manual mode. Do not specify this parameter in discovery mode.</p>
+             * <p>The UserInfo endpoint.</p>
              * 
              * <strong>example:</strong>
              * <p><a href="https://idp.example.com/userinfo">https://idp.example.com/userinfo</a></p>
@@ -1125,7 +1125,7 @@ public class UpdateIdentityProviderRequest extends Request {
             } 
 
             /**
-             * <p>Do not pass true during CustomSSO initialization. A valid SAML configuration must be saved before enabling. Disabling it does not delete the configuration. In the event of an asynchronous failure, this expected value does not indicate that it has taken effect upstream.</p>
+             * <p>Specifies whether to allow members to log on through the configured identity provider. Before you enable CustomSSO, you must save a valid SAML or OIDC configuration. Disabling logon retains the existing configuration and does not disable SCIM synchronization. If an asynchronous failure occurs, this expected value does not indicate that the change has taken effect on the upstream side.</p>
              */
             public Builder loginEnabled(Boolean loginEnabled) {
                 this.loginEnabled = loginEnabled;
@@ -1133,7 +1133,7 @@ public class UpdateIdentityProviderRequest extends Request {
             }
 
             /**
-             * <p>The vendor configurations for DingTalk and Feishu support partial updates: omitted fields retain their saved values, and submitted values cannot be null, empty strings, or blank strings. The complete configuration is verified after merging. CustomSSO updates use protocol and saml, and do not accept this field. The return value does not contain vendor keys.</p>
+             * <p>The vendor configurations for DingTalk, Lark, and WeCom support partial updates. Omitted fields retain the saved values. The submitted values must not be null, empty strings, or blank strings. The complete configuration is verified after merging. CustomSSO updates use the protocol and the corresponding saml or oidc configuration and do not accept this field. The response does not contain vendor keys.</p>
              * 
              * <strong>example:</strong>
              * <p>{&quot;appSecret&quot;:&quot;example-app-secret&quot;}</p>
@@ -1144,7 +1144,7 @@ public class UpdateIdentityProviderRequest extends Request {
             }
 
             /**
-             * <p>Accepted only by CustomSSO and mutually exclusive with SAML. Submit the complete public configuration. If credentials are omitted, the existing values are retained. New values replace the existing ones. Blank and masked values cannot be used as credentials.</p>
+             * <p>The OIDC logon configuration for CustomSSO, which is mutually exclusive with the saml configuration. It is used to configure an external IdP and does not carry SCIM user synchronization. The client secret and private key are used only as sensitive input and are not echoed in the response.</p>
              */
             public Builder oidc(Oidc oidc) {
                 this.oidc = oidc;
@@ -1152,7 +1152,7 @@ public class UpdateIdentityProviderRequest extends Request {
             }
 
             /**
-             * <p>The logon protocol for CustomSSO. Currently, only SAML is supported. You can pass SAML when saving the SAML configuration. You can omit this parameter if you only modify loginEnabled. DingTalk and Feishu do not accept this field.</p>
+             * <p>The logon protocol for CustomSSO. Valid values: SAML and OIDC. When you submit the protocol configuration, use the protocol value corresponding to saml or oidc. You can omit this parameter if you only modify loginEnabled. DingTalk and Lark do not accept this field.</p>
              * 
              * <strong>example:</strong>
              * <p>SAML</p>
@@ -1171,7 +1171,7 @@ public class UpdateIdentityProviderRequest extends Request {
             }
 
             /**
-             * <p>Specifies whether to enable incremental synchronization for subsequent address book change events of DingTalk or Feishu. If not passed, the original value is retained. It does not control the initial synchronization or manual synchronization. CustomSSO does not accept this field. You must use UpdateIdentityProviderSCIM.</p>
+             * <p>Specifies whether to enable address book synchronization. If you omit this parameter, the original value is retained. For DingTalk and Lark, this switch controls the incremental synchronization of subsequent address book change events. For WeCom, enabling this switch for the first time triggers a full synchronization. To receive subsequent incremental events, you must configure address book callbacks. CustomSSO does not accept this field. You must use UpdateIdentityProviderSCIM.</p>
              */
             public Builder syncEnabled(Boolean syncEnabled) {
                 this.syncEnabled = syncEnabled;
@@ -1179,7 +1179,7 @@ public class UpdateIdentityProviderRequest extends Request {
             }
 
             /**
-             * <p>Follows the definition of the department-based synchronization scope. If omitted during creation, the default value is AllAuthorized. The initial vendor synchronization is determined by syncOnBind. If omitted or set to null during an update, the original value is retained. Updating and saving the scope does not automatically execute full synchronization.</p>
+             * <p>Only DingTalk and Lark support setting the synchronization scope. Omit this field for WeCom. If you omit this parameter or pass null during an update, the original scope is retained. Saving the scope does not automatically perform a full synchronization.</p>
              */
             public Builder syncScope(SyncScope syncScope) {
                 this.syncScope = syncScope;
