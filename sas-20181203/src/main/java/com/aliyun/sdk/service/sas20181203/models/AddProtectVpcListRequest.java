@@ -25,10 +25,15 @@ public class AddProtectVpcListRequest extends Request {
     @com.aliyun.core.annotation.NameInMap("DelVpcInstanceIdList")
     private String delVpcInstanceIdList;
 
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
     private AddProtectVpcListRequest(Builder builder) {
         super(builder);
         this.addVpcInstanceIdList = builder.addVpcInstanceIdList;
         this.delVpcInstanceIdList = builder.delVpcInstanceIdList;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
     }
 
     public static Builder builder() {
@@ -58,9 +63,17 @@ public class AddProtectVpcListRequest extends Request {
         return this.delVpcInstanceIdList;
     }
 
+    /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
     public static final class Builder extends Request.Builder<AddProtectVpcListRequest, Builder> {
         private String addVpcInstanceIdList; 
         private String delVpcInstanceIdList; 
+        private Long resourceDirectoryAccountId; 
 
         private Builder() {
             super();
@@ -70,12 +83,13 @@ public class AddProtectVpcListRequest extends Request {
             super(request);
             this.addVpcInstanceIdList = request.addVpcInstanceIdList;
             this.delVpcInstanceIdList = request.delVpcInstanceIdList;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
         } 
 
         /**
-         * <p>Collection of new VPC instance IDs.</p>
+         * <p>The list of VPC-connected instance IDs to add.</p>
          * <blockquote>
-         * <p>Call the <a href="~~DescribeVpcList~~">DescribeVpcList</a> interface to obtain this parameter.</p>
+         * <p>Call the <a href="~~DescribeVpcList~~">DescribeVpcList</a> operation to obtain this parameter.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -88,9 +102,9 @@ public class AddProtectVpcListRequest extends Request {
         }
 
         /**
-         * <p>Collection of VPC instance IDs to be deleted.</p>
+         * <p>The list of VPC-connected instance IDs to delete.</p>
          * <blockquote>
-         * <p>Call the <a href="~~DescribeVpcList~~">DescribeVpcList</a> interface to obtain this parameter.</p>
+         * <p>Call the <a href="~~DescribeVpcList~~">DescribeVpcList</a> operation to obtain this parameter.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -99,6 +113,21 @@ public class AddProtectVpcListRequest extends Request {
         public Builder delVpcInstanceIdList(String delVpcInstanceIdList) {
             this.putQueryParameter("DelVpcInstanceIdList", delVpcInstanceIdList);
             this.delVpcInstanceIdList = delVpcInstanceIdList;
+            return this;
+        }
+
+        /**
+         * <p>The ID of the member account in the resource folder (Alibaba Cloud account).</p>
+         * <blockquote>
+         * <p>Call the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

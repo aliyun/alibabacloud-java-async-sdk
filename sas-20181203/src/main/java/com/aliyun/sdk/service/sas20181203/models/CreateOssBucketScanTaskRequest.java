@@ -55,6 +55,10 @@ public class CreateOssBucketScanTaskRequest extends Request {
     private Long lastModifiedStartTime;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("ScanMode")
     @com.aliyun.core.annotation.Validation(required = true)
     private Integer scanMode;
@@ -74,6 +78,7 @@ public class CreateOssBucketScanTaskRequest extends Request {
         this.keyPrefixList = builder.keyPrefixList;
         this.keySuffixList = builder.keySuffixList;
         this.lastModifiedStartTime = builder.lastModifiedStartTime;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.scanMode = builder.scanMode;
         this.source = builder.source;
     }
@@ -155,6 +160,13 @@ public class CreateOssBucketScanTaskRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return scanMode
      */
     public Integer getScanMode() {
@@ -178,6 +190,7 @@ public class CreateOssBucketScanTaskRequest extends Request {
         private java.util.List<String> keyPrefixList; 
         private java.util.List<String> keySuffixList; 
         private Long lastModifiedStartTime; 
+        private Long resourceDirectoryAccountId; 
         private Integer scanMode; 
         private String source; 
 
@@ -196,6 +209,7 @@ public class CreateOssBucketScanTaskRequest extends Request {
             this.keyPrefixList = request.keyPrefixList;
             this.keySuffixList = request.keySuffixList;
             this.lastModifiedStartTime = request.lastModifiedStartTime;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.scanMode = request.scanMode;
             this.source = request.source;
         } 
@@ -291,6 +305,15 @@ public class CreateOssBucketScanTaskRequest extends Request {
         public Builder lastModifiedStartTime(Long lastModifiedStartTime) {
             this.putQueryParameter("LastModifiedStartTime", lastModifiedStartTime);
             this.lastModifiedStartTime = lastModifiedStartTime;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

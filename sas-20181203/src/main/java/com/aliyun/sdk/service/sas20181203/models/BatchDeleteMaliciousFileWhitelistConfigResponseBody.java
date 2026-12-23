@@ -106,7 +106,7 @@ public class BatchDeleteMaliciousFileWhitelistConfigResponseBody extends TeaMode
         } 
 
         /**
-         * <p>The result code. A value of <strong>200</strong> indicates success, whereas any other value indicates failure. You can use this field to determine the cause of the failure.</p>
+         * <p>The result code. A value of <strong>200</strong> indicates success. Other values indicate failure. You can use this field to determine the cause of the failure.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -117,7 +117,7 @@ public class BatchDeleteMaliciousFileWhitelistConfigResponseBody extends TeaMode
         }
 
         /**
-         * <p>The HTTP status code. A value of 200 indicates that the request is successful.</p>
+         * <p>The HTTP status code. A value of 200 indicates that the request was successful.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -128,7 +128,7 @@ public class BatchDeleteMaliciousFileWhitelistConfigResponseBody extends TeaMode
         }
 
         /**
-         * <p>The additional message returned for the request result.</p>
+         * <p>The additional message returned for the request.</p>
          * 
          * <strong>example:</strong>
          * <p>successful</p>
@@ -150,10 +150,10 @@ public class BatchDeleteMaliciousFileWhitelistConfigResponseBody extends TeaMode
         }
 
         /**
-         * <p>Indicates whether the API call is successful. Valid values:</p>
+         * <p>Indicates whether the API call was successful. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: The API call is successful.</li>
-         * <li><strong>false</strong>: The API call fails.</li>
+         * <li><strong>true</strong>: The API call was successful.</li>
+         * <li><strong>false</strong>: The API call failed.</li>
          * </ul>
          * 
          * <strong>example:</strong>

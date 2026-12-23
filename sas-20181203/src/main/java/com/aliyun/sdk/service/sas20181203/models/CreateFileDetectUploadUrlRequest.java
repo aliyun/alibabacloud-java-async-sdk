@@ -26,6 +26,10 @@ public class CreateFileDetectUploadUrlRequest extends Request {
     private java.util.List<String> hashKeyList;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("Type")
     @com.aliyun.core.annotation.Validation(required = true)
     private Integer type;
@@ -34,6 +38,7 @@ public class CreateFileDetectUploadUrlRequest extends Request {
         super(builder);
         this.hashKeyContextList = builder.hashKeyContextList;
         this.hashKeyList = builder.hashKeyList;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.type = builder.type;
     }
 
@@ -65,6 +70,13 @@ public class CreateFileDetectUploadUrlRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return type
      */
     public Integer getType() {
@@ -74,6 +86,7 @@ public class CreateFileDetectUploadUrlRequest extends Request {
     public static final class Builder extends Request.Builder<CreateFileDetectUploadUrlRequest, Builder> {
         private java.util.List<HashKeyContextList> hashKeyContextList; 
         private java.util.List<String> hashKeyList; 
+        private Long resourceDirectoryAccountId; 
         private Integer type; 
 
         private Builder() {
@@ -84,6 +97,7 @@ public class CreateFileDetectUploadUrlRequest extends Request {
             super(request);
             this.hashKeyContextList = request.hashKeyContextList;
             this.hashKeyList = request.hashKeyList;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.type = request.type;
         } 
 
@@ -108,6 +122,15 @@ public class CreateFileDetectUploadUrlRequest extends Request {
         public Builder hashKeyList(java.util.List<String> hashKeyList) {
             this.putQueryParameter("HashKeyList", hashKeyList);
             this.hashKeyList = hashKeyList;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

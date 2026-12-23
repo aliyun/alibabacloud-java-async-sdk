@@ -29,11 +29,16 @@ public class AddFileProtectBindMachineRequest extends Request {
     @com.aliyun.core.annotation.NameInMap("NoneUuids")
     private java.util.List<String> noneUuids;
 
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
     private AddFileProtectBindMachineRequest(Builder builder) {
         super(builder);
         this.alertUuids = builder.alertUuids;
         this.blockUuids = builder.blockUuids;
         this.noneUuids = builder.noneUuids;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
     }
 
     public static Builder builder() {
@@ -70,10 +75,18 @@ public class AddFileProtectBindMachineRequest extends Request {
         return this.noneUuids;
     }
 
+    /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
     public static final class Builder extends Request.Builder<AddFileProtectBindMachineRequest, Builder> {
         private java.util.List<String> alertUuids; 
         private java.util.List<String> blockUuids; 
         private java.util.List<String> noneUuids; 
+        private Long resourceDirectoryAccountId; 
 
         private Builder() {
             super();
@@ -84,6 +97,7 @@ public class AddFileProtectBindMachineRequest extends Request {
             this.alertUuids = request.alertUuids;
             this.blockUuids = request.blockUuids;
             this.noneUuids = request.noneUuids;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
         } 
 
         /**
@@ -110,6 +124,15 @@ public class AddFileProtectBindMachineRequest extends Request {
         public Builder noneUuids(java.util.List<String> noneUuids) {
             this.putQueryParameter("NoneUuids", noneUuids);
             this.noneUuids = noneUuids;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

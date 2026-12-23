@@ -38,6 +38,10 @@ public class CreateMaliciousFileWhitelistConfigRequest extends Request {
     private String remark;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("Source")
     private String source;
 
@@ -56,6 +60,7 @@ public class CreateMaliciousFileWhitelistConfigRequest extends Request {
         this.fieldValue = builder.fieldValue;
         this.operator = builder.operator;
         this.remark = builder.remark;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.source = builder.source;
         this.targetType = builder.targetType;
         this.targetValue = builder.targetValue;
@@ -110,6 +115,13 @@ public class CreateMaliciousFileWhitelistConfigRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return source
      */
     public String getSource() {
@@ -136,6 +148,7 @@ public class CreateMaliciousFileWhitelistConfigRequest extends Request {
         private String fieldValue; 
         private String operator; 
         private String remark; 
+        private Long resourceDirectoryAccountId; 
         private String source; 
         private String targetType; 
         private String targetValue; 
@@ -151,15 +164,16 @@ public class CreateMaliciousFileWhitelistConfigRequest extends Request {
             this.fieldValue = request.fieldValue;
             this.operator = request.operator;
             this.remark = request.remark;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.source = request.source;
             this.targetType = request.targetType;
             this.targetValue = request.targetValue;
         } 
 
         /**
-         * <p>Alert name:</p>
+         * <p>The alert name. Valid values:</p>
          * <ul>
-         * <li>ALL: All alerts</li>
+         * <li>ALL: All alerts.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -172,7 +186,7 @@ public class CreateMaliciousFileWhitelistConfigRequest extends Request {
         }
 
         /**
-         * <p>Field used for whitelist in sensitive file alerts.</p>
+         * <p>The field used to determine the whitelist for sensitive file alerts.</p>
          * 
          * <strong>example:</strong>
          * <p>fileMd5</p>
@@ -184,7 +198,7 @@ public class CreateMaliciousFileWhitelistConfigRequest extends Request {
         }
 
         /**
-         * <p>Expected value of the field to be whitelisted.</p>
+         * <p>The expected field value to be whitelisted.</p>
          * 
          * <strong>example:</strong>
          * <p>b2cf9747ee49d8d9b105cf16e078cc16</p>
@@ -196,9 +210,9 @@ public class CreateMaliciousFileWhitelistConfigRequest extends Request {
         }
 
         /**
-         * <p>Rule judgment operator:</p>
+         * <p>The operator used for rule evaluation. Valid values:</p>
          * <ul>
-         * <li>strEqual: String equals</li>
+         * <li>strEqual: String equality.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -211,7 +225,7 @@ public class CreateMaliciousFileWhitelistConfigRequest extends Request {
         }
 
         /**
-         * <p>Remarks.</p>
+         * <p>The remark.</p>
          * 
          * <strong>example:</strong>
          * <p>whitelist</p>
@@ -223,9 +237,18 @@ public class CreateMaliciousFileWhitelistConfigRequest extends Request {
         }
 
         /**
-         * <p>Business source:</p>
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+            return this;
+        }
+
+        /**
+         * <p>The business source. Valid values:</p>
          * <ul>
-         * <li>agentless: Agentless detection</li>
+         * <li>agentless: Agentless detection.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -238,10 +261,10 @@ public class CreateMaliciousFileWhitelistConfigRequest extends Request {
         }
 
         /**
-         * <p>Effective target type:</p>
+         * <p>The target type to which the rule applies. Valid values:</p>
          * <ul>
-         * <li>ALL: All assets</li>
-         * <li>SELECTION_KEY: Assets selected via the asset selection component</li>
+         * <li>ALL: All assets.</li>
+         * <li>SELECTION_KEY: Assets selected by using the asset selection component.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -254,10 +277,10 @@ public class CreateMaliciousFileWhitelistConfigRequest extends Request {
         }
 
         /**
-         * <p>Target effective scope:</p>
+         * <p>The target scope. Valid values:</p>
          * <ul>
-         * <li>ALL: All assets</li>
-         * <li>Other: Key of the asset range selected by the asset selection component</li>
+         * <li>ALL: All assets.</li>
+         * <li>Other values: The key of the asset scope selected by using the asset selection component.</li>
          * </ul>
          * 
          * <strong>example:</strong>

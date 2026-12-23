@@ -41,6 +41,10 @@ public class CreateHoneypotRequest extends Request {
     @com.aliyun.core.annotation.Validation(required = true)
     private String nodeId;
 
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
     private CreateHoneypotRequest(Builder builder) {
         super(builder);
         this.honeypotImageId = builder.honeypotImageId;
@@ -48,6 +52,7 @@ public class CreateHoneypotRequest extends Request {
         this.honeypotName = builder.honeypotName;
         this.meta = builder.meta;
         this.nodeId = builder.nodeId;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
     }
 
     public static Builder builder() {
@@ -98,12 +103,20 @@ public class CreateHoneypotRequest extends Request {
         return this.nodeId;
     }
 
+    /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
     public static final class Builder extends Request.Builder<CreateHoneypotRequest, Builder> {
         private String honeypotImageId; 
         private String honeypotImageName; 
         private String honeypotName; 
         private String meta; 
         private String nodeId; 
+        private Long resourceDirectoryAccountId; 
 
         private Builder() {
             super();
@@ -116,10 +129,11 @@ public class CreateHoneypotRequest extends Request {
             this.honeypotName = request.honeypotName;
             this.meta = request.meta;
             this.nodeId = request.nodeId;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
         } 
 
         /**
-         * <p>The honeypot image ID.</p>
+         * <p>The ID of the honeypot image.</p>
          * <blockquote>
          * <p>You can obtain this value from the <strong>HoneypotImageId</strong> field returned by the <a href="~~ListAvailableHoneypot~~">ListAvailableHoneypot</a> operation.</p>
          * </blockquote>
@@ -135,7 +149,7 @@ public class CreateHoneypotRequest extends Request {
         }
 
         /**
-         * <p>The honeypot image name.</p>
+         * <p>The name of the honeypot image.</p>
          * <blockquote>
          * <p>You can obtain this value from the <strong>HoneypotImageName</strong> field returned by the <a href="~~ListAvailableHoneypot~~">ListAvailableHoneypot</a> operation.</p>
          * </blockquote>
@@ -164,24 +178,24 @@ public class CreateHoneypotRequest extends Request {
         }
 
         /**
-         * <p>The custom configuration of the honeypot in JSON format. The following fields are included:</p>
+         * <p>The custom configurations of the honeypot. The value is in JSON format and includes the following fields:</p>
          * <ul>
-         * <li><strong>trojan_git</strong>: The Git counter-intelligence method. Valid values:<ul>
-         * <li><strong>zip</strong>: Git source code package.</li>
-         * <li><strong>web</strong>: .git folder leak.</li>
-         * <li><strong>close</strong>: Shutdown.</li>
+         * <li><strong>trojan_git</strong>: the Git countermeasure. Valid values:<ul>
+         * <li><strong>zip</strong>: Git source code package</li>
+         * <li><strong>web</strong>: .git folder leak</li>
+         * <li><strong>close</strong>: shutdown</li>
          * </ul>
          * </li>
-         * <li><strong>trojan_git_addr</strong>: The Git counter-intelligence endpoint.</li>
-         * <li><strong>trojan_git.zip</strong>: The Git counter-intelligence trojan package.</li>
-         * <li><strong>burp</strong>: The Burp counter-intelligence method. Valid values:<ul>
-         * <li><strong>open</strong>: Enabled.</li>
-         * <li><strong>close</strong>: Shutdown.</li>
+         * <li><strong>trojan_git_addr</strong>: the endpoint for the Git countermeasure</li>
+         * <li><strong>trojan_git.zip</strong>: the trojan package for the Git countermeasure</li>
+         * <li><strong>burp</strong>: the Burp countermeasure. Valid values:<ul>
+         * <li><strong>open</strong>: enabled</li>
+         * <li><strong>close</strong>: shutdown</li>
          * </ul>
          * </li>
-         * <li><strong>portrait_option</strong>: The tracing configuration. Valid values:<ul>
-         * <li><strong>false</strong>: Shutdown.</li>
-         * <li><strong>true</strong>: Enabled.</li>
+         * <li><strong>portrait_option</strong>: the tracing configuration. Valid values:<ul>
+         * <li><strong>false</strong>: disabled</li>
+         * <li><strong>true</strong>: enabled</li>
          * </ul>
          * </li>
          * </ul>
@@ -198,7 +212,7 @@ public class CreateHoneypotRequest extends Request {
         /**
          * <p>The ID of the honeypot management node.</p>
          * <blockquote>
-         * <p>Call the <a href="~~ListHoneypotNode~~">ListHoneypotNode</a> operation to obtain this value.</p>
+         * <p>You can call the <a href="~~ListHoneypotNode~~">ListHoneypotNode</a> operation to obtain this value.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -208,6 +222,21 @@ public class CreateHoneypotRequest extends Request {
         public Builder nodeId(String nodeId) {
             this.putQueryParameter("NodeId", nodeId);
             this.nodeId = nodeId;
+            return this;
+        }
+
+        /**
+         * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

@@ -18,11 +18,16 @@ import com.aliyun.sdk.gateway.pop.models.*;
  */
 public class ChangeUserLangRequest extends Request {
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("UserLang")
     private String userLang;
 
     private ChangeUserLangRequest(Builder builder) {
         super(builder);
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.userLang = builder.userLang;
     }
 
@@ -40,6 +45,13 @@ public class ChangeUserLangRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return userLang
      */
     public String getUserLang() {
@@ -47,6 +59,7 @@ public class ChangeUserLangRequest extends Request {
     }
 
     public static final class Builder extends Request.Builder<ChangeUserLangRequest, Builder> {
+        private Long resourceDirectoryAccountId; 
         private String userLang; 
 
         private Builder() {
@@ -55,14 +68,24 @@ public class ChangeUserLangRequest extends Request {
 
         private Builder(ChangeUserLangRequest request) {
             super(request);
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.userLang = request.userLang;
         } 
 
         /**
-         * <p>The new language. Valid values:</p>
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+            return this;
+        }
+
+        /**
+         * <p>Sets the language. Valid values:</p>
          * <ul>
-         * <li>zh: Chinese</li>
-         * <li>en: English</li>
+         * <li>zh: Chinese.</li>
+         * <li>en: English.</li>
          * </ul>
          * 
          * <strong>example:</strong>

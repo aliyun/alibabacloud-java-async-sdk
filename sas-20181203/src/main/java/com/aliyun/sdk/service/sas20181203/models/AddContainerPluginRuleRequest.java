@@ -27,6 +27,10 @@ public class AddContainerPluginRuleRequest extends Request {
     private Integer mode;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("RuleName")
     @com.aliyun.core.annotation.Validation(required = true)
     private String ruleName;
@@ -53,6 +57,7 @@ public class AddContainerPluginRuleRequest extends Request {
         super(builder);
         this.lang = builder.lang;
         this.mode = builder.mode;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.ruleName = builder.ruleName;
         this.ruleTemplateId = builder.ruleTemplateId;
         this.ruleType = builder.ruleType;
@@ -85,6 +90,13 @@ public class AddContainerPluginRuleRequest extends Request {
      */
     public Integer getMode() {
         return this.mode;
+    }
+
+    /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     /**
@@ -125,6 +137,7 @@ public class AddContainerPluginRuleRequest extends Request {
     public static final class Builder extends Request.Builder<AddContainerPluginRuleRequest, Builder> {
         private String lang; 
         private Integer mode; 
+        private Long resourceDirectoryAccountId; 
         private String ruleName; 
         private Integer ruleTemplateId; 
         private Integer ruleType; 
@@ -139,6 +152,7 @@ public class AddContainerPluginRuleRequest extends Request {
             super(request);
             this.lang = request.lang;
             this.mode = request.mode;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.ruleName = request.ruleName;
             this.ruleTemplateId = request.ruleTemplateId;
             this.ruleType = request.ruleType;
@@ -147,10 +161,10 @@ public class AddContainerPluginRuleRequest extends Request {
         } 
 
         /**
-         * <p>The language of the content within the request and response. Default value: <strong>zh</strong>. Valid values:</p>
+         * <p>The language of the request and response messages. Default value: <strong>zh</strong>. Valid values:</p>
          * <ul>
-         * <li><strong>zh</strong>: Chinese</li>
-         * <li><strong>en</strong>: English</li>
+         * <li><strong>zh</strong>: Chinese.</li>
+         * <li><strong>en</strong>: English.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -163,10 +177,10 @@ public class AddContainerPluginRuleRequest extends Request {
         }
 
         /**
-         * <p>The action that you want to specify for the rule. Valid values:</p>
+         * <p>The action mode of the rule. Valid values:</p>
          * <ul>
-         * <li><strong>1</strong>: triggers alerts.</li>
-         * <li><strong>2</strong>: blocks escapes.</li>
+         * <li><strong>1</strong>: Alert.</li>
+         * <li><strong>2</strong>: Block.</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 
@@ -180,7 +194,16 @@ public class AddContainerPluginRuleRequest extends Request {
         }
 
         /**
-         * <p>The name of the rule. The name must be 1 to 80 characters in length, and can contain letters, digits, hyphens (-), forward slashes (/), periods (.), and underscores (_). The names of rules that are created for the same user must be unique.</p>
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+            return this;
+        }
+
+        /**
+         * <p>The name of the rule. The name must be 1 to 80 characters in length and can contain letters, digits, hyphens (-), forward slashes (/), periods (.), and underscores (_). Note: The rule name must be unique within the same account.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -193,7 +216,7 @@ public class AddContainerPluginRuleRequest extends Request {
         }
 
         /**
-         * <p>The ID of the rule template. You can call the ListSystemClientRules operation to query the ID of the rule template.</p>
+         * <p>The ID of the rule template. You can call the ListSystemClientRules operation to obtain the template ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -208,8 +231,8 @@ public class AddContainerPluginRuleRequest extends Request {
         /**
          * <p>The type of the rule. Valid values:</p>
          * <ul>
-         * <li><strong>0</strong>: custom rule</li>
-         * <li><strong>1</strong>: system rule</li>
+         * <li><strong>0</strong>: Custom.</li>
+         * <li><strong>1</strong>: Built-in.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -222,7 +245,7 @@ public class AddContainerPluginRuleRequest extends Request {
         }
 
         /**
-         * <p>The check items that are enabled for the rule.</p>
+         * <p>The access policy information used to enable the rule.</p>
          * <p>This parameter is required.</p>
          */
         public Builder selectedPolicy(java.util.List<String> selectedPolicy) {
@@ -232,7 +255,7 @@ public class AddContainerPluginRuleRequest extends Request {
         }
 
         /**
-         * <p>The images that are added to the whitelist.</p>
+         * <p>The list of whitelisted images.</p>
          */
         public Builder whiteImages(java.util.List<String> whiteImages) {
             this.putQueryParameter("WhiteImages", whiteImages);

@@ -23,6 +23,10 @@ public class CreateRestoreJobRequest extends Request {
     private String includes;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("SnapshotHash")
     @com.aliyun.core.annotation.Validation(required = true)
     private String snapshotHash;
@@ -59,6 +63,7 @@ public class CreateRestoreJobRequest extends Request {
     private CreateRestoreJobRequest(Builder builder) {
         super(builder);
         this.includes = builder.includes;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.snapshotHash = builder.snapshotHash;
         this.snapshotId = builder.snapshotId;
         this.snapshotVersion = builder.snapshotVersion;
@@ -86,6 +91,13 @@ public class CreateRestoreJobRequest extends Request {
      */
     public String getIncludes() {
         return this.includes;
+    }
+
+    /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     /**
@@ -139,6 +151,7 @@ public class CreateRestoreJobRequest extends Request {
 
     public static final class Builder extends Request.Builder<CreateRestoreJobRequest, Builder> {
         private String includes; 
+        private Long resourceDirectoryAccountId; 
         private String snapshotHash; 
         private String snapshotId; 
         private String snapshotVersion; 
@@ -154,6 +167,7 @@ public class CreateRestoreJobRequest extends Request {
         private Builder(CreateRestoreJobRequest request) {
             super(request);
             this.includes = request.includes;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.snapshotHash = request.snapshotHash;
             this.snapshotId = request.snapshotId;
             this.snapshotVersion = request.snapshotVersion;
@@ -164,7 +178,7 @@ public class CreateRestoreJobRequest extends Request {
         } 
 
         /**
-         * <p>The directory in which the files included in the restoration task are located. This parameter is specified when you create the anti-ransomware policy. The value is a directory that requires protection.</p>
+         * <p>The directories included in the restored files. These directories are specified when the anti-ransomware protection policy is created and indicate the directories to be protected.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -177,9 +191,18 @@ public class CreateRestoreJobRequest extends Request {
         }
 
         /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+            return this;
+        }
+
+        /**
          * <p>The hash value of the snapshot.</p>
          * <blockquote>
-         * <p>You can call the <a href="~~DescribeSnapshots~~">DescribeSnapshots</a> operation to obtain the value of this parameter.</p>
+         * <p>You can call the <a href="~~DescribeSnapshots~~">DescribeSnapshots</a> operation to obtain this parameter.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -193,9 +216,9 @@ public class CreateRestoreJobRequest extends Request {
         }
 
         /**
-         * <p>The ID of the snapshot that you want to use for restoration.</p>
+         * <p>The ID of the snapshot to be restored.</p>
          * <blockquote>
-         * <p>You can call the <a href="~~DescribeSnapshots~~">DescribeSnapshots</a> operation to obtain the value of this parameter.</p>
+         * <p>You can call the <a href="~~DescribeSnapshots~~">DescribeSnapshots</a> operation to obtain this parameter.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -209,9 +232,9 @@ public class CreateRestoreJobRequest extends Request {
         }
 
         /**
-         * <p>The version of the backup data.</p>
+         * <p>The restoration version of the server data, which is the backup version.</p>
          * <blockquote>
-         * <p>You can call the <a href="~~DescribeSnapshots~~">DescribeSnapshots</a> operation to obtain the value of this parameter.</p>
+         * <p>You can call the <a href="~~DescribeSnapshots~~">DescribeSnapshots</a> operation to obtain this parameter.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -225,10 +248,10 @@ public class CreateRestoreJobRequest extends Request {
         }
 
         /**
-         * <p>The type of the data source. Valid values:</p>
+         * <p>The data source type. Valid values:</p>
          * <ul>
-         * <li><strong>ECS_FILE</strong>: backup snapshots for Elastic Compute Service (ECS) files</li>
-         * <li><strong>File</strong>: backup snapshots for on-premises servers</li>
+         * <li><strong>ECS_FILE</strong>: Backup snapshots of ECS files.</li>
+         * <li><strong>File</strong>: Backup snapshots of on-premises servers.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -241,7 +264,7 @@ public class CreateRestoreJobRequest extends Request {
         }
 
         /**
-         * <p>The path to which you want to restore data.</p>
+         * <p>The restoration path.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -254,7 +277,7 @@ public class CreateRestoreJobRequest extends Request {
         }
 
         /**
-         * <p>The UUID of the server whose data you want to restore.</p>
+         * <p>The UUID of the server to be restored.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -267,9 +290,9 @@ public class CreateRestoreJobRequest extends Request {
         }
 
         /**
-         * <p>The ID of the backup vault that is used in the restoration task.</p>
+         * <p>The ID of the backup vault for the restoration task.</p>
          * <blockquote>
-         * <p>You can call the <a href="~~DescribeSnapshots~~">DescribeSnapshots</a> operation to obtain the value of this parameter.</p>
+         * <p>You can call the <a href="~~DescribeSnapshots~~">DescribeSnapshots</a> operation to obtain this parameter.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 

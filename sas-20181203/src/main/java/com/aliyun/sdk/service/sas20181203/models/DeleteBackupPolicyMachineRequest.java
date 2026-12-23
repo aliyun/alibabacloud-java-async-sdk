@@ -28,6 +28,10 @@ public class DeleteBackupPolicyMachineRequest extends Request {
     private String policyVersion;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("Uuid")
     private String uuid;
 
@@ -39,6 +43,7 @@ public class DeleteBackupPolicyMachineRequest extends Request {
         super(builder);
         this.policyId = builder.policyId;
         this.policyVersion = builder.policyVersion;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.uuid = builder.uuid;
         this.uuidList = builder.uuidList;
     }
@@ -71,6 +76,13 @@ public class DeleteBackupPolicyMachineRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return uuid
      */
     public String getUuid() {
@@ -87,6 +99,7 @@ public class DeleteBackupPolicyMachineRequest extends Request {
     public static final class Builder extends Request.Builder<DeleteBackupPolicyMachineRequest, Builder> {
         private Long policyId; 
         private String policyVersion; 
+        private Long resourceDirectoryAccountId; 
         private String uuid; 
         private java.util.List<String> uuidList; 
 
@@ -98,14 +111,15 @@ public class DeleteBackupPolicyMachineRequest extends Request {
             super(request);
             this.policyId = request.policyId;
             this.policyVersion = request.policyVersion;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.uuid = request.uuid;
             this.uuidList = request.uuidList;
         } 
 
         /**
-         * <p>The ID of the anti-ransomware policy.</p>
+         * <p>The ID of the anti-ransomware backup policy.</p>
          * <blockquote>
-         * <p>You can call the <a href="~~DescribeBackupPolicies~~">DescribeBackupPolicies</a> operation to query the IDs of anti-ransomware policies.</p>
+         * <p>You can call the <a href="~~DescribeBackupPolicies~~">DescribeBackupPolicies</a> operation to obtain this parameter.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -119,14 +133,14 @@ public class DeleteBackupPolicyMachineRequest extends Request {
         }
 
         /**
-         * <p>The version of the anti-ransomware policy. Valid values:</p>
+         * <p>The version of the policy. Valid values:</p>
          * <ul>
          * <li><strong>1.0.0</strong></li>
-         * <li><strong>2.0.0</strong></li>
-         * </ul>
-         * <blockquote>
-         * <p> You can call the <a href="~~DescribeBackupPolicies~~">DescribeBackupPolicies</a> operation to query the versions of anti-ransomware policies.</p>
+         * <li><strong>2.0.0</strong><blockquote>
+         * <p>You can call the <a href="~~DescribeBackupPolicies~~">DescribeBackupPolicies</a> operation to obtain this parameter.</p>
          * </blockquote>
+         * </li>
+         * </ul>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -139,9 +153,18 @@ public class DeleteBackupPolicyMachineRequest extends Request {
         }
 
         /**
-         * <p>The UUID of the server to which the anti-ransomware policy is applied.</p>
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+            return this;
+        }
+
+        /**
+         * <p>The UUID of the server protected by the anti-ransomware backup policy.</p>
          * <blockquote>
-         * <p>You must specify at least one of the <code>UuidList</code> and <code>Uuid</code> parameters.</p>
+         * <p>Either UuidList or UUID must be specified.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -154,9 +177,9 @@ public class DeleteBackupPolicyMachineRequest extends Request {
         }
 
         /**
-         * <p>The UUIDs of the servers to which the anti-ransomware policy is applied.</p>
+         * <p>The list of UUIDs of the servers protected by the anti-ransomware backup policy.</p>
          * <blockquote>
-         * <p>You must specify at least one of the <code>UuidList</code> and <code>Uuid</code> parameters.</p>
+         * <p>Either UuidList or UUID must be specified.</p>
          * </blockquote>
          */
         public Builder uuidList(java.util.List<String> uuidList) {

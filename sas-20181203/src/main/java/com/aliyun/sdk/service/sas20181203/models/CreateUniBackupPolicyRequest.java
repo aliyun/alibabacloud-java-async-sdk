@@ -55,6 +55,10 @@ public class CreateUniBackupPolicyRequest extends Request {
     private String policyName;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("Retention")
     @com.aliyun.core.annotation.Validation(required = true)
     private Integer retention;
@@ -83,6 +87,7 @@ public class CreateUniBackupPolicyRequest extends Request {
         this.incPlan = builder.incPlan;
         this.instanceId = builder.instanceId;
         this.policyName = builder.policyName;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.retention = builder.retention;
         this.speedLimiter = builder.speedLimiter;
         this.uniRegionId = builder.uniRegionId;
@@ -159,6 +164,13 @@ public class CreateUniBackupPolicyRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return retention
      */
     public Integer getRetention() {
@@ -195,6 +207,7 @@ public class CreateUniBackupPolicyRequest extends Request {
         private java.util.Map<String, ?> incPlan; 
         private String instanceId; 
         private String policyName; 
+        private Long resourceDirectoryAccountId; 
         private Integer retention; 
         private Long speedLimiter; 
         private String uniRegionId; 
@@ -214,6 +227,7 @@ public class CreateUniBackupPolicyRequest extends Request {
             this.incPlan = request.incPlan;
             this.instanceId = request.instanceId;
             this.policyName = request.policyName;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.retention = request.retention;
             this.speedLimiter = request.speedLimiter;
             this.uniRegionId = request.uniRegionId;
@@ -344,6 +358,15 @@ public class CreateUniBackupPolicyRequest extends Request {
         public Builder policyName(String policyName) {
             this.putQueryParameter("PolicyName", policyName);
             this.policyName = policyName;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

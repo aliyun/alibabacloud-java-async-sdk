@@ -22,9 +22,14 @@ public class DeleteClientUserDefineRuleRequest extends Request {
     @com.aliyun.core.annotation.Validation(required = true)
     private java.util.List<Long> idList;
 
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
     private DeleteClientUserDefineRuleRequest(Builder builder) {
         super(builder);
         this.idList = builder.idList;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
     }
 
     public static Builder builder() {
@@ -47,8 +52,16 @@ public class DeleteClientUserDefineRuleRequest extends Request {
         return this.idList;
     }
 
+    /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
     public static final class Builder extends Request.Builder<DeleteClientUserDefineRuleRequest, Builder> {
         private java.util.List<Long> idList; 
+        private Long resourceDirectoryAccountId; 
 
         private Builder() {
             super();
@@ -57,15 +70,25 @@ public class DeleteClientUserDefineRuleRequest extends Request {
         private Builder(DeleteClientUserDefineRuleRequest request) {
             super(request);
             this.idList = request.idList;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
         } 
 
         /**
-         * <p>The IDs of the custom defense rules.</p>
+         * <p>The list of IDs of the user logon rules to delete.</p>
          * <p>This parameter is required.</p>
          */
         public Builder idList(java.util.List<Long> idList) {
             this.putQueryParameter("IdList", idList);
             this.idList = idList;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

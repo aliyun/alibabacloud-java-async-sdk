@@ -26,6 +26,10 @@ public class CreateCustomizedDictRequest extends Request {
     private Boolean override;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("SourceIp")
     private String sourceIp;
 
@@ -33,6 +37,7 @@ public class CreateCustomizedDictRequest extends Request {
         super(builder);
         this.lang = builder.lang;
         this.override = builder.override;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.sourceIp = builder.sourceIp;
     }
 
@@ -64,6 +69,13 @@ public class CreateCustomizedDictRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return sourceIp
      */
     public String getSourceIp() {
@@ -73,6 +85,7 @@ public class CreateCustomizedDictRequest extends Request {
     public static final class Builder extends Request.Builder<CreateCustomizedDictRequest, Builder> {
         private String lang; 
         private Boolean override; 
+        private Long resourceDirectoryAccountId; 
         private String sourceIp; 
 
         private Builder() {
@@ -83,6 +96,7 @@ public class CreateCustomizedDictRequest extends Request {
             super(request);
             this.lang = request.lang;
             this.override = request.override;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.sourceIp = request.sourceIp;
         } 
 
@@ -115,6 +129,15 @@ public class CreateCustomizedDictRequest extends Request {
         public Builder override(Boolean override) {
             this.putQueryParameter("Override", override);
             this.override = override;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

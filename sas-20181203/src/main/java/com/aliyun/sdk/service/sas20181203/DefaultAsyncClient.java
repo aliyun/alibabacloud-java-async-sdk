@@ -415,7 +415,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>调用前需确保当前账号已开通容器文件防御模块，可通过 DescribeVersionConfig 返回的 IsNewContainerVersion 字段确认；未开通该模块时本接口返回错误码 -107。</p>
+     * <p>Before calling this operation, make sure that the container file defense module is enabled for the current account. You can verify this by checking the IsNewContainerVersion field returned by the DescribeVersionConfig operation. If the module is not enabled, this operation returns error code -107.</p>
      * 
      * @param request the request parameters of AddSasContainerWebDefenseRule  AddSasContainerWebDefenseRuleRequest
      * @return AddSasContainerWebDefenseRuleResponse
@@ -820,7 +820,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>You can call this operation to check whether the remaining quota of the vulnerability fixing feature is sufficient in free trial scenarios. This operation does not trigger vulnerability fixing.</p>
+     * <p>Checks the remaining free fix quota for trial users without actually triggering vulnerability fixes.</p>
      * 
      * @param request the request parameters of CheckTrialFixCount  CheckTrialFixCountRequest
      * @return CheckTrialFixCountResponse
@@ -1425,9 +1425,9 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Before calling this operation to create a honeypot instance, complete the following steps:</p>
+     * <p>Before you call this operation to create a honeypot instance, complete the following prerequisites:</p>
      * <ol>
-     * <li>If no honeypot management node exists in your account, call the CreateHoneypotNode operation to create a honeypot management node.</li>
+     * <li>If no honeypot management node exists under your account, call the CreateHoneypotNode operation to create a honeypot management node.</li>
      * <li>Call the ListHoneypotNode operation to obtain the NodeId of the honeypot management node.</li>
      * <li>Use the obtained NodeId to call this operation (CreateHoneypot) to create a honeypot instance.</li>
      * </ol>
@@ -1655,7 +1655,8 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>You can call this operation only by using the management account of a resource directory or a delegated administrator account of Security Center.</p>
+     * <p>You must use the management account of a resource directory or the delegated administrator account of Security Center to call this operation.
+     * Before you use this operation for the first time, call EnableServiceAccessResourceDirectory to enable the multi-account management feature.</p>
      * 
      * @param request the request parameters of CreateMonitorAccount  CreateMonitorAccountRequest
      * @return CreateMonitorAccountResponse
@@ -1712,7 +1713,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>A server can belong only to one server group. If you call the CreateOrUpdateAssetGroup operation and the server specified in request parameters belongs to Server Group A, the server is removed from Server Group A and then added to the newly created or specified server group after the call is complete.</p>
+     * <p>A server can belong to only one asset group. If the server specified in the request parameters of this operation belongs to another group, the server is removed from the original asset group and added to the newly created or specified asset group after the operation is complete.</p>
      * 
      * @param request the request parameters of CreateOrUpdateAssetGroup  CreateOrUpdateAssetGroupRequest
      * @return CreateOrUpdateAssetGroupResponse
@@ -1839,7 +1840,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>调用前需确保目标服务器已通过 InstallBackupClient 安装备份客户端，并已完成至少一次备份。备份客户端的在线状态可通过 DescribeBackupClients 查询；SnapshotId、SnapshotHash、VaultId 等参数可通过 DescribeSnapshots 查询已生成的快照获得。</p>
+     * <p>Before you call this operation, make sure that the backup client is installed on the target server by calling InstallBackupClient and at least one backup is completed. You can call DescribeBackupClients to query the online status of the backup client. You can call DescribeSnapshots to query the generated snapshots and obtain parameters such as SnapshotId, SnapshotHash, and VaultId.</p>
      * 
      * @param request the request parameters of CreateRestoreJob  CreateRestoreJobRequest
      * @return CreateRestoreJobResponse

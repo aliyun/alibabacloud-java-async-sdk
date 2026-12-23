@@ -22,6 +22,10 @@ public class DeleteAttestorRequest extends Request {
     private String name;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("ResourceOwnerId")
     private Long resourceOwnerId;
 
@@ -32,6 +36,7 @@ public class DeleteAttestorRequest extends Request {
     private DeleteAttestorRequest(Builder builder) {
         super(builder);
         this.name = builder.name;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.resourceOwnerId = builder.resourceOwnerId;
         this.sourceIp = builder.sourceIp;
     }
@@ -57,6 +62,13 @@ public class DeleteAttestorRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return resourceOwnerId
      */
     public Long getResourceOwnerId() {
@@ -72,6 +84,7 @@ public class DeleteAttestorRequest extends Request {
 
     public static final class Builder extends Request.Builder<DeleteAttestorRequest, Builder> {
         private String name; 
+        private Long resourceDirectoryAccountId; 
         private Long resourceOwnerId; 
         private String sourceIp; 
 
@@ -82,6 +95,7 @@ public class DeleteAttestorRequest extends Request {
         private Builder(DeleteAttestorRequest request) {
             super(request);
             this.name = request.name;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.resourceOwnerId = request.resourceOwnerId;
             this.sourceIp = request.sourceIp;
         } 
@@ -95,6 +109,15 @@ public class DeleteAttestorRequest extends Request {
         public Builder name(String name) {
             this.putQueryParameter("Name", name);
             this.name = name;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

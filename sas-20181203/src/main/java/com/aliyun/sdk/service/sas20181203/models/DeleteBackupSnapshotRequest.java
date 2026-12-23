@@ -26,6 +26,10 @@ public class DeleteBackupSnapshotRequest extends Request {
     private java.util.List<BackupSnapshotList> backupSnapshotList;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("RetainLatestSnapshot")
     private Boolean retainLatestSnapshot;
 
@@ -33,6 +37,7 @@ public class DeleteBackupSnapshotRequest extends Request {
         super(builder);
         this.backupRegionIdList = builder.backupRegionIdList;
         this.backupSnapshotList = builder.backupSnapshotList;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.retainLatestSnapshot = builder.retainLatestSnapshot;
     }
 
@@ -64,6 +69,13 @@ public class DeleteBackupSnapshotRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return retainLatestSnapshot
      */
     public Boolean getRetainLatestSnapshot() {
@@ -73,6 +85,7 @@ public class DeleteBackupSnapshotRequest extends Request {
     public static final class Builder extends Request.Builder<DeleteBackupSnapshotRequest, Builder> {
         private java.util.List<String> backupRegionIdList; 
         private java.util.List<BackupSnapshotList> backupSnapshotList; 
+        private Long resourceDirectoryAccountId; 
         private Boolean retainLatestSnapshot; 
 
         private Builder() {
@@ -83,6 +96,7 @@ public class DeleteBackupSnapshotRequest extends Request {
             super(request);
             this.backupRegionIdList = request.backupRegionIdList;
             this.backupSnapshotList = request.backupSnapshotList;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.retainLatestSnapshot = request.retainLatestSnapshot;
         } 
 
@@ -101,6 +115,15 @@ public class DeleteBackupSnapshotRequest extends Request {
         public Builder backupSnapshotList(java.util.List<BackupSnapshotList> backupSnapshotList) {
             this.putQueryParameter("BackupSnapshotList", backupSnapshotList);
             this.backupSnapshotList = backupSnapshotList;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

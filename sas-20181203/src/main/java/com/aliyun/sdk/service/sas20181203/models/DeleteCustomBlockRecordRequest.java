@@ -23,12 +23,17 @@ public class DeleteCustomBlockRecordRequest extends Request {
     private Long id;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("ResourceOwnerId")
     private Long resourceOwnerId;
 
     private DeleteCustomBlockRecordRequest(Builder builder) {
         super(builder);
         this.id = builder.id;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.resourceOwnerId = builder.resourceOwnerId;
     }
 
@@ -53,6 +58,13 @@ public class DeleteCustomBlockRecordRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return resourceOwnerId
      */
     public Long getResourceOwnerId() {
@@ -61,6 +73,7 @@ public class DeleteCustomBlockRecordRequest extends Request {
 
     public static final class Builder extends Request.Builder<DeleteCustomBlockRecordRequest, Builder> {
         private Long id; 
+        private Long resourceDirectoryAccountId; 
         private Long resourceOwnerId; 
 
         private Builder() {
@@ -70,6 +83,7 @@ public class DeleteCustomBlockRecordRequest extends Request {
         private Builder(DeleteCustomBlockRecordRequest request) {
             super(request);
             this.id = request.id;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.resourceOwnerId = request.resourceOwnerId;
         } 
 
@@ -86,6 +100,15 @@ public class DeleteCustomBlockRecordRequest extends Request {
         public Builder id(Long id) {
             this.putQueryParameter("Id", id);
             this.id = id;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

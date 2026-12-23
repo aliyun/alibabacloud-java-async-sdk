@@ -53,6 +53,10 @@ public class CreateFileProtectClientRuleRequest extends Request {
     private java.util.List<String> procPaths;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("RuleAction")
     @com.aliyun.core.annotation.Validation(required = true)
     private String ruleAction;
@@ -81,6 +85,7 @@ public class CreateFileProtectClientRuleRequest extends Request {
         this.fileTypes = builder.fileTypes;
         this.platform = builder.platform;
         this.procPaths = builder.procPaths;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.ruleAction = builder.ruleAction;
         this.ruleName = builder.ruleName;
         this.status = builder.status;
@@ -157,6 +162,13 @@ public class CreateFileProtectClientRuleRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return ruleAction
      */
     public String getRuleAction() {
@@ -193,6 +205,7 @@ public class CreateFileProtectClientRuleRequest extends Request {
         private java.util.List<String> fileTypes; 
         private String platform; 
         private java.util.List<String> procPaths; 
+        private Long resourceDirectoryAccountId; 
         private String ruleAction; 
         private String ruleName; 
         private Integer status; 
@@ -212,6 +225,7 @@ public class CreateFileProtectClientRuleRequest extends Request {
             this.fileTypes = request.fileTypes;
             this.platform = request.platform;
             this.procPaths = request.procPaths;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.ruleAction = request.ruleAction;
             this.ruleName = request.ruleName;
             this.status = request.status;
@@ -309,6 +323,15 @@ public class CreateFileProtectClientRuleRequest extends Request {
         public Builder procPaths(java.util.List<String> procPaths) {
             this.putQueryParameter("ProcPaths", procPaths);
             this.procPaths = procPaths;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

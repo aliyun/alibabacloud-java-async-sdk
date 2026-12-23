@@ -22,6 +22,10 @@ public class AddContainerDefenseRuleRequest extends Request {
     private String description;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("RuleAction")
     private Integer ruleAction;
 
@@ -52,6 +56,7 @@ public class AddContainerDefenseRuleRequest extends Request {
     private AddContainerDefenseRuleRequest(Builder builder) {
         super(builder);
         this.description = builder.description;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.ruleAction = builder.ruleAction;
         this.ruleId = builder.ruleId;
         this.ruleName = builder.ruleName;
@@ -79,6 +84,13 @@ public class AddContainerDefenseRuleRequest extends Request {
      */
     public String getDescription() {
         return this.description;
+    }
+
+    /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     /**
@@ -132,6 +144,7 @@ public class AddContainerDefenseRuleRequest extends Request {
 
     public static final class Builder extends Request.Builder<AddContainerDefenseRuleRequest, Builder> {
         private String description; 
+        private Long resourceDirectoryAccountId; 
         private Integer ruleAction; 
         private Long ruleId; 
         private String ruleName; 
@@ -147,6 +160,7 @@ public class AddContainerDefenseRuleRequest extends Request {
         private Builder(AddContainerDefenseRuleRequest request) {
             super(request);
             this.description = request.description;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.ruleAction = request.ruleAction;
             this.ruleId = request.ruleId;
             this.ruleName = request.ruleName;
@@ -157,7 +171,7 @@ public class AddContainerDefenseRuleRequest extends Request {
         } 
 
         /**
-         * <p>The description.</p>
+         * <p>The description of the rule.</p>
          * 
          * <strong>example:</strong>
          * <p>test-proc-defense</p>
@@ -169,7 +183,22 @@ public class AddContainerDefenseRuleRequest extends Request {
         }
 
         /**
-         * <p>The action to take when the rule is matched. Valid values:</p>
+         * <p>The ID of the member accounts in the resource folder (Alibaba Cloud accounts).</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+            return this;
+        }
+
+        /**
+         * <p>The action to perform when the rule is matched. Valid values:</p>
          * <ul>
          * <li><p><strong>1</strong>: Alert.</p>
          * </li>
@@ -187,7 +216,7 @@ public class AddContainerDefenseRuleRequest extends Request {
         }
 
         /**
-         * <p>The rule ID. You do not need to specify this parameter when creating a rule.</p>
+         * <p>The ID of the rule. You do not need to specify this parameter when creating a rule.</p>
          * 
          * <strong>example:</strong>
          * <p>500018</p>
@@ -199,7 +228,7 @@ public class AddContainerDefenseRuleRequest extends Request {
         }
 
         /**
-         * <p>The rule name.</p>
+         * <p>The name of the rule.</p>
          * 
          * <strong>example:</strong>
          * <p>auto-test-rule-lt9umq</p>
@@ -211,7 +240,7 @@ public class AddContainerDefenseRuleRequest extends Request {
         }
 
         /**
-         * <p>The rule switch. Valid values:</p>
+         * <p>Specifies whether to enable the rule. Valid values:</p>
          * <ul>
          * <li><p><strong>0</strong>: Disabled.</p>
          * </li>
@@ -229,9 +258,9 @@ public class AddContainerDefenseRuleRequest extends Request {
         }
 
         /**
-         * <p>The rule type. Valid values:</p>
+         * <p>The type of the rule. Valid values:</p>
          * <ul>
-         * <li>2: user rule</li>
+         * <li>2: Custom rule</li>
          * </ul>
          * <blockquote>
          * <p>Notice: Only the value 2 is supported.</p>
@@ -247,7 +276,7 @@ public class AddContainerDefenseRuleRequest extends Request {
         }
 
         /**
-         * <p>The scope. This parameter is required. Specify at least one Scope entry, such as Scope.1.AllNamespace=1, which indicates that the rule applies to all namespaces. If this parameter is not specified, the API returns a 400 error.</p>
+         * <p>The scope. This parameter is required. You must specify at least one scope entry, such as Scope.1.AllNamespace=1, which indicates that the rule applies to all namespaces. If this parameter is not specified, the API returns a 400 error.</p>
          */
         public Builder scope(java.util.List<Scope> scope) {
             this.putQueryParameter("Scope", scope);
@@ -340,9 +369,9 @@ public class AddContainerDefenseRuleRequest extends Request {
             /**
              * <p>Specifies whether to include all namespaces. Valid values:</p>
              * <ul>
-             * <li><p><strong>0</strong>: Specifies the namespaces to include by using the Namespaces parameter.</p>
+             * <li><p><strong>0</strong>: Specify the namespaces to include by using the Namespaces parameter.</p>
              * </li>
-             * <li><p><strong>1</strong>: Includes all namespaces.</p>
+             * <li><p><strong>1</strong>: Include all namespaces.</p>
              * </li>
              * </ul>
              * 
@@ -355,9 +384,9 @@ public class AddContainerDefenseRuleRequest extends Request {
             }
 
             /**
-             * <p>The cluster ID.</p>
+             * <p>The ID of the cluster.</p>
              * <blockquote>
-             * <p>You can call the <a href="https://help.aliyun.com/document_detail/182997.html">DescribeGroupedContainerInstances</a> operation to obtain this parameter.</p>
+             * <p>You can call the <a href="https://help.aliyun.com/document_detail/182997.html">DescribeGroupedContainerInstances</a> operation to query this parameter.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -369,7 +398,7 @@ public class AddContainerDefenseRuleRequest extends Request {
             }
 
             /**
-             * <p>The list of included namespaces.</p>
+             * <p>The list of namespaces to include.</p>
              */
             public Builder namespaces(java.util.List<String> namespaces) {
                 this.namespaces = namespaces;

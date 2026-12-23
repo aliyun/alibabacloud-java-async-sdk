@@ -18,12 +18,17 @@ import com.aliyun.sdk.gateway.pop.models.*;
  */
 public class DeleteAutoTagRulesRequest extends Request {
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("RuleIdList")
     @com.aliyun.core.annotation.Validation(required = true)
     private String ruleIdList;
 
     private DeleteAutoTagRulesRequest(Builder builder) {
         super(builder);
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.ruleIdList = builder.ruleIdList;
     }
 
@@ -41,6 +46,13 @@ public class DeleteAutoTagRulesRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return ruleIdList
      */
     public String getRuleIdList() {
@@ -48,6 +60,7 @@ public class DeleteAutoTagRulesRequest extends Request {
     }
 
     public static final class Builder extends Request.Builder<DeleteAutoTagRulesRequest, Builder> {
+        private Long resourceDirectoryAccountId; 
         private String ruleIdList; 
 
         private Builder() {
@@ -56,8 +69,18 @@ public class DeleteAutoTagRulesRequest extends Request {
 
         private Builder(DeleteAutoTagRulesRequest request) {
             super(request);
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.ruleIdList = request.ruleIdList;
         } 
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+            return this;
+        }
 
         /**
          * <p>The IDs of the rules. Separate multiple IDs with commas (,).</p>

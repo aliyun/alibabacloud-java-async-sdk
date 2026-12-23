@@ -32,6 +32,10 @@ public class AddPublishBatchRequest extends Request {
     private Integer operationBase;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("UpgradeVersion")
     @com.aliyun.core.annotation.Validation(required = true)
     private String upgradeVersion;
@@ -41,6 +45,7 @@ public class AddPublishBatchRequest extends Request {
         this.batchName = builder.batchName;
         this.interval = builder.interval;
         this.operationBase = builder.operationBase;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.upgradeVersion = builder.upgradeVersion;
     }
 
@@ -79,6 +84,13 @@ public class AddPublishBatchRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return upgradeVersion
      */
     public String getUpgradeVersion() {
@@ -89,6 +101,7 @@ public class AddPublishBatchRequest extends Request {
         private String batchName; 
         private Integer interval; 
         private Integer operationBase; 
+        private Long resourceDirectoryAccountId; 
         private String upgradeVersion; 
 
         private Builder() {
@@ -100,6 +113,7 @@ public class AddPublishBatchRequest extends Request {
             this.batchName = request.batchName;
             this.interval = request.interval;
             this.operationBase = request.operationBase;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.upgradeVersion = request.upgradeVersion;
         } 
 
@@ -143,6 +157,15 @@ public class AddPublishBatchRequest extends Request {
         public Builder operationBase(Integer operationBase) {
             this.putQueryParameter("OperationBase", operationBase);
             this.operationBase = operationBase;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

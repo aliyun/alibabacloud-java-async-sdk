@@ -41,6 +41,10 @@ public class CreateHoneypotPresetRequest extends Request {
     @com.aliyun.core.annotation.Validation(required = true)
     private String presetName;
 
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
     private CreateHoneypotPresetRequest(Builder builder) {
         super(builder);
         this.honeypotImageName = builder.honeypotImageName;
@@ -48,6 +52,7 @@ public class CreateHoneypotPresetRequest extends Request {
         this.meta = builder.meta;
         this.nodeId = builder.nodeId;
         this.presetName = builder.presetName;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
     }
 
     public static Builder builder() {
@@ -98,12 +103,20 @@ public class CreateHoneypotPresetRequest extends Request {
         return this.presetName;
     }
 
+    /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
     public static final class Builder extends Request.Builder<CreateHoneypotPresetRequest, Builder> {
         private String honeypotImageName; 
         private String lang; 
         private String meta; 
         private String nodeId; 
         private String presetName; 
+        private Long resourceDirectoryAccountId; 
 
         private Builder() {
             super();
@@ -116,6 +129,7 @@ public class CreateHoneypotPresetRequest extends Request {
             this.meta = request.meta;
             this.nodeId = request.nodeId;
             this.presetName = request.presetName;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
         } 
 
         /**
@@ -191,6 +205,15 @@ public class CreateHoneypotPresetRequest extends Request {
         public Builder presetName(String presetName) {
             this.putQueryParameter("PresetName", presetName);
             this.presetName = presetName;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

@@ -54,7 +54,7 @@ public class DeleteCloudVendorAccountAKResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The request ID.</p>
+         * <p>The unique request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>4539D402-F7A4-5915-9580-EC227BF*****</p>

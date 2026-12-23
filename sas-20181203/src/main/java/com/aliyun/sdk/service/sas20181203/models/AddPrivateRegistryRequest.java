@@ -66,6 +66,10 @@ public class AddPrivateRegistryRequest extends Request {
     private String registryVersion;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("TransPerHour")
     private Integer transPerHour;
 
@@ -90,6 +94,7 @@ public class AddPrivateRegistryRequest extends Request {
         this.registryRegionId = builder.registryRegionId;
         this.registryType = builder.registryType;
         this.registryVersion = builder.registryVersion;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.transPerHour = builder.transPerHour;
         this.userName = builder.userName;
         this.vpcId = builder.vpcId;
@@ -179,6 +184,13 @@ public class AddPrivateRegistryRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return transPerHour
      */
     public Integer getTransPerHour() {
@@ -210,6 +222,7 @@ public class AddPrivateRegistryRequest extends Request {
         private String registryRegionId; 
         private String registryType; 
         private String registryVersion; 
+        private Long resourceDirectoryAccountId; 
         private Integer transPerHour; 
         private String userName; 
         private String vpcId; 
@@ -230,6 +243,7 @@ public class AddPrivateRegistryRequest extends Request {
             this.registryRegionId = request.registryRegionId;
             this.registryType = request.registryType;
             this.registryVersion = request.registryVersion;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.transPerHour = request.transPerHour;
             this.userName = request.userName;
             this.vpcId = request.vpcId;
@@ -384,6 +398,15 @@ public class AddPrivateRegistryRequest extends Request {
         public Builder registryVersion(String registryVersion) {
             this.putQueryParameter("RegistryVersion", registryVersion);
             this.registryVersion = registryVersion;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

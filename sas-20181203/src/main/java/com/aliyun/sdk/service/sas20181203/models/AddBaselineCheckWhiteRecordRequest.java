@@ -30,6 +30,10 @@ public class AddBaselineCheckWhiteRecordRequest extends Request {
     private String reason;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("Source")
     private String source;
 
@@ -42,6 +46,7 @@ public class AddBaselineCheckWhiteRecordRequest extends Request {
         this.checkId = builder.checkId;
         this.lang = builder.lang;
         this.reason = builder.reason;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.source = builder.source;
         this.targetType = builder.targetType;
     }
@@ -81,6 +86,13 @@ public class AddBaselineCheckWhiteRecordRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return source
      */
     public String getSource() {
@@ -98,6 +110,7 @@ public class AddBaselineCheckWhiteRecordRequest extends Request {
         private Long checkId; 
         private String lang; 
         private String reason; 
+        private Long resourceDirectoryAccountId; 
         private String source; 
         private String targetType; 
 
@@ -110,6 +123,7 @@ public class AddBaselineCheckWhiteRecordRequest extends Request {
             this.checkId = request.checkId;
             this.lang = request.lang;
             this.reason = request.reason;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.source = request.source;
             this.targetType = request.targetType;
         } 
@@ -154,6 +168,21 @@ public class AddBaselineCheckWhiteRecordRequest extends Request {
         public Builder reason(String reason) {
             this.putQueryParameter("Reason", reason);
             this.reason = reason;
+            return this;
+        }
+
+        /**
+         * <p>The ID of the member accounts in the resource folder. The member accounts are Alibaba Cloud accounts.</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain the value of this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

@@ -27,10 +27,15 @@ public class CreateAttackPathSensitiveAssetConfigRequest extends Request {
     @com.aliyun.core.annotation.Validation(required = true)
     private String configType;
 
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
     private CreateAttackPathSensitiveAssetConfigRequest(Builder builder) {
         super(builder);
         this.attackPathAssetList = builder.attackPathAssetList;
         this.configType = builder.configType;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
     }
 
     public static Builder builder() {
@@ -60,9 +65,17 @@ public class CreateAttackPathSensitiveAssetConfigRequest extends Request {
         return this.configType;
     }
 
+    /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
     public static final class Builder extends Request.Builder<CreateAttackPathSensitiveAssetConfigRequest, Builder> {
         private java.util.List<AttackPathAssetList> attackPathAssetList; 
         private String configType; 
+        private Long resourceDirectoryAccountId; 
 
         private Builder() {
             super();
@@ -72,6 +85,7 @@ public class CreateAttackPathSensitiveAssetConfigRequest extends Request {
             super(request);
             this.attackPathAssetList = request.attackPathAssetList;
             this.configType = request.configType;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
         } 
 
         /**
@@ -97,6 +111,15 @@ public class CreateAttackPathSensitiveAssetConfigRequest extends Request {
         public Builder configType(String configType) {
             this.putQueryParameter("ConfigType", configType);
             this.configType = configType;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

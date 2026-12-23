@@ -43,6 +43,10 @@ public class CreateAgentlessScanTaskRequest extends Request {
     private Boolean releaseAfterScan;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("ResourceRegionId")
     private String resourceRegionId;
 
@@ -71,6 +75,7 @@ public class CreateAgentlessScanTaskRequest extends Request {
         this.from = builder.from;
         this.regionId = builder.regionId;
         this.releaseAfterScan = builder.releaseAfterScan;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.resourceRegionId = builder.resourceRegionId;
         this.scanDataDisk = builder.scanDataDisk;
         this.targetType = builder.targetType;
@@ -134,6 +139,13 @@ public class CreateAgentlessScanTaskRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return resourceRegionId
      */
     public String getResourceRegionId() {
@@ -175,6 +187,7 @@ public class CreateAgentlessScanTaskRequest extends Request {
         private String from; 
         private String regionId; 
         private Boolean releaseAfterScan; 
+        private Long resourceDirectoryAccountId; 
         private String resourceRegionId; 
         private Boolean scanDataDisk; 
         private Integer targetType; 
@@ -193,6 +206,7 @@ public class CreateAgentlessScanTaskRequest extends Request {
             this.from = request.from;
             this.regionId = request.regionId;
             this.releaseAfterScan = request.releaseAfterScan;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.resourceRegionId = request.resourceRegionId;
             this.scanDataDisk = request.scanDataDisk;
             this.targetType = request.targetType;
@@ -273,6 +287,15 @@ public class CreateAgentlessScanTaskRequest extends Request {
         public Builder releaseAfterScan(Boolean releaseAfterScan) {
             this.putQueryParameter("ReleaseAfterScan", releaseAfterScan);
             this.releaseAfterScan = releaseAfterScan;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

@@ -26,6 +26,10 @@ public class CreateOrUpdateAutoTagRuleRequest extends Request {
     private String expression;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("RuleDesc")
     private String ruleDesc;
 
@@ -51,6 +55,7 @@ public class CreateOrUpdateAutoTagRuleRequest extends Request {
         super(builder);
         this.checkAll = builder.checkAll;
         this.expression = builder.expression;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.ruleDesc = builder.ruleDesc;
         this.ruleId = builder.ruleId;
         this.ruleName = builder.ruleName;
@@ -83,6 +88,13 @@ public class CreateOrUpdateAutoTagRuleRequest extends Request {
      */
     public String getExpression() {
         return this.expression;
+    }
+
+    /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     /**
@@ -123,6 +135,7 @@ public class CreateOrUpdateAutoTagRuleRequest extends Request {
     public static final class Builder extends Request.Builder<CreateOrUpdateAutoTagRuleRequest, Builder> {
         private Boolean checkAll; 
         private String expression; 
+        private Long resourceDirectoryAccountId; 
         private String ruleDesc; 
         private Long ruleId; 
         private String ruleName; 
@@ -137,6 +150,7 @@ public class CreateOrUpdateAutoTagRuleRequest extends Request {
             super(request);
             this.checkAll = request.checkAll;
             this.expression = request.expression;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.ruleDesc = request.ruleDesc;
             this.ruleId = request.ruleId;
             this.ruleName = request.ruleName;
@@ -169,6 +183,15 @@ public class CreateOrUpdateAutoTagRuleRequest extends Request {
         public Builder expression(String expression) {
             this.putQueryParameter("Expression", expression);
             this.expression = expression;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

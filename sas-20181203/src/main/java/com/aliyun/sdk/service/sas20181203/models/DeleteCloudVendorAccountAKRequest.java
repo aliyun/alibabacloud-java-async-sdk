@@ -26,10 +26,15 @@ public class DeleteCloudVendorAccountAKRequest extends Request {
     @com.aliyun.core.annotation.NameInMap("AuthModules")
     private java.util.List<String> authModules;
 
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
     private DeleteCloudVendorAccountAKRequest(Builder builder) {
         super(builder);
         this.authId = builder.authId;
         this.authModules = builder.authModules;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
     }
 
     public static Builder builder() {
@@ -59,9 +64,17 @@ public class DeleteCloudVendorAccountAKRequest extends Request {
         return this.authModules;
     }
 
+    /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
     public static final class Builder extends Request.Builder<DeleteCloudVendorAccountAKRequest, Builder> {
         private Long authId; 
         private java.util.List<String> authModules; 
+        private Long resourceDirectoryAccountId; 
 
         private Builder() {
             super();
@@ -71,10 +84,14 @@ public class DeleteCloudVendorAccountAKRequest extends Request {
             super(request);
             this.authId = request.authId;
             this.authModules = request.authModules;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
         } 
 
         /**
-         * <p>The unique ID of the AccessKey pair.</p>
+         * <p>The unique ID of the AccessKey (AK).</p>
+         * <blockquote>
+         * <h2>You can call the <a href="~~DescribeCloudVendorAccountAKList~~">DescribeCloudVendorAccountAKList</a> operation to obtain the AuthId.</h2>
+         * </blockquote>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -87,11 +104,20 @@ public class DeleteCloudVendorAccountAKRequest extends Request {
         }
 
         /**
-         * <p>The modules that are associated with the AccessKey pair.</p>
+         * <p>The list of modules associated with the AK.</p>
          */
         public Builder authModules(java.util.List<String> authModules) {
             this.putQueryParameter("AuthModules", authModules);
             this.authModules = authModules;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

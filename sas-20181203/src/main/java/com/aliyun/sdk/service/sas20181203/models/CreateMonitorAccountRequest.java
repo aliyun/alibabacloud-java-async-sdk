@@ -21,9 +21,14 @@ public class CreateMonitorAccountRequest extends Request {
     @com.aliyun.core.annotation.NameInMap("AccountIds")
     private String accountIds;
 
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
     private CreateMonitorAccountRequest(Builder builder) {
         super(builder);
         this.accountIds = builder.accountIds;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
     }
 
     public static Builder builder() {
@@ -46,8 +51,16 @@ public class CreateMonitorAccountRequest extends Request {
         return this.accountIds;
     }
 
+    /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
     public static final class Builder extends Request.Builder<CreateMonitorAccountRequest, Builder> {
         private String accountIds; 
+        private Long resourceDirectoryAccountId; 
 
         private Builder() {
             super();
@@ -56,12 +69,13 @@ public class CreateMonitorAccountRequest extends Request {
         private Builder(CreateMonitorAccountRequest request) {
             super(request);
             this.accountIds = request.accountIds;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
         } 
 
         /**
-         * <p>The account IDs of members in the resource directory.</p>
+         * <p>The list of member account IDs in the resource directory.</p>
          * <blockquote>
-         * <p> You can call the <a href="~~ListAccountsInResourceDirectory~~">ListAccountsInResourceDirectory</a> operation to obtain the account IDs. Separate multiple account IDs with commas (,). If you specify a value for this parameter, the existing list of members is replaced by the new list that you specify. Otherwise, the existing list is cleared.</p>
+         * <p>You can call the <a href="~~ListAccountsInResourceDirectory~~">ListAccountsInResourceDirectory</a> operation to obtain member account IDs. Separate multiple member account IDs with commas. The list of member accounts is fully replaced based on the specified list. If you do not specify this parameter, the existing list of member accounts is cleared.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -70,6 +84,15 @@ public class CreateMonitorAccountRequest extends Request {
         public Builder accountIds(String accountIds) {
             this.putQueryParameter("AccountIds", accountIds);
             this.accountIds = accountIds;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

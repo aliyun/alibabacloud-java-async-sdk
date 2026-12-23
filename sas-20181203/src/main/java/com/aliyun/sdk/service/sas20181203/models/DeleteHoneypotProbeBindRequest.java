@@ -29,11 +29,16 @@ public class DeleteHoneypotProbeBindRequest extends Request {
     @com.aliyun.core.annotation.NameInMap("ProbeId")
     private String probeId;
 
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
     private DeleteHoneypotProbeBindRequest(Builder builder) {
         super(builder);
         this.bindId = builder.bindId;
         this.lang = builder.lang;
         this.probeId = builder.probeId;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
     }
 
     public static Builder builder() {
@@ -70,10 +75,18 @@ public class DeleteHoneypotProbeBindRequest extends Request {
         return this.probeId;
     }
 
+    /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
     public static final class Builder extends Request.Builder<DeleteHoneypotProbeBindRequest, Builder> {
         private String bindId; 
         private String lang; 
         private String probeId; 
+        private Long resourceDirectoryAccountId; 
 
         private Builder() {
             super();
@@ -84,6 +97,7 @@ public class DeleteHoneypotProbeBindRequest extends Request {
             this.bindId = request.bindId;
             this.lang = request.lang;
             this.probeId = request.probeId;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
         } 
 
         /**
@@ -123,6 +137,15 @@ public class DeleteHoneypotProbeBindRequest extends Request {
         public Builder probeId(String probeId) {
             this.putQueryParameter("ProbeId", probeId);
             this.probeId = probeId;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

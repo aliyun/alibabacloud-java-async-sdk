@@ -22,9 +22,14 @@ public class CreateOpaClusterPluginRequest extends Request {
     @com.aliyun.core.annotation.Validation(required = true)
     private java.util.List<String> clusterIds;
 
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
     private CreateOpaClusterPluginRequest(Builder builder) {
         super(builder);
         this.clusterIds = builder.clusterIds;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
     }
 
     public static Builder builder() {
@@ -47,8 +52,16 @@ public class CreateOpaClusterPluginRequest extends Request {
         return this.clusterIds;
     }
 
+    /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
     public static final class Builder extends Request.Builder<CreateOpaClusterPluginRequest, Builder> {
         private java.util.List<String> clusterIds; 
+        private Long resourceDirectoryAccountId; 
 
         private Builder() {
             super();
@@ -57,18 +70,28 @@ public class CreateOpaClusterPluginRequest extends Request {
         private Builder(CreateOpaClusterPluginRequest request) {
             super(request);
             this.clusterIds = request.clusterIds;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
         } 
 
         /**
-         * <p>The cluster IDs.</p>
+         * <p>The IDs of the container clusters.</p>
          * <blockquote>
-         * <p> You can call the <a href="~~DescribeGroupedContainerInstances~~">DescribeGroupedContainerInstances</a> operation to query the IDs of clusters.</p>
+         * <p>You can call the <a href="~~DescribeGroupedContainerInstances~~">DescribeGroupedContainerInstances</a> operation to query this value.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          */
         public Builder clusterIds(java.util.List<String> clusterIds) {
             this.putQueryParameter("ClusterIds", clusterIds);
             this.clusterIds = clusterIds;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

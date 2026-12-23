@@ -18,6 +18,10 @@ import com.aliyun.sdk.gateway.pop.models.*;
  */
 public class CheckSecurityEventIdRequest extends Request {
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("SecurityEventIds")
     private java.util.List<String> securityEventIds;
 
@@ -28,6 +32,7 @@ public class CheckSecurityEventIdRequest extends Request {
 
     private CheckSecurityEventIdRequest(Builder builder) {
         super(builder);
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.securityEventIds = builder.securityEventIds;
         this.uuid = builder.uuid;
     }
@@ -46,6 +51,13 @@ public class CheckSecurityEventIdRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return securityEventIds
      */
     public java.util.List<String> getSecurityEventIds() {
@@ -60,6 +72,7 @@ public class CheckSecurityEventIdRequest extends Request {
     }
 
     public static final class Builder extends Request.Builder<CheckSecurityEventIdRequest, Builder> {
+        private Long resourceDirectoryAccountId; 
         private java.util.List<String> securityEventIds; 
         private String uuid; 
 
@@ -69,15 +82,34 @@ public class CheckSecurityEventIdRequest extends Request {
 
         private Builder(CheckSecurityEventIdRequest request) {
             super(request);
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.securityEventIds = request.securityEventIds;
             this.uuid = request.uuid;
         } 
 
         /**
-         * <p>The IDs of the alert events to be verified. You can specify up to 100 alert event IDs. If this parameter is left empty, the verification result <strong>Data</strong> defaults to <strong>false</strong>, indicating that the events do not belong to the specified server.</p>
+         * <p>The ID of the member accounts (Alibaba Cloud account) in the resource folder.</p>
          * <blockquote>
-         * <p>Call the <a href="~~DescribeSuspEvents~~">DescribeSuspEvents</a> operation to retrieve this parameter.</p>
+         * <p>Invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to query this parameter.</p>
          * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+            return this;
+        }
+
+        /**
+         * <p>The IDs of the alert events to verify. You can specify up to 100 alert event IDs. If this parameter is left empty, the verification result <strong>Data</strong> defaults to <strong>false</strong>, which indicates that the events do not belong to the server.</p>
+         * <blockquote>
+         * <p>Call the <a href="~~DescribeSuspEvents~~">DescribeSuspEvents</a> operation to query this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>[&quot;1234567&quot;,&quot;98765432&quot;]</p>
          */
         public Builder securityEventIds(java.util.List<String> securityEventIds) {
             this.putQueryParameter("SecurityEventIds", securityEventIds);
@@ -86,9 +118,9 @@ public class CheckSecurityEventIdRequest extends Request {
         }
 
         /**
-         * <p>The UUID of the server to be verified.</p>
+         * <p>The UUID of the server to verify.</p>
          * <blockquote>
-         * <p>Call the <a href="~~DescribeCloudCenterInstances~~">DescribeCloudCenterInstances</a> operation to retrieve this parameter.</p>
+         * <p>Call the <a href="~~DescribeCloudCenterInstances~~">DescribeCloudCenterInstances</a> operation to query this parameter.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 

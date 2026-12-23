@@ -42,6 +42,10 @@ public class AddImageEventOperationRequest extends Request {
     private String operationCode;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("Scenarios")
     private String scenarios;
 
@@ -57,6 +61,7 @@ public class AddImageEventOperationRequest extends Request {
         this.eventType = builder.eventType;
         this.note = builder.note;
         this.operationCode = builder.operationCode;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.scenarios = builder.scenarios;
         this.source = builder.source;
     }
@@ -117,6 +122,13 @@ public class AddImageEventOperationRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return scenarios
      */
     public String getScenarios() {
@@ -137,6 +149,7 @@ public class AddImageEventOperationRequest extends Request {
         private String eventType; 
         private String note; 
         private String operationCode; 
+        private Long resourceDirectoryAccountId; 
         private String scenarios; 
         private String source; 
 
@@ -152,6 +165,7 @@ public class AddImageEventOperationRequest extends Request {
             this.eventType = request.eventType;
             this.note = request.note;
             this.operationCode = request.operationCode;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.scenarios = request.scenarios;
             this.source = request.source;
         } 
@@ -236,6 +250,15 @@ public class AddImageEventOperationRequest extends Request {
         public Builder operationCode(String operationCode) {
             this.putQueryParameter("OperationCode", operationCode);
             this.operationCode = operationCode;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

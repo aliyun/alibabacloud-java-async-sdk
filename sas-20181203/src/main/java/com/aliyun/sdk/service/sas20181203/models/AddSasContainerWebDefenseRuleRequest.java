@@ -22,6 +22,10 @@ public class AddSasContainerWebDefenseRuleRequest extends Request {
     private java.util.List<PathConfDTOList> pathConfDTOList;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("RuleName")
     @com.aliyun.core.annotation.Validation(maxLength = 50, minLength = 3)
     private String ruleName;
@@ -29,6 +33,7 @@ public class AddSasContainerWebDefenseRuleRequest extends Request {
     private AddSasContainerWebDefenseRuleRequest(Builder builder) {
         super(builder);
         this.pathConfDTOList = builder.pathConfDTOList;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.ruleName = builder.ruleName;
     }
 
@@ -53,6 +58,13 @@ public class AddSasContainerWebDefenseRuleRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return ruleName
      */
     public String getRuleName() {
@@ -61,6 +73,7 @@ public class AddSasContainerWebDefenseRuleRequest extends Request {
 
     public static final class Builder extends Request.Builder<AddSasContainerWebDefenseRuleRequest, Builder> {
         private java.util.List<PathConfDTOList> pathConfDTOList; 
+        private Long resourceDirectoryAccountId; 
         private String ruleName; 
 
         private Builder() {
@@ -70,15 +83,25 @@ public class AddSasContainerWebDefenseRuleRequest extends Request {
         private Builder(AddSasContainerWebDefenseRuleRequest request) {
             super(request);
             this.pathConfDTOList = request.pathConfDTOList;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.ruleName = request.ruleName;
         } 
 
         /**
-         * <p>The paths that you want to protect.</p>
+         * <p>The list of defense paths for the rule.</p>
          */
         public Builder pathConfDTOList(java.util.List<PathConfDTOList> pathConfDTOList) {
             this.putQueryParameter("PathConfDTOList", pathConfDTOList);
             this.pathConfDTOList = pathConfDTOList;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 
@@ -272,10 +295,10 @@ public class AddSasContainerWebDefenseRuleRequest extends Request {
             }
 
             /**
-             * <p>The prevention mode. Valid values:</p>
+             * <p>The action to perform. Valid values:</p>
              * <ul>
-             * <li><strong>block</strong></li>
-             * <li><strong>audit</strong></li>
+             * <li><strong>block</strong>: Block.</li>
+             * <li><strong>audit</strong>: Alert.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -287,7 +310,7 @@ public class AddSasContainerWebDefenseRuleRequest extends Request {
             }
 
             /**
-             * <p>The path that you want to protect.</p>
+             * <p>The defense path.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -299,7 +322,7 @@ public class AddSasContainerWebDefenseRuleRequest extends Request {
             }
 
             /**
-             * <p>The file that you want to exclude.</p>
+             * <p>The excluded files.</p>
              * 
              * <strong>example:</strong>
              * <p>/usr/test/aa</p>
@@ -310,7 +333,7 @@ public class AddSasContainerWebDefenseRuleRequest extends Request {
             }
 
             /**
-             * <p>The path to the file that you want to exclude.</p>
+             * <p>The excluded file path.</p>
              * 
              * <strong>example:</strong>
              * <p>/usr/test/tt</p>
@@ -321,7 +344,7 @@ public class AddSasContainerWebDefenseRuleRequest extends Request {
             }
 
             /**
-             * <p>The type of the file that you want to exclude.</p>
+             * <p>The excluded file type.</p>
              * 
              * <strong>example:</strong>
              * <p>jsp</p>
@@ -332,10 +355,10 @@ public class AddSasContainerWebDefenseRuleRequest extends Request {
             }
 
             /**
-             * <p>The protecion mode. Valid values:</p>
+             * <p>Defense mode. Valid values:</p>
              * <ul>
-             * <li><strong>0</strong>: basic mode (whitelist)</li>
-             * <li><strong>1</strong>: complex mode (blacklist)</li>
+             * <li><strong>0</strong>: Basic pattern (whitelist).</li>
+             * <li><strong>1</strong>: Complex pattern (blacklist).</li>
              * </ul>
              * <p>This parameter is required.</p>
              * 
@@ -348,7 +371,7 @@ public class AddSasContainerWebDefenseRuleRequest extends Request {
             }
 
             /**
-             * <p>The file that you want to include.</p>
+             * <p>The included files.</p>
              * 
              * <strong>example:</strong>
              * <p>/usr/test/t1</p>
@@ -359,7 +382,7 @@ public class AddSasContainerWebDefenseRuleRequest extends Request {
             }
 
             /**
-             * <p>The type of the file that you want to include.</p>
+             * <p>The included file type.</p>
              * 
              * <strong>example:</strong>
              * <p>*.jsp</p>
@@ -370,7 +393,7 @@ public class AddSasContainerWebDefenseRuleRequest extends Request {
             }
 
             /**
-             * <p>The processes that you want to add to the whitelist.</p>
+             * <p>The list of whitelisted processes.</p>
              * <p>This parameter is required.</p>
              */
             public Builder processPathList(java.util.List<String> processPathList) {

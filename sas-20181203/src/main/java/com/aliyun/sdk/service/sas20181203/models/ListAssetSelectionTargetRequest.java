@@ -104,7 +104,7 @@ public class ListAssetSelectionTargetRequest extends Request {
         } 
 
         /**
-         * <p>The number of the page to return. Pages start from page 1. Default value: 1.</p>
+         * <p>The page number of the current page. Pages start from 1. Default value: 1.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -117,7 +117,7 @@ public class ListAssetSelectionTargetRequest extends Request {
         }
 
         /**
-         * <p>The number of entries to return on each page.</p>
+         * <p>The maximum number of entries to return on each page during paging.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -130,7 +130,13 @@ public class ListAssetSelectionTargetRequest extends Request {
         }
 
         /**
-         * ResourceDirectoryAccountId.
+         * <p>The ID of the member account in the resource folder (Alibaba Cloud account).</p>
+         * <blockquote>
+         * <p>You can call the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
          */
         public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
             this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
@@ -139,7 +145,7 @@ public class ListAssetSelectionTargetRequest extends Request {
         }
 
         /**
-         * <p>The globally unique identifier (GUID) of the asset.</p>
+         * <p>The unique identifier of the current asset selection.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

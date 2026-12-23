@@ -22,6 +22,10 @@ public class DeleteContainerPluginRuleRequest extends Request {
     private String lang;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("RuleId")
     @com.aliyun.core.annotation.Validation(required = true)
     private Integer ruleId;
@@ -29,6 +33,7 @@ public class DeleteContainerPluginRuleRequest extends Request {
     private DeleteContainerPluginRuleRequest(Builder builder) {
         super(builder);
         this.lang = builder.lang;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.ruleId = builder.ruleId;
     }
 
@@ -53,6 +58,13 @@ public class DeleteContainerPluginRuleRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return ruleId
      */
     public Integer getRuleId() {
@@ -61,6 +73,7 @@ public class DeleteContainerPluginRuleRequest extends Request {
 
     public static final class Builder extends Request.Builder<DeleteContainerPluginRuleRequest, Builder> {
         private String lang; 
+        private Long resourceDirectoryAccountId; 
         private Integer ruleId; 
 
         private Builder() {
@@ -70,6 +83,7 @@ public class DeleteContainerPluginRuleRequest extends Request {
         private Builder(DeleteContainerPluginRuleRequest request) {
             super(request);
             this.lang = request.lang;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.ruleId = request.ruleId;
         } 
 
@@ -86,6 +100,15 @@ public class DeleteContainerPluginRuleRequest extends Request {
         public Builder lang(String lang) {
             this.putQueryParameter("Lang", lang);
             this.lang = lang;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

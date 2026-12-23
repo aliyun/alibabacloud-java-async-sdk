@@ -78,6 +78,10 @@ public class CreateOssScanConfigRequest extends Request {
     private Boolean realTimeIncr;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("ScanDayList")
     private java.util.List<Integer> scanDayList;
 
@@ -106,6 +110,7 @@ public class CreateOssScanConfigRequest extends Request {
         this.lastModifiedStartTime = builder.lastModifiedStartTime;
         this.name = builder.name;
         this.realTimeIncr = builder.realTimeIncr;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.scanDayList = builder.scanDayList;
         this.source = builder.source;
         this.startTime = builder.startTime;
@@ -230,6 +235,13 @@ public class CreateOssScanConfigRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return scanDayList
      */
     public java.util.List<Integer> getScanDayList() {
@@ -266,6 +278,7 @@ public class CreateOssScanConfigRequest extends Request {
         private Long lastModifiedStartTime; 
         private String name; 
         private Boolean realTimeIncr; 
+        private Long resourceDirectoryAccountId; 
         private java.util.List<Integer> scanDayList; 
         private String source; 
         private String startTime; 
@@ -291,6 +304,7 @@ public class CreateOssScanConfigRequest extends Request {
             this.lastModifiedStartTime = request.lastModifiedStartTime;
             this.name = request.name;
             this.realTimeIncr = request.realTimeIncr;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.scanDayList = request.scanDayList;
             this.source = request.source;
             this.startTime = request.startTime;
@@ -471,6 +485,15 @@ public class CreateOssScanConfigRequest extends Request {
         public Builder realTimeIncr(Boolean realTimeIncr) {
             this.putQueryParameter("RealTimeIncr", realTimeIncr);
             this.realTimeIncr = realTimeIncr;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

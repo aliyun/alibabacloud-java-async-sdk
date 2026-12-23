@@ -22,6 +22,10 @@ public class CreateVulAutoRepairConfigRequest extends Request {
     private String reason;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("Type")
     @com.aliyun.core.annotation.Validation(required = true)
     private String type;
@@ -34,6 +38,7 @@ public class CreateVulAutoRepairConfigRequest extends Request {
     private CreateVulAutoRepairConfigRequest(Builder builder) {
         super(builder);
         this.reason = builder.reason;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.type = builder.type;
         this.vulAutoRepairConfigList = builder.vulAutoRepairConfigList;
     }
@@ -59,6 +64,13 @@ public class CreateVulAutoRepairConfigRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return type
      */
     public String getType() {
@@ -74,6 +86,7 @@ public class CreateVulAutoRepairConfigRequest extends Request {
 
     public static final class Builder extends Request.Builder<CreateVulAutoRepairConfigRequest, Builder> {
         private String reason; 
+        private Long resourceDirectoryAccountId; 
         private String type; 
         private java.util.List<VulAutoRepairConfigList> vulAutoRepairConfigList; 
 
@@ -84,12 +97,13 @@ public class CreateVulAutoRepairConfigRequest extends Request {
         private Builder(CreateVulAutoRepairConfigRequest request) {
             super(request);
             this.reason = request.reason;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.type = request.type;
             this.vulAutoRepairConfigList = request.vulAutoRepairConfigList;
         } 
 
         /**
-         * <p>The reason for adding the vulnerabilities that can be automatically fixed.</p>
+         * <p>The reason for adding the auto-fixable vulnerability.</p>
          * 
          * <strong>example:</strong>
          * <p>TestAutoRepair</p>
@@ -101,10 +115,25 @@ public class CreateVulAutoRepairConfigRequest extends Request {
         }
 
         /**
-         * <p>The type of the vulnerability. Valid values:</p>
+         * <p>The ID of the member accounts (Alibaba Cloud account) in the resource folder.</p>
+         * <blockquote>
+         * <p>Invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+            return this;
+        }
+
+        /**
+         * <p>The vulnerability type. Valid values:</p>
          * <ul>
-         * <li><strong>cve</strong>: Linux software vulnerability.</li>
-         * <li><strong>sys</strong>: Windows system vulnerability.</li>
+         * <li><strong>cve</strong>: Linux software vulnerability</li>
+         * <li><strong>sys</strong>: Windows system vulnerability</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 

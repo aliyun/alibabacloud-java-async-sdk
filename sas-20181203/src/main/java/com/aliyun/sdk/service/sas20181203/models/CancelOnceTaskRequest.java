@@ -18,12 +18,17 @@ import com.aliyun.sdk.gateway.pop.models.*;
  */
 public class CancelOnceTaskRequest extends Request {
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("TaskId")
     @com.aliyun.core.annotation.Validation(required = true)
     private String taskId;
 
     private CancelOnceTaskRequest(Builder builder) {
         super(builder);
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.taskId = builder.taskId;
     }
 
@@ -41,6 +46,13 @@ public class CancelOnceTaskRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return taskId
      */
     public String getTaskId() {
@@ -48,6 +60,7 @@ public class CancelOnceTaskRequest extends Request {
     }
 
     public static final class Builder extends Request.Builder<CancelOnceTaskRequest, Builder> {
+        private Long resourceDirectoryAccountId; 
         private String taskId; 
 
         private Builder() {
@@ -56,14 +69,24 @@ public class CancelOnceTaskRequest extends Request {
 
         private Builder(CancelOnceTaskRequest request) {
             super(request);
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.taskId = request.taskId;
         } 
 
         /**
-         * <p>The ID of the task.</p>
-         * <blockquote>
-         * <p> You can call the <a href="~~GenerateOnceTask~~">GenerateOnceTask</a> operation to query the IDs of tasks.</p>
-         * </blockquote>
+         * <p>The ID of the member accounts in the resource folder, which is an Alibaba Cloud account. You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+            return this;
+        }
+
+        /**
+         * <p>The ID of the task to terminate. You can call the <a href="~~GenerateOnceTask~~">GenerateOnceTask</a> operation to obtain this parameter.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

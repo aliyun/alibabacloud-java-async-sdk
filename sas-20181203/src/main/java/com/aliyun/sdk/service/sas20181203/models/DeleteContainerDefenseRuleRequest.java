@@ -18,11 +18,16 @@ import com.aliyun.sdk.gateway.pop.models.*;
  */
 public class DeleteContainerDefenseRuleRequest extends Request {
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("RuleIds")
     private java.util.List<Long> ruleIds;
 
     private DeleteContainerDefenseRuleRequest(Builder builder) {
         super(builder);
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.ruleIds = builder.ruleIds;
     }
 
@@ -40,6 +45,13 @@ public class DeleteContainerDefenseRuleRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return ruleIds
      */
     public java.util.List<Long> getRuleIds() {
@@ -47,6 +59,7 @@ public class DeleteContainerDefenseRuleRequest extends Request {
     }
 
     public static final class Builder extends Request.Builder<DeleteContainerDefenseRuleRequest, Builder> {
+        private Long resourceDirectoryAccountId; 
         private java.util.List<Long> ruleIds; 
 
         private Builder() {
@@ -55,13 +68,23 @@ public class DeleteContainerDefenseRuleRequest extends Request {
 
         private Builder(DeleteContainerDefenseRuleRequest request) {
             super(request);
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.ruleIds = request.ruleIds;
         } 
 
         /**
-         * <p>The IDs of the rules that you want to delete.</p>
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+            return this;
+        }
+
+        /**
+         * <p>The IDs of the rules to delete.</p>
          * <blockquote>
-         * <p> You can call the <a href="https://help.aliyun.com/document_detail/2590599.html">ListContainerDefenseRule</a> operation to query the rule IDs.</p>
+         * <p>You can call the <a href="https://help.aliyun.com/document_detail/2590599.html">ListContainerDefenseRule</a> operation to query this parameter.</p>
          * </blockquote>
          */
         public Builder ruleIds(java.util.List<Long> ruleIds) {

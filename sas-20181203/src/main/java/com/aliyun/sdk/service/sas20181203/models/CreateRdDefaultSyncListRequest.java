@@ -21,9 +21,14 @@ public class CreateRdDefaultSyncListRequest extends Request {
     @com.aliyun.core.annotation.NameInMap("FolderIds")
     private String folderIds;
 
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
     private CreateRdDefaultSyncListRequest(Builder builder) {
         super(builder);
         this.folderIds = builder.folderIds;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
     }
 
     public static Builder builder() {
@@ -46,8 +51,16 @@ public class CreateRdDefaultSyncListRequest extends Request {
         return this.folderIds;
     }
 
+    /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
     public static final class Builder extends Request.Builder<CreateRdDefaultSyncListRequest, Builder> {
         private String folderIds; 
+        private Long resourceDirectoryAccountId; 
 
         private Builder() {
             super();
@@ -56,6 +69,7 @@ public class CreateRdDefaultSyncListRequest extends Request {
         private Builder(CreateRdDefaultSyncListRequest request) {
             super(request);
             this.folderIds = request.folderIds;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
         } 
 
         /**
@@ -70,6 +84,15 @@ public class CreateRdDefaultSyncListRequest extends Request {
         public Builder folderIds(String folderIds) {
             this.putQueryParameter("FolderIds", folderIds);
             this.folderIds = folderIds;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

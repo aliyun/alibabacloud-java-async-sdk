@@ -22,9 +22,14 @@ public class DeleteAttackPathWhitelistRequest extends Request {
     @com.aliyun.core.annotation.Validation(required = true)
     private String attackPathWhitelistId;
 
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
     private DeleteAttackPathWhitelistRequest(Builder builder) {
         super(builder);
         this.attackPathWhitelistId = builder.attackPathWhitelistId;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
     }
 
     public static Builder builder() {
@@ -47,8 +52,16 @@ public class DeleteAttackPathWhitelistRequest extends Request {
         return this.attackPathWhitelistId;
     }
 
+    /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
     public static final class Builder extends Request.Builder<DeleteAttackPathWhitelistRequest, Builder> {
         private String attackPathWhitelistId; 
+        private Long resourceDirectoryAccountId; 
 
         private Builder() {
             super();
@@ -57,6 +70,7 @@ public class DeleteAttackPathWhitelistRequest extends Request {
         private Builder(DeleteAttackPathWhitelistRequest request) {
             super(request);
             this.attackPathWhitelistId = request.attackPathWhitelistId;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
         } 
 
         /**
@@ -72,6 +86,15 @@ public class DeleteAttackPathWhitelistRequest extends Request {
         public Builder attackPathWhitelistId(String attackPathWhitelistId) {
             this.putQueryParameter("AttackPathWhitelistId", attackPathWhitelistId);
             this.attackPathWhitelistId = attackPathWhitelistId;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

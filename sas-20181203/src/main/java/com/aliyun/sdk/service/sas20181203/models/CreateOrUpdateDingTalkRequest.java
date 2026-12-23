@@ -38,6 +38,10 @@ public class CreateOrUpdateDingTalkRequest extends Request {
     private Long intervalTime;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("RuleActionName")
     @com.aliyun.core.annotation.Validation(required = true)
     private String ruleActionName;
@@ -54,6 +58,7 @@ public class CreateOrUpdateDingTalkRequest extends Request {
         this.groupIdList = builder.groupIdList;
         this.id = builder.id;
         this.intervalTime = builder.intervalTime;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.ruleActionName = builder.ruleActionName;
         this.sendUrl = builder.sendUrl;
     }
@@ -107,6 +112,13 @@ public class CreateOrUpdateDingTalkRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return ruleActionName
      */
     public String getRuleActionName() {
@@ -126,6 +138,7 @@ public class CreateOrUpdateDingTalkRequest extends Request {
         private String groupIdList; 
         private Long id; 
         private Long intervalTime; 
+        private Long resourceDirectoryAccountId; 
         private String ruleActionName; 
         private String sendUrl; 
 
@@ -140,6 +153,7 @@ public class CreateOrUpdateDingTalkRequest extends Request {
             this.groupIdList = request.groupIdList;
             this.id = request.id;
             this.intervalTime = request.intervalTime;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.ruleActionName = request.ruleActionName;
             this.sendUrl = request.sendUrl;
         } 
@@ -227,6 +241,15 @@ public class CreateOrUpdateDingTalkRequest extends Request {
         public Builder intervalTime(Long intervalTime) {
             this.putQueryParameter("IntervalTime", intervalTime);
             this.intervalTime = intervalTime;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

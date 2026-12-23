@@ -38,6 +38,10 @@ public class CreateSasTrialRequest extends Request {
     @com.aliyun.core.annotation.NameInMap("RequestForm")
     private RequestForm requestForm;
 
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
     @com.aliyun.core.annotation.Body
     @com.aliyun.core.annotation.NameInMap("TryType")
     private Integer tryType;
@@ -53,6 +57,7 @@ public class CreateSasTrialRequest extends Request {
         this.fromEcs = builder.fromEcs;
         this.lang = builder.lang;
         this.requestForm = builder.requestForm;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.tryType = builder.tryType;
         this.tryVersion = builder.tryVersion;
     }
@@ -106,6 +111,13 @@ public class CreateSasTrialRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return tryType
      */
     public Integer getTryType() {
@@ -125,6 +137,7 @@ public class CreateSasTrialRequest extends Request {
         private Boolean fromEcs; 
         private String lang; 
         private RequestForm requestForm; 
+        private Long resourceDirectoryAccountId; 
         private Integer tryType; 
         private Integer tryVersion; 
 
@@ -139,6 +152,7 @@ public class CreateSasTrialRequest extends Request {
             this.fromEcs = request.fromEcs;
             this.lang = request.lang;
             this.requestForm = request.requestForm;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.tryType = request.tryType;
             this.tryVersion = request.tryVersion;
         } 
@@ -203,6 +217,15 @@ public class CreateSasTrialRequest extends Request {
             String requestFormShrink = shrink(requestForm, "RequestForm", "json");
             this.putBodyParameter("RequestForm", requestFormShrink);
             this.requestForm = requestForm;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

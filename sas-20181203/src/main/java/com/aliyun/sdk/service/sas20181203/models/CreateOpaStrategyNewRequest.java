@@ -52,6 +52,10 @@ public class CreateOpaStrategyNewRequest extends Request {
     private RegistryScope registryScope;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("RuleAction")
     private Integer ruleAction;
 
@@ -89,6 +93,7 @@ public class CreateOpaStrategyNewRequest extends Request {
         this.label = builder.label;
         this.maliciousImage = builder.maliciousImage;
         this.registryScope = builder.registryScope;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.ruleAction = builder.ruleAction;
         this.scopes = builder.scopes;
         this.strategyId = builder.strategyId;
@@ -168,6 +173,13 @@ public class CreateOpaStrategyNewRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return ruleAction
      */
     public Integer getRuleAction() {
@@ -225,6 +237,7 @@ public class CreateOpaStrategyNewRequest extends Request {
         private java.util.List<String> label; 
         private Boolean maliciousImage; 
         private RegistryScope registryScope; 
+        private Long resourceDirectoryAccountId; 
         private Integer ruleAction; 
         private java.util.List<Scopes> scopes; 
         private Long strategyId; 
@@ -247,6 +260,7 @@ public class CreateOpaStrategyNewRequest extends Request {
             this.label = request.label;
             this.maliciousImage = request.maliciousImage;
             this.registryScope = request.registryScope;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.ruleAction = request.ruleAction;
             this.scopes = request.scopes;
             this.strategyId = request.strategyId;
@@ -349,6 +363,15 @@ public class CreateOpaStrategyNewRequest extends Request {
             String registryScopeShrink = shrink(registryScope, "RegistryScope", "json");
             this.putQueryParameter("RegistryScope", registryScopeShrink);
             this.registryScope = registryScope;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

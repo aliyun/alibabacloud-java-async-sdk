@@ -31,6 +31,10 @@ public class AddUnknownThreatDetectProcessRequest extends Request {
     private java.util.List<ProcessList> processList;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("UuidList")
     private java.util.List<String> uuidList;
 
@@ -39,6 +43,7 @@ public class AddUnknownThreatDetectProcessRequest extends Request {
         this.eventIdList = builder.eventIdList;
         this.handleRemark = builder.handleRemark;
         this.processList = builder.processList;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.uuidList = builder.uuidList;
     }
 
@@ -77,6 +82,13 @@ public class AddUnknownThreatDetectProcessRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return uuidList
      */
     public java.util.List<String> getUuidList() {
@@ -87,6 +99,7 @@ public class AddUnknownThreatDetectProcessRequest extends Request {
         private java.util.List<Long> eventIdList; 
         private String handleRemark; 
         private java.util.List<ProcessList> processList; 
+        private Long resourceDirectoryAccountId; 
         private java.util.List<String> uuidList; 
 
         private Builder() {
@@ -98,6 +111,7 @@ public class AddUnknownThreatDetectProcessRequest extends Request {
             this.eventIdList = request.eventIdList;
             this.handleRemark = request.handleRemark;
             this.processList = request.processList;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.uuidList = request.uuidList;
         } 
 
@@ -128,6 +142,15 @@ public class AddUnknownThreatDetectProcessRequest extends Request {
         public Builder processList(java.util.List<ProcessList> processList) {
             this.putQueryParameter("ProcessList", processList);
             this.processList = processList;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

@@ -30,11 +30,16 @@ public class CreateHybridProxyClusterRequest extends Request {
     @com.aliyun.core.annotation.NameInMap("Remark")
     private String remark;
 
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
     private CreateHybridProxyClusterRequest(Builder builder) {
         super(builder);
         this.clusterName = builder.clusterName;
         this.ip = builder.ip;
         this.remark = builder.remark;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
     }
 
     public static Builder builder() {
@@ -71,10 +76,18 @@ public class CreateHybridProxyClusterRequest extends Request {
         return this.remark;
     }
 
+    /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
     public static final class Builder extends Request.Builder<CreateHybridProxyClusterRequest, Builder> {
         private String clusterName; 
         private String ip; 
         private String remark; 
+        private Long resourceDirectoryAccountId; 
 
         private Builder() {
             super();
@@ -85,6 +98,7 @@ public class CreateHybridProxyClusterRequest extends Request {
             this.clusterName = request.clusterName;
             this.ip = request.ip;
             this.remark = request.remark;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
         } 
 
         /**
@@ -124,6 +138,15 @@ public class CreateHybridProxyClusterRequest extends Request {
         public Builder remark(String remark) {
             this.putQueryParameter("Remark", remark);
             this.remark = remark;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

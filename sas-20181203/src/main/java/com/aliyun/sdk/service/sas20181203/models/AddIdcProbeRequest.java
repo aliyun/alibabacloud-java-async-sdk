@@ -48,6 +48,10 @@ public class AddIdcProbeRequest extends Request {
     private String periodUnit;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("Uuids")
     @com.aliyun.core.annotation.Validation(required = true)
     private String uuids;
@@ -65,6 +69,7 @@ public class AddIdcProbeRequest extends Request {
         this.ipSegments = builder.ipSegments;
         this.linuxPort = builder.linuxPort;
         this.periodUnit = builder.periodUnit;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.uuids = builder.uuids;
         this.winPort = builder.winPort;
     }
@@ -125,6 +130,13 @@ public class AddIdcProbeRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return uuids
      */
     public String getUuids() {
@@ -145,6 +157,7 @@ public class AddIdcProbeRequest extends Request {
         private String ipSegments; 
         private String linuxPort; 
         private String periodUnit; 
+        private Long resourceDirectoryAccountId; 
         private String uuids; 
         private String winPort; 
 
@@ -160,6 +173,7 @@ public class AddIdcProbeRequest extends Request {
             this.ipSegments = request.ipSegments;
             this.linuxPort = request.linuxPort;
             this.periodUnit = request.periodUnit;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.uuids = request.uuids;
             this.winPort = request.winPort;
         } 
@@ -243,6 +257,15 @@ public class AddIdcProbeRequest extends Request {
         public Builder periodUnit(String periodUnit) {
             this.putQueryParameter("PeriodUnit", periodUnit);
             this.periodUnit = periodUnit;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

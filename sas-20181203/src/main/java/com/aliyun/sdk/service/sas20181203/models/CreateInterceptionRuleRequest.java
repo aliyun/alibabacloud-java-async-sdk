@@ -42,6 +42,10 @@ public class CreateInterceptionRuleRequest extends Request {
     private Long orderIndex;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("RuleName")
     @com.aliyun.core.annotation.Validation(required = true)
     private String ruleName;
@@ -66,6 +70,7 @@ public class CreateInterceptionRuleRequest extends Request {
         this.dstTargetList = builder.dstTargetList;
         this.interceptType = builder.interceptType;
         this.orderIndex = builder.orderIndex;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.ruleName = builder.ruleName;
         this.ruleSwitch = builder.ruleSwitch;
         this.ruleType = builder.ruleType;
@@ -121,6 +126,13 @@ public class CreateInterceptionRuleRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return ruleName
      */
     public String getRuleName() {
@@ -154,6 +166,7 @@ public class CreateInterceptionRuleRequest extends Request {
         private java.util.Map<String, ?> dstTargetList; 
         private Long interceptType; 
         private Long orderIndex; 
+        private Long resourceDirectoryAccountId; 
         private String ruleName; 
         private Integer ruleSwitch; 
         private String ruleType; 
@@ -170,6 +183,7 @@ public class CreateInterceptionRuleRequest extends Request {
             this.dstTargetList = request.dstTargetList;
             this.interceptType = request.interceptType;
             this.orderIndex = request.orderIndex;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.ruleName = request.ruleName;
             this.ruleSwitch = request.ruleSwitch;
             this.ruleType = request.ruleType;
@@ -259,6 +273,15 @@ public class CreateInterceptionRuleRequest extends Request {
         public Builder orderIndex(Long orderIndex) {
             this.putQueryParameter("OrderIndex", orderIndex);
             this.orderIndex = orderIndex;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

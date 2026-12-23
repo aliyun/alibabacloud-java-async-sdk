@@ -41,6 +41,10 @@ public class CreateAntiBruteForceRuleRequest extends Request {
     private ProtocolType protocolType;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("ResourceOwnerId")
     private Long resourceOwnerId;
 
@@ -65,6 +69,7 @@ public class CreateAntiBruteForceRuleRequest extends Request {
         this.forbiddenTime = builder.forbiddenTime;
         this.name = builder.name;
         this.protocolType = builder.protocolType;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.resourceOwnerId = builder.resourceOwnerId;
         this.sourceIp = builder.sourceIp;
         this.span = builder.span;
@@ -120,6 +125,13 @@ public class CreateAntiBruteForceRuleRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return resourceOwnerId
      */
     public Long getResourceOwnerId() {
@@ -153,6 +165,7 @@ public class CreateAntiBruteForceRuleRequest extends Request {
         private Integer forbiddenTime; 
         private String name; 
         private ProtocolType protocolType; 
+        private Long resourceDirectoryAccountId; 
         private Long resourceOwnerId; 
         private String sourceIp; 
         private Integer span; 
@@ -169,6 +182,7 @@ public class CreateAntiBruteForceRuleRequest extends Request {
             this.forbiddenTime = request.forbiddenTime;
             this.name = request.name;
             this.protocolType = request.protocolType;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.resourceOwnerId = request.resourceOwnerId;
             this.sourceIp = request.sourceIp;
             this.span = request.span;
@@ -176,11 +190,14 @@ public class CreateAntiBruteForceRuleRequest extends Request {
         } 
 
         /**
-         * <p>Specifies whether to set the defense rule as the default rule. Valid values:</p>
+         * <p>Specifies whether the protection rule against brute-force attacks is configured in the Settings as the default rule. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: yes</li>
-         * <li><strong>false</strong>: no</li>
+         * <li><strong>true</strong>: Yes.</li>
+         * <li><strong>false</strong>: No.</li>
          * </ul>
+         * <blockquote>
+         * <p>If an asset is not covered by other rules, the default rule is applied.</p>
+         * </blockquote>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -192,7 +209,7 @@ public class CreateAntiBruteForceRuleRequest extends Request {
         }
 
         /**
-         * <p>The maximum number of failed logon attempts from an account. Valid values: 2, 3, 4, 5, 10, 50, 80, and 100.</p>
+         * <p>Specifies the threshold for the number of account logon failures. Unit: attempts. Valid values: 2, 3, 4, 5, 10, 50, 80, and 100.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -205,18 +222,18 @@ public class CreateAntiBruteForceRuleRequest extends Request {
         }
 
         /**
-         * <p>The period of time during which logons from an account are not allowed. Unit: minutes. Valid values:</p>
+         * <p>Specifies the duration for which an account is blocked from logging on, in minutes. Valid values:</p>
          * <ul>
-         * <li><strong>5</strong></li>
-         * <li><strong>15</strong></li>
-         * <li><strong>30</strong></li>
-         * <li><strong>60</strong></li>
-         * <li><strong>120</strong></li>
-         * <li><strong>360</strong></li>
-         * <li><strong>720</strong></li>
-         * <li><strong>1440</strong></li>
-         * <li><strong>10080</strong></li>
-         * <li><strong>52560000</strong>: permanent</li>
+         * <li><strong>5</strong>: 5 minutes</li>
+         * <li><strong>15</strong>: 15 minutes</li>
+         * <li><strong>30</strong>: 30 minutes</li>
+         * <li><strong>60</strong>: 1 hour</li>
+         * <li><strong>120</strong>: 2 hours</li>
+         * <li><strong>360</strong>: 6 hours</li>
+         * <li><strong>720</strong>: 12 hours</li>
+         * <li><strong>1440</strong>: 24 hours</li>
+         * <li><strong>10080</strong>: 7 days</li>
+         * <li><strong>52560000</strong>: Permanent (100 years)</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 
@@ -230,7 +247,7 @@ public class CreateAntiBruteForceRuleRequest extends Request {
         }
 
         /**
-         * <p>The name of the defense rule.</p>
+         * <p>The name of the protection rule against brute-force attacks.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -243,12 +260,21 @@ public class CreateAntiBruteForceRuleRequest extends Request {
         }
 
         /**
-         * <p>The types of protocols supported for interception by the brute force attack rule creation.</p>
+         * <p>The protocol types supported for interception by the protection rule against brute-force attacks.</p>
          */
         public Builder protocolType(ProtocolType protocolType) {
             String protocolTypeShrink = shrink(protocolType, "ProtocolType", "json");
             this.putQueryParameter("ProtocolType", protocolTypeShrink);
             this.protocolType = protocolType;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 
@@ -262,7 +288,7 @@ public class CreateAntiBruteForceRuleRequest extends Request {
         }
 
         /**
-         * <p>The source IP address of the request.</p>
+         * <p>The source IP address.</p>
          * 
          * <strong>example:</strong>
          * <p>192.168.XX.XX</p>
@@ -274,16 +300,16 @@ public class CreateAntiBruteForceRuleRequest extends Request {
         }
 
         /**
-         * <p>The maximum period of time during which failed logon attempts from an account can occur. Unit: minutes. Valid values:</p>
+         * <p>The Settings for the time threshold when account logon failed, in minutes. Valid values:</p>
          * <ul>
-         * <li><strong>1</strong></li>
-         * <li><strong>2</strong></li>
-         * <li><strong>5</strong></li>
-         * <li><strong>10</strong></li>
-         * <li><strong>15</strong></li>
+         * <li><strong>1</strong>: 1 minute</li>
+         * <li><strong>2</strong>: 2 minutes</li>
+         * <li><strong>5</strong>: 5 minutes</li>
+         * <li><strong>10</strong>: 10 minutes</li>
+         * <li><strong>15</strong>: 15 minutes</li>
          * </ul>
          * <blockquote>
-         * <p> To configure a defense rule, you must specify the Span, FailCount, and ForbiddenTime parameters. If the number of failed logon attempts from an account within the minutes specified by Span exceeds the value specified by FailCount, the account cannot be used for logons within the minutes specified by ForbiddenTime.</p>
+         * <p>The Span, FailCount, and ForbiddenTime parameters form an array that combines into a protection rule against brute-force attacks. This rule specifies that if an account exceeds the allowed number of times when account logon failed within a specified time span, the account is blocked from logging on for a specified duration.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -297,7 +323,7 @@ public class CreateAntiBruteForceRuleRequest extends Request {
         }
 
         /**
-         * <p>The UUIDs of the servers to which you want to apply the defense rule.</p>
+         * <p>The list of UUIDs of the servers to which the protection rule against brute-force attacks applies.</p>
          * <p>This parameter is required.</p>
          */
         public Builder uuidList(java.util.List<String> uuidList) {
@@ -379,10 +405,10 @@ public class CreateAntiBruteForceRuleRequest extends Request {
             } 
 
             /**
-             * <p>Whether to enable RDP interception, default is on. Values: </p>
+             * <p>Specifies whether to enable RDP interception. Enabled by default. Valid values:</p>
              * <ul>
-             * <li><strong>on</strong>: Enable </li>
-             * <li><strong>off</strong>: Disable</li>
+             * <li><strong>on</strong>: Enabled.</li>
+             * <li><strong>off</strong>: Disabled.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -394,10 +420,10 @@ public class CreateAntiBruteForceRuleRequest extends Request {
             }
 
             /**
-             * <p>Whether to enable the SqlServer interception method, default is off. Values: </p>
+             * <p>Specifies whether to enable SQL Server interception. Disabled by default. Valid values:</p>
              * <ul>
-             * <li><strong>on</strong>: Enable </li>
-             * <li><strong>off</strong>: Disable</li>
+             * <li><strong>on</strong>: Enabled.</li>
+             * <li><strong>off</strong>: Disabled.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -409,10 +435,10 @@ public class CreateAntiBruteForceRuleRequest extends Request {
             }
 
             /**
-             * <p>Whether to enable SSH interception, default is on. Values: </p>
+             * <p>Specifies whether to enable SSH interception. Enabled by default. Valid values:</p>
              * <ul>
-             * <li><strong>on</strong>: Enable </li>
-             * <li><strong>off</strong>: Disable</li>
+             * <li><strong>on</strong>: Enabled.</li>
+             * <li><strong>off</strong>: Disabled.</li>
              * </ul>
              * 
              * <strong>example:</strong>

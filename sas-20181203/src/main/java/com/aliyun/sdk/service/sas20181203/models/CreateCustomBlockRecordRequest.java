@@ -33,6 +33,10 @@ public class CreateCustomBlockRecordRequest extends Request {
     private Long expireTime;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("ResourceOwnerId")
     private Long resourceOwnerId;
 
@@ -46,6 +50,7 @@ public class CreateCustomBlockRecordRequest extends Request {
         this.blockIp = builder.blockIp;
         this.bound = builder.bound;
         this.expireTime = builder.expireTime;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.resourceOwnerId = builder.resourceOwnerId;
         this.uuids = builder.uuids;
     }
@@ -85,6 +90,13 @@ public class CreateCustomBlockRecordRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return resourceOwnerId
      */
     public Long getResourceOwnerId() {
@@ -102,6 +114,7 @@ public class CreateCustomBlockRecordRequest extends Request {
         private String blockIp; 
         private String bound; 
         private Long expireTime; 
+        private Long resourceDirectoryAccountId; 
         private Long resourceOwnerId; 
         private String uuids; 
 
@@ -114,6 +127,7 @@ public class CreateCustomBlockRecordRequest extends Request {
             this.blockIp = request.blockIp;
             this.bound = request.bound;
             this.expireTime = request.expireTime;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.resourceOwnerId = request.resourceOwnerId;
             this.uuids = request.uuids;
         } 
@@ -159,6 +173,15 @@ public class CreateCustomBlockRecordRequest extends Request {
         public Builder expireTime(Long expireTime) {
             this.putQueryParameter("ExpireTime", expireTime);
             this.expireTime = expireTime;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

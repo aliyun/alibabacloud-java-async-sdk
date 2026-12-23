@@ -22,9 +22,14 @@ public class DeleteAntiBruteForceRuleRequest extends Request {
     @com.aliyun.core.annotation.Validation(required = true)
     private java.util.List<Long> ids;
 
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
     private DeleteAntiBruteForceRuleRequest(Builder builder) {
         super(builder);
         this.ids = builder.ids;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
     }
 
     public static Builder builder() {
@@ -47,8 +52,16 @@ public class DeleteAntiBruteForceRuleRequest extends Request {
         return this.ids;
     }
 
+    /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
     public static final class Builder extends Request.Builder<DeleteAntiBruteForceRuleRequest, Builder> {
         private java.util.List<Long> ids; 
+        private Long resourceDirectoryAccountId; 
 
         private Builder() {
             super();
@@ -57,6 +70,7 @@ public class DeleteAntiBruteForceRuleRequest extends Request {
         private Builder(DeleteAntiBruteForceRuleRequest request) {
             super(request);
             this.ids = request.ids;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
         } 
 
         /**
@@ -66,6 +80,15 @@ public class DeleteAntiBruteForceRuleRequest extends Request {
         public Builder ids(java.util.List<Long> ids) {
             this.putQueryParameter("Ids", ids);
             this.ids = ids;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

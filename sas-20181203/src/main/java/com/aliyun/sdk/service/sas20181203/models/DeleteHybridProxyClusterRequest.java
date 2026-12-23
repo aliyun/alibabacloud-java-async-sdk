@@ -22,9 +22,14 @@ public class DeleteHybridProxyClusterRequest extends Request {
     @com.aliyun.core.annotation.Validation(required = true)
     private String clusterName;
 
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
     private DeleteHybridProxyClusterRequest(Builder builder) {
         super(builder);
         this.clusterName = builder.clusterName;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
     }
 
     public static Builder builder() {
@@ -47,8 +52,16 @@ public class DeleteHybridProxyClusterRequest extends Request {
         return this.clusterName;
     }
 
+    /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
     public static final class Builder extends Request.Builder<DeleteHybridProxyClusterRequest, Builder> {
         private String clusterName; 
+        private Long resourceDirectoryAccountId; 
 
         private Builder() {
             super();
@@ -57,6 +70,7 @@ public class DeleteHybridProxyClusterRequest extends Request {
         private Builder(DeleteHybridProxyClusterRequest request) {
             super(request);
             this.clusterName = request.clusterName;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
         } 
 
         /**
@@ -69,6 +83,18 @@ public class DeleteHybridProxyClusterRequest extends Request {
         public Builder clusterName(String clusterName) {
             this.putQueryParameter("ClusterName", clusterName);
             this.clusterName = clusterName;
+            return this;
+        }
+
+        /**
+         * <p>The ID of the member accounts of the resource folder (Alibaba Cloud account). You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to retrieve this parameter.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

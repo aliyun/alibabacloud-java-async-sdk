@@ -30,6 +30,10 @@ public class DeleteBaselineCheckWhiteRecordRequest extends Request {
     private java.util.List<Long> recordIds;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("Source")
     private String source;
 
@@ -38,6 +42,7 @@ public class DeleteBaselineCheckWhiteRecordRequest extends Request {
         this.checkIds = builder.checkIds;
         this.lang = builder.lang;
         this.recordIds = builder.recordIds;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.source = builder.source;
     }
 
@@ -76,6 +81,13 @@ public class DeleteBaselineCheckWhiteRecordRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return source
      */
     public String getSource() {
@@ -86,6 +98,7 @@ public class DeleteBaselineCheckWhiteRecordRequest extends Request {
         private java.util.List<Long> checkIds; 
         private String lang; 
         private java.util.List<Long> recordIds; 
+        private Long resourceDirectoryAccountId; 
         private String source; 
 
         private Builder() {
@@ -97,6 +110,7 @@ public class DeleteBaselineCheckWhiteRecordRequest extends Request {
             this.checkIds = request.checkIds;
             this.lang = request.lang;
             this.recordIds = request.recordIds;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.source = request.source;
         } 
 
@@ -131,6 +145,15 @@ public class DeleteBaselineCheckWhiteRecordRequest extends Request {
         public Builder recordIds(java.util.List<Long> recordIds) {
             this.putQueryParameter("RecordIds", recordIds);
             this.recordIds = recordIds;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

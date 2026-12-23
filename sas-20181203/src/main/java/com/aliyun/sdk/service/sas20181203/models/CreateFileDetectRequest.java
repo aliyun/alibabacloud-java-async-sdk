@@ -42,6 +42,10 @@ public class CreateFileDetectRequest extends Request {
     private String ossKey;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("SourceIp")
     private String sourceIp;
 
@@ -58,6 +62,7 @@ public class CreateFileDetectRequest extends Request {
         this.downloadUrl = builder.downloadUrl;
         this.hashKey = builder.hashKey;
         this.ossKey = builder.ossKey;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.sourceIp = builder.sourceIp;
         this.type = builder.type;
     }
@@ -118,6 +123,13 @@ public class CreateFileDetectRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return sourceIp
      */
     public String getSourceIp() {
@@ -138,6 +150,7 @@ public class CreateFileDetectRequest extends Request {
         private String downloadUrl; 
         private String hashKey; 
         private String ossKey; 
+        private Long resourceDirectoryAccountId; 
         private String sourceIp; 
         private Integer type; 
 
@@ -153,6 +166,7 @@ public class CreateFileDetectRequest extends Request {
             this.downloadUrl = request.downloadUrl;
             this.hashKey = request.hashKey;
             this.ossKey = request.ossKey;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.sourceIp = request.sourceIp;
             this.type = request.type;
         } 
@@ -234,6 +248,15 @@ public class CreateFileDetectRequest extends Request {
         public Builder ossKey(String ossKey) {
             this.putQueryParameter("OssKey", ossKey);
             this.ossKey = ossKey;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

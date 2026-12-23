@@ -18,12 +18,17 @@ import com.aliyun.sdk.gateway.pop.models.*;
  */
 public class AddVpcHoneyPotRequest extends Request {
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("VpcId")
     @com.aliyun.core.annotation.Validation(required = true)
     private String vpcId;
 
     private AddVpcHoneyPotRequest(Builder builder) {
         super(builder);
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.vpcId = builder.vpcId;
     }
 
@@ -41,6 +46,13 @@ public class AddVpcHoneyPotRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return vpcId
      */
     public String getVpcId() {
@@ -48,6 +60,7 @@ public class AddVpcHoneyPotRequest extends Request {
     }
 
     public static final class Builder extends Request.Builder<AddVpcHoneyPotRequest, Builder> {
+        private Long resourceDirectoryAccountId; 
         private String vpcId; 
 
         private Builder() {
@@ -56,8 +69,18 @@ public class AddVpcHoneyPotRequest extends Request {
 
         private Builder(AddVpcHoneyPotRequest request) {
             super(request);
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.vpcId = request.vpcId;
         } 
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+            return this;
+        }
 
         /**
          * <p>The ID of the VPC where the cloud honeypot is created.</p>

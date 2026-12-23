@@ -26,10 +26,15 @@ public class DeleteHoneypotProbeRequest extends Request {
     @com.aliyun.core.annotation.Validation(required = true)
     private String probeId;
 
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
     private DeleteHoneypotProbeRequest(Builder builder) {
         super(builder);
         this.lang = builder.lang;
         this.probeId = builder.probeId;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
     }
 
     public static Builder builder() {
@@ -59,9 +64,17 @@ public class DeleteHoneypotProbeRequest extends Request {
         return this.probeId;
     }
 
+    /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
     public static final class Builder extends Request.Builder<DeleteHoneypotProbeRequest, Builder> {
         private String lang; 
         private String probeId; 
+        private Long resourceDirectoryAccountId; 
 
         private Builder() {
             super();
@@ -71,6 +84,7 @@ public class DeleteHoneypotProbeRequest extends Request {
             super(request);
             this.lang = request.lang;
             this.probeId = request.probeId;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
         } 
 
         /**
@@ -99,6 +113,15 @@ public class DeleteHoneypotProbeRequest extends Request {
         public Builder probeId(String probeId) {
             this.putQueryParameter("ProbeId", probeId);
             this.probeId = probeId;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

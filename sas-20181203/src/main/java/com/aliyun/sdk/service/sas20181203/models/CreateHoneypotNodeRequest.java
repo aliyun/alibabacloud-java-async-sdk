@@ -31,6 +31,10 @@ public class CreateHoneypotNodeRequest extends Request {
     private String nodeName;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("SecurityGroupProbeIpList")
     private java.util.List<String> securityGroupProbeIpList;
 
@@ -39,6 +43,7 @@ public class CreateHoneypotNodeRequest extends Request {
         this.allowHoneypotAccessInternet = builder.allowHoneypotAccessInternet;
         this.availableProbeNum = builder.availableProbeNum;
         this.nodeName = builder.nodeName;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.securityGroupProbeIpList = builder.securityGroupProbeIpList;
     }
 
@@ -77,6 +82,13 @@ public class CreateHoneypotNodeRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return securityGroupProbeIpList
      */
     public java.util.List<String> getSecurityGroupProbeIpList() {
@@ -87,6 +99,7 @@ public class CreateHoneypotNodeRequest extends Request {
         private Boolean allowHoneypotAccessInternet; 
         private Integer availableProbeNum; 
         private String nodeName; 
+        private Long resourceDirectoryAccountId; 
         private java.util.List<String> securityGroupProbeIpList; 
 
         private Builder() {
@@ -98,6 +111,7 @@ public class CreateHoneypotNodeRequest extends Request {
             this.allowHoneypotAccessInternet = request.allowHoneypotAccessInternet;
             this.availableProbeNum = request.availableProbeNum;
             this.nodeName = request.nodeName;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.securityGroupProbeIpList = request.securityGroupProbeIpList;
         } 
 
@@ -139,6 +153,15 @@ public class CreateHoneypotNodeRequest extends Request {
         public Builder nodeName(String nodeName) {
             this.putQueryParameter("NodeName", nodeName);
             this.nodeName = nodeName;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

@@ -54,7 +54,7 @@ public class DeleteDingTalkResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The request ID.</p>
+         * <p>The ID of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>BF3D4ACB-CE17-559F-B850-490E42CDDC7E</p>

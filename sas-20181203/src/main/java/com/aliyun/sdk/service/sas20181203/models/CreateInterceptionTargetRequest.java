@@ -39,6 +39,10 @@ public class CreateInterceptionTargetRequest extends Request {
     private String namespace;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("TagList")
     private java.util.List<String> tagList;
 
@@ -59,6 +63,7 @@ public class CreateInterceptionTargetRequest extends Request {
         this.clusterName = builder.clusterName;
         this.imageList = builder.imageList;
         this.namespace = builder.namespace;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.tagList = builder.tagList;
         this.targetName = builder.targetName;
         this.targetType = builder.targetType;
@@ -113,6 +118,13 @@ public class CreateInterceptionTargetRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return tagList
      */
     public java.util.List<String> getTagList() {
@@ -139,6 +151,7 @@ public class CreateInterceptionTargetRequest extends Request {
         private String clusterName; 
         private java.util.List<String> imageList; 
         private String namespace; 
+        private Long resourceDirectoryAccountId; 
         private java.util.List<String> tagList; 
         private String targetName; 
         private String targetType; 
@@ -154,13 +167,14 @@ public class CreateInterceptionTargetRequest extends Request {
             this.clusterName = request.clusterName;
             this.imageList = request.imageList;
             this.namespace = request.namespace;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.tagList = request.tagList;
             this.targetName = request.targetName;
             this.targetType = request.targetType;
         } 
 
         /**
-         * <p>The name of the application to which the network object belongs.</p>
+         * <p>Specifies the application name included in the network object.</p>
          * 
          * <strong>example:</strong>
          * <p>frontend</p>
@@ -196,7 +210,7 @@ public class CreateInterceptionTargetRequest extends Request {
         }
 
         /**
-         * <p>An array that consists of the images of the network object.</p>
+         * <p>Specifies the list of images included in the network object.</p>
          */
         public Builder imageList(java.util.List<String> imageList) {
             this.putQueryParameter("ImageList", imageList);
@@ -205,7 +219,7 @@ public class CreateInterceptionTargetRequest extends Request {
         }
 
         /**
-         * <p>The namespace to which the network object belongs.</p>
+         * <p>Specifies the namespace included in the network object.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -218,7 +232,22 @@ public class CreateInterceptionTargetRequest extends Request {
         }
 
         /**
-         * <p>An array that consists of the labels specified for the network object.</p>
+         * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to query this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+            return this;
+        }
+
+        /**
+         * <p>Specifies the list of tags included in the network object.</p>
          */
         public Builder tagList(java.util.List<String> tagList) {
             this.putQueryParameter("TagList", tagList);
@@ -227,7 +256,7 @@ public class CreateInterceptionTargetRequest extends Request {
         }
 
         /**
-         * <p>The name of the object to be blocked.</p>
+         * <p>The name of the interception target.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -240,9 +269,9 @@ public class CreateInterceptionTargetRequest extends Request {
         }
 
         /**
-         * <p>The object type. Valid value:</p>
+         * <p>The object type. Valid values:</p>
          * <ul>
-         * <li><strong>IMAGE</strong></li>
+         * <li><strong>IMAGE</strong>: image</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 

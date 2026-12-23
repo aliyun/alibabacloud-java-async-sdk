@@ -21,9 +21,14 @@ public class BatchCreateMaliciousNoteRequest extends Request {
     @com.aliyun.core.annotation.NameInMap("ImageMaliciousFileList")
     private java.util.List<ImageMaliciousFileList> imageMaliciousFileList;
 
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
     private BatchCreateMaliciousNoteRequest(Builder builder) {
         super(builder);
         this.imageMaliciousFileList = builder.imageMaliciousFileList;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
     }
 
     public static Builder builder() {
@@ -46,8 +51,16 @@ public class BatchCreateMaliciousNoteRequest extends Request {
         return this.imageMaliciousFileList;
     }
 
+    /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
     public static final class Builder extends Request.Builder<BatchCreateMaliciousNoteRequest, Builder> {
         private java.util.List<ImageMaliciousFileList> imageMaliciousFileList; 
+        private Long resourceDirectoryAccountId; 
 
         private Builder() {
             super();
@@ -56,6 +69,7 @@ public class BatchCreateMaliciousNoteRequest extends Request {
         private Builder(BatchCreateMaliciousNoteRequest request) {
             super(request);
             this.imageMaliciousFileList = request.imageMaliciousFileList;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
         } 
 
         /**
@@ -64,6 +78,18 @@ public class BatchCreateMaliciousNoteRequest extends Request {
         public Builder imageMaliciousFileList(java.util.List<ImageMaliciousFileList> imageMaliciousFileList) {
             this.putQueryParameter("ImageMaliciousFileList", imageMaliciousFileList);
             this.imageMaliciousFileList = imageMaliciousFileList;
+            return this;
+        }
+
+        /**
+         * <p>The ID of the member accounts in the resource folder. The member accounts are Alibaba Cloud accounts. You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 
@@ -127,7 +153,7 @@ public class BatchCreateMaliciousNoteRequest extends Request {
             } 
 
             /**
-             * <p>The alert ID. You can call the <a href="~~DescribeSuspEvents~~">DescribeSuspEvents</a> operation to query this parameter.</p>
+             * <p>The ID of the alert. You can call the <a href="~~DescribeSuspEvents~~">DescribeSuspEvents</a> operation to query the ID.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>

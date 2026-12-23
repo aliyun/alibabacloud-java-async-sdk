@@ -22,6 +22,10 @@ public class CheckTrialFixCountRequest extends Request {
     private String info;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("Type")
     @com.aliyun.core.annotation.Validation(required = true)
     private String type;
@@ -37,6 +41,7 @@ public class CheckTrialFixCountRequest extends Request {
     private CheckTrialFixCountRequest(Builder builder) {
         super(builder);
         this.info = builder.info;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.type = builder.type;
         this.uuids = builder.uuids;
         this.vulNames = builder.vulNames;
@@ -63,6 +68,13 @@ public class CheckTrialFixCountRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return type
      */
     public String getType() {
@@ -85,6 +97,7 @@ public class CheckTrialFixCountRequest extends Request {
 
     public static final class Builder extends Request.Builder<CheckTrialFixCountRequest, Builder> {
         private String info; 
+        private Long resourceDirectoryAccountId; 
         private String type; 
         private java.util.List<String> uuids; 
         private java.util.List<String> vulNames; 
@@ -96,28 +109,26 @@ public class CheckTrialFixCountRequest extends Request {
         private Builder(CheckTrialFixCountRequest request) {
             super(request);
             this.info = request.info;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.type = request.type;
             this.uuids = request.uuids;
             this.vulNames = request.vulNames;
         } 
 
         /**
-         * <p>The information about the vulnerability. The value of this parameter is in the JSON format and contains the following fields:</p>
+         * <p>The information about the vulnerability to be handled. This parameter is in JSON format and contains the following fields:</p>
          * <ul>
-         * <li><p><strong>name</strong>: the name of the vulnerability.</p>
-         * </li>
-         * <li><p><strong>uuid</strong>: the UUID of the server on which the vulnerability is detected.</p>
-         * </li>
-         * <li><p><strong>tag</strong>: the tag that is added to the vulnerability. Valid values:</p>
-         * <ul>
-         * <li><strong>oval</strong>: Linux software vulnerability.</li>
-         * <li><strong>system</strong>: Windows system vulnerability.</li>
-         * <li><strong>cms</strong>: Web-CMS vulnerability.</li>
+         * <li><strong>name</strong>: The name of the vulnerability.</li>
+         * <li><strong>uuid</strong>: The UUID of the server where the vulnerability exists.</li>
+         * <li><strong>tag</strong>: The tag of the vulnerability. Valid values:<ul>
+         * <li><strong>oval</strong>: Linux software vulnerability</li>
+         * <li><strong>system</strong>: Windows system vulnerability</li>
+         * <li><strong>cms</strong>: Web-CMS vulnerability</li>
          * </ul>
          * </li>
          * </ul>
          * <blockquote>
-         * <p> You must specify a value for Info or values for VulNames and Uuids to identify a vulnerability.</p>
+         * <p>Pass this parameter by using Info or by using a combination of VulNames and Uuids.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -130,11 +141,20 @@ public class CheckTrialFixCountRequest extends Request {
         }
 
         /**
-         * <p>The type of the vulnerability that you want to fix. Valid values:</p>
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+            return this;
+        }
+
+        /**
+         * <p>The type of the vulnerability to be fixed. Valid values:</p>
          * <ul>
-         * <li><strong>cve</strong>: Linux software vulnerability.</li>
-         * <li><strong>sys</strong>: Windows system vulnerability.</li>
-         * <li><strong>cms</strong>: Web-CMS vulnerability.</li>
+         * <li><strong>cve</strong>: Linux vulnerability</li>
+         * <li><strong>sys</strong>: Windows vulnerability</li>
+         * <li><strong>cms</strong>: Web-CMS vulnerability</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 
@@ -148,7 +168,7 @@ public class CheckTrialFixCountRequest extends Request {
         }
 
         /**
-         * <p>The UUIDs of the servers.</p>
+         * <p>The list of server UUIDs.</p>
          */
         public Builder uuids(java.util.List<String> uuids) {
             this.putQueryParameter("Uuids", uuids);
@@ -157,7 +177,7 @@ public class CheckTrialFixCountRequest extends Request {
         }
 
         /**
-         * <p>The names of the vulnerabilities.</p>
+         * <p>The list of vulnerability names.</p>
          */
         public Builder vulNames(java.util.List<String> vulNames) {
             this.putQueryParameter("VulNames", vulNames);

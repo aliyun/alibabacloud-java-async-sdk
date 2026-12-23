@@ -41,6 +41,10 @@ public class CreateFileProtectRuleRequest extends Request {
     private java.util.List<String> procPaths;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("RuleAction")
     @com.aliyun.core.annotation.Validation(required = true)
     private String ruleAction;
@@ -65,6 +69,7 @@ public class CreateFileProtectRuleRequest extends Request {
         this.filePaths = builder.filePaths;
         this.platform = builder.platform;
         this.procPaths = builder.procPaths;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.ruleAction = builder.ruleAction;
         this.ruleName = builder.ruleName;
         this.status = builder.status;
@@ -120,6 +125,13 @@ public class CreateFileProtectRuleRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return ruleAction
      */
     public String getRuleAction() {
@@ -153,6 +165,7 @@ public class CreateFileProtectRuleRequest extends Request {
         private java.util.List<String> filePaths; 
         private String platform; 
         private java.util.List<String> procPaths; 
+        private Long resourceDirectoryAccountId; 
         private String ruleAction; 
         private String ruleName; 
         private Integer status; 
@@ -169,6 +182,7 @@ public class CreateFileProtectRuleRequest extends Request {
             this.filePaths = request.filePaths;
             this.platform = request.platform;
             this.procPaths = request.procPaths;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.ruleAction = request.ruleAction;
             this.ruleName = request.ruleName;
             this.status = request.status;
@@ -178,13 +192,13 @@ public class CreateFileProtectRuleRequest extends Request {
         /**
          * <p>The alert notification level. Valid values:</p>
          * <ul>
-         * <li><p>0: no alert</p>
+         * <li><p>0: No alert.</p>
          * </li>
-         * <li><p>1: reminder</p>
+         * <li><p>1: Reminder.</p>
          * </li>
-         * <li><p>2: suspicious</p>
+         * <li><p>2: Suspicious.</p>
          * </li>
-         * <li><p>3: high-risk</p>
+         * <li><p>3: High-risk.</p>
          * </li>
          * </ul>
          * 
@@ -198,7 +212,7 @@ public class CreateFileProtectRuleRequest extends Request {
         }
 
         /**
-         * <p>The list of file operations.</p>
+         * <p>The list of operations performed on files.</p>
          * <p>This parameter is required.</p>
          */
         public Builder fileOps(java.util.List<String> fileOps) {
@@ -208,7 +222,7 @@ public class CreateFileProtectRuleRequest extends Request {
         }
 
         /**
-         * <p>The list of file paths to monitor. Wildcards are supported.</p>
+         * <p>The list of monitored file paths. Wildcards are supported.</p>
          * <p>This parameter is required.</p>
          */
         public Builder filePaths(java.util.List<String> filePaths) {
@@ -220,8 +234,8 @@ public class CreateFileProtectRuleRequest extends Request {
         /**
          * <p>The operating system type. Valid values:</p>
          * <ul>
-         * <li><strong>windows</strong>: Windows</li>
-         * <li><strong>linux</strong>: Linux</li>
+         * <li><strong>windows</strong>: Windows.</li>
+         * <li><strong>linux</strong>: Linux.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -234,7 +248,7 @@ public class CreateFileProtectRuleRequest extends Request {
         }
 
         /**
-         * <p>The list of process paths to monitor. Wildcards are supported.</p>
+         * <p>The list of paths monitored by processes. Wildcards are supported.</p>
          * <p>This parameter is required.</p>
          */
         public Builder procPaths(java.util.List<String> procPaths) {
@@ -244,11 +258,26 @@ public class CreateFileProtectRuleRequest extends Request {
         }
 
         /**
-         * <p>The action that the rule takes on the client. Valid values:</p>
+         * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+            return this;
+        }
+
+        /**
+         * <p>The action of the rule on the client. Valid values:</p>
          * <ul>
-         * <li><p>pass: allow</p>
+         * <li><p>pass: Allow.</p>
          * </li>
-         * <li><p>alert: alert</p>
+         * <li><p>alert: Alert.</p>
          * </li>
          * </ul>
          * <p>This parameter is required.</p>
@@ -276,7 +305,7 @@ public class CreateFileProtectRuleRequest extends Request {
         }
 
         /**
-         * <p>The rule status. Valid values:</p>
+         * <p>The status of the rule.</p>
          * <ul>
          * <li><strong>1</strong>: Enabled.</li>
          * <li><strong>0</strong>: Disabled.</li>
@@ -292,7 +321,7 @@ public class CreateFileProtectRuleRequest extends Request {
         }
 
         /**
-         * <p>The switch ID associated with the rule.</p>
+         * <p>The ID of the switch associated with the rule.</p>
          * 
          * <strong>example:</strong>
          * <p>FILE_PROTECT_RULE_SWITCH_TYPE_0000</p>

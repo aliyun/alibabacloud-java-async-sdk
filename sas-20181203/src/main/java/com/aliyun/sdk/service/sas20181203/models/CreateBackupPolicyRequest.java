@@ -37,6 +37,10 @@ public class CreateBackupPolicyRequest extends Request {
     private String policyVersion;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("SelectType")
     private String selectType;
 
@@ -54,6 +58,7 @@ public class CreateBackupPolicyRequest extends Request {
         this.policy = builder.policy;
         this.policyRegionId = builder.policyRegionId;
         this.policyVersion = builder.policyVersion;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.selectType = builder.selectType;
         this.serverType = builder.serverType;
         this.uuidList = builder.uuidList;
@@ -101,6 +106,13 @@ public class CreateBackupPolicyRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return selectType
      */
     public String getSelectType() {
@@ -126,6 +138,7 @@ public class CreateBackupPolicyRequest extends Request {
         private java.util.Map<String, ?> policy; 
         private String policyRegionId; 
         private String policyVersion; 
+        private Long resourceDirectoryAccountId; 
         private String selectType; 
         private String serverType; 
         private java.util.List<String> uuidList; 
@@ -140,6 +153,7 @@ public class CreateBackupPolicyRequest extends Request {
             this.policy = request.policy;
             this.policyRegionId = request.policyRegionId;
             this.policyVersion = request.policyVersion;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.selectType = request.selectType;
             this.serverType = request.serverType;
             this.uuidList = request.uuidList;
@@ -223,6 +237,15 @@ public class CreateBackupPolicyRequest extends Request {
         public Builder policyVersion(String policyVersion) {
             this.putQueryParameter("PolicyVersion", policyVersion);
             this.policyVersion = policyVersion;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

@@ -39,6 +39,10 @@ public class CreateUniRestorePlanRequest extends Request {
     private String resetTime;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("RestoreInfo")
     private String restoreInfo;
 
@@ -54,6 +58,7 @@ public class CreateUniRestorePlanRequest extends Request {
         this.policyId = builder.policyId;
         this.resetScn = builder.resetScn;
         this.resetTime = builder.resetTime;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.restoreInfo = builder.restoreInfo;
         this.timePoint = builder.timePoint;
     }
@@ -107,6 +112,13 @@ public class CreateUniRestorePlanRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return restoreInfo
      */
     public String getRestoreInfo() {
@@ -126,6 +138,7 @@ public class CreateUniRestorePlanRequest extends Request {
         private Long policyId; 
         private String resetScn; 
         private String resetTime; 
+        private Long resourceDirectoryAccountId; 
         private String restoreInfo; 
         private Long timePoint; 
 
@@ -140,6 +153,7 @@ public class CreateUniRestorePlanRequest extends Request {
             this.policyId = request.policyId;
             this.resetScn = request.resetScn;
             this.resetTime = request.resetTime;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.restoreInfo = request.restoreInfo;
             this.timePoint = request.timePoint;
         } 
@@ -222,6 +236,15 @@ public class CreateUniRestorePlanRequest extends Request {
         public Builder resetTime(String resetTime) {
             this.putQueryParameter("ResetTime", resetTime);
             this.resetTime = resetTime;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

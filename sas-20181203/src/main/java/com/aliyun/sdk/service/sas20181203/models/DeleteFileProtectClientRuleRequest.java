@@ -38,6 +38,10 @@ public class DeleteFileProtectClientRuleRequest extends Request {
     private String platform;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("RuleAction")
     private String ruleAction;
 
@@ -57,6 +61,7 @@ public class DeleteFileProtectClientRuleRequest extends Request {
         this.fileName = builder.fileName;
         this.idList = builder.idList;
         this.platform = builder.platform;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.ruleAction = builder.ruleAction;
         this.ruleName = builder.ruleName;
         this.selectAll = builder.selectAll;
@@ -111,6 +116,13 @@ public class DeleteFileProtectClientRuleRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return ruleAction
      */
     public String getRuleAction() {
@@ -137,6 +149,7 @@ public class DeleteFileProtectClientRuleRequest extends Request {
         private String fileName; 
         private java.util.List<Long> idList; 
         private String platform; 
+        private Long resourceDirectoryAccountId; 
         private String ruleAction; 
         private String ruleName; 
         private Boolean selectAll; 
@@ -152,6 +165,7 @@ public class DeleteFileProtectClientRuleRequest extends Request {
             this.fileName = request.fileName;
             this.idList = request.idList;
             this.platform = request.platform;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.ruleAction = request.ruleAction;
             this.ruleName = request.ruleName;
             this.selectAll = request.selectAll;
@@ -218,6 +232,15 @@ public class DeleteFileProtectClientRuleRequest extends Request {
         public Builder platform(String platform) {
             this.putQueryParameter("Platform", platform);
             this.platform = platform;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

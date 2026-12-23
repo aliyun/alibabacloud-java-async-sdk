@@ -23,6 +23,10 @@ public class CreateBatchUploadUrlRequest extends Request {
     private java.util.List<String> md5List;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("Type")
     @com.aliyun.core.annotation.Validation(required = true)
     private Integer type;
@@ -30,6 +34,7 @@ public class CreateBatchUploadUrlRequest extends Request {
     private CreateBatchUploadUrlRequest(Builder builder) {
         super(builder);
         this.md5List = builder.md5List;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.type = builder.type;
     }
 
@@ -54,6 +59,13 @@ public class CreateBatchUploadUrlRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return type
      */
     public Integer getType() {
@@ -62,6 +74,7 @@ public class CreateBatchUploadUrlRequest extends Request {
 
     public static final class Builder extends Request.Builder<CreateBatchUploadUrlRequest, Builder> {
         private java.util.List<String> md5List; 
+        private Long resourceDirectoryAccountId; 
         private Integer type; 
 
         private Builder() {
@@ -71,6 +84,7 @@ public class CreateBatchUploadUrlRequest extends Request {
         private Builder(CreateBatchUploadUrlRequest request) {
             super(request);
             this.md5List = request.md5List;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.type = request.type;
         } 
 
@@ -81,6 +95,15 @@ public class CreateBatchUploadUrlRequest extends Request {
         public Builder md5List(java.util.List<String> md5List) {
             this.putQueryParameter("Md5List", md5List);
             this.md5List = md5List;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

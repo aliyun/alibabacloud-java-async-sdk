@@ -26,10 +26,15 @@ public class DeleteBackupPolicyRequest extends Request {
     @com.aliyun.core.annotation.NameInMap("PolicyVersion")
     private String policyVersion;
 
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
     private DeleteBackupPolicyRequest(Builder builder) {
         super(builder);
         this.id = builder.id;
         this.policyVersion = builder.policyVersion;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
     }
 
     public static Builder builder() {
@@ -59,9 +64,17 @@ public class DeleteBackupPolicyRequest extends Request {
         return this.policyVersion;
     }
 
+    /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
     public static final class Builder extends Request.Builder<DeleteBackupPolicyRequest, Builder> {
         private Long id; 
         private String policyVersion; 
+        private Long resourceDirectoryAccountId; 
 
         private Builder() {
             super();
@@ -71,13 +84,12 @@ public class DeleteBackupPolicyRequest extends Request {
             super(request);
             this.id = request.id;
             this.policyVersion = request.policyVersion;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
         } 
 
         /**
-         * <p>The ID of the mitigation policies that you want to delete.</p>
-         * <blockquote>
-         * <p>Invoke the <a href="~~DescribeBackupPolicies~~">DescribeBackupPolicies</a> operation to obtain this parameter.</p>
-         * </blockquote>
+         * <p>The ID of the protection policy to delete.
+         * You can call the <a href="~~DescribeBackupPolicies~~">DescribeBackupPolicies</a> operation to obtain this parameter.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -90,10 +102,10 @@ public class DeleteBackupPolicyRequest extends Request {
         }
 
         /**
-         * <p>The version of the mitigation policies that you want to delete. You can invoke the <a href="~~DescribeBackupPolicies~~">DescribeBackupPolicies</a> operation to query this parameter. Valid values:</p>
+         * <p>The version of the protection policy to delete. You can call the <a href="~~DescribeBackupPolicies~~">DescribeBackupPolicies</a> operation to query the value. Valid values:</p>
          * <ul>
-         * <li><strong>1.0.0</strong>: The mitigation policies version is 1.0.0.</li>
-         * <li><strong>2.0.0</strong>: The mitigation policies version is 2.0.0.</li>
+         * <li><strong>1.0.0</strong>: The version of the protection policy is 1.0.0.</li>
+         * <li><strong>2.0.0</strong>: The version of the protection policy is 2.0.0.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -102,6 +114,19 @@ public class DeleteBackupPolicyRequest extends Request {
         public Builder policyVersion(String policyVersion) {
             this.putQueryParameter("PolicyVersion", policyVersion);
             this.policyVersion = policyVersion;
+            return this;
+        }
+
+        /**
+         * <p>The ID of the member account in the resource directory (Alibaba Cloud account).
+         * You can call the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

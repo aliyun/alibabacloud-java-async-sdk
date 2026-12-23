@@ -22,9 +22,14 @@ public class DeleteDingTalkRequest extends Request {
     @com.aliyun.core.annotation.Validation(required = true)
     private String ids;
 
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
     private DeleteDingTalkRequest(Builder builder) {
         super(builder);
         this.ids = builder.ids;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
     }
 
     public static Builder builder() {
@@ -47,8 +52,16 @@ public class DeleteDingTalkRequest extends Request {
         return this.ids;
     }
 
+    /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
     public static final class Builder extends Request.Builder<DeleteDingTalkRequest, Builder> {
         private String ids; 
+        private Long resourceDirectoryAccountId; 
 
         private Builder() {
             super();
@@ -57,13 +70,11 @@ public class DeleteDingTalkRequest extends Request {
         private Builder(DeleteDingTalkRequest request) {
             super(request);
             this.ids = request.ids;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
         } 
 
         /**
-         * <p>The ID of the notification from the DingTalk chatbot. Separate multiple IDs with commas (,).</p>
-         * <blockquote>
-         * <p> You can call the <a href="~~DescribeDingTalk~~">DescribeDingTalk</a> operation to query the ID.</p>
-         * </blockquote>
+         * <p>The IDs of the notifications. Separate multiple IDs with commas (,). You can call the <a href="~~DescribeDingTalk~~">DescribeDingTalk</a> operation to query the IDs.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -72,6 +83,18 @@ public class DeleteDingTalkRequest extends Request {
         public Builder ids(String ids) {
             this.putQueryParameter("Ids", ids);
             this.ids = ids;
+            return this;
+        }
+
+        /**
+         * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account). You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

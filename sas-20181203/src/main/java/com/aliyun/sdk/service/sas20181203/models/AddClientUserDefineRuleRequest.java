@@ -89,6 +89,10 @@ public class AddClientUserDefineRuleRequest extends Request {
     private String registryKey;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("TargetDefault")
     private String targetDefault;
 
@@ -116,6 +120,7 @@ public class AddClientUserDefineRuleRequest extends Request {
         this.procPath = builder.procPath;
         this.registryContent = builder.registryContent;
         this.registryKey = builder.registryKey;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.targetDefault = builder.targetDefault;
         this.type = builder.type;
     }
@@ -253,6 +258,13 @@ public class AddClientUserDefineRuleRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return targetDefault
      */
     public String getTargetDefault() {
@@ -284,6 +296,7 @@ public class AddClientUserDefineRuleRequest extends Request {
         private String procPath; 
         private String registryContent; 
         private String registryKey; 
+        private Long resourceDirectoryAccountId; 
         private String targetDefault; 
         private Integer type; 
 
@@ -310,6 +323,7 @@ public class AddClientUserDefineRuleRequest extends Request {
             this.procPath = request.procPath;
             this.registryContent = request.registryContent;
             this.registryKey = request.registryKey;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.targetDefault = request.targetDefault;
             this.type = request.type;
         } 
@@ -526,6 +540,15 @@ public class AddClientUserDefineRuleRequest extends Request {
         public Builder registryKey(String registryKey) {
             this.putQueryParameter("RegistryKey", registryKey);
             this.registryKey = registryKey;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

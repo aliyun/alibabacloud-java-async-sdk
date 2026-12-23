@@ -93,7 +93,7 @@ public class CreateJenkinsImageRegistryResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The result of creating the image repository.</p>
+         * <p>The repository creation result.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -101,7 +101,7 @@ public class CreateJenkinsImageRegistryResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The HTTP status code returned.</p>
+         * <p>The HTTP status code.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -123,7 +123,7 @@ public class CreateJenkinsImageRegistryResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The time consumed. Unit: seconds.</p>
+         * <p>The time taken to create the repository, in seconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -411,7 +411,7 @@ public class CreateJenkinsImageRegistryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The domain name of the image repository.</p>
+             * <p>The domain name of the repository.</p>
              * 
              * <strong>example:</strong>
              * <p>example.com</p>
@@ -422,7 +422,7 @@ public class CreateJenkinsImageRegistryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The creation time. The time is in the yyyy-MM-dd HH:mm:ss format.</p>
+             * <p>The time when the repository was created. The time is in the yyyy-MM-dd HH:mm:ss format.</p>
              * 
              * <strong>example:</strong>
              * <p>2022-10-16 18:17:16</p>
@@ -433,7 +433,7 @@ public class CreateJenkinsImageRegistryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The update time. The time is in the yyyy-MM-dd HH:mm:ss format.</p>
+             * <p>The time when the repository was updated. The time is in the yyyy-MM-dd HH:mm:ss format.</p>
              * 
              * <strong>example:</strong>
              * <p>2022-11-21 10:40:01</p>
@@ -444,7 +444,7 @@ public class CreateJenkinsImageRegistryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the image repository.</p>
+             * <p>The unique ID.</p>
              * 
              * <strong>example:</strong>
              * <p>443496</p>
@@ -457,8 +457,8 @@ public class CreateJenkinsImageRegistryResponseBody extends TeaModel {
             /**
              * <p>The network type. Valid values:</p>
              * <ul>
-             * <li><strong>1</strong>: Internet</li>
-             * <li><strong>2</strong>: VPC</li>
+             * <li><strong>1</strong>: Internet.</li>
+             * <li><strong>2</strong>: VPC.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -481,7 +481,7 @@ public class CreateJenkinsImageRegistryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of days during which assets can be retained.</p>
+             * <p>The retention period of the asset in days.</p>
              * 
              * <strong>example:</strong>
              * <p>30</p>
@@ -492,10 +492,10 @@ public class CreateJenkinsImageRegistryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the protocol. Valid values:</p>
+             * <p>The protocol type. Valid values:</p>
              * <ul>
-             * <li><strong>1</strong>: HTTP</li>
-             * <li><strong>2</strong>: HTTPS</li>
+             * <li><strong>1</strong>: HTTP.</li>
+             * <li><strong>2</strong>: HTTPS.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -507,7 +507,7 @@ public class CreateJenkinsImageRegistryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The region ID of the image repository.</p>
+             * <p>The region ID of the repository.</p>
              * 
              * <strong>example:</strong>
              * <p>cn-shanghai</p>
@@ -518,7 +518,7 @@ public class CreateJenkinsImageRegistryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The IP address of the image repository.</p>
+             * <p>The IP address of the repository.</p>
              * 
              * <strong>example:</strong>
              * <p>1.13.XXX.XXX</p>
@@ -542,7 +542,7 @@ public class CreateJenkinsImageRegistryResponseBody extends TeaModel {
             /**
              * <p>The type of the image repository. Valid values:</p>
              * <ul>
-             * <li><strong>CI/CD</strong>: Jenkins</li>
+             * <li><strong>CI/CD</strong>: Jenkins environment.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -565,7 +565,7 @@ public class CreateJenkinsImageRegistryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of images that can be scanned per hour.</p>
+             * <p>The number of scan tasks per hour.</p>
              * 
              * <strong>example:</strong>
              * <p>30</p>
@@ -587,7 +587,7 @@ public class CreateJenkinsImageRegistryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the VPC.</p>
+             * <p>The instance ID of the VPC.</p>
              * 
              * <strong>example:</strong>
              * <p>vpc-2vchkxmf2j9yjt3x2****</p>

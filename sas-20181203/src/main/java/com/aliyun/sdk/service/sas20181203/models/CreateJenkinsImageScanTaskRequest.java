@@ -50,6 +50,10 @@ public class CreateJenkinsImageScanTaskRequest extends Request {
     private String repoName;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("SourceIp")
     private String sourceIp;
 
@@ -75,6 +79,7 @@ public class CreateJenkinsImageScanTaskRequest extends Request {
         this.jenkinsEnv = builder.jenkinsEnv;
         this.namespace = builder.namespace;
         this.repoName = builder.repoName;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.sourceIp = builder.sourceIp;
         this.tag = builder.tag;
         this.token = builder.token;
@@ -151,6 +156,13 @@ public class CreateJenkinsImageScanTaskRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return sourceIp
      */
     public String getSourceIp() {
@@ -187,6 +199,7 @@ public class CreateJenkinsImageScanTaskRequest extends Request {
         private String jenkinsEnv; 
         private String namespace; 
         private String repoName; 
+        private Long resourceDirectoryAccountId; 
         private String sourceIp; 
         private String tag; 
         private String token; 
@@ -206,6 +219,7 @@ public class CreateJenkinsImageScanTaskRequest extends Request {
             this.jenkinsEnv = request.jenkinsEnv;
             this.namespace = request.namespace;
             this.repoName = request.repoName;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.sourceIp = request.sourceIp;
             this.tag = request.tag;
             this.token = request.token;
@@ -305,6 +319,15 @@ public class CreateJenkinsImageScanTaskRequest extends Request {
         public Builder repoName(String repoName) {
             this.putBodyParameter("RepoName", repoName);
             this.repoName = repoName;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

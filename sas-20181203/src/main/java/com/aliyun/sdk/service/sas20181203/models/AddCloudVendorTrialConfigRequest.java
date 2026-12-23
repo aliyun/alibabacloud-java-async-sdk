@@ -28,6 +28,10 @@ public class AddCloudVendorTrialConfigRequest extends Request {
     private String authInfo;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("Vendor")
     @com.aliyun.core.annotation.Validation(required = true)
     private String vendor;
@@ -36,6 +40,7 @@ public class AddCloudVendorTrialConfigRequest extends Request {
         super(builder);
         this.authId = builder.authId;
         this.authInfo = builder.authInfo;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.vendor = builder.vendor;
     }
 
@@ -67,6 +72,13 @@ public class AddCloudVendorTrialConfigRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return vendor
      */
     public String getVendor() {
@@ -76,6 +88,7 @@ public class AddCloudVendorTrialConfigRequest extends Request {
     public static final class Builder extends Request.Builder<AddCloudVendorTrialConfigRequest, Builder> {
         private Long authId; 
         private String authInfo; 
+        private Long resourceDirectoryAccountId; 
         private String vendor; 
 
         private Builder() {
@@ -86,14 +99,11 @@ public class AddCloudVendorTrialConfigRequest extends Request {
             super(request);
             this.authId = request.authId;
             this.authInfo = request.authInfo;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.vendor = request.vendor;
         } 
 
         /**
-         * <p>The unique ID of the AccessKey.</p>
-         * <blockquote>
-         * <h2>You can call <a href="~~DescribeCloudVendorAccountAKList~~">DescribeCloudVendorAccountAKList</a> to retrieve the AuthId.</h2>
-         * </blockquote>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -106,11 +116,6 @@ public class AddCloudVendorTrialConfigRequest extends Request {
         }
 
         /**
-         * <p>The multi-cloud configuration information:</p>
-         * <ul>
-         * <li><em>AWS</em>: Specify the sqsQueueName and sqsRegion parameters.</li>
-         * <li><em>Tencent</em>: Specify the kafkaUserName, kafkaBootstrapServers, and kafkaTopic parameters.</li>
-         * </ul>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -123,18 +128,15 @@ public class AddCloudVendorTrialConfigRequest extends Request {
         }
 
         /**
-         * <p>The cloud asset vendor. Valid values:</p>
-         * <ul>
-         * <li><strong>Tencent</strong>: Tencent Cloud</li>
-         * <li><strong>HUAWEICLOUD</strong>: Huawei Cloud</li>
-         * <li><strong>Azure</strong>: Azure</li>
-         * <li><strong>AWS</strong>: AWS</li>
-         * <li><strong>VOLCENGINE</strong>: Volcengine</li>
-         * <li><strong>google</strong>: Google Cloud</li>
-         * <li><strong>CHAITIN</strong>: Chaitin Tech</li>
-         * <li><strong>FORTINET</strong>: Fortinet</li>
-         * <li><strong>THREATBOOK</strong>: ThreatBook</li>
-         * </ul>
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+            return this;
+        }
+
+        /**
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

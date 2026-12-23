@@ -26,6 +26,10 @@ public class AddImageVulWhiteListRequest extends Request {
     private String reason;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("Source")
     private String source;
 
@@ -45,6 +49,7 @@ public class AddImageVulWhiteListRequest extends Request {
         super(builder);
         this.lang = builder.lang;
         this.reason = builder.reason;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.source = builder.source;
         this.target = builder.target;
         this.type = builder.type;
@@ -79,6 +84,13 @@ public class AddImageVulWhiteListRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return source
      */
     public String getSource() {
@@ -109,6 +121,7 @@ public class AddImageVulWhiteListRequest extends Request {
     public static final class Builder extends Request.Builder<AddImageVulWhiteListRequest, Builder> {
         private String lang; 
         private String reason; 
+        private Long resourceDirectoryAccountId; 
         private String source; 
         private String target; 
         private String type; 
@@ -122,6 +135,7 @@ public class AddImageVulWhiteListRequest extends Request {
             super(request);
             this.lang = request.lang;
             this.reason = request.reason;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.source = request.source;
             this.target = request.target;
             this.type = request.type;
@@ -145,7 +159,7 @@ public class AddImageVulWhiteListRequest extends Request {
         }
 
         /**
-         * <p>The reason for adding the whitelist.</p>
+         * <p>The reason for adding the entry to the whitelist.</p>
          * 
          * <strong>example:</strong>
          * <p>already config in another way</p>
@@ -153,6 +167,21 @@ public class AddImageVulWhiteListRequest extends Request {
         public Builder reason(String reason) {
             this.putQueryParameter("Reason", reason);
             this.reason = reason;
+            return this;
+        }
+
+        /**
+         * <p>The ID of the resource folder member accounts (Alibaba Cloud account).</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 
@@ -176,7 +205,7 @@ public class AddImageVulWhiteListRequest extends Request {
          * <p>The operation target. This parameter is in JSON format and contains the following fields:</p>
          * <ul>
          * <li><strong>type</strong>: the target type. Set the value to repo.</li>
-         * <li><strong>target</strong>: the target content. Format: namespace/image repository.</li>
+         * <li><strong>target</strong>: the target content. Format: namespace/repository.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -208,8 +237,8 @@ public class AddImageVulWhiteListRequest extends Request {
          * <p>The whitelist. This parameter is in JSON format and contains the following fields:</p>
          * <ul>
          * <li><strong>Type</strong>: the vulnerability type. Valid values: cve and sca.</li>
-         * <li><strong>Name</strong>: the name in the vulnerability advisory.</li>
-         * <li><strong>AliasName</strong>: the alias in the vulnerability advisory.</li>
+         * <li><strong>Name</strong>: the name in the vulnerability announcement.</li>
+         * <li><strong>AliasName</strong>: the alias in the vulnerability announcement.</li>
          * </ul>
          * 
          * <strong>example:</strong>
