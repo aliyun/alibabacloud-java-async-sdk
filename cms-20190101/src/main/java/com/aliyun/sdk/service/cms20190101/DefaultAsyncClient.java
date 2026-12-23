@@ -3111,7 +3111,9 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
-     * @deprecated OpenAPI PutExporterOutput is deprecated  * @param request  the request parameters of PutExporterOutput  PutExporterOutputRequest
+     * @deprecated OpenAPI PutExporterOutput is deprecated  * @description > Currently, only Simple Log Service (SLS) is supported. Export to more Alibaba Cloud services will be supported in the future.
+     * 
+     * @param request the request parameters of PutExporterOutput  PutExporterOutputRequest
      * @return PutExporterOutputResponse
      */
     @Deprecated

@@ -60,7 +60,7 @@ public class DeleteExporterOutputRequest extends Request {
         } 
 
         /**
-         * <p>The destination name of the configuration.</p>
+         * <p>The name of the monitoring data export destination to delete.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

@@ -85,7 +85,7 @@ public class DescribeExporterOutputListRequest extends Request {
         }
 
         /**
-         * <p>The number of entries per page. Default value: 10.</p>
+         * <p>The number of monitoring data export configurations returned per page.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
