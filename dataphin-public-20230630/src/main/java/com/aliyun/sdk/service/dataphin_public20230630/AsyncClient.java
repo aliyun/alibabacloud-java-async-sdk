@@ -662,6 +662,15 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<DeleteResourceResponse> deleteResource(DeleteResourceRequest request);
 
     /**
+     * <b>description</b> :
+     * <p>Deletes a resource file in a project. You can use the Env parameter to specify whether to delete the resource file in the development environment (DEV) or production environment (PROD). If this parameter is not specified, the system executes the deletion based on the default environment logic of the project.</p>
+     * 
+     * @param request the request parameters of DeleteResourceWithEnv  DeleteResourceWithEnvRequest
+     * @return DeleteResourceWithEnvResponse
+     */
+    CompletableFuture<DeleteResourceWithEnvResponse> deleteResourceWithEnv(DeleteResourceWithEnvRequest request);
+
+    /**
      * @param request the request parameters of DeleteRowPermission  DeleteRowPermissionRequest
      * @return DeleteRowPermissionResponse
      */
@@ -1101,6 +1110,15 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return GetFileStorageCredentialResponse
      */
     CompletableFuture<GetFileStorageCredentialResponse> getFileStorageCredential(GetFileStorageCredentialRequest request);
+
+    /**
+     * <b>description</b> :
+     * <p>Obtains temporary read and write authorization credentials for file storage and returns information such as AccessId, AccessKey, SecurityToken, Bucket, and Endpoint required to access the file storage. You can use the Env parameter to specify whether to retrieve credentials for the development environment (DEV) or production environment (PROD). If this parameter is not specified, credentials are returned based on the default environment logic of the project.</p>
+     * 
+     * @param request the request parameters of GetFileStorageCredentialWithEnv  GetFileStorageCredentialWithEnvRequest
+     * @return GetFileStorageCredentialWithEnvResponse
+     */
+    CompletableFuture<GetFileStorageCredentialWithEnvResponse> getFileStorageCredentialWithEnv(GetFileStorageCredentialWithEnvRequest request);
 
     /**
      * <b>description</b> :

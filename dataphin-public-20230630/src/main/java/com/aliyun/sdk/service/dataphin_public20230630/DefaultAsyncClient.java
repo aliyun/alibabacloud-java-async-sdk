@@ -1858,6 +1858,27 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Deletes a resource file in a project. You can use the Env parameter to specify whether to delete the resource file in the development environment (DEV) or production environment (PROD). If this parameter is not specified, the system executes the deletion based on the default environment logic of the project.</p>
+     * 
+     * @param request the request parameters of DeleteResourceWithEnv  DeleteResourceWithEnvRequest
+     * @return DeleteResourceWithEnvResponse
+     */
+    @Override
+    public CompletableFuture<DeleteResourceWithEnvResponse> deleteResourceWithEnv(DeleteResourceWithEnvRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("DeleteResourceWithEnv").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(DeleteResourceWithEnvResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<DeleteResourceWithEnvResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
      * @param request the request parameters of DeleteRowPermission  DeleteRowPermissionRequest
      * @return DeleteRowPermissionResponse
      */
@@ -3133,6 +3154,27 @@ public final class DefaultAsyncClient implements AsyncClient {
             return this.handler.execute(params);
         } catch (Exception e) {
             CompletableFuture<GetFileStorageCredentialResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Obtains temporary read and write authorization credentials for file storage and returns information such as AccessId, AccessKey, SecurityToken, Bucket, and Endpoint required to access the file storage. You can use the Env parameter to specify whether to retrieve credentials for the development environment (DEV) or production environment (PROD). If this parameter is not specified, credentials are returned based on the default environment logic of the project.</p>
+     * 
+     * @param request the request parameters of GetFileStorageCredentialWithEnv  GetFileStorageCredentialWithEnvRequest
+     * @return GetFileStorageCredentialWithEnvResponse
+     */
+    @Override
+    public CompletableFuture<GetFileStorageCredentialWithEnvResponse> getFileStorageCredentialWithEnv(GetFileStorageCredentialWithEnvRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("GetFileStorageCredentialWithEnv").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(GetFileStorageCredentialWithEnvResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<GetFileStorageCredentialWithEnvResponse> future = new CompletableFuture<>();
             future.completeExceptionally(e);
             return future;
         }
