@@ -27,6 +27,10 @@ public class RunInstancesRequest extends Request {
     private Boolean autoInstallCloudAssistant;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("AutoInstallSAS")
+    private Boolean autoInstallSAS;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("AutoReleaseTime")
     private String autoReleaseTime;
 
@@ -211,6 +215,7 @@ public class RunInstancesRequest extends Request {
         super(builder);
         this.amount = builder.amount;
         this.autoInstallCloudAssistant = builder.autoInstallCloudAssistant;
+        this.autoInstallSAS = builder.autoInstallSAS;
         this.autoReleaseTime = builder.autoReleaseTime;
         this.autoRenew = builder.autoRenew;
         this.autoUseCoupon = builder.autoUseCoupon;
@@ -283,6 +288,13 @@ public class RunInstancesRequest extends Request {
      */
     public Boolean getAutoInstallCloudAssistant() {
         return this.autoInstallCloudAssistant;
+    }
+
+    /**
+     * @return autoInstallSAS
+     */
+    public Boolean getAutoInstallSAS() {
+        return this.autoInstallSAS;
     }
 
     /**
@@ -603,6 +615,7 @@ public class RunInstancesRequest extends Request {
     public static final class Builder extends Request.Builder<RunInstancesRequest, Builder> {
         private Long amount; 
         private Boolean autoInstallCloudAssistant; 
+        private Boolean autoInstallSAS; 
         private String autoReleaseTime; 
         private Boolean autoRenew; 
         private String autoUseCoupon; 
@@ -657,6 +670,7 @@ public class RunInstancesRequest extends Request {
             super(request);
             this.amount = request.amount;
             this.autoInstallCloudAssistant = request.autoInstallCloudAssistant;
+            this.autoInstallSAS = request.autoInstallSAS;
             this.autoReleaseTime = request.autoReleaseTime;
             this.autoRenew = request.autoRenew;
             this.autoUseCoupon = request.autoUseCoupon;
@@ -722,6 +736,15 @@ public class RunInstancesRequest extends Request {
         public Builder autoInstallCloudAssistant(Boolean autoInstallCloudAssistant) {
             this.putQueryParameter("AutoInstallCloudAssistant", autoInstallCloudAssistant);
             this.autoInstallCloudAssistant = autoInstallCloudAssistant;
+            return this;
+        }
+
+        /**
+         * <p>Specifies whether to install the cloud security component.</p>
+         */
+        public Builder autoInstallSAS(Boolean autoInstallSAS) {
+            this.putQueryParameter("AutoInstallSAS", autoInstallSAS);
+            this.autoInstallSAS = autoInstallSAS;
             return this;
         }
 
