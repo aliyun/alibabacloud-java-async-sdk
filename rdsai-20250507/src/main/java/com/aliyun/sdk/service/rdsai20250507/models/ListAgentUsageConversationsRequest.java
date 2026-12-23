@@ -38,6 +38,10 @@ public class ListAgentUsageConversationsRequest extends Request {
     private String month;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("PageNumber")
+    private Integer pageNumber;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("Sources")
     private String sources;
 
@@ -48,6 +52,7 @@ public class ListAgentUsageConversationsRequest extends Request {
         this.limit = builder.limit;
         this.modelIds = builder.modelIds;
         this.month = builder.month;
+        this.pageNumber = builder.pageNumber;
         this.sources = builder.sources;
     }
 
@@ -100,6 +105,13 @@ public class ListAgentUsageConversationsRequest extends Request {
     }
 
     /**
+     * @return pageNumber
+     */
+    public Integer getPageNumber() {
+        return this.pageNumber;
+    }
+
+    /**
      * @return sources
      */
     public String getSources() {
@@ -112,6 +124,7 @@ public class ListAgentUsageConversationsRequest extends Request {
         private Integer limit; 
         private String modelIds; 
         private String month; 
+        private Integer pageNumber; 
         private String sources; 
 
         private Builder() {
@@ -125,11 +138,12 @@ public class ListAgentUsageConversationsRequest extends Request {
             this.limit = request.limit;
             this.modelIds = request.modelIds;
             this.month = request.month;
+            this.pageNumber = request.pageNumber;
             this.sources = request.sources;
         } 
 
         /**
-         * <p>The UUIDs of the IM channels. Separate multiple values with commas. This parameter takes effect only when the IM source is selected.</p>
+         * <p>The UUIDs of the IM channels. Separate multiple UUIDs with commas (,). This parameter takes effect only when the IM source is selected.</p>
          * 
          * <strong>example:</strong>
          * <p>c72ca8e4-70f7-4a2a-9a09-c3c35c4738ec</p>
@@ -141,7 +155,7 @@ public class ListAgentUsageConversationsRequest extends Request {
         }
 
         /**
-         * <p>The cursor returned by the previous query.</p>
+         * <p>The NextCursor returned by the previous query.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-12-02T08:15:42|14bd2b24-0cb1-4b13-8c58-ec472830824f</p>
@@ -165,7 +179,7 @@ public class ListAgentUsageConversationsRequest extends Request {
         }
 
         /**
-         * <p>The model IDs. Separate multiple values with commas. If a match is found, the total consumption of the session or message is displayed.</p>
+         * <p>The model IDs. Separate multiple IDs with commas (,). If a match is found, the total consumption of the session or message is displayed.</p>
          * 
          * <strong>example:</strong>
          * <p>qwen4-max</p>
@@ -189,7 +203,19 @@ public class ListAgentUsageConversationsRequest extends Request {
         }
 
         /**
-         * <p>The sources. Separate multiple values with commas. Valid values: chat, im, scheduled_task, and ai_post.</p>
+         * <p>The page number. Pages start from 1. Maximum value: 2147483647. If you specify this parameter, the corresponding page is directly queried. This parameter cannot be used together with a non-empty Cursor. If this parameter is omitted, cursor-based pagination is used.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2</p>
+         */
+        public Builder pageNumber(Integer pageNumber) {
+            this.putQueryParameter("PageNumber", pageNumber);
+            this.pageNumber = pageNumber;
+            return this;
+        }
+
+        /**
+         * <p>The sources. Valid values: chat, im, scheduled_task, and ai_post. Separate multiple values with commas (,).</p>
          * 
          * <strong>example:</strong>
          * <p>chat,im</p>
