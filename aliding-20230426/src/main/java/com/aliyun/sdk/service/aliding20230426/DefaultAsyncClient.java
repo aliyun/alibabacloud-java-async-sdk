@@ -4283,6 +4283,24 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * @param request the request parameters of QueryUserMinutesPermission  QueryUserMinutesPermissionRequest
+     * @return QueryUserMinutesPermissionResponse
+     */
+    @Override
+    public CompletableFuture<QueryUserMinutesPermissionResponse> queryUserMinutesPermission(QueryUserMinutesPermissionRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("QueryUserMinutesPermission").setMethod(HttpMethod.POST).setPathRegex("/dingtalk/v1/minutes/queryUserMinutesPermission").setBodyType(BodyType.JSON).setBodyIsForm(true).setReqBodyType(BodyType.FORM).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(QueryUserMinutesPermissionResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<QueryUserMinutesPermissionResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
      * @param request the request parameters of RecallHonor  RecallHonorRequest
      * @return RecallHonorResponse
      */

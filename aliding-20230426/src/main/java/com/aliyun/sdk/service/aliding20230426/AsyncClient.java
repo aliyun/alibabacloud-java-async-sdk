@@ -1430,6 +1430,12 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<QueryUserHonorsResponse> queryUserHonors(QueryUserHonorsRequest request);
 
     /**
+     * @param request the request parameters of QueryUserMinutesPermission  QueryUserMinutesPermissionRequest
+     * @return QueryUserMinutesPermissionResponse
+     */
+    CompletableFuture<QueryUserMinutesPermissionResponse> queryUserMinutesPermission(QueryUserMinutesPermissionRequest request);
+
+    /**
      * @param request the request parameters of RecallHonor  RecallHonorRequest
      * @return RecallHonorResponse
      */
