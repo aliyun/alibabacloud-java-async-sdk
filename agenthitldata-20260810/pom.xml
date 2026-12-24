@@ -3,7 +3,7 @@
   <modelVersion>4.0.0</modelVersion>
   <groupId>com.aliyun</groupId>
   <artifactId>alibabacloud-agenthitldata20260810</artifactId>
-  <version>1.0.0</version>
+  <version>1.0.1</version>
   <packaging>jar</packaging>
   <name>alibabacloud-agenthitldata20260810</name>
   <description>Alibaba Cloud AgentHITLData (20260810) Async SDK for Java

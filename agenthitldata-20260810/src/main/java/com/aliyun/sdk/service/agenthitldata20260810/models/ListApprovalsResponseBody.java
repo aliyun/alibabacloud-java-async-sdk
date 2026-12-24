@@ -171,6 +171,9 @@ public class ListApprovalsResponseBody extends TeaModel {
      * <p>ListApprovalsResponseBody</p>
      */
     public static class Approvals extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("AgentScene")
+        private String agentScene;
+
         @com.aliyun.core.annotation.NameInMap("ApprovalReqId")
         private String approvalReqId;
 
@@ -205,6 +208,7 @@ public class ListApprovalsResponseBody extends TeaModel {
         private String title;
 
         private Approvals(Builder builder) {
+            this.agentScene = builder.agentScene;
             this.approvalReqId = builder.approvalReqId;
             this.clientAgentName = builder.clientAgentName;
             this.createdAt = builder.createdAt;
@@ -224,6 +228,13 @@ public class ListApprovalsResponseBody extends TeaModel {
 
         public static Approvals create() {
             return builder().build();
+        }
+
+        /**
+         * @return agentScene
+         */
+        public String getAgentScene() {
+            return this.agentScene;
         }
 
         /**
@@ -304,6 +315,7 @@ public class ListApprovalsResponseBody extends TeaModel {
         }
 
         public static final class Builder {
+            private String agentScene; 
             private String approvalReqId; 
             private String clientAgentName; 
             private String createdAt; 
@@ -320,6 +332,7 @@ public class ListApprovalsResponseBody extends TeaModel {
             } 
 
             private Builder(Approvals model) {
+                this.agentScene = model.agentScene;
                 this.approvalReqId = model.approvalReqId;
                 this.clientAgentName = model.clientAgentName;
                 this.createdAt = model.createdAt;
@@ -332,6 +345,21 @@ public class ListApprovalsResponseBody extends TeaModel {
                 this.status = model.status;
                 this.title = model.title;
             } 
+
+            /**
+             * <p>The execution scenario of the agent.</p>
+             * <ul>
+             * <li>Chat</li>
+             * <li>ScheduledTask</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>Chat</p>
+             */
+            public Builder agentScene(String agentScene) {
+                this.agentScene = agentScene;
+                return this;
+            }
 
             /**
              * <p>The approval ID. Use this ID to query approval details or process the approval.</p>
