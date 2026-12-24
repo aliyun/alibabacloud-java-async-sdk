@@ -258,6 +258,81 @@ public class ListServerGroupsResponseBody extends TeaModel {
      *
      * <p>ListServerGroupsResponseBody</p>
      */
+    public static class ConnectionSettings extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("Key")
+        private String key;
+
+        @com.aliyun.core.annotation.NameInMap("Value")
+        private String value;
+
+        private ConnectionSettings(Builder builder) {
+            this.key = builder.key;
+            this.value = builder.value;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static ConnectionSettings create() {
+            return builder().build();
+        }
+
+        /**
+         * @return key
+         */
+        public String getKey() {
+            return this.key;
+        }
+
+        /**
+         * @return value
+         */
+        public String getValue() {
+            return this.value;
+        }
+
+        public static final class Builder {
+            private String key; 
+            private String value; 
+
+            private Builder() {
+            } 
+
+            private Builder(ConnectionSettings model) {
+                this.key = model.key;
+                this.value = model.value;
+            } 
+
+            /**
+             * Key.
+             */
+            public Builder key(String key) {
+                this.key = key;
+                return this;
+            }
+
+            /**
+             * Value.
+             */
+            public Builder value(String value) {
+                this.value = value;
+                return this;
+            }
+
+            public ConnectionSettings build() {
+                return new ConnectionSettings(this);
+            } 
+
+        } 
+
+    }
+    /**
+     * 
+     * {@link ListServerGroupsResponseBody} extends {@link TeaModel}
+     *
+     * <p>ListServerGroupsResponseBody</p>
+     */
     public static class HealthCheckConfig extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("HealthCheckCodes")
         private java.util.List<String> healthCheckCodes;
@@ -1022,6 +1097,9 @@ public class ListServerGroupsResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("ConnectionDrainConfig")
         private ConnectionDrainConfig connectionDrainConfig;
 
+        @com.aliyun.core.annotation.NameInMap("ConnectionSettings")
+        private java.util.List<ConnectionSettings> connectionSettings;
+
         @com.aliyun.core.annotation.NameInMap("CreateTime")
         private String createTime;
 
@@ -1088,6 +1166,7 @@ public class ListServerGroupsResponseBody extends TeaModel {
         private ServerGroups(Builder builder) {
             this.configManagedEnabled = builder.configManagedEnabled;
             this.connectionDrainConfig = builder.connectionDrainConfig;
+            this.connectionSettings = builder.connectionSettings;
             this.createTime = builder.createTime;
             this.crossZoneEnabled = builder.crossZoneEnabled;
             this.healthCheckConfig = builder.healthCheckConfig;
@@ -1131,6 +1210,13 @@ public class ListServerGroupsResponseBody extends TeaModel {
          */
         public ConnectionDrainConfig getConnectionDrainConfig() {
             return this.connectionDrainConfig;
+        }
+
+        /**
+         * @return connectionSettings
+         */
+        public java.util.List<ConnectionSettings> getConnectionSettings() {
+            return this.connectionSettings;
         }
 
         /**
@@ -1283,6 +1369,7 @@ public class ListServerGroupsResponseBody extends TeaModel {
         public static final class Builder {
             private Boolean configManagedEnabled; 
             private ConnectionDrainConfig connectionDrainConfig; 
+            private java.util.List<ConnectionSettings> connectionSettings; 
             private String createTime; 
             private Boolean crossZoneEnabled; 
             private HealthCheckConfig healthCheckConfig; 
@@ -1311,6 +1398,7 @@ public class ListServerGroupsResponseBody extends TeaModel {
             private Builder(ServerGroups model) {
                 this.configManagedEnabled = model.configManagedEnabled;
                 this.connectionDrainConfig = model.connectionDrainConfig;
+                this.connectionSettings = model.connectionSettings;
                 this.createTime = model.createTime;
                 this.crossZoneEnabled = model.crossZoneEnabled;
                 this.healthCheckConfig = model.healthCheckConfig;
@@ -1361,6 +1449,14 @@ public class ListServerGroupsResponseBody extends TeaModel {
              */
             public Builder connectionDrainConfig(ConnectionDrainConfig connectionDrainConfig) {
                 this.connectionDrainConfig = connectionDrainConfig;
+                return this;
+            }
+
+            /**
+             * ConnectionSettings.
+             */
+            public Builder connectionSettings(java.util.List<ConnectionSettings> connectionSettings) {
+                this.connectionSettings = connectionSettings;
                 return this;
             }
 

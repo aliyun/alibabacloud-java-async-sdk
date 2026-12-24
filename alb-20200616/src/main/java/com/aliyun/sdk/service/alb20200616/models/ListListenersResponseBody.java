@@ -106,7 +106,7 @@ public class ListListenersResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The list of application load balancing listeners.</p>
+         * <p>The list of Application Load Balancing listeners.</p>
          */
         public Builder listeners(java.util.List<Listeners> listeners) {
             this.listeners = listeners;
@@ -114,7 +114,7 @@ public class ListListenersResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The maximum number of records returned for the request.</p>
+         * <p>The maximum number of records returned for the current request.</p>
          * 
          * <strong>example:</strong>
          * <p>50</p>
@@ -125,7 +125,7 @@ public class ListListenersResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The token that indicates the position where the current call starts to read data. An empty value indicates that all data has been read.</p>
+         * <p>The token that indicates the position where the current call reads data. An empty value indicates that all data has been read.</p>
          * 
          * <strong>example:</strong>
          * <p>FFmyTO70tTpLG6I3FmYAXGKPd****</p>
@@ -420,8 +420,8 @@ public class ListListenersResponseBody extends TeaModel {
             /**
              * <p>Specifies whether to enable the Xtrace feature. Valid values:</p>
              * <ul>
-             * <li><strong>true</strong>: yes.</li>
-             * <li><strong>false</strong>: no.</li>
+             * <li><strong>true</strong>: Yes.</li>
+             * <li><strong>false</strong>: No.</li>
              * </ul>
              * <blockquote>
              * <p>You can set this parameter to <strong>true</strong> only when the instance access log switch <strong>AccessLogEnabled</strong> is turned on.</p>
@@ -436,7 +436,7 @@ public class ListListenersResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The Xtrace sampling rate. Valid values: <strong>1</strong> to <strong>10000</strong>.</p>
+             * <p>The sampling rate for Xtrace. Valid values: <strong>1</strong> to <strong>10000</strong>.</p>
              * <blockquote>
              * <p>This value takes effect only when <strong>TracingEnabled</strong> is set to <strong>true</strong>.</p>
              * </blockquote>
@@ -525,8 +525,8 @@ public class ListListenersResponseBody extends TeaModel {
             /**
              * <p>Specifies whether to include custom headers in access logs. Valid values:</p>
              * <ul>
-             * <li><strong>true</strong>: yes.</li>
-             * <li><strong>false</strong>: no.</li>
+             * <li><strong>true</strong>: Yes.</li>
+             * <li><strong>false</strong>: No.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -538,7 +538,7 @@ public class ListListenersResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The Xtrace configuration for access logs.</p>
+             * <p>The configuration information for access log Xtrace.</p>
              */
             public Builder accessLogTracingConfig(AccessLogTracingConfig accessLogTracingConfig) {
                 this.accessLogTracingConfig = accessLogTracingConfig;
@@ -621,8 +621,8 @@ public class ListListenersResponseBody extends TeaModel {
             /**
              * <p>Specifies whether to enable QUIC upgrade. Valid values:</p>
              * <ul>
-             * <li><strong>true</strong>: yes.</li>
-             * <li><strong>false</strong>: no.</li>
+             * <li><strong>true</strong>: Yes.</li>
+             * <li><strong>false</strong>: No.</li>
              * </ul>
              * <blockquote>
              * <p>This parameter takes effect only for HTTPS listeners.</p>
@@ -696,7 +696,7 @@ public class ListListenersResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The tag key. The key can be up to 128 characters in length. It cannot start with aliyun or acs:, and cannot contain http:// or https://.</p>
+             * <p>The tag key. The tag key can be up to 128 characters in length. It cannot start with aliyun or acs:, and cannot contain http:// or https://.</p>
              * 
              * <strong>example:</strong>
              * <p>env</p>
@@ -707,7 +707,7 @@ public class ListListenersResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The tag value. The value can be up to 128 characters in length. It cannot start with aliyun or acs:, and cannot contain http:// or https://.</p>
+             * <p>The tag value. The tag value can be up to 128 characters in length. It cannot start with aliyun or acs:, and cannot contain http:// or https://.</p>
              * 
              * <strong>example:</strong>
              * <p>product</p>
@@ -972,7 +972,7 @@ public class ListListenersResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The custom header field name. This value takes effect only when <strong>XForwardedForClientCertClientVerifyEnabled</strong> is set to <strong>true</strong>.</p>
+             * <p>The custom header field name. This value takes effect only when <strong>XForwardedForClientCertClientVerifyEnabled</strong> is set to <strong>true</strong>. Otherwise, this value does not take effect.</p>
              * <p>The value must be 1 to 40 characters in length and can contain lowercase letters, digits, hyphens (-), and underscores (_).</p>
              * <blockquote>
              * <p>This parameter is supported only by HTTPS listeners.</p>
@@ -989,8 +989,8 @@ public class ListListenersResponseBody extends TeaModel {
             /**
              * <p>Specifies whether to use the <code>X-Forwarded-Clientcert-clientverify</code> header field to obtain the verification result of the client certificate that accesses the load balancing instance. Valid values:</p>
              * <ul>
-             * <li><strong>true</strong>: yes.</li>
-             * <li><strong>false</strong>: no.</li>
+             * <li><strong>true</strong>: Yes.</li>
+             * <li><strong>false</strong>: No.</li>
              * </ul>
              * <blockquote>
              * <p>This parameter is supported only by HTTPS listeners.</p>
@@ -1022,8 +1022,8 @@ public class ListListenersResponseBody extends TeaModel {
             /**
              * <p>Specifies whether to use the <code>X-Forwarded-Clientcert-fingerprint</code> header field to obtain the fingerprint of the client certificate that accesses the load balancing instance. Valid values:</p>
              * <ul>
-             * <li><strong>true</strong>: yes.</li>
-             * <li><strong>false</strong>: no.</li>
+             * <li><strong>true</strong>: Yes.</li>
+             * <li><strong>false</strong>: No.</li>
              * </ul>
              * <blockquote>
              * <p>This parameter is supported only by HTTPS listeners.</p>
@@ -1055,8 +1055,8 @@ public class ListListenersResponseBody extends TeaModel {
             /**
              * <p>Specifies whether to use the <code>X-Forwarded-Clientcert-issuerdn</code> header field to obtain the issuer information of the client certificate that accesses the load balancing instance. Valid values:</p>
              * <ul>
-             * <li><strong>true</strong>: yes.</li>
-             * <li><strong>false</strong>: no.</li>
+             * <li><strong>true</strong>: Yes.</li>
+             * <li><strong>false</strong>: No.</li>
              * </ul>
              * <blockquote>
              * <p>This parameter is supported only by HTTPS listeners.</p>
@@ -1088,8 +1088,8 @@ public class ListListenersResponseBody extends TeaModel {
             /**
              * <p>Specifies whether to use the <code>X-Forwarded-Clientcert-subjectdn</code> header field to obtain the subject information of the client certificate that accesses the load balancing instance. Valid values:</p>
              * <ul>
-             * <li><strong>true</strong>: yes.</li>
-             * <li><strong>false</strong>: no.</li>
+             * <li><strong>true</strong>: Yes.</li>
+             * <li><strong>false</strong>: No.</li>
              * </ul>
              * <blockquote>
              * <p>This parameter is supported only by HTTPS listeners.</p>
@@ -1104,11 +1104,11 @@ public class ListListenersResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Specifies whether to allow ALB to retrieve the actual client IP address from the X-Forwarded-For header field. Valid values:</p>
+             * <p>Specifies whether to allow the ALB to retrieve the actual client IP address from the <code>X-Forwarded-For</code> header field. Valid values:</p>
              * <ul>
-             * <li><p><strong>true</strong>: yes.</p>
+             * <li><p><strong>true</strong>: Yes.</p>
              * </li>
-             * <li><p><strong>false</strong>: no.</p>
+             * <li><p><strong>false</strong>: No.</p>
              * </li>
              * </ul>
              * <blockquote>
@@ -1125,7 +1125,7 @@ public class ListListenersResponseBody extends TeaModel {
 
             /**
              * <p>Specifies the trusted proxy IP addresses.</p>
-             * <p>Application load balancing ALB traverses the <code>X-Forwarded-For</code> header field from back to front and selects the first IP address that is not in the trusted IP address list as the actual client IP address. This IP address is used for source IP address-based rate limiting.</p>
+             * <p>The load balancing instance traverses the <code>X-Forwarded-For</code> header field from back to front and selects the first IP address that is not in the trusted IP address list as the actual client IP address. This IP address is used for source IP address-based rate limiting.</p>
              * 
              * <strong>example:</strong>
              * <p>10.1.1.0/24</p>
@@ -1136,13 +1136,13 @@ public class ListListenersResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Specifies whether to use the <code>X-Forwarded-Client-Port</code> header to obtain the port of the client that accesses the load balancing instance. Valid values:</p>
+             * <p>Specifies whether to use the <code>X-Forwarded-Client-Port</code> header field to obtain the port of the client that accesses the load balancing instance. Valid values:</p>
              * <ul>
              * <li><strong>true</strong>: Yes.</li>
              * <li><strong>false</strong>: No.</li>
              * </ul>
              * <blockquote>
-             * <p>HTTP and HTTPS listeners support this parameter.</p>
+             * <p>This parameter is supported by HTTP and HTTPS listeners.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -1154,7 +1154,7 @@ public class ListListenersResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Specifies whether to use the <code>X-Forwarded-For</code> header to obtain the real IP address of the client. Valid values:</p>
+             * <p>Specifies whether to use the <code>X-Forwarded-For</code> header field to obtain the real IP address of the client. Valid values:</p>
              * <ul>
              * <li><strong>true</strong> (default): Yes.</li>
              * <li><strong>false</strong>: No.</li>
@@ -1162,8 +1162,8 @@ public class ListListenersResponseBody extends TeaModel {
              * <blockquote>
              * <ol>
              * <li>If you set this parameter to <strong>true</strong>, the default value of <strong>XForwardedForProcessingMode</strong> is <strong>append</strong>, and you can change it to <strong>remove</strong>.</li>
-             * <li>If you set this parameter to <strong>false</strong>, the <code>X-Forwarded-For</code> header is retained without additional processing before the request is sent to the backend server.</li>
-             * <li>HTTP and HTTPS listeners support this parameter.</li>
+             * <li>If you set this parameter to <strong>false</strong>, the <code>X-Forwarded-For</code> header field is retained without additional processing before the request is sent to the backend server.</li>
+             * <li>This parameter is supported by HTTP and HTTPS listeners.</li>
              * </ol>
              * </blockquote>
              * 
@@ -1176,13 +1176,13 @@ public class ListListenersResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Specifies whether to use the <code>X-Forwarded-Host</code> header to obtain the domain name of the client that accesses the load balancing instance. Valid values:</p>
+             * <p>Specifies whether to retrieve the domain name of the client that accesses the load balancing instance from the <code>X-Forwarded-Host</code> header field. Valid values:</p>
              * <ul>
              * <li><strong>true</strong>: Yes.</li>
              * <li><strong>false</strong> (default): No.</li>
              * </ul>
              * <blockquote>
-             * <p>HTTP, HTTPS, and QUIC listeners support this parameter.</p>
+             * <p>This parameter is supported by HTTP, HTTPS, and QUIC listeners.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -1194,16 +1194,16 @@ public class ListListenersResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The processing mode for the <code>X-Forwarded-For</code> header. This parameter takes effect only when <strong>XForwardedForEnabled</strong> is set to <strong>true</strong>. Valid values:</p>
+             * <p>The mode for processing the <code>X-Forwarded-For</code> header field. This value takes effect only when <strong>XForwardedForEnabled</strong> is set to <strong>true</strong>. Valid values:</p>
              * <ul>
-             * <li><strong>append</strong> (default): Append.</li>
-             * <li><strong>remove</strong>: Remove.</li>
+             * <li><strong>append</strong> (default): appends the IP address.</li>
+             * <li><strong>remove</strong>: removes the header.</li>
              * </ul>
              * <blockquote>
              * <ol>
-             * <li>If you set this parameter to <strong>append</strong>, the IP address of the last hop is added to the <code>X-Forwarded-For</code> header before the request is sent to the backend server.</li>
-             * <li>If you set this parameter to <strong>remove</strong>, the <code>X-Forwarded-For</code> header is deleted before the request is sent to the backend server, regardless of whether the request contains the <code>X-Forwarded-For</code> header.</li>
-             * <li>HTTP and HTTPS listeners support this parameter.</li>
+             * <li>If you set this parameter to <strong>append</strong>, the IP address of the last hop is added to the <code>X-Forwarded-For</code> header field before the request is sent to the backend server.</li>
+             * <li>If you set this parameter to <strong>remove</strong>, the <code>X-Forwarded-For</code> header is removed before the request is sent to the backend server, regardless of whether the request carries the <code>X-Forwarded-For</code> header field.</li>
+             * <li>This parameter is supported by HTTP and HTTPS listeners.</li>
              * </ol>
              * </blockquote>
              * 
@@ -1216,13 +1216,13 @@ public class ListListenersResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Specifies whether to use the <code>X-Forwarded-Proto</code> header to obtain the listener protocol of the load balancing instance. Valid values:</p>
+             * <p>Specifies whether to retrieve the listener protocol of the load balancing instance from the <code>X-Forwarded-Proto</code> header field. Valid values:</p>
              * <ul>
              * <li><strong>true</strong>: Yes.</li>
              * <li><strong>false</strong>: No.</li>
              * </ul>
              * <blockquote>
-             * <p>HTTP, HTTPS, and QUIC listeners support this parameter.</p>
+             * <p>This parameter is supported by HTTP, HTTPS, and QUIC listeners.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -1234,13 +1234,13 @@ public class ListListenersResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Specifies whether to use the <code>SLB-ID</code> header to obtain the load balancing instance ID. Valid values:</p>
+             * <p>Specifies whether to retrieve the load balancing instance ID from the <code>SLB-ID</code> header field. Valid values:</p>
              * <ul>
              * <li><strong>true</strong>: Yes.</li>
              * <li><strong>false</strong>: No.</li>
              * </ul>
              * <blockquote>
-             * <p>HTTP, HTTPS, and QUIC listeners support this parameter.</p>
+             * <p>This parameter is supported by HTTP, HTTPS, and QUIC listeners.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -1252,13 +1252,13 @@ public class ListListenersResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Specifies whether to use the <code>X-Forwarded-Port</code> header to obtain the listener port of the load balancing instance. Valid values:</p>
+             * <p>Specifies whether to retrieve the listener port of the load balancing instance from the <code>X-Forwarded-Port</code> header field. Valid values:</p>
              * <ul>
              * <li><strong>true</strong>: Yes.</li>
              * <li><strong>false</strong>: No.</li>
              * </ul>
              * <blockquote>
-             * <p>HTTP, HTTPS, and QUIC listeners support this parameter.</p>
+             * <p>This parameter is supported by HTTP, HTTPS, and QUIC listeners.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -1283,6 +1283,9 @@ public class ListListenersResponseBody extends TeaModel {
      * <p>ListListenersResponseBody</p>
      */
     public static class Listeners extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("ConnectTimeout")
+        private Integer connectTimeout;
+
         @com.aliyun.core.annotation.NameInMap("DefaultActions")
         private java.util.List<DefaultActions> defaultActions;
 
@@ -1332,6 +1335,7 @@ public class ListListenersResponseBody extends TeaModel {
         private XForwardedForConfig xForwardedForConfig;
 
         private Listeners(Builder builder) {
+            this.connectTimeout = builder.connectTimeout;
             this.defaultActions = builder.defaultActions;
             this.gzipEnabled = builder.gzipEnabled;
             this.http2Enabled = builder.http2Enabled;
@@ -1356,6 +1360,13 @@ public class ListListenersResponseBody extends TeaModel {
 
         public static Listeners create() {
             return builder().build();
+        }
+
+        /**
+         * @return connectTimeout
+         */
+        public Integer getConnectTimeout() {
+            return this.connectTimeout;
         }
 
         /**
@@ -1471,6 +1482,7 @@ public class ListListenersResponseBody extends TeaModel {
         }
 
         public static final class Builder {
+            private Integer connectTimeout; 
             private java.util.List<DefaultActions> defaultActions; 
             private Boolean gzipEnabled; 
             private Boolean http2Enabled; 
@@ -1492,6 +1504,7 @@ public class ListListenersResponseBody extends TeaModel {
             } 
 
             private Builder(Listeners model) {
+                this.connectTimeout = model.connectTimeout;
                 this.defaultActions = model.defaultActions;
                 this.gzipEnabled = model.gzipEnabled;
                 this.http2Enabled = model.http2Enabled;
@@ -1511,6 +1524,17 @@ public class ListListenersResponseBody extends TeaModel {
             } 
 
             /**
+             * <p>The connection timeout period between the ALB and the backend server, in seconds. If the timeout period is exceeded, an HTTP 502 error code is recorded and the ALB retries the next backend server. Set this value to be greater than the health check timeout period.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>5</p>
+             */
+            public Builder connectTimeout(Integer connectTimeout) {
+                this.connectTimeout = connectTimeout;
+                return this;
+            }
+
+            /**
              * <p>The list of default rule actions.</p>
              */
             public Builder defaultActions(java.util.List<DefaultActions> defaultActions) {
@@ -1521,8 +1545,8 @@ public class ListListenersResponseBody extends TeaModel {
             /**
              * <p>Specifies whether to enable Gzip compression to compress specific file types. Valid values:</p>
              * <ul>
-             * <li><strong>true</strong>: yes.</li>
-             * <li><strong>false</strong>: no.</li>
+             * <li><strong>true</strong>: Yes.</li>
+             * <li><strong>false</strong>: No.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1536,8 +1560,8 @@ public class ListListenersResponseBody extends TeaModel {
             /**
              * <p>Specifies whether to enable the HTTP/2 feature. Valid values:</p>
              * <ul>
-             * <li><strong>true</strong>: yes.</li>
-             * <li><strong>false</strong>: no.</li>
+             * <li><strong>true</strong>: Yes.</li>
+             * <li><strong>false</strong>: No.</li>
              * </ul>
              * <blockquote>
              * <p>This parameter is supported only by HTTPS listeners.</p>
@@ -1553,7 +1577,7 @@ public class ListListenersResponseBody extends TeaModel {
 
             /**
              * <p>Specifies the idle connection timeout period. Unit: seconds. Valid values: <strong>1</strong> to <strong>60</strong>.</p>
-             * <p>If no access request is accepted within the timeout period, load balancing temporarily breaks the current connection and establishes a new connection when the next request is accepted.</p>
+             * <p>If no access request is received within the timeout period, load balancing temporarily breaks the current connection until a new connection is established when the next request is accepted.</p>
              * 
              * <strong>example:</strong>
              * <p>3</p>
@@ -1586,7 +1610,7 @@ public class ListListenersResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The frontend port used by the application load balancing instance. Valid values: <strong>1</strong> to <strong>65535</strong>.</p>
+             * <p>The frontend port used by the Application Load Balancing instance. Valid values: <strong>1</strong> to <strong>65535</strong>.</p>
              * 
              * <strong>example:</strong>
              * <p>80</p>
@@ -1634,7 +1658,7 @@ public class ListListenersResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The instance ID of the application load balancing.</p>
+             * <p>The instance ID of the Application Load Balancing instance.</p>
              * 
              * <strong>example:</strong>
              * <p>alb-bd6oylbckp6k9x****</p>
@@ -1653,7 +1677,7 @@ public class ListListenersResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The configuration for associating a QUIC listener.</p>
+             * <p>The configuration information when an associated QUIC listener is enabled.</p>
              */
             public Builder quicConfig(QuicConfig quicConfig) {
                 this.quicConfig = quicConfig;
@@ -1662,7 +1686,7 @@ public class ListListenersResponseBody extends TeaModel {
 
             /**
              * <p>Specifies the request timeout period. Unit: seconds. Valid values: <strong>1</strong> to <strong>180</strong>.</p>
-             * <p>If a backend server does not send a response within the timeout period, load balancing stops waiting and returns an <code>HTTP 504</code> error code to the client.</p>
+             * <p>If the backend server does not send a response within the timeout period, load balancing stops waiting and returns an <code>HTTP 504</code> error code to the client.</p>
              * 
              * <strong>example:</strong>
              * <p>34</p>
@@ -1695,7 +1719,7 @@ public class ListListenersResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The XForward header field configuration.</p>
+             * <p>The configuration information for the <code>XForward</code> header fields.</p>
              */
             public Builder xForwardedForConfig(XForwardedForConfig xForwardedForConfig) {
                 this.xForwardedForConfig = xForwardedForConfig;

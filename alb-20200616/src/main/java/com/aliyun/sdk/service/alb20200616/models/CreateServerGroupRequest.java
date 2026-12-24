@@ -26,6 +26,10 @@ public class CreateServerGroupRequest extends Request {
     private ConnectionDrainConfig connectionDrainConfig;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ConnectionSettings")
+    private java.util.List<ConnectionSettings> connectionSettings;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("CrossZoneEnabled")
     private Boolean crossZoneEnabled;
 
@@ -99,6 +103,7 @@ public class CreateServerGroupRequest extends Request {
         super(builder);
         this.clientToken = builder.clientToken;
         this.connectionDrainConfig = builder.connectionDrainConfig;
+        this.connectionSettings = builder.connectionSettings;
         this.crossZoneEnabled = builder.crossZoneEnabled;
         this.dryRun = builder.dryRun;
         this.healthCheckConfig = builder.healthCheckConfig;
@@ -143,6 +148,13 @@ public class CreateServerGroupRequest extends Request {
      */
     public ConnectionDrainConfig getConnectionDrainConfig() {
         return this.connectionDrainConfig;
+    }
+
+    /**
+     * @return connectionSettings
+     */
+    public java.util.List<ConnectionSettings> getConnectionSettings() {
+        return this.connectionSettings;
     }
 
     /**
@@ -267,6 +279,7 @@ public class CreateServerGroupRequest extends Request {
     public static final class Builder extends Request.Builder<CreateServerGroupRequest, Builder> {
         private String clientToken; 
         private ConnectionDrainConfig connectionDrainConfig; 
+        private java.util.List<ConnectionSettings> connectionSettings; 
         private Boolean crossZoneEnabled; 
         private Boolean dryRun; 
         private HealthCheckConfig healthCheckConfig; 
@@ -293,6 +306,7 @@ public class CreateServerGroupRequest extends Request {
             super(request);
             this.clientToken = request.clientToken;
             this.connectionDrainConfig = request.connectionDrainConfig;
+            this.connectionSettings = request.connectionSettings;
             this.crossZoneEnabled = request.crossZoneEnabled;
             this.dryRun = request.dryRun;
             this.healthCheckConfig = request.healthCheckConfig;
@@ -341,6 +355,15 @@ public class CreateServerGroupRequest extends Request {
         public Builder connectionDrainConfig(ConnectionDrainConfig connectionDrainConfig) {
             this.putQueryParameter("ConnectionDrainConfig", connectionDrainConfig);
             this.connectionDrainConfig = connectionDrainConfig;
+            return this;
+        }
+
+        /**
+         * ConnectionSettings.
+         */
+        public Builder connectionSettings(java.util.List<ConnectionSettings> connectionSettings) {
+            this.putQueryParameter("ConnectionSettings", connectionSettings);
+            this.connectionSettings = connectionSettings;
             return this;
         }
 
@@ -701,6 +724,81 @@ public class CreateServerGroupRequest extends Request {
 
             public ConnectionDrainConfig build() {
                 return new ConnectionDrainConfig(this);
+            } 
+
+        } 
+
+    }
+    /**
+     * 
+     * {@link CreateServerGroupRequest} extends {@link TeaModel}
+     *
+     * <p>CreateServerGroupRequest</p>
+     */
+    public static class ConnectionSettings extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("Key")
+        private String key;
+
+        @com.aliyun.core.annotation.NameInMap("Value")
+        private String value;
+
+        private ConnectionSettings(Builder builder) {
+            this.key = builder.key;
+            this.value = builder.value;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static ConnectionSettings create() {
+            return builder().build();
+        }
+
+        /**
+         * @return key
+         */
+        public String getKey() {
+            return this.key;
+        }
+
+        /**
+         * @return value
+         */
+        public String getValue() {
+            return this.value;
+        }
+
+        public static final class Builder {
+            private String key; 
+            private String value; 
+
+            private Builder() {
+            } 
+
+            private Builder(ConnectionSettings model) {
+                this.key = model.key;
+                this.value = model.value;
+            } 
+
+            /**
+             * Key.
+             */
+            public Builder key(String key) {
+                this.key = key;
+                return this;
+            }
+
+            /**
+             * Value.
+             */
+            public Builder value(String value) {
+                this.value = value;
+                return this;
+            }
+
+            public ConnectionSettings build() {
+                return new ConnectionSettings(this);
             } 
 
         } 

@@ -297,7 +297,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>The <strong>CreateListener</strong> operation is asynchronous. The system returns a request ID, but the HTTP, HTTPS, or QUIC listener is not yet created. The creation task is still running in the background. You can call the <a href="https://help.aliyun.com/document_detail/2254865.html">GetListenerAttribute</a> operation to query the creation status of the HTTP, HTTPS, or QUIC listener:</p>
+     * <p>The <strong>CreateListener</strong> operation is asynchronous. The system returns a request ID, but the HTTP, HTTPS, or QUIC listener is not yet created. The creation task is still running in the background. You can call <a href="https://help.aliyun.com/document_detail/2254865.html">GetListenerAttribute</a> to query the creation status of the HTTP, HTTPS, or QUIC listener:</p>
      * <ul>
      * <li>If the HTTP, HTTPS, or QUIC listener is in the <strong>Provisioning</strong> state, the listener is being created.</li>
      * <li>If the HTTP, HTTPS, or QUIC listener is in the <strong>Running</strong> state, the listener is created.</li>
@@ -849,10 +849,10 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p><em>DissociateAdditionalCertificatesFromListener</em>* is an asynchronous operation. After you send a request, the system returns a request ID, but the operation is still being performed in the background. You can call <a href="t2324486.xdita#"></a>to query the status of the dissociation task:</p>
+     * <p><em>DissociateAdditionalCertificatesFromListener</em>* is an asynchronous operation. After you call this operation, the system returns a request ID, but the additional certificates are not immediately dissociated. The dissociation task is still running in the background. You can call <a href="https://help.aliyun.com/document_detail/214354.html">ListListenerCertificates</a> to query the dissociation status of the additional certificates:</p>
      * <ul>
-     * <li>If an additional certificate is in the <strong>Dissociating</strong> state, the dissociation is in progress.</li>
-     * <li>If an additional certificate is in the <strong>Dissociated</strong> state, the dissociation is complete.</li>
+     * <li>If the status of an additional certificate is <strong>Dissociating</strong>, the certificate is being dissociated.</li>
+     * <li>If the status of an additional certificate is <strong>Dissociated</strong>, the certificate is dissociated.</li>
      * </ul>
      * 
      * @param request the request parameters of DissociateAdditionalCertificatesFromListener  DissociateAdditionalCertificatesFromListenerRequest
@@ -1689,10 +1689,10 @@ public final class DefaultAsyncClient implements AsyncClient {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>Only Standard Edition and WAF-enhanced instances that use the new architecture (ALB on NLB) are supported. The instance must be in the <code>Active</code> state and have a normal business status (<code>Normal</code>).</li>
-     * <li>When you change the IP address version to dual-stack, the vSwitches associated with the instance in each zone must be configured with an IPv6 CIDR block and have sufficient available IPv6 addresses.</li>
-     * <li>When you change the IP address version to IPv4 single-stack, the instance must not be associated with a server group that has IPv6 enabled. If IPv6 public network access is enabled for the instance, the instance must use the pay-as-you-go billing method, and the IPv6 gateway of the VPC to which the instance belongs must be available and have a normal business status. The change releases the IPv6 address and the enabled IPv6 Internet bandwidth of the instance, and removes the AAAA record of the domain name. IPv6 clients can no longer access the instance over IPv6.</li>
-     * <li>When the IP address version is actually changed, the system executes the change asynchronously and returns a <code>JobId</code>. Call the <a href="https://api.aliyun.com/document/Alb/2020-06-16/ListAsynJobs">ListAsynJobs</a> operation to query the task status. If the target version is the same as the current version after the verification passes, the operation directly returns a success response without creating an asynchronous task.</li>
+     * <li>Only Standard Edition and WAF-enhanced Edition instances that use the new architecture (ALB on NLB) are supported. The instance must be in the <code>Active</code> state and have a normal business status (<code>Normal</code>).</li>
+     * <li>When you change the IP address version to dual-stack, the vSwitches attached to the instance in each zone must be configured with an IPv6 CIDR block and have sufficient available IPv6 addresses.</li>
+     * <li>When you change the IP address version to IPv4 single-stack, the instance must not be associated with a server group that has IPv6 enabled. If IPv6 public network access is enabled for the instance, the instance must use the pay-as-you-go billing method, and the IPv6 gateway of the VPC to which the instance belongs must be available and have a normal business status. The change releases the IPv6 address and the enabled IPv6 public network bandwidth of the instance, and removes the AAAA record of the domain name. IPv6 clients can no longer access the instance over IPv6.</li>
+     * <li>When the IP address version is actually changed, the system executes the change asynchronously and returns a <code>JobId</code>. You can call the <a href="https://api.aliyun.com/document/Alb/2020-06-16/ListAsynJobs">ListAsynJobs</a> operation to query the task status. If the target version is the same as the current version after the verification passes, the operation directly returns a success response without creating an asynchronous task.</li>
      * </ul>
      * 
      * @param request the request parameters of UpdateAddressIpVersion  UpdateAddressIpVersionRequest

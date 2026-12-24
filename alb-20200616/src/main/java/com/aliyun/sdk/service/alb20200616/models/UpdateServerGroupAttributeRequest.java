@@ -26,6 +26,10 @@ public class UpdateServerGroupAttributeRequest extends Request {
     private ConnectionDrainConfig connectionDrainConfig;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ConnectionSettings")
+    private java.util.List<ConnectionSettings> connectionSettings;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("CrossZoneEnabled")
     private Boolean crossZoneEnabled;
 
@@ -82,6 +86,7 @@ public class UpdateServerGroupAttributeRequest extends Request {
         super(builder);
         this.clientToken = builder.clientToken;
         this.connectionDrainConfig = builder.connectionDrainConfig;
+        this.connectionSettings = builder.connectionSettings;
         this.crossZoneEnabled = builder.crossZoneEnabled;
         this.dryRun = builder.dryRun;
         this.healthCheckConfig = builder.healthCheckConfig;
@@ -122,6 +127,13 @@ public class UpdateServerGroupAttributeRequest extends Request {
      */
     public ConnectionDrainConfig getConnectionDrainConfig() {
         return this.connectionDrainConfig;
+    }
+
+    /**
+     * @return connectionSettings
+     */
+    public java.util.List<ConnectionSettings> getConnectionSettings() {
+        return this.connectionSettings;
     }
 
     /**
@@ -218,6 +230,7 @@ public class UpdateServerGroupAttributeRequest extends Request {
     public static final class Builder extends Request.Builder<UpdateServerGroupAttributeRequest, Builder> {
         private String clientToken; 
         private ConnectionDrainConfig connectionDrainConfig; 
+        private java.util.List<ConnectionSettings> connectionSettings; 
         private Boolean crossZoneEnabled; 
         private Boolean dryRun; 
         private HealthCheckConfig healthCheckConfig; 
@@ -240,6 +253,7 @@ public class UpdateServerGroupAttributeRequest extends Request {
             super(request);
             this.clientToken = request.clientToken;
             this.connectionDrainConfig = request.connectionDrainConfig;
+            this.connectionSettings = request.connectionSettings;
             this.crossZoneEnabled = request.crossZoneEnabled;
             this.dryRun = request.dryRun;
             this.healthCheckConfig = request.healthCheckConfig;
@@ -284,6 +298,15 @@ public class UpdateServerGroupAttributeRequest extends Request {
         public Builder connectionDrainConfig(ConnectionDrainConfig connectionDrainConfig) {
             this.putQueryParameter("ConnectionDrainConfig", connectionDrainConfig);
             this.connectionDrainConfig = connectionDrainConfig;
+            return this;
+        }
+
+        /**
+         * <p>The server group connection settings.</p>
+         */
+        public Builder connectionSettings(java.util.List<ConnectionSettings> connectionSettings) {
+            this.putQueryParameter("ConnectionSettings", connectionSettings);
+            this.connectionSettings = connectionSettings;
             return this;
         }
 
@@ -558,6 +581,96 @@ public class UpdateServerGroupAttributeRequest extends Request {
 
             public ConnectionDrainConfig build() {
                 return new ConnectionDrainConfig(this);
+            } 
+
+        } 
+
+    }
+    /**
+     * 
+     * {@link UpdateServerGroupAttributeRequest} extends {@link TeaModel}
+     *
+     * <p>UpdateServerGroupAttributeRequest</p>
+     */
+    public static class ConnectionSettings extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("Key")
+        private String key;
+
+        @com.aliyun.core.annotation.NameInMap("Value")
+        private String value;
+
+        private ConnectionSettings(Builder builder) {
+            this.key = builder.key;
+            this.value = builder.value;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static ConnectionSettings create() {
+            return builder().build();
+        }
+
+        /**
+         * @return key
+         */
+        public String getKey() {
+            return this.key;
+        }
+
+        /**
+         * @return value
+         */
+        public String getValue() {
+            return this.value;
+        }
+
+        public static final class Builder {
+            private String key; 
+            private String value; 
+
+            private Builder() {
+            } 
+
+            private Builder(ConnectionSettings model) {
+                this.key = model.key;
+                this.value = model.value;
+            } 
+
+            /**
+             * <p>The name of the supported setting. Maximum length: 256 characters. Valid values: </p>
+             * <ul>
+             * <li><strong>RequestTimeout</strong>: The request timeout period. This specifies the timeout period for Application Load Balancer (ALB) to read a response from the backend server. This timeout period applies only between two consecutive read operations, not the entire response transmission procedure. If the backend server does not respond within the timeout period, the load balancer stops waiting and returns an HTTP 504 error code to the client.</li>
+             * </ul>
+             * <blockquote>
+             * <p>You can apply for a quota increase to extend the request timeout period to a maximum of 3,600 seconds.</p>
+             * </blockquote>
+             * 
+             * <strong>example:</strong>
+             * <p>RequestTimeout</p>
+             */
+            public Builder key(String key) {
+                this.key = key;
+                return this;
+            }
+
+            /**
+             * <p>The value of the setting. Maximum length: 1,024 characters. Valid values: </p>
+             * <ul>
+             * <li><strong>RequestTimeout</strong>: 1 to 600. Unit: seconds. Default value: the request timeout period at the listener level.</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>600</p>
+             */
+            public Builder value(String value) {
+                this.value = value;
+                return this;
+            }
+
+            public ConnectionSettings build() {
+                return new ConnectionSettings(this);
             } 
 
         } 

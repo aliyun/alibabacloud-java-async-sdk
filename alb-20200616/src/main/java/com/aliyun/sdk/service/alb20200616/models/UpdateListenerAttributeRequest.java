@@ -34,6 +34,10 @@ public class UpdateListenerAttributeRequest extends Request {
     private String clientToken;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ConnectTimeout")
+    private Integer connectTimeout;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("DefaultActions")
     private java.util.List<DefaultActions> defaultActions;
 
@@ -84,6 +88,7 @@ public class UpdateListenerAttributeRequest extends Request {
         this.caEnabled = builder.caEnabled;
         this.certificates = builder.certificates;
         this.clientToken = builder.clientToken;
+        this.connectTimeout = builder.connectTimeout;
         this.defaultActions = builder.defaultActions;
         this.dryRun = builder.dryRun;
         this.gzipEnabled = builder.gzipEnabled;
@@ -136,6 +141,13 @@ public class UpdateListenerAttributeRequest extends Request {
      */
     public String getClientToken() {
         return this.clientToken;
+    }
+
+    /**
+     * @return connectTimeout
+     */
+    public Integer getConnectTimeout() {
+        return this.connectTimeout;
     }
 
     /**
@@ -220,6 +232,7 @@ public class UpdateListenerAttributeRequest extends Request {
         private Boolean caEnabled; 
         private java.util.List<Certificates> certificates; 
         private String clientToken; 
+        private Integer connectTimeout; 
         private java.util.List<DefaultActions> defaultActions; 
         private Boolean dryRun; 
         private Boolean gzipEnabled; 
@@ -242,6 +255,7 @@ public class UpdateListenerAttributeRequest extends Request {
             this.caEnabled = request.caEnabled;
             this.certificates = request.certificates;
             this.clientToken = request.clientToken;
+            this.connectTimeout = request.connectTimeout;
             this.defaultActions = request.defaultActions;
             this.dryRun = request.dryRun;
             this.gzipEnabled = request.gzipEnabled;
@@ -302,6 +316,15 @@ public class UpdateListenerAttributeRequest extends Request {
         public Builder clientToken(String clientToken) {
             this.putQueryParameter("ClientToken", clientToken);
             this.clientToken = clientToken;
+            return this;
+        }
+
+        /**
+         * ConnectTimeout.
+         */
+        public Builder connectTimeout(Integer connectTimeout) {
+            this.putQueryParameter("ConnectTimeout", connectTimeout);
+            this.connectTimeout = connectTimeout;
             return this;
         }
 
