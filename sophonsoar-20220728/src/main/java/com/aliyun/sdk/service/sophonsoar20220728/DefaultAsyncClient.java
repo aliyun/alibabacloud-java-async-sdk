@@ -175,6 +175,27 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
+     * <p>Before you call this operation, make sure that you fully understand the billing methods and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a> of the response orchestration feature (that is, the log ingestion traffic of Cloud Threat Detection and Response).</p>
+     * 
+     * @param request the request parameters of DescribeApiList  DescribeApiListRequest
+     * @return DescribeApiListResponse
+     */
+    @Override
+    public CompletableFuture<DescribeApiListResponse> describeApiList(DescribeApiListRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("DescribeApiList").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(DescribeApiListResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<DescribeApiListResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * <b>description</b> :
      * <p>Before you call this operation, you must activate the Cloud Threat Detection and Response (CTDR) service in Security Center. You can obtain the component name by calling the DescribeComponentList operation. When you call this operation, you must provide the PlaybookUuid of the playbook.</p>
      * 
      * @param request the request parameters of DescribeComponentAssetForm  DescribeComponentAssetFormRequest
@@ -577,7 +598,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Before using this operation, make sure that you fully understand the billing method &lt;props=&quot;china&quot;&gt;and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a> of the response orchestration product (threat analysis and response log ingestion traffic).</p>
+     * <p>Before you call this operation, make sure that you fully understand the billing methods of the response orchestration feature (specifically, the log ingestion traffic of Cloud Threat Detection and Response (CTDR))&lt;props=&quot;china&quot;&gt; and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a>.</p>
      * 
      * @param request the request parameters of DescribePlaybooks  DescribePlaybooksRequest
      * @return DescribePlaybooksResponse
@@ -655,7 +676,8 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Before calling this operation, make sure that you fully understand the billing methods of the response orchestration service (specifically, the log ingestion traffic of Cloud Threat Detection and Response)&lt;props=&quot;china&quot;&gt; and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a>.</p>
+     * <p>Queries the list of response tasks in Security Orchestration, Automation, and Response (SOAR). You can filter the results by entity, task status, response source, cloud service, and response scenario. The results are paginated.
+     * Before calling this operation, make sure that you fully understand the billing methods &lt;props=&quot;china&quot;&gt;and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a> of the SOAR feature (specifically, the log ingestion traffic of Cloud Threat Detection and Response).</p>
      * 
      * @param request the request parameters of DescribeProcessTasks  DescribeProcessTasksRequest
      * @return DescribeProcessTasksResponse

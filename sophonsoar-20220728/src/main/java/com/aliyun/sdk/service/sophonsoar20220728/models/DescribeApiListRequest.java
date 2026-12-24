@@ -1,0 +1,140 @@
+// This file is auto-generated, don't edit it. Thanks.
+package com.aliyun.sdk.service.sophonsoar20220728.models;
+
+import com.aliyun.sdk.gateway.pop.*;
+import darabonba.core.*;
+import darabonba.core.async.*;
+import darabonba.core.sync.*;
+import darabonba.core.client.*;
+import darabonba.core.RequestModel;
+import darabonba.core.TeaModel;
+import com.aliyun.sdk.gateway.pop.models.*;
+
+/**
+ * 
+ * {@link DescribeApiListRequest} extends {@link RequestModel}
+ *
+ * <p>DescribeApiListRequest</p>
+ */
+public class DescribeApiListRequest extends Request {
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("Lang")
+    private String lang;
+
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("RoleFor")
+    private String roleFor;
+
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("RoleType")
+    private String roleType;
+
+    private DescribeApiListRequest(Builder builder) {
+        super(builder);
+        this.lang = builder.lang;
+        this.roleFor = builder.roleFor;
+        this.roleType = builder.roleType;
+    }
+
+    public static Builder builder() {
+        return new Builder();
+    }
+
+    public static DescribeApiListRequest create() {
+        return builder().build();
+    }
+
+@Override
+    public Builder toBuilder() {
+        return new Builder(this);
+    }
+
+    /**
+     * @return lang
+     */
+    public String getLang() {
+        return this.lang;
+    }
+
+    /**
+     * @return roleFor
+     */
+    public String getRoleFor() {
+        return this.roleFor;
+    }
+
+    /**
+     * @return roleType
+     */
+    public String getRoleType() {
+        return this.roleType;
+    }
+
+    public static final class Builder extends Request.Builder<DescribeApiListRequest, Builder> {
+        private String lang; 
+        private String roleFor; 
+        private String roleType; 
+
+        private Builder() {
+            super();
+        } 
+
+        private Builder(DescribeApiListRequest request) {
+            super(request);
+            this.lang = request.lang;
+            this.roleFor = request.roleFor;
+            this.roleType = request.roleType;
+        } 
+
+        /**
+         * <p>The language of the response message. Valid values:</p>
+         * <ul>
+         * <li><strong>zh</strong> (default): Chinese.</li>
+         * <li><strong>en</strong>: English.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>zh</p>
+         */
+        public Builder lang(String lang) {
+            this.putQueryParameter("Lang", lang);
+            this.lang = lang;
+            return this;
+        }
+
+        /**
+         * <p>The ID of the user whose view the administrator switches to.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>113091674488****</p>
+         */
+        public Builder roleFor(String roleFor) {
+            this.putQueryParameter("RoleFor", roleFor);
+            this.roleFor = roleFor;
+            return this;
+        }
+
+        /**
+         * <p>The view type. Valid values:</p>
+         * <ul>
+         * <li>0 (default): the view of the current Alibaba Cloud account.</li>
+         * <li>1: the view of all accounts in the enterprise.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>0</p>
+         */
+        public Builder roleType(String roleType) {
+            this.putQueryParameter("RoleType", roleType);
+            this.roleType = roleType;
+            return this;
+        }
+
+        @Override
+        public DescribeApiListRequest build() {
+            return new DescribeApiListRequest(this);
+        } 
+
+    } 
+
+}
