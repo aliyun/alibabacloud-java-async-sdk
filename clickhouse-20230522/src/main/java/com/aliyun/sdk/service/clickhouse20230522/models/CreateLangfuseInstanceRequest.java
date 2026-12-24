@@ -31,6 +31,10 @@ public class CreateLangfuseInstanceRequest extends Request {
     private String clientToken;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("MultiZone")
+    private java.util.List<MultiZone> multiZone;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("RegionId")
     @com.aliyun.core.annotation.Validation(required = true)
     private String regionId;
@@ -40,6 +44,7 @@ public class CreateLangfuseInstanceRequest extends Request {
         this.clickHouseInstanceId = builder.clickHouseInstanceId;
         this.clickHouseInstanceType = builder.clickHouseInstanceType;
         this.clientToken = builder.clientToken;
+        this.multiZone = builder.multiZone;
         this.regionId = builder.regionId;
     }
 
@@ -78,6 +83,13 @@ public class CreateLangfuseInstanceRequest extends Request {
     }
 
     /**
+     * @return multiZone
+     */
+    public java.util.List<MultiZone> getMultiZone() {
+        return this.multiZone;
+    }
+
+    /**
      * @return regionId
      */
     public String getRegionId() {
@@ -88,6 +100,7 @@ public class CreateLangfuseInstanceRequest extends Request {
         private String clickHouseInstanceId; 
         private String clickHouseInstanceType; 
         private String clientToken; 
+        private java.util.List<MultiZone> multiZone; 
         private String regionId; 
 
         private Builder() {
@@ -99,11 +112,12 @@ public class CreateLangfuseInstanceRequest extends Request {
             this.clickHouseInstanceId = request.clickHouseInstanceId;
             this.clickHouseInstanceType = request.clickHouseInstanceType;
             this.clientToken = request.clientToken;
+            this.multiZone = request.multiZone;
             this.regionId = request.regionId;
         } 
 
         /**
-         * <p>The ID of the ApsaraDB for ClickHouse instance. Both Community Edition and Enterprise Edition are supported.</p>
+         * <p>The ID of the ApsaraDB for ClickHouse instance. Both ApsaraDB for ClickHouse Community Edition and Enterprise Edition are supported.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -116,7 +130,7 @@ public class CreateLangfuseInstanceRequest extends Request {
         }
 
         /**
-         * <p>The type of the ApsaraDB for ClickHouse instance. Both Community Edition and Enterprise Edition are supported.</p>
+         * <p>The type of the ApsaraDB for ClickHouse instance. Both ApsaraDB for ClickHouse Community Edition and Enterprise Edition are supported.</p>
          * 
          * <strong>example:</strong>
          * <p>enterprise</p>
@@ -140,6 +154,16 @@ public class CreateLangfuseInstanceRequest extends Request {
         }
 
         /**
+         * <p>可选。显式传入时使用完整列表，未传时继承源ClickHouse实例拓扑。支持1至3个不同可用区，每区恰好一个交换机。所有交换机必须属于源ClickHouse实例的VPC及指定可用区，允许与源实例跨可用区。</p>
+         */
+        public Builder multiZone(java.util.List<MultiZone> multiZone) {
+            String multiZoneShrink = shrink(multiZone, "MultiZone", "json");
+            this.putQueryParameter("MultiZone", multiZoneShrink);
+            this.multiZone = multiZone;
+            return this;
+        }
+
+        /**
          * <p>The region ID.</p>
          * <p>This parameter is required.</p>
          * 
@@ -159,4 +183,82 @@ public class CreateLangfuseInstanceRequest extends Request {
 
     } 
 
+    /**
+     * 
+     * {@link CreateLangfuseInstanceRequest} extends {@link TeaModel}
+     *
+     * <p>CreateLangfuseInstanceRequest</p>
+     */
+    public static class MultiZone extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("VSwitchIds")
+        private java.util.List<String> vSwitchIds;
+
+        @com.aliyun.core.annotation.NameInMap("ZoneId")
+        private String zoneId;
+
+        private MultiZone(Builder builder) {
+            this.vSwitchIds = builder.vSwitchIds;
+            this.zoneId = builder.zoneId;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static MultiZone create() {
+            return builder().build();
+        }
+
+        /**
+         * @return vSwitchIds
+         */
+        public java.util.List<String> getVSwitchIds() {
+            return this.vSwitchIds;
+        }
+
+        /**
+         * @return zoneId
+         */
+        public String getZoneId() {
+            return this.zoneId;
+        }
+
+        public static final class Builder {
+            private java.util.List<String> vSwitchIds; 
+            private String zoneId; 
+
+            private Builder() {
+            } 
+
+            private Builder(MultiZone model) {
+                this.vSwitchIds = model.vSwitchIds;
+                this.zoneId = model.zoneId;
+            } 
+
+            /**
+             * <p>该可用区的交换机ID列表，仅支持一个交换机；交换机必须属于源ClickHouse实例的VPC及指定可用区。</p>
+             * 
+             * <strong>example:</strong>
+             * <p>[&quot;vsw-bp17twg9b01cjz4nw2uyh&quot;]</p>
+             */
+            public Builder vSwitchIds(java.util.List<String> vSwitchIds) {
+                this.vSwitchIds = vSwitchIds;
+                return this;
+            }
+
+            /**
+             * ZoneId.
+             */
+            public Builder zoneId(String zoneId) {
+                this.zoneId = zoneId;
+                return this;
+            }
+
+            public MultiZone build() {
+                return new MultiZone(this);
+            } 
+
+        } 
+
+    }
 }

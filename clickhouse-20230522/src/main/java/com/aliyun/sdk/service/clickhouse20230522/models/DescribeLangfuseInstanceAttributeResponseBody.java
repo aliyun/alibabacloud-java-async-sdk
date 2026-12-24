@@ -586,7 +586,7 @@ public class DescribeLangfuseInstanceAttributeResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The name of the associated AI gateway instance, in the format of cgw- followed by 16 hexadecimal characters. This parameter is empty if no AI gateway is associated.</p>
+             * <p>The name of the associated AI gateway instance. The format is cgw- followed by 16 hexadecimal characters. If no AI gateway is associated, an empty value is returned.</p>
              * 
              * <strong>example:</strong>
              * <p>cgw-3f7a1c9e2b4d6058</p>
@@ -641,7 +641,7 @@ public class DescribeLangfuseInstanceAttributeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The creation time of the cluster in the yyyy-MM-ddTHH:mm:ssZ format.</p>
+             * <p>The creation time of the cluster. Format: yyyy-MM-ddTHH:mm:ssZ.</p>
              * 
              * <strong>example:</strong>
              * <p>2023-09-14T08:14:48Z</p>
@@ -665,10 +665,10 @@ public class DescribeLangfuseInstanceAttributeResponseBody extends TeaModel {
             /**
              * <p>The zone deployment status of the cluster. Valid values:</p>
              * <ul>
-             * <li>single_az: The server is deployed in the primary zone specified by ZoneId.</li>
-             * <li>multi_az: The server is deployed in multiple zones specified by MultiZones.
-             * The keeper is always deployed in multiple zones specified by MultiZones.</li>
+             * <li>single_az: The server is deployed to the primary zone specified by ZoneId.</li>
+             * <li>multi_az: The server is deployed to multiple zones specified by MultiZones.</li>
              * </ul>
+             * <p>The keeper is always deployed to multiple zones specified by MultiZones.</p>
              * 
              * <strong>example:</strong>
              * <p>single_az</p>
@@ -694,7 +694,7 @@ public class DescribeLangfuseInstanceAttributeResponseBody extends TeaModel {
              * <ul>
              * <li>true: Registration is disabled.</li>
              * <li>false: Registration is allowed.
-             * Default value: false.</li>
+             * If this parameter is not specified, false is returned.</li>
              * </ul>
              */
             public Builder disableSignup(Boolean disableSignup) {
@@ -703,11 +703,11 @@ public class DescribeLangfuseInstanceAttributeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Specifies whether username and password logon is disabled. Valid values:</p>
+             * <p>Specifies whether logon with a username and password is disabled. Valid values:</p>
              * <ul>
-             * <li>true: Disabled.</li>
-             * <li>false: Allowed.
-             * Default value: false. If username and password logon is disabled, users can only log on through SSO.</li>
+             * <li>true: Logon with a username and password is disabled.</li>
+             * <li>false: Logon with a username and password is allowed.
+             * If this parameter is not specified, false is returned. After logon with a username and password is disabled, users can only log on through SSO.</li>
              * </ul>
              */
             public Builder disableUsernamePassword(Boolean disableUsernamePassword) {
@@ -738,7 +738,10 @@ public class DescribeLangfuseInstanceAttributeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The expiration time of the cluster in the yyyy-MM-ddTHH:mm:ssZ format. This parameter is empty for pay-as-you-go clusters.</p>
+             * <p>The expiration time of the cluster. Format: yyyy-MM-ddTHH:mm:ssZ.</p>
+             * <blockquote>
+             * <p>For pay-as-you-go clusters, no expiration time is available and an empty value is returned.</p>
+             * </blockquote>
              * 
              * <strong>example:</strong>
              * <p>2024-04-17T08:14:48Z</p>
@@ -796,11 +799,11 @@ public class DescribeLangfuseInstanceAttributeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the logon access endpoint, which determines whether the SSO callback base URL uses a public endpoint or a VPC internal endpoint. Valid values:</p>
+             * <p>The type of the logon access endpoint, which determines whether the public endpoint or the VPC internal endpoint is used as the base URL for SSO callbacks. Valid values:</p>
              * <ul>
-             * <li>public: Public network.</li>
-             * <li>vpc: VPC internal network.
-             * Default value: public.</li>
+             * <li>public: The public endpoint.</li>
+             * <li>vpc: The VPC internal endpoint.
+             * If this parameter is not specified, public is returned.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -886,7 +889,7 @@ public class DescribeLangfuseInstanceAttributeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The scheduled switchover time for the upgrade last requested by calling UpgradeLangfuseMinorVersion, in the yyyy-MM-ddTHH:mm:ssZ format (UTC time). This parameter is empty if no upgrade is scheduled.</p>
+             * <p>The scheduled switchover time for the upgrade last requested by calling UpgradeLangfuseMinorVersion. Format: yyyy-MM-ddTHH:mm:ssZ (UTC). If no upgrade is scheduled, an empty value is returned.</p>
              * 
              * <strong>example:</strong>
              * <p>2026-05-10T05:00:00Z</p>
