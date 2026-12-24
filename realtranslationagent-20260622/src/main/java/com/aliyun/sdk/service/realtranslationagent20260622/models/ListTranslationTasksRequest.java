@@ -58,6 +58,10 @@ public class ListTranslationTasksRequest extends Request {
     @com.aliyun.core.annotation.NameInMap("TaskId")
     private String taskId;
 
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("UseNewCommercialFlow")
+    private Boolean useNewCommercialFlow;
+
     private ListTranslationTasksRequest(Builder builder) {
         super(builder);
         this.APIKey = builder.APIKey;
@@ -70,6 +74,7 @@ public class ListTranslationTasksRequest extends Request {
         this.status = builder.status;
         this.targetLanguage = builder.targetLanguage;
         this.taskId = builder.taskId;
+        this.useNewCommercialFlow = builder.useNewCommercialFlow;
     }
 
     public static Builder builder() {
@@ -155,6 +160,13 @@ public class ListTranslationTasksRequest extends Request {
         return this.taskId;
     }
 
+    /**
+     * @return useNewCommercialFlow
+     */
+    public Boolean getUseNewCommercialFlow() {
+        return this.useNewCommercialFlow;
+    }
+
     public static final class Builder extends Request.Builder<ListTranslationTasksRequest, Builder> {
         private String APIKey; 
         private String endTime; 
@@ -166,6 +178,7 @@ public class ListTranslationTasksRequest extends Request {
         private String status; 
         private String targetLanguage; 
         private String taskId; 
+        private Boolean useNewCommercialFlow; 
 
         private Builder() {
             super();
@@ -183,6 +196,7 @@ public class ListTranslationTasksRequest extends Request {
             this.status = request.status;
             this.targetLanguage = request.targetLanguage;
             this.taskId = request.taskId;
+            this.useNewCommercialFlow = request.useNewCommercialFlow;
         } 
 
         /**
@@ -318,6 +332,15 @@ public class ListTranslationTasksRequest extends Request {
         public Builder taskId(String taskId) {
             this.putQueryParameter("TaskId", taskId);
             this.taskId = taskId;
+            return this;
+        }
+
+        /**
+         * UseNewCommercialFlow.
+         */
+        public Builder useNewCommercialFlow(Boolean useNewCommercialFlow) {
+            this.putQueryParameter("UseNewCommercialFlow", useNewCommercialFlow);
+            this.useNewCommercialFlow = useNewCommercialFlow;
             return this;
         }
 

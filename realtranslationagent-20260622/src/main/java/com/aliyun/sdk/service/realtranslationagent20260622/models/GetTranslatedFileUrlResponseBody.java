@@ -179,10 +179,14 @@ public class GetTranslatedFileUrlResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("FileName")
         private String fileName;
 
+        @com.aliyun.core.annotation.NameInMap("TopUpRequired")
+        private Boolean topUpRequired;
+
         private Data(Builder builder) {
             this.downloadUrl = builder.downloadUrl;
             this.expireTime = builder.expireTime;
             this.fileName = builder.fileName;
+            this.topUpRequired = builder.topUpRequired;
         }
 
         public static Builder builder() {
@@ -214,10 +218,18 @@ public class GetTranslatedFileUrlResponseBody extends TeaModel {
             return this.fileName;
         }
 
+        /**
+         * @return topUpRequired
+         */
+        public Boolean getTopUpRequired() {
+            return this.topUpRequired;
+        }
+
         public static final class Builder {
             private String downloadUrl; 
             private Long expireTime; 
             private String fileName; 
+            private Boolean topUpRequired; 
 
             private Builder() {
             } 
@@ -226,6 +238,7 @@ public class GetTranslatedFileUrlResponseBody extends TeaModel {
                 this.downloadUrl = model.downloadUrl;
                 this.expireTime = model.expireTime;
                 this.fileName = model.fileName;
+                this.topUpRequired = model.topUpRequired;
             } 
 
             /**
@@ -258,6 +271,14 @@ public class GetTranslatedFileUrlResponseBody extends TeaModel {
              */
             public Builder fileName(String fileName) {
                 this.fileName = fileName;
+                return this;
+            }
+
+            /**
+             * TopUpRequired.
+             */
+            public Builder topUpRequired(Boolean topUpRequired) {
+                this.topUpRequired = topUpRequired;
                 return this;
             }
 

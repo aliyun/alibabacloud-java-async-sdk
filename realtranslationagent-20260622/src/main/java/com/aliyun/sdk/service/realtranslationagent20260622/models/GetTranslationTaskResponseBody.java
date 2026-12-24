@@ -435,6 +435,9 @@ public class GetTranslationTaskResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("CostTime")
         private Long costTime;
 
+        @com.aliyun.core.annotation.NameInMap("CreditsDeducted")
+        private Boolean creditsDeducted;
+
         @com.aliyun.core.annotation.NameInMap("ErrorMessage")
         private String errorMessage;
 
@@ -458,6 +461,9 @@ public class GetTranslationTaskResponseBody extends TeaModel {
 
         @com.aliyun.core.annotation.NameInMap("Fonts")
         private java.util.Map<String, java.util.List<String>> fonts;
+
+        @com.aliyun.core.annotation.NameInMap("FullPreviewAllowed")
+        private Boolean fullPreviewAllowed;
 
         @com.aliyun.core.annotation.NameInMap("OrgId")
         private String orgId;
@@ -494,6 +500,7 @@ public class GetTranslationTaskResponseBody extends TeaModel {
             this.config = builder.config;
             this.costCredits = builder.costCredits;
             this.costTime = builder.costTime;
+            this.creditsDeducted = builder.creditsDeducted;
             this.errorMessage = builder.errorMessage;
             this.estimatedCostCredits = builder.estimatedCostCredits;
             this.estimatedTime = builder.estimatedTime;
@@ -502,6 +509,7 @@ public class GetTranslationTaskResponseBody extends TeaModel {
             this.fileName = builder.fileName;
             this.finishedAt = builder.finishedAt;
             this.fonts = builder.fonts;
+            this.fullPreviewAllowed = builder.fullPreviewAllowed;
             this.orgId = builder.orgId;
             this.originalFileName = builder.originalFileName;
             this.pageCount = builder.pageCount;
@@ -571,6 +579,13 @@ public class GetTranslationTaskResponseBody extends TeaModel {
         }
 
         /**
+         * @return creditsDeducted
+         */
+        public Boolean getCreditsDeducted() {
+            return this.creditsDeducted;
+        }
+
+        /**
          * @return errorMessage
          */
         public String getErrorMessage() {
@@ -624,6 +639,13 @@ public class GetTranslationTaskResponseBody extends TeaModel {
          */
         public java.util.Map<String, java.util.List<String>> getFonts() {
             return this.fonts;
+        }
+
+        /**
+         * @return fullPreviewAllowed
+         */
+        public Boolean getFullPreviewAllowed() {
+            return this.fullPreviewAllowed;
         }
 
         /**
@@ -697,6 +719,7 @@ public class GetTranslationTaskResponseBody extends TeaModel {
             private Config config; 
             private Double costCredits; 
             private Long costTime; 
+            private Boolean creditsDeducted; 
             private String errorMessage; 
             private Double estimatedCostCredits; 
             private Long estimatedTime; 
@@ -705,6 +728,7 @@ public class GetTranslationTaskResponseBody extends TeaModel {
             private String fileName; 
             private String finishedAt; 
             private java.util.Map<String, java.util.List<String>> fonts; 
+            private Boolean fullPreviewAllowed; 
             private String orgId; 
             private String originalFileName; 
             private Long pageCount; 
@@ -726,6 +750,7 @@ public class GetTranslationTaskResponseBody extends TeaModel {
                 this.config = model.config;
                 this.costCredits = model.costCredits;
                 this.costTime = model.costTime;
+                this.creditsDeducted = model.creditsDeducted;
                 this.errorMessage = model.errorMessage;
                 this.estimatedCostCredits = model.estimatedCostCredits;
                 this.estimatedTime = model.estimatedTime;
@@ -734,6 +759,7 @@ public class GetTranslationTaskResponseBody extends TeaModel {
                 this.fileName = model.fileName;
                 this.finishedAt = model.finishedAt;
                 this.fonts = model.fonts;
+                this.fullPreviewAllowed = model.fullPreviewAllowed;
                 this.orgId = model.orgId;
                 this.originalFileName = model.originalFileName;
                 this.pageCount = model.pageCount;
@@ -816,6 +842,14 @@ public class GetTranslationTaskResponseBody extends TeaModel {
              */
             public Builder costTime(Long costTime) {
                 this.costTime = costTime;
+                return this;
+            }
+
+            /**
+             * CreditsDeducted.
+             */
+            public Builder creditsDeducted(Boolean creditsDeducted) {
+                this.creditsDeducted = creditsDeducted;
                 return this;
             }
 
@@ -927,6 +961,14 @@ public class GetTranslationTaskResponseBody extends TeaModel {
              */
             public Builder fonts(java.util.Map<String, java.util.List<String>> fonts) {
                 this.fonts = fonts;
+                return this;
+            }
+
+            /**
+             * FullPreviewAllowed.
+             */
+            public Builder fullPreviewAllowed(Boolean fullPreviewAllowed) {
+                this.fullPreviewAllowed = fullPreviewAllowed;
                 return this;
             }
 

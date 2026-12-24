@@ -38,6 +38,10 @@ public class SubmitTranslationTaskRequest extends Request {
     @com.aliyun.core.annotation.NameInMap("TaskId")
     private String taskId;
 
+    @com.aliyun.core.annotation.Body
+    @com.aliyun.core.annotation.NameInMap("UseNewCommercialFlow")
+    private Boolean useNewCommercialFlow;
+
     private SubmitTranslationTaskRequest(Builder builder) {
         super(builder);
         this.APIKey = builder.APIKey;
@@ -45,6 +49,7 @@ public class SubmitTranslationTaskRequest extends Request {
         this.config = builder.config;
         this.customTerms = builder.customTerms;
         this.taskId = builder.taskId;
+        this.useNewCommercialFlow = builder.useNewCommercialFlow;
     }
 
     public static Builder builder() {
@@ -95,12 +100,20 @@ public class SubmitTranslationTaskRequest extends Request {
         return this.taskId;
     }
 
+    /**
+     * @return useNewCommercialFlow
+     */
+    public Boolean getUseNewCommercialFlow() {
+        return this.useNewCommercialFlow;
+    }
+
     public static final class Builder extends Request.Builder<SubmitTranslationTaskRequest, Builder> {
         private String APIKey; 
         private String baseTaskId; 
         private Config config; 
         private java.util.List<CustomTerms> customTerms; 
         private String taskId; 
+        private Boolean useNewCommercialFlow; 
 
         private Builder() {
             super();
@@ -113,6 +126,7 @@ public class SubmitTranslationTaskRequest extends Request {
             this.config = request.config;
             this.customTerms = request.customTerms;
             this.taskId = request.taskId;
+            this.useNewCommercialFlow = request.useNewCommercialFlow;
         } 
 
         /**
@@ -190,6 +204,15 @@ public class SubmitTranslationTaskRequest extends Request {
         public Builder taskId(String taskId) {
             this.putBodyParameter("TaskId", taskId);
             this.taskId = taskId;
+            return this;
+        }
+
+        /**
+         * UseNewCommercialFlow.
+         */
+        public Builder useNewCommercialFlow(Boolean useNewCommercialFlow) {
+            this.putBodyParameter("UseNewCommercialFlow", useNewCommercialFlow);
+            this.useNewCommercialFlow = useNewCommercialFlow;
             return this;
         }
 

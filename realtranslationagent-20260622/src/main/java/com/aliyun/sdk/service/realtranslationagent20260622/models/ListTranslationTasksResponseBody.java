@@ -169,6 +169,177 @@ public class ListTranslationTasksResponseBody extends TeaModel {
      *
      * <p>ListTranslationTasksResponseBody</p>
      */
+    public static class Categories extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("Limit")
+        private Integer limit;
+
+        @com.aliyun.core.annotation.NameInMap("ProcessingTaskCount")
+        private Long processingTaskCount;
+
+        @com.aliyun.core.annotation.NameInMap("Type")
+        private String type;
+
+        private Categories(Builder builder) {
+            this.limit = builder.limit;
+            this.processingTaskCount = builder.processingTaskCount;
+            this.type = builder.type;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static Categories create() {
+            return builder().build();
+        }
+
+        /**
+         * @return limit
+         */
+        public Integer getLimit() {
+            return this.limit;
+        }
+
+        /**
+         * @return processingTaskCount
+         */
+        public Long getProcessingTaskCount() {
+            return this.processingTaskCount;
+        }
+
+        /**
+         * @return type
+         */
+        public String getType() {
+            return this.type;
+        }
+
+        public static final class Builder {
+            private Integer limit; 
+            private Long processingTaskCount; 
+            private String type; 
+
+            private Builder() {
+            } 
+
+            private Builder(Categories model) {
+                this.limit = model.limit;
+                this.processingTaskCount = model.processingTaskCount;
+                this.type = model.type;
+            } 
+
+            /**
+             * Limit.
+             */
+            public Builder limit(Integer limit) {
+                this.limit = limit;
+                return this;
+            }
+
+            /**
+             * ProcessingTaskCount.
+             */
+            public Builder processingTaskCount(Long processingTaskCount) {
+                this.processingTaskCount = processingTaskCount;
+                return this;
+            }
+
+            /**
+             * Type.
+             */
+            public Builder type(String type) {
+                this.type = type;
+                return this;
+            }
+
+            public Categories build() {
+                return new Categories(this);
+            } 
+
+        } 
+
+    }
+    /**
+     * 
+     * {@link ListTranslationTasksResponseBody} extends {@link TeaModel}
+     *
+     * <p>ListTranslationTasksResponseBody</p>
+     */
+    public static class Concurrency extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("Categories")
+        private java.util.List<Categories> categories;
+
+        @com.aliyun.core.annotation.NameInMap("SeatTier")
+        private String seatTier;
+
+        private Concurrency(Builder builder) {
+            this.categories = builder.categories;
+            this.seatTier = builder.seatTier;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static Concurrency create() {
+            return builder().build();
+        }
+
+        /**
+         * @return categories
+         */
+        public java.util.List<Categories> getCategories() {
+            return this.categories;
+        }
+
+        /**
+         * @return seatTier
+         */
+        public String getSeatTier() {
+            return this.seatTier;
+        }
+
+        public static final class Builder {
+            private java.util.List<Categories> categories; 
+            private String seatTier; 
+
+            private Builder() {
+            } 
+
+            private Builder(Concurrency model) {
+                this.categories = model.categories;
+                this.seatTier = model.seatTier;
+            } 
+
+            /**
+             * Categories.
+             */
+            public Builder categories(java.util.List<Categories> categories) {
+                this.categories = categories;
+                return this;
+            }
+
+            /**
+             * SeatTier.
+             */
+            public Builder seatTier(String seatTier) {
+                this.seatTier = seatTier;
+                return this;
+            }
+
+            public Concurrency build() {
+                return new Concurrency(this);
+            } 
+
+        } 
+
+    }
+    /**
+     * 
+     * {@link ListTranslationTasksResponseBody} extends {@link TeaModel}
+     *
+     * <p>ListTranslationTasksResponseBody</p>
+     */
     public static class List extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("CompleteTime")
         private String completeTime;
@@ -745,6 +916,9 @@ public class ListTranslationTasksResponseBody extends TeaModel {
      * <p>ListTranslationTasksResponseBody</p>
      */
     public static class Data extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("Concurrency")
+        private Concurrency concurrency;
+
         @com.aliyun.core.annotation.NameInMap("List")
         private java.util.List<List> list;
 
@@ -758,6 +932,7 @@ public class ListTranslationTasksResponseBody extends TeaModel {
         private Long total;
 
         private Data(Builder builder) {
+            this.concurrency = builder.concurrency;
             this.list = builder.list;
             this.maxResults = builder.maxResults;
             this.nextToken = builder.nextToken;
@@ -770,6 +945,13 @@ public class ListTranslationTasksResponseBody extends TeaModel {
 
         public static Data create() {
             return builder().build();
+        }
+
+        /**
+         * @return concurrency
+         */
+        public Concurrency getConcurrency() {
+            return this.concurrency;
         }
 
         /**
@@ -801,6 +983,7 @@ public class ListTranslationTasksResponseBody extends TeaModel {
         }
 
         public static final class Builder {
+            private Concurrency concurrency; 
             private java.util.List<List> list; 
             private Integer maxResults; 
             private String nextToken; 
@@ -810,11 +993,20 @@ public class ListTranslationTasksResponseBody extends TeaModel {
             } 
 
             private Builder(Data model) {
+                this.concurrency = model.concurrency;
                 this.list = model.list;
                 this.maxResults = model.maxResults;
                 this.nextToken = model.nextToken;
                 this.total = model.total;
             } 
+
+            /**
+             * Concurrency.
+             */
+            public Builder concurrency(Concurrency concurrency) {
+                this.concurrency = concurrency;
+                return this;
+            }
 
             /**
              * <p>The data list.</p>
