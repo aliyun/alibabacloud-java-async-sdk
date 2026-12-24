@@ -88,7 +88,7 @@ public class GetInstanceGroupInspectReportDetailRequest extends Request {
         } 
 
         /**
-         * <p>The ID of the agent that the user purchased.</p>
+         * <p>The ID of the purchased agent.</p>
          * 
          * <strong>example:</strong>
          * <p>ag-472T0DxtmjIxxxxx</p>
@@ -100,7 +100,7 @@ public class GetInstanceGroupInspectReportDetailRequest extends Request {
         }
 
         /**
-         * <p>The ID of the operations report.</p>
+         * <p>The O&amp;M report ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -113,7 +113,7 @@ public class GetInstanceGroupInspectReportDetailRequest extends Request {
         }
 
         /**
-         * <p>The type of the report.</p>
+         * <p>The report type.</p>
          * 
          * <strong>example:</strong>
          * <p>daily</p>

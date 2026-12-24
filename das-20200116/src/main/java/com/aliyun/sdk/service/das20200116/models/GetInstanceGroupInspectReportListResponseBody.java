@@ -183,14 +183,23 @@ public class GetInstanceGroupInspectReportListResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("EndDate")
         private String endDate;
 
+        @com.aliyun.core.annotation.NameInMap("Region")
+        private String region;
+
         @com.aliyun.core.annotation.NameInMap("ReportDate")
         private String reportDate;
 
         @com.aliyun.core.annotation.NameInMap("ReportId")
         private String reportId;
 
+        @com.aliyun.core.annotation.NameInMap("ReportLanguage")
+        private String reportLanguage;
+
         @com.aliyun.core.annotation.NameInMap("ReportType")
         private String reportType;
+
+        @com.aliyun.core.annotation.NameInMap("Sections")
+        private java.util.List<String> sections;
 
         @com.aliyun.core.annotation.NameInMap("StartDate")
         private String startDate;
@@ -201,9 +210,12 @@ public class GetInstanceGroupInspectReportListResponseBody extends TeaModel {
         private Data(Builder builder) {
             this.createTime = builder.createTime;
             this.endDate = builder.endDate;
+            this.region = builder.region;
             this.reportDate = builder.reportDate;
             this.reportId = builder.reportId;
+            this.reportLanguage = builder.reportLanguage;
             this.reportType = builder.reportType;
+            this.sections = builder.sections;
             this.startDate = builder.startDate;
             this.status = builder.status;
         }
@@ -231,6 +243,13 @@ public class GetInstanceGroupInspectReportListResponseBody extends TeaModel {
         }
 
         /**
+         * @return region
+         */
+        public String getRegion() {
+            return this.region;
+        }
+
+        /**
          * @return reportDate
          */
         public String getReportDate() {
@@ -245,10 +264,24 @@ public class GetInstanceGroupInspectReportListResponseBody extends TeaModel {
         }
 
         /**
+         * @return reportLanguage
+         */
+        public String getReportLanguage() {
+            return this.reportLanguage;
+        }
+
+        /**
          * @return reportType
          */
         public String getReportType() {
             return this.reportType;
+        }
+
+        /**
+         * @return sections
+         */
+        public java.util.List<String> getSections() {
+            return this.sections;
         }
 
         /**
@@ -268,9 +301,12 @@ public class GetInstanceGroupInspectReportListResponseBody extends TeaModel {
         public static final class Builder {
             private String createTime; 
             private String endDate; 
+            private String region; 
             private String reportDate; 
             private String reportId; 
+            private String reportLanguage; 
             private String reportType; 
+            private java.util.List<String> sections; 
             private String startDate; 
             private String status; 
 
@@ -280,9 +316,12 @@ public class GetInstanceGroupInspectReportListResponseBody extends TeaModel {
             private Builder(Data model) {
                 this.createTime = model.createTime;
                 this.endDate = model.endDate;
+                this.region = model.region;
                 this.reportDate = model.reportDate;
                 this.reportId = model.reportId;
+                this.reportLanguage = model.reportLanguage;
                 this.reportType = model.reportType;
+                this.sections = model.sections;
                 this.startDate = model.startDate;
                 this.status = model.status;
             } 
@@ -310,6 +349,17 @@ public class GetInstanceGroupInspectReportListResponseBody extends TeaModel {
             }
 
             /**
+             * <p>The aggregated region to which the report belongs. For security daily reports, this value is fixed to cn-shanghai. This parameter is returned only for security daily reports.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>cn-shanghai</p>
+             */
+            public Builder region(String region) {
+                this.region = region;
+                return this;
+            }
+
+            /**
              * <p>The diagnosis date. The format is YYYY-MM-DD.</p>
              * 
              * <strong>example:</strong>
@@ -332,13 +382,32 @@ public class GetInstanceGroupInspectReportListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The report type. Valid values: daily, weekly, and monthly. Historical data may return null, which is treated as a daily report.</p>
+             * <p>The language of the report, such as zh-CN or en-US. This parameter is returned only for security daily reports.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>zh-CN</p>
+             */
+            public Builder reportLanguage(String reportLanguage) {
+                this.reportLanguage = reportLanguage;
+                return this;
+            }
+
+            /**
+             * <p>The type of the report. Valid values: daily (daily report), weekly (weekly report), and monthly (monthly report). If null is returned for historical data, it is processed as a daily report.</p>
              * 
              * <strong>example:</strong>
              * <p>monthly</p>
              */
             public Builder reportType(String reportType) {
                 this.reportType = reportType;
+                return this;
+            }
+
+            /**
+             * <p>The sections enabled for the security daily report. This parameter is returned only for security daily reports.</p>
+             */
+            public Builder sections(java.util.List<String> sections) {
+                this.sections = sections;
                 return this;
             }
 
