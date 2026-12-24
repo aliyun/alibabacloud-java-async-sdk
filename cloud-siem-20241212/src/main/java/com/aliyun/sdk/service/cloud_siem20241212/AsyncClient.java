@@ -437,6 +437,15 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
+     * <p>To modify the configuration, read the current configuration values, confirm the fields to modify, and then call UpdateGlobalConfig.</p>
+     * 
+     * @param request the request parameters of GetGlobalConfig  GetGlobalConfigRequest
+     * @return GetGlobalConfigResponse
+     */
+    CompletableFuture<GetGlobalConfigResponse> getGlobalConfig(GetGlobalConfigRequest request);
+
+    /**
+     * <b>description</b> :
      * <p>The JsonConfig request parameter is a complex JSON configuration. We provide a supporting utility class to help with specific configuration examples. For more information, refer to <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</p>
      * 
      * @param request the request parameters of GetIncident  GetIncidentRequest
@@ -496,6 +505,15 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return GetNormalizationSchemaResponse
      */
     CompletableFuture<GetNormalizationSchemaResponse> getNormalizationSchema(GetNormalizationSchemaRequest request);
+
+    /**
+     * <b>description</b> :
+     * <p>For example, set RemoteConfigType to oss_regions to obtain the list of OSS regions, then set it to oss_buckets and specify the target region in RemoteConfigParameter to query the buckets in that region.</p>
+     * 
+     * @param request the request parameters of GetRemoteConfig  GetRemoteConfigRequest
+     * @return GetRemoteConfigResponse
+     */
+    CompletableFuture<GetRemoteConfigResponse> getRemoteConfig(GetRemoteConfigRequest request);
 
     /**
      * <b>description</b> :
@@ -618,6 +636,15 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return ListDetectionRulesResponse
      */
     CompletableFuture<ListDetectionRulesResponse> listDetectionRules(ListDetectionRulesRequest request);
+
+    /**
+     * <b>description</b> :
+     * <p>The investigation records are sorted in descending order of execution end time, and a maximum of the latest 100 records are returned. The current query does not use page numbers or pagination tokens for pagination.</p>
+     * 
+     * @param request the request parameters of ListIncidentInvestigations  ListIncidentInvestigationsRequest
+     * @return ListIncidentInvestigationsResponse
+     */
+    CompletableFuture<ListIncidentInvestigationsResponse> listIncidentInvestigations(ListIncidentInvestigationsRequest request);
 
     /**
      * <b>description</b> :
@@ -974,6 +1001,15 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
+     * <p>When updating the observability configuration, call GetGlobalConfig first to retrieve the original values and retain the fields that do not require modification. You cannot change the configured storage region by using this operation. After the update, query the configuration again to verify the changes.</p>
+     * 
+     * @param request the request parameters of UpdateGlobalConfig  UpdateGlobalConfigRequest
+     * @return UpdateGlobalConfigResponse
+     */
+    CompletableFuture<UpdateGlobalConfigResponse> updateGlobalConfig(UpdateGlobalConfigRequest request);
+
+    /**
+     * <b>description</b> :
      * <p>The JsonConfig request parameter contains complex JSON configurations. We provide a utility class to help with specific configuration examples. For more information, see <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</p>
      * 
      * @param request the request parameters of UpdateNormalizationRule  UpdateNormalizationRuleRequest
@@ -1007,6 +1043,15 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return UpdateResponseRuleResponse
      */
     CompletableFuture<UpdateResponseRuleResponse> updateResponseRule(UpdateResponseRuleRequest request);
+
+    /**
+     * <b>description</b> :
+     * <p>Pass the complete list of tags to be retained after the update. Failing to provide tags or passing an empty list may clear existing custom tags. When updating entity tags, you must also specify the associated incident through TargetRelation.</p>
+     * 
+     * @param request the request parameters of UpdateTags  UpdateTagsRequest
+     * @return UpdateTagsResponse
+     */
+    CompletableFuture<UpdateTagsResponse> updateTags(UpdateTagsRequest request);
 
     /**
      * <b>description</b> :
