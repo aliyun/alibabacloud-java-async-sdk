@@ -36,6 +36,10 @@ public class DeleteProductResponseBody extends TeaModel {
         return builder().build();
     }
 
+    public Builder toBuilder() {
+        return new Builder(this);
+    }
+
     /**
      * @return message
      */
@@ -54,8 +58,19 @@ public class DeleteProductResponseBody extends TeaModel {
         private String message; 
         private String requestId; 
 
+        private Builder() {
+        } 
+
+        private Builder(DeleteProductResponseBody model) {
+            this.message = model.message;
+            this.requestId = model.requestId;
+        } 
+
         /**
-         * Message.
+         * <p>The error code returned when the deletion fails.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>PRODUCT_NOT_ALONE</p>
          */
         public Builder message(String message) {
             this.message = message;
@@ -63,7 +78,10 @@ public class DeleteProductResponseBody extends TeaModel {
         }
 
         /**
-         * RequestId.
+         * <p>The ID of the request.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>126D4DDD-05A5-49B1-B18C-39C4A929BFB2</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;

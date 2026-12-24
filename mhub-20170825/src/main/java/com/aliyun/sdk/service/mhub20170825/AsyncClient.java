@@ -38,6 +38,10 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<DeleteAppResponse> deleteApp(DeleteAppRequest request);
 
     /**
+     * <b>description</b> :
+     * <h1>Before you begin</h1>
+     * <p>Delete all applications in the workspace to ensure that the workspace is empty.</p>
+     * 
      * @param request the request parameters of DeleteProduct  DeleteProductRequest
      * @return DeleteProductResponse
      */
@@ -74,6 +78,9 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<ModifyProductResponse> modifyProduct(ModifyProductRequest request);
 
     /**
+     * <b>description</b> :
+     * <p>Only Alibaba Cloud accounts can activate EMAS. RAM users cannot perform this operation.</p>
+     * 
      * @param request the request parameters of OpenEmasService  OpenEmasServiceRequest
      * @return OpenEmasServiceResponse
      */

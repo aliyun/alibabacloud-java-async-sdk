@@ -35,7 +35,7 @@ public class DeleteAppRequest extends Request {
         return builder().build();
     }
 
-    @Override
+@Override
     public Builder toBuilder() {
         return new Builder(this);
     }
@@ -60,6 +60,7 @@ public class DeleteAppRequest extends Request {
         } 
 
         /**
+         * <p>The AppKey of the application. This parameter uniquely identifies an application in API requests.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

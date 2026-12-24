@@ -36,6 +36,10 @@ public class CreateAppResponseBody extends TeaModel {
         return builder().build();
     }
 
+    public Builder toBuilder() {
+        return new Builder(this);
+    }
+
     /**
      * @return appInfo
      */
@@ -54,8 +58,16 @@ public class CreateAppResponseBody extends TeaModel {
         private AppInfo appInfo; 
         private String requestId; 
 
+        private Builder() {
+        } 
+
+        private Builder(CreateAppResponseBody model) {
+            this.appInfo = model.appInfo;
+            this.requestId = model.requestId;
+        } 
+
         /**
-         * AppInfo.
+         * <p>The basic information of the application.</p>
          */
         public Builder appInfo(AppInfo appInfo) {
             this.appInfo = appInfo;
@@ -63,7 +75,10 @@ public class CreateAppResponseBody extends TeaModel {
         }
 
         /**
-         * RequestId.
+         * <p>The unique identifier of the request.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>126D4DDD-05A5-49B1-B18C-39C4A929****</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -92,6 +107,9 @@ public class CreateAppResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("CreateTime")
         private String createTime;
 
+        @com.aliyun.core.annotation.NameInMap("DataRegion")
+        private String dataRegion;
+
         @com.aliyun.core.annotation.NameInMap("Description")
         private String description;
 
@@ -114,6 +132,7 @@ public class CreateAppResponseBody extends TeaModel {
             this.appKey = builder.appKey;
             this.bundleId = builder.bundleId;
             this.createTime = builder.createTime;
+            this.dataRegion = builder.dataRegion;
             this.description = builder.description;
             this.modifyTime = builder.modifyTime;
             this.name = builder.name;
@@ -149,6 +168,13 @@ public class CreateAppResponseBody extends TeaModel {
          */
         public String getCreateTime() {
             return this.createTime;
+        }
+
+        /**
+         * @return dataRegion
+         */
+        public String getDataRegion() {
+            return this.dataRegion;
         }
 
         /**
@@ -197,6 +223,7 @@ public class CreateAppResponseBody extends TeaModel {
             private String appKey; 
             private String bundleId; 
             private String createTime; 
+            private String dataRegion; 
             private String description; 
             private String modifyTime; 
             private String name; 
@@ -204,8 +231,27 @@ public class CreateAppResponseBody extends TeaModel {
             private Integer productId; 
             private Integer type; 
 
+            private Builder() {
+            } 
+
+            private Builder(AppInfo model) {
+                this.appKey = model.appKey;
+                this.bundleId = model.bundleId;
+                this.createTime = model.createTime;
+                this.dataRegion = model.dataRegion;
+                this.description = model.description;
+                this.modifyTime = model.modifyTime;
+                this.name = model.name;
+                this.packageName = model.packageName;
+                this.productId = model.productId;
+                this.type = model.type;
+            } 
+
             /**
-             * AppKey.
+             * <p>The AppKey of the application, which uniquely identifies the application in API requests.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>123456</p>
              */
             public Builder appKey(String appKey) {
                 this.appKey = appKey;
@@ -213,7 +259,10 @@ public class CreateAppResponseBody extends TeaModel {
             }
 
             /**
-             * BundleId.
+             * <p>The bundle ID of the iOS application.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>com.test.ios</p>
              */
             public Builder bundleId(String bundleId) {
                 this.bundleId = bundleId;
@@ -221,7 +270,10 @@ public class CreateAppResponseBody extends TeaModel {
             }
 
             /**
-             * CreateTime.
+             * <p>The UTC time when the application was created.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>2020-12-16T06:25:52Z</p>
              */
             public Builder createTime(String createTime) {
                 this.createTime = createTime;
@@ -229,7 +281,21 @@ public class CreateAppResponseBody extends TeaModel {
             }
 
             /**
-             * Description.
+             * <p>The data region of the application. A value of cn indicates China, and a value of sg indicates Singapore. The data region is fixed after the application is created.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>cn</p>
+             */
+            public Builder dataRegion(String dataRegion) {
+                this.dataRegion = dataRegion;
+                return this;
+            }
+
+            /**
+             * <p>The description of the application.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Application description</p>
              */
             public Builder description(String description) {
                 this.description = description;
@@ -237,7 +303,10 @@ public class CreateAppResponseBody extends TeaModel {
             }
 
             /**
-             * ModifyTime.
+             * <p>The UTC time when the application was last modified.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>2020-12-16T06:25:52Z</p>
              */
             public Builder modifyTime(String modifyTime) {
                 this.modifyTime = modifyTime;
@@ -245,7 +314,10 @@ public class CreateAppResponseBody extends TeaModel {
             }
 
             /**
-             * Name.
+             * <p>The name of the application.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>My application</p>
              */
             public Builder name(String name) {
                 this.name = name;
@@ -253,7 +325,10 @@ public class CreateAppResponseBody extends TeaModel {
             }
 
             /**
-             * PackageName.
+             * <p>The package name of the Android application.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>com.test.android</p>
              */
             public Builder packageName(String packageName) {
                 this.packageName = packageName;
@@ -261,7 +336,10 @@ public class CreateAppResponseBody extends TeaModel {
             }
 
             /**
-             * ProductId.
+             * <p>The ID of the workspace to which the application belongs.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>123456</p>
              */
             public Builder productId(Integer productId) {
                 this.productId = productId;
@@ -269,7 +347,14 @@ public class CreateAppResponseBody extends TeaModel {
             }
 
             /**
-             * Type.
+             * <p>The type of the application. Valid values:
+             *     - 1: iOS
+             *     - 2: Android
+             *     - 8: Mobi web
+             *     - 9: Mobi mobile</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1</p>
              */
             public Builder type(Integer type) {
                 this.type = type;

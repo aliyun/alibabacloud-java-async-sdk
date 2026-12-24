@@ -60,7 +60,7 @@ public class ModifyAppRequest extends Request {
         return builder().build();
     }
 
-    @Override
+@Override
     public Builder toBuilder() {
         return new Builder(this);
     }
@@ -130,6 +130,7 @@ public class ModifyAppRequest extends Request {
         } 
 
         /**
+         * <p>The AppKey of the application, which uniquely identifies the application in API requests.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -142,7 +143,10 @@ public class ModifyAppRequest extends Request {
         }
 
         /**
-         * BundleId.
+         * <p>The bundle ID of the iOS application.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>com.test.ios</p>
          */
         public Builder bundleId(String bundleId) {
             this.putQueryParameter("BundleId", bundleId);
@@ -151,7 +155,10 @@ public class ModifyAppRequest extends Request {
         }
 
         /**
-         * EncodedIcon.
+         * <p>The Base64-encoded string of the image.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Base64-encoded string of the image</p>
          */
         public Builder encodedIcon(String encodedIcon) {
             this.putQueryParameter("EncodedIcon", encodedIcon);
@@ -160,7 +167,35 @@ public class ModifyAppRequest extends Request {
         }
 
         /**
-         * IndustryId.
+         * <p>The ID of the industry. Valid values:  </p>
+         * <pre><code> * 0: social
+         *  * 1: photography and videography
+         *  * 2: productivity
+         *  * 3: lifestyle
+         *  * 4: food and drink
+         *  * 5: utilities
+         *  * 6: entertainment
+         *  * 7: games
+         *  * 8: kids
+         *  * 9: education
+         *  * 10: newspapers and magazines
+         *  * 11: health and fitness
+         *  * 12: travel
+         *  * 13: music
+         *  * 14: sports
+         *  * 15: business
+         *  * 16: news
+         *  * 17: finance
+         *  * 18: reference
+         *  * 19: navigation
+         *  * 20: medical
+         *  * 21: books
+         *  * 22: weather
+         *  * 23: smart IoT
+         * </code></pre>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
          */
         public Builder industryId(Integer industryId) {
             this.putQueryParameter("IndustryId", industryId);
@@ -169,7 +204,10 @@ public class ModifyAppRequest extends Request {
         }
 
         /**
-         * Name.
+         * <p>The name of the application.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>My application</p>
          */
         public Builder name(String name) {
             this.putQueryParameter("Name", name);
@@ -178,7 +216,10 @@ public class ModifyAppRequest extends Request {
         }
 
         /**
-         * PackageName.
+         * <p>The package name of the Android application.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>com.test.android</p>
          */
         public Builder packageName(String packageName) {
             this.putQueryParameter("PackageName", packageName);

@@ -69,7 +69,7 @@ public class DescribeDashboardRequest extends Request {
         return builder().build();
     }
 
-    @Override
+@Override
     public Builder toBuilder() {
         return new Builder(this);
     }
@@ -157,7 +157,10 @@ public class DescribeDashboardRequest extends Request {
         } 
 
         /**
-         * AppKey.
+         * <p>The AppKey of the application, which uniquely identifies the application.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>29201799</p>
          */
         public Builder appKey(String appKey) {
             this.putQueryParameter("AppKey", appKey);
@@ -166,7 +169,16 @@ public class DescribeDashboardRequest extends Request {
         }
 
         /**
-         * AppType.
+         * <p>The application type. Valid values:</p>
+         * <ul>
+         * <li>1: iOS.</li>
+         * <li>2: Android.</li>
+         * <li>8: Mobi web client.</li>
+         * <li>9: Mobi mobile client.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
          */
         public Builder appType(Integer appType) {
             this.putQueryParameter("AppType", appType);
@@ -175,7 +187,10 @@ public class DescribeDashboardRequest extends Request {
         }
 
         /**
-         * AppVersion.
+         * <p>The application version. Default value: the latest version.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>4.8</p>
          */
         public Builder appVersion(String appVersion) {
             this.putQueryParameter("AppVersion", appVersion);
@@ -184,7 +199,10 @@ public class DescribeDashboardRequest extends Request {
         }
 
         /**
-         * EndTime.
+         * <p>The end time of the query. The value is a UNIX timestamp accurate to milliseconds.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1681985390256</p>
          */
         public Builder endTime(Long endTime) {
             this.putQueryParameter("EndTime", endTime);
@@ -193,7 +211,10 @@ public class DescribeDashboardRequest extends Request {
         }
 
         /**
-         * Keyword.
+         * <p>An unused field.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>deprecated</p>
          */
         public Builder keyword(String keyword) {
             this.putQueryParameter("Keyword", keyword);
@@ -202,7 +223,10 @@ public class DescribeDashboardRequest extends Request {
         }
 
         /**
-         * ProxyAction.
+         * <p>The sub-query action. This parameter takes effect only when ServiceName is set to apm. Valid sub-queries: query application versions, query performance monitoring overview, and query crash overview.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>queryAppVersions</p>
          */
         public Builder proxyAction(String proxyAction) {
             this.putQueryParameter("ProxyAction", proxyAction);
@@ -211,7 +235,10 @@ public class DescribeDashboardRequest extends Request {
         }
 
         /**
-         * ServiceName.
+         * <p>The product name.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>mqc</p>
          */
         public Builder serviceName(String serviceName) {
             this.putQueryParameter("ServiceName", serviceName);
@@ -220,7 +247,10 @@ public class DescribeDashboardRequest extends Request {
         }
 
         /**
-         * StartTime.
+         * <p>The start time of the query. The value is a UNIX timestamp accurate to milliseconds.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1681369984564</p>
          */
         public Builder startTime(Long startTime) {
             this.putQueryParameter("StartTime", startTime);

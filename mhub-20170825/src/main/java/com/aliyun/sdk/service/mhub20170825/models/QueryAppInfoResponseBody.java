@@ -36,6 +36,10 @@ public class QueryAppInfoResponseBody extends TeaModel {
         return builder().build();
     }
 
+    public Builder toBuilder() {
+        return new Builder(this);
+    }
+
     /**
      * @return appInfo
      */
@@ -54,8 +58,16 @@ public class QueryAppInfoResponseBody extends TeaModel {
         private AppInfo appInfo; 
         private String requestId; 
 
+        private Builder() {
+        } 
+
+        private Builder(QueryAppInfoResponseBody model) {
+            this.appInfo = model.appInfo;
+            this.requestId = model.requestId;
+        } 
+
         /**
-         * AppInfo.
+         * <p>The basic information about the application.</p>
          */
         public Builder appInfo(AppInfo appInfo) {
             this.appInfo = appInfo;
@@ -63,7 +75,10 @@ public class QueryAppInfoResponseBody extends TeaModel {
         }
 
         /**
-         * RequestId.
+         * <p>The ID of the request.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>126D4DDD-05A5-49B1-B18C-39C4A929BFB2</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -107,6 +122,9 @@ public class QueryAppInfoResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("CreateTime")
         private String createTime;
 
+        @com.aliyun.core.annotation.NameInMap("DataRegion")
+        private String dataRegion;
+
         @com.aliyun.core.annotation.NameInMap("EncodedIcon")
         private String encodedIcon;
 
@@ -137,6 +155,7 @@ public class QueryAppInfoResponseBody extends TeaModel {
             this.certProductAvail = builder.certProductAvail;
             this.certProductExpiration = builder.certProductExpiration;
             this.createTime = builder.createTime;
+            this.dataRegion = builder.dataRegion;
             this.encodedIcon = builder.encodedIcon;
             this.industryId = builder.industryId;
             this.packageName = builder.packageName;
@@ -211,6 +230,13 @@ public class QueryAppInfoResponseBody extends TeaModel {
         }
 
         /**
+         * @return dataRegion
+         */
+        public String getDataRegion() {
+            return this.dataRegion;
+        }
+
+        /**
          * @return encodedIcon
          */
         public String getEncodedIcon() {
@@ -268,6 +294,7 @@ public class QueryAppInfoResponseBody extends TeaModel {
             private Boolean certProductAvail; 
             private String certProductExpiration; 
             private String createTime; 
+            private String dataRegion; 
             private String encodedIcon; 
             private Integer industryId; 
             private String packageName; 
@@ -276,8 +303,33 @@ public class QueryAppInfoResponseBody extends TeaModel {
             private Integer status; 
             private Integer type; 
 
+            private Builder() {
+            } 
+
+            private Builder(AppInfo model) {
+                this.appKey = model.appKey;
+                this.appName = model.appName;
+                this.bundleId = model.bundleId;
+                this.certDevelopAvail = model.certDevelopAvail;
+                this.certDevelopExpiration = model.certDevelopExpiration;
+                this.certProductAvail = model.certProductAvail;
+                this.certProductExpiration = model.certProductExpiration;
+                this.createTime = model.createTime;
+                this.dataRegion = model.dataRegion;
+                this.encodedIcon = model.encodedIcon;
+                this.industryId = model.industryId;
+                this.packageName = model.packageName;
+                this.productId = model.productId;
+                this.readonly = model.readonly;
+                this.status = model.status;
+                this.type = model.type;
+            } 
+
             /**
-             * AppKey.
+             * <p>The AppKey that uniquely identifies the application.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>123456</p>
              */
             public Builder appKey(String appKey) {
                 this.appKey = appKey;
@@ -285,7 +337,10 @@ public class QueryAppInfoResponseBody extends TeaModel {
             }
 
             /**
-             * AppName.
+             * <p>The name of the application.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>My application</p>
              */
             public Builder appName(String appName) {
                 this.appName = appName;
@@ -293,7 +348,10 @@ public class QueryAppInfoResponseBody extends TeaModel {
             }
 
             /**
-             * BundleId.
+             * <p>The bundle ID of the iOS application.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>com.test.ios</p>
              */
             public Builder bundleId(String bundleId) {
                 this.bundleId = bundleId;
@@ -301,7 +359,10 @@ public class QueryAppInfoResponseBody extends TeaModel {
             }
 
             /**
-             * CertDevelopAvail.
+             * <p>Indicates whether the developer push certificate in the push configuration is available.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>false</p>
              */
             public Builder certDevelopAvail(Boolean certDevelopAvail) {
                 this.certDevelopAvail = certDevelopAvail;
@@ -309,7 +370,10 @@ public class QueryAppInfoResponseBody extends TeaModel {
             }
 
             /**
-             * CertDevelopExpiration.
+             * <p>The expiration time of the push developer certificate, in UTC format.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>2020-12-16T06:25:52Z</p>
              */
             public Builder certDevelopExpiration(String certDevelopExpiration) {
                 this.certDevelopExpiration = certDevelopExpiration;
@@ -317,7 +381,10 @@ public class QueryAppInfoResponseBody extends TeaModel {
             }
 
             /**
-             * CertProductAvail.
+             * <p>Indicates whether the production push certificate in the push configuration is available.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>false</p>
              */
             public Builder certProductAvail(Boolean certProductAvail) {
                 this.certProductAvail = certProductAvail;
@@ -325,7 +392,10 @@ public class QueryAppInfoResponseBody extends TeaModel {
             }
 
             /**
-             * CertProductExpiration.
+             * <p>The expiration time of the push production certificate, in UTC format.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>2020-12-16T06:25:52Z</p>
              */
             public Builder certProductExpiration(String certProductExpiration) {
                 this.certProductExpiration = certProductExpiration;
@@ -333,7 +403,10 @@ public class QueryAppInfoResponseBody extends TeaModel {
             }
 
             /**
-             * CreateTime.
+             * <p>The time when the application was created, in UTC format.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>2020-12-16T06:25:52Z</p>
              */
             public Builder createTime(String createTime) {
                 this.createTime = createTime;
@@ -341,7 +414,18 @@ public class QueryAppInfoResponseBody extends TeaModel {
             }
 
             /**
-             * EncodedIcon.
+             * DataRegion.
+             */
+            public Builder dataRegion(String dataRegion) {
+                this.dataRegion = dataRegion;
+                return this;
+            }
+
+            /**
+             * <p>The Base64-encoded string of the icon image.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Base64-encoded string of the icon image</p>
              */
             public Builder encodedIcon(String encodedIcon) {
                 this.encodedIcon = encodedIcon;
@@ -349,7 +433,36 @@ public class QueryAppInfoResponseBody extends TeaModel {
             }
 
             /**
-             * IndustryId.
+             * <p>The industry ID. Valid values:</p>
+             * <ul>
+             * <li>0: Social.</li>
+             * <li>1: Photo and Video.</li>
+             * <li>2: Productivity.</li>
+             * <li>3: Lifestyle.</li>
+             * <li>4: Food and Drink.</li>
+             * <li>5: Utilities.</li>
+             * <li>6: Entertainment.</li>
+             * <li>7: Games.</li>
+             * <li>8: Kids.</li>
+             * <li>9: Education.</li>
+             * <li>10: Newspapers and Magazines.</li>
+             * <li>11: Health and Fitness.</li>
+             * <li>12: Travel.</li>
+             * <li>13: Music.</li>
+             * <li>14: Sports.</li>
+             * <li>15: Business.</li>
+             * <li>16: News.</li>
+             * <li>17: Finance.</li>
+             * <li>18: Reference.</li>
+             * <li>19: Navigation.</li>
+             * <li>20: Medical.</li>
+             * <li>21: Books.</li>
+             * <li>22: Weather.</li>
+             * <li>23: Smart IoT.</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>1</p>
              */
             public Builder industryId(Integer industryId) {
                 this.industryId = industryId;
@@ -357,7 +470,10 @@ public class QueryAppInfoResponseBody extends TeaModel {
             }
 
             /**
-             * PackageName.
+             * <p>The package name of the Android application.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>com.test.android</p>
              */
             public Builder packageName(String packageName) {
                 this.packageName = packageName;
@@ -365,7 +481,10 @@ public class QueryAppInfoResponseBody extends TeaModel {
             }
 
             /**
-             * ProductId.
+             * <p>The ID of the workspace to which the application belongs.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1234</p>
              */
             public Builder productId(Long productId) {
                 this.productId = productId;
@@ -373,7 +492,13 @@ public class QueryAppInfoResponseBody extends TeaModel {
             }
 
             /**
-             * Readonly.
+             * <p>Indicates whether the application is in a read-only state.</p>
+             * <blockquote>
+             * <p>This field is used in specific scenarios and can be ignored if not needed.</p>
+             * </blockquote>
+             * 
+             * <strong>example:</strong>
+             * <p>false</p>
              */
             public Builder readonly(Boolean readonly) {
                 this.readonly = readonly;
@@ -381,7 +506,15 @@ public class QueryAppInfoResponseBody extends TeaModel {
             }
 
             /**
-             * Status.
+             * <p>The status of the application. Valid values:</p>
+             * <ul>
+             * <li>0: Normal.</li>
+             * <li>-1: Soft deleted.</li>
+             * <li>-2: Permanently deleted.</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>0</p>
              */
             public Builder status(Integer status) {
                 this.status = status;
@@ -389,7 +522,16 @@ public class QueryAppInfoResponseBody extends TeaModel {
             }
 
             /**
-             * Type.
+             * <p>The type of the application. Valid values:</p>
+             * <ul>
+             * <li>1: iOS.</li>
+             * <li>2: Android.</li>
+             * <li>8: Mobi web.</li>
+             * <li>9: Mobi mobile.</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>1</p>
              */
             public Builder type(Integer type) {
                 this.type = type;

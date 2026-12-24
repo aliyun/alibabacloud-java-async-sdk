@@ -36,6 +36,10 @@ public class OpenEmasServiceResponseBody extends TeaModel {
         return builder().build();
     }
 
+    public Builder toBuilder() {
+        return new Builder(this);
+    }
+
     /**
      * @return orderId
      */
@@ -54,8 +58,19 @@ public class OpenEmasServiceResponseBody extends TeaModel {
         private String orderId; 
         private String requestId; 
 
+        private Builder() {
+        } 
+
+        private Builder(OpenEmasServiceResponseBody model) {
+            this.orderId = model.orderId;
+            this.requestId = model.requestId;
+        } 
+
         /**
-         * OrderId.
+         * <p>The order ID for the service activation.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>20671870151****</p>
          */
         public Builder orderId(String orderId) {
             this.orderId = orderId;
@@ -63,7 +78,10 @@ public class OpenEmasServiceResponseBody extends TeaModel {
         }
 
         /**
-         * RequestId.
+         * <p>The ID of the activation request.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>126D4DDD-05A5-49B1-B18C-39C4A929BFB2</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;

@@ -35,7 +35,7 @@ public class QueryAppSecurityInfoRequest extends Request {
         return builder().build();
     }
 
-    @Override
+@Override
     public Builder toBuilder() {
         return new Builder(this);
     }
@@ -60,6 +60,7 @@ public class QueryAppSecurityInfoRequest extends Request {
         } 
 
         /**
+         * <p>The AppKey of the specified application, which uniquely identifies the application.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

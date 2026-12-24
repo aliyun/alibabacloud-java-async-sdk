@@ -44,6 +44,10 @@ public class ListProductsResponseBody extends TeaModel {
         return builder().build();
     }
 
+    public Builder toBuilder() {
+        return new Builder(this);
+    }
+
     /**
      * @return productInfos
      */
@@ -78,6 +82,16 @@ public class ListProductsResponseBody extends TeaModel {
         private Integer total; 
         private String ubsmsStatus; 
 
+        private Builder() {
+        } 
+
+        private Builder(ListProductsResponseBody model) {
+            this.productInfos = model.productInfos;
+            this.requestId = model.requestId;
+            this.total = model.total;
+            this.ubsmsStatus = model.ubsmsStatus;
+        } 
+
         /**
          * ProductInfos.
          */
@@ -87,7 +101,10 @@ public class ListProductsResponseBody extends TeaModel {
         }
 
         /**
-         * RequestId.
+         * <p>The ID of the request.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>126D4DDD-05A5-49B1-B18C-39C4A929BFB2</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -95,7 +112,10 @@ public class ListProductsResponseBody extends TeaModel {
         }
 
         /**
-         * Total.
+         * <p>The total number of query results.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>10</p>
          */
         public Builder total(Integer total) {
             this.total = total;
@@ -103,7 +123,16 @@ public class ListProductsResponseBody extends TeaModel {
         }
 
         /**
-         * UbsmsStatus.
+         * <p>The current account status. Valid values:</p>
+         * <ul>
+         * <li>enabled: The account is activated.</li>
+         * <li>disabled: The account is disabled.</li>
+         * <li>inDebt: The account is suspended due to overdue payments for 24 hours or less.</li>
+         * <li>inDebt24h: The account is suspended due to overdue payments for more than 24 hours.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>enabled</p>
          */
         public Builder ubsmsStatus(String ubsmsStatus) {
             this.ubsmsStatus = ubsmsStatus;
@@ -232,6 +261,20 @@ public class ListProductsResponseBody extends TeaModel {
             private Integer productId; 
             private Boolean readonly; 
 
+            private Builder() {
+            } 
+
+            private Builder(ProductInfo model) {
+                this.createTime = model.createTime;
+                this.description = model.description;
+                this.encodedIcon = model.encodedIcon;
+                this.industryId = model.industryId;
+                this.name = model.name;
+                this.platforms = model.platforms;
+                this.productId = model.productId;
+                this.readonly = model.readonly;
+            } 
+
             /**
              * CreateTime.
              */
@@ -334,6 +377,13 @@ public class ListProductsResponseBody extends TeaModel {
 
         public static final class Builder {
             private java.util.List<ProductInfo> productInfo; 
+
+            private Builder() {
+            } 
+
+            private Builder(ProductInfos model) {
+                this.productInfo = model.productInfo;
+            } 
 
             /**
              * ProductInfo.

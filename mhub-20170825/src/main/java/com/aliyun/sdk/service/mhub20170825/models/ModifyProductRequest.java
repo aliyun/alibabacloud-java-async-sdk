@@ -46,7 +46,7 @@ public class ModifyProductRequest extends Request {
         return builder().build();
     }
 
-    @Override
+@Override
     public Builder toBuilder() {
         return new Builder(this);
     }
@@ -89,7 +89,10 @@ public class ModifyProductRequest extends Request {
         } 
 
         /**
-         * Description.
+         * <p>The brief description of the project.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>test</p>
          */
         public Builder description(String description) {
             this.putQueryParameter("Description", description);
@@ -98,7 +101,11 @@ public class ModifyProductRequest extends Request {
         }
 
         /**
+         * <p>The project name. The name must be 1 to 30 characters in length and can contain Chinese characters, uppercase and lowercase letters, digits, and underscores (_).</p>
          * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>My Workspace</p>
          */
         public Builder name(String name) {
             this.putQueryParameter("Name", name);
@@ -107,6 +114,7 @@ public class ModifyProductRequest extends Request {
         }
 
         /**
+         * <p>The project ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

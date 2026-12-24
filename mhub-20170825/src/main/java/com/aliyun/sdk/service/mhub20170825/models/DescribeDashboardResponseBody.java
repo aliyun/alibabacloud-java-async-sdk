@@ -36,6 +36,10 @@ public class DescribeDashboardResponseBody extends TeaModel {
         return builder().build();
     }
 
+    public Builder toBuilder() {
+        return new Builder(this);
+    }
+
     /**
      * @return model
      */
@@ -54,8 +58,29 @@ public class DescribeDashboardResponseBody extends TeaModel {
         private String model; 
         private String requestId; 
 
+        private Builder() {
+        } 
+
+        private Builder(DescribeDashboardResponseBody model) {
+            this.model = model.model;
+            this.requestId = model.requestId;
+        } 
+
         /**
-         * Model.
+         * <p>The returned results.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{
+         *     &quot;success&quot;:true,
+         *     &quot;model&quot;:{
+         *         &quot;perfMonthCount&quot;:0,
+         *         &quot;compatibilityMonthCount&quot;:0,
+         *         &quot;perfLastMonthCount&quot;:0,
+         *         &quot;compatibilityLastMonthCount&quot;:0,
+         *         &quot;automationMonthCount&quot;:0,
+         *         &quot;automationLastMonthCount&quot;:0
+         *     }
+         * }</p>
          */
         public Builder model(String model) {
             this.model = model;
@@ -63,7 +88,10 @@ public class DescribeDashboardResponseBody extends TeaModel {
         }
 
         /**
-         * RequestId.
+         * <p>The unique identifier of the request.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>4CC30A8F-787C-55CA-87A6-7D1BED56067E</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;

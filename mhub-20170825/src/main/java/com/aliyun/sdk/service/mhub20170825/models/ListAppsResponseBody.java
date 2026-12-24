@@ -44,6 +44,10 @@ public class ListAppsResponseBody extends TeaModel {
         return builder().build();
     }
 
+    public Builder toBuilder() {
+        return new Builder(this);
+    }
+
     /**
      * @return appInfos
      */
@@ -78,6 +82,16 @@ public class ListAppsResponseBody extends TeaModel {
         private Integer total; 
         private String ubsmsStatus; 
 
+        private Builder() {
+        } 
+
+        private Builder(ListAppsResponseBody model) {
+            this.appInfos = model.appInfos;
+            this.requestId = model.requestId;
+            this.total = model.total;
+            this.ubsmsStatus = model.ubsmsStatus;
+        } 
+
         /**
          * AppInfos.
          */
@@ -87,7 +101,10 @@ public class ListAppsResponseBody extends TeaModel {
         }
 
         /**
-         * RequestId.
+         * <p>The unique identifier of the request.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>126D4DDD-05A5-49B1-B18C-39C4A929BFB2</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -95,7 +112,10 @@ public class ListAppsResponseBody extends TeaModel {
         }
 
         /**
-         * Total.
+         * <p>The total number of applications.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>10</p>
          */
         public Builder total(Integer total) {
             this.total = total;
@@ -103,7 +123,16 @@ public class ListAppsResponseBody extends TeaModel {
         }
 
         /**
-         * UbsmsStatus.
+         * <p>The current account status. Valid values:</p>
+         * <ul>
+         * <li>enabled: Activated.</li>
+         * <li>disabled: Disabled.</li>
+         * <li>inDebt: Suspended for 24 hours or less.</li>
+         * <li>inDebt24h: Suspended for more than 24 hours.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>enabled</p>
          */
         public Builder ubsmsStatus(String ubsmsStatus) {
             this.ubsmsStatus = ubsmsStatus;
@@ -126,8 +155,14 @@ public class ListAppsResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("AppKey")
         private String appKey;
 
+        @com.aliyun.core.annotation.NameInMap("AppName")
+        private String appName;
+
         @com.aliyun.core.annotation.NameInMap("BundleId")
         private String bundleId;
+
+        @com.aliyun.core.annotation.NameInMap("DataRegion")
+        private String dataRegion;
 
         @com.aliyun.core.annotation.NameInMap("EncodedIcon")
         private String encodedIcon;
@@ -149,7 +184,9 @@ public class ListAppsResponseBody extends TeaModel {
 
         private AppInfo(Builder builder) {
             this.appKey = builder.appKey;
+            this.appName = builder.appName;
             this.bundleId = builder.bundleId;
+            this.dataRegion = builder.dataRegion;
             this.encodedIcon = builder.encodedIcon;
             this.industryId = builder.industryId;
             this.name = builder.name;
@@ -174,10 +211,24 @@ public class ListAppsResponseBody extends TeaModel {
         }
 
         /**
+         * @return appName
+         */
+        public String getAppName() {
+            return this.appName;
+        }
+
+        /**
          * @return bundleId
          */
         public String getBundleId() {
             return this.bundleId;
+        }
+
+        /**
+         * @return dataRegion
+         */
+        public String getDataRegion() {
+            return this.dataRegion;
         }
 
         /**
@@ -224,13 +275,31 @@ public class ListAppsResponseBody extends TeaModel {
 
         public static final class Builder {
             private String appKey; 
+            private String appName; 
             private String bundleId; 
+            private String dataRegion; 
             private String encodedIcon; 
             private Integer industryId; 
             private String name; 
             private String packageName; 
             private Boolean readonly; 
             private Integer type; 
+
+            private Builder() {
+            } 
+
+            private Builder(AppInfo model) {
+                this.appKey = model.appKey;
+                this.appName = model.appName;
+                this.bundleId = model.bundleId;
+                this.dataRegion = model.dataRegion;
+                this.encodedIcon = model.encodedIcon;
+                this.industryId = model.industryId;
+                this.name = model.name;
+                this.packageName = model.packageName;
+                this.readonly = model.readonly;
+                this.type = model.type;
+            } 
 
             /**
              * AppKey.
@@ -241,10 +310,26 @@ public class ListAppsResponseBody extends TeaModel {
             }
 
             /**
+             * AppName.
+             */
+            public Builder appName(String appName) {
+                this.appName = appName;
+                return this;
+            }
+
+            /**
              * BundleId.
              */
             public Builder bundleId(String bundleId) {
                 this.bundleId = bundleId;
+                return this;
+            }
+
+            /**
+             * DataRegion.
+             */
+            public Builder dataRegion(String dataRegion) {
+                this.dataRegion = dataRegion;
                 return this;
             }
 
@@ -334,6 +419,13 @@ public class ListAppsResponseBody extends TeaModel {
 
         public static final class Builder {
             private java.util.List<AppInfo> appInfo; 
+
+            private Builder() {
+            } 
+
+            private Builder(AppInfos model) {
+                this.appInfo = model.appInfo;
+            } 
 
             /**
              * AppInfo.

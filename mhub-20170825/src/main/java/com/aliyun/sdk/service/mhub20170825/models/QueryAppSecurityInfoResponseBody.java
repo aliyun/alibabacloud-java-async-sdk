@@ -36,6 +36,10 @@ public class QueryAppSecurityInfoResponseBody extends TeaModel {
         return builder().build();
     }
 
+    public Builder toBuilder() {
+        return new Builder(this);
+    }
+
     /**
      * @return appSecurityInfo
      */
@@ -54,8 +58,16 @@ public class QueryAppSecurityInfoResponseBody extends TeaModel {
         private AppSecurityInfo appSecurityInfo; 
         private String requestId; 
 
+        private Builder() {
+        } 
+
+        private Builder(QueryAppSecurityInfoResponseBody model) {
+            this.appSecurityInfo = model.appSecurityInfo;
+            this.requestId = model.requestId;
+        } 
+
         /**
-         * AppSecurityInfo.
+         * <p>The security information of the application.</p>
          */
         public Builder appSecurityInfo(AppSecurityInfo appSecurityInfo) {
             this.appSecurityInfo = appSecurityInfo;
@@ -63,7 +75,10 @@ public class QueryAppSecurityInfoResponseBody extends TeaModel {
         }
 
         /**
-         * RequestId.
+         * <p>The ID of the request.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>126D4DDD-05A5-49B1-B18C-39C4A929BFB2</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -108,8 +123,18 @@ public class QueryAppSecurityInfoResponseBody extends TeaModel {
         public static final class Builder {
             private String tlogRsaSecret; 
 
+            private Builder() {
+            } 
+
+            private Builder(ExtConfig model) {
+                this.tlogRsaSecret = model.tlogRsaSecret;
+            } 
+
             /**
-             * TlogRsaSecret.
+             * <p>The RSA public key used by the remote log service for log encryption.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQCoWtUqVpUj0ked9Gs+nM9cem2TKoW4hARfuUX3L2vH3mMaMLPkWpEhJeKBoxBaE6p5JFICOPfFuVNDrpdyEmzYj62+gI54MLi2efh2iz/Y+MhrhpjD40Yyk8rChwDwVv4HL8S04W4v1kh+dKHmHc8Pns2+aPdsdB4TPjSGjhiwhQIDAQAB</p>
              */
             public Builder tlogRsaSecret(String tlogRsaSecret) {
                 this.tlogRsaSecret = tlogRsaSecret;
@@ -179,8 +204,20 @@ public class QueryAppSecurityInfoResponseBody extends TeaModel {
             private String appSecret; 
             private ExtConfig extConfig; 
 
+            private Builder() {
+            } 
+
+            private Builder(AppSecurityInfo model) {
+                this.appKey = model.appKey;
+                this.appSecret = model.appSecret;
+                this.extConfig = model.extConfig;
+            } 
+
             /**
-             * AppKey.
+             * <p>The AppKey of the application, which uniquely identifies the application.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>123456</p>
              */
             public Builder appKey(String appKey) {
                 this.appKey = appKey;
@@ -188,7 +225,10 @@ public class QueryAppSecurityInfoResponseBody extends TeaModel {
             }
 
             /**
-             * AppSecret.
+             * <p>The AppSecret of the application, which is used for signature authentication in API requests.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>abc123abc123</p>
              */
             public Builder appSecret(String appSecret) {
                 this.appSecret = appSecret;
@@ -196,7 +236,7 @@ public class QueryAppSecurityInfoResponseBody extends TeaModel {
             }
 
             /**
-             * ExtConfig.
+             * <p>The extended security configuration information of the application.</p>
              */
             public Builder extConfig(ExtConfig extConfig) {
                 this.extConfig = extConfig;

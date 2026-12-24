@@ -36,6 +36,10 @@ public class CreateProductResponseBody extends TeaModel {
         return builder().build();
     }
 
+    public Builder toBuilder() {
+        return new Builder(this);
+    }
+
     /**
      * @return productId
      */
@@ -54,8 +58,19 @@ public class CreateProductResponseBody extends TeaModel {
         private Long productId; 
         private String requestId; 
 
+        private Builder() {
+        } 
+
+        private Builder(CreateProductResponseBody model) {
+            this.productId = model.productId;
+            this.requestId = model.requestId;
+        } 
+
         /**
-         * ProductId.
+         * <p>The ID of the project, which uniquely identifies the project.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>123456</p>
          */
         public Builder productId(Long productId) {
             this.productId = productId;
@@ -63,7 +78,10 @@ public class CreateProductResponseBody extends TeaModel {
         }
 
         /**
-         * RequestId.
+         * <p>The ID of the request.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>126D4DDD-05A5-49B1-B18C-39C4A929BFB2</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;

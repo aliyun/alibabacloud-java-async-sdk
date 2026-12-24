@@ -22,6 +22,14 @@ public class CreateAppRequest extends Request {
     private String bundleId;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ComplianceConfirmed")
+    private Boolean complianceConfirmed;
+
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("DataRegion")
+    private String dataRegion;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("EncodedIcon")
     private String encodedIcon;
 
@@ -50,6 +58,8 @@ public class CreateAppRequest extends Request {
     private CreateAppRequest(Builder builder) {
         super(builder);
         this.bundleId = builder.bundleId;
+        this.complianceConfirmed = builder.complianceConfirmed;
+        this.dataRegion = builder.dataRegion;
         this.encodedIcon = builder.encodedIcon;
         this.industryId = builder.industryId;
         this.name = builder.name;
@@ -66,7 +76,7 @@ public class CreateAppRequest extends Request {
         return builder().build();
     }
 
-    @Override
+@Override
     public Builder toBuilder() {
         return new Builder(this);
     }
@@ -76,6 +86,20 @@ public class CreateAppRequest extends Request {
      */
     public String getBundleId() {
         return this.bundleId;
+    }
+
+    /**
+     * @return complianceConfirmed
+     */
+    public Boolean getComplianceConfirmed() {
+        return this.complianceConfirmed;
+    }
+
+    /**
+     * @return dataRegion
+     */
+    public String getDataRegion() {
+        return this.dataRegion;
     }
 
     /**
@@ -122,6 +146,8 @@ public class CreateAppRequest extends Request {
 
     public static final class Builder extends Request.Builder<CreateAppRequest, Builder> {
         private String bundleId; 
+        private Boolean complianceConfirmed; 
+        private String dataRegion; 
         private String encodedIcon; 
         private String industryId; 
         private String name; 
@@ -136,6 +162,8 @@ public class CreateAppRequest extends Request {
         private Builder(CreateAppRequest request) {
             super(request);
             this.bundleId = request.bundleId;
+            this.complianceConfirmed = request.complianceConfirmed;
+            this.dataRegion = request.dataRegion;
             this.encodedIcon = request.encodedIcon;
             this.industryId = request.industryId;
             this.name = request.name;
@@ -145,7 +173,10 @@ public class CreateAppRequest extends Request {
         } 
 
         /**
-         * BundleId.
+         * <p>The bundle ID of the iOS application. This parameter is required when you create an iOS application.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>com.test.ios</p>
          */
         public Builder bundleId(String bundleId) {
             this.putQueryParameter("BundleId", bundleId);
@@ -154,7 +185,31 @@ public class CreateAppRequest extends Request {
         }
 
         /**
-         * EncodedIcon.
+         * <p>Specifies whether the cross-border compliance prompt is confirmed. You must set this parameter to true when you create an application in a non-cn region.</p>
+         */
+        public Builder complianceConfirmed(Boolean complianceConfirmed) {
+            this.putQueryParameter("ComplianceConfirmed", complianceConfirmed);
+            this.complianceConfirmed = complianceConfirmed;
+            return this;
+        }
+
+        /**
+         * <p>The data region of the application, such as cn (China) or sg (Singapore). If this parameter is omitted or left empty, a null value is passed to the base service, which processes the request based on the site.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>cn</p>
+         */
+        public Builder dataRegion(String dataRegion) {
+            this.putQueryParameter("DataRegion", dataRegion);
+            this.dataRegion = dataRegion;
+            return this;
+        }
+
+        /**
+         * <p>The Base64-encoded string of the image.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Base64-encoded image string</p>
          */
         public Builder encodedIcon(String encodedIcon) {
             this.putQueryParameter("EncodedIcon", encodedIcon);
@@ -163,7 +218,34 @@ public class CreateAppRequest extends Request {
         }
 
         /**
-         * IndustryId.
+         * <p>The ID of the industry to which the application belongs. Valid values:
+         *     - 0: Social networking
+         *     - 1: Photo and video
+         *     - 2: Productivity
+         *     - 3: Lifestyle
+         *     - 4: Food and drink
+         *     - 5: Utilities
+         *     - 6: Entertainment
+         *     - 7: Games
+         *     - 8: Kids
+         *     - 9: Education
+         *     - 10: News and magazines
+         *     - 11: Health and fitness
+         *     - 12: Travel
+         *     - 13: Music
+         *     - 14: Sports
+         *     - 15: Business
+         *     - 16: News
+         *     - 17: Finance
+         *     - 18: Reference
+         *     - 19: Navigation
+         *     - 20: Medical
+         *     - 21: Books
+         *     - 22: Weather
+         *     - 23: Smart IoT</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
          */
         public Builder industryId(String industryId) {
             this.putQueryParameter("IndustryId", industryId);
@@ -172,7 +254,11 @@ public class CreateAppRequest extends Request {
         }
 
         /**
+         * <p>The name of the application. The name can be up to 26 characters in length and cannot contain special characters other than underscores (_).</p>
          * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>My application</p>
          */
         public Builder name(String name) {
             this.putQueryParameter("Name", name);
@@ -181,7 +267,10 @@ public class CreateAppRequest extends Request {
         }
 
         /**
-         * PackageName.
+         * <p>The package name of the Android application. This parameter is required when you create an Android application.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>com.test.android</p>
          */
         public Builder packageName(String packageName) {
             this.putQueryParameter("PackageName", packageName);
@@ -190,6 +279,7 @@ public class CreateAppRequest extends Request {
         }
 
         /**
+         * <p>The ID of the workspace to which the application belongs.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -202,7 +292,14 @@ public class CreateAppRequest extends Request {
         }
 
         /**
-         * Type.
+         * <p>The type of the application. Valid values:
+         *     - 1: iOS
+         *     - 2: Android
+         *     - 8: Mobi web
+         *     - 9: Mobi mobile</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
          */
         public Builder type(Integer type) {
             this.putQueryParameter("Type", type);

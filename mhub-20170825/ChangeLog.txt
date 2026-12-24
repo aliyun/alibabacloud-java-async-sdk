@@ -1,3 +1,6 @@
+2026-12-24 Version: 1.0.2
+- Generated java-async 2017-08-25 for Mhub.
+
 2025-03-23 Version: 1.0.0
 - Generated java-async 2017-08-25 for Mhub.
 
