@@ -18,6 +18,10 @@ import com.aliyun.sdk.gateway.pop.models.*;
  */
 public class SetLoginConfigRequest extends Request {
     @com.aliyun.core.annotation.Body
+    @com.aliyun.core.annotation.NameInMap("HideOrgIdPage")
+    private Boolean hideOrgIdPage;
+
+    @com.aliyun.core.annotation.Body
     @com.aliyun.core.annotation.NameInMap("MainBizType")
     private String mainBizType;
 
@@ -31,6 +35,7 @@ public class SetLoginConfigRequest extends Request {
 
     private SetLoginConfigRequest(Builder builder) {
         super(builder);
+        this.hideOrgIdPage = builder.hideOrgIdPage;
         this.mainBizType = builder.mainBizType;
         this.officeSiteId = builder.officeSiteId;
         this.terminalGroupId = builder.terminalGroupId;
@@ -47,6 +52,13 @@ public class SetLoginConfigRequest extends Request {
 @Override
     public Builder toBuilder() {
         return new Builder(this);
+    }
+
+    /**
+     * @return hideOrgIdPage
+     */
+    public Boolean getHideOrgIdPage() {
+        return this.hideOrgIdPage;
     }
 
     /**
@@ -71,6 +83,7 @@ public class SetLoginConfigRequest extends Request {
     }
 
     public static final class Builder extends Request.Builder<SetLoginConfigRequest, Builder> {
+        private Boolean hideOrgIdPage; 
         private String mainBizType; 
         private String officeSiteId; 
         private String terminalGroupId; 
@@ -81,10 +94,23 @@ public class SetLoginConfigRequest extends Request {
 
         private Builder(SetLoginConfigRequest request) {
             super(request);
+            this.hideOrgIdPage = request.hideOrgIdPage;
             this.mainBizType = request.mainBizType;
             this.officeSiteId = request.officeSiteId;
             this.terminalGroupId = request.terminalGroupId;
         } 
+
+        /**
+         * <p>控制纳管软终端在登录流程中是否隐藏组织 ID 页面。取值：true（隐藏）、false（不隐藏，默认）。不传时保留分组原有配置。</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
+         */
+        public Builder hideOrgIdPage(Boolean hideOrgIdPage) {
+            this.putBodyParameter("HideOrgIdPage", hideOrgIdPage);
+            this.hideOrgIdPage = hideOrgIdPage;
+            return this;
+        }
 
         /**
          * <p>The main business type.</p>

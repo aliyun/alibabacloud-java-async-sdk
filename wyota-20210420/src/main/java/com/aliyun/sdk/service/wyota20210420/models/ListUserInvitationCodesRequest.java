@@ -185,7 +185,7 @@ public class ListUserInvitationCodesRequest extends Request {
         } 
 
         /**
-         * <p>按企业 AD 域名筛选（仅 AD 账号适用）；不传则不过滤。</p>
+         * <p>Filters by enterprise AD domain name (applicable only to AD accounts). If this parameter is not specified, no filtering is performed.</p>
          * 
          * <strong>example:</strong>
          * <p>corp.example.com</p>
@@ -245,7 +245,7 @@ public class ListUserInvitationCodesRequest extends Request {
         }
 
         /**
-         * <p>Specifies the keyword for exact match against the invitation code or the user logon name EndUserId. Leading and trailing whitespaces are removed.</p>
+         * <p>Specifies the keyword for exact matching of the invitation code or the user logon name EndUserId. Leading and trailing whitespaces are removed.</p>
          * 
          * <strong>example:</strong>
          * <p>user-001</p>
@@ -257,7 +257,7 @@ public class ListUserInvitationCodesRequest extends Request {
         }
 
         /**
-         * <p>The usage status used to filter the results. ACTIVE indicates that the binding is not completed, and USED indicates that the binding is completed. To determine whether the code has expired, read the Expired field.</p>
+         * <p>Filters by usage status. ACTIVE indicates that the binding is not completed, and USED indicates that the binding is completed. To determine whether the code has expired, read Expired.</p>
          * 
          * <strong>example:</strong>
          * <p>USED</p>
@@ -269,7 +269,7 @@ public class ListUserInvitationCodesRequest extends Request {
         }
 
         /**
-         * <p>Filters the results by the ID of the terminal group to which the invitation code belongs.</p>
+         * <p>Filters by the ID of the terminal group to which the invitation code belongs.</p>
          * 
          * <strong>example:</strong>
          * <p>tg-example</p>
@@ -293,7 +293,7 @@ public class ListUserInvitationCodesRequest extends Request {
         }
 
         /**
-         * <p>按账号类型筛选，取值 SIMPLE（便捷账号）或 AD（企业 AD 域账号）；不传则不过滤。</p>
+         * <p>Filters by account type. Valid values: SIMPLE (convenience account) and AD (enterprise AD domain account). If this parameter is not specified, no filtering is performed.</p>
          * 
          * <strong>example:</strong>
          * <p>AD</p>
