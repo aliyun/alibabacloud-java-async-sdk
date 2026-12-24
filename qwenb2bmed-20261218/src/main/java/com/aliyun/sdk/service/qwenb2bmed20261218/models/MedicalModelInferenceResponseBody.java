@@ -106,7 +106,7 @@ public class MedicalModelInferenceResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The optional list of audio frames in the response. It can be empty or omitted when no audio is present.</p>
+         * <p>The optional list of audio frames in the response. This list can be empty or omitted when no audio is present.</p>
          */
         public Builder audioFrames(java.util.List<AudioFrames> audioFrames) {
             this.audioFrames = audioFrames;
@@ -114,7 +114,7 @@ public class MedicalModelInferenceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The information used to associate response frames with the original business request and session.</p>
+         * <p>The information used to associate the response frame with the original business request and session.</p>
          */
         public Builder communication(Communication communication) {
             this.communication = communication;
@@ -122,7 +122,7 @@ public class MedicalModelInferenceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The business data returned in this response, including messages and optional extension information.</p>
+         * <p>The business data returned in this response, including messages and optional extended information.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -138,7 +138,7 @@ public class MedicalModelInferenceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The optional business request correlation ID. For the POP request ID, see x-acs-request-id.</p>
+         * <p>The optional business request correlation ID. For the POP request ID, refer to x-acs-request-id.</p>
          * 
          * <strong>example:</strong>
          * <p>med-model-text-001</p>
@@ -281,7 +281,7 @@ public class MedicalModelInferenceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether it is the last audio frame.</p>
+             * <p>Indicates whether this is the last audio frame.</p>
              */
             public Builder last(Boolean last) {
                 this.last = last;
@@ -311,7 +311,7 @@ public class MedicalModelInferenceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The audio or error frame type.</p>
+             * <p>The type of the audio or error frame.</p>
              * 
              * <strong>example:</strong>
              * <p>audio</p>
@@ -394,7 +394,7 @@ public class MedicalModelInferenceResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The same as the business request ID when present.</p>
+             * <p>The business request ID, which is the same as the original request ID when present.</p>
              * 
              * <strong>example:</strong>
              * <p>med-model-text-001</p>
@@ -405,7 +405,7 @@ public class MedicalModelInferenceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The business response frame identifier.</p>
+             * <p>The business response frame ID.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -525,7 +525,7 @@ public class MedicalModelInferenceResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The original content block index.</p>
+             * <p>The index of the original content block.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -536,7 +536,7 @@ public class MedicalModelInferenceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The resource file name.</p>
+             * <p>The name of the resource file.</p>
              * 
              * <strong>example:</strong>
              * <p>report.png</p>
@@ -547,7 +547,7 @@ public class MedicalModelInferenceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The resource ID after transfer.</p>
+             * <p>The ID of the transferred resource.</p>
              * 
              * <strong>example:</strong>
              * <p>ws_123</p>
@@ -569,7 +569,7 @@ public class MedicalModelInferenceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The resource URL after transfer.</p>
+             * <p>The URL of the transferred resource.</p>
              * 
              * <strong>example:</strong>
              * <p><a href="https://example.com/report.png">https://example.com/report.png</a></p>
@@ -626,7 +626,7 @@ public class MedicalModelInferenceResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The transfer results of the input resources for the current round.</p>
+             * <p>The transfer results of the input resources for this round.</p>
              */
             public Builder inputResources(java.util.List<InputResources> inputResources) {
                 this.inputResources = inputResources;
@@ -706,7 +706,7 @@ public class MedicalModelInferenceResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The optional additional item content.</p>
+             * <p>The content of the optional additional item.</p>
              * 
              * <strong>example:</strong>
              * <p>{&quot;list&quot;:[{&quot;image_url&quot;:&quot;<a href="https://example.com/image.jpg%22,%22image_width%22:%22800%22,%22image_height%22:%22600%22%7D%5D%7D">https://example.com/image.jpg&quot;,&quot;image_width&quot;:&quot;800&quot;,&quot;image_height&quot;:&quot;600&quot;}]}</a></p>
@@ -717,7 +717,7 @@ public class MedicalModelInferenceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The optional additional item correlation identifier.</p>
+             * <p>The correlation ID of the optional additional item.</p>
              * 
              * <strong>example:</strong>
              * <p>image_waterfall_1</p>
@@ -728,7 +728,7 @@ public class MedicalModelInferenceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The optional additional item type.</p>
+             * <p>The type of the optional additional item.</p>
              * 
              * <strong>example:</strong>
              * <p>image_waterfall</p>
@@ -859,7 +859,7 @@ public class MedicalModelInferenceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The optional additional list in compatible responses.</p>
+             * <p>The optional additional list in the compatibility response.</p>
              */
             public Builder multiLoad(java.util.List<MultiLoad> multiLoad) {
                 this.multiLoad = multiLoad;
@@ -867,7 +867,7 @@ public class MedicalModelInferenceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The optional message correlation identifier.</p>
+             * <p>The optional message correlation ID.</p>
              * 
              * <strong>example:</strong>
              * <p>bar_thinking_1</p>
@@ -985,7 +985,7 @@ public class MedicalModelInferenceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The extension metadata associated with this message.</p>
+             * <p>The extended metadata associated with this message.</p>
              */
             public Builder metaData(MetaData metaData) {
                 this.metaData = metaData;
@@ -1098,7 +1098,7 @@ public class MedicalModelInferenceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The business extension information, which may include inputResources.</p>
+             * <p>The business extended information, which may include inputResources.</p>
              */
             public Builder extraInfo(ExtraInfo extraInfo) {
                 this.extraInfo = extraInfo;
@@ -1186,7 +1186,7 @@ public class MedicalModelInferenceResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The business error code for the client to identify the failure type.</p>
+             * <p>The business error code used by the client to identify the failure type.</p>
              * 
              * <strong>example:</strong>
              * <p>INVALID_REQUEST_ERROR</p>
@@ -1208,7 +1208,7 @@ public class MedicalModelInferenceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The business request correlation ID of the failed call, used for troubleshooting.</p>
+             * <p>The business request correlation ID of the failed call, used to troubleshoot the issue.</p>
              * 
              * <strong>example:</strong>
              * <p>med-model-text-001</p>
