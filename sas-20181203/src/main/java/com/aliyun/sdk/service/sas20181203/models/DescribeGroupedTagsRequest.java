@@ -21,9 +21,14 @@ public class DescribeGroupedTagsRequest extends Request {
     @com.aliyun.core.annotation.NameInMap("MachineTypes")
     private String machineTypes;
 
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
     private DescribeGroupedTagsRequest(Builder builder) {
         super(builder);
         this.machineTypes = builder.machineTypes;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
     }
 
     public static Builder builder() {
@@ -46,8 +51,16 @@ public class DescribeGroupedTagsRequest extends Request {
         return this.machineTypes;
     }
 
+    /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
     public static final class Builder extends Request.Builder<DescribeGroupedTagsRequest, Builder> {
         private String machineTypes; 
+        private Long resourceDirectoryAccountId; 
 
         private Builder() {
             super();
@@ -56,6 +69,7 @@ public class DescribeGroupedTagsRequest extends Request {
         private Builder(DescribeGroupedTagsRequest request) {
             super(request);
             this.machineTypes = request.machineTypes;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
         } 
 
         /**
@@ -71,6 +85,21 @@ public class DescribeGroupedTagsRequest extends Request {
         public Builder machineTypes(String machineTypes) {
             this.putQueryParameter("MachineTypes", machineTypes);
             this.machineTypes = machineTypes;
+            return this;
+        }
+
+        /**
+         * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

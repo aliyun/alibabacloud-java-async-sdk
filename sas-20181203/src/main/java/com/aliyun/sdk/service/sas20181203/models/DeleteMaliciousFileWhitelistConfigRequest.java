@@ -21,9 +21,14 @@ public class DeleteMaliciousFileWhitelistConfigRequest extends Request {
     @com.aliyun.core.annotation.NameInMap("ConfigId")
     private Long configId;
 
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
     private DeleteMaliciousFileWhitelistConfigRequest(Builder builder) {
         super(builder);
         this.configId = builder.configId;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
     }
 
     public static Builder builder() {
@@ -46,8 +51,16 @@ public class DeleteMaliciousFileWhitelistConfigRequest extends Request {
         return this.configId;
     }
 
+    /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
     public static final class Builder extends Request.Builder<DeleteMaliciousFileWhitelistConfigRequest, Builder> {
         private Long configId; 
+        private Long resourceDirectoryAccountId; 
 
         private Builder() {
             super();
@@ -56,6 +69,7 @@ public class DeleteMaliciousFileWhitelistConfigRequest extends Request {
         private Builder(DeleteMaliciousFileWhitelistConfigRequest request) {
             super(request);
             this.configId = request.configId;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
         } 
 
         /**
@@ -67,6 +81,15 @@ public class DeleteMaliciousFileWhitelistConfigRequest extends Request {
         public Builder configId(Long configId) {
             this.putQueryParameter("ConfigId", configId);
             this.configId = configId;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

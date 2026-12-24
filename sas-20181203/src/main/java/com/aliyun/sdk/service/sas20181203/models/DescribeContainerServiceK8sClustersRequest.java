@@ -18,6 +18,10 @@ import com.aliyun.sdk.gateway.pop.models.*;
  */
 public class DescribeContainerServiceK8sClustersRequest extends Request {
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("ResourceOwnerId")
     private Long resourceOwnerId;
 
@@ -27,6 +31,7 @@ public class DescribeContainerServiceK8sClustersRequest extends Request {
 
     private DescribeContainerServiceK8sClustersRequest(Builder builder) {
         super(builder);
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.resourceOwnerId = builder.resourceOwnerId;
         this.sourceIp = builder.sourceIp;
     }
@@ -45,6 +50,13 @@ public class DescribeContainerServiceK8sClustersRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return resourceOwnerId
      */
     public Long getResourceOwnerId() {
@@ -59,6 +71,7 @@ public class DescribeContainerServiceK8sClustersRequest extends Request {
     }
 
     public static final class Builder extends Request.Builder<DescribeContainerServiceK8sClustersRequest, Builder> {
+        private Long resourceDirectoryAccountId; 
         private Long resourceOwnerId; 
         private String sourceIp; 
 
@@ -68,9 +81,19 @@ public class DescribeContainerServiceK8sClustersRequest extends Request {
 
         private Builder(DescribeContainerServiceK8sClustersRequest request) {
             super(request);
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.resourceOwnerId = request.resourceOwnerId;
             this.sourceIp = request.sourceIp;
         } 
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+            return this;
+        }
 
         /**
          * ResourceOwnerId.

@@ -34,6 +34,10 @@ public class DescribeAntiBruteForceRulesRequest extends Request {
     private String pageSize;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("ResourceOwnerId")
     private Long resourceOwnerId;
 
@@ -47,6 +51,7 @@ public class DescribeAntiBruteForceRulesRequest extends Request {
         this.id = builder.id;
         this.name = builder.name;
         this.pageSize = builder.pageSize;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.resourceOwnerId = builder.resourceOwnerId;
         this.sourceIp = builder.sourceIp;
     }
@@ -93,6 +98,13 @@ public class DescribeAntiBruteForceRulesRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return resourceOwnerId
      */
     public Long getResourceOwnerId() {
@@ -111,6 +123,7 @@ public class DescribeAntiBruteForceRulesRequest extends Request {
         private Long id; 
         private String name; 
         private String pageSize; 
+        private Long resourceDirectoryAccountId; 
         private Long resourceOwnerId; 
         private String sourceIp; 
 
@@ -124,6 +137,7 @@ public class DescribeAntiBruteForceRulesRequest extends Request {
             this.id = request.id;
             this.name = request.name;
             this.pageSize = request.pageSize;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.resourceOwnerId = request.resourceOwnerId;
             this.sourceIp = request.sourceIp;
         } 
@@ -176,6 +190,15 @@ public class DescribeAntiBruteForceRulesRequest extends Request {
         public Builder pageSize(String pageSize) {
             this.putQueryParameter("PageSize", pageSize);
             this.pageSize = pageSize;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

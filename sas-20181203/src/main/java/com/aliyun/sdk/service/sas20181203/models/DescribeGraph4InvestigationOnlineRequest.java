@@ -35,6 +35,10 @@ public class DescribeGraph4InvestigationOnlineRequest extends Request {
     private String namespace;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("VertexId")
     private String vertexId;
 
@@ -44,6 +48,7 @@ public class DescribeGraph4InvestigationOnlineRequest extends Request {
         this.anomalyUuid = builder.anomalyUuid;
         this.lang = builder.lang;
         this.namespace = builder.namespace;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.vertexId = builder.vertexId;
     }
 
@@ -89,6 +94,13 @@ public class DescribeGraph4InvestigationOnlineRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return vertexId
      */
     public String getVertexId() {
@@ -100,6 +112,7 @@ public class DescribeGraph4InvestigationOnlineRequest extends Request {
         private String anomalyUuid; 
         private String lang; 
         private String namespace; 
+        private Long resourceDirectoryAccountId; 
         private String vertexId; 
 
         private Builder() {
@@ -112,6 +125,7 @@ public class DescribeGraph4InvestigationOnlineRequest extends Request {
             this.anomalyUuid = request.anomalyUuid;
             this.lang = request.lang;
             this.namespace = request.namespace;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.vertexId = request.vertexId;
         } 
 
@@ -167,6 +181,15 @@ public class DescribeGraph4InvestigationOnlineRequest extends Request {
         public Builder namespace(String namespace) {
             this.putQueryParameter("Namespace", namespace);
             this.namespace = namespace;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

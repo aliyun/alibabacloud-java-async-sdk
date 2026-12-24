@@ -18,12 +18,17 @@ import com.aliyun.sdk.gateway.pop.models.*;
  */
 public class DeleteSasContainerWebDefenseRuleRequest extends Request {
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("RuleId")
     @com.aliyun.core.annotation.Validation(required = true)
     private Long ruleId;
 
     private DeleteSasContainerWebDefenseRuleRequest(Builder builder) {
         super(builder);
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.ruleId = builder.ruleId;
     }
 
@@ -41,6 +46,13 @@ public class DeleteSasContainerWebDefenseRuleRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return ruleId
      */
     public Long getRuleId() {
@@ -48,6 +60,7 @@ public class DeleteSasContainerWebDefenseRuleRequest extends Request {
     }
 
     public static final class Builder extends Request.Builder<DeleteSasContainerWebDefenseRuleRequest, Builder> {
+        private Long resourceDirectoryAccountId; 
         private Long ruleId; 
 
         private Builder() {
@@ -56,8 +69,18 @@ public class DeleteSasContainerWebDefenseRuleRequest extends Request {
 
         private Builder(DeleteSasContainerWebDefenseRuleRequest request) {
             super(request);
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.ruleId = request.ruleId;
         } 
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+            return this;
+        }
 
         /**
          * <p>The rule ID.</p>

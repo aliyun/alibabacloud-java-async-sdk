@@ -18,11 +18,16 @@ import com.aliyun.sdk.gateway.pop.models.*;
  */
 public class DeleteOpaStrategyNewRequest extends Request {
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("StrategyIds")
     private java.util.List<Long> strategyIds;
 
     private DeleteOpaStrategyNewRequest(Builder builder) {
         super(builder);
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.strategyIds = builder.strategyIds;
     }
 
@@ -40,6 +45,13 @@ public class DeleteOpaStrategyNewRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return strategyIds
      */
     public java.util.List<Long> getStrategyIds() {
@@ -47,6 +59,7 @@ public class DeleteOpaStrategyNewRequest extends Request {
     }
 
     public static final class Builder extends Request.Builder<DeleteOpaStrategyNewRequest, Builder> {
+        private Long resourceDirectoryAccountId; 
         private java.util.List<Long> strategyIds; 
 
         private Builder() {
@@ -55,8 +68,18 @@ public class DeleteOpaStrategyNewRequest extends Request {
 
         private Builder(DeleteOpaStrategyNewRequest request) {
             super(request);
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.strategyIds = request.strategyIds;
         } 
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+            return this;
+        }
 
         /**
          * <p>The list of policy IDs.</p>

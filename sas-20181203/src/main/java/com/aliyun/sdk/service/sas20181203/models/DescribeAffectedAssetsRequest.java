@@ -29,11 +29,16 @@ public class DescribeAffectedAssetsRequest extends Request {
     @com.aliyun.core.annotation.NameInMap("PageSize")
     private String pageSize;
 
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
     private DescribeAffectedAssetsRequest(Builder builder) {
         super(builder);
         this.current = builder.current;
         this.levels = builder.levels;
         this.pageSize = builder.pageSize;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
     }
 
     public static Builder builder() {
@@ -70,10 +75,18 @@ public class DescribeAffectedAssetsRequest extends Request {
         return this.pageSize;
     }
 
+    /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
     public static final class Builder extends Request.Builder<DescribeAffectedAssetsRequest, Builder> {
         private String current; 
         private String levels; 
         private String pageSize; 
+        private Long resourceDirectoryAccountId; 
 
         private Builder() {
             super();
@@ -84,6 +97,7 @@ public class DescribeAffectedAssetsRequest extends Request {
             this.current = request.current;
             this.levels = request.levels;
             this.pageSize = request.pageSize;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
         } 
 
         /**
@@ -127,6 +141,15 @@ public class DescribeAffectedAssetsRequest extends Request {
         public Builder pageSize(String pageSize) {
             this.putQueryParameter("PageSize", pageSize);
             this.pageSize = pageSize;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

@@ -42,6 +42,10 @@ public class DescribeImageBaselineCheckSummaryRequest extends Request {
     private Integer pageSize;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("RiskLevel")
     private String riskLevel;
 
@@ -57,6 +61,7 @@ public class DescribeImageBaselineCheckSummaryRequest extends Request {
         this.currentPage = builder.currentPage;
         this.lang = builder.lang;
         this.pageSize = builder.pageSize;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.riskLevel = builder.riskLevel;
         this.scanRange = builder.scanRange;
     }
@@ -117,6 +122,13 @@ public class DescribeImageBaselineCheckSummaryRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return riskLevel
      */
     public String getRiskLevel() {
@@ -137,6 +149,7 @@ public class DescribeImageBaselineCheckSummaryRequest extends Request {
         private Integer currentPage; 
         private String lang; 
         private Integer pageSize; 
+        private Long resourceDirectoryAccountId; 
         private String riskLevel; 
         private java.util.List<String> scanRange; 
 
@@ -152,6 +165,7 @@ public class DescribeImageBaselineCheckSummaryRequest extends Request {
             this.currentPage = request.currentPage;
             this.lang = request.lang;
             this.pageSize = request.pageSize;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.riskLevel = request.riskLevel;
             this.scanRange = request.scanRange;
         } 
@@ -238,6 +252,15 @@ public class DescribeImageBaselineCheckSummaryRequest extends Request {
         public Builder pageSize(Integer pageSize) {
             this.putQueryParameter("PageSize", pageSize);
             this.pageSize = pageSize;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

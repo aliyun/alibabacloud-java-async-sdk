@@ -46,6 +46,10 @@ public class DescribeGroupedContainerInstancesRequest extends Request {
     @com.aliyun.core.annotation.NameInMap("PageSize")
     private Integer pageSize;
 
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
     private DescribeGroupedContainerInstancesRequest(Builder builder) {
         super(builder);
         this.criteria = builder.criteria;
@@ -55,6 +59,7 @@ public class DescribeGroupedContainerInstancesRequest extends Request {
         this.includeMulticloud = builder.includeMulticloud;
         this.logicalExp = builder.logicalExp;
         this.pageSize = builder.pageSize;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
     }
 
     public static Builder builder() {
@@ -119,6 +124,13 @@ public class DescribeGroupedContainerInstancesRequest extends Request {
         return this.pageSize;
     }
 
+    /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
     public static final class Builder extends Request.Builder<DescribeGroupedContainerInstancesRequest, Builder> {
         private String criteria; 
         private Integer currentPage; 
@@ -127,6 +139,7 @@ public class DescribeGroupedContainerInstancesRequest extends Request {
         private Boolean includeMulticloud; 
         private String logicalExp; 
         private Integer pageSize; 
+        private Long resourceDirectoryAccountId; 
 
         private Builder() {
             super();
@@ -141,6 +154,7 @@ public class DescribeGroupedContainerInstancesRequest extends Request {
             this.includeMulticloud = request.includeMulticloud;
             this.logicalExp = request.logicalExp;
             this.pageSize = request.pageSize;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
         } 
 
         /**
@@ -249,6 +263,15 @@ public class DescribeGroupedContainerInstancesRequest extends Request {
         public Builder pageSize(Integer pageSize) {
             this.putQueryParameter("PageSize", pageSize);
             this.pageSize = pageSize;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

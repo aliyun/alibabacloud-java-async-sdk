@@ -21,9 +21,14 @@ public class DeleteUnknownThreatDetectProcessRequest extends Request {
     @com.aliyun.core.annotation.NameInMap("ProcessIdList")
     private java.util.List<String> processIdList;
 
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
     private DeleteUnknownThreatDetectProcessRequest(Builder builder) {
         super(builder);
         this.processIdList = builder.processIdList;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
     }
 
     public static Builder builder() {
@@ -46,8 +51,16 @@ public class DeleteUnknownThreatDetectProcessRequest extends Request {
         return this.processIdList;
     }
 
+    /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
     public static final class Builder extends Request.Builder<DeleteUnknownThreatDetectProcessRequest, Builder> {
         private java.util.List<String> processIdList; 
+        private Long resourceDirectoryAccountId; 
 
         private Builder() {
             super();
@@ -56,6 +69,7 @@ public class DeleteUnknownThreatDetectProcessRequest extends Request {
         private Builder(DeleteUnknownThreatDetectProcessRequest request) {
             super(request);
             this.processIdList = request.processIdList;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
         } 
 
         /**
@@ -64,6 +78,15 @@ public class DeleteUnknownThreatDetectProcessRequest extends Request {
         public Builder processIdList(java.util.List<String> processIdList) {
             this.putQueryParameter("ProcessIdList", processIdList);
             this.processIdList = processIdList;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

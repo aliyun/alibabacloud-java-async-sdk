@@ -27,10 +27,15 @@ public class DescribeContainerGroupedFieldDetailRequest extends Request {
     @com.aliyun.core.annotation.Validation(required = true)
     private String groupField;
 
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
     private DescribeContainerGroupedFieldDetailRequest(Builder builder) {
         super(builder);
         this.criteria = builder.criteria;
         this.groupField = builder.groupField;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
     }
 
     public static Builder builder() {
@@ -60,9 +65,17 @@ public class DescribeContainerGroupedFieldDetailRequest extends Request {
         return this.groupField;
     }
 
+    /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
     public static final class Builder extends Request.Builder<DescribeContainerGroupedFieldDetailRequest, Builder> {
         private String criteria; 
         private String groupField; 
+        private Long resourceDirectoryAccountId; 
 
         private Builder() {
             super();
@@ -72,6 +85,7 @@ public class DescribeContainerGroupedFieldDetailRequest extends Request {
             super(request);
             this.criteria = request.criteria;
             this.groupField = request.groupField;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
         } 
 
         /**
@@ -108,6 +122,15 @@ public class DescribeContainerGroupedFieldDetailRequest extends Request {
         public Builder groupField(String groupField) {
             this.putQueryParameter("GroupField", groupField);
             this.groupField = groupField;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

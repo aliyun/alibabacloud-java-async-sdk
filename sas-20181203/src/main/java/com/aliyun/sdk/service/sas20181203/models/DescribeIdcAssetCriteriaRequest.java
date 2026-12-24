@@ -18,6 +18,10 @@ import com.aliyun.sdk.gateway.pop.models.*;
  */
 public class DescribeIdcAssetCriteriaRequest extends Request {
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("Status")
     private Integer status;
 
@@ -27,6 +31,7 @@ public class DescribeIdcAssetCriteriaRequest extends Request {
 
     private DescribeIdcAssetCriteriaRequest(Builder builder) {
         super(builder);
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.status = builder.status;
         this.value = builder.value;
     }
@@ -45,6 +50,13 @@ public class DescribeIdcAssetCriteriaRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return status
      */
     public Integer getStatus() {
@@ -59,6 +71,7 @@ public class DescribeIdcAssetCriteriaRequest extends Request {
     }
 
     public static final class Builder extends Request.Builder<DescribeIdcAssetCriteriaRequest, Builder> {
+        private Long resourceDirectoryAccountId; 
         private Integer status; 
         private String value; 
 
@@ -68,9 +81,19 @@ public class DescribeIdcAssetCriteriaRequest extends Request {
 
         private Builder(DescribeIdcAssetCriteriaRequest request) {
             super(request);
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.status = request.status;
             this.value = request.value;
         } 
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+            return this;
+        }
 
         /**
          * <p>Indicates whether the corresponding IP address is valid. Valid values:</p>

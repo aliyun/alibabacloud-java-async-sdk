@@ -169,7 +169,13 @@ public class VerifyCheckCustomConfigRequest extends Request {
         }
 
         /**
-         * ResourceDirectoryAccountId.
+         * <p>The ID of the member account in the resource directory. The member account is an Alibaba Cloud account.</p>
+         * <blockquote>
+         * <p>You can call the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain the value of this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
          */
         public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
             this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
@@ -180,8 +186,8 @@ public class VerifyCheckCustomConfigRequest extends Request {
         /**
          * <p>The parameter validation type for Threat Detection Service. Valid values:</p>
          * <ul>
-         * <li><strong>REPAIR_CONFIG</strong>: repair and custom parameter validation (default).</li>
-         * <li><strong>CHECK_ITEM_CONFIG</strong>: custom check item validation.</li>
+         * <li><strong>REPAIR_CONFIG</strong>: repair and custom parameter validation (default)</li>
+         * <li><strong>CHECK_ITEM_CONFIG</strong>: custom check item validation</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -373,7 +379,7 @@ public class VerifyCheckCustomConfigRequest extends Request {
             } 
 
             /**
-             * <p>The definition rule for the custom check item.</p>
+             * <p>The definition rule of the custom check item.</p>
              * 
              * <strong>example:</strong>
              * <p>{&quot;AssociatedData&quot;:{&quot;ToDataList&quot;:[{&quot;DataName&quot;:&quot;ACS_ECS_Instance&quot;,&quot;PropertyPath&quot;:&quot;InstanceId&quot;,&quot;FromPropertyPath&quot;:&quot;InstanceId&quot;}]},&quot;MatchProperty&quot;:{&quot;Operator&quot;:&quot;AND&quot;,&quot;MatchProperties&quot;:[{&quot;DataName&quot;:&quot;ACS_ECS_Disk&quot;,&quot;PropertyPath&quot;:&quot;DiskId&quot;,&quot;MatchOperator&quot;:&quot;EQ&quot;,&quot;MatchPropertyValue&quot;:&quot;testId&quot;}]}}</p>
@@ -405,28 +411,28 @@ public class VerifyCheckCustomConfigRequest extends Request {
             /**
              * <p>The asset type of the cloud service. Valid values:</p>
              * <ul>
-             * <li><strong>ECS</strong>: cloud server.</li>
-             * <li><strong>SLB</strong>: load balancing.</li>
-             * <li><strong>RDS</strong>: RDS database.</li>
-             * <li><strong>MONGODB</strong>: MongoDB database.</li>
-             * <li><strong>KVSTORE</strong>: Redis database.</li>
-             * <li><strong>ACR</strong>: Container Registry (ACR).</li>
-             * <li><strong>CSK</strong>: Container Service for Kubernetes (CSK).</li>
-             * <li><strong>VPC</strong>: Virtual Private Cloud (VPC).</li>
-             * <li><strong>ACTIONTRAIL</strong>: ActionTrail.</li>
-             * <li><strong>CDN</strong>: Content Delivery Network (CDN).</li>
-             * <li><strong>CAS</strong>: SSL Certificates Service.</li>
-             * <li><strong>RDC</strong>: Apsara Devops.</li>
-             * <li><strong>RAM</strong>: Resource Access Management (RAM).</li>
-             * <li><strong>DDOS</strong>: distributed denial of service.</li>
-             * <li><strong>WAF</strong>: Web Application Firewall (WAF).</li>
-             * <li><strong>OSS</strong>: Object Storage Service (OSS).</li>
-             * <li><strong>POLARDB</strong>: PolarDB.</li>
-             * <li><strong>POSTGRESQL</strong>: PostgreSQL.</li>
-             * <li><strong>MSE</strong>: Microservices Engine (MSE).</li>
-             * <li><strong>NAS</strong>: File Storage NAS.</li>
-             * <li><strong>SDDP</strong>: Sensitive Data Discovery and Protection (SDDP).</li>
-             * <li><strong>EIP</strong>: Elastic IP Address (EIP).</li>
+             * <li><strong>ECS</strong>: Elastic Compute Service (ECS)</li>
+             * <li><strong>SLB</strong>: Server Load Balancer (SLB)</li>
+             * <li><strong>RDS</strong>: ApsaraDB RDS</li>
+             * <li><strong>MONGODB</strong>: MongoDB database</li>
+             * <li><strong>KVSTORE</strong>: Redis database</li>
+             * <li><strong>ACR</strong>: Container Registry (ACR)</li>
+             * <li><strong>CSK</strong>: Container Service for Kubernetes (CSK)</li>
+             * <li><strong>VPC</strong>: Virtual Private Cloud (VPC)</li>
+             * <li><strong>ACTIONTRAIL</strong>: ActionTrail</li>
+             * <li><strong>CDN</strong>: Content Delivery Network (CDN)</li>
+             * <li><strong>CAS</strong>: Certificate Management Service (formerly SSL Certificates Service)</li>
+             * <li><strong>RDC</strong>: Apsara DevOps</li>
+             * <li><strong>RAM</strong>: Resource Access Management (RAM)</li>
+             * <li><strong>DDOS</strong>: Anti-DDoS</li>
+             * <li><strong>WAF</strong>: Web Application Firewall (WAF)</li>
+             * <li><strong>OSS</strong>: Object Storage Service (OSS)</li>
+             * <li><strong>POLARDB</strong>: PolarDB</li>
+             * <li><strong>POSTGRESQL</strong>: ApsaraDB RDS for PostgreSQL</li>
+             * <li><strong>MSE</strong>: Microservices Engine (MSE)</li>
+             * <li><strong>NAS</strong>: File Storage NAS (NAS)</li>
+             * <li><strong>SDDP</strong>: Sensitive Data Discovery and Protection (SDDP)</li>
+             * <li><strong>EIP</strong>: Elastic IP Address (EIP)</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -440,11 +446,11 @@ public class VerifyCheckCustomConfigRequest extends Request {
             /**
              * <p>The cloud asset vendor. Valid values:</p>
              * <ul>
-             * <li><strong>ALIYUN</strong>: Alibaba Cloud.</li>
-             * <li><strong>Tencent</strong>: Tencent Cloud.</li>
-             * <li><strong>HUAWEICLOUD</strong>: Huawei Cloud.</li>
-             * <li><strong>Azure</strong>: Microsoft Azure.</li>
-             * <li><strong>AWS</strong>: Amazon Web Services (AWS).</li>
+             * <li><strong>ALIYUN</strong>: Alibaba Cloud</li>
+             * <li><strong>Tencent</strong>: Tencent Cloud</li>
+             * <li><strong>HUAWEICLOUD</strong>: Huawei Cloud</li>
+             * <li><strong>Azure</strong>: Microsoft Azure</li>
+             * <li><strong>AWS</strong>: Amazon Web Services (AWS)</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -528,7 +534,7 @@ public class VerifyCheckCustomConfigRequest extends Request {
             } 
 
             /**
-             * <p>The name of the custom configuration item for the check item. The name is unique within the same check item.</p>
+             * <p>The name of the custom configuration item for the check item. The name must be unique within the same check item.</p>
              * 
              * <strong>example:</strong>
              * <p>IPList</p>
@@ -539,7 +545,7 @@ public class VerifyCheckCustomConfigRequest extends Request {
             }
 
             /**
-             * <p>The operation type for the custom configuration item of the check item. Set this parameter to DELETE only when deleting the item. Do not set this parameter when creating or updating the item.</p>
+             * <p>The operation type for the custom configuration item of the check item. Set this parameter to DELETE only when deleting the item. Do not set this parameter for create or update operations.</p>
              * 
              * <strong>example:</strong>
              * <p>DELETE</p>
@@ -657,7 +663,7 @@ public class VerifyCheckCustomConfigRequest extends Request {
             }
 
             /**
-             * <p>The name of the repair parameter for the check item. The name is unique within the same check item.</p>
+             * <p>The name of the repair parameter for the check item. The name must be unique within the same check item.</p>
              * 
              * <strong>example:</strong>
              * <p>IPLists</p>
@@ -668,7 +674,7 @@ public class VerifyCheckCustomConfigRequest extends Request {
             }
 
             /**
-             * <p>The operation type for the custom configuration item of the check item. Set this parameter to DELETE only when deleting the item. Do not set this parameter when creating or updating the item.</p>
+             * <p>The operation type for the custom configuration item of the check item. Set this parameter to DELETE only when deleting the item. Do not set this parameter for create or update operations.</p>
              * 
              * <strong>example:</strong>
              * <p>DELETE</p>

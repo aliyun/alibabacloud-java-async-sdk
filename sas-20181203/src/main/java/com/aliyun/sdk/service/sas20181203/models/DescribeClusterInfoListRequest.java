@@ -18,6 +18,10 @@ import com.aliyun.sdk.gateway.pop.models.*;
  */
 public class DescribeClusterInfoListRequest extends Request {
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("Target")
     private String target;
 
@@ -33,6 +37,7 @@ public class DescribeClusterInfoListRequest extends Request {
 
     private DescribeClusterInfoListRequest(Builder builder) {
         super(builder);
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.target = builder.target;
         this.targetType = builder.targetType;
         this.type = builder.type;
@@ -49,6 +54,13 @@ public class DescribeClusterInfoListRequest extends Request {
 @Override
     public Builder toBuilder() {
         return new Builder(this);
+    }
+
+    /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     /**
@@ -73,6 +85,7 @@ public class DescribeClusterInfoListRequest extends Request {
     }
 
     public static final class Builder extends Request.Builder<DescribeClusterInfoListRequest, Builder> {
+        private Long resourceDirectoryAccountId; 
         private String target; 
         private String targetType; 
         private String type; 
@@ -83,10 +96,20 @@ public class DescribeClusterInfoListRequest extends Request {
 
         private Builder(DescribeClusterInfoListRequest request) {
             super(request);
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.target = request.target;
             this.targetType = request.targetType;
             this.type = request.type;
         } 
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+            return this;
+        }
 
         /**
          * <p>The operation value. The value specifies the ID of the cluster.</p>

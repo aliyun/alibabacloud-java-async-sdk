@@ -26,6 +26,10 @@ public class DeleteVulAutoRepairConfigRequest extends Request {
     private java.util.List<Long> configIdList;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("Type")
     private String type;
 
@@ -33,6 +37,7 @@ public class DeleteVulAutoRepairConfigRequest extends Request {
         super(builder);
         this.aliasName = builder.aliasName;
         this.configIdList = builder.configIdList;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.type = builder.type;
     }
 
@@ -64,6 +69,13 @@ public class DeleteVulAutoRepairConfigRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return type
      */
     public String getType() {
@@ -73,6 +85,7 @@ public class DeleteVulAutoRepairConfigRequest extends Request {
     public static final class Builder extends Request.Builder<DeleteVulAutoRepairConfigRequest, Builder> {
         private String aliasName; 
         private java.util.List<Long> configIdList; 
+        private Long resourceDirectoryAccountId; 
         private String type; 
 
         private Builder() {
@@ -83,6 +96,7 @@ public class DeleteVulAutoRepairConfigRequest extends Request {
             super(request);
             this.aliasName = request.aliasName;
             this.configIdList = request.configIdList;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.type = request.type;
         } 
 
@@ -107,6 +121,15 @@ public class DeleteVulAutoRepairConfigRequest extends Request {
         public Builder configIdList(java.util.List<Long> configIdList) {
             this.putQueryParameter("ConfigIdList", configIdList);
             this.configIdList = configIdList;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

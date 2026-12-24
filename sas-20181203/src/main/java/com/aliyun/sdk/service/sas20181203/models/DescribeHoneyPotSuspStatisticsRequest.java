@@ -27,6 +27,10 @@ public class DescribeHoneyPotSuspStatisticsRequest extends Request {
     private String lang;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("StatisticsDays")
     @com.aliyun.core.annotation.Validation(required = true)
     private Integer statisticsDays;
@@ -40,6 +44,7 @@ public class DescribeHoneyPotSuspStatisticsRequest extends Request {
         super(builder);
         this.from = builder.from;
         this.lang = builder.lang;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.statisticsDays = builder.statisticsDays;
         this.statisticsKeyType = builder.statisticsKeyType;
     }
@@ -72,6 +77,13 @@ public class DescribeHoneyPotSuspStatisticsRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return statisticsDays
      */
     public Integer getStatisticsDays() {
@@ -88,6 +100,7 @@ public class DescribeHoneyPotSuspStatisticsRequest extends Request {
     public static final class Builder extends Request.Builder<DescribeHoneyPotSuspStatisticsRequest, Builder> {
         private String from; 
         private String lang; 
+        private Long resourceDirectoryAccountId; 
         private Integer statisticsDays; 
         private String statisticsKeyType; 
 
@@ -99,12 +112,12 @@ public class DescribeHoneyPotSuspStatisticsRequest extends Request {
             super(request);
             this.from = request.from;
             this.lang = request.lang;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.statisticsDays = request.statisticsDays;
             this.statisticsKeyType = request.statisticsKeyType;
         } 
 
         /**
-         * <p>Specifies the source of the request. Set the value to <strong>honeypot</strong>.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -117,14 +130,7 @@ public class DescribeHoneyPotSuspStatisticsRequest extends Request {
         }
 
         /**
-         * <p>Specifies the language of the request and response. Default value: <strong>zh</strong>. Valid values:</p>
-         * <ul>
-         * <li><strong>zh</strong>: Chinese</li>
-         * <li><strong>en</strong>: English</li>
-         * </ul>
-         * 
-         * <strong>example:</strong>
-         * <p>zh</p>
+         * Lang.
          */
         public Builder lang(String lang) {
             this.putQueryParameter("Lang", lang);
@@ -133,7 +139,15 @@ public class DescribeHoneyPotSuspStatisticsRequest extends Request {
         }
 
         /**
-         * <p>Specifies the time range of the data to query. Unit: days.</p>
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+            return this;
+        }
+
+        /**
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -146,11 +160,6 @@ public class DescribeHoneyPotSuspStatisticsRequest extends Request {
         }
 
         /**
-         * <p>Specifies the Asset Type to query. Valid values:</p>
-         * <ul>
-         * <li><strong>vpcInstanceId</strong>: VPC-connected instance</li>
-         * <li><strong>uuid</strong>: server</li>
-         * </ul>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

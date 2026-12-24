@@ -32,6 +32,10 @@ public class DescribeBackupFilesRequest extends Request {
     private String path;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("SnapshotHash")
     @com.aliyun.core.annotation.Validation(required = true)
     private String snapshotHash;
@@ -46,6 +50,7 @@ public class DescribeBackupFilesRequest extends Request {
         this.currentPage = builder.currentPage;
         this.pageSize = builder.pageSize;
         this.path = builder.path;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.snapshotHash = builder.snapshotHash;
         this.uuid = builder.uuid;
     }
@@ -85,6 +90,13 @@ public class DescribeBackupFilesRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return snapshotHash
      */
     public String getSnapshotHash() {
@@ -102,6 +114,7 @@ public class DescribeBackupFilesRequest extends Request {
         private String currentPage; 
         private String pageSize; 
         private String path; 
+        private Long resourceDirectoryAccountId; 
         private String snapshotHash; 
         private String uuid; 
 
@@ -114,6 +127,7 @@ public class DescribeBackupFilesRequest extends Request {
             this.currentPage = request.currentPage;
             this.pageSize = request.pageSize;
             this.path = request.path;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.snapshotHash = request.snapshotHash;
             this.uuid = request.uuid;
         } 
@@ -153,6 +167,15 @@ public class DescribeBackupFilesRequest extends Request {
         public Builder path(String path) {
             this.putQueryParameter("Path", path);
             this.path = path;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

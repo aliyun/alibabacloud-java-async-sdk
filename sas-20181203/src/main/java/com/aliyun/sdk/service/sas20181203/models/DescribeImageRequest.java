@@ -37,12 +37,17 @@ public class DescribeImageRequest extends Request {
     @com.aliyun.core.annotation.Validation(required = true)
     private String imageTag;
 
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
     private DescribeImageRequest(Builder builder) {
         super(builder);
         this.imageInstanceId = builder.imageInstanceId;
         this.imageRegionId = builder.imageRegionId;
         this.imageRepoId = builder.imageRepoId;
         this.imageTag = builder.imageTag;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
     }
 
     public static Builder builder() {
@@ -86,11 +91,19 @@ public class DescribeImageRequest extends Request {
         return this.imageTag;
     }
 
+    /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
     public static final class Builder extends Request.Builder<DescribeImageRequest, Builder> {
         private String imageInstanceId; 
         private String imageRegionId; 
         private String imageRepoId; 
         private String imageTag; 
+        private Long resourceDirectoryAccountId; 
 
         private Builder() {
             super();
@@ -102,6 +115,7 @@ public class DescribeImageRequest extends Request {
             this.imageRegionId = request.imageRegionId;
             this.imageRepoId = request.imageRepoId;
             this.imageTag = request.imageTag;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
         } 
 
         /**
@@ -165,6 +179,15 @@ public class DescribeImageRequest extends Request {
         public Builder imageTag(String imageTag) {
             this.putQueryParameter("ImageTag", imageTag);
             this.imageTag = imageTag;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

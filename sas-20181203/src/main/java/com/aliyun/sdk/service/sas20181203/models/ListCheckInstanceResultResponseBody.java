@@ -141,7 +141,7 @@ public class ListCheckInstanceResultResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The information displayed on the page during a paging query.</p>
+         * <p>The paging information displayed for a paged query.</p>
          */
         public Builder pageInfo(PageInfo pageInfo) {
             this.pageInfo = pageInfo;
@@ -253,7 +253,7 @@ public class ListCheckInstanceResultResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The value of the configuration for the current asset.</p>
+             * <p>The value of the corresponding configuration for the current asset.</p>
              * 
              * <strong>example:</strong>
              * <p>8080</p>
@@ -344,7 +344,7 @@ public class ListCheckInstanceResultResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time of the first check. The value is a UNIX timestamp in milliseconds.</p>
+             * <p>The time when the first check was performed. The value is a UNIX timestamp in milliseconds.</p>
              * 
              * <strong>example:</strong>
              * <p>1716447535531</p>
@@ -355,7 +355,7 @@ public class ListCheckInstanceResultResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time of the latest check. The value is a UNIX timestamp in milliseconds.</p>
+             * <p>The time when the last check was performed. The value is a UNIX timestamp in milliseconds.</p>
              * 
              * <strong>example:</strong>
              * <p>1716447535531</p>
@@ -557,12 +557,12 @@ public class ListCheckInstanceResultResponseBody extends TeaModel {
             /**
              * <p>The statuses of the check items. Separate multiple statuses with commas (,). Valid values:</p>
              * <ul>
-             * <li><strong>PASS</strong>: passed</li>
-             * <li><strong>NOT_PASS</strong>: not passed</li>
-             * <li><strong>CHECKING</strong>: checking</li>
-             * <li><strong>NOT_CHECK</strong>: not checked</li>
-             * <li><strong>WHITELIST</strong>: whitelisted</li>
-             * <li><strong>FAILED</strong>: failed</li>
+             * <li><strong>PASS</strong>: Passed.</li>
+             * <li><strong>NOT_PASS</strong>: Not passed.</li>
+             * <li><strong>CHECKING</strong>: Checking.</li>
+             * <li><strong>NOT_CHECK</strong>: Not checked.</li>
+             * <li><strong>WHITELIST</strong>: Whitelisted.</li>
+             * <li><strong>FAILED</strong>: Failed.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -574,7 +574,7 @@ public class ListCheckInstanceResultResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The abnormal status message of the check item.</p>
+             * <p>The exception status message of the check item.</p>
              * 
              * <strong>example:</strong>
              * <p>The check task failed</p>
@@ -692,8 +692,8 @@ public class ListCheckInstanceResultResponseBody extends TeaModel {
             /**
              * <p>The type of the check result for the instance. Valid values:</p>
              * <ul>
-             * <li><strong>text</strong>: text</li>
-             * <li><strong>link</strong>: link</li>
+             * <li><strong>text</strong>: Text.</li>
+             * <li><strong>link</strong>: Link.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -816,7 +816,7 @@ public class ListCheckInstanceResultResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The list of metadata for the list type.</p>
+             * <p>The metadata list for the list type.</p>
              */
             public Builder grids(java.util.List<Grids> grids) {
                 this.grids = grids;
@@ -837,8 +837,8 @@ public class ListCheckInstanceResultResponseBody extends TeaModel {
             /**
              * <p>Specifies whether search is supported. Valid values:</p>
              * <ul>
-             * <li><strong>true</strong>: yes</li>
-             * <li><strong>false</strong>: no</li>
+             * <li><strong>true</strong>: Yes.</li>
+             * <li><strong>false</strong>: No.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -874,8 +874,8 @@ public class ListCheckInstanceResultResponseBody extends TeaModel {
             /**
              * <p>The property type of the check result for the instance. Valid values:</p>
              * <ul>
-             * <li><strong>text</strong>: text</li>
-             * <li><strong>link</strong>: link</li>
+             * <li><strong>text</strong>: Text.</li>
+             * <li><strong>link</strong>: Link.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -983,7 +983,7 @@ public class ListCheckInstanceResultResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The page number of the current page returned for a paging query.</p>
+             * <p>The page number of the current page returned during paging for a paged query.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -994,7 +994,7 @@ public class ListCheckInstanceResultResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The maximum number of entries returned per page for a paging query.</p>
+             * <p>The maximum number of entries returned per page during paging for a paged query.</p>
              * 
              * <strong>example:</strong>
              * <p>20</p>

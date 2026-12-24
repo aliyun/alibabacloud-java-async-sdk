@@ -26,6 +26,10 @@ public class DescribeContainerCriteriaRequest extends Request {
     private Boolean includeMulticloud;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("Value")
     private String value;
 
@@ -33,6 +37,7 @@ public class DescribeContainerCriteriaRequest extends Request {
         super(builder);
         this.groupField = builder.groupField;
         this.includeMulticloud = builder.includeMulticloud;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.value = builder.value;
     }
 
@@ -64,6 +69,13 @@ public class DescribeContainerCriteriaRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return value
      */
     public String getValue() {
@@ -73,6 +85,7 @@ public class DescribeContainerCriteriaRequest extends Request {
     public static final class Builder extends Request.Builder<DescribeContainerCriteriaRequest, Builder> {
         private String groupField; 
         private Boolean includeMulticloud; 
+        private Long resourceDirectoryAccountId; 
         private String value; 
 
         private Builder() {
@@ -83,6 +96,7 @@ public class DescribeContainerCriteriaRequest extends Request {
             super(request);
             this.groupField = request.groupField;
             this.includeMulticloud = request.includeMulticloud;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.value = request.value;
         } 
 
@@ -115,6 +129,15 @@ public class DescribeContainerCriteriaRequest extends Request {
         public Builder includeMulticloud(Boolean includeMulticloud) {
             this.putQueryParameter("IncludeMulticloud", includeMulticloud);
             this.includeMulticloud = includeMulticloud;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

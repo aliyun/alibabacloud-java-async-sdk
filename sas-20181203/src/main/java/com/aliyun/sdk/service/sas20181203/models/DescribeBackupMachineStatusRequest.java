@@ -27,6 +27,10 @@ public class DescribeBackupMachineStatusRequest extends Request {
     private String policyVersion;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("Uuid")
     @com.aliyun.core.annotation.Validation(required = true)
     private String uuid;
@@ -35,6 +39,7 @@ public class DescribeBackupMachineStatusRequest extends Request {
         super(builder);
         this.policyId = builder.policyId;
         this.policyVersion = builder.policyVersion;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.uuid = builder.uuid;
     }
 
@@ -66,6 +71,13 @@ public class DescribeBackupMachineStatusRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return uuid
      */
     public String getUuid() {
@@ -75,6 +87,7 @@ public class DescribeBackupMachineStatusRequest extends Request {
     public static final class Builder extends Request.Builder<DescribeBackupMachineStatusRequest, Builder> {
         private Long policyId; 
         private String policyVersion; 
+        private Long resourceDirectoryAccountId; 
         private String uuid; 
 
         private Builder() {
@@ -85,6 +98,7 @@ public class DescribeBackupMachineStatusRequest extends Request {
             super(request);
             this.policyId = request.policyId;
             this.policyVersion = request.policyVersion;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.uuid = request.uuid;
         } 
 
@@ -117,6 +131,15 @@ public class DescribeBackupMachineStatusRequest extends Request {
         public Builder policyVersion(String policyVersion) {
             this.putQueryParameter("PolicyVersion", policyVersion);
             this.policyVersion = policyVersion;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

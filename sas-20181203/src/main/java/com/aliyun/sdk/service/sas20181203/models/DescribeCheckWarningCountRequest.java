@@ -22,6 +22,10 @@ public class DescribeCheckWarningCountRequest extends Request {
     private Long checkId;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("RiskId")
     private Long riskId;
 
@@ -32,6 +36,7 @@ public class DescribeCheckWarningCountRequest extends Request {
     private DescribeCheckWarningCountRequest(Builder builder) {
         super(builder);
         this.checkId = builder.checkId;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.riskId = builder.riskId;
         this.status = builder.status;
     }
@@ -57,6 +62,13 @@ public class DescribeCheckWarningCountRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return riskId
      */
     public Long getRiskId() {
@@ -72,6 +84,7 @@ public class DescribeCheckWarningCountRequest extends Request {
 
     public static final class Builder extends Request.Builder<DescribeCheckWarningCountRequest, Builder> {
         private Long checkId; 
+        private Long resourceDirectoryAccountId; 
         private Long riskId; 
         private Integer status; 
 
@@ -82,6 +95,7 @@ public class DescribeCheckWarningCountRequest extends Request {
         private Builder(DescribeCheckWarningCountRequest request) {
             super(request);
             this.checkId = request.checkId;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.riskId = request.riskId;
             this.status = request.status;
         } 
@@ -98,6 +112,21 @@ public class DescribeCheckWarningCountRequest extends Request {
         public Builder checkId(Long checkId) {
             this.putQueryParameter("CheckId", checkId);
             this.checkId = checkId;
+            return this;
+        }
+
+        /**
+         * <p>The ID of the member accounts in the resource folder. This is an Alibaba Cloud account.</p>
+         * <blockquote>
+         * <p>Invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to retrieve this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

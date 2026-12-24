@@ -22,9 +22,14 @@ public class DeletePrivateRegistryRequest extends Request {
     @com.aliyun.core.annotation.Validation(required = true)
     private Long registryId;
 
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
     private DeletePrivateRegistryRequest(Builder builder) {
         super(builder);
         this.registryId = builder.registryId;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
     }
 
     public static Builder builder() {
@@ -47,8 +52,16 @@ public class DeletePrivateRegistryRequest extends Request {
         return this.registryId;
     }
 
+    /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
     public static final class Builder extends Request.Builder<DeletePrivateRegistryRequest, Builder> {
         private Long registryId; 
+        private Long resourceDirectoryAccountId; 
 
         private Builder() {
             super();
@@ -57,12 +70,13 @@ public class DeletePrivateRegistryRequest extends Request {
         private Builder(DeletePrivateRegistryRequest request) {
             super(request);
             this.registryId = request.registryId;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
         } 
 
         /**
          * <p>The image repository ID.</p>
          * <blockquote>
-         * <p>Call the <a href="~~PageImageRegistry~~">PageImageRegistry</a> operation to obtain this parameter.</p>
+         * <p>You can call the <a href="~~PageImageRegistry~~">PageImageRegistry</a> operation to obtain this parameter.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -72,6 +86,21 @@ public class DeletePrivateRegistryRequest extends Request {
         public Builder registryId(Long registryId) {
             this.putQueryParameter("RegistryId", registryId);
             this.registryId = registryId;
+            return this;
+        }
+
+        /**
+         * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

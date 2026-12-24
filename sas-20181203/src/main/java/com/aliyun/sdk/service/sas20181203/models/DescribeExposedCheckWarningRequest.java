@@ -22,6 +22,10 @@ public class DescribeExposedCheckWarningRequest extends Request {
     private String lang;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("TypeName")
     private String typeName;
 
@@ -32,6 +36,7 @@ public class DescribeExposedCheckWarningRequest extends Request {
     private DescribeExposedCheckWarningRequest(Builder builder) {
         super(builder);
         this.lang = builder.lang;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.typeName = builder.typeName;
         this.uuids = builder.uuids;
     }
@@ -57,6 +62,13 @@ public class DescribeExposedCheckWarningRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return typeName
      */
     public String getTypeName() {
@@ -72,6 +84,7 @@ public class DescribeExposedCheckWarningRequest extends Request {
 
     public static final class Builder extends Request.Builder<DescribeExposedCheckWarningRequest, Builder> {
         private String lang; 
+        private Long resourceDirectoryAccountId; 
         private String typeName; 
         private String uuids; 
 
@@ -82,15 +95,16 @@ public class DescribeExposedCheckWarningRequest extends Request {
         private Builder(DescribeExposedCheckWarningRequest request) {
             super(request);
             this.lang = request.lang;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.typeName = request.typeName;
             this.uuids = request.uuids;
         } 
 
         /**
-         * <p>The language type for the request and response. Default value: <strong>zh</strong>. Valid values:</p>
+         * <p>Specifies the language of the request and response. Default value: <strong>zh</strong>. Valid values:</p>
          * <ul>
          * <li><strong>zh</strong>: Chinese</li>
-         * <li><strong>en</strong>: English.</li>
+         * <li><strong>en</strong>: English</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -103,9 +117,24 @@ public class DescribeExposedCheckWarningRequest extends Request {
         }
 
         /**
-         * <p>The type to which the baseline belongs.</p>
+         * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
          * <blockquote>
-         * <p>The <strong>TypeName</strong> field returned by calling the <a href="~~DescribeRiskType~~">DescribeRiskType</a> operation.</p>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+            return this;
+        }
+
+        /**
+         * <p>Specifies the type to which the baseline belongs.</p>
+         * <blockquote>
+         * <p>The value of the <strong>TypeName</strong> field returned by the <a href="~~DescribeRiskType~~">DescribeRiskType</a> operation.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -118,9 +147,9 @@ public class DescribeExposedCheckWarningRequest extends Request {
         }
 
         /**
-         * <p>The UUID of the server to query. Separate multiple UUIDs with commas (,).</p>
+         * <p>The UUIDs of the servers to query. Separate multiple UUIDs with commas (,).</p>
          * <blockquote>
-         * <p>You can call the <a href="~~DescribeCloudCenterInstances~~">DescribeCloudCenterInstances</a> operation to obtain the UUID of a server.</p>
+         * <p>You can call the <a href="~~DescribeCloudCenterInstances~~">DescribeCloudCenterInstances</a> operation to obtain the UUIDs of the servers.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>

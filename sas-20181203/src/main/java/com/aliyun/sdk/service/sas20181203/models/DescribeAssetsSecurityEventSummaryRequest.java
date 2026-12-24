@@ -30,6 +30,10 @@ public class DescribeAssetsSecurityEventSummaryRequest extends Request {
     private String containerFieldValue;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("ResourceOwnerId")
     private Long resourceOwnerId;
 
@@ -42,6 +46,7 @@ public class DescribeAssetsSecurityEventSummaryRequest extends Request {
         this.clusterId = builder.clusterId;
         this.containerFieldName = builder.containerFieldName;
         this.containerFieldValue = builder.containerFieldValue;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.resourceOwnerId = builder.resourceOwnerId;
         this.sourceIp = builder.sourceIp;
     }
@@ -81,6 +86,13 @@ public class DescribeAssetsSecurityEventSummaryRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return resourceOwnerId
      */
     public Long getResourceOwnerId() {
@@ -98,6 +110,7 @@ public class DescribeAssetsSecurityEventSummaryRequest extends Request {
         private String clusterId; 
         private String containerFieldName; 
         private String containerFieldValue; 
+        private Long resourceDirectoryAccountId; 
         private Long resourceOwnerId; 
         private String sourceIp; 
 
@@ -110,6 +123,7 @@ public class DescribeAssetsSecurityEventSummaryRequest extends Request {
             this.clusterId = request.clusterId;
             this.containerFieldName = request.containerFieldName;
             this.containerFieldValue = request.containerFieldValue;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.resourceOwnerId = request.resourceOwnerId;
             this.sourceIp = request.sourceIp;
         } 
@@ -171,6 +185,15 @@ public class DescribeAssetsSecurityEventSummaryRequest extends Request {
         public Builder containerFieldValue(String containerFieldValue) {
             this.putQueryParameter("ContainerFieldValue", containerFieldValue);
             this.containerFieldValue = containerFieldValue;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

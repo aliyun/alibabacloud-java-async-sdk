@@ -74,7 +74,7 @@ public class DeleteCheckItemRequest extends Request {
         } 
 
         /**
-         * <p>The IDs of the check items.</p>
+         * <p>The list of check item IDs.</p>
          * <p>This parameter is required.</p>
          */
         public Builder checkIds(java.util.List<Long> checkIds) {
@@ -84,7 +84,13 @@ public class DeleteCheckItemRequest extends Request {
         }
 
         /**
-         * ResourceDirectoryAccountId.
+         * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
          */
         public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
             this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);

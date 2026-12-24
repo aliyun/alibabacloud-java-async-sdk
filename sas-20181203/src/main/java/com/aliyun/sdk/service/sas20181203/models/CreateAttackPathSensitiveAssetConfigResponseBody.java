@@ -67,7 +67,7 @@ public class CreateAttackPathSensitiveAssetConfigResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The sensitive asset configuration data for attack paths.</p>
+         * <p>The attack path sensitive asset configuration data.</p>
          */
         public Builder attackPathSensitiveAssetConfig(AttackPathSensitiveAssetConfig attackPathSensitiveAssetConfig) {
             this.attackPathSensitiveAssetConfig = attackPathSensitiveAssetConfig;
@@ -131,7 +131,7 @@ public class CreateAttackPathSensitiveAssetConfigResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The ID of the sensitive asset configuration for attack paths.</p>
+             * <p>The ID of the attack path sensitive asset configuration.</p>
              * 
              * <strong>example:</strong>
              * <p>apsac-123</p>

@@ -34,6 +34,10 @@ public class DescribeCustomBlockInstancesRequest extends Request {
     private Integer pageSize;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("ResourceOwnerId")
     private Long resourceOwnerId;
 
@@ -47,6 +51,7 @@ public class DescribeCustomBlockInstancesRequest extends Request {
         this.bound = builder.bound;
         this.currentPage = builder.currentPage;
         this.pageSize = builder.pageSize;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.resourceOwnerId = builder.resourceOwnerId;
         this.status = builder.status;
     }
@@ -93,6 +98,13 @@ public class DescribeCustomBlockInstancesRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return resourceOwnerId
      */
     public Long getResourceOwnerId() {
@@ -111,6 +123,7 @@ public class DescribeCustomBlockInstancesRequest extends Request {
         private String bound; 
         private Integer currentPage; 
         private Integer pageSize; 
+        private Long resourceDirectoryAccountId; 
         private Long resourceOwnerId; 
         private Integer status; 
 
@@ -124,15 +137,17 @@ public class DescribeCustomBlockInstancesRequest extends Request {
             this.bound = request.bound;
             this.currentPage = request.currentPage;
             this.pageSize = request.pageSize;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.resourceOwnerId = request.resourceOwnerId;
             this.status = request.status;
         } 
 
         /**
-         * <p>The IP address that you want to specify in the rule.</p>
+         * <p>The IP address blocked to prevent brute-force attacks.</p>
          * <blockquote>
-         * <p> You can call the <a href="~~DescribeCustomBlockRecords~~">DescribeCustomBlockRecords</a> operation to obtain the IP address.</p>
+         * <p>Invoke the <a href="~~DescribeCustomBlockRecords~~">DescribeCustomBlockRecords</a> operation to obtain this parameter.</p>
          * </blockquote>
+         * <p>This parameter is required. If it is not provided, the service returns an InvalidParam fault (HTTP 400), and the error message is: The parameter blockIp should not be empty.</p>
          * 
          * <strong>example:</strong>
          * <p>47.92.33.1xx</p>
@@ -144,11 +159,16 @@ public class DescribeCustomBlockInstancesRequest extends Request {
         }
 
         /**
-         * <p>The traffic direction that you want to specify in the custom rule. Valid values:</p>
+         * <p>The traffic direction disabled in the custom rule.
+         * Valid values:</p>
          * <ul>
-         * <li><strong>in</strong>: inbound</li>
-         * <li><strong>out</strong>: outbound</li>
+         * <li><strong>in</strong>: Inbound traffic. </li>
+         * <li><strong>out</strong>: Outbound traffic.</li>
          * </ul>
+         * <p>This parameter is required. If it is not provided, the service returns an InvalidParam fault (HTTP 400), and the error message is: The parameter bound should not be empty.</p>
+         * <blockquote>
+         * <p>Invoke the <a href="~~DescribeCustomBlockRecords~~">DescribeCustomBlockRecords</a> operation to obtain this parameter.</p>
+         * </blockquote>
          * 
          * <strong>example:</strong>
          * <p>in</p>
@@ -160,7 +180,7 @@ public class DescribeCustomBlockInstancesRequest extends Request {
         }
 
         /**
-         * <p>The page number. Default value: <strong>1</strong>.</p>
+         * <p>The page number of the returned results. Default value: <strong>1</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>8</p>
@@ -172,7 +192,7 @@ public class DescribeCustomBlockInstancesRequest extends Request {
         }
 
         /**
-         * <p>The number of entries per page. Default value: <strong>20</strong>.</p>
+         * <p>The number of check item entries to display on each page during paging in a paged query. Default value: <strong>20</strong>, which indicates that 20 check item entries are displayed on each page.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -180,6 +200,15 @@ public class DescribeCustomBlockInstancesRequest extends Request {
         public Builder pageSize(Integer pageSize) {
             this.putQueryParameter("PageSize", pageSize);
             this.pageSize = pageSize;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 
@@ -193,11 +222,11 @@ public class DescribeCustomBlockInstancesRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether the rule is enabled for the server.</p>
+         * <p>The enabling status of the rule for the corresponding instance.</p>
          * <ul>
-         * <li><strong>2</strong>: enabling failed</li>
-         * <li><strong>1</strong>: enabled</li>
-         * <li><strong>0</strong>: disabled</li>
+         * <li><strong>2</strong>: Failed to enable.</li>
+         * <li><strong>1</strong>: Enabled.</li>
+         * <li><strong>0</strong>: Disabled.</li>
          * </ul>
          * 
          * <strong>example:</strong>

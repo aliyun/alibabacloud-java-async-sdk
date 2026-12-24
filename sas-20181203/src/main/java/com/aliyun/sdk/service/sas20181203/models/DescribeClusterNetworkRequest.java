@@ -23,6 +23,10 @@ public class DescribeClusterNetworkRequest extends Request {
     private Long endTime;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("StartTime")
     @com.aliyun.core.annotation.Validation(required = true)
     private Long startTime;
@@ -30,6 +34,7 @@ public class DescribeClusterNetworkRequest extends Request {
     private DescribeClusterNetworkRequest(Builder builder) {
         super(builder);
         this.endTime = builder.endTime;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.startTime = builder.startTime;
     }
 
@@ -54,6 +59,13 @@ public class DescribeClusterNetworkRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return startTime
      */
     public Long getStartTime() {
@@ -62,6 +74,7 @@ public class DescribeClusterNetworkRequest extends Request {
 
     public static final class Builder extends Request.Builder<DescribeClusterNetworkRequest, Builder> {
         private Long endTime; 
+        private Long resourceDirectoryAccountId; 
         private Long startTime; 
 
         private Builder() {
@@ -71,6 +84,7 @@ public class DescribeClusterNetworkRequest extends Request {
         private Builder(DescribeClusterNetworkRequest request) {
             super(request);
             this.endTime = request.endTime;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.startTime = request.startTime;
         } 
 
@@ -87,6 +101,21 @@ public class DescribeClusterNetworkRequest extends Request {
         public Builder endTime(Long endTime) {
             this.putQueryParameter("EndTime", endTime);
             this.endTime = endTime;
+            return this;
+        }
+
+        /**
+         * <p>The ID of the member account in the resource folder (Alibaba Cloud account).</p>
+         * <blockquote>
+         * <p>You can call the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

@@ -18,12 +18,17 @@ import com.aliyun.sdk.gateway.pop.models.*;
  */
 public class DeleteInterceptionTargetRequest extends Request {
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("TargetIds")
     @com.aliyun.core.annotation.Validation(required = true)
     private String targetIds;
 
     private DeleteInterceptionTargetRequest(Builder builder) {
         super(builder);
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.targetIds = builder.targetIds;
     }
 
@@ -41,6 +46,13 @@ public class DeleteInterceptionTargetRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return targetIds
      */
     public String getTargetIds() {
@@ -48,6 +60,7 @@ public class DeleteInterceptionTargetRequest extends Request {
     }
 
     public static final class Builder extends Request.Builder<DeleteInterceptionTargetRequest, Builder> {
+        private Long resourceDirectoryAccountId; 
         private String targetIds; 
 
         private Builder() {
@@ -56,11 +69,27 @@ public class DeleteInterceptionTargetRequest extends Request {
 
         private Builder(DeleteInterceptionTargetRequest request) {
             super(request);
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.targetIds = request.targetIds;
         } 
 
         /**
-         * <p>The list of network object IDs to delete.</p>
+         * <p>The ID of the member accounts in the resource folder (Alibaba Cloud accounts).</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+            return this;
+        }
+
+        /**
+         * <p>The list of IDs of the network objects to be deleted.</p>
          * <blockquote>
          * <p>You can call the <a href="~~ListInterceptionTargetPage~~">ListInterceptionTargetPage</a> operation to obtain this parameter.</p>
          * </blockquote>

@@ -4731,7 +4731,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Gets the list of cloud asset data operators.</p>
+     * <p>Get the list of cloud asset data operators.</p>
      * 
      * @param request the request parameters of ListCloudAssetMatchOperators  ListCloudAssetMatchOperatorsRequest
      * @return ListCloudAssetMatchOperatorsResponse

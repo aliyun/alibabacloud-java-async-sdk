@@ -23,6 +23,10 @@ public class DeleteSearchConditionRequest extends Request {
     private String name;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("SourceIp")
     private String sourceIp;
 
@@ -33,6 +37,7 @@ public class DeleteSearchConditionRequest extends Request {
     private DeleteSearchConditionRequest(Builder builder) {
         super(builder);
         this.name = builder.name;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.sourceIp = builder.sourceIp;
         this.type = builder.type;
     }
@@ -58,6 +63,13 @@ public class DeleteSearchConditionRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return sourceIp
      */
     public String getSourceIp() {
@@ -73,6 +85,7 @@ public class DeleteSearchConditionRequest extends Request {
 
     public static final class Builder extends Request.Builder<DeleteSearchConditionRequest, Builder> {
         private String name; 
+        private Long resourceDirectoryAccountId; 
         private String sourceIp; 
         private String type; 
 
@@ -83,14 +96,15 @@ public class DeleteSearchConditionRequest extends Request {
         private Builder(DeleteSearchConditionRequest request) {
             super(request);
             this.name = request.name;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.sourceIp = request.sourceIp;
             this.type = request.type;
         } 
 
         /**
-         * <p>The name of the saved search condition.</p>
+         * <p>The name of the frequently used filter condition.</p>
          * <blockquote>
-         * <p>Call the <a href="~~DescribeSearchCondition~~">DescribeSearchCondition</a> operation to obtain the name.</p>
+         * <p>Call the <a href="~~DescribeSearchCondition~~">DescribeSearchCondition</a> operation to obtain the value.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -104,7 +118,22 @@ public class DeleteSearchConditionRequest extends Request {
         }
 
         /**
-         * <p>The IP address of the access source.</p>
+         * <p>The ID of the member accounts in the resource folder. The ID is an Alibaba Cloud account ID.</p>
+         * <blockquote>
+         * <p>Invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to query the value of this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+            return this;
+        }
+
+        /**
+         * <p>The source IP address.</p>
          * 
          * <strong>example:</strong>
          * <p>19.12.XX.XX</p>
@@ -119,7 +148,7 @@ public class DeleteSearchConditionRequest extends Request {
          * <p>The asset type. Default value: ecs. Valid values:</p>
          * <ul>
          * <li><strong>ecs</strong>: host asset</li>
-         * <li><strong>cloud_product</strong>: cloud service.</li>
+         * <li><strong>cloud_product</strong>: cloud service</li>
          * </ul>
          * 
          * <strong>example:</strong>

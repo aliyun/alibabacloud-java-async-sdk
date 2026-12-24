@@ -67,7 +67,7 @@ public class CreateBackupPolicyResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The information about the anti-ransomware policy.</p>
+         * <p>The information about the protection policy.</p>
          */
         public Builder backupPolicy(BackupPolicy backupPolicy) {
             this.backupPolicy = backupPolicy;
@@ -144,7 +144,7 @@ public class CreateBackupPolicyResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The ID of the anti-ransomware policy.</p>
+             * <p>The ID of the anti-ransomware protection policy.</p>
              * 
              * <strong>example:</strong>
              * <p>1301575</p>
@@ -157,11 +157,11 @@ public class CreateBackupPolicyResponseBody extends TeaModel {
             /**
              * <p>The status of the policy. Valid values:</p>
              * <ul>
-             * <li><strong>enabled</strong>: The protection is enabled.</li>
-             * <li><strong>disabled</strong>: The protection is disabled.</li>
+             * <li><strong>enabled</strong>: Protection is enabled.</li>
+             * <li><strong>disabled</strong>: Protection is disabled.</li>
              * </ul>
              * <blockquote>
-             * <p>By default, the protection is enabled after the policy is created.</p>
+             * <p>By default, protection is enabled after the policy is created.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>

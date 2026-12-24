@@ -324,7 +324,7 @@ public class DescribeHybridProxyClusterListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The access address of the cluster, which can be an IP address or a domain name.</p>
+             * <p>The access address of the cluster, which is an IP address or a domain name.</p>
              * 
              * <strong>example:</strong>
              * <p>114.115.XXX.XXX</p>
@@ -335,7 +335,7 @@ public class DescribeHybridProxyClusterListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The timestamp of the last heartbeat from the cluster. Unit: milliseconds.</p>
+             * <p>The timestamp of the last heartbeat of the cluster. Unit: milliseconds.</p>
              * 
              * <strong>example:</strong>
              * <p>1608304654000</p>
@@ -475,7 +475,7 @@ public class DescribeHybridProxyClusterListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The page number of the current page in a paging query.</p>
+             * <p>The page number of the current page during paging in a paged query.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -486,7 +486,7 @@ public class DescribeHybridProxyClusterListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The maximum number of entries returned per page in a paging query.</p>
+             * <p>The maximum number of entries per page during paging in a paged query.</p>
              * 
              * <strong>example:</strong>
              * <p>20</p>

@@ -23,6 +23,10 @@ public class DeleteLoginBaseConfigRequest extends Request {
     private String config;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("Target")
     private String target;
 
@@ -34,6 +38,7 @@ public class DeleteLoginBaseConfigRequest extends Request {
     private DeleteLoginBaseConfigRequest(Builder builder) {
         super(builder);
         this.config = builder.config;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.target = builder.target;
         this.type = builder.type;
     }
@@ -59,6 +64,13 @@ public class DeleteLoginBaseConfigRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return target
      */
     public String getTarget() {
@@ -74,6 +86,7 @@ public class DeleteLoginBaseConfigRequest extends Request {
 
     public static final class Builder extends Request.Builder<DeleteLoginBaseConfigRequest, Builder> {
         private String config; 
+        private Long resourceDirectoryAccountId; 
         private String target; 
         private String type; 
 
@@ -84,28 +97,19 @@ public class DeleteLoginBaseConfigRequest extends Request {
         private Builder(DeleteLoginBaseConfigRequest request) {
             super(request);
             this.config = request.config;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.target = request.target;
             this.type = request.type;
         } 
 
         /**
-         * <p>The content of the logon security settings to delete. The content varies based on the type of the logon security settings. Valid values:</p>
+         * <p>Specifies the detailed content of the configuration to delete. Different configuration types correspond to different configuration information. Valid values:</p>
          * <ul>
-         * <li><strong>login_common_ip</strong>: approved logon IP addresses</li>
+         * <li><strong>login_common_ip</strong>: common logon IP address.<br>Example: {&quot;ip&quot;:&quot;10.23.23.23&quot;}</li>
+         * <li><strong>login_common_time</strong>: common logon time.<br>Example: {&quot;startTime&quot;:&quot;06:00:00&quot;,&quot;endTime&quot;:&quot;16:00:00&quot;}</li>
+         * <li><strong>login_common_account</strong>: common logon account.<br>Example: {&quot;account&quot;:&quot;test_account_001&quot;}</li>
+         * <li><strong>login_common_location</strong>: common logon location.<br>Example: {&quot;location&quot;:&quot;Shanghai&quot;}</li>
          * </ul>
-         * <p>Example: {&quot;ip&quot;:&quot;10.23.23.23&quot;}.</p>
-         * <ul>
-         * <li><strong>login_common_time</strong>: approved logon time ranges</li>
-         * </ul>
-         * <p>Example: {&quot;startTime&quot;:&quot;06:00:00&quot;,&quot;endTime&quot;:&quot;16:00:00&quot;}.</p>
-         * <ul>
-         * <li><strong>login_common_account</strong>: approved logon accounts</li>
-         * </ul>
-         * <p>Example: {&quot;account&quot;:&quot;test_account_001&quot;}.</p>
-         * <ul>
-         * <li><strong>login_common_location</strong>: approved logon locations</li>
-         * </ul>
-         * <p>Example: {&quot;location&quot;:&quot;Shanghai&quot;}.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -118,9 +122,18 @@ public class DeleteLoginBaseConfigRequest extends Request {
         }
 
         /**
-         * <p>The UUID of the server whose logon security settings you want to delete.</p>
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+            return this;
+        }
+
+        /**
+         * <p>Specifies the UUID of the server for which you want to delete the configuration.</p>
          * <blockquote>
-         * <p>You can call the <a href="~~DescribeCloudCenterInstances~~">DescribeCloudCenterInstances</a> operation to query the UUIDs of servers.</p>
+         * <p>You can call the <a href="~~DescribeCloudCenterInstances~~">DescribeCloudCenterInstances</a> operation to obtain the UUID of the server.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -133,12 +146,12 @@ public class DeleteLoginBaseConfigRequest extends Request {
         }
 
         /**
-         * <p>The type of the logon security settings to delete. Valid values:</p>
+         * <p>Specifies the type of the common logon configuration to delete. Valid values:</p>
          * <ul>
-         * <li><strong>login_common_ip</strong>: approved logon IP addresses</li>
-         * <li><strong>login_common_time</strong>: approved logon time ranges</li>
-         * <li><strong>login_common_account</strong>: approved logon accounts</li>
-         * <li><strong>login_common_location</strong>: approved logon locations</li>
+         * <li><strong>login_common_ip</strong>: common logon IP address</li>
+         * <li><strong>login_common_time</strong>: common logon time</li>
+         * <li><strong>login_common_account</strong>: common logon account</li>
+         * <li><strong>login_common_location</strong>: common logon location</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 

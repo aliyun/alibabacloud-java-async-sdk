@@ -46,6 +46,10 @@ public class DescribeClusterImageSecuritySummaryRequest extends Request {
     private String imageTag;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("ResourceOwnerId")
     private Long resourceOwnerId;
 
@@ -62,6 +66,7 @@ public class DescribeClusterImageSecuritySummaryRequest extends Request {
         this.imageRepoName = builder.imageRepoName;
         this.imageRepoNamespace = builder.imageRepoNamespace;
         this.imageTag = builder.imageTag;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.resourceOwnerId = builder.resourceOwnerId;
         this.sourceIp = builder.sourceIp;
     }
@@ -129,6 +134,13 @@ public class DescribeClusterImageSecuritySummaryRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return resourceOwnerId
      */
     public Long getResourceOwnerId() {
@@ -150,6 +162,7 @@ public class DescribeClusterImageSecuritySummaryRequest extends Request {
         private String imageRepoName; 
         private String imageRepoNamespace; 
         private String imageTag; 
+        private Long resourceDirectoryAccountId; 
         private Long resourceOwnerId; 
         private String sourceIp; 
 
@@ -166,6 +179,7 @@ public class DescribeClusterImageSecuritySummaryRequest extends Request {
             this.imageRepoName = request.imageRepoName;
             this.imageRepoNamespace = request.imageRepoNamespace;
             this.imageTag = request.imageTag;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.resourceOwnerId = request.resourceOwnerId;
             this.sourceIp = request.sourceIp;
         } 
@@ -272,6 +286,21 @@ public class DescribeClusterImageSecuritySummaryRequest extends Request {
         public Builder imageTag(String imageTag) {
             this.putQueryParameter("ImageTag", imageTag);
             this.imageTag = imageTag;
+            return this;
+        }
+
+        /**
+         * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

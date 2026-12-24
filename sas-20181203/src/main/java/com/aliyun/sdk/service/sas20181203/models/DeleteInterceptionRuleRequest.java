@@ -23,12 +23,17 @@ public class DeleteInterceptionRuleRequest extends Request {
     private String clusterId;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("RuleIds")
     private java.util.List<Long> ruleIds;
 
     private DeleteInterceptionRuleRequest(Builder builder) {
         super(builder);
         this.clusterId = builder.clusterId;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.ruleIds = builder.ruleIds;
     }
 
@@ -53,6 +58,13 @@ public class DeleteInterceptionRuleRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return ruleIds
      */
     public java.util.List<Long> getRuleIds() {
@@ -61,6 +73,7 @@ public class DeleteInterceptionRuleRequest extends Request {
 
     public static final class Builder extends Request.Builder<DeleteInterceptionRuleRequest, Builder> {
         private String clusterId; 
+        private Long resourceDirectoryAccountId; 
         private java.util.List<Long> ruleIds; 
 
         private Builder() {
@@ -70,11 +83,12 @@ public class DeleteInterceptionRuleRequest extends Request {
         private Builder(DeleteInterceptionRuleRequest request) {
             super(request);
             this.clusterId = request.clusterId;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.ruleIds = request.ruleIds;
         } 
 
         /**
-         * <p>The ID of the cluster that you want to query.</p>
+         * <p>The ID of the cluster to query.</p>
          * <blockquote>
          * <p>You can call the <a href="~~DescribeGroupedContainerInstances~~">DescribeGroupedContainerInstances</a> operation to obtain this parameter.</p>
          * </blockquote>
@@ -90,7 +104,22 @@ public class DeleteInterceptionRuleRequest extends Request {
         }
 
         /**
-         * <p>The IDs of the rules that you want to delete.</p>
+         * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+            return this;
+        }
+
+        /**
+         * <p>The IDs of the rules to delete.</p>
          */
         public Builder ruleIds(java.util.List<Long> ruleIds) {
             this.putQueryParameter("RuleIds", ruleIds);

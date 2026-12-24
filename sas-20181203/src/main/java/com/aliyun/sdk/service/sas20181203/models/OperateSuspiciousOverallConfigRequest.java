@@ -148,7 +148,7 @@ public class OperateSuspiciousOverallConfigRequest extends Request {
         }
 
         /**
-         * <p>Specifies the language type for requests and response messages. Default value: <strong>zh</strong>. Valid values:</p>
+         * <p>Specifies the language of the request and response. Default value: <strong>zh</strong>. Valid values:</p>
          * <ul>
          * <li><strong>zh</strong>: Chinese</li>
          * <li><strong>en</strong>: English</li>
@@ -168,7 +168,7 @@ public class OperateSuspiciousOverallConfigRequest extends Request {
          * <ul>
          * <li><strong>true</strong>: Yes</li>
          * <li><strong>false</strong>: No<blockquote>
-         * <p>This value is valid only when <strong>config</strong> is set to <strong>on</strong>.</p>
+         * <p>This value takes effect only when <strong>Config</strong> is set to <strong>on</strong>.</p>
          * </blockquote>
          * </li>
          * </ul>
@@ -183,7 +183,13 @@ public class OperateSuspiciousOverallConfigRequest extends Request {
         }
 
         /**
-         * ResourceDirectoryAccountId.
+         * <p>The ID of the member account in the resource folder (Alibaba Cloud account).</p>
+         * <blockquote>
+         * <p>You can call the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>1766185894104675</p>
          */
         public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
             this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);

@@ -23,6 +23,10 @@ public class DescribeCloudVendorTrialConfigRequest extends Request {
     private Long authId;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("Vendor")
     @com.aliyun.core.annotation.Validation(required = true)
     private String vendor;
@@ -30,6 +34,7 @@ public class DescribeCloudVendorTrialConfigRequest extends Request {
     private DescribeCloudVendorTrialConfigRequest(Builder builder) {
         super(builder);
         this.authId = builder.authId;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.vendor = builder.vendor;
     }
 
@@ -54,6 +59,13 @@ public class DescribeCloudVendorTrialConfigRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return vendor
      */
     public String getVendor() {
@@ -62,6 +74,7 @@ public class DescribeCloudVendorTrialConfigRequest extends Request {
 
     public static final class Builder extends Request.Builder<DescribeCloudVendorTrialConfigRequest, Builder> {
         private Long authId; 
+        private Long resourceDirectoryAccountId; 
         private String vendor; 
 
         private Builder() {
@@ -71,6 +84,7 @@ public class DescribeCloudVendorTrialConfigRequest extends Request {
         private Builder(DescribeCloudVendorTrialConfigRequest request) {
             super(request);
             this.authId = request.authId;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.vendor = request.vendor;
         } 
 
@@ -87,6 +101,15 @@ public class DescribeCloudVendorTrialConfigRequest extends Request {
         public Builder authId(Long authId) {
             this.putQueryParameter("AuthId", authId);
             this.authId = authId;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

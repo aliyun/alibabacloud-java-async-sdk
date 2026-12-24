@@ -22,6 +22,10 @@ public class DescribeAssetsScaProcessNumRequest extends Request {
     private String bizType;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("UuidList")
     @com.aliyun.core.annotation.Validation(required = true)
     private java.util.List<String> uuidList;
@@ -29,6 +33,7 @@ public class DescribeAssetsScaProcessNumRequest extends Request {
     private DescribeAssetsScaProcessNumRequest(Builder builder) {
         super(builder);
         this.bizType = builder.bizType;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.uuidList = builder.uuidList;
     }
 
@@ -53,6 +58,13 @@ public class DescribeAssetsScaProcessNumRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return uuidList
      */
     public java.util.List<String> getUuidList() {
@@ -61,6 +73,7 @@ public class DescribeAssetsScaProcessNumRequest extends Request {
 
     public static final class Builder extends Request.Builder<DescribeAssetsScaProcessNumRequest, Builder> {
         private String bizType; 
+        private Long resourceDirectoryAccountId; 
         private java.util.List<String> uuidList; 
 
         private Builder() {
@@ -70,14 +83,15 @@ public class DescribeAssetsScaProcessNumRequest extends Request {
         private Builder(DescribeAssetsScaProcessNumRequest request) {
             super(request);
             this.bizType = request.bizType;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.uuidList = request.uuidList;
         } 
 
         /**
          * <p>The type of the application process. Default value: java. Valid values:</p>
          * <ul>
-         * <li><strong>java</strong></li>
-         * <li><strong>php</strong></li>
+         * <li><strong>java</strong>: Java process.</li>
+         * <li><strong>php</strong>: PHP process.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -86,6 +100,15 @@ public class DescribeAssetsScaProcessNumRequest extends Request {
         public Builder bizType(String bizType) {
             this.putQueryParameter("BizType", bizType);
             this.bizType = bizType;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

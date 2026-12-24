@@ -21,9 +21,14 @@ public class DeleteMaliciousNoteRequest extends Request {
     @com.aliyun.core.annotation.NameInMap("NoteId")
     private Long noteId;
 
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
     private DeleteMaliciousNoteRequest(Builder builder) {
         super(builder);
         this.noteId = builder.noteId;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
     }
 
     public static Builder builder() {
@@ -46,8 +51,16 @@ public class DeleteMaliciousNoteRequest extends Request {
         return this.noteId;
     }
 
+    /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
     public static final class Builder extends Request.Builder<DeleteMaliciousNoteRequest, Builder> {
         private Long noteId; 
+        private Long resourceDirectoryAccountId; 
 
         private Builder() {
             super();
@@ -56,13 +69,12 @@ public class DeleteMaliciousNoteRequest extends Request {
         private Builder(DeleteMaliciousNoteRequest request) {
             super(request);
             this.noteId = request.noteId;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
         } 
 
         /**
-         * <p>The ID of the note record.</p>
-         * <blockquote>
-         * <p>Call the <a href="~~ListAgentlessMaliciousFiles~~">ListAgentlessMaliciousFiles</a> operation to obtain this parameter from the NoteId field.</p>
-         * </blockquote>
+         * <p>The ID of the note record.
+         * You can call the <a href="~~ListAgentlessMaliciousFiles~~">ListAgentlessMaliciousFiles</a> operation to obtain the value of the NoteId field.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -70,6 +82,19 @@ public class DeleteMaliciousNoteRequest extends Request {
         public Builder noteId(Long noteId) {
             this.putQueryParameter("NoteId", noteId);
             this.noteId = noteId;
+            return this;
+        }
+
+        /**
+         * <p>The ID of the member accounts in the resource folder, which is an Alibaba Cloud account.
+         * You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

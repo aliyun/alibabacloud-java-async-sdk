@@ -22,6 +22,10 @@ public class DescribeContainerServiceK8sClusterNamespacesRequest extends Request
     private String clusterId;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("ResourceOwnerId")
     private Long resourceOwnerId;
 
@@ -32,6 +36,7 @@ public class DescribeContainerServiceK8sClusterNamespacesRequest extends Request
     private DescribeContainerServiceK8sClusterNamespacesRequest(Builder builder) {
         super(builder);
         this.clusterId = builder.clusterId;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.resourceOwnerId = builder.resourceOwnerId;
         this.sourceIp = builder.sourceIp;
     }
@@ -57,6 +62,13 @@ public class DescribeContainerServiceK8sClusterNamespacesRequest extends Request
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return resourceOwnerId
      */
     public Long getResourceOwnerId() {
@@ -72,6 +84,7 @@ public class DescribeContainerServiceK8sClusterNamespacesRequest extends Request
 
     public static final class Builder extends Request.Builder<DescribeContainerServiceK8sClusterNamespacesRequest, Builder> {
         private String clusterId; 
+        private Long resourceDirectoryAccountId; 
         private Long resourceOwnerId; 
         private String sourceIp; 
 
@@ -82,6 +95,7 @@ public class DescribeContainerServiceK8sClusterNamespacesRequest extends Request
         private Builder(DescribeContainerServiceK8sClusterNamespacesRequest request) {
             super(request);
             this.clusterId = request.clusterId;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.resourceOwnerId = request.resourceOwnerId;
             this.sourceIp = request.sourceIp;
         } 
@@ -95,6 +109,15 @@ public class DescribeContainerServiceK8sClusterNamespacesRequest extends Request
         public Builder clusterId(String clusterId) {
             this.putQueryParameter("ClusterId", clusterId);
             this.clusterId = clusterId;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

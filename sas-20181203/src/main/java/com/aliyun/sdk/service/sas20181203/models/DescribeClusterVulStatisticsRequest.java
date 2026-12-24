@@ -22,12 +22,17 @@ public class DescribeClusterVulStatisticsRequest extends Request {
     private String clusterId;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("Types")
     private String types;
 
     private DescribeClusterVulStatisticsRequest(Builder builder) {
         super(builder);
         this.clusterId = builder.clusterId;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.types = builder.types;
     }
 
@@ -52,6 +57,13 @@ public class DescribeClusterVulStatisticsRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return types
      */
     public String getTypes() {
@@ -60,6 +72,7 @@ public class DescribeClusterVulStatisticsRequest extends Request {
 
     public static final class Builder extends Request.Builder<DescribeClusterVulStatisticsRequest, Builder> {
         private String clusterId; 
+        private Long resourceDirectoryAccountId; 
         private String types; 
 
         private Builder() {
@@ -69,6 +82,7 @@ public class DescribeClusterVulStatisticsRequest extends Request {
         private Builder(DescribeClusterVulStatisticsRequest request) {
             super(request);
             this.clusterId = request.clusterId;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.types = request.types;
         } 
 
@@ -81,6 +95,15 @@ public class DescribeClusterVulStatisticsRequest extends Request {
         public Builder clusterId(String clusterId) {
             this.putQueryParameter("ClusterId", clusterId);
             this.clusterId = clusterId;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

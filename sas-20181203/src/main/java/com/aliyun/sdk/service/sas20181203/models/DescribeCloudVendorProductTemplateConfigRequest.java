@@ -22,12 +22,17 @@ public class DescribeCloudVendorProductTemplateConfigRequest extends Request {
     private String lang;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("Vendor")
     private String vendor;
 
     private DescribeCloudVendorProductTemplateConfigRequest(Builder builder) {
         super(builder);
         this.lang = builder.lang;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.vendor = builder.vendor;
     }
 
@@ -52,6 +57,13 @@ public class DescribeCloudVendorProductTemplateConfigRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return vendor
      */
     public String getVendor() {
@@ -60,6 +72,7 @@ public class DescribeCloudVendorProductTemplateConfigRequest extends Request {
 
     public static final class Builder extends Request.Builder<DescribeCloudVendorProductTemplateConfigRequest, Builder> {
         private String lang; 
+        private Long resourceDirectoryAccountId; 
         private String vendor; 
 
         private Builder() {
@@ -69,11 +82,12 @@ public class DescribeCloudVendorProductTemplateConfigRequest extends Request {
         private Builder(DescribeCloudVendorProductTemplateConfigRequest request) {
             super(request);
             this.lang = request.lang;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.vendor = request.vendor;
         } 
 
         /**
-         * <p>Set the language type for request and response messages, default is <strong>zh</strong>. Values:</p>
+         * <p>Specifies the language of the request and response. Default value: <strong>zh</strong>. Valid values:</p>
          * <ul>
          * <li><strong>zh</strong>: Chinese</li>
          * <li><strong>en</strong>: English</li>
@@ -89,9 +103,18 @@ public class DescribeCloudVendorProductTemplateConfigRequest extends Request {
         }
 
         /**
-         * <p>Cloud asset vendor. Values:</p>
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+            return this;
+        }
+
+        /**
+         * <p>The cloud asset vendor. Valid values:</p>
          * <ul>
-         * <li><strong>CHAITIN</strong>: Chaitin Technology</li>
+         * <li><strong>CHAITIN</strong>: Chaitin</li>
          * <li><strong>FORTINET</strong>: Fortinet</li>
          * <li><strong>THREATBOOK</strong>: ThreatBook</li>
          * </ul>

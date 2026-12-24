@@ -26,6 +26,10 @@ public class DescribeCheckFixDetailsRequest extends Request {
     private String lang;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("RiskId")
     private Long riskId;
 
@@ -33,6 +37,7 @@ public class DescribeCheckFixDetailsRequest extends Request {
         super(builder);
         this.checkIds = builder.checkIds;
         this.lang = builder.lang;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.riskId = builder.riskId;
     }
 
@@ -64,6 +69,13 @@ public class DescribeCheckFixDetailsRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return riskId
      */
     public Long getRiskId() {
@@ -73,6 +85,7 @@ public class DescribeCheckFixDetailsRequest extends Request {
     public static final class Builder extends Request.Builder<DescribeCheckFixDetailsRequest, Builder> {
         private String checkIds; 
         private String lang; 
+        private Long resourceDirectoryAccountId; 
         private Long riskId; 
 
         private Builder() {
@@ -83,6 +96,7 @@ public class DescribeCheckFixDetailsRequest extends Request {
             super(request);
             this.checkIds = request.checkIds;
             this.lang = request.lang;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.riskId = request.riskId;
         } 
 
@@ -114,6 +128,15 @@ public class DescribeCheckFixDetailsRequest extends Request {
         public Builder lang(String lang) {
             this.putQueryParameter("Lang", lang);
             this.lang = lang;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

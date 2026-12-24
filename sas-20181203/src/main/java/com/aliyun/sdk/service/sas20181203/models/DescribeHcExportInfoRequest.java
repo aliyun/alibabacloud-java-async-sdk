@@ -21,9 +21,14 @@ public class DescribeHcExportInfoRequest extends Request {
     @com.aliyun.core.annotation.NameInMap("ExportId")
     private Long exportId;
 
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
     private DescribeHcExportInfoRequest(Builder builder) {
         super(builder);
         this.exportId = builder.exportId;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
     }
 
     public static Builder builder() {
@@ -46,8 +51,16 @@ public class DescribeHcExportInfoRequest extends Request {
         return this.exportId;
     }
 
+    /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
     public static final class Builder extends Request.Builder<DescribeHcExportInfoRequest, Builder> {
         private Long exportId; 
+        private Long resourceDirectoryAccountId; 
 
         private Builder() {
             super();
@@ -56,6 +69,7 @@ public class DescribeHcExportInfoRequest extends Request {
         private Builder(DescribeHcExportInfoRequest request) {
             super(request);
             this.exportId = request.exportId;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
         } 
 
         /**
@@ -71,6 +85,15 @@ public class DescribeHcExportInfoRequest extends Request {
         public Builder exportId(Long exportId) {
             this.putQueryParameter("ExportId", exportId);
             this.exportId = exportId;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

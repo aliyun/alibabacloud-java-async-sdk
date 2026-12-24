@@ -23,6 +23,10 @@ public class DescribeClusterBasicInfoRequest extends Request {
     private String clusterId;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("TargetType")
     @com.aliyun.core.annotation.Validation(required = true)
     private String targetType;
@@ -35,6 +39,7 @@ public class DescribeClusterBasicInfoRequest extends Request {
     private DescribeClusterBasicInfoRequest(Builder builder) {
         super(builder);
         this.clusterId = builder.clusterId;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.targetType = builder.targetType;
         this.type = builder.type;
     }
@@ -60,6 +65,13 @@ public class DescribeClusterBasicInfoRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return targetType
      */
     public String getTargetType() {
@@ -75,6 +87,7 @@ public class DescribeClusterBasicInfoRequest extends Request {
 
     public static final class Builder extends Request.Builder<DescribeClusterBasicInfoRequest, Builder> {
         private String clusterId; 
+        private Long resourceDirectoryAccountId; 
         private String targetType; 
         private String type; 
 
@@ -85,12 +98,13 @@ public class DescribeClusterBasicInfoRequest extends Request {
         private Builder(DescribeClusterBasicInfoRequest request) {
             super(request);
             this.clusterId = request.clusterId;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.targetType = request.targetType;
             this.type = request.type;
         } 
 
         /**
-         * <p>The ID of the cluster that you want to query.</p>
+         * <p>The ID of the cluster to query.</p>
          * <blockquote>
          * <p>You can call the <a href="~~DescribeGroupedContainerInstances~~">DescribeGroupedContainerInstances</a> operation to obtain this parameter.</p>
          * </blockquote>
@@ -106,9 +120,24 @@ public class DescribeClusterBasicInfoRequest extends Request {
         }
 
         /**
-         * <p>The operation dimension of the target switch configuration. Valid values:</p>
+         * <p>The ID of the member accounts of the resource folder (Alibaba Cloud account).</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+            return this;
+        }
+
+        /**
+         * <p>The operation dimension for the target switch configuration. Valid values:</p>
          * <ul>
-         * <li><strong>Cluster</strong>: cluster ID.</li>
+         * <li><strong>Cluster</strong>: cluster ID</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 
@@ -125,7 +154,7 @@ public class DescribeClusterBasicInfoRequest extends Request {
          * <p>The configuration type. Valid values:</p>
          * <ul>
          * <li><strong>containerNetwork</strong>: container network topology switch</li>
-         * <li><strong>interceptionSwitch</strong>: cluster microsegmentation switch.</li>
+         * <li><strong>interceptionSwitch</strong>: cluster micro-segmentation switch</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 

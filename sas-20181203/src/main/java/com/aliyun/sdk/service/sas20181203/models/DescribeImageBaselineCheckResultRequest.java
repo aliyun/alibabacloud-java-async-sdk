@@ -43,6 +43,10 @@ public class DescribeImageBaselineCheckResultRequest extends Request {
     private Integer pageSize;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("RiskLevel")
     private String riskLevel;
 
@@ -58,6 +62,7 @@ public class DescribeImageBaselineCheckResultRequest extends Request {
         this.imageUuid = builder.imageUuid;
         this.lang = builder.lang;
         this.pageSize = builder.pageSize;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.riskLevel = builder.riskLevel;
         this.scanRange = builder.scanRange;
     }
@@ -118,6 +123,13 @@ public class DescribeImageBaselineCheckResultRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return riskLevel
      */
     public String getRiskLevel() {
@@ -138,6 +150,7 @@ public class DescribeImageBaselineCheckResultRequest extends Request {
         private String imageUuid; 
         private String lang; 
         private Integer pageSize; 
+        private Long resourceDirectoryAccountId; 
         private String riskLevel; 
         private java.util.List<String> scanRange; 
 
@@ -153,6 +166,7 @@ public class DescribeImageBaselineCheckResultRequest extends Request {
             this.imageUuid = request.imageUuid;
             this.lang = request.lang;
             this.pageSize = request.pageSize;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.riskLevel = request.riskLevel;
             this.scanRange = request.scanRange;
         } 
@@ -188,7 +202,7 @@ public class DescribeImageBaselineCheckResultRequest extends Request {
         }
 
         /**
-         * <p>The page number of the current page when paging in a paged query. Default value: 20, which indicates the first page.</p>
+         * <p>The page number of the current page during a paging query. Default value: 20, which indicates the first page.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -200,7 +214,7 @@ public class DescribeImageBaselineCheckResultRequest extends Request {
         }
 
         /**
-         * <p>The UUID of the image.</p>
+         * <p>The image UUID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -229,7 +243,7 @@ public class DescribeImageBaselineCheckResultRequest extends Request {
         }
 
         /**
-         * <p>The number of logon configuration entries to return on each page when paging in a paged query. Default value: <strong>20</strong>, which indicates that 20 logon configuration entries are displayed on each page.</p>
+         * <p>The number of logon configuration entries to return on each page during a paging query. Default value: <strong>20</strong>, which indicates that 20 logon configuration entries are returned on each page.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -241,13 +255,28 @@ public class DescribeImageBaselineCheckResultRequest extends Request {
         }
 
         /**
-         * <p>The risk level of the baselines to query. Separate multiple risk levels with commas (,). By default, all risk levels are queried. Valid values:</p>
+         * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+            return this;
+        }
+
+        /**
+         * <p>The risk level of the baseline to query. Separate multiple levels with commas (,). By default, all levels are queried. Valid values:</p>
          * <ul>
-         * <li><p><strong>high</strong>: high risk</p>
+         * <li><p><strong>high</strong>: high-risk</p>
          * </li>
-         * <li><p><strong>medium</strong>: medium risk</p>
+         * <li><p><strong>medium</strong>: medium-risk</p>
          * </li>
-         * <li><p><strong>low</strong>: low risk</p>
+         * <li><p><strong>low</strong>: low-risk</p>
          * </li>
          * </ul>
          * 

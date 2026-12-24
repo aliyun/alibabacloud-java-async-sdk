@@ -18,12 +18,17 @@ import com.aliyun.sdk.gateway.pop.models.*;
  */
 public class DescribeBackupClientsRequest extends Request {
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("SupportRegionId")
     @com.aliyun.core.annotation.Validation(required = true)
     private String supportRegionId;
 
     private DescribeBackupClientsRequest(Builder builder) {
         super(builder);
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.supportRegionId = builder.supportRegionId;
     }
 
@@ -41,6 +46,13 @@ public class DescribeBackupClientsRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return supportRegionId
      */
     public String getSupportRegionId() {
@@ -48,6 +60,7 @@ public class DescribeBackupClientsRequest extends Request {
     }
 
     public static final class Builder extends Request.Builder<DescribeBackupClientsRequest, Builder> {
+        private Long resourceDirectoryAccountId; 
         private String supportRegionId; 
 
         private Builder() {
@@ -56,8 +69,24 @@ public class DescribeBackupClientsRequest extends Request {
 
         private Builder(DescribeBackupClientsRequest request) {
             super(request);
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.supportRegionId = request.supportRegionId;
         } 
+
+        /**
+         * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+            return this;
+        }
 
         /**
          * <p>The region supported by the anti-ransomware feature to query. You can call the <a href="~~DescribeSupportRegion~~">DescribeSupportRegion</a> operation to query the regions supported by the anti-ransomware feature.</p>

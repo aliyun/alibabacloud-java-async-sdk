@@ -18,6 +18,10 @@ import com.aliyun.sdk.gateway.pop.models.*;
  */
 public class DescribeCommonOverallConfigListRequest extends Request {
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("SourceIp")
     private String sourceIp;
 
@@ -28,6 +32,7 @@ public class DescribeCommonOverallConfigListRequest extends Request {
 
     private DescribeCommonOverallConfigListRequest(Builder builder) {
         super(builder);
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.sourceIp = builder.sourceIp;
         this.typeList = builder.typeList;
     }
@@ -46,6 +51,13 @@ public class DescribeCommonOverallConfigListRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return sourceIp
      */
     public String getSourceIp() {
@@ -60,6 +72,7 @@ public class DescribeCommonOverallConfigListRequest extends Request {
     }
 
     public static final class Builder extends Request.Builder<DescribeCommonOverallConfigListRequest, Builder> {
+        private Long resourceDirectoryAccountId; 
         private String sourceIp; 
         private java.util.List<String> typeList; 
 
@@ -69,12 +82,22 @@ public class DescribeCommonOverallConfigListRequest extends Request {
 
         private Builder(DescribeCommonOverallConfigListRequest request) {
             super(request);
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.sourceIp = request.sourceIp;
             this.typeList = request.typeList;
         } 
 
         /**
-         * <p>The source IP address of the request.</p>
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+            return this;
+        }
+
+        /**
+         * <p>The source IP address.</p>
          * 
          * <strong>example:</strong>
          * <p>119.136.XX.XX</p>
@@ -86,10 +109,7 @@ public class DescribeCommonOverallConfigListRequest extends Request {
         }
 
         /**
-         * <p>The types of the configuration items.</p>
-         * <blockquote>
-         * <p> You can query up to 50 types at a time.</p>
-         * </blockquote>
+         * <p>The list of configuration types. A single query supports a maximum of 50 configuration types.</p>
          * <p>This parameter is required.</p>
          */
         public Builder typeList(java.util.List<String> typeList) {

@@ -22,9 +22,14 @@ public class DeleteInstallCodeRequest extends Request {
     @com.aliyun.core.annotation.Validation(required = true)
     private String captchaCode;
 
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
     private DeleteInstallCodeRequest(Builder builder) {
         super(builder);
         this.captchaCode = builder.captchaCode;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
     }
 
     public static Builder builder() {
@@ -47,8 +52,16 @@ public class DeleteInstallCodeRequest extends Request {
         return this.captchaCode;
     }
 
+    /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
     public static final class Builder extends Request.Builder<DeleteInstallCodeRequest, Builder> {
         private String captchaCode; 
+        private Long resourceDirectoryAccountId; 
 
         private Builder() {
             super();
@@ -57,6 +70,7 @@ public class DeleteInstallCodeRequest extends Request {
         private Builder(DeleteInstallCodeRequest request) {
             super(request);
             this.captchaCode = request.captchaCode;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
         } 
 
         /**
@@ -72,6 +86,15 @@ public class DeleteInstallCodeRequest extends Request {
         public Builder captchaCode(String captchaCode) {
             this.putQueryParameter("CaptchaCode", captchaCode);
             this.captchaCode = captchaCode;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

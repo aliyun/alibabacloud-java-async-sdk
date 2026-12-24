@@ -158,7 +158,7 @@ public class CreateAttackPathWhitelistRequest extends Request {
          * <p>The path name.</p>
          * <blockquote>
          * <p>You can call <a href="~~ListAvailableAttackPath~~">ListAvailableAttackPath</a> to query the path name.
-         * This parameter is required. If this parameter is not specified, the API returns a 400 InvalidParam error.</p>
+         * This parameter is required. If you do not specify this parameter, the API returns a 400 InvalidParam error.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -199,7 +199,13 @@ public class CreateAttackPathWhitelistRequest extends Request {
         }
 
         /**
-         * ResourceDirectoryAccountId.
+         * <p>The ID of the member accounts in the resource folder. The member accounts are Alibaba Cloud accounts.</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
          */
         public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
             this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
@@ -223,8 +229,8 @@ public class CreateAttackPathWhitelistRequest extends Request {
         /**
          * <p>The whitelist type. Valid values:</p>
          * <ul>
-         * <li><strong>ALL_ASSET</strong>: all assets.</li>
-         * <li><strong>PART_ASSET</strong>: partial assets.</li>
+         * <li><strong>ALL_ASSET</strong>: All assets.</li>
+         * <li><strong>PART_ASSET</strong>: Partial assets.</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 
@@ -377,9 +383,9 @@ public class CreateAttackPathWhitelistRequest extends Request {
             }
 
             /**
-             * <p>The instance ID of the cloud service asset.</p>
+             * <p>Instance ID of the cloud service asset instance.</p>
              * <blockquote>
-             * <p>You can call <a href="~~ListCloudAssetInstances~~">ListCloudAssetInstances</a> to query the instance ID of the cloud service asset.</p>
+             * <p>You can call <a href="~~ListCloudAssetInstances~~">ListCloudAssetInstances</a> to query instance ID of the cloud service asset instance.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -393,8 +399,8 @@ public class CreateAttackPathWhitelistRequest extends Request {
             /**
              * <p>The node type. Valid values:</p>
              * <ul>
-             * <li><strong>start</strong>: start node.</li>
-             * <li><strong>end</strong>: end node.</li>
+             * <li><strong>start</strong>: Start node.</li>
+             * <li><strong>end</strong>: End node.</li>
              * </ul>
              * 
              * <strong>example:</strong>
