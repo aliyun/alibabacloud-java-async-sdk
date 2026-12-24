@@ -141,7 +141,7 @@ public class UpdateOrganizationResponseBody extends TeaModel {
          * <p>The HTTP status code.</p>
          * 
          * <strong>example:</strong>
-         * <p>None</p>
+         * <p>200</p>
          */
         public Builder httpStatusCode(Integer httpStatusCode) {
             this.httpStatusCode = httpStatusCode;
@@ -160,7 +160,7 @@ public class UpdateOrganizationResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The unique ID of the request.</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>EC0B0D42-A88C-55F5-AF48-498B8207F6BC</p>
@@ -335,7 +335,7 @@ public class UpdateOrganizationResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The description of the organization.</p>
+             * <p>The organization description.</p>
              * 
              * <strong>example:</strong>
              * <p>Organization description</p>
@@ -346,7 +346,7 @@ public class UpdateOrganizationResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the organization was created.</p>
+             * <p>The creation time.</p>
              * 
              * <strong>example:</strong>
              * <p>2025-12-11T02:19:27Z</p>
@@ -357,7 +357,7 @@ public class UpdateOrganizationResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the organization was updated.</p>
+             * <p>The update time.</p>
              * 
              * <strong>example:</strong>
              * <p>2025-07-08 13:59:11</p>
@@ -368,7 +368,7 @@ public class UpdateOrganizationResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the organization.</p>
+             * <p>The organization name.</p>
              * 
              * <strong>example:</strong>
              * <p>Organization name</p>
@@ -379,7 +379,7 @@ public class UpdateOrganizationResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the product namespace.</p>
+             * <p>The product namespace ID.</p>
              * 
              * <strong>example:</strong>
              * <p>namespace-1</p>
@@ -390,7 +390,7 @@ public class UpdateOrganizationResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the organization.</p>
+             * <p>The organization ID.</p>
              * 
              * <strong>example:</strong>
              * <p>org_123456789</p>

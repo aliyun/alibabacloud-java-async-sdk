@@ -153,8 +153,14 @@ public class RotateTokenPlanKeyResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("ApiKeyId")
         private String apiKeyId;
 
+        @com.aliyun.core.annotation.NameInMap("KeyType")
+        private String keyType;
+
         @com.aliyun.core.annotation.NameInMap("MaskedApiKey")
         private String maskedApiKey;
+
+        @com.aliyun.core.annotation.NameInMap("ParentApiKeyId")
+        private String parentApiKeyId;
 
         @com.aliyun.core.annotation.NameInMap("PlainApiKey")
         private String plainApiKey;
@@ -167,7 +173,9 @@ public class RotateTokenPlanKeyResponseBody extends TeaModel {
 
         private Data(Builder builder) {
             this.apiKeyId = builder.apiKeyId;
+            this.keyType = builder.keyType;
             this.maskedApiKey = builder.maskedApiKey;
+            this.parentApiKeyId = builder.parentApiKeyId;
             this.plainApiKey = builder.plainApiKey;
             this.resetAt = builder.resetAt;
             this.sourceId = builder.sourceId;
@@ -189,10 +197,24 @@ public class RotateTokenPlanKeyResponseBody extends TeaModel {
         }
 
         /**
+         * @return keyType
+         */
+        public String getKeyType() {
+            return this.keyType;
+        }
+
+        /**
          * @return maskedApiKey
          */
         public String getMaskedApiKey() {
             return this.maskedApiKey;
+        }
+
+        /**
+         * @return parentApiKeyId
+         */
+        public String getParentApiKeyId() {
+            return this.parentApiKeyId;
         }
 
         /**
@@ -218,7 +240,9 @@ public class RotateTokenPlanKeyResponseBody extends TeaModel {
 
         public static final class Builder {
             private String apiKeyId; 
+            private String keyType; 
             private String maskedApiKey; 
+            private String parentApiKeyId; 
             private String plainApiKey; 
             private String resetAt; 
             private String sourceId; 
@@ -228,7 +252,9 @@ public class RotateTokenPlanKeyResponseBody extends TeaModel {
 
             private Builder(Data model) {
                 this.apiKeyId = model.apiKeyId;
+                this.keyType = model.keyType;
                 this.maskedApiKey = model.maskedApiKey;
+                this.parentApiKeyId = model.parentApiKeyId;
                 this.plainApiKey = model.plainApiKey;
                 this.resetAt = model.resetAt;
                 this.sourceId = model.sourceId;
@@ -246,6 +272,17 @@ public class RotateTokenPlanKeyResponseBody extends TeaModel {
             }
 
             /**
+             * <p>The key type. Valid values: MAIN (primary key) and DERIVED (derived key).</p>
+             * 
+             * <strong>example:</strong>
+             * <p>MAIN</p>
+             */
+            public Builder keyType(String keyType) {
+                this.keyType = keyType;
+                return this;
+            }
+
+            /**
              * <p>The new masked API key returned by Model Studio, such as sk_***cdef.</p>
              * 
              * <strong>example:</strong>
@@ -253,6 +290,17 @@ public class RotateTokenPlanKeyResponseBody extends TeaModel {
              */
             public Builder maskedApiKey(String maskedApiKey) {
                 this.maskedApiKey = maskedApiKey;
+                return this;
+            }
+
+            /**
+             * <p>The ID of the primary seat API key corresponding to the derived key. This parameter is empty for a primary key.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>123456</p>
+             */
+            public Builder parentApiKeyId(String parentApiKeyId) {
+                this.parentApiKeyId = parentApiKeyId;
                 return this;
             }
 

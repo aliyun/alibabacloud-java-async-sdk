@@ -155,8 +155,17 @@ public class CreateTokenPlanKeyResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("Description")
         private String description;
 
+        @com.aliyun.core.annotation.NameInMap("KeyType")
+        private String keyType;
+
         @com.aliyun.core.annotation.NameInMap("MaskedApiKey")
         private String maskedApiKey;
+
+        @com.aliyun.core.annotation.NameInMap("Name")
+        private String name;
+
+        @com.aliyun.core.annotation.NameInMap("ParentApiKeyId")
+        private String parentApiKeyId;
 
         @com.aliyun.core.annotation.NameInMap("PlainApiKey")
         private String plainApiKey;
@@ -168,7 +177,10 @@ public class CreateTokenPlanKeyResponseBody extends TeaModel {
             this.apiKeyId = builder.apiKeyId;
             this.createdAt = builder.createdAt;
             this.description = builder.description;
+            this.keyType = builder.keyType;
             this.maskedApiKey = builder.maskedApiKey;
+            this.name = builder.name;
+            this.parentApiKeyId = builder.parentApiKeyId;
             this.plainApiKey = builder.plainApiKey;
             this.sourceId = builder.sourceId;
         }
@@ -203,10 +215,31 @@ public class CreateTokenPlanKeyResponseBody extends TeaModel {
         }
 
         /**
+         * @return keyType
+         */
+        public String getKeyType() {
+            return this.keyType;
+        }
+
+        /**
          * @return maskedApiKey
          */
         public String getMaskedApiKey() {
             return this.maskedApiKey;
+        }
+
+        /**
+         * @return name
+         */
+        public String getName() {
+            return this.name;
+        }
+
+        /**
+         * @return parentApiKeyId
+         */
+        public String getParentApiKeyId() {
+            return this.parentApiKeyId;
         }
 
         /**
@@ -227,7 +260,10 @@ public class CreateTokenPlanKeyResponseBody extends TeaModel {
             private String apiKeyId; 
             private String createdAt; 
             private String description; 
+            private String keyType; 
             private String maskedApiKey; 
+            private String name; 
+            private String parentApiKeyId; 
             private String plainApiKey; 
             private String sourceId; 
 
@@ -238,7 +274,10 @@ public class CreateTokenPlanKeyResponseBody extends TeaModel {
                 this.apiKeyId = model.apiKeyId;
                 this.createdAt = model.createdAt;
                 this.description = model.description;
+                this.keyType = model.keyType;
                 this.maskedApiKey = model.maskedApiKey;
+                this.name = model.name;
+                this.parentApiKeyId = model.parentApiKeyId;
                 this.plainApiKey = model.plainApiKey;
                 this.sourceId = model.sourceId;
             } 
@@ -277,6 +316,17 @@ public class CreateTokenPlanKeyResponseBody extends TeaModel {
             }
 
             /**
+             * <p>The key type. Valid values: MAIN: primary key. DERIVED: derived key.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>MAIN</p>
+             */
+            public Builder keyType(String keyType) {
+                this.keyType = keyType;
+                return this;
+            }
+
+            /**
              * <p>The masked API key returned by Model Studio, such as sk_***cdef.</p>
              * 
              * <strong>example:</strong>
@@ -284,6 +334,28 @@ public class CreateTokenPlanKeyResponseBody extends TeaModel {
              */
             public Builder maskedApiKey(String maskedApiKey) {
                 this.maskedApiKey = maskedApiKey;
+                return this;
+            }
+
+            /**
+             * <p>The name of the API key.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Default API key</p>
+             */
+            public Builder name(String name) {
+                this.name = name;
+                return this;
+            }
+
+            /**
+             * <p>The ID of the primary seat key corresponding to the derived key. This field is empty for primary keys.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>12345</p>
+             */
+            public Builder parentApiKeyId(String parentApiKeyId) {
+                this.parentApiKeyId = parentApiKeyId;
                 return this;
             }
 

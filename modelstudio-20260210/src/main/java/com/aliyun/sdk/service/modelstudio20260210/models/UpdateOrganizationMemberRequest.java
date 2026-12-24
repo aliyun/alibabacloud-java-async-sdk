@@ -83,7 +83,7 @@ public class UpdateOrganizationMemberRequest extends Request {
         }
 
         /**
-         * <p>The code of the new role. In batch operations, this role is applied to all specified accounts.</p>
+         * <p>The code of the new role. In batch operations, all accounts are updated to this role.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

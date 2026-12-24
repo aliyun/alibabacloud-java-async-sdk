@@ -26,10 +26,16 @@ public class CreateTokenPlanKeyRequest extends Request {
     @com.aliyun.core.annotation.NameInMap("Description")
     private String description;
 
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("Name")
+    @com.aliyun.core.annotation.Validation(maxLength = 128)
+    private String name;
+
     private CreateTokenPlanKeyRequest(Builder builder) {
         super(builder);
         this.accountId = builder.accountId;
         this.description = builder.description;
+        this.name = builder.name;
     }
 
     public static Builder builder() {
@@ -59,9 +65,17 @@ public class CreateTokenPlanKeyRequest extends Request {
         return this.description;
     }
 
+    /**
+     * @return name
+     */
+    public String getName() {
+        return this.name;
+    }
+
     public static final class Builder extends Request.Builder<CreateTokenPlanKeyRequest, Builder> {
         private String accountId; 
         private String description; 
+        private String name; 
 
         private Builder() {
             super();
@@ -71,6 +85,7 @@ public class CreateTokenPlanKeyRequest extends Request {
             super(request);
             this.accountId = request.accountId;
             this.description = request.description;
+            this.name = request.name;
         } 
 
         /**
@@ -95,6 +110,18 @@ public class CreateTokenPlanKeyRequest extends Request {
         public Builder description(String description) {
             this.putQueryParameter("Description", description);
             this.description = description;
+            return this;
+        }
+
+        /**
+         * <p>The name of the API key. If this parameter is omitted or left blank, the default API key is used.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Default API key</p>
+         */
+        public Builder name(String name) {
+            this.putQueryParameter("Name", name);
+            this.name = name;
             return this;
         }
 

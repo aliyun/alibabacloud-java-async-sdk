@@ -400,9 +400,10 @@ public class ListOrganizationMembersResponseBody extends TeaModel {
 
             /**
              * <p>Indicates whether a quota limit exists for the shared usage package.</p>
+             * <p>Example values: true/false.</p>
              * 
              * <strong>example:</strong>
-             * <p>true/false</p>
+             * <p>true</p>
              */
             public Builder hasShareLimit(Boolean hasShareLimit) {
                 this.hasShareLimit = hasShareLimit;
@@ -411,9 +412,10 @@ public class ListOrganizationMembersResponseBody extends TeaModel {
 
             /**
              * <p>Indicates whether the quota is currently available.</p>
+             * <p>Example values: true/false.</p>
              * 
              * <strong>example:</strong>
-             * <p>true/false</p>
+             * <p>true</p>
              */
             public Builder isAvailable(Boolean isAvailable) {
                 this.isAvailable = isAvailable;
@@ -875,6 +877,9 @@ public class ListOrganizationMembersResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("AccountName")
         private String accountName;
 
+        @com.aliyun.core.annotation.NameInMap("ApiKeyCount")
+        private Integer apiKeyCount;
+
         @com.aliyun.core.annotation.NameInMap("ApiKeyId")
         private String apiKeyId;
 
@@ -912,6 +917,7 @@ public class ListOrganizationMembersResponseBody extends TeaModel {
             this.accountBizId = builder.accountBizId;
             this.accountId = builder.accountId;
             this.accountName = builder.accountName;
+            this.apiKeyCount = builder.apiKeyCount;
             this.apiKeyId = builder.apiKeyId;
             this.email = builder.email;
             this.gmtCreate = builder.gmtCreate;
@@ -952,6 +958,13 @@ public class ListOrganizationMembersResponseBody extends TeaModel {
          */
         public String getAccountName() {
             return this.accountName;
+        }
+
+        /**
+         * @return apiKeyCount
+         */
+        public Integer getApiKeyCount() {
+            return this.apiKeyCount;
         }
 
         /**
@@ -1035,6 +1048,7 @@ public class ListOrganizationMembersResponseBody extends TeaModel {
             private String accountBizId; 
             private String accountId; 
             private String accountName; 
+            private Integer apiKeyCount; 
             private String apiKeyId; 
             private String email; 
             private String gmtCreate; 
@@ -1054,6 +1068,7 @@ public class ListOrganizationMembersResponseBody extends TeaModel {
                 this.accountBizId = model.accountBizId;
                 this.accountId = model.accountId;
                 this.accountName = model.accountName;
+                this.apiKeyCount = model.apiKeyCount;
                 this.apiKeyId = model.apiKeyId;
                 this.email = model.email;
                 this.gmtCreate = model.gmtCreate;
@@ -1097,6 +1112,17 @@ public class ListOrganizationMembersResponseBody extends TeaModel {
              */
             public Builder accountName(String accountName) {
                 this.accountName = accountName;
+                return this;
+            }
+
+            /**
+             * <p>The total number of undeleted enabled primary and derived keys by member accounts in the current environment without an increase in workspace filtering.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1</p>
+             */
+            public Builder apiKeyCount(Integer apiKeyCount) {
+                this.apiKeyCount = apiKeyCount;
                 return this;
             }
 
