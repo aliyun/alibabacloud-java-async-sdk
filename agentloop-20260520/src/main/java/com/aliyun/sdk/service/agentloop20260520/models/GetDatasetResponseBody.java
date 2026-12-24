@@ -20,6 +20,9 @@ public class GetDatasetResponseBody extends TeaModel {
     @com.aliyun.core.annotation.NameInMap("agentSpace")
     private String agentSpace;
 
+    @com.aliyun.core.annotation.NameInMap("attribution")
+    private Attribution attribution;
+
     @com.aliyun.core.annotation.NameInMap("createTime")
     private String createTime;
 
@@ -52,6 +55,7 @@ public class GetDatasetResponseBody extends TeaModel {
 
     private GetDatasetResponseBody(Builder builder) {
         this.agentSpace = builder.agentSpace;
+        this.attribution = builder.attribution;
         this.createTime = builder.createTime;
         this.datasetName = builder.datasetName;
         this.description = builder.description;
@@ -81,6 +85,13 @@ public class GetDatasetResponseBody extends TeaModel {
      */
     public String getAgentSpace() {
         return this.agentSpace;
+    }
+
+    /**
+     * @return attribution
+     */
+    public Attribution getAttribution() {
+        return this.attribution;
     }
 
     /**
@@ -155,6 +166,7 @@ public class GetDatasetResponseBody extends TeaModel {
 
     public static final class Builder {
         private String agentSpace; 
+        private Attribution attribution; 
         private String createTime; 
         private String datasetName; 
         private String description; 
@@ -171,6 +183,7 @@ public class GetDatasetResponseBody extends TeaModel {
 
         private Builder(GetDatasetResponseBody model) {
             this.agentSpace = model.agentSpace;
+            this.attribution = model.attribution;
             this.createTime = model.createTime;
             this.datasetName = model.datasetName;
             this.description = model.description;
@@ -191,6 +204,14 @@ public class GetDatasetResponseBody extends TeaModel {
          */
         public Builder agentSpace(String agentSpace) {
             this.agentSpace = agentSpace;
+            return this;
+        }
+
+        /**
+         * <p>复制自数据广场时的开源许可证与来源归属快照信息。</p>
+         */
+        public Builder attribution(Attribution attribution) {
+            this.attribution = attribution;
             return this;
         }
 
@@ -326,4 +347,247 @@ public class GetDatasetResponseBody extends TeaModel {
 
     } 
 
+    /**
+     * 
+     * {@link GetDatasetResponseBody} extends {@link TeaModel}
+     *
+     * <p>GetDatasetResponseBody</p>
+     */
+    public static class Attribution extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("author")
+        private String author;
+
+        @com.aliyun.core.annotation.NameInMap("catalogId")
+        private String catalogId;
+
+        @com.aliyun.core.annotation.NameInMap("license")
+        private String license;
+
+        @com.aliyun.core.annotation.NameInMap("licenseText")
+        private String licenseText;
+
+        @com.aliyun.core.annotation.NameInMap("name")
+        private String name;
+
+        @com.aliyun.core.annotation.NameInMap("notice")
+        private String notice;
+
+        @com.aliyun.core.annotation.NameInMap("releaseId")
+        private String releaseId;
+
+        @com.aliyun.core.annotation.NameInMap("sha256")
+        private String sha256;
+
+        @com.aliyun.core.annotation.NameInMap("sourceUrl")
+        private String sourceUrl;
+
+        @com.aliyun.core.annotation.NameInMap("variantId")
+        private String variantId;
+
+        private Attribution(Builder builder) {
+            this.author = builder.author;
+            this.catalogId = builder.catalogId;
+            this.license = builder.license;
+            this.licenseText = builder.licenseText;
+            this.name = builder.name;
+            this.notice = builder.notice;
+            this.releaseId = builder.releaseId;
+            this.sha256 = builder.sha256;
+            this.sourceUrl = builder.sourceUrl;
+            this.variantId = builder.variantId;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static Attribution create() {
+            return builder().build();
+        }
+
+        /**
+         * @return author
+         */
+        public String getAuthor() {
+            return this.author;
+        }
+
+        /**
+         * @return catalogId
+         */
+        public String getCatalogId() {
+            return this.catalogId;
+        }
+
+        /**
+         * @return license
+         */
+        public String getLicense() {
+            return this.license;
+        }
+
+        /**
+         * @return licenseText
+         */
+        public String getLicenseText() {
+            return this.licenseText;
+        }
+
+        /**
+         * @return name
+         */
+        public String getName() {
+            return this.name;
+        }
+
+        /**
+         * @return notice
+         */
+        public String getNotice() {
+            return this.notice;
+        }
+
+        /**
+         * @return releaseId
+         */
+        public String getReleaseId() {
+            return this.releaseId;
+        }
+
+        /**
+         * @return sha256
+         */
+        public String getSha256() {
+            return this.sha256;
+        }
+
+        /**
+         * @return sourceUrl
+         */
+        public String getSourceUrl() {
+            return this.sourceUrl;
+        }
+
+        /**
+         * @return variantId
+         */
+        public String getVariantId() {
+            return this.variantId;
+        }
+
+        public static final class Builder {
+            private String author; 
+            private String catalogId; 
+            private String license; 
+            private String licenseText; 
+            private String name; 
+            private String notice; 
+            private String releaseId; 
+            private String sha256; 
+            private String sourceUrl; 
+            private String variantId; 
+
+            private Builder() {
+            } 
+
+            private Builder(Attribution model) {
+                this.author = model.author;
+                this.catalogId = model.catalogId;
+                this.license = model.license;
+                this.licenseText = model.licenseText;
+                this.name = model.name;
+                this.notice = model.notice;
+                this.releaseId = model.releaseId;
+                this.sha256 = model.sha256;
+                this.sourceUrl = model.sourceUrl;
+                this.variantId = model.variantId;
+            } 
+
+            /**
+             * author.
+             */
+            public Builder author(String author) {
+                this.author = author;
+                return this;
+            }
+
+            /**
+             * catalogId.
+             */
+            public Builder catalogId(String catalogId) {
+                this.catalogId = catalogId;
+                return this;
+            }
+
+            /**
+             * license.
+             */
+            public Builder license(String license) {
+                this.license = license;
+                return this;
+            }
+
+            /**
+             * licenseText.
+             */
+            public Builder licenseText(String licenseText) {
+                this.licenseText = licenseText;
+                return this;
+            }
+
+            /**
+             * name.
+             */
+            public Builder name(String name) {
+                this.name = name;
+                return this;
+            }
+
+            /**
+             * notice.
+             */
+            public Builder notice(String notice) {
+                this.notice = notice;
+                return this;
+            }
+
+            /**
+             * releaseId.
+             */
+            public Builder releaseId(String releaseId) {
+                this.releaseId = releaseId;
+                return this;
+            }
+
+            /**
+             * sha256.
+             */
+            public Builder sha256(String sha256) {
+                this.sha256 = sha256;
+                return this;
+            }
+
+            /**
+             * sourceUrl.
+             */
+            public Builder sourceUrl(String sourceUrl) {
+                this.sourceUrl = sourceUrl;
+                return this;
+            }
+
+            /**
+             * variantId.
+             */
+            public Builder variantId(String variantId) {
+                this.variantId = variantId;
+                return this;
+            }
+
+            public Attribution build() {
+                return new Attribution(this);
+            } 
+
+        } 
+
+    }
 }
