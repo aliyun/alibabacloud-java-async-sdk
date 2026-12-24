@@ -841,6 +841,9 @@ public class DescribeSlowLogStatisticResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("AccountName")
         private String accountName;
 
+        @com.aliyun.core.annotation.NameInMap("App")
+        private String app;
+
         @com.aliyun.core.annotation.NameInMap("AvgCPUTime")
         private Double avgCPUTime;
 
@@ -1143,6 +1146,7 @@ public class DescribeSlowLogStatisticResponseBody extends TeaModel {
 
         private Logs(Builder builder) {
             this.accountName = builder.accountName;
+            this.app = builder.app;
             this.avgCPUTime = builder.avgCPUTime;
             this.avgCPUTimeSeconds = builder.avgCPUTimeSeconds;
             this.avgDocExamined = builder.avgDocExamined;
@@ -1258,6 +1262,13 @@ public class DescribeSlowLogStatisticResponseBody extends TeaModel {
          */
         public String getAccountName() {
             return this.accountName;
+        }
+
+        /**
+         * @return app
+         */
+        public String getApp() {
+            return this.app;
         }
 
         /**
@@ -1962,6 +1973,7 @@ public class DescribeSlowLogStatisticResponseBody extends TeaModel {
 
         public static final class Builder {
             private String accountName; 
+            private String app; 
             private Double avgCPUTime; 
             private Double avgCPUTimeSeconds; 
             private Double avgDocExamined; 
@@ -2068,6 +2080,7 @@ public class DescribeSlowLogStatisticResponseBody extends TeaModel {
 
             private Builder(Logs model) {
                 this.accountName = model.accountName;
+                this.app = model.app;
                 this.avgCPUTime = model.avgCPUTime;
                 this.avgCPUTimeSeconds = model.avgCPUTimeSeconds;
                 this.avgDocExamined = model.avgDocExamined;
@@ -2178,6 +2191,17 @@ public class DescribeSlowLogStatisticResponseBody extends TeaModel {
              */
             public Builder accountName(String accountName) {
                 this.accountName = accountName;
+                return this;
+            }
+
+            /**
+             * <p>The application identifier. It is derived from the ali-das comment at the end of the SQL statement in the slow query log and is supported only by MySQL and PolarDB for MySQL engines.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>hdm-app</p>
+             */
+            public Builder app(String app) {
+                this.app = app;
                 return this;
             }
 

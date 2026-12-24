@@ -434,7 +434,10 @@ public class ChatResponseBody extends TeaModel {
         }
 
         /**
-         * Id.
+         * <p>The SSE sequence.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>100</p>
          */
         public Builder id(Long id) {
             this.id = id;
