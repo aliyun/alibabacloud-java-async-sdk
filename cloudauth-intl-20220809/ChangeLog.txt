@@ -1,3 +1,6 @@
+2026-12-24 Version: 3.0.47
+- Generated java-async 2022-08-09 for Cloudauth-intl.
+
 2026-12-21 Version: 3.0.46
 - Generated java-async 2022-08-09 for Cloudauth-intl.
 

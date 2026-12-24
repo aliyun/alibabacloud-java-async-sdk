@@ -77,6 +77,10 @@ public class FaceDuplicationCheckIntlRequest extends Request {
     private String sceneCode;
 
     @com.aliyun.core.annotation.Body
+    @com.aliyun.core.annotation.NameInMap("SceneId")
+    private String sceneId;
+
+    @com.aliyun.core.annotation.Body
     @com.aliyun.core.annotation.NameInMap("SourceFacePicture")
     private String sourceFacePicture;
 
@@ -117,6 +121,7 @@ public class FaceDuplicationCheckIntlRequest extends Request {
         this.returnFaces = builder.returnFaces;
         this.saveFacePicture = builder.saveFacePicture;
         this.sceneCode = builder.sceneCode;
+        this.sceneId = builder.sceneId;
         this.sourceFacePicture = builder.sourceFacePicture;
         this.sourceFacePictureUrl = builder.sourceFacePictureUrl;
         this.targetFacePicture = builder.targetFacePicture;
@@ -237,6 +242,13 @@ public class FaceDuplicationCheckIntlRequest extends Request {
     }
 
     /**
+     * @return sceneId
+     */
+    public String getSceneId() {
+        return this.sceneId;
+    }
+
+    /**
      * @return sourceFacePicture
      */
     public String getSourceFacePicture() {
@@ -293,6 +305,7 @@ public class FaceDuplicationCheckIntlRequest extends Request {
         private String returnFaces; 
         private String saveFacePicture; 
         private String sceneCode; 
+        private String sceneId; 
         private String sourceFacePicture; 
         private String sourceFacePictureUrl; 
         private String targetFacePicture; 
@@ -320,6 +333,7 @@ public class FaceDuplicationCheckIntlRequest extends Request {
             this.returnFaces = request.returnFaces;
             this.saveFacePicture = request.saveFacePicture;
             this.sceneCode = request.sceneCode;
+            this.sceneId = request.sceneId;
             this.sourceFacePicture = request.sourceFacePicture;
             this.sourceFacePictureUrl = request.sourceFacePictureUrl;
             this.targetFacePicture = request.targetFacePicture;
@@ -510,6 +524,15 @@ public class FaceDuplicationCheckIntlRequest extends Request {
         public Builder sceneCode(String sceneCode) {
             this.putBodyParameter("SceneCode", sceneCode);
             this.sceneCode = sceneCode;
+            return this;
+        }
+
+        /**
+         * SceneId.
+         */
+        public Builder sceneId(String sceneId) {
+            this.putBodyParameter("SceneId", sceneId);
+            this.sceneId = sceneId;
             return this;
         }
 
