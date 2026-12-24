@@ -27,6 +27,7 @@ public class ListPoliciesRequest extends Request {
 
     @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("environmentId")
+    @Deprecated
     private String environmentId;
 
     @com.aliyun.core.annotation.Query

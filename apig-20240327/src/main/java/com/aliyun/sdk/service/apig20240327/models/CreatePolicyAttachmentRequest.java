@@ -29,12 +29,11 @@ public class CreatePolicyAttachmentRequest extends Request {
 
     @com.aliyun.core.annotation.Body
     @com.aliyun.core.annotation.NameInMap("environmentId")
-    @com.aliyun.core.annotation.Validation(required = true)
+    @Deprecated
     private String environmentId;
 
     @com.aliyun.core.annotation.Body
     @com.aliyun.core.annotation.NameInMap("gatewayId")
-    @com.aliyun.core.annotation.Validation(required = true)
     private String gatewayId;
 
     @com.aliyun.core.annotation.Body
@@ -147,7 +146,6 @@ public class CreatePolicyAttachmentRequest extends Request {
 
         /**
          * <p>The environment ID.</p>
-         * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
          * <p>env-cquqsollhtgid***</p>
@@ -160,7 +158,6 @@ public class CreatePolicyAttachmentRequest extends Request {
 
         /**
          * <p>The gateway instance ID.</p>
-         * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
          * <p>gw-cq7l5s5lhtgi6qas***</p>
