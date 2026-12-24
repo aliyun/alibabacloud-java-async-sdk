@@ -44,6 +44,10 @@ public class CreateProtocolMountTargetRequest extends Request {
     private String fsetId;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("MountTargetType")
+    private String mountTargetType;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("Path")
     @com.aliyun.core.annotation.Validation(maxLength = 1024, minLength = 1)
     private String path;
@@ -73,6 +77,7 @@ public class CreateProtocolMountTargetRequest extends Request {
         this.dryRun = builder.dryRun;
         this.fileSystemId = builder.fileSystemId;
         this.fsetId = builder.fsetId;
+        this.mountTargetType = builder.mountTargetType;
         this.path = builder.path;
         this.protocolServiceId = builder.protocolServiceId;
         this.vSwitchId = builder.vSwitchId;
@@ -136,6 +141,13 @@ public class CreateProtocolMountTargetRequest extends Request {
     }
 
     /**
+     * @return mountTargetType
+     */
+    public String getMountTargetType() {
+        return this.mountTargetType;
+    }
+
+    /**
      * @return path
      */
     public String getPath() {
@@ -177,6 +189,7 @@ public class CreateProtocolMountTargetRequest extends Request {
         private Boolean dryRun; 
         private String fileSystemId; 
         private String fsetId; 
+        private String mountTargetType; 
         private String path; 
         private String protocolServiceId; 
         private String vSwitchId; 
@@ -195,6 +208,7 @@ public class CreateProtocolMountTargetRequest extends Request {
             this.dryRun = request.dryRun;
             this.fileSystemId = request.fileSystemId;
             this.fsetId = request.fsetId;
+            this.mountTargetType = request.mountTargetType;
             this.path = request.path;
             this.protocolServiceId = request.protocolServiceId;
             this.vSwitchId = request.vSwitchId;
@@ -298,6 +312,18 @@ public class CreateProtocolMountTargetRequest extends Request {
         public Builder fsetId(String fsetId) {
             this.putQueryParameter("FsetId", fsetId);
             this.fsetId = fsetId;
+            return this;
+        }
+
+        /**
+         * <p>The mount target type. Valid values: CPFS-NFS and NFS.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>CPFS-NFS</p>
+         */
+        public Builder mountTargetType(String mountTargetType) {
+            this.putQueryParameter("MountTargetType", mountTargetType);
+            this.mountTargetType = mountTargetType;
             return this;
         }
 

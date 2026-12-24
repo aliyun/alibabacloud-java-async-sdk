@@ -80,7 +80,7 @@ public class GetProtocolMountTargetResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The next token. If the response is truncated, you can use NextToken to send another request to retrieve the remaining results.</p>
+         * <p>The token that is used to retrieve the next page of results when the returned results are truncated.</p>
          * 
          * <strong>example:</strong>
          * <p>M18xMA==</p>
@@ -137,6 +137,9 @@ public class GetProtocolMountTargetResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("FsetId")
         private String fsetId;
 
+        @com.aliyun.core.annotation.NameInMap("MountTargetType")
+        private String mountTargetType;
+
         @com.aliyun.core.annotation.NameInMap("Path")
         private String path;
 
@@ -164,6 +167,7 @@ public class GetProtocolMountTargetResponseBody extends TeaModel {
             this.description = builder.description;
             this.exportId = builder.exportId;
             this.fsetId = builder.fsetId;
+            this.mountTargetType = builder.mountTargetType;
             this.path = builder.path;
             this.protocolMountTargetDomain = builder.protocolMountTargetDomain;
             this.protocolType = builder.protocolType;
@@ -214,6 +218,13 @@ public class GetProtocolMountTargetResponseBody extends TeaModel {
          */
         public String getFsetId() {
             return this.fsetId;
+        }
+
+        /**
+         * @return mountTargetType
+         */
+        public String getMountTargetType() {
+            return this.mountTargetType;
         }
 
         /**
@@ -271,6 +282,7 @@ public class GetProtocolMountTargetResponseBody extends TeaModel {
             private String description; 
             private String exportId; 
             private String fsetId; 
+            private String mountTargetType; 
             private String path; 
             private String protocolMountTargetDomain; 
             private String protocolType; 
@@ -288,6 +300,7 @@ public class GetProtocolMountTargetResponseBody extends TeaModel {
                 this.description = model.description;
                 this.exportId = model.exportId;
                 this.fsetId = model.fsetId;
+                this.mountTargetType = model.mountTargetType;
                 this.path = model.path;
                 this.protocolMountTargetDomain = model.protocolMountTargetDomain;
                 this.protocolType = model.protocolType;
@@ -325,7 +338,7 @@ public class GetProtocolMountTargetResponseBody extends TeaModel {
              * <p>The description of the protocol service export directory.</p>
              * 
              * <strong>example:</strong>
-             * <p>The description of this protocol service export directory</p>
+             * <p>The description of the protocol service export directory</p>
              */
             public Builder description(String description) {
                 this.description = description;
@@ -344,13 +357,24 @@ public class GetProtocolMountTargetResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The fileset ID.</p>
+             * <p>The Fileset ID.</p>
              * 
              * <strong>example:</strong>
              * <p>fset-299b4ca04de8****</p>
              */
             public Builder fsetId(String fsetId) {
                 this.fsetId = fsetId;
+                return this;
+            }
+
+            /**
+             * <p>The mount target type. Valid values: CPFS-NFS and NFS.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>CPFS-NFS</p>
+             */
+            public Builder mountTargetType(String mountTargetType) {
+                this.mountTargetType = mountTargetType;
                 return this;
             }
 
@@ -386,8 +410,8 @@ public class GetProtocolMountTargetResponseBody extends TeaModel {
              * <p>The protocol type of the file system.</p>
              * <p>Valid values:</p>
              * <ul>
-             * <li>NFS: NFS file protocol.</li>
-             * <li>SMB: SMB file protocol.</li>
+             * <li>NFS: NFS protocol.</li>
+             * <li>SMB: SMB protocol.</li>
              * <li>cpfs: The protocol type supported by CPFS file systems.</li>
              * </ul>
              * 

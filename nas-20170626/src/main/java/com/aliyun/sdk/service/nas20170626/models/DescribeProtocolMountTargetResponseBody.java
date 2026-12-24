@@ -137,6 +137,9 @@ public class DescribeProtocolMountTargetResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("FsetId")
         private String fsetId;
 
+        @com.aliyun.core.annotation.NameInMap("MountTargetType")
+        private String mountTargetType;
+
         @com.aliyun.core.annotation.NameInMap("Path")
         private String path;
 
@@ -167,6 +170,7 @@ public class DescribeProtocolMountTargetResponseBody extends TeaModel {
             this.description = builder.description;
             this.exportId = builder.exportId;
             this.fsetId = builder.fsetId;
+            this.mountTargetType = builder.mountTargetType;
             this.path = builder.path;
             this.protocolMountTargetDomain = builder.protocolMountTargetDomain;
             this.protocolServiceId = builder.protocolServiceId;
@@ -218,6 +222,13 @@ public class DescribeProtocolMountTargetResponseBody extends TeaModel {
          */
         public String getFsetId() {
             return this.fsetId;
+        }
+
+        /**
+         * @return mountTargetType
+         */
+        public String getMountTargetType() {
+            return this.mountTargetType;
         }
 
         /**
@@ -282,6 +293,7 @@ public class DescribeProtocolMountTargetResponseBody extends TeaModel {
             private String description; 
             private String exportId; 
             private String fsetId; 
+            private String mountTargetType; 
             private String path; 
             private String protocolMountTargetDomain; 
             private String protocolServiceId; 
@@ -300,6 +312,7 @@ public class DescribeProtocolMountTargetResponseBody extends TeaModel {
                 this.description = model.description;
                 this.exportId = model.exportId;
                 this.fsetId = model.fsetId;
+                this.mountTargetType = model.mountTargetType;
                 this.path = model.path;
                 this.protocolMountTargetDomain = model.protocolMountTargetDomain;
                 this.protocolServiceId = model.protocolServiceId;
@@ -336,7 +349,7 @@ public class DescribeProtocolMountTargetResponseBody extends TeaModel {
              * <p>The description of the protocol service export directory.</p>
              * 
              * <strong>example:</strong>
-             * <p>The description of the protocol service export directory.</p>
+             * <p>此协议服务导出目录的描述。</p>
              */
             public Builder description(String description) {
                 this.description = description;
@@ -362,6 +375,17 @@ public class DescribeProtocolMountTargetResponseBody extends TeaModel {
              */
             public Builder fsetId(String fsetId) {
                 this.fsetId = fsetId;
+                return this;
+            }
+
+            /**
+             * <p>The mount target type. Valid values: CPFS-NFS and NFS.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>CPFS-NFS</p>
+             */
+            public Builder mountTargetType(String mountTargetType) {
+                this.mountTargetType = mountTargetType;
                 return this;
             }
 
