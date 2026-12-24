@@ -102,9 +102,6 @@ public class RuleTestDialogue extends TeaModel {
 
         /**
          * <p>Conversation ID</p>
-         * 
-         * <strong>example:</strong>
-         * <p>1</p>
          */
         public Builder id(Long id) {
             this.id = id;
@@ -113,9 +110,6 @@ public class RuleTestDialogue extends TeaModel {
 
         /**
          * <p>Conversation Name</p>
-         * 
-         * <strong>example:</strong>
-         * <p>示例对话</p>
          */
         public Builder name(String name) {
             this.name = name;
@@ -124,9 +118,6 @@ public class RuleTestDialogue extends TeaModel {
 
         /**
          * <p>group</p>
-         * 
-         * <strong>example:</strong>
-         * <p>123abc456</p>
          */
         public Builder userGroup(String userGroup) {
             this.userGroup = userGroup;
@@ -297,9 +288,6 @@ public class RuleTestDialogue extends TeaModel {
 
             /**
              * <p>Start Time in long</p>
-             * 
-             * <strong>example:</strong>
-             * <p>360</p>
              */
             public Builder begin(Long begin) {
                 this.begin = begin;
@@ -308,9 +296,6 @@ public class RuleTestDialogue extends TeaModel {
 
             /**
              * <p>Start Time in long</p>
-             * 
-             * <strong>example:</strong>
-             * <p>350</p>
              */
             public Builder beginTime(Long beginTime) {
                 this.beginTime = beginTime;
@@ -319,9 +304,6 @@ public class RuleTestDialogue extends TeaModel {
 
             /**
              * <p>Emotion energy value</p>
-             * 
-             * <strong>example:</strong>
-             * <p>1</p>
              */
             public Builder emotionValue(Integer emotionValue) {
                 this.emotionValue = emotionValue;
@@ -330,9 +312,6 @@ public class RuleTestDialogue extends TeaModel {
 
             /**
              * <p>End time in long</p>
-             * 
-             * <strong>example:</strong>
-             * <p>1360</p>
              */
             public Builder end(Long end) {
                 this.end = end;
@@ -341,9 +320,6 @@ public class RuleTestDialogue extends TeaModel {
 
             /**
              * <p>Hour, minute, second</p>
-             * 
-             * <strong>example:</strong>
-             * <p>00:00:00</p>
              */
             public Builder hourMinSec(String hourMinSec) {
                 this.hourMinSec = hourMinSec;
@@ -352,9 +328,6 @@ public class RuleTestDialogue extends TeaModel {
 
             /**
              * <p>Identity</p>
-             * 
-             * <strong>example:</strong>
-             * <p>客户</p>
              */
             public Builder identity(String identity) {
                 this.identity = identity;
@@ -363,9 +336,6 @@ public class RuleTestDialogue extends TeaModel {
 
             /**
              * <p>Role</p>
-             * 
-             * <strong>example:</strong>
-             * <p>客户</p>
              */
             public Builder role(String role) {
                 this.role = role;
@@ -374,9 +344,6 @@ public class RuleTestDialogue extends TeaModel {
 
             /**
              * <p>Silence duration</p>
-             * 
-             * <strong>example:</strong>
-             * <p>100</p>
              */
             public Builder silenceDuration(Long silenceDuration) {
                 this.silenceDuration = silenceDuration;
@@ -385,9 +352,6 @@ public class RuleTestDialogue extends TeaModel {
 
             /**
              * <p>Speech rate</p>
-             * 
-             * <strong>example:</strong>
-             * <p>100</p>
              */
             public Builder speechRate(Long speechRate) {
                 this.speechRate = speechRate;
@@ -396,9 +360,6 @@ public class RuleTestDialogue extends TeaModel {
 
             /**
              * <p>Dialogue</p>
-             * 
-             * <strong>example:</strong>
-             * <p>方便</p>
              */
             public Builder words(String words) {
                 this.words = words;

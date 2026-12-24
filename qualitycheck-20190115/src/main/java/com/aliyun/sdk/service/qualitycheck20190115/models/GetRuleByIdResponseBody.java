@@ -144,9 +144,6 @@ public class GetRuleByIdResponseBody extends TeaModel {
 
         /**
          * <p>The detailed information about the rule.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>无</p>
          */
         public Builder data(RulesInfo data) {
             this.data = data;

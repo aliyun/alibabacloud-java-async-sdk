@@ -1634,6 +1634,32 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Uses a single synchronous call to classify, make binary judgments, or score the same material. For example, you can pass in an after-sales conversation to simultaneously determine the refund status, whether the refund is completed, and the processing progress. You do not need to create quality inspection rules or submit quality inspection tasks.</p>
+     * <ol>
+     * <li><strong>Select a model.</strong> Explicitly specify <code>ModelCode</code> in the request and set it to <code>JEV_PLUS</code> or <code>JEV_TURBO</code>. Do not specify <code>model</code> in <code>Input</code>.</li>
+     * <li><strong>Ask questions.</strong> Place the business material in <code>Input.state</code> and the questions in <code>Input.questions</code>. To perform a single classification, pass only one <code>choice</code> question.</li>
+     * <li><strong>Read the results.</strong> After a successful call, retrieve the structured results from <code>Data.answers</code> by question ID. The API returns all results at once and does not support streaming text.</li>
+     * </ol>
+     * 
+     * @param request the request parameters of RunDecisionModel  RunDecisionModelRequest
+     * @return RunDecisionModelResponse
+     */
+    @Override
+    public CompletableFuture<RunDecisionModelResponse> runDecisionModel(RunDecisionModelRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("RunDecisionModel").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(true).setReqBodyType(BodyType.FORM).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(RunDecisionModelResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<RunDecisionModelResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
      * @deprecated OpenAPI SaveConfigDataSet is deprecated  * @param request  the request parameters of SaveConfigDataSet  SaveConfigDataSetRequest
      * @return SaveConfigDataSetResponse
      */

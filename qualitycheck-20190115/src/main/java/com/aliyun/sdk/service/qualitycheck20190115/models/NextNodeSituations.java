@@ -76,9 +76,6 @@ public class NextNodeSituations extends TeaModel {
 
         /**
          * <p>The matching relationship between conditions: currently all are OR relationships.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>1</p>
          */
         public Builder type(String type) {
             this.type = type;
@@ -153,9 +150,6 @@ public class NextNodeSituations extends TeaModel {
 
             /**
              * <p>The matching relationship between conditions</p>
-             * 
-             * <strong>example:</strong>
-             * <p>1</p>
              */
             public Builder type(String type) {
                 this.type = type;

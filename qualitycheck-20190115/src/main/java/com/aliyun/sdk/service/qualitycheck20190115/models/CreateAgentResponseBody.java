@@ -106,7 +106,7 @@ public class CreateAgentResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The result code. A value of <strong>200</strong> indicates success, and other values indicate failure. You can use this field to determine the cause of the failure.</p>
+         * <p>The result code. A value of <strong>200</strong> indicates success, whereas any other value indicates failure. The caller can use this field to determine the cause of the failure.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -117,7 +117,7 @@ public class CreateAgentResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the agent for the task.</p>
+         * <p>The agent ID of the task.</p>
          * 
          * <strong>example:</strong>
          * <p>12</p>
@@ -128,7 +128,7 @@ public class CreateAgentResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The error message. This field is returned if an error occurs.</p>
+         * <p>The error message returned if an error occurs.</p>
          * 
          * <strong>example:</strong>
          * <p>successful</p>
@@ -150,11 +150,7 @@ public class CreateAgentResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Specifies whether the call was successful. Valid values:</p>
-         * <ul>
-         * <li>true: The call was successful.</li>
-         * <li>false: The call failed.</li>
-         * </ul>
+         * <p>Indicates whether the call is successful. Valid values: true: The call is successful. false: The call fails.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>

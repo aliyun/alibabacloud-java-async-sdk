@@ -146,9 +146,6 @@ public class SchemeCheckType extends TeaModel {
 
         /**
          * <p>Check item name</p>
-         * 
-         * <strong>example:</strong>
-         * <p>流程规则</p>
          */
         public Builder checkName(String checkName) {
             this.checkName = checkName;
@@ -157,9 +154,6 @@ public class SchemeCheckType extends TeaModel {
 
         /**
          * <p>Quality inspection dimension ID</p>
-         * 
-         * <strong>example:</strong>
-         * <p>1</p>
          */
         public Builder checkType(Long checkType) {
             this.checkType = checkType;
@@ -168,9 +162,6 @@ public class SchemeCheckType extends TeaModel {
 
         /**
          * <p>Is enabled</p>
-         * 
-         * <strong>example:</strong>
-         * <p>1</p>
          */
         public Builder enable(Integer enable) {
             this.enable = enable;
@@ -179,9 +170,6 @@ public class SchemeCheckType extends TeaModel {
 
         /**
          * <p>Quality inspection scheme ID</p>
-         * 
-         * <strong>example:</strong>
-         * <p>1</p>
          */
         public Builder schemeId(Long schemeId) {
             this.schemeId = schemeId;
@@ -198,9 +186,6 @@ public class SchemeCheckType extends TeaModel {
 
         /**
          * <p>Final score</p>
-         * 
-         * <strong>example:</strong>
-         * <p>50</p>
          */
         public Builder score(Integer score) {
             this.score = score;
@@ -209,9 +194,6 @@ public class SchemeCheckType extends TeaModel {
 
         /**
          * <p>Original score</p>
-         * 
-         * <strong>example:</strong>
-         * <p>1</p>
          */
         public Builder sourceScore(Integer sourceScore) {
             this.sourceScore = sourceScore;
@@ -364,9 +346,6 @@ public class SchemeCheckType extends TeaModel {
 
             /**
              * <p>Rule Name</p>
-             * 
-             * <strong>example:</strong>
-             * <p>示例规则</p>
              */
             public Builder name(String name) {
                 this.name = name;
@@ -375,9 +354,6 @@ public class SchemeCheckType extends TeaModel {
 
             /**
              * <p>Rule ID</p>
-             * 
-             * <strong>example:</strong>
-             * <p>1</p>
              */
             public Builder rid(Long rid) {
                 this.rid = rid;
@@ -386,9 +362,6 @@ public class SchemeCheckType extends TeaModel {
 
             /**
              * <p>Agent rating: default 0, [0, 100]</p>
-             * 
-             * <strong>example:</strong>
-             * <p>1</p>
              */
             public Builder scoreNum(Integer scoreNum) {
                 this.scoreNum = scoreNum;
@@ -397,9 +370,6 @@ public class SchemeCheckType extends TeaModel {
 
             /**
              * <p>0 – Add or subtract points after triggering a rule</p>
-             * 
-             * <strong>example:</strong>
-             * <p>0</p>
              */
             public Builder scoreNumType(Integer scoreNumType) {
                 this.scoreNumType = scoreNumType;
@@ -408,9 +378,6 @@ public class SchemeCheckType extends TeaModel {
 
             /**
              * <p>0 – Score when hitting an edge zone</p>
-             * 
-             * <strong>example:</strong>
-             * <p>0</p>
              */
             public Builder scoreRuleHitType(Integer scoreRuleHitType) {
                 this.scoreRuleHitType = scoreRuleHitType;
@@ -419,9 +386,6 @@ public class SchemeCheckType extends TeaModel {
 
             /**
              * <p>1 for adding points, 3 for deducting points; default is 1</p>
-             * 
-             * <strong>example:</strong>
-             * <p>1</p>
              */
             public Builder scoreType(Integer scoreType) {
                 this.scoreType = scoreType;
@@ -430,9 +394,6 @@ public class SchemeCheckType extends TeaModel {
 
             /**
              * <p>Flow ID</p>
-             * 
-             * <strong>example:</strong>
-             * <p>1</p>
              */
             public Builder taskFlowId(Long taskFlowId) {
                 this.taskFlowId = taskFlowId;
@@ -441,9 +402,6 @@ public class SchemeCheckType extends TeaModel {
 
             /**
              * <p>Flow name</p>
-             * 
-             * <strong>example:</strong>
-             * <p>示例流程</p>
              */
             public Builder taskFlowName(String taskFlowName) {
                 this.taskFlowName = taskFlowName;
@@ -589,9 +547,6 @@ public class SchemeCheckType extends TeaModel {
 
             /**
              * <p>Rule Name</p>
-             * 
-             * <strong>example:</strong>
-             * <p>示例规则</p>
              */
             public Builder name(String name) {
                 this.name = name;
@@ -600,9 +555,6 @@ public class SchemeCheckType extends TeaModel {
 
             /**
              * <p>Rule ID</p>
-             * 
-             * <strong>example:</strong>
-             * <p>1</p>
              */
             public Builder rid(Long rid) {
                 this.rid = rid;
@@ -611,9 +563,6 @@ public class SchemeCheckType extends TeaModel {
 
             /**
              * <p>Agent score: default is 0, range [0, 100]</p>
-             * 
-             * <strong>example:</strong>
-             * <p>11</p>
              */
             public Builder scoreNum(Integer scoreNum) {
                 this.scoreNum = scoreNum;
@@ -622,9 +571,6 @@ public class SchemeCheckType extends TeaModel {
 
             /**
              * <p>0 – Points added or deducted after a rule is triggered</p>
-             * 
-             * <strong>example:</strong>
-             * <p>0</p>
              */
             public Builder scoreNumType(Integer scoreNumType) {
                 this.scoreNumType = scoreNumType;
@@ -633,9 +579,6 @@ public class SchemeCheckType extends TeaModel {
 
             /**
              * <p>0—score when a hit occurs at an edge zone</p>
-             * 
-             * <strong>example:</strong>
-             * <p>0</p>
              */
             public Builder scoreRuleHitType(Integer scoreRuleHitType) {
                 this.scoreRuleHitType = scoreRuleHitType;
@@ -644,9 +587,6 @@ public class SchemeCheckType extends TeaModel {
 
             /**
              * <p>1 for adding points, 3 for deducting points; default is 1</p>
-             * 
-             * <strong>example:</strong>
-             * <p>1</p>
              */
             public Builder scoreType(Integer scoreType) {
                 this.scoreType = scoreType;
@@ -655,9 +595,6 @@ public class SchemeCheckType extends TeaModel {
 
             /**
              * <p>Flow ID</p>
-             * 
-             * <strong>example:</strong>
-             * <p>1</p>
              */
             public Builder taskFlowId(Long taskFlowId) {
                 this.taskFlowId = taskFlowId;
@@ -666,9 +603,6 @@ public class SchemeCheckType extends TeaModel {
 
             /**
              * <p>flow name</p>
-             * 
-             * <strong>example:</strong>
-             * <p>示例流程</p>
              */
             public Builder taskFlowName(String taskFlowName) {
                 this.taskFlowName = taskFlowName;
@@ -770,9 +704,6 @@ public class SchemeCheckType extends TeaModel {
 
             /**
              * <p>Flow ID</p>
-             * 
-             * <strong>example:</strong>
-             * <p>1</p>
              */
             public Builder taskFlowId(Long taskFlowId) {
                 this.taskFlowId = taskFlowId;
@@ -781,9 +712,6 @@ public class SchemeCheckType extends TeaModel {
 
             /**
              * <p>flow name</p>
-             * 
-             * <strong>example:</strong>
-             * <p>示例流程</p>
              */
             public Builder taskFlowName(String taskFlowName) {
                 this.taskFlowName = taskFlowName;
@@ -792,9 +720,6 @@ public class SchemeCheckType extends TeaModel {
 
             /**
              * <p>&quot;Flow version: 0: tree, 1: graph&quot;</p>
-             * 
-             * <strong>example:</strong>
-             * <p>1</p>
              */
             public Builder taskFlowType(Integer taskFlowType) {
                 this.taskFlowType = taskFlowType;
