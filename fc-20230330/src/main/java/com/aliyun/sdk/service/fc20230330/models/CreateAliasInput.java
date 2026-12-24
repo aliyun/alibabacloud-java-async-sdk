@@ -104,7 +104,7 @@ public class CreateAliasInput extends TeaModel {
         }
 
         /**
-         * <p>The name of the alias.</p>
+         * <p>The alias.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

@@ -54,7 +54,7 @@ public class DisableFunctionInvocationResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>Indicates whether the function invocation was successfully disabled.</p>
+         * <p>Indicates whether the function invocations are successfully disabled.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>

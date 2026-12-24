@@ -80,7 +80,10 @@ public class ChangeResourceGroupOutput extends TeaModel {
         } 
 
         /**
-         * NewResourceGroupId.
+         * <p>The ID of the new resource group.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>rg-aek0example0abc0d</p>
          */
         public Builder newResourceGroupId(String newResourceGroupId) {
             this.newResourceGroupId = newResourceGroupId;
@@ -88,7 +91,10 @@ public class ChangeResourceGroupOutput extends TeaModel {
         }
 
         /**
-         * OldResourceGroupId.
+         * <p>The ID of the original resource group.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>rg-aek0example0abc0d</p>
          */
         public Builder oldResourceGroupId(String oldResourceGroupId) {
             this.oldResourceGroupId = oldResourceGroupId;
@@ -96,7 +102,10 @@ public class ChangeResourceGroupOutput extends TeaModel {
         }
 
         /**
-         * ResourceId.
+         * <p>The ID of the resource whose resource group is changed.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>example-function-one</p>
          */
         public Builder resourceId(String resourceId) {
             this.resourceId = resourceId;

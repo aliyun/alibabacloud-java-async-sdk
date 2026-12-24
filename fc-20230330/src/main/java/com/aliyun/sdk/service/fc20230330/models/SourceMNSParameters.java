@@ -80,10 +80,7 @@ public class SourceMNSParameters extends TeaModel {
         } 
 
         /**
-         * <p>Specify whether to enable Base64 encoding. Default value: true. Valid values: true false</p>
-         * 
-         * <strong>example:</strong>
-         * <p>true</p>
+         * IsBase64Decode.
          */
         public Builder isBase64Decode(Boolean isBase64Decode) {
             this.isBase64Decode = isBase64Decode;
@@ -91,10 +88,7 @@ public class SourceMNSParameters extends TeaModel {
         }
 
         /**
-         * <p>The name of the queue of Simple Message Queue (formerly MNS).</p>
-         * 
-         * <strong>example:</strong>
-         * <p>demo</p>
+         * QueueName.
          */
         public Builder queueName(String queueName) {
             this.queueName = queueName;
@@ -102,10 +96,7 @@ public class SourceMNSParameters extends TeaModel {
         }
 
         /**
-         * <p>The region to which the queue of Simple Message Queue (formerly MNS) belongs.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>cn-shanghai</p>
+         * RegionId.
          */
         public Builder regionId(String regionId) {
             this.regionId = regionId;

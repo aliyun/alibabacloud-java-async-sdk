@@ -116,7 +116,7 @@ public class ListTagResourcesRequest extends Request {
         } 
 
         /**
-         * <p>The number of resources to return.</p>
+         * <p>The resource count.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -128,7 +128,7 @@ public class ListTagResourcesRequest extends Request {
         }
 
         /**
-         * <p>The token that is used to retrieve the next page of results.</p>
+         * <p>The token used to start the next query.</p>
          * 
          * <strong>example:</strong>
          * <p>MTIzNCNhYmM=</p>
@@ -164,7 +164,7 @@ public class ListTagResourcesRequest extends Request {
 
         /**
          * <p>The list of tags.</p>
-         * <p>You can specify up to 20 tags.</p>
+         * <p>You can specify up to 20 tags in a single query.</p>
          */
         public Builder tag(java.util.List<Tag> tag) {
             String tagShrink = shrink(tag, "Tag", "json");
@@ -234,7 +234,7 @@ public class ListTagResourcesRequest extends Request {
 
             /**
              * <p>The tag key.</p>
-             * <p>The tag key can be up to 64 characters in length. It cannot start with <code>aliyun</code> or <code>acs:</code> and cannot contain <code>http://</code> or <code>https://</code>.</p>
+             * <p>The key can be up to 64 characters in length. It cannot start with <code>aliyun</code> or <code>acs:</code>, and cannot contain <code>http://</code> or <code>https://</code>.</p>
              * 
              * <strong>example:</strong>
              * <p>k1</p>
@@ -246,7 +246,7 @@ public class ListTagResourcesRequest extends Request {
 
             /**
              * <p>The tag value.</p>
-             * <p>The tag value can be up to 128 characters in length. It can be an empty string.</p>
+             * <p>The value can be up to 128 characters in length and can be an empty string.</p>
              * 
              * <strong>example:</strong>
              * <p>v1</p>

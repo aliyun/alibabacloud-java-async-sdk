@@ -54,7 +54,7 @@ public class DeadLetterQueue extends TeaModel {
         } 
 
         /**
-         * <p>The Alibaba Cloud Resource Name (ARN) of the dead-letter queue.</p>
+         * Arn.
          */
         public Builder arn(String arn) {
             this.arn = arn;

@@ -91,7 +91,7 @@ public class PolarFsConfig extends TeaModel {
         }
 
         /**
-         * <p>The mount points.</p>
+         * <p>The list of mount points.</p>
          */
         public Builder mountPoints(java.util.List<PolarFsMountConfig> mountPoints) {
             this.mountPoints = mountPoints;

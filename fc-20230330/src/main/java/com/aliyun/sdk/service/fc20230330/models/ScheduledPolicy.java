@@ -120,9 +120,6 @@ public class ScheduledPolicy extends TeaModel {
 
         /**
          * <p>The end time.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>1633449590000</p>
          */
         public Builder endTime(String endTime) {
             this.endTime = endTime;
@@ -131,9 +128,6 @@ public class ScheduledPolicy extends TeaModel {
 
         /**
          * <p>The policy name.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>student_app_shop_analyzer</p>
          */
         public Builder name(String name) {
             this.name = name;
@@ -142,9 +136,6 @@ public class ScheduledPolicy extends TeaModel {
 
         /**
          * <p>The schedule configuration.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>。</p>
          */
         public Builder scheduleExpression(String scheduleExpression) {
             this.scheduleExpression = scheduleExpression;
@@ -153,9 +144,6 @@ public class ScheduledPolicy extends TeaModel {
 
         /**
          * <p>The start time.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>1764432000000</p>
          */
         public Builder startTime(String startTime) {
             this.startTime = startTime;
@@ -174,9 +162,6 @@ public class ScheduledPolicy extends TeaModel {
          * </li>
          * </ul>
          * </blockquote>
-         * 
-         * <strong>example:</strong>
-         * <p>5</p>
          */
         public Builder target(Long target) {
             this.target = target;
@@ -185,9 +170,6 @@ public class ScheduledPolicy extends TeaModel {
 
         /**
          * <p>The time zone. If this parameter is left empty, the times for startTime, endTime, and scheduleExpression must be in UTC format.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>。</p>
          */
         public Builder timeZone(String timeZone) {
             this.timeZone = timeZone;

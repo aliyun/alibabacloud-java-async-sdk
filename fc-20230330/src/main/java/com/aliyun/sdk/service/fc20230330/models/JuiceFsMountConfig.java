@@ -106,7 +106,7 @@ public class JuiceFsMountConfig extends TeaModel {
         } 
 
         /**
-         * args.
+         * <p>The additional JuiceFS mount parameters.</p>
          */
         public Builder args(java.util.List<String> args) {
             this.args = args;
@@ -115,6 +115,9 @@ public class JuiceFsMountConfig extends TeaModel {
 
         /**
          * <p>The directory mounted to the function.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>/mnt/dir</p>
          */
         public Builder mountDir(String mountDir) {
             this.mountDir = mountDir;
@@ -123,6 +126,9 @@ public class JuiceFsMountConfig extends TeaModel {
 
         /**
          * <p>The JuiceFS remote directory.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>/share</p>
          */
         public Builder remoteDir(String remoteDir) {
             this.remoteDir = remoteDir;
@@ -131,6 +137,9 @@ public class JuiceFsMountConfig extends TeaModel {
 
         /**
          * <p>The token information.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>example-juicefs-token</p>
          */
         public Builder token(String token) {
             this.token = token;
@@ -139,6 +148,9 @@ public class JuiceFsMountConfig extends TeaModel {
 
         /**
          * <p>The JuiceFS name.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>my-juicefs</p>
          */
         public Builder volumeName(String volumeName) {
             this.volumeName = volumeName;

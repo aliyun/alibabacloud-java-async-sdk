@@ -67,7 +67,7 @@ public class JuiceFsConfig extends TeaModel {
         } 
 
         /**
-         * <p>A map of environment variables (key-value pairs) to set for the JuiceFS client.</p>
+         * <p>The custom environment variables.</p>
          */
         public Builder envs(java.util.Map<String, String> envs) {
             this.envs = envs;
@@ -75,7 +75,7 @@ public class JuiceFsConfig extends TeaModel {
         }
 
         /**
-         * <p>An array of JuiceFsMountConfig objects, each specifying the configuration for a mount point.</p>
+         * <p>The list of JuiceFS mount point configurations, where each item represents the configuration of a mount point.</p>
          */
         public Builder mountPoints(java.util.List<JuiceFsMountConfig> mountPoints) {
             this.mountPoints = mountPoints;

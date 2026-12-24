@@ -172,7 +172,7 @@ public class ListInstancesRequest extends Request {
         } 
 
         /**
-         * <p>The function name.</p>
+         * <p>The name of the function.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -185,7 +185,7 @@ public class ListInstancesRequest extends Request {
         }
 
         /**
-         * <p>The end time of the query range, specified as a UNIX timestamp in milliseconds.</p>
+         * <p>The end time. The value is a UNIX timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1790899200000</p>
@@ -197,7 +197,7 @@ public class ListInstancesRequest extends Request {
         }
 
         /**
-         * <p>A list of instance IDs to return.</p>
+         * <p>The list of instance IDs.</p>
          */
         public Builder instanceIds(java.util.List<String> instanceIds) {
             String instanceIdsShrink = shrink(instanceIds, "instanceIds", "json");
@@ -207,7 +207,7 @@ public class ListInstancesRequest extends Request {
         }
 
         /**
-         * <p>An array of instance statuses. The operation returns only instances whose status is in this array.</p>
+         * <p>The list of instance statuses.</p>
          */
         public Builder instanceStatus(java.util.List<String> instanceStatus) {
             String instanceStatusShrink = shrink(instanceStatus, "instanceStatus", "json");
@@ -229,7 +229,7 @@ public class ListInstancesRequest extends Request {
         }
 
         /**
-         * <p>The function version or alias.</p>
+         * <p>The version or alias of the function.</p>
          * 
          * <strong>example:</strong>
          * <p>LATEST</p>
@@ -241,7 +241,7 @@ public class ListInstancesRequest extends Request {
         }
 
         /**
-         * <p>The token that specifies where to start the query. It is returned in a truncated response and can be used to retrieve the next page of results.</p>
+         * <p>The start marker.</p>
          * 
          * <strong>example:</strong>
          * <p>c-01234567-89abcdef-0123456789ab～</p>
@@ -253,7 +253,7 @@ public class ListInstancesRequest extends Request {
         }
 
         /**
-         * <p>The start time of the query range, specified as a UNIX timestamp in milliseconds.</p>
+         * <p>The start time. The value is a UNIX timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1790812800000</p>
@@ -265,7 +265,7 @@ public class ListInstancesRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to list all active instances.</p>
+         * <p>Specifies whether to list all instances. Valid values: true, false.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>

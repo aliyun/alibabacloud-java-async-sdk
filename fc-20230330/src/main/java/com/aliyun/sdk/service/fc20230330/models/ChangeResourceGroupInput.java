@@ -80,7 +80,10 @@ public class ChangeResourceGroupInput extends TeaModel {
         } 
 
         /**
-         * NewResourceGroupId.
+         * <p>The ID of the new resource group.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>rg-fxs0eyvcvb9s8ne</p>
          */
         public Builder newResourceGroupId(String newResourceGroupId) {
             this.newResourceGroupId = newResourceGroupId;
@@ -88,7 +91,10 @@ public class ChangeResourceGroupInput extends TeaModel {
         }
 
         /**
-         * ResourceId.
+         * <p>The ID of the resource to be transferred.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>mpsttet-pkuwg0-gj-up-3634676511</p>
          */
         public Builder resourceId(String resourceId) {
             this.resourceId = resourceId;
@@ -96,7 +102,10 @@ public class ChangeResourceGroupInput extends TeaModel {
         }
 
         /**
-         * ResourceType.
+         * <p>The name of the resource type. For functions in Function Compute 3.0, the resource type is ALIYUN::FC::FUNCTION, which can be abbreviated as function.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>function</p>
          */
         public Builder resourceType(String resourceType) {
             this.resourceType = resourceType;

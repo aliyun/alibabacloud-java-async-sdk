@@ -132,7 +132,10 @@ public class MicroSandboxConfig extends TeaModel {
         } 
 
         /**
-         * <p>The ID of the ACR Enterprise Edition image repository instance. It is used in combination with MicroSandbox images. This parameter is optional. If it is not provided, the server resolves it on demand.</p>
+         * <p>The ID of the ACR Enterprise Edition image repository instance. It is used in pair with the MicroSandbox image. This parameter is optional. If it is not provided, the server resolves it on demand.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>cri-xxxxxxxxxx</p>
          */
         public Builder acrInstanceId(String acrInstanceId) {
             this.acrInstanceId = acrInstanceId;
@@ -141,6 +144,9 @@ public class MicroSandboxConfig extends TeaModel {
 
         /**
          * <p>The image address.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>fc-e2b-registry.cn-hangzhou.cr.aliyuncs.com/runtime/base:v0.0.53</p>
          */
         public Builder image(String image) {
             this.image = image;
@@ -149,6 +155,9 @@ public class MicroSandboxConfig extends TeaModel {
 
         /**
          * <p>The operating system type.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>linux-amd64</p>
          */
         public Builder osType(String osType) {
             this.osType = osType;
@@ -157,6 +166,9 @@ public class MicroSandboxConfig extends TeaModel {
 
         /**
          * <p>The ready command.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>curl -fs <a href="http://127.0.0.1:8080/health">http://127.0.0.1:8080/health</a></p>
          */
         public Builder readyCommand(String readyCommand) {
             this.readyCommand = readyCommand;
@@ -172,7 +184,10 @@ public class MicroSandboxConfig extends TeaModel {
         }
 
         /**
-         * <p>The startup command.</p>
+         * <p>The start command.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>/usr/local/bin/start-service</p>
          */
         public Builder startCommand(String startCommand) {
             this.startCommand = startCommand;

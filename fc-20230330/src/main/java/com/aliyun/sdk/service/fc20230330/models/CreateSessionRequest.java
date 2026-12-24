@@ -87,7 +87,7 @@ public class CreateSessionRequest extends Request {
         } 
 
         /**
-         * <p>The name of the function for which to create the session.</p>
+         * <p>The name of the function.</p>
          * 
          * <strong>example:</strong>
          * <p>my-func</p>
@@ -99,7 +99,7 @@ public class CreateSessionRequest extends Request {
         }
 
         /**
-         * <p>The session configuration.</p>
+         * <p>The configuration for creating a session.</p>
          */
         public Builder body(CreateSessionInput body) {
             this.putBodyParameter("body", body);

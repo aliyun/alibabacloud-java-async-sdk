@@ -54,7 +54,7 @@ public class Filter extends TeaModel {
         } 
 
         /**
-         * <p>Description of event filter rules.</p>
+         * key.
          */
         public Builder key(Key key) {
             this.key = key;

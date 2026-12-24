@@ -91,7 +91,7 @@ public class NASConfig extends TeaModel {
         }
 
         /**
-         * <p>The mount targets.</p>
+         * <p>The list of mount points.</p>
          */
         public Builder mountPoints(java.util.List<NASMountConfig> mountPoints) {
             this.mountPoints = mountPoints;

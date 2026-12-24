@@ -106,6 +106,9 @@ public class UpdateFunctionInput extends TeaModel {
     @com.aliyun.core.annotation.NameInMap("runtime")
     private String runtime;
 
+    @com.aliyun.core.annotation.NameInMap("securityGuardConfig")
+    private SecurityGuardConfig securityGuardConfig;
+
     @com.aliyun.core.annotation.NameInMap("sessionAffinity")
     private String sessionAffinity;
 
@@ -150,6 +153,7 @@ public class UpdateFunctionInput extends TeaModel {
         this.polarFsConfig = builder.polarFsConfig;
         this.role = builder.role;
         this.runtime = builder.runtime;
+        this.securityGuardConfig = builder.securityGuardConfig;
         this.sessionAffinity = builder.sessionAffinity;
         this.sessionAffinityConfig = builder.sessionAffinityConfig;
         this.timeout = builder.timeout;
@@ -366,6 +370,13 @@ public class UpdateFunctionInput extends TeaModel {
     }
 
     /**
+     * @return securityGuardConfig
+     */
+    public SecurityGuardConfig getSecurityGuardConfig() {
+        return this.securityGuardConfig;
+    }
+
+    /**
      * @return sessionAffinity
      */
     public String getSessionAffinity() {
@@ -429,6 +440,7 @@ public class UpdateFunctionInput extends TeaModel {
         private PolarFsConfig polarFsConfig; 
         private String role; 
         private String runtime; 
+        private SecurityGuardConfig securityGuardConfig; 
         private String sessionAffinity; 
         private String sessionAffinityConfig; 
         private Integer timeout; 
@@ -467,6 +479,7 @@ public class UpdateFunctionInput extends TeaModel {
             this.polarFsConfig = model.polarFsConfig;
             this.role = model.role;
             this.runtime = model.runtime;
+            this.securityGuardConfig = model.securityGuardConfig;
             this.sessionAffinity = model.sessionAffinity;
             this.sessionAffinityConfig = model.sessionAffinityConfig;
             this.timeout = model.timeout;
@@ -475,7 +488,7 @@ public class UpdateFunctionInput extends TeaModel {
         } 
 
         /**
-         * <p>The ZIP package of the function code. Specify either code or customContainerConfig.</p>
+         * <p>The function code ZIP package. Specify either code or customContainerConfig.</p>
          */
         public Builder code(InputCodeLocation code) {
             this.code = code;
@@ -483,7 +496,7 @@ public class UpdateFunctionInput extends TeaModel {
         }
 
         /**
-         * <p>The CPU specification of the function in vCPU. The value must be a multiple of 0.05 vCPU.</p>
+         * <p>The CPU specification of the function, in vCPUs. The value must be a multiple of 0.05 vCPU.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -494,7 +507,7 @@ public class UpdateFunctionInput extends TeaModel {
         }
 
         /**
-         * <p>The custom container runtime configuration. After this parameter is configured, the function can use a custom container image for execution. Specify either code or customContainerConfig.</p>
+         * <p>The configuration of the custom container runtime. After the configuration is successful, the function can use a custom container image for execution. Specify either code or customContainerConfig.</p>
          */
         public Builder customContainerConfig(CustomContainerConfig customContainerConfig) {
             this.customContainerConfig = customContainerConfig;
@@ -531,10 +544,10 @@ public class UpdateFunctionInput extends TeaModel {
         /**
          * <p>Specifies whether to disable STS token injection. Valid values:</p>
          * <ul>
-         * <li>None: Injects STS tokens in all methods.</li>
-         * <li>Env: Does not inject STS tokens through environment variables.</li>
-         * <li>Request: Does not inject STS tokens through requests, including context and headers.</li>
-         * <li>All: Does not inject STS tokens in any method.</li>
+         * <li>None: Injects tokens into both environment variables and requests.</li>
+         * <li>Env: Does not inject tokens into environment variables.</li>
+         * <li>Request: Does not inject tokens into requests, including context and headers.</li>
+         * <li>All: Does not inject tokens into either environment variables or requests.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -554,7 +567,7 @@ public class UpdateFunctionInput extends TeaModel {
         }
 
         /**
-         * <p>The disk specification of the function in MB. Valid values: 512 and 10240.</p>
+         * <p>The disk size of the function, in MB. Valid values: 512 and 10240.</p>
          * 
          * <strong>example:</strong>
          * <p>512</p>
@@ -565,7 +578,7 @@ public class UpdateFunctionInput extends TeaModel {
         }
 
         /**
-         * <p>Specifies whether to allow provisioned instances of GPU functions to be long-running. When this feature is enabled, function instances that are created are not injected with STS tokens.</p>
+         * <p>Specifies whether to allow provisioned instances of GPU functions to remain long-lived. When this feature is enabled, STS tokens are not injected into the created function instances.</p>
          */
         public Builder enableLongLiving(Boolean enableLongLiving) {
             this.enableLongLiving = enableLongLiving;
@@ -589,7 +602,7 @@ public class UpdateFunctionInput extends TeaModel {
         }
 
         /**
-         * <p>The function entry point. The specific format is related to the runtime.</p>
+         * <p>The entry point for function execution. The specific format depends on the runtime.</p>
          * 
          * <strong>example:</strong>
          * <p>index.handler</p>
@@ -611,7 +624,7 @@ public class UpdateFunctionInput extends TeaModel {
         }
 
         /**
-         * <p>The maximum concurrency of an instance.</p>
+         * <p>The maximum concurrency of the instance.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -622,7 +635,10 @@ public class UpdateFunctionInput extends TeaModel {
         }
 
         /**
-         * <p>The instance isolation mode.</p>
+         * <p>The isolation mode of the instance.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>SHARE</p>
          */
         public Builder instanceIsolationMode(String instanceIsolationMode) {
             this.instanceIsolationMode = instanceIsolationMode;
@@ -630,7 +646,7 @@ public class UpdateFunctionInput extends TeaModel {
         }
 
         /**
-         * <p>The instance lifecycle hook method configuration.</p>
+         * <p>The instance lifecycle hook configuration.</p>
          */
         public Builder instanceLifecycleConfig(InstanceLifecycleConfig instanceLifecycleConfig) {
             this.instanceLifecycleConfig = instanceLifecycleConfig;
@@ -649,7 +665,7 @@ public class UpdateFunctionInput extends TeaModel {
         }
 
         /**
-         * <p>The JuiceFs mount configuration.</p>
+         * <p>The JuiceFS mount configuration.</p>
          */
         public Builder juiceFsConfig(JuiceFsConfig juiceFsConfig) {
             this.juiceFsConfig = juiceFsConfig;
@@ -657,7 +673,7 @@ public class UpdateFunctionInput extends TeaModel {
         }
 
         /**
-         * <p>The list of layers. Multiple layers are merged in descending order of array index. Content from a layer with a smaller index overwrites files with the same name from a layer with a larger index.</p>
+         * <p>The list of layers. Multiple layers are merged in descending order of array indices. The content of a layer with a smaller index overwrites the files with the same name in layers with larger indices.</p>
          */
         public Builder layers(java.util.List<String> layers) {
             this.layers = layers;
@@ -673,7 +689,7 @@ public class UpdateFunctionInput extends TeaModel {
         }
 
         /**
-         * <p>The memory specification of the function in MB. The value must be a multiple of 64 MB. The memory specification varies depending on the function instance type.</p>
+         * <p>The memory size of the function, in MB. The value must be a multiple of 64 MB. The memory size varies based on the function instance type.</p>
          * 
          * <strong>example:</strong>
          * <p>512</p>
@@ -684,7 +700,7 @@ public class UpdateFunctionInput extends TeaModel {
         }
 
         /**
-         * microSandboxConfig.
+         * <p>The MicroSandbox configuration.</p>
          */
         public Builder microSandboxConfig(MicroSandboxConfig microSandboxConfig) {
             this.microSandboxConfig = microSandboxConfig;
@@ -708,7 +724,7 @@ public class UpdateFunctionInput extends TeaModel {
         }
 
         /**
-         * <p>The PolarFs configuration. After this parameter is configured, the function can access the specified PolarFs resources.</p>
+         * <p>The PolarFS configuration. After this parameter is configured, the function can access the specified PolarFS resources.</p>
          */
         public Builder polarFsConfig(PolarFsConfig polarFsConfig) {
             this.polarFsConfig = polarFsConfig;
@@ -716,7 +732,7 @@ public class UpdateFunctionInput extends TeaModel {
         }
 
         /**
-         * <p>The RAM role that grants Function Compute the required permissions. Scenarios include: 1. Sending logs generated by the function to your Logstore. 2. Generating temporary access tokens for the function to access other cloud resources during the execute procedure.</p>
+         * <p>The RAM role that grants the required permissions to Function Compute. Use scenarios include: 1. Sending logs generated by the function to your Logstore. 2. Generating temporary access tokens for the function to access other cloud resources during execution.</p>
          * 
          * <strong>example:</strong>
          * <p>acs:ram::188077086902****:role/fc-test</p>
@@ -738,7 +754,15 @@ public class UpdateFunctionInput extends TeaModel {
         }
 
         /**
-         * <p>The session affinity policy for Function Compute invocation requests. To implement request affinity for the MCP SSE protocol, set this parameter to MCP_SSE. To use cookie-based affinity, set this parameter to GENERATED_COOKIE. To use header-based affinity, set this parameter to HEADER_FIELD. If this parameter is not set or is set to NONE, no affinity is applied, and requests are routed based on the default scheduling policy of Function Compute.</p>
+         * securityGuardConfig.
+         */
+        public Builder securityGuardConfig(SecurityGuardConfig securityGuardConfig) {
+            this.securityGuardConfig = securityGuardConfig;
+            return this;
+        }
+
+        /**
+         * <p>The session affinity policy for Function Compute invocation requests. To implement request affinity for the MCP SSE protocol, set this parameter to MCP_SSE. To use cookie affinity, set this parameter to GENERATED_COOKIE. To use header affinity, set this parameter to HEADER_FIELD. If this parameter is not set or is set to NONE, no affinity is applied, and requests are routed based on the default scheduling policy of Function Compute.</p>
          * 
          * <strong>example:</strong>
          * <p>MCP_SSE</p>
@@ -749,10 +773,10 @@ public class UpdateFunctionInput extends TeaModel {
         }
 
         /**
-         * <p>The session affinity configuration that corresponds to the sessionAffinity type. For MCP_SSE affinity, populate the MCPSSESessionAffinityConfig configuration. For cookie-based affinity, populate the CookieSessionAffinityConfig configuration. For header field affinity, populate the HeaderFieldSessionAffinityConfig configuration.</p>
+         * <p>The affinity configuration required when a session affinity type is set. For MCP_SSE affinity, specify the MCPSSESessionAffinityConfig configuration. For cookie affinity, specify the CookieSessionAffinityConfig configuration. For header field affinity, specify the HeaderFieldSessionAffinityConfig configuration.</p>
          * 
          * <strong>example:</strong>
-         * <p>{\&quot;sseEndpointPath\&quot;:\&quot;/sse\&quot;, \&quot;sessionConcurrencyPerInstance\&quot;:20}</p>
+         * <p>{&quot;sseEndpointPath&quot;:&quot;/sse&quot;, &quot;sessionConcurrencyPerInstance&quot;:20}</p>
          */
         public Builder sessionAffinityConfig(String sessionAffinityConfig) {
             this.sessionAffinityConfig = sessionAffinityConfig;
@@ -760,7 +784,7 @@ public class UpdateFunctionInput extends TeaModel {
         }
 
         /**
-         * <p>The timeout period for function execution, in seconds. Minimum value: 1. Default value: 3. The function is terminated if it exceeds this time limit.</p>
+         * <p>The timeout period for function execution, in seconds. Minimum value: 1. Default value: 3. If the function execution exceeds this period, the execution is terminated.</p>
          * 
          * <strong>example:</strong>
          * <p>60</p>
@@ -771,7 +795,7 @@ public class UpdateFunctionInput extends TeaModel {
         }
 
         /**
-         * <p>The Tracing Analysis configuration. After Function Compute is integrated with Tracing Analysis, you can record the time consumed by requests in Function Compute, view the cold start time of functions, and record the time consumed by internal function operations.</p>
+         * <p>The tracing configuration. After Function Compute is integrated with Tracing Analysis, you can record the time consumed by requests in Function Compute, view the cold start time of functions, and record the time consumed within functions.</p>
          */
         public Builder tracingConfig(TracingConfig tracingConfig) {
             this.tracingConfig = tracingConfig;

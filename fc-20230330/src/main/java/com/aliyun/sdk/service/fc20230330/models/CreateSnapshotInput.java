@@ -69,7 +69,10 @@ public class CreateSnapshotInput extends TeaModel {
         } 
 
         /**
-         * description.
+         * <p>The description of the snapshot. It cannot contain control characters and is limited to 256 UTF-8 bytes in length.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Snapshot for production environment</p>
          */
         public Builder description(String description) {
             this.description = description;
@@ -77,7 +80,10 @@ public class CreateSnapshotInput extends TeaModel {
         }
 
         /**
-         * sessionId.
+         * <p>The unique identifier of the function session.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>custom-test-session-id</p>
          */
         public Builder sessionId(String sessionId) {
             this.sessionId = sessionId;

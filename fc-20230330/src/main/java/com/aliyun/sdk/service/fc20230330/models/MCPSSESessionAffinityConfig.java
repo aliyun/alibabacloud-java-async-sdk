@@ -67,10 +67,7 @@ public class MCPSSESessionAffinityConfig extends TeaModel {
         } 
 
         /**
-         * <p>The maximum number of sessions that a single instance can handle through simultaneous processing. Valid values: 1 to 200.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>20</p>
+         * sessionConcurrencyPerInstance.
          */
         public Builder sessionConcurrencyPerInstance(Long sessionConcurrencyPerInstance) {
             this.sessionConcurrencyPerInstance = sessionConcurrencyPerInstance;
@@ -78,10 +75,7 @@ public class MCPSSESessionAffinityConfig extends TeaModel {
         }
 
         /**
-         * <p>The SSE path.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>/sse</p>
+         * sseEndpointPath.
          */
         public Builder sseEndpointPath(String sseEndpointPath) {
             this.sseEndpointPath = sseEndpointPath;

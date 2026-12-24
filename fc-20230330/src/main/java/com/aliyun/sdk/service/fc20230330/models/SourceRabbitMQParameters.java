@@ -93,10 +93,7 @@ public class SourceRabbitMQParameters extends TeaModel {
         } 
 
         /**
-         * <p>The ID of the ApsaraMQ for RabbitMQ instance.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>amqp-cn-nif22u74****</p>
+         * InstanceId.
          */
         public Builder instanceId(String instanceId) {
             this.instanceId = instanceId;
@@ -104,10 +101,7 @@ public class SourceRabbitMQParameters extends TeaModel {
         }
 
         /**
-         * <p>The queue name of the ApsaraMQ for RabbitMQ instance.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>demo</p>
+         * QueueName.
          */
         public Builder queueName(String queueName) {
             this.queueName = queueName;
@@ -115,10 +109,7 @@ public class SourceRabbitMQParameters extends TeaModel {
         }
 
         /**
-         * <p>The region in which the ApsaraMQ for RabbitMQ instance resides.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>cn-hangzhou</p>
+         * RegionId.
          */
         public Builder regionId(String regionId) {
             this.regionId = regionId;
@@ -126,10 +117,7 @@ public class SourceRabbitMQParameters extends TeaModel {
         }
 
         /**
-         * <p>The vhost name of the ApsaraMQ for RabbitMQ instance.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>eb-connect</p>
+         * VirtualHostName.
          */
         public Builder virtualHostName(String virtualHostName) {
             this.virtualHostName = virtualHostName;

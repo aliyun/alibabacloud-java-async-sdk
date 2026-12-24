@@ -262,10 +262,7 @@ public class SourceRocketMQParameters extends TeaModel {
         } 
 
         /**
-         * <p>The authentication type. Set the value to ACL or leave the value empty. The value ACL indicates that authentication is enabled. In this case, you must specify InstanceUsername and InstancePassword.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>ACL</p>
+         * AuthType.
          */
         public Builder authType(String authType) {
             this.authType = authType;
@@ -273,10 +270,7 @@ public class SourceRocketMQParameters extends TeaModel {
         }
 
         /**
-         * <p>The message filter type.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>Tag</p>
+         * FilterType.
          */
         public Builder filterType(String filterType) {
             this.filterType = filterType;
@@ -284,10 +278,7 @@ public class SourceRocketMQParameters extends TeaModel {
         }
 
         /**
-         * <p>The ID of the consumer group of the ApsaraMQ for RocketMQ instance.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>GID_group1</p>
+         * GroupID.
          */
         public Builder groupID(String groupID) {
             this.groupID = groupID;
@@ -295,10 +286,7 @@ public class SourceRocketMQParameters extends TeaModel {
         }
 
         /**
-         * <p>The information about the endpoint of the ApsaraMQ for RocketMQ instance.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>registry-vpc.cn-hangzhou.aliyuncs.com</p>
+         * InstanceEndpoint.
          */
         public Builder instanceEndpoint(String instanceEndpoint) {
             this.instanceEndpoint = instanceEndpoint;
@@ -306,10 +294,7 @@ public class SourceRocketMQParameters extends TeaModel {
         }
 
         /**
-         * <p>The ID of the ApsaraMQ for RocketMQ instance.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>MQ_INST_164901546557****_BAAN****</p>
+         * InstanceId.
          */
         public Builder instanceId(String instanceId) {
             this.instanceId = instanceId;
@@ -317,10 +302,7 @@ public class SourceRocketMQParameters extends TeaModel {
         }
 
         /**
-         * <p>The network type.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>PrivateNetwork</p>
+         * InstanceNetwork.
          */
         public Builder instanceNetwork(String instanceNetwork) {
             this.instanceNetwork = instanceNetwork;
@@ -328,10 +310,7 @@ public class SourceRocketMQParameters extends TeaModel {
         }
 
         /**
-         * <p>The password of the ApsaraMQ for RocketMQ instance.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>123</p>
+         * InstancePassword.
          */
         public Builder instancePassword(String instancePassword) {
             this.instancePassword = instancePassword;
@@ -339,10 +318,7 @@ public class SourceRocketMQParameters extends TeaModel {
         }
 
         /**
-         * <p>The security group ID.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>sg-hp35r2hc3a3sv8q2****</p>
+         * InstanceSecurityGroupId.
          */
         public Builder instanceSecurityGroupId(String instanceSecurityGroupId) {
             this.instanceSecurityGroupId = instanceSecurityGroupId;
@@ -350,10 +326,7 @@ public class SourceRocketMQParameters extends TeaModel {
         }
 
         /**
-         * <p>The type of ApsaraMQ for RocketMQ instance.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>Cloud_5</p>
+         * InstanceType.
          */
         public Builder instanceType(String instanceType) {
             this.instanceType = instanceType;
@@ -361,10 +334,7 @@ public class SourceRocketMQParameters extends TeaModel {
         }
 
         /**
-         * <p>The username of the ApsaraMQ for RocketMQ instance. If you use the Internet, you must configure the username and password of the instance in the SDK code for authentication.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>6W0xz2uPfiwp****</p>
+         * InstanceUsername.
          */
         public Builder instanceUsername(String instanceUsername) {
             this.instanceUsername = instanceUsername;
@@ -372,10 +342,7 @@ public class SourceRocketMQParameters extends TeaModel {
         }
 
         /**
-         * <p>The ID of the vSwitch associated with the instance.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>vsw-uf6gwtbn6etadpvz7****</p>
+         * InstanceVSwitchIds.
          */
         public Builder instanceVSwitchIds(String instanceVSwitchIds) {
             this.instanceVSwitchIds = instanceVSwitchIds;
@@ -383,10 +350,7 @@ public class SourceRocketMQParameters extends TeaModel {
         }
 
         /**
-         * <p>The ID of the virtual private cloud (VPC) associated with the instance.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>vpc-uf6of9452b2pba82c****</p>
+         * InstanceVpcId.
          */
         public Builder instanceVpcId(String instanceVpcId) {
             this.instanceVpcId = instanceVpcId;
@@ -394,10 +358,7 @@ public class SourceRocketMQParameters extends TeaModel {
         }
 
         /**
-         * <p>The consumer offset of the message. CONSUME_FROM_LAST_OFFSET: consumes messages from the latest offset. This is the default value. CONSUME_FROM_FIRST_OFFSET: consumes messages from the earliest offset. CONSUME_FROM_TIMESTAMP: consumes messages from the offset at the specified point in time.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>CONSUME_FROM_TIMESTAMP</p>
+         * Offset.
          */
         public Builder offset(String offset) {
             this.offset = offset;
@@ -405,10 +366,7 @@ public class SourceRocketMQParameters extends TeaModel {
         }
 
         /**
-         * <p>The region to which the ApsaraMQ for RocketMQ queue belongs.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>cn-shanghai</p>
+         * RegionId.
          */
         public Builder regionId(String regionId) {
             this.regionId = regionId;
@@ -416,10 +374,7 @@ public class SourceRocketMQParameters extends TeaModel {
         }
 
         /**
-         * <p>The tags that are used to filter messages.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>test</p>
+         * Tag.
          */
         public Builder tag(String tag) {
             this.tag = tag;
@@ -427,10 +382,7 @@ public class SourceRocketMQParameters extends TeaModel {
         }
 
         /**
-         * <p>The timestamp. This parameter is valid only when you set Offset to CONSUME_FROM_TIMESTAMP.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>1636597951964</p>
+         * Timestamp.
          */
         public Builder timestamp(Integer timestamp) {
             this.timestamp = timestamp;
@@ -438,10 +390,7 @@ public class SourceRocketMQParameters extends TeaModel {
         }
 
         /**
-         * <p>The name of the topic in the ApsaraMQ for RocketMQ instance.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>myTopic</p>
+         * Topic.
          */
         public Builder topic(String topic) {
             this.topic = topic;

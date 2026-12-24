@@ -82,7 +82,7 @@ public class TLSConfig extends TeaModel {
         } 
 
         /**
-         * <p>The TLS cipher suites.</p>
+         * <p>The list of TLS cipher suites.</p>
          * <p>This parameter is required.</p>
          */
         public Builder cipherSuites(java.util.List<String> cipherSuites) {
@@ -106,7 +106,7 @@ public class TLSConfig extends TeaModel {
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>TLSv1.0</p>
+         * <p>TLSv1.2</p>
          */
         public Builder minVersion(String minVersion) {
             this.minVersion = minVersion;

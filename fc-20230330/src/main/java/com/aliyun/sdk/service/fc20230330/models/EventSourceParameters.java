@@ -119,7 +119,7 @@ public class EventSourceParameters extends TeaModel {
         } 
 
         /**
-         * <p>Custom parameter settings when the event source is Data Transmission Service DTS.</p>
+         * sourceDTSParameters.
          */
         public Builder sourceDTSParameters(SourceDTSParameters sourceDTSParameters) {
             this.sourceDTSParameters = sourceDTSParameters;
@@ -127,7 +127,7 @@ public class EventSourceParameters extends TeaModel {
         }
 
         /**
-         * <p>Custom parameter settings when the event source is Kafka.</p>
+         * sourceKafkaParameters.
          */
         public Builder sourceKafkaParameters(SourceKafkaParameters sourceKafkaParameters) {
             this.sourceKafkaParameters = sourceKafkaParameters;
@@ -135,7 +135,7 @@ public class EventSourceParameters extends TeaModel {
         }
 
         /**
-         * <p>Custom parameter settings when the event source is Simple Message Queue (formerly MNS).</p>
+         * sourceMNSParameters.
          */
         public Builder sourceMNSParameters(SourceMNSParameters sourceMNSParameters) {
             this.sourceMNSParameters = sourceMNSParameters;
@@ -143,7 +143,7 @@ public class EventSourceParameters extends TeaModel {
         }
 
         /**
-         * <p>Custom parameter settings when the event source is ApsaraMQ for MQTT.</p>
+         * sourceMQTTParameters.
          */
         public Builder sourceMQTTParameters(SourceMQTTParameters sourceMQTTParameters) {
             this.sourceMQTTParameters = sourceMQTTParameters;
@@ -151,7 +151,7 @@ public class EventSourceParameters extends TeaModel {
         }
 
         /**
-         * <p>Custom parameter settings when the event source is Message Queue for RabbitMQ.</p>
+         * sourceRabbitMQParameters.
          */
         public Builder sourceRabbitMQParameters(SourceRabbitMQParameters sourceRabbitMQParameters) {
             this.sourceRabbitMQParameters = sourceRabbitMQParameters;
@@ -159,7 +159,7 @@ public class EventSourceParameters extends TeaModel {
         }
 
         /**
-         * <p>Custom parameter settings when the event source is Message Queue for RocketMQ.</p>
+         * sourceRocketMQParameters.
          */
         public Builder sourceRocketMQParameters(SourceRocketMQParameters sourceRocketMQParameters) {
             this.sourceRocketMQParameters = sourceRocketMQParameters;

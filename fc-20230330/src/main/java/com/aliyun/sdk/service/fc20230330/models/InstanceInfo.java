@@ -132,7 +132,10 @@ public class InstanceInfo extends TeaModel {
         } 
 
         /**
-         * createdTimeMs.
+         * <p>The time when the instance was created, represented as a UNIX timestamp in milliseconds.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>0</p>
          */
         public Builder createdTimeMs(Long createdTimeMs) {
             this.createdTimeMs = createdTimeMs;
@@ -140,7 +143,10 @@ public class InstanceInfo extends TeaModel {
         }
 
         /**
-         * destroyedTimeMs.
+         * <p>The time when the instance was destroyed, represented as a UNIX timestamp in milliseconds.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>0</p>
          */
         public Builder destroyedTimeMs(Long destroyedTimeMs) {
             this.destroyedTimeMs = destroyedTimeMs;
@@ -148,7 +154,7 @@ public class InstanceInfo extends TeaModel {
         }
 
         /**
-         * <p>Instance ID.</p>
+         * <p>The instance ID.</p>
          * 
          * <strong>example:</strong>
          * <p>1ef6b6ff-7f7b-485e-ab49-501ac681****</p>
@@ -159,7 +165,10 @@ public class InstanceInfo extends TeaModel {
         }
 
         /**
-         * qualifier.
+         * <p>The version or alias of the function to which the instance belongs.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>3</p>
          */
         public Builder qualifier(String qualifier) {
             this.qualifier = qualifier;
@@ -167,7 +176,10 @@ public class InstanceInfo extends TeaModel {
         }
 
         /**
-         * resourceType.
+         * <p>The resource type of the instance.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Normal</p>
          */
         public Builder resourceType(String resourceType) {
             this.resourceType = resourceType;
@@ -175,7 +187,10 @@ public class InstanceInfo extends TeaModel {
         }
 
         /**
-         * status.
+         * <p>The instance status.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Destroyed</p>
          */
         public Builder status(String status) {
             this.status = status;
@@ -183,7 +198,7 @@ public class InstanceInfo extends TeaModel {
         }
 
         /**
-         * <p>The version of the function to which the instance belongs. If the instance is under the LATEST alias of the function, the returned version number is 0.</p>
+         * <p>The version of the function to which the instance belongs. If the function instance belongs to the LATEST alias, 0 is returned as the version ID.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>

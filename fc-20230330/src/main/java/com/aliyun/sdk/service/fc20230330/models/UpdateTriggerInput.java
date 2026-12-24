@@ -106,7 +106,7 @@ public class UpdateTriggerInput extends TeaModel {
         }
 
         /**
-         * <p>The role that is used by the event source such as object Storage Service (OSS) to invoke the function.</p>
+         * <p>The role required for an event source such as OSS to invoke the function.</p>
          * 
          * <strong>example:</strong>
          * <p>acs:ram::1234567890:role/fc-test</p>
@@ -117,7 +117,7 @@ public class UpdateTriggerInput extends TeaModel {
         }
 
         /**
-         * <p>The version or alias of the service to which the function belongs.</p>
+         * <p>The version or alias of the function.</p>
          * 
          * <strong>example:</strong>
          * <p>LATEST</p>
@@ -128,7 +128,7 @@ public class UpdateTriggerInput extends TeaModel {
         }
 
         /**
-         * <p>The configuration of the trigger. The configuration vary based on the trigger type.</p>
+         * <p>The trigger configuration, which varies based on the trigger type.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;events&quot;:[&quot;oss:ObjectCreated:*&quot;],&quot;filter&quot;:{&quot;key&quot;:{&quot;prefix&quot;:&quot;/prefix&quot;,&quot;suffix&quot;:&quot;.zip&quot;}}}</p>

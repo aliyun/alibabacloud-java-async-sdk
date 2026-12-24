@@ -82,7 +82,7 @@ public class UpdateAliasInput extends TeaModel {
         } 
 
         /**
-         * <p>Weight of the canary release version</p>
+         * <p>The weight of the canary release version.</p>
          */
         public Builder additionalVersionWeight(java.util.Map<String, Float> additionalVersionWeight) {
             this.additionalVersionWeight = additionalVersionWeight;
@@ -90,7 +90,7 @@ public class UpdateAliasInput extends TeaModel {
         }
 
         /**
-         * <p>Description of the alias</p>
+         * <p>The description of the alias.</p>
          * 
          * <strong>example:</strong>
          * <p>my alias</p>
@@ -101,7 +101,7 @@ public class UpdateAliasInput extends TeaModel {
         }
 
         /**
-         * <p>Version that the alias points to</p>
+         * <p>The version pointed to by the alias.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>

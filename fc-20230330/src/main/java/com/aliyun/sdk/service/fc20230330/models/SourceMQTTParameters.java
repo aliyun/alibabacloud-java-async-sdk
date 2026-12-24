@@ -80,10 +80,7 @@ public class SourceMQTTParameters extends TeaModel {
         } 
 
         /**
-         * <p>The ID of the ApsaraMQ for MQTT instance.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>mqtt-****</p>
+         * InstanceId.
          */
         public Builder instanceId(String instanceId) {
             this.instanceId = instanceId;
@@ -91,10 +88,7 @@ public class SourceMQTTParameters extends TeaModel {
         }
 
         /**
-         * <p>The region in which the ApsaraMQ for MQTT instance resides.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>cn-hangzhou</p>
+         * RegionId.
          */
         public Builder regionId(String regionId) {
             this.regionId = regionId;
@@ -102,10 +96,7 @@ public class SourceMQTTParameters extends TeaModel {
         }
 
         /**
-         * <p>The name of the topic in the ApsaraMQ for MQTT instance.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>testTopic</p>
+         * Topic.
          */
         public Builder topic(String topic) {
             this.topic = topic;

@@ -185,7 +185,7 @@ public class ListFunctionsRequest extends Request {
         } 
 
         /**
-         * <p>The description used to filter functions.</p>
+         * <p>The function descriptions used for filtering.</p>
          * 
          * <strong>example:</strong>
          * <p>test_description</p>
@@ -197,12 +197,12 @@ public class ListFunctionsRequest extends Request {
         }
 
         /**
-         * <p>The version of the function. Valid values:</p>
+         * <p>The version to which the function belongs. Valid values:</p>
          * <ul>
          * <li>v3: Lists only Function Compute 3.0 functions.</li>
          * <li>v2: Lists only Function Compute 2.0 functions.</li>
          * </ul>
-         * <p>Default value: empty. An empty value indicates that both Function Compute 3.0 and Function Compute 2.0 functions are listed.</p>
+         * <p>If you leave this parameter empty, both Function Compute 3.0 and Function Compute 2.0 functions are listed.</p>
          * 
          * <strong>example:</strong>
          * <p>v3</p>
@@ -215,6 +215,9 @@ public class ListFunctionsRequest extends Request {
 
         /**
          * <p>The name of the function.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>example-function</p>
          */
         public Builder functionName(String functionName) {
             this.putQueryParameter("functionName", functionName);
@@ -223,7 +226,7 @@ public class ListFunctionsRequest extends Request {
         }
 
         /**
-         * <p>The GPU type used to filter functions.</p>
+         * <p>The GPU types of the functions used for filtering.</p>
          * 
          * <strong>example:</strong>
          * <p>fc.gpu.tesla.1</p>
@@ -235,7 +238,7 @@ public class ListFunctionsRequest extends Request {
         }
 
         /**
-         * <p>The number of functions to return. Valid values: 1 to 100.</p>
+         * <p>The number of functions to return. Minimum value: 1. Maximum value: 100.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -272,6 +275,9 @@ public class ListFunctionsRequest extends Request {
 
         /**
          * <p>The ID of the resource group.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>rg-a1b2c3d4e5f6g7h</p>
          */
         public Builder resourceGroupId(String resourceGroupId) {
             this.putQueryParameter("resourceGroupId", resourceGroupId);
@@ -280,7 +286,7 @@ public class ListFunctionsRequest extends Request {
         }
 
         /**
-         * <p>The runtime used to filter functions.</p>
+         * <p>The function runtimes used for filtering.</p>
          * 
          * <strong>example:</strong>
          * <p>python3.10</p>
@@ -292,7 +298,7 @@ public class ListFunctionsRequest extends Request {
         }
 
         /**
-         * <p>The tags used to filter functions.</p>
+         * <p>The function tags used for filtering.</p>
          */
         public Builder tags(java.util.List<Tag> tags) {
             String tagsShrink = shrink(tags, "tags", "json");

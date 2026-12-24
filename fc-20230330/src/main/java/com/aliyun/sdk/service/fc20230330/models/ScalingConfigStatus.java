@@ -185,9 +185,6 @@ public class ScalingConfigStatus extends TeaModel {
 
         /**
          * <p>The error message that is returned when an instance fails to be created.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>image not found</p>
          */
         public Builder currentError(String currentError) {
             this.currentError = currentError;
@@ -196,9 +193,6 @@ public class ScalingConfigStatus extends TeaModel {
 
         /**
          * <p>The current number of instances.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>1</p>
          */
         public Builder currentInstances(Long currentInstances) {
             this.currentInstances = currentInstances;
@@ -207,9 +201,6 @@ public class ScalingConfigStatus extends TeaModel {
 
         /**
          * <p>Specifies whether mix mode is enabled.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>False</p>
          */
         public Builder enableMixMode(Boolean enableMixMode) {
             this.enableMixMode = enableMixMode;
@@ -218,9 +209,6 @@ public class ScalingConfigStatus extends TeaModel {
 
         /**
          * <p>Specifies whether on-demand scaling is enabled.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>True</p>
          */
         public Builder enableOnDemandScaling(Boolean enableOnDemandScaling) {
             this.enableOnDemandScaling = enableOnDemandScaling;
@@ -229,9 +217,6 @@ public class ScalingConfigStatus extends TeaModel {
 
         /**
          * <p>The resource identifier of the function.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>acs:fc:cn-shanghai:124:functions/myFunction/prod</p>
          */
         public Builder functionArn(String functionArn) {
             this.functionArn = functionArn;
@@ -248,9 +233,6 @@ public class ScalingConfigStatus extends TeaModel {
 
         /**
          * <p>The minimum number of instances.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>1</p>
          */
         public Builder minInstances(Long minInstances) {
             this.minInstances = minInstances;
@@ -259,9 +241,6 @@ public class ScalingConfigStatus extends TeaModel {
 
         /**
          * <p>The request dispatch policy.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>Balanced</p>
          */
         public Builder requestDispatchPolicy(String requestDispatchPolicy) {
             this.requestDispatchPolicy = requestDispatchPolicy;
@@ -270,9 +249,6 @@ public class ScalingConfigStatus extends TeaModel {
 
         /**
          * <p>The ID of the resident resource pool.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>fc-pool-a2b664c1f87171j4******</p>
          */
         public Builder residentPoolId(String residentPoolId) {
             this.residentPoolId = residentPoolId;
@@ -289,9 +265,6 @@ public class ScalingConfigStatus extends TeaModel {
 
         /**
          * <p>The target number of instances.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>10</p>
          */
         public Builder targetInstances(Long targetInstances) {
             this.targetInstances = targetInstances;

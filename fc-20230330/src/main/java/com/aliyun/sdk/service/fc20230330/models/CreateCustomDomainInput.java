@@ -183,7 +183,7 @@ public class CreateCustomDomainInput extends TeaModel {
         }
 
         /**
-         * <p>The domain name. Specify a custom domain name that has an ICP filing obtained through Alibaba Cloud or has been added to Alibaba Cloud for ICP filing.</p>
+         * <p>The domain name. Enter a custom domain name that has an ICP filing or has been transferred for ICP filing on Alibaba Cloud.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -195,7 +195,7 @@ public class CreateCustomDomainInput extends TeaModel {
         }
 
         /**
-         * isE2B.
+         * <p>Specifies whether the custom domain name is used for the E2B micro-sandbox.</p>
          */
         public Builder isE2B(Boolean isE2B) {
             this.isE2B = isE2B;
@@ -205,9 +205,9 @@ public class CreateCustomDomainInput extends TeaModel {
         /**
          * <p>The protocol types supported by the domain name. Valid values:</p>
          * <ul>
-         * <li>HTTP: Only the HTTP protocol is supported.</li>
-         * <li>HTTPS: Only the HTTPS protocol is supported.</li>
-         * <li>HTTP,HTTPS: Both the HTTP and HTTPS protocols are supported.</li>
+         * <li>HTTP: Supports only the HTTP protocol.</li>
+         * <li>HTTPS: Supports only the HTTPS protocol.</li>
+         * <li>HTTP,HTTPS: Supports both the HTTP and HTTPS protocols.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -235,7 +235,7 @@ public class CreateCustomDomainInput extends TeaModel {
         }
 
         /**
-         * <p>The WAF configuration information.</p>
+         * <p>The Web Application Firewall (WAF) configuration information.</p>
          */
         public Builder wafConfig(WAFConfig wafConfig) {
             this.wafConfig = wafConfig;

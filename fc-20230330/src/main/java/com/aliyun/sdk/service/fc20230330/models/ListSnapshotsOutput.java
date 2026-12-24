@@ -69,7 +69,10 @@ public class ListSnapshotsOutput extends TeaModel {
         } 
 
         /**
-         * <p>The token used to retrieve the next page of results. This parameter is not returned if no more results are available.</p>
+         * <p>The token for querying the next page. This parameter is not returned when no more results are available.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>MTIzNCNhYmM=</p>
          */
         public Builder nextToken(String nextToken) {
             this.nextToken = nextToken;
@@ -77,7 +80,7 @@ public class ListSnapshotsOutput extends TeaModel {
         }
 
         /**
-         * <p>The list of snapshots.</p>
+         * <p>The snapshot list.</p>
          * <p>This parameter is required.</p>
          */
         public Builder snapshots(java.util.List<Snapshot> snapshots) {

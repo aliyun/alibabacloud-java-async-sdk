@@ -33,6 +33,9 @@ public class OSSMountPoint extends TeaModel {
     @com.aliyun.core.annotation.Validation(maxLength = 64, minLength = 2)
     private String mountDir;
 
+    @com.aliyun.core.annotation.NameInMap("nonempty")
+    private Boolean nonempty;
+
     @com.aliyun.core.annotation.NameInMap("readOnly")
     private Boolean readOnly;
 
@@ -41,6 +44,7 @@ public class OSSMountPoint extends TeaModel {
         this.bucketPath = builder.bucketPath;
         this.endpoint = builder.endpoint;
         this.mountDir = builder.mountDir;
+        this.nonempty = builder.nonempty;
         this.readOnly = builder.readOnly;
     }
 
@@ -85,6 +89,13 @@ public class OSSMountPoint extends TeaModel {
     }
 
     /**
+     * @return nonempty
+     */
+    public Boolean getNonempty() {
+        return this.nonempty;
+    }
+
+    /**
      * @return readOnly
      */
     public Boolean getReadOnly() {
@@ -96,6 +107,7 @@ public class OSSMountPoint extends TeaModel {
         private String bucketPath; 
         private String endpoint; 
         private String mountDir; 
+        private Boolean nonempty; 
         private Boolean readOnly; 
 
         private Builder() {
@@ -106,11 +118,12 @@ public class OSSMountPoint extends TeaModel {
             this.bucketPath = model.bucketPath;
             this.endpoint = model.endpoint;
             this.mountDir = model.mountDir;
+            this.nonempty = model.nonempty;
             this.readOnly = model.readOnly;
         } 
 
         /**
-         * <p>The OSS bucket that you want to mount.</p>
+         * <p>The mounted OSS bucket.</p>
          * 
          * <strong>example:</strong>
          * <p>my-bucket</p>
@@ -121,7 +134,7 @@ public class OSSMountPoint extends TeaModel {
         }
 
         /**
-         * <p>The path of the mounted OSS bucket.</p>
+         * <p>The mounted OSS bucket path.</p>
          * 
          * <strong>example:</strong>
          * <p>/my-dir</p>
@@ -154,7 +167,15 @@ public class OSSMountPoint extends TeaModel {
         }
 
         /**
-         * <p>Specifies whether it is read-only.</p>
+         * <p>Specifies whether to allow mounting OSS to a local directory that contains existing files or subdirectories.</p>
+         */
+        public Builder nonempty(Boolean nonempty) {
+            this.nonempty = nonempty;
+            return this;
+        }
+
+        /**
+         * <p>Specifies whether the mount is read-only.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>

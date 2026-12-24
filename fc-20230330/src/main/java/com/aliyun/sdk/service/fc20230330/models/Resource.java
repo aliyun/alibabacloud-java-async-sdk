@@ -80,10 +80,7 @@ public class Resource extends TeaModel {
         } 
 
         /**
-         * <p>The name of the resource type. For a function in Function Compute 3.0, use ALIYUN::FC::FUNCTION. For a service in an earlier version of Function Compute, use ALIYUN::FC::SERVICE.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>ALIYUN::FC::FUNCTION</p>
+         * resouceType.
          */
         public Builder resouceType(String resouceType) {
             this.resouceType = resouceType;
@@ -91,10 +88,7 @@ public class Resource extends TeaModel {
         }
 
         /**
-         * <p>The Alibaba Cloud resource descriptor.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>acs:fc:cn-shanghai:****:functions/demo</p>
+         * resourceArn.
          */
         public Builder resourceArn(String resourceArn) {
             this.resourceArn = resourceArn;
@@ -102,7 +96,7 @@ public class Resource extends TeaModel {
         }
 
         /**
-         * <p>The tag dictionary.</p>
+         * tags.
          */
         public Builder tags(java.util.Map<String, String> tags) {
             this.tags = tags;

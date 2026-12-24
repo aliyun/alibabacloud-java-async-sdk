@@ -69,7 +69,7 @@ public class RegexRule extends TeaModel {
         } 
 
         /**
-         * <p>The matching rule.</p>
+         * <p>The match rule.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

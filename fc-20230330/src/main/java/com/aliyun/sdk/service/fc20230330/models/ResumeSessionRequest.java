@@ -125,7 +125,7 @@ public class ResumeSessionRequest extends Request {
         }
 
         /**
-         * fileSystemOnly.
+         * <p>Specifies whether to save only the file system.</p>
          */
         public Builder fileSystemOnly(Boolean fileSystemOnly) {
             this.putQueryParameter("fileSystemOnly", fileSystemOnly);

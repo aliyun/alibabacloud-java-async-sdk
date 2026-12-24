@@ -56,6 +56,9 @@ public class Session extends TeaModel {
     @com.aliyun.core.annotation.NameInMap("ossMountConfig")
     private OSSMountConfig ossMountConfig;
 
+    @com.aliyun.core.annotation.NameInMap("pausedExpirationSeconds")
+    private Long pausedExpirationSeconds;
+
     @com.aliyun.core.annotation.NameInMap("polarFsConfig")
     private PolarFsConfig polarFsConfig;
 
@@ -77,6 +80,9 @@ public class Session extends TeaModel {
     @com.aliyun.core.annotation.NameInMap("sessionTTLInSeconds")
     private Long sessionTTLInSeconds;
 
+    @com.aliyun.core.annotation.NameInMap("snapshotExpirationSeconds")
+    private Long snapshotExpirationSeconds;
+
     @com.aliyun.core.annotation.NameInMap("trafficAccessToken")
     private String trafficAccessToken;
 
@@ -94,6 +100,7 @@ public class Session extends TeaModel {
         this.nasConfig = builder.nasConfig;
         this.network = builder.network;
         this.ossMountConfig = builder.ossMountConfig;
+        this.pausedExpirationSeconds = builder.pausedExpirationSeconds;
         this.polarFsConfig = builder.polarFsConfig;
         this.qualifier = builder.qualifier;
         this.sessionAffinityType = builder.sessionAffinityType;
@@ -101,6 +108,7 @@ public class Session extends TeaModel {
         this.sessionIdleTimeoutInSeconds = builder.sessionIdleTimeoutInSeconds;
         this.sessionStatus = builder.sessionStatus;
         this.sessionTTLInSeconds = builder.sessionTTLInSeconds;
+        this.snapshotExpirationSeconds = builder.snapshotExpirationSeconds;
         this.trafficAccessToken = builder.trafficAccessToken;
     }
 
@@ -208,6 +216,13 @@ public class Session extends TeaModel {
     }
 
     /**
+     * @return pausedExpirationSeconds
+     */
+    public Long getPausedExpirationSeconds() {
+        return this.pausedExpirationSeconds;
+    }
+
+    /**
      * @return polarFsConfig
      */
     public PolarFsConfig getPolarFsConfig() {
@@ -257,6 +272,13 @@ public class Session extends TeaModel {
     }
 
     /**
+     * @return snapshotExpirationSeconds
+     */
+    public Long getSnapshotExpirationSeconds() {
+        return this.snapshotExpirationSeconds;
+    }
+
+    /**
      * @return trafficAccessToken
      */
     public String getTrafficAccessToken() {
@@ -277,6 +299,7 @@ public class Session extends TeaModel {
         private NASConfig nasConfig; 
         private CreateSessionNetworkConfig network; 
         private OSSMountConfig ossMountConfig; 
+        private Long pausedExpirationSeconds; 
         private PolarFsConfig polarFsConfig; 
         private String qualifier; 
         private String sessionAffinityType; 
@@ -284,6 +307,7 @@ public class Session extends TeaModel {
         private Long sessionIdleTimeoutInSeconds; 
         private String sessionStatus; 
         private Long sessionTTLInSeconds; 
+        private Long snapshotExpirationSeconds; 
         private String trafficAccessToken; 
 
         private Builder() {
@@ -303,6 +327,7 @@ public class Session extends TeaModel {
             this.nasConfig = model.nasConfig;
             this.network = model.network;
             this.ossMountConfig = model.ossMountConfig;
+            this.pausedExpirationSeconds = model.pausedExpirationSeconds;
             this.polarFsConfig = model.polarFsConfig;
             this.qualifier = model.qualifier;
             this.sessionAffinityType = model.sessionAffinityType;
@@ -310,11 +335,12 @@ public class Session extends TeaModel {
             this.sessionIdleTimeoutInSeconds = model.sessionIdleTimeoutInSeconds;
             this.sessionStatus = model.sessionStatus;
             this.sessionTTLInSeconds = model.sessionTTLInSeconds;
+            this.snapshotExpirationSeconds = model.snapshotExpirationSeconds;
             this.trafficAccessToken = model.trafficAccessToken;
         } 
 
         /**
-         * allowInternetAccess.
+         * <p>Specifies whether to allow the session to access the Internet.</p>
          */
         public Builder allowInternetAccess(Boolean allowInternetAccess) {
             this.allowInternetAccess = allowInternetAccess;
@@ -322,7 +348,7 @@ public class Session extends TeaModel {
         }
 
         /**
-         * autoPauseFileSystemOnly.
+         * <p>Specifies whether to save only the file system during auto-pause.</p>
          */
         public Builder autoPauseFileSystemOnly(Boolean autoPauseFileSystemOnly) {
             this.autoPauseFileSystemOnly = autoPauseFileSystemOnly;
@@ -352,12 +378,7 @@ public class Session extends TeaModel {
         }
 
         /**
-         * <p>Specifies whether to disable session ID reuse after the session expires. Valid values:</p>
-         * <ul>
-         * <li>False: After the session expires, you can use the same session ID to initiate requests. The system treats it as a new session and binds it to a new instance.</li>
-         * <li>True: After the session expires, the session ID cannot be reused.</li>
-         * </ul>
-         * <p>Default value: False.</p>
+         * <p>Specifies whether to disable session ID reuse. Default value: false. A value of false indicates that after a session expires, you can continue to send requests with the same session ID, and the system treats it as a new session and binds it to a new instance. A value of true indicates that the session ID cannot be reused after the session expires.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -368,7 +389,7 @@ public class Session extends TeaModel {
         }
 
         /**
-         * enableAutoPause.
+         * <p>Specifies whether to enable auto-pause for the session.</p>
          */
         public Builder enableAutoPause(Boolean enableAutoPause) {
             this.enableAutoPause = enableAutoPause;
@@ -376,7 +397,7 @@ public class Session extends TeaModel {
         }
 
         /**
-         * enableAutoResume.
+         * <p>Specifies whether to enable auto-resume for the session.</p>
          */
         public Builder enableAutoResume(Boolean enableAutoResume) {
             this.enableAutoResume = enableAutoResume;
@@ -395,7 +416,7 @@ public class Session extends TeaModel {
         }
 
         /**
-         * juiceFsConfig.
+         * <p>The JuiceFS mount configuration.</p>
          */
         public Builder juiceFsConfig(JuiceFsConfig juiceFsConfig) {
             this.juiceFsConfig = juiceFsConfig;
@@ -414,7 +435,7 @@ public class Session extends TeaModel {
         }
 
         /**
-         * <p>The NAS configuration. After configuration, the instance associated with the session can access the specified NAS resource.</p>
+         * <p>The NAS configuration. After this configuration is applied, the instance associated with the session can access specified NAS resources.</p>
          */
         public Builder nasConfig(NASConfig nasConfig) {
             this.nasConfig = nasConfig;
@@ -422,7 +443,7 @@ public class Session extends TeaModel {
         }
 
         /**
-         * network.
+         * <p>The network configuration of the session.</p>
          */
         public Builder network(CreateSessionNetworkConfig network) {
             this.network = network;
@@ -430,7 +451,7 @@ public class Session extends TeaModel {
         }
 
         /**
-         * ossMountConfig.
+         * <p>The OSS mount configuration, which allows the associated function instance to access specified OSS resources.</p>
          */
         public Builder ossMountConfig(OSSMountConfig ossMountConfig) {
             this.ossMountConfig = ossMountConfig;
@@ -438,7 +459,18 @@ public class Session extends TeaModel {
         }
 
         /**
-         * polarFsConfig.
+         * <p>The retention duration for the session in deep hibernation, in seconds. The minimum value is 600. The timing starts each time the session successfully enters deep hibernation. If not configured, this field may not be returned.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>600</p>
+         */
+        public Builder pausedExpirationSeconds(Long pausedExpirationSeconds) {
+            this.pausedExpirationSeconds = pausedExpirationSeconds;
+            return this;
+        }
+
+        /**
+         * <p>The PolarFS mount configuration, which allows the associated function instance to access specified PolarFS resources.</p>
          */
         public Builder polarFsConfig(PolarFsConfig polarFsConfig) {
             this.polarFsConfig = polarFsConfig;
@@ -446,7 +478,7 @@ public class Session extends TeaModel {
         }
 
         /**
-         * <p>The qualifier passed when the customer created the session. If not specified, the default value is LATEST.</p>
+         * <p>The qualifier passed when the session is created. If not specified, the default value LATEST is used.</p>
          * 
          * <strong>example:</strong>
          * <p>AliasName1</p>
@@ -479,7 +511,7 @@ public class Session extends TeaModel {
         }
 
         /**
-         * <p>The session idle timeout.</p>
+         * <p>The idle timeout of the session.</p>
          * 
          * <strong>example:</strong>
          * <p>1800</p>
@@ -490,11 +522,7 @@ public class Session extends TeaModel {
         }
 
         /**
-         * <p>The session status. Valid values:</p>
-         * <ul>
-         * <li>Active: The session is valid.</li>
-         * <li>Expired: The session has expired.</li>
-         * </ul>
+         * <p>The status of the session. Valid values: Active: The session is valid. Expired: The session has expired.</p>
          * 
          * <strong>example:</strong>
          * <p>Active</p>
@@ -505,7 +533,7 @@ public class Session extends TeaModel {
         }
 
         /**
-         * <p>The maximum session lifetime.</p>
+         * <p>The maximum time-to-live (TTL) of the session.</p>
          * 
          * <strong>example:</strong>
          * <p>21600</p>
@@ -516,7 +544,21 @@ public class Session extends TeaModel {
         }
 
         /**
-         * trafficAccessToken.
+         * <p>The retention duration for subsequent user snapshots saved by the session, in seconds. The minimum value is 600. Updating this policy only affects newly created user snapshots and does not modify the expiration time of existing snapshots.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>600</p>
+         */
+        public Builder snapshotExpirationSeconds(Long snapshotExpirationSeconds) {
+            this.snapshotExpirationSeconds = snapshotExpirationSeconds;
+            return this;
+        }
+
+        /**
+         * <p>The traffic access token of the session.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>example-traffic-access-token</p>
          */
         public Builder trafficAccessToken(String trafficAccessToken) {
             this.trafficAccessToken = trafficAccessToken;

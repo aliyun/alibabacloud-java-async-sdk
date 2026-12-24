@@ -67,7 +67,7 @@ public class ListInstancesOutput extends TeaModel {
         } 
 
         /**
-         * <p>List of instance information.</p>
+         * <p>The instance list information.</p>
          */
         public Builder instances(java.util.List<InstanceInfo> instances) {
             this.instances = instances;
@@ -75,7 +75,10 @@ public class ListInstancesOutput extends TeaModel {
         }
 
         /**
-         * requestId.
+         * <p>The request ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>4E0B2B4F-895E-4AD8-9278-9B55A21C3B70</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;

@@ -261,7 +261,7 @@ public class CustomDomain extends TeaModel {
         }
 
         /**
-         * corsConfig.
+         * <p>The Cross-Origin Resource Sharing (CORS) configuration of the custom domain name.</p>
          */
         public Builder corsConfig(CORSConfig corsConfig) {
             this.corsConfig = corsConfig;
@@ -291,7 +291,7 @@ public class CustomDomain extends TeaModel {
         }
 
         /**
-         * isE2B.
+         * <p>Specifies whether the custom domain name is used for E2B micro-sandboxes.</p>
          */
         public Builder isE2B(Boolean isE2B) {
             this.isE2B = isE2B;
@@ -310,7 +310,7 @@ public class CustomDomain extends TeaModel {
         }
 
         /**
-         * <p>The protocol types supported by the domain name. HTTP: supports only the HTTP protocol. HTTPS: supports only the HTTPS protocol. HTTP,HTTPS: supports both the HTTP and HTTPS protocols.</p>
+         * <p>The protocol types supported by the domain name. HTTP: supports only the HTTP protocol. HTTPS: supports only the HTTPS protocol. HTTP,HTTPS: supports both HTTP and HTTPS protocols.</p>
          * 
          * <strong>example:</strong>
          * <p>HTTP</p>
@@ -321,7 +321,7 @@ public class CustomDomain extends TeaModel {
         }
 
         /**
-         * <p>The route table that maps paths to functions when the custom domain name is accessed.</p>
+         * <p>The route table that maps the PATH to the function when the custom domain name is accessed.</p>
          */
         public Builder routeConfig(RouteConfig routeConfig) {
             this.routeConfig = routeConfig;
@@ -340,7 +340,7 @@ public class CustomDomain extends TeaModel {
         }
 
         /**
-         * <p>The TLS configuration.</p>
+         * <p>The TLS configuration information.</p>
          */
         public Builder tlsConfig(TLSConfig tlsConfig) {
             this.tlsConfig = tlsConfig;
@@ -348,7 +348,7 @@ public class CustomDomain extends TeaModel {
         }
 
         /**
-         * <p>The Web Application Firewall (WAF) configuration.</p>
+         * <p>The Web Application Firewall configuration information.</p>
          */
         public Builder wafConfig(WAFConfig wafConfig) {
             this.wafConfig = wafConfig;

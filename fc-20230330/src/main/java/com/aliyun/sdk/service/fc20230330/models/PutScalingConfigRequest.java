@@ -87,7 +87,7 @@ public class PutScalingConfigRequest extends Request {
         } 
 
         /**
-         * <p>The function name.</p>
+         * <p>The name of the function.</p>
          * 
          * <strong>example:</strong>
          * <p>my-func</p>
@@ -99,7 +99,7 @@ public class PutScalingConfigRequest extends Request {
         }
 
         /**
-         * <p>The elastic configuration for the function.</p>
+         * <p>The elastic configuration of the function.</p>
          */
         public Builder body(PutScalingConfigInput body) {
             this.putBodyParameter("body", body);
@@ -108,7 +108,7 @@ public class PutScalingConfigRequest extends Request {
         }
 
         /**
-         * <p>The function alias.</p>
+         * <p>The alias of the function.</p>
          * 
          * <strong>example:</strong>
          * <p>LATEST</p>

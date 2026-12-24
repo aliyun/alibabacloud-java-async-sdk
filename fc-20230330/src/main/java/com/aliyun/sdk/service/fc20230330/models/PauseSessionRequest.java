@@ -125,7 +125,10 @@ public class PauseSessionRequest extends Request {
         }
 
         /**
-         * fileSystemOnly.
+         * <p>Specifies whether to save only the file system.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder fileSystemOnly(String fileSystemOnly) {
             this.putQueryParameter("fileSystemOnly", fileSystemOnly);

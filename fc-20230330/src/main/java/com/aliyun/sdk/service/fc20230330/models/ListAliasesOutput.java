@@ -67,7 +67,7 @@ public class ListAliasesOutput extends TeaModel {
         } 
 
         /**
-         * <p>The information about aliases.</p>
+         * <p>The alias list.</p>
          */
         public Builder aliases(java.util.List<Alias> aliases) {
             this.aliases = aliases;
@@ -75,7 +75,7 @@ public class ListAliasesOutput extends TeaModel {
         }
 
         /**
-         * <p>The next version.</p>
+         * <p>The next version name.</p>
          * 
          * <strong>example:</strong>
          * <p>test</p>

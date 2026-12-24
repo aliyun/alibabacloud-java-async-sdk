@@ -106,10 +106,7 @@ public class SLSTriggerConfig extends TeaModel {
         } 
 
         /**
-         * <p>Specifies whether to enable the trigger.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>true</p>
+         * enable.
          */
         public Builder enable(Boolean enable) {
             this.enable = enable;
@@ -117,7 +114,7 @@ public class SLSTriggerConfig extends TeaModel {
         }
 
         /**
-         * <p>The invocation configurations. Simple Log Service passes the configurations into the function as part of the event. The configuration content must be a JSON string.</p>
+         * functionParameter.
          */
         public Builder functionParameter(java.util.Map<String, String> functionParameter) {
             this.functionParameter = functionParameter;
@@ -125,7 +122,7 @@ public class SLSTriggerConfig extends TeaModel {
         }
 
         /**
-         * <p>The interval at which the trigger reads logs, and the retry configuration upon errors.</p>
+         * jobConfig.
          */
         public Builder jobConfig(JobConfig jobConfig) {
             this.jobConfig = jobConfig;
@@ -133,7 +130,7 @@ public class SLSTriggerConfig extends TeaModel {
         }
 
         /**
-         * <p>The log configurations of the trigger.</p>
+         * logConfig.
          */
         public Builder logConfig(SLSTriggerLogConfig logConfig) {
             this.logConfig = logConfig;
@@ -141,7 +138,7 @@ public class SLSTriggerConfig extends TeaModel {
         }
 
         /**
-         * <p>The configurations of the trigger source.</p>
+         * sourceConfig.
          */
         public Builder sourceConfig(SourceConfig sourceConfig) {
             this.sourceConfig = sourceConfig;

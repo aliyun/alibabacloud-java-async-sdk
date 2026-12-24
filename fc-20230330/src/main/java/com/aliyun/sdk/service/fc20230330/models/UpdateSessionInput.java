@@ -44,6 +44,9 @@ public class UpdateSessionInput extends TeaModel {
     @com.aliyun.core.annotation.NameInMap("ossMountConfig")
     private OSSMountConfig ossMountConfig;
 
+    @com.aliyun.core.annotation.NameInMap("pausedExpirationSeconds")
+    private Long pausedExpirationSeconds;
+
     @com.aliyun.core.annotation.NameInMap("polarFsConfig")
     private PolarFsConfig polarFsConfig;
 
@@ -52,6 +55,9 @@ public class UpdateSessionInput extends TeaModel {
 
     @com.aliyun.core.annotation.NameInMap("sessionTTLInSeconds")
     private Long sessionTTLInSeconds;
+
+    @com.aliyun.core.annotation.NameInMap("snapshotExpirationSeconds")
+    private Long snapshotExpirationSeconds;
 
     private UpdateSessionInput(Builder builder) {
         this.allowInternetAccess = builder.allowInternetAccess;
@@ -63,9 +69,11 @@ public class UpdateSessionInput extends TeaModel {
         this.nasConfig = builder.nasConfig;
         this.network = builder.network;
         this.ossMountConfig = builder.ossMountConfig;
+        this.pausedExpirationSeconds = builder.pausedExpirationSeconds;
         this.polarFsConfig = builder.polarFsConfig;
         this.sessionIdleTimeoutInSeconds = builder.sessionIdleTimeoutInSeconds;
         this.sessionTTLInSeconds = builder.sessionTTLInSeconds;
+        this.snapshotExpirationSeconds = builder.snapshotExpirationSeconds;
     }
 
     public static Builder builder() {
@@ -144,6 +152,13 @@ public class UpdateSessionInput extends TeaModel {
     }
 
     /**
+     * @return pausedExpirationSeconds
+     */
+    public Long getPausedExpirationSeconds() {
+        return this.pausedExpirationSeconds;
+    }
+
+    /**
      * @return polarFsConfig
      */
     public PolarFsConfig getPolarFsConfig() {
@@ -164,6 +179,13 @@ public class UpdateSessionInput extends TeaModel {
         return this.sessionTTLInSeconds;
     }
 
+    /**
+     * @return snapshotExpirationSeconds
+     */
+    public Long getSnapshotExpirationSeconds() {
+        return this.snapshotExpirationSeconds;
+    }
+
     public static final class Builder {
         private Boolean allowInternetAccess; 
         private Boolean autoPauseFileSystemOnly; 
@@ -174,9 +196,11 @@ public class UpdateSessionInput extends TeaModel {
         private NASConfig nasConfig; 
         private UpdateSessionNetworkConfig network; 
         private OSSMountConfig ossMountConfig; 
+        private Long pausedExpirationSeconds; 
         private PolarFsConfig polarFsConfig; 
         private Long sessionIdleTimeoutInSeconds; 
         private Long sessionTTLInSeconds; 
+        private Long snapshotExpirationSeconds; 
 
         private Builder() {
         } 
@@ -191,13 +215,15 @@ public class UpdateSessionInput extends TeaModel {
             this.nasConfig = model.nasConfig;
             this.network = model.network;
             this.ossMountConfig = model.ossMountConfig;
+            this.pausedExpirationSeconds = model.pausedExpirationSeconds;
             this.polarFsConfig = model.polarFsConfig;
             this.sessionIdleTimeoutInSeconds = model.sessionIdleTimeoutInSeconds;
             this.sessionTTLInSeconds = model.sessionTTLInSeconds;
+            this.snapshotExpirationSeconds = model.snapshotExpirationSeconds;
         } 
 
         /**
-         * allowInternetAccess.
+         * <p>Specifies whether to allow the session to access the Internet.</p>
          */
         public Builder allowInternetAccess(Boolean allowInternetAccess) {
             this.allowInternetAccess = allowInternetAccess;
@@ -205,7 +231,7 @@ public class UpdateSessionInput extends TeaModel {
         }
 
         /**
-         * autoPauseFileSystemOnly.
+         * <p>The auto-pause file system only.</p>
          */
         public Builder autoPauseFileSystemOnly(Boolean autoPauseFileSystemOnly) {
             this.autoPauseFileSystemOnly = autoPauseFileSystemOnly;
@@ -213,7 +239,7 @@ public class UpdateSessionInput extends TeaModel {
         }
 
         /**
-         * <p>Specifies whether to disable session ID reuse after the session expires. Default value: False, which indicates that after a session expires, you can use the same session ID to initiate requests. The system treats the request as a new session and binds it to a new instance. If you set this parameter to True, the session ID cannot be reused after the session expires.</p>
+         * <p>Default value: false. Indicates that after a session ID expires, you can continue to send requests with the same session ID, and the system treats it as a new session and binds it to a new instance. When set to true, the session ID cannot be reused after the session expires.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -224,7 +250,7 @@ public class UpdateSessionInput extends TeaModel {
         }
 
         /**
-         * enableAutoPause.
+         * <p>Specifies whether to enable automatic session pause.</p>
          */
         public Builder enableAutoPause(Boolean enableAutoPause) {
             this.enableAutoPause = enableAutoPause;
@@ -232,7 +258,7 @@ public class UpdateSessionInput extends TeaModel {
         }
 
         /**
-         * enableAutoResume.
+         * <p>Specifies whether to enable automatic session resume.</p>
          */
         public Builder enableAutoResume(Boolean enableAutoResume) {
             this.enableAutoResume = enableAutoResume;
@@ -240,7 +266,7 @@ public class UpdateSessionInput extends TeaModel {
         }
 
         /**
-         * juiceFsConfig.
+         * <p>The JuiceFS mount configuration.</p>
          */
         public Builder juiceFsConfig(JuiceFsConfig juiceFsConfig) {
             this.juiceFsConfig = juiceFsConfig;
@@ -248,7 +274,7 @@ public class UpdateSessionInput extends TeaModel {
         }
 
         /**
-         * nasConfig.
+         * <p>The session NAS mount point configuration.</p>
          */
         public Builder nasConfig(NASConfig nasConfig) {
             this.nasConfig = nasConfig;
@@ -256,7 +282,7 @@ public class UpdateSessionInput extends TeaModel {
         }
 
         /**
-         * network.
+         * <p>The session network configuration to be updated.</p>
          */
         public Builder network(UpdateSessionNetworkConfig network) {
             this.network = network;
@@ -264,7 +290,7 @@ public class UpdateSessionInput extends TeaModel {
         }
 
         /**
-         * ossMountConfig.
+         * <p>The session OSS mount point configuration.</p>
          */
         public Builder ossMountConfig(OSSMountConfig ossMountConfig) {
             this.ossMountConfig = ossMountConfig;
@@ -272,7 +298,18 @@ public class UpdateSessionInput extends TeaModel {
         }
 
         /**
-         * polarFsConfig.
+         * <p>The deep sleep retention duration in seconds. The minimum value is 600, and the upper limit is determined by the plan configuration. If not specified, the original value is retained. The update takes effect on the next successful pause. Modification is not allowed in the paused state.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>86400</p>
+         */
+        public Builder pausedExpirationSeconds(Long pausedExpirationSeconds) {
+            this.pausedExpirationSeconds = pausedExpirationSeconds;
+            return this;
+        }
+
+        /**
+         * <p>The session PolarFS mount point configuration.</p>
          */
         public Builder polarFsConfig(PolarFsConfig polarFsConfig) {
             this.polarFsConfig = polarFsConfig;
@@ -291,13 +328,24 @@ public class UpdateSessionInput extends TeaModel {
         }
 
         /**
-         * <p>The session lifetime.</p>
+         * <p>The session lifecycle.</p>
          * 
          * <strong>example:</strong>
          * <p>21600</p>
          */
         public Builder sessionTTLInSeconds(Long sessionTTLInSeconds) {
             this.sessionTTLInSeconds = sessionTTLInSeconds;
+            return this;
+        }
+
+        /**
+         * <p>The retention duration for subsequently created user snapshots in seconds. The minimum value is 600, and the upper limit is determined by the plan configuration. If not specified, the original value is retained. This only affects snapshots created after the update, and the expiration time of existing snapshots remains unchanged.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>86400</p>
+         */
+        public Builder snapshotExpirationSeconds(Long snapshotExpirationSeconds) {
+            this.snapshotExpirationSeconds = snapshotExpirationSeconds;
             return this;
         }
 

@@ -59,7 +59,7 @@ public class DescribeRegionsRequest extends Request {
         } 
 
         /**
-         * <p>Specifies the language of the returned region list, such as Chinese or English. For more information, see RFC 7231. Valid values:</p>
+         * <p>Specifies the language of the returned region list, such as Simplified Chinese or English. For more information, see RFC 7231. Valid values:</p>
          * <ul>
          * <li><p>zh-CN: Simplified Chinese.</p>
          * </li>

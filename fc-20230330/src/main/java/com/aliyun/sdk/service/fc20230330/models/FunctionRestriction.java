@@ -80,7 +80,7 @@ public class FunctionRestriction extends TeaModel {
         } 
 
         /**
-         * disable.
+         * <p>Specifies whether invocations are disabled.</p>
          */
         public Builder disable(Boolean disable) {
             this.disable = disable;
@@ -88,7 +88,10 @@ public class FunctionRestriction extends TeaModel {
         }
 
         /**
-         * lastModifiedTime.
+         * <p>The last modification time of the function invocation limit configuration.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2026-10-01T10:00:00Z</p>
          */
         public Builder lastModifiedTime(String lastModifiedTime) {
             this.lastModifiedTime = lastModifiedTime;
@@ -96,7 +99,10 @@ public class FunctionRestriction extends TeaModel {
         }
 
         /**
-         * reason.
+         * <p>The reason for disabling function invocations.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Function invocation is disabled.</p>
          */
         public Builder reason(String reason) {
             this.reason = reason;

@@ -87,7 +87,7 @@ public class ListScalingConfigsRequest extends Request {
         } 
 
         /**
-         * <p>The name of the function.</p>
+         * <p>The function name.</p>
          * 
          * <strong>example:</strong>
          * <p>my-func</p>

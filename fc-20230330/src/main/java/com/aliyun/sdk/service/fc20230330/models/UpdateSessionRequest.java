@@ -113,7 +113,7 @@ public class UpdateSessionRequest extends Request {
         }
 
         /**
-         * <p>The ID of the session to update.</p>
+         * <p>The ID of the session to be updated.</p>
          * 
          * <strong>example:</strong>
          * <p>test-sessionid-1</p>
@@ -134,7 +134,7 @@ public class UpdateSessionRequest extends Request {
         }
 
         /**
-         * <p>The alias or version of the function associated with the session ID to update.</p>
+         * <p>The alias or version of the function associated with the session ID to be updated.</p>
          * 
          * <strong>example:</strong>
          * <p>aliasName1</p>

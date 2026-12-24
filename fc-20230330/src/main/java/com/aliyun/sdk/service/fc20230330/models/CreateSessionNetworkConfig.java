@@ -26,8 +26,14 @@ public class CreateSessionNetworkConfig extends TeaModel {
     @com.aliyun.core.annotation.NameInMap("denyOut")
     private java.util.List<String> denyOut;
 
+    @com.aliyun.core.annotation.NameInMap("managedIdentity")
+    private CreateSessionManagedIdentityConfig managedIdentity;
+
     @com.aliyun.core.annotation.NameInMap("maskRequestHost")
     private String maskRequestHost;
+
+    @com.aliyun.core.annotation.NameInMap("resourceCredentialOptions")
+    private SessionResourceCredentialOptions resourceCredentialOptions;
 
     @com.aliyun.core.annotation.NameInMap("rules")
     private java.util.Map<String, java.util.List<SessionNetworkRule>> rules;
@@ -36,7 +42,9 @@ public class CreateSessionNetworkConfig extends TeaModel {
         this.allowOut = builder.allowOut;
         this.allowPublicTraffic = builder.allowPublicTraffic;
         this.denyOut = builder.denyOut;
+        this.managedIdentity = builder.managedIdentity;
         this.maskRequestHost = builder.maskRequestHost;
+        this.resourceCredentialOptions = builder.resourceCredentialOptions;
         this.rules = builder.rules;
     }
 
@@ -74,10 +82,24 @@ public class CreateSessionNetworkConfig extends TeaModel {
     }
 
     /**
+     * @return managedIdentity
+     */
+    public CreateSessionManagedIdentityConfig getManagedIdentity() {
+        return this.managedIdentity;
+    }
+
+    /**
      * @return maskRequestHost
      */
     public String getMaskRequestHost() {
         return this.maskRequestHost;
+    }
+
+    /**
+     * @return resourceCredentialOptions
+     */
+    public SessionResourceCredentialOptions getResourceCredentialOptions() {
+        return this.resourceCredentialOptions;
     }
 
     /**
@@ -91,7 +113,9 @@ public class CreateSessionNetworkConfig extends TeaModel {
         private java.util.List<String> allowOut; 
         private Boolean allowPublicTraffic; 
         private java.util.List<String> denyOut; 
+        private CreateSessionManagedIdentityConfig managedIdentity; 
         private String maskRequestHost; 
+        private SessionResourceCredentialOptions resourceCredentialOptions; 
         private java.util.Map<String, java.util.List<SessionNetworkRule>> rules; 
 
         private Builder() {
@@ -101,12 +125,17 @@ public class CreateSessionNetworkConfig extends TeaModel {
             this.allowOut = model.allowOut;
             this.allowPublicTraffic = model.allowPublicTraffic;
             this.denyOut = model.denyOut;
+            this.managedIdentity = model.managedIdentity;
             this.maskRequestHost = model.maskRequestHost;
+            this.resourceCredentialOptions = model.resourceCredentialOptions;
             this.rules = model.rules;
         } 
 
         /**
-         * allowOut.
+         * <p>Allowed outbound destinations. Entries may be IP addresses, CIDR blocks, exact domains, or domains with a left-most wildcard label such as *.example.com. Allow rules take precedence over deny rules.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>[&quot;api.example.com&quot;,&quot;10.0.0.0/8&quot;]</p>
          */
         public Builder allowOut(java.util.List<String> allowOut) {
             this.allowOut = allowOut;
@@ -114,7 +143,10 @@ public class CreateSessionNetworkConfig extends TeaModel {
         }
 
         /**
-         * allowPublicTraffic.
+         * <p>Specifies whether unauthenticated public traffic is allowed on the session ingress path. This parameter can only be set during creation. If omitted, the server default is used.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>false</p>
          */
         public Builder allowPublicTraffic(Boolean allowPublicTraffic) {
             this.allowPublicTraffic = allowPublicTraffic;
@@ -122,7 +154,10 @@ public class CreateSessionNetworkConfig extends TeaModel {
         }
 
         /**
-         * denyOut.
+         * <p>Denied outbound destinations. Entries accept the same IP, CIDR, and domain formats as allowOut. A matching allow rule takes precedence over a deny rule.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>[&quot;blocked.example.com&quot;,&quot;192.168.0.0/16&quot;]</p>
          */
         public Builder denyOut(java.util.List<String> denyOut) {
             this.denyOut = denyOut;
@@ -130,7 +165,21 @@ public class CreateSessionNetworkConfig extends TeaModel {
         }
 
         /**
-         * maskRequestHost.
+         * <p>Managed identity configuration supplied at session creation, including the workload identity, signing settings, and optional OAuth configuration. This declaration is not echoed in Session responses.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;workloadIdentityName&quot;:&quot;example-workload&quot;,&quot;role&quot;:{&quot;failStrategy&quot;:&quot;Block&quot;,&quot;domains&quot;:[&quot;*.aliyuncs.com&quot;]}}</p>
+         */
+        public Builder managedIdentity(CreateSessionManagedIdentityConfig managedIdentity) {
+            this.managedIdentity = managedIdentity;
+            return this;
+        }
+
+        /**
+         * <p>The literal Host header value used when forwarding incoming requests to the sandbox. This parameter can only be set during creation. If omitted or left empty, the Host header remains unchanged. Variable placeholders are not supported.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>app.example.com</p>
          */
         public Builder maskRequestHost(String maskRequestHost) {
             this.maskRequestHost = maskRequestHost;
@@ -138,7 +187,21 @@ public class CreateSessionNetworkConfig extends TeaModel {
         }
 
         /**
-         * <p>The request transform rules configured by exact target host. Supports transform.headers and transform.headerValueReplacements.</p>
+         * <p>Current effective, non-sensitive OAuth options returned by Session read APIs. This field is read-only.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;m2mOptions&quot;:{&quot;example-m2m-provider&quot;:{&quot;scopes&quot;:[&quot;read&quot;]}},&quot;userFederationOptions&quot;:{}}</p>
+         */
+        public Builder resourceCredentialOptions(SessionResourceCredentialOptions resourceCredentialOptions) {
+            this.resourceCredentialOptions = resourceCredentialOptions;
+            return this;
+        }
+
+        /**
+         * <p>The request transformation rules configured for exact target hosts. It supports transform.headers and transform.headerValueReplacements.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;api.example.com&quot;:[{&quot;transform&quot;:{&quot;headers&quot;:{&quot;X-Example&quot;:&quot;example-value&quot;}}}]}</p>
          */
         public Builder rules(java.util.Map<String, java.util.List<SessionNetworkRule>> rules) {
             this.rules = rules;

@@ -68,9 +68,6 @@ public class ListScalingConfigsOutput extends TeaModel {
 
         /**
          * <p>Paging token for the next request.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>next_token</p>
          */
         public Builder nextToken(String nextToken) {
             this.nextToken = nextToken;

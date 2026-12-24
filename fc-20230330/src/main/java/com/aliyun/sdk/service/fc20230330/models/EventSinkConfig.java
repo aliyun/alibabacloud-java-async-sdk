@@ -54,7 +54,7 @@ public class EventSinkConfig extends TeaModel {
         } 
 
         /**
-         * <p>The event push configurations.</p>
+         * deliveryOption.
          */
         public Builder deliveryOption(DeliveryOption deliveryOption) {
             this.deliveryOption = deliveryOption;
