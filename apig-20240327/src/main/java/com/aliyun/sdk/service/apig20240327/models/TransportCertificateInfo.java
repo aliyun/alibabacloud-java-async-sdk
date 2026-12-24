@@ -184,10 +184,7 @@ public class TransportCertificateInfo extends TeaModel {
         } 
 
         /**
-         * <p>The signature or key algorithm.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>RSA_2048</p>
+         * algorithm.
          */
         public Builder algorithm(String algorithm) {
             this.algorithm = algorithm;
@@ -195,10 +192,7 @@ public class TransportCertificateInfo extends TeaModel {
         }
 
         /**
-         * <p>The certificate identifier, which is the certificate ID under the APIG cloud account.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>cert-1 (in the 1716***@cn-hangzhou format)</p>
+         * certIdentifier.
          */
         public Builder certIdentifier(String certIdentifier) {
             this.certIdentifier = certIdentifier;
@@ -206,10 +200,7 @@ public class TransportCertificateInfo extends TeaModel {
         }
 
         /**
-         * <p>The certificate name.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>cert-name</p>
+         * certName.
          */
         public Builder certName(String certName) {
             this.certName = certName;
@@ -217,10 +208,7 @@ public class TransportCertificateInfo extends TeaModel {
         }
 
         /**
-         * <p>The matching status between the certificate and the instance domain names.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>Matched</p>
+         * certificateMatchStatus.
          */
         public Builder certificateMatchStatus(String certificateMatchStatus) {
             this.certificateMatchStatus = certificateMatchStatus;
@@ -228,10 +216,7 @@ public class TransportCertificateInfo extends TeaModel {
         }
 
         /**
-         * <p>The common name (CN) of the certificate.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>api.example.com</p>
+         * commonName.
          */
         public Builder commonName(String commonName) {
             this.commonName = commonName;
@@ -239,7 +224,7 @@ public class TransportCertificateInfo extends TeaModel {
         }
 
         /**
-         * <p>The set of covered domain names parsed from the CN and SAN. The domain names are in lowercase, deduplicated, and may include wildcards such as *.</p>
+         * coveredDomains.
          */
         public Builder coveredDomains(java.util.List<String> coveredDomains) {
             this.coveredDomains = coveredDomains;
@@ -247,10 +232,7 @@ public class TransportCertificateInfo extends TeaModel {
         }
 
         /**
-         * <p>The certificate issuer.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>DigiCert Secure Site CN CA G3</p>
+         * issuer.
          */
         public Builder issuer(String issuer) {
             this.issuer = issuer;
@@ -258,7 +240,7 @@ public class TransportCertificateInfo extends TeaModel {
         }
 
         /**
-         * <p>The gateway instance domain names matched by the covered domain names. The order follows the instance domain names, and the results are deduplicated.</p>
+         * matchedDomains.
          */
         public Builder matchedDomains(java.util.List<String> matchedDomains) {
             this.matchedDomains = matchedDomains;
@@ -266,10 +248,7 @@ public class TransportCertificateInfo extends TeaModel {
         }
 
         /**
-         * <p>The expiration timestamp in UNIX milliseconds, which is obtained from the afterDate of the certificate.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>1747958400000</p>
+         * notAfterTimestamp.
          */
         public Builder notAfterTimestamp(Long notAfterTimestamp) {
             this.notAfterTimestamp = notAfterTimestamp;
@@ -277,10 +256,7 @@ public class TransportCertificateInfo extends TeaModel {
         }
 
         /**
-         * <p>The UNIX timestamp for the effective period in milliseconds, which is obtained from the beforeDate of the certificate.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>1716336000000</p>
+         * notBeforeTimestamp.
          */
         public Builder notBeforeTimestamp(Long notBeforeTimestamp) {
             this.notBeforeTimestamp = notBeforeTimestamp;
@@ -288,10 +264,7 @@ public class TransportCertificateInfo extends TeaModel {
         }
 
         /**
-         * <p>The raw Subject Alternative Name (SAN) string separated by commas, semicolons, or spaces. Elements may include the DNS: prefix.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>DNS:*.example.org, DNS:foo.example.net</p>
+         * sans.
          */
         public Builder sans(String sans) {
             this.sans = sans;

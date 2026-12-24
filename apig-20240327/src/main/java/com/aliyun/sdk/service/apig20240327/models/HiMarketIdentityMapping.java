@@ -80,10 +80,7 @@ public class HiMarketIdentityMapping extends TeaModel {
         } 
 
         /**
-         * <p>The name of the identity field that corresponds to the email address.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>email</p>
+         * emailField.
          */
         public Builder emailField(String emailField) {
             this.emailField = emailField;
@@ -91,10 +88,7 @@ public class HiMarketIdentityMapping extends TeaModel {
         }
 
         /**
-         * <p>The name of the identity field that corresponds to the user ID.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>sub</p>
+         * userIdField.
          */
         public Builder userIdField(String userIdField) {
             this.userIdField = userIdField;
@@ -102,10 +96,7 @@ public class HiMarketIdentityMapping extends TeaModel {
         }
 
         /**
-         * <p>The name of the identity field that corresponds to the username.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>name</p>
+         * userNameField.
          */
         public Builder userNameField(String userNameField) {
             this.userNameField = userNameField;

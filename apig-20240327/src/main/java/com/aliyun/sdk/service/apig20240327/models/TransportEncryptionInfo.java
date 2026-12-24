@@ -106,7 +106,7 @@ public class TransportEncryptionInfo extends TeaModel {
         } 
 
         /**
-         * <p>The list of transport certificates added by the user.</p>
+         * certificates.
          */
         public Builder certificates(java.util.List<TransportCertificateInfo> certificates) {
             this.certificates = certificates;
@@ -114,10 +114,7 @@ public class TransportEncryptionInfo extends TeaModel {
         }
 
         /**
-         * <p>The reason for the deployment failure.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>“”</p>
+         * deployError.
          */
         public Builder deployError(String deployError) {
             this.deployError = deployError;
@@ -125,10 +122,7 @@ public class TransportEncryptionInfo extends TeaModel {
         }
 
         /**
-         * <p>The submit status.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>Success</p>
+         * deployStatus.
          */
         public Builder deployStatus(String deployStatus) {
             this.deployStatus = deployStatus;
@@ -136,10 +130,7 @@ public class TransportEncryptionInfo extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether HTTP/2 is enabled.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>true</p>
+         * http2Enabled.
          */
         public Builder http2Enabled(Boolean http2Enabled) {
             this.http2Enabled = http2Enabled;
@@ -147,10 +138,7 @@ public class TransportEncryptionInfo extends TeaModel {
         }
 
         /**
-         * <p>The TLS cipher suite policy.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>tls_cipher_policy_1_2</p>
+         * tlsPolicy.
          */
         public Builder tlsPolicy(String tlsPolicy) {
             this.tlsPolicy = tlsPolicy;

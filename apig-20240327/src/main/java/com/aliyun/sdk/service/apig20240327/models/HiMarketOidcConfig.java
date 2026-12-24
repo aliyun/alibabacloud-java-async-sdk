@@ -132,7 +132,7 @@ public class HiMarketOidcConfig extends TeaModel {
         } 
 
         /**
-         * <p>The OAuth2 authorization code configuration.</p>
+         * authCodeConfig.
          */
         public Builder authCodeConfig(AuthCodeConfig authCodeConfig) {
             this.authCodeConfig = authCodeConfig;
@@ -140,10 +140,7 @@ public class HiMarketOidcConfig extends TeaModel {
         }
 
         /**
-         * <p>Specifies whether the OIDC configuration is enabled.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>true</p>
+         * enabled.
          */
         public Builder enabled(Boolean enabled) {
             this.enabled = enabled;
@@ -151,10 +148,7 @@ public class HiMarketOidcConfig extends TeaModel {
         }
 
         /**
-         * <p>The grant type.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>authorization_code</p>
+         * grantType.
          */
         public Builder grantType(String grantType) {
             this.grantType = grantType;
@@ -162,7 +156,7 @@ public class HiMarketOidcConfig extends TeaModel {
         }
 
         /**
-         * <p>The identity field mapping configuration.</p>
+         * identityMapping.
          */
         public Builder identityMapping(IdentityMapping identityMapping) {
             this.identityMapping = identityMapping;
@@ -170,10 +164,7 @@ public class HiMarketOidcConfig extends TeaModel {
         }
 
         /**
-         * <p>The URL of the provider logo.</p>
-         * 
-         * <strong>example:</strong>
-         * <p><a href="https://example.com/logo.png">https://example.com/logo.png</a></p>
+         * logoUrl.
          */
         public Builder logoUrl(String logoUrl) {
             this.logoUrl = logoUrl;
@@ -181,10 +172,7 @@ public class HiMarketOidcConfig extends TeaModel {
         }
 
         /**
-         * <p>The name of the OIDC configuration.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>my-oidc-config</p>
+         * name.
          */
         public Builder name(String name) {
             this.name = name;
@@ -192,10 +180,7 @@ public class HiMarketOidcConfig extends TeaModel {
         }
 
         /**
-         * <p>The name of the OIDC provider.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>Alibaba Cloud IDaaS</p>
+         * provider.
          */
         public Builder provider(String provider) {
             this.provider = provider;
@@ -352,10 +337,7 @@ public class HiMarketOidcConfig extends TeaModel {
             } 
 
             /**
-             * <p>The authorization endpoint URL.</p>
-             * 
-             * <strong>example:</strong>
-             * <p><a href="https://idaas.example.com/oauth2/authorize">https://idaas.example.com/oauth2/authorize</a></p>
+             * authorizationEndpoint.
              */
             public Builder authorizationEndpoint(String authorizationEndpoint) {
                 this.authorizationEndpoint = authorizationEndpoint;
@@ -363,10 +345,7 @@ public class HiMarketOidcConfig extends TeaModel {
             }
 
             /**
-             * <p>The OAuth2 client ID.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>my-client-id</p>
+             * clientId.
              */
             public Builder clientId(String clientId) {
                 this.clientId = clientId;
@@ -374,10 +353,7 @@ public class HiMarketOidcConfig extends TeaModel {
             }
 
             /**
-             * <p>The OAuth2 client secret.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>my-client-secret</p>
+             * clientSecret.
              */
             public Builder clientSecret(String clientSecret) {
                 this.clientSecret = clientSecret;
@@ -385,10 +361,7 @@ public class HiMarketOidcConfig extends TeaModel {
             }
 
             /**
-             * <p>The OIDC issuer URL.</p>
-             * 
-             * <strong>example:</strong>
-             * <p><a href="https://idaas.example.com">https://idaas.example.com</a></p>
+             * issuer.
              */
             public Builder issuer(String issuer) {
                 this.issuer = issuer;
@@ -396,10 +369,7 @@ public class HiMarketOidcConfig extends TeaModel {
             }
 
             /**
-             * <p>The JWKS public key set URI.</p>
-             * 
-             * <strong>example:</strong>
-             * <p><a href="https://idaas.example.com/.well-known/jwks.json">https://idaas.example.com/.well-known/jwks.json</a></p>
+             * jwkSetUri.
              */
             public Builder jwkSetUri(String jwkSetUri) {
                 this.jwkSetUri = jwkSetUri;
@@ -407,10 +377,7 @@ public class HiMarketOidcConfig extends TeaModel {
             }
 
             /**
-             * <p>The OAuth2 redirect URI.</p>
-             * 
-             * <strong>example:</strong>
-             * <p><a href="https://gateway.example.com/callback">https://gateway.example.com/callback</a></p>
+             * redirectUri.
              */
             public Builder redirectUri(String redirectUri) {
                 this.redirectUri = redirectUri;
@@ -418,10 +385,7 @@ public class HiMarketOidcConfig extends TeaModel {
             }
 
             /**
-             * <p>The OAuth2 scopes.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>openid profile email</p>
+             * scopes.
              */
             public Builder scopes(String scopes) {
                 this.scopes = scopes;
@@ -429,10 +393,7 @@ public class HiMarketOidcConfig extends TeaModel {
             }
 
             /**
-             * <p>The token endpoint URL.</p>
-             * 
-             * <strong>example:</strong>
-             * <p><a href="https://idaas.example.com/oauth2/token">https://idaas.example.com/oauth2/token</a></p>
+             * tokenEndpoint.
              */
             public Builder tokenEndpoint(String tokenEndpoint) {
                 this.tokenEndpoint = tokenEndpoint;
@@ -440,10 +401,7 @@ public class HiMarketOidcConfig extends TeaModel {
             }
 
             /**
-             * <p>The UserInfo endpoint URL.</p>
-             * 
-             * <strong>example:</strong>
-             * <p><a href="https://idaas.example.com/userinfo">https://idaas.example.com/userinfo</a></p>
+             * userInfoEndpoint.
              */
             public Builder userInfoEndpoint(String userInfoEndpoint) {
                 this.userInfoEndpoint = userInfoEndpoint;
@@ -536,10 +494,7 @@ public class HiMarketOidcConfig extends TeaModel {
             } 
 
             /**
-             * <p>The custom field mappings.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>{&quot;department&quot;:&quot;dept&quot;,&quot;role&quot;:&quot;role&quot;}</p>
+             * customFields.
              */
             public Builder customFields(java.util.Map<String, String> customFields) {
                 this.customFields = customFields;
@@ -547,10 +502,7 @@ public class HiMarketOidcConfig extends TeaModel {
             }
 
             /**
-             * <p>The name of the identity field that corresponds to the email address.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>email</p>
+             * emailField.
              */
             public Builder emailField(String emailField) {
                 this.emailField = emailField;
@@ -558,10 +510,7 @@ public class HiMarketOidcConfig extends TeaModel {
             }
 
             /**
-             * <p>The name of the identity field that corresponds to the user ID.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>sub</p>
+             * userIdField.
              */
             public Builder userIdField(String userIdField) {
                 this.userIdField = userIdField;
@@ -569,10 +518,7 @@ public class HiMarketOidcConfig extends TeaModel {
             }
 
             /**
-             * <p>The name of the identity field that corresponds to the username.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>name</p>
+             * userNameField.
              */
             public Builder userNameField(String userNameField) {
                 this.userNameField = userNameField;

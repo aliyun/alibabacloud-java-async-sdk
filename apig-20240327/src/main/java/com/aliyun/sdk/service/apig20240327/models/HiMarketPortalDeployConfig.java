@@ -93,10 +93,7 @@ public class HiMarketPortalDeployConfig extends TeaModel {
         } 
 
         /**
-         * <p>The deployment status message.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>message</p>
+         * message.
          */
         public Builder message(String message) {
             this.message = message;
@@ -104,10 +101,7 @@ public class HiMarketPortalDeployConfig extends TeaModel {
         }
 
         /**
-         * <p>The deployment platform type.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>SAE</p>
+         * platform.
          */
         public Builder platform(String platform) {
             this.platform = platform;
@@ -115,7 +109,7 @@ public class HiMarketPortalDeployConfig extends TeaModel {
         }
 
         /**
-         * <p>The Serverless App Engine (SAE) deployment configuration.</p>
+         * saeConfig.
          */
         public Builder saeConfig(SaeConfig saeConfig) {
             this.saeConfig = saeConfig;
@@ -123,10 +117,7 @@ public class HiMarketPortalDeployConfig extends TeaModel {
         }
 
         /**
-         * <p>The deployment status.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>Running</p>
+         * status.
          */
         public Builder status(String status) {
             this.status = status;
@@ -270,10 +261,7 @@ public class HiMarketPortalDeployConfig extends TeaModel {
             } 
 
             /**
-             * <p>The SAE application ID.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>app-xxx</p>
+             * appId.
              */
             public Builder appId(String appId) {
                 this.appId = appId;
@@ -281,10 +269,7 @@ public class HiMarketPortalDeployConfig extends TeaModel {
             }
 
             /**
-             * <p>The SAE namespace ID.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>cn-hangzhou:default</p>
+             * namespaceId.
              */
             public Builder namespaceId(String namespaceId) {
                 this.namespaceId = namespaceId;
@@ -292,10 +277,7 @@ public class HiMarketPortalDeployConfig extends TeaModel {
             }
 
             /**
-             * <p>The OIDC role name used for SAE to access other cloud resources.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>apig-portal-oidc-role</p>
+             * oidcRoleName.
              */
             public Builder oidcRoleName(String oidcRoleName) {
                 this.oidcRoleName = oidcRoleName;
@@ -303,10 +285,7 @@ public class HiMarketPortalDeployConfig extends TeaModel {
             }
 
             /**
-             * <p>The region ID where SAE is deployed.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>cn-hangzhou</p>
+             * regionId.
              */
             public Builder regionId(String regionId) {
                 this.regionId = regionId;
@@ -314,10 +293,7 @@ public class HiMarketPortalDeployConfig extends TeaModel {
             }
 
             /**
-             * <p>The number of instance replicas.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>2</p>
+             * replicas.
              */
             public Builder replicas(String replicas) {
                 this.replicas = replicas;
@@ -325,10 +301,7 @@ public class HiMarketPortalDeployConfig extends TeaModel {
             }
 
             /**
-             * <p>The security group ID.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>sg-xxx</p>
+             * securityGroupId.
              */
             public Builder securityGroupId(String securityGroupId) {
                 this.securityGroupId = securityGroupId;
@@ -336,10 +309,7 @@ public class HiMarketPortalDeployConfig extends TeaModel {
             }
 
             /**
-             * <p>The vSwitch ID.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>vsw-xxx</p>
+             * vSwitchId.
              */
             public Builder vSwitchId(String vSwitchId) {
                 this.vSwitchId = vSwitchId;
@@ -347,10 +317,7 @@ public class HiMarketPortalDeployConfig extends TeaModel {
             }
 
             /**
-             * <p>VPC ID</p>
-             * 
-             * <strong>example:</strong>
-             * <p>vpc-xxx</p>
+             * vpcId.
              */
             public Builder vpcId(String vpcId) {
                 this.vpcId = vpcId;

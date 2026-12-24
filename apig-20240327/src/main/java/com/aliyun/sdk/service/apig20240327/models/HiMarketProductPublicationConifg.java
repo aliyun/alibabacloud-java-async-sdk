@@ -54,10 +54,7 @@ public class HiMarketProductPublicationConifg extends TeaModel {
         } 
 
         /**
-         * <p>The publication ID.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>pub-xxx</p>
+         * publicationId.
          */
         public Builder publicationId(String publicationId) {
             this.publicationId = publicationId;

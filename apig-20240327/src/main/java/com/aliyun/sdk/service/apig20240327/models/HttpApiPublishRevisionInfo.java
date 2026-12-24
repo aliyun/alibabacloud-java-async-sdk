@@ -210,10 +210,7 @@ public class HttpApiPublishRevisionInfo extends TeaModel {
         } 
 
         /**
-         * <p>The API release scenario.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>SingleService</p>
+         * backendScene.
          */
         public Builder backendScene(String backendScene) {
             this.backendScene = backendScene;
@@ -221,10 +218,7 @@ public class HttpApiPublishRevisionInfo extends TeaModel {
         }
 
         /**
-         * <p>The backend type.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>Service</p>
+         * backendType.
          */
         public Builder backendType(String backendType) {
             this.backendType = backendType;
@@ -232,7 +226,7 @@ public class HttpApiPublishRevisionInfo extends TeaModel {
         }
 
         /**
-         * <p>The cloud service configuration.</p>
+         * cloudProductConfig.
          */
         public Builder cloudProductConfig(CloudProductConfig cloudProductConfig) {
             this.cloudProductConfig = cloudProductConfig;
@@ -240,10 +234,7 @@ public class HttpApiPublishRevisionInfo extends TeaModel {
         }
 
         /**
-         * <p>The release timestamp.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>1718807057927</p>
+         * createTimestamp.
          */
         public Builder createTimestamp(Long createTimestamp) {
             this.createTimestamp = createTimestamp;
@@ -251,7 +242,7 @@ public class HttpApiPublishRevisionInfo extends TeaModel {
         }
 
         /**
-         * <p>The list of custom domain names.</p>
+         * customDomains.
          */
         public Builder customDomains(java.util.List<HttpApiDomainInfo> customDomains) {
             this.customDomains = customDomains;
@@ -259,7 +250,7 @@ public class HttpApiPublishRevisionInfo extends TeaModel {
         }
 
         /**
-         * <p>The DNS domain name configurations. Only one entry is allowed in the single service scenario. Multiple entries are allowed in the ratio-based and content-based scenarios.</p>
+         * dnsConfigs.
          */
         public Builder dnsConfigs(java.util.List<DnsConfigs> dnsConfigs) {
             this.dnsConfigs = dnsConfigs;
@@ -267,10 +258,7 @@ public class HttpApiPublishRevisionInfo extends TeaModel {
         }
 
         /**
-         * <p>The environment context.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>{&quot;environmentId&quot;:&quot;env-xxx&quot;,&quot;name&quot;:&quot;test&quot;,&quot;alias&quot;:&quot;Test&quot;,&quot;gatewayInfo&quot;:{&quot;gatewayId&quot;:&quot;gw-xxx&quot;,&quot;name&quot;:&quot;Instance 1&quot;}}</p>
+         * environmentInfo.
          */
         public Builder environmentInfo(EnvironmentInfo environmentInfo) {
             this.environmentInfo = environmentInfo;
@@ -278,10 +266,7 @@ public class HttpApiPublishRevisionInfo extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether this is the current version.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>true</p>
+         * isCurrentVersion.
          */
         public Builder isCurrentVersion(Boolean isCurrentVersion) {
             this.isCurrentVersion = isCurrentVersion;
@@ -289,7 +274,7 @@ public class HttpApiPublishRevisionInfo extends TeaModel {
         }
 
         /**
-         * <p>The API operations.</p>
+         * operations.
          */
         public Builder operations(java.util.List<HttpApiOperationInfo> operations) {
             this.operations = operations;
@@ -297,10 +282,7 @@ public class HttpApiPublishRevisionInfo extends TeaModel {
         }
 
         /**
-         * <p>The version number of the API release.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>apr-xxx</p>
+         * revisionId.
          */
         public Builder revisionId(String revisionId) {
             this.revisionId = revisionId;
@@ -308,7 +290,7 @@ public class HttpApiPublishRevisionInfo extends TeaModel {
         }
 
         /**
-         * <p>The existing service configurations. Only one entry is allowed in the single service scenario. Multiple entries are allowed in the ratio-based, content-based, and tag-based scenarios.</p>
+         * serviceConfigs.
          */
         public Builder serviceConfigs(java.util.List<ServiceConfigs> serviceConfigs) {
             this.serviceConfigs = serviceConfigs;
@@ -316,10 +298,7 @@ public class HttpApiPublishRevisionInfo extends TeaModel {
         }
 
         /**
-         * <p>The list of default domain names for the environment.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>[{&quot;domainId&quot;:&quot;d-xxx&quot;,&quot;name&quot;:&quot;<a href="http://www.example.com%22,%22protocol%22:%22HTTP%22%7D%5D">www.example.com&quot;,&quot;protocol&quot;:&quot;HTTP&quot;}]</a></p>
+         * subDomains.
          */
         public Builder subDomains(java.util.List<HttpApiDomainInfo> subDomains) {
             this.subDomains = subDomains;
@@ -327,7 +306,7 @@ public class HttpApiPublishRevisionInfo extends TeaModel {
         }
 
         /**
-         * <p>The fixed address configurations. Only one entry is allowed in the single service scenario. Multiple entries are allowed in the ratio-based and content-based scenarios.</p>
+         * vipConfigs.
          */
         public Builder vipConfigs(java.util.List<VipConfigs> vipConfigs) {
             this.vipConfigs = vipConfigs;
@@ -458,10 +437,7 @@ public class HttpApiPublishRevisionInfo extends TeaModel {
             } 
 
             /**
-             * <p>The associated service ID.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>gs-xxx</p>
+             * gatewayServiceId.
              */
             public Builder gatewayServiceId(String gatewayServiceId) {
                 this.gatewayServiceId = gatewayServiceId;
@@ -469,7 +445,7 @@ public class HttpApiPublishRevisionInfo extends TeaModel {
             }
 
             /**
-             * <p>The match condition.</p>
+             * match.
              */
             public Builder match(HttpApiBackendMatchConditions match) {
                 this.match = match;
@@ -477,10 +453,7 @@ public class HttpApiPublishRevisionInfo extends TeaModel {
             }
 
             /**
-             * <p>The Kubernetes service name.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>demo-service</p>
+             * name.
              */
             public Builder name(String name) {
                 this.name = name;
@@ -488,10 +461,7 @@ public class HttpApiPublishRevisionInfo extends TeaModel {
             }
 
             /**
-             * <p>The Kubernetes service namespace.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>default</p>
+             * namespace.
              */
             public Builder namespace(String namespace) {
                 this.namespace = namespace;
@@ -499,10 +469,7 @@ public class HttpApiPublishRevisionInfo extends TeaModel {
             }
 
             /**
-             * <p>The service port.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>8080</p>
+             * port.
              */
             public Builder port(Integer port) {
                 this.port = port;
@@ -510,10 +477,7 @@ public class HttpApiPublishRevisionInfo extends TeaModel {
             }
 
             /**
-             * <p>The protocol.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>HTTP</p>
+             * protocol.
              */
             public Builder protocol(String protocol) {
                 this.protocol = protocol;
@@ -521,10 +485,7 @@ public class HttpApiPublishRevisionInfo extends TeaModel {
             }
 
             /**
-             * <p>The service weight.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>100</p>
+             * weight.
              */
             public Builder weight(String weight) {
                 this.weight = weight;
@@ -630,10 +591,7 @@ public class HttpApiPublishRevisionInfo extends TeaModel {
             } 
 
             /**
-             * <p>The associated service ID.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>gs-xxx</p>
+             * gatewayServiceId.
              */
             public Builder gatewayServiceId(String gatewayServiceId) {
                 this.gatewayServiceId = gatewayServiceId;
@@ -641,7 +599,7 @@ public class HttpApiPublishRevisionInfo extends TeaModel {
             }
 
             /**
-             * <p>The match condition.</p>
+             * match.
              */
             public Builder match(HttpApiBackendMatchConditions match) {
                 this.match = match;
@@ -649,10 +607,7 @@ public class HttpApiPublishRevisionInfo extends TeaModel {
             }
 
             /**
-             * <p>The function name.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>demo-function</p>
+             * name.
              */
             public Builder name(String name) {
                 this.name = name;
@@ -660,10 +615,7 @@ public class HttpApiPublishRevisionInfo extends TeaModel {
             }
 
             /**
-             * <p>The function version or alias.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>LATEST</p>
+             * qualifier.
              */
             public Builder qualifier(String qualifier) {
                 this.qualifier = qualifier;
@@ -671,10 +623,7 @@ public class HttpApiPublishRevisionInfo extends TeaModel {
             }
 
             /**
-             * <p>The service weight.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>100</p>
+             * weight.
              */
             public Builder weight(Integer weight) {
                 this.weight = weight;
@@ -793,10 +742,7 @@ public class HttpApiPublishRevisionInfo extends TeaModel {
             } 
 
             /**
-             * <p>The associated service ID.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>gs-xxx</p>
+             * gatewayServiceId.
              */
             public Builder gatewayServiceId(String gatewayServiceId) {
                 this.gatewayServiceId = gatewayServiceId;
@@ -804,10 +750,7 @@ public class HttpApiPublishRevisionInfo extends TeaModel {
             }
 
             /**
-             * <p>The service group.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>DEFAULT_GROUP</p>
+             * groupName.
              */
             public Builder groupName(String groupName) {
                 this.groupName = groupName;
@@ -815,7 +758,7 @@ public class HttpApiPublishRevisionInfo extends TeaModel {
             }
 
             /**
-             * <p>The match condition.</p>
+             * match.
              */
             public Builder match(HttpApiBackendMatchConditions match) {
                 this.match = match;
@@ -823,10 +766,7 @@ public class HttpApiPublishRevisionInfo extends TeaModel {
             }
 
             /**
-             * <p>The Nacos service name.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>spring-demo</p>
+             * name.
              */
             public Builder name(String name) {
                 this.name = name;
@@ -834,10 +774,7 @@ public class HttpApiPublishRevisionInfo extends TeaModel {
             }
 
             /**
-             * <p>The Nacos namespace.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>public</p>
+             * namespace.
              */
             public Builder namespace(String namespace) {
                 this.namespace = namespace;
@@ -845,10 +782,7 @@ public class HttpApiPublishRevisionInfo extends TeaModel {
             }
 
             /**
-             * <p>The service weight.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>100</p>
+             * weight.
              */
             public Builder weight(Integer weight) {
                 this.weight = weight;
@@ -941,10 +875,7 @@ public class HttpApiPublishRevisionInfo extends TeaModel {
             } 
 
             /**
-             * <p>The cloud service type.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>FC</p>
+             * cloudProductType.
              */
             public Builder cloudProductType(String cloudProductType) {
                 this.cloudProductType = cloudProductType;
@@ -952,7 +883,7 @@ public class HttpApiPublishRevisionInfo extends TeaModel {
             }
 
             /**
-             * <p>The container service configurations.</p>
+             * containerServiceConfigs.
              */
             public Builder containerServiceConfigs(java.util.List<ContainerServiceConfigs> containerServiceConfigs) {
                 this.containerServiceConfigs = containerServiceConfigs;
@@ -960,7 +891,7 @@ public class HttpApiPublishRevisionInfo extends TeaModel {
             }
 
             /**
-             * <p>The Function Compute configurations.</p>
+             * functionConfigs.
              */
             public Builder functionConfigs(java.util.List<FunctionConfigs> functionConfigs) {
                 this.functionConfigs = functionConfigs;
@@ -968,7 +899,7 @@ public class HttpApiPublishRevisionInfo extends TeaModel {
             }
 
             /**
-             * <p>The MSE Nacos configurations.</p>
+             * mseNacosConfigs.
              */
             public Builder mseNacosConfigs(java.util.List<MseNacosConfigs> mseNacosConfigs) {
                 this.mseNacosConfigs = mseNacosConfigs;
@@ -1048,7 +979,7 @@ public class HttpApiPublishRevisionInfo extends TeaModel {
             } 
 
             /**
-             * <p>The list of DNS domain names.</p>
+             * dnsList.
              */
             public Builder dnsList(java.util.List<String> dnsList) {
                 this.dnsList = dnsList;
@@ -1056,7 +987,7 @@ public class HttpApiPublishRevisionInfo extends TeaModel {
             }
 
             /**
-             * <p>The match condition. This parameter takes effect only in the content-based scenario.</p>
+             * match.
              */
             public Builder match(HttpApiBackendMatchConditions match) {
                 this.match = match;
@@ -1064,10 +995,7 @@ public class HttpApiPublishRevisionInfo extends TeaModel {
             }
 
             /**
-             * <p>The weight. Valid values: 1 to 100. This parameter takes effect only in the ratio-based scenario.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>100</p>
+             * weight.
              */
             public Builder weight(Integer weight) {
                 this.weight = weight;
@@ -1134,10 +1062,7 @@ public class HttpApiPublishRevisionInfo extends TeaModel {
             } 
 
             /**
-             * <p>The gateway ID.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>gw-xxx</p>
+             * gatewayId.
              */
             public Builder gatewayId(String gatewayId) {
                 this.gatewayId = gatewayId;
@@ -1145,10 +1070,7 @@ public class HttpApiPublishRevisionInfo extends TeaModel {
             }
 
             /**
-             * <p>The gateway name.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>Instance 1</p>
+             * name.
              */
             public Builder name(String name) {
                 this.name = name;
@@ -1241,10 +1163,7 @@ public class HttpApiPublishRevisionInfo extends TeaModel {
             } 
 
             /**
-             * <p>The environment alias.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>Test</p>
+             * alias.
              */
             public Builder alias(String alias) {
                 this.alias = alias;
@@ -1252,10 +1171,7 @@ public class HttpApiPublishRevisionInfo extends TeaModel {
             }
 
             /**
-             * <p>The environment ID.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>env-xxx</p>
+             * environmentId.
              */
             public Builder environmentId(String environmentId) {
                 this.environmentId = environmentId;
@@ -1263,7 +1179,7 @@ public class HttpApiPublishRevisionInfo extends TeaModel {
             }
 
             /**
-             * <p>The gateway instance information.</p>
+             * gatewayInfo.
              */
             public Builder gatewayInfo(GatewayInfo gatewayInfo) {
                 this.gatewayInfo = gatewayInfo;
@@ -1271,10 +1187,7 @@ public class HttpApiPublishRevisionInfo extends TeaModel {
             }
 
             /**
-             * <p>The environment name.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>test</p>
+             * name.
              */
             public Builder name(String name) {
                 this.name = name;
@@ -1393,10 +1306,7 @@ public class HttpApiPublishRevisionInfo extends TeaModel {
             } 
 
             /**
-             * <p>The service ID.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>gs-xxx</p>
+             * gatewayServiceId.
              */
             public Builder gatewayServiceId(String gatewayServiceId) {
                 this.gatewayServiceId = gatewayServiceId;
@@ -1404,7 +1314,7 @@ public class HttpApiPublishRevisionInfo extends TeaModel {
             }
 
             /**
-             * <p>The match condition.</p>
+             * match.
              */
             public Builder match(HttpApiBackendMatchConditions match) {
                 this.match = match;
@@ -1412,10 +1322,7 @@ public class HttpApiPublishRevisionInfo extends TeaModel {
             }
 
             /**
-             * <p>The service port.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>8080</p>
+             * port.
              */
             public Builder port(Integer port) {
                 this.port = port;
@@ -1423,10 +1330,7 @@ public class HttpApiPublishRevisionInfo extends TeaModel {
             }
 
             /**
-             * <p>The service protocol.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>HTTP</p>
+             * protocol.
              */
             public Builder protocol(String protocol) {
                 this.protocol = protocol;
@@ -1434,10 +1338,7 @@ public class HttpApiPublishRevisionInfo extends TeaModel {
             }
 
             /**
-             * <p>The service version.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>v1</p>
+             * version.
              */
             public Builder version(String version) {
                 this.version = version;
@@ -1445,10 +1346,7 @@ public class HttpApiPublishRevisionInfo extends TeaModel {
             }
 
             /**
-             * <p>The weight.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>100</p>
+             * weight.
              */
             public Builder weight(Integer weight) {
                 this.weight = weight;
@@ -1528,7 +1426,7 @@ public class HttpApiPublishRevisionInfo extends TeaModel {
             } 
 
             /**
-             * <p>The list of fixed addresses.</p>
+             * endpoints.
              */
             public Builder endpoints(java.util.List<String> endpoints) {
                 this.endpoints = endpoints;
@@ -1536,7 +1434,7 @@ public class HttpApiPublishRevisionInfo extends TeaModel {
             }
 
             /**
-             * <p>The match condition. This parameter takes effect only in the content-based scenario.</p>
+             * match.
              */
             public Builder match(HttpApiBackendMatchConditions match) {
                 this.match = match;
@@ -1544,10 +1442,7 @@ public class HttpApiPublishRevisionInfo extends TeaModel {
             }
 
             /**
-             * <p>The weight. Valid values: 1 to 100. This parameter takes effect only in the ratio-based scenario.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>100</p>
+             * weight.
              */
             public Builder weight(Integer weight) {
                 this.weight = weight;

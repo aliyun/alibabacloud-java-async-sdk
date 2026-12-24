@@ -133,6 +133,12 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<BatchUpdateHttpApiOperationResponse> batchUpdateHttpApiOperation(BatchUpdateHttpApiOperationRequest request);
 
     /**
+     * @param request the request parameters of ChangeGatewayChargeType  ChangeGatewayChargeTypeRequest
+     * @return ChangeGatewayChargeTypeResponse
+     */
+    CompletableFuture<ChangeGatewayChargeTypeResponse> changeGatewayChargeType(ChangeGatewayChargeTypeRequest request);
+
+    /**
      * <b>description</b> :
      * <p>Submits an order to upgrade or downgrade a running dedicated API gateway. Both pay-as-you-go and subscription billing methods are supported. Before you call this operation, make sure that you have the apig:ChangeGatewaySpec permission on the gateway and disable auto-scaling. The system determines whether to upgrade or downgrade based on the capacity difference between the current and target specifications. The order is automatically paid, which may result in additional charges, refunds, or changes to subsequent unit prices.
      * Each call is submitted independently. Disable automatic retries in the SDK. A response of Ok indicates that the transaction has been accepted. You can use data.orderId to query the order in the Order Center. If the order ID is missing, a call timeout occurs, a concurrent conflict occurs, or the acceptance result is unknown, query the order in the Order Center by gateway instance and submission time first, and retry only after confirming that no order was generated. Call GetGateway until the target specification is returned and the gateway status is Running to confirm that the specification change has taken effect.</p>
@@ -1358,7 +1364,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Queries the list of API operations for a specified HTTP API. Supports filtering by request method, path prefix, and API operation name, and returns pagination information.</p>
+     * <p>Queries a list of API operations for a specified HTTP API. You can filter the results by request method, path prefix, or API operation name. Pagination information is also returned.</p>
      * 
      * @param request the request parameters of ListHttpApiOperations  ListHttpApiOperationsRequest
      * @return ListHttpApiOperationsResponse

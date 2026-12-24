@@ -197,7 +197,7 @@ public class AgentInfo extends TeaModel {
         } 
 
         /**
-         * <p>The associated resource information for the agent access capability. If the agent access capability is not configured, null is always returned.</p>
+         * agentAccess.
          */
         public Builder agentAccess(AgentAccess agentAccess) {
             this.agentAccess = agentAccess;
@@ -205,10 +205,7 @@ public class AgentInfo extends TeaModel {
         }
 
         /**
-         * <p>The agent ID.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>agent-1</p>
+         * agentId.
          */
         public Builder agentId(String agentId) {
             this.agentId = agentId;
@@ -216,10 +213,7 @@ public class AgentInfo extends TeaModel {
         }
 
         /**
-         * <p>The type of the agent. DashScope (Model Studio) allows only agent access, Dify allows agent access and model access, ClaudeCode allows only model access, and Custom allows agent access and model access.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>Custom</p>
+         * agentType.
          */
         public Builder agentType(String agentType) {
             this.agentType = agentType;
@@ -227,7 +221,7 @@ public class AgentInfo extends TeaModel {
         }
 
         /**
-         * <p>The list of capabilities that the current agent type is allowed to configure. This field does not indicate that the capabilities are configured. To determine whether they are configured, check whether agentAccess or modelAccess is null.</p>
+         * allowedCapabilities.
          */
         public Builder allowedCapabilities(java.util.List<String> allowedCapabilities) {
             this.allowedCapabilities = allowedCapabilities;
@@ -235,10 +229,7 @@ public class AgentInfo extends TeaModel {
         }
 
         /**
-         * <p>The creation time of the agent, as a UNIX timestamp in milliseconds.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>1755129600000</p>
+         * createTimestamp.
          */
         public Builder createTimestamp(Long createTimestamp) {
             this.createTimestamp = createTimestamp;
@@ -246,10 +237,7 @@ public class AgentInfo extends TeaModel {
         }
 
         /**
-         * <p>The description of the agent.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>custom agent</p>
+         * description.
          */
         public Builder description(String description) {
             this.description = description;
@@ -257,10 +245,7 @@ public class AgentInfo extends TeaModel {
         }
 
         /**
-         * <p>The ID of the gateway to which the agent belongs. When reading the associated API deployment configuration, select the configuration whose gatewayId matches this value.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>gateway-1</p>
+         * gatewayId.
          */
         public Builder gatewayId(String gatewayId) {
             this.gatewayId = gatewayId;
@@ -268,7 +253,7 @@ public class AgentInfo extends TeaModel {
         }
 
         /**
-         * <p>The associated resource information for the model access capability. If the model access capability is not configured, null is always returned.</p>
+         * modelAccess.
          */
         public Builder modelAccess(ModelAccess modelAccess) {
             this.modelAccess = modelAccess;
@@ -276,10 +261,7 @@ public class AgentInfo extends TeaModel {
         }
 
         /**
-         * <p>The name of the agent.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>my-agent</p>
+         * name.
          */
         public Builder name(String name) {
             this.name = name;
@@ -287,10 +269,7 @@ public class AgentInfo extends TeaModel {
         }
 
         /**
-         * <p>The ID of the resource group where the agent is saved.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>rg-1</p>
+         * resourceGroupId.
          */
         public Builder resourceGroupId(String resourceGroupId) {
             this.resourceGroupId = resourceGroupId;
@@ -298,10 +277,7 @@ public class AgentInfo extends TeaModel {
         }
 
         /**
-         * <p>The status of the agent. In the current phase, agents that are successfully created and can be queried always return Ready. Internal creation or compensation statuses are not returned externally.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>Ready</p>
+         * status.
          */
         public Builder status(String status) {
             this.status = status;
@@ -309,10 +285,7 @@ public class AgentInfo extends TeaModel {
         }
 
         /**
-         * <p>The last update time of the agent, as a UNIX timestamp in milliseconds.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>1755129600000</p>
+         * updateTimestamp.
          */
         public Builder updateTimestamp(Long updateTimestamp) {
             this.updateTimestamp = updateTimestamp;
@@ -365,10 +338,7 @@ public class AgentInfo extends TeaModel {
             } 
 
             /**
-             * <p>The ID of the HTTP API associated with the agent access capability. The frontend uses this ID to call existing HTTP API, route, consumer authorization, policy, and plug-in query operations.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>{ &quot;httpApiId&quot;: &quot;api-abc123&quot; }</p>
+             * httpApiId.
              */
             public Builder httpApiId(String httpApiId) {
                 this.httpApiId = httpApiId;
@@ -435,7 +405,7 @@ public class AgentInfo extends TeaModel {
             } 
 
             /**
-             * <p>The list of consumer identity bindings maintained by the agent domain. The Model API ID and the consumer IDs in the list jointly locate the agent identity and take effect for all routes of the Model API. Consumer details and their Model API authorization details are obtained through existing Consumer API and consumer authorization query operations.</p>
+             * consumerIds.
              */
             public Builder consumerIds(java.util.List<String> consumerIds) {
                 this.consumerIds = consumerIds;
@@ -443,10 +413,7 @@ public class AgentInfo extends TeaModel {
             }
 
             /**
-             * <p>The ID of the Model API associated with the model access capability. Model access does not distinguish between routes. The frontend uses this ID to query the basic information and all routes of the Model API.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>{ &quot;modelApiId&quot;: &quot;model-api-1&quot; }</p>
+             * modelApiId.
              */
             public Builder modelApiId(String modelApiId) {
                 this.modelApiId = modelApiId;

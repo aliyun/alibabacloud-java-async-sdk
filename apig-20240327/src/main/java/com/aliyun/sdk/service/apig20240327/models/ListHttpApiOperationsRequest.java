@@ -292,7 +292,7 @@ public class ListHttpApiOperationsRequest extends Request {
         }
 
         /**
-         * <p>The ID of the gateway used to filter API operations.</p>
+         * <p>The ID of the gateway used as a filter.</p>
          * 
          * <strong>example:</strong>
          * <p>gw-001</p>
@@ -316,7 +316,7 @@ public class ListHttpApiOperationsRequest extends Request {
         }
 
         /**
-         * <p>The exact name used to filter API operations.</p>
+         * <p>The exact name used to search for API operations.</p>
          * 
          * <strong>example:</strong>
          * <p>getUserInfo</p>
@@ -328,7 +328,7 @@ public class ListHttpApiOperationsRequest extends Request {
         }
 
         /**
-         * <p>The name prefix used to filter API operations.</p>
+         * <p>The API operation name prefix used to search for API operations.</p>
          * 
          * <strong>example:</strong>
          * <p>GetUser</p>
@@ -364,7 +364,7 @@ public class ListHttpApiOperationsRequest extends Request {
         }
 
         /**
-         * <p>The path prefix used to filter API operations.</p>
+         * <p>The path prefix used to search for API operations.</p>
          * 
          * <strong>example:</strong>
          * <p>/v1</p>
@@ -376,7 +376,7 @@ public class ListHttpApiOperationsRequest extends Request {
         }
 
         /**
-         * <p>The list of authorization rules for a specified consumer in a specified environment, included in each API operation information in the response. You must also specify the withConsumerInfoById field.</p>
+         * <p>The authorization rule list of the specified consumer in the specified environment is included in the response for each API operation. You must also specify the withConsumerInfoById field.</p>
          * 
          * <strong>example:</strong>
          * <p>env-xxx</p>
@@ -388,7 +388,7 @@ public class ListHttpApiOperationsRequest extends Request {
         }
 
         /**
-         * <p>The list of authorization rules for a specified consumer in a specified environment, included in each API operation information in the response. You must also specify the withConsumerInEnvironmentId field.</p>
+         * <p>The authorization rule list of the specified consumer in the specified environment is included in the response for each API operation. You must also specify the withConsumerInEnvironmentId field.</p>
          * 
          * <strong>example:</strong>
          * <p>cs-xxx</p>

@@ -310,7 +310,7 @@ public class GetPluginAttachmentResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The parent attached resource information.</p>
+             * <p>The parent mounted resource information.</p>
              */
             public Builder parentResourceInfo(ParentResourceInfo parentResourceInfo) {
                 this.parentResourceInfo = parentResourceInfo;
@@ -329,7 +329,7 @@ public class GetPluginAttachmentResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The plugin type information.</p>
+             * <p>The plugin class information.</p>
              */
             public Builder pluginClassInfo(PluginClassInfo pluginClassInfo) {
                 this.pluginClassInfo = pluginClassInfo;
@@ -359,7 +359,7 @@ public class GetPluginAttachmentResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The list of attached resource information.</p>
+             * <p>The list of mounted resource information.</p>
              */
             public Builder resourceInfos(java.util.List<ResourceInfo> resourceInfos) {
                 this.resourceInfos = resourceInfos;

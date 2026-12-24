@@ -108,10 +108,7 @@ public class AgentAccessConfig extends TeaModel {
         } 
 
         /**
-         * <p>Specifies whether to enable AI request logging. If this parameter is not specified, the server uses true by default.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>false</p>
+         * aiRequestLogEnabled.
          */
         public Builder aiRequestLogEnabled(Boolean aiRequestLogEnabled) {
             this.aiRequestLogEnabled = aiRequestLogEnabled;
@@ -119,7 +116,7 @@ public class AgentAccessConfig extends TeaModel {
         }
 
         /**
-         * <p>The consumer authorization configuration for Agent access. If this parameter is not specified, consumer authorization is not enabled.</p>
+         * authorization.
          */
         public Builder authorization(Authorization authorization) {
             this.authorization = authorization;
@@ -127,11 +124,7 @@ public class AgentAccessConfig extends TeaModel {
         }
 
         /**
-         * <p>The base path of the Agent access entry. The path must start with a forward slash (/).</p>
          * <p>This parameter is required.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>/agent</p>
          */
         public Builder basePath(String basePath) {
             this.basePath = basePath;
@@ -139,7 +132,6 @@ public class AgentAccessConfig extends TeaModel {
         }
 
         /**
-         * <p>The list of domain name IDs bound to the Agent access entry. At least one domain name must be specified.</p>
          * <p>This parameter is required.</p>
          */
         public Builder domainIds(java.util.List<String> domainIds) {
@@ -148,10 +140,7 @@ public class AgentAccessConfig extends TeaModel {
         }
 
         /**
-         * <p>Specifies whether to remove the base path when forwarding requests to the backend. If this parameter is not specified, the server uses false by default.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>true</p>
+         * removeBasePathOnForward.
          */
         public Builder removeBasePathOnForward(Boolean removeBasePathOnForward) {
             this.removeBasePathOnForward = removeBasePathOnForward;
@@ -231,10 +220,7 @@ public class AgentAccessConfig extends TeaModel {
             } 
 
             /**
-             * <p>The authentication type of the Agent access entry. Specify this parameter only when enabled is set to true.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>Apikey</p>
+             * authType.
              */
             public Builder authType(String authType) {
                 this.authType = authType;
@@ -242,11 +228,7 @@ public class AgentAccessConfig extends TeaModel {
             }
 
             /**
-             * <p>Specifies whether to enable consumer authorization. If this parameter is set to true, you must specify authType and at least one authorization principal. If this parameter is set to false, you cannot specify authorization principals.</p>
              * <p>This parameter is required.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>true</p>
              */
             public Builder enabled(Boolean enabled) {
                 this.enabled = enabled;
@@ -254,7 +236,7 @@ public class AgentAccessConfig extends TeaModel {
             }
 
             /**
-             * <p>The list of consumers or consumer groups that are granted Agent access permissions. At least one authorization principal must be specified when enabled is set to true.</p>
+             * principals.
              */
             public Builder principals(java.util.List<AgentAuthorizationPrincipal> principals) {
                 this.principals = principals;
