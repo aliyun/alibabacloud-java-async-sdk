@@ -29,7 +29,7 @@ public final class DefaultAsyncClient implements AsyncClient {
         this.handler = new TeaAsyncHandler(configuration);
         this.product = "dms-dg";
         this.version = "2023-09-14";
-        this.endpointRule = "";
+        this.endpointRule = "regional";
         this.endpointMap = new java.util.HashMap<>();
         this.REQUEST = TeaRequest.create().setProduct(product).setEndpointRule(endpointRule).setEndpointMap(endpointMap).setVersion(version);
     }
@@ -39,6 +39,10 @@ public final class DefaultAsyncClient implements AsyncClient {
         this.handler.close();
     }
 
+    /**
+     * @param request the request parameters of AddDatabase  AddDatabaseRequest
+     * @return AddDatabaseResponse
+     */
     @Override
     public CompletableFuture<AddDatabaseResponse> addDatabase(AddDatabaseRequest request) {
         try {
@@ -53,6 +57,10 @@ public final class DefaultAsyncClient implements AsyncClient {
         }
     }
 
+    /**
+     * @param request the request parameters of AddDatabaseList  AddDatabaseListRequest
+     * @return AddDatabaseListResponse
+     */
     @Override
     public CompletableFuture<AddDatabaseListResponse> addDatabaseList(AddDatabaseListRequest request) {
         try {
@@ -67,6 +75,10 @@ public final class DefaultAsyncClient implements AsyncClient {
         }
     }
 
+    /**
+     * @param request the request parameters of CheckDGEnabled  CheckDGEnabledRequest
+     * @return CheckDGEnabledResponse
+     */
     @Override
     public CompletableFuture<CheckDGEnabledResponse> checkDGEnabled(CheckDGEnabledRequest request) {
         try {
@@ -81,6 +93,10 @@ public final class DefaultAsyncClient implements AsyncClient {
         }
     }
 
+    /**
+     * @param request the request parameters of ConnectDatabase  ConnectDatabaseRequest
+     * @return ConnectDatabaseResponse
+     */
     @Override
     public CompletableFuture<ConnectDatabaseResponse> connectDatabase(ConnectDatabaseRequest request) {
         try {
@@ -95,6 +111,10 @@ public final class DefaultAsyncClient implements AsyncClient {
         }
     }
 
+    /**
+     * @param request the request parameters of CreateGateway  CreateGatewayRequest
+     * @return CreateGatewayResponse
+     */
     @Override
     public CompletableFuture<CreateGatewayResponse> createGateway(CreateGatewayRequest request) {
         try {
@@ -109,6 +129,10 @@ public final class DefaultAsyncClient implements AsyncClient {
         }
     }
 
+    /**
+     * @param request the request parameters of CreateGatewayVerifyCode  CreateGatewayVerifyCodeRequest
+     * @return CreateGatewayVerifyCodeResponse
+     */
     @Override
     public CompletableFuture<CreateGatewayVerifyCodeResponse> createGatewayVerifyCode(CreateGatewayVerifyCodeRequest request) {
         try {
@@ -123,6 +147,10 @@ public final class DefaultAsyncClient implements AsyncClient {
         }
     }
 
+    /**
+     * @param request the request parameters of DeleteDatabase  DeleteDatabaseRequest
+     * @return DeleteDatabaseResponse
+     */
     @Override
     public CompletableFuture<DeleteDatabaseResponse> deleteDatabase(DeleteDatabaseRequest request) {
         try {
@@ -137,6 +165,10 @@ public final class DefaultAsyncClient implements AsyncClient {
         }
     }
 
+    /**
+     * @param request the request parameters of DeleteGateway  DeleteGatewayRequest
+     * @return DeleteGatewayResponse
+     */
     @Override
     public CompletableFuture<DeleteGatewayResponse> deleteGateway(DeleteGatewayRequest request) {
         try {
@@ -151,6 +183,10 @@ public final class DefaultAsyncClient implements AsyncClient {
         }
     }
 
+    /**
+     * @param request the request parameters of DeleteGatewayInstance  DeleteGatewayInstanceRequest
+     * @return DeleteGatewayInstanceResponse
+     */
     @Override
     public CompletableFuture<DeleteGatewayInstanceResponse> deleteGatewayInstance(DeleteGatewayInstanceRequest request) {
         try {
@@ -165,6 +201,10 @@ public final class DefaultAsyncClient implements AsyncClient {
         }
     }
 
+    /**
+     * @param request the request parameters of DescribeRegions  DescribeRegionsRequest
+     * @return DescribeRegionsResponse
+     */
     @Override
     public CompletableFuture<DescribeRegionsResponse> describeRegions(DescribeRegionsRequest request) {
         try {
@@ -179,6 +219,10 @@ public final class DefaultAsyncClient implements AsyncClient {
         }
     }
 
+    /**
+     * @param request the request parameters of DownloadGatewayProgram  DownloadGatewayProgramRequest
+     * @return DownloadGatewayProgramResponse
+     */
     @Override
     public CompletableFuture<DownloadGatewayProgramResponse> downloadGatewayProgram(DownloadGatewayProgramRequest request) {
         try {
@@ -193,6 +237,10 @@ public final class DefaultAsyncClient implements AsyncClient {
         }
     }
 
+    /**
+     * @param request the request parameters of FindUserGatewayById  FindUserGatewayByIdRequest
+     * @return FindUserGatewayByIdResponse
+     */
     @Override
     public CompletableFuture<FindUserGatewayByIdResponse> findUserGatewayById(FindUserGatewayByIdRequest request) {
         try {
@@ -207,6 +255,10 @@ public final class DefaultAsyncClient implements AsyncClient {
         }
     }
 
+    /**
+     * @param request the request parameters of GetUserDatabases  GetUserDatabasesRequest
+     * @return GetUserDatabasesResponse
+     */
     @Override
     public CompletableFuture<GetUserDatabasesResponse> getUserDatabases(GetUserDatabasesRequest request) {
         try {
@@ -221,6 +273,10 @@ public final class DefaultAsyncClient implements AsyncClient {
         }
     }
 
+    /**
+     * @param request the request parameters of GetUserGatewayInstances  GetUserGatewayInstancesRequest
+     * @return GetUserGatewayInstancesResponse
+     */
     @Override
     public CompletableFuture<GetUserGatewayInstancesResponse> getUserGatewayInstances(GetUserGatewayInstancesRequest request) {
         try {
@@ -235,6 +291,10 @@ public final class DefaultAsyncClient implements AsyncClient {
         }
     }
 
+    /**
+     * @param request the request parameters of GetUserGateways  GetUserGatewaysRequest
+     * @return GetUserGatewaysResponse
+     */
     @Override
     public CompletableFuture<GetUserGatewaysResponse> getUserGateways(GetUserGatewaysRequest request) {
         try {
@@ -249,6 +309,10 @@ public final class DefaultAsyncClient implements AsyncClient {
         }
     }
 
+    /**
+     * @param request the request parameters of ListDatabaseAccessPoint  ListDatabaseAccessPointRequest
+     * @return ListDatabaseAccessPointResponse
+     */
     @Override
     public CompletableFuture<ListDatabaseAccessPointResponse> listDatabaseAccessPoint(ListDatabaseAccessPointRequest request) {
         try {
@@ -263,6 +327,10 @@ public final class DefaultAsyncClient implements AsyncClient {
         }
     }
 
+    /**
+     * @param request the request parameters of ModifyDatabase  ModifyDatabaseRequest
+     * @return ModifyDatabaseResponse
+     */
     @Override
     public CompletableFuture<ModifyDatabaseResponse> modifyDatabase(ModifyDatabaseRequest request) {
         try {
@@ -277,6 +345,10 @@ public final class DefaultAsyncClient implements AsyncClient {
         }
     }
 
+    /**
+     * @param request the request parameters of ModifyGateway  ModifyGatewayRequest
+     * @return ModifyGatewayResponse
+     */
     @Override
     public CompletableFuture<ModifyGatewayResponse> modifyGateway(ModifyGatewayRequest request) {
         try {
@@ -291,6 +363,10 @@ public final class DefaultAsyncClient implements AsyncClient {
         }
     }
 
+    /**
+     * @param request the request parameters of RetryDatabase  RetryDatabaseRequest
+     * @return RetryDatabaseResponse
+     */
     @Override
     public CompletableFuture<RetryDatabaseResponse> retryDatabase(RetryDatabaseRequest request) {
         try {
@@ -305,6 +381,10 @@ public final class DefaultAsyncClient implements AsyncClient {
         }
     }
 
+    /**
+     * @param request the request parameters of StopGateway  StopGatewayRequest
+     * @return StopGatewayResponse
+     */
     @Override
     public CompletableFuture<StopGatewayResponse> stopGateway(StopGatewayRequest request) {
         try {

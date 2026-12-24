@@ -1,11 +1,17 @@
 // This file is auto-generated, don't edit it. Thanks.
 package com.aliyun.sdk.service.dms_dg20230914.models;
 
+import com.aliyun.sdk.gateway.pop.*;
+import darabonba.core.*;
+import darabonba.core.async.*;
+import darabonba.core.sync.*;
+import darabonba.core.client.*;
 import darabonba.core.RequestModel;
 import darabonba.core.TeaModel;
 import com.aliyun.sdk.gateway.pop.models.*;
 
 /**
+ * 
  * {@link ConnectDatabaseRequest} extends {@link RequestModel}
  *
  * <p>ConnectDatabaseRequest</p>
@@ -61,7 +67,7 @@ public class ConnectDatabaseRequest extends Request {
         return builder().build();
     }
 
-    @Override
+@Override
     public Builder toBuilder() {
         return new Builder(this);
     }
@@ -140,7 +146,10 @@ public class ConnectDatabaseRequest extends Request {
         } 
 
         /**
-         * DbName.
+         * <p>The name of the database.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>test</p>
          */
         public Builder dbName(String dbName) {
             this.putBodyParameter("DbName", dbName);
@@ -149,7 +158,10 @@ public class ConnectDatabaseRequest extends Request {
         }
 
         /**
-         * DbPassword.
+         * <p>The password used to access the database.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1234!2#%A****</p>
          */
         public Builder dbPassword(String dbPassword) {
             this.putBodyParameter("DbPassword", dbPassword);
@@ -158,7 +170,10 @@ public class ConnectDatabaseRequest extends Request {
         }
 
         /**
-         * DbType.
+         * <p>The type of the database.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>MYSQL</p>
          */
         public Builder dbType(String dbType) {
             this.putBodyParameter("DbType", dbType);
@@ -167,7 +182,10 @@ public class ConnectDatabaseRequest extends Request {
         }
 
         /**
-         * DbUserName.
+         * <p>The username used to access the database.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>test_usr</p>
          */
         public Builder dbUserName(String dbUserName) {
             this.putBodyParameter("DbUserName", dbUserName);
@@ -176,7 +194,11 @@ public class ConnectDatabaseRequest extends Request {
         }
 
         /**
-         * GatewayId.
+         * <p>The ID of the gateway.</p>
+         * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>dg-58c36y906675****</p>
          */
         public Builder gatewayId(String gatewayId) {
             this.putBodyParameter("GatewayId", gatewayId);
@@ -185,7 +207,11 @@ public class ConnectDatabaseRequest extends Request {
         }
 
         /**
-         * Host.
+         * <p>The address used to access the database through the host where the gateway resides.</p>
+         * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>127.0.XX.XX</p>
          */
         public Builder host(String host) {
             this.putBodyParameter("Host", host);
@@ -194,7 +220,11 @@ public class ConnectDatabaseRequest extends Request {
         }
 
         /**
-         * Port.
+         * <p>The port used to access the database through the host where the gateway resides.</p>
+         * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>3306</p>
          */
         public Builder port(Integer port) {
             this.putBodyParameter("Port", port);

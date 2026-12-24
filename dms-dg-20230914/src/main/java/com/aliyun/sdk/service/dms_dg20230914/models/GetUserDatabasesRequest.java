@@ -1,11 +1,17 @@
 // This file is auto-generated, don't edit it. Thanks.
 package com.aliyun.sdk.service.dms_dg20230914.models;
 
+import com.aliyun.sdk.gateway.pop.*;
+import darabonba.core.*;
+import darabonba.core.async.*;
+import darabonba.core.sync.*;
+import darabonba.core.client.*;
 import darabonba.core.RequestModel;
 import darabonba.core.TeaModel;
 import com.aliyun.sdk.gateway.pop.models.*;
 
 /**
+ * 
  * {@link GetUserDatabasesRequest} extends {@link RequestModel}
  *
  * <p>GetUserDatabasesRequest</p>
@@ -68,7 +74,7 @@ public class GetUserDatabasesRequest extends Request {
         return builder().build();
     }
 
-    @Override
+@Override
     public Builder toBuilder() {
         return new Builder(this);
     }
@@ -165,7 +171,10 @@ public class GetUserDatabasesRequest extends Request {
         } 
 
         /**
-         * DbType.
+         * <p>The database type.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>MYSQL</p>
          */
         public Builder dbType(String dbType) {
             this.putBodyParameter("DbType", dbType);
@@ -174,7 +183,10 @@ public class GetUserDatabasesRequest extends Request {
         }
 
         /**
-         * GatewayId.
+         * <p>The gateway ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>dg-nmz841r7b681****</p>
          */
         public Builder gatewayId(String gatewayId) {
             this.putBodyParameter("GatewayId", gatewayId);
@@ -183,7 +195,10 @@ public class GetUserDatabasesRequest extends Request {
         }
 
         /**
-         * Host.
+         * <p>The address used to access the database through the gateway host.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>127.0.XX.XX</p>
          */
         public Builder host(String host) {
             this.putBodyParameter("Host", host);
@@ -192,7 +207,10 @@ public class GetUserDatabasesRequest extends Request {
         }
 
         /**
-         * InstanceId.
+         * <p>The database instance ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>db-22h1qa9d452f****</p>
          */
         public Builder instanceId(String instanceId) {
             this.putBodyParameter("InstanceId", instanceId);
@@ -201,7 +219,10 @@ public class GetUserDatabasesRequest extends Request {
         }
 
         /**
-         * PageNumber.
+         * <p>The page number.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
          */
         public Builder pageNumber(String pageNumber) {
             this.putBodyParameter("PageNumber", pageNumber);
@@ -210,7 +231,10 @@ public class GetUserDatabasesRequest extends Request {
         }
 
         /**
-         * PageSize.
+         * <p>The number of entries per page.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>10</p>
          */
         public Builder pageSize(String pageSize) {
             this.putBodyParameter("PageSize", pageSize);
@@ -219,7 +243,10 @@ public class GetUserDatabasesRequest extends Request {
         }
 
         /**
-         * Port.
+         * <p>The port used to access the database through the gateway host.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>3306</p>
          */
         public Builder port(Integer port) {
             this.putBodyParameter("Port", port);
@@ -228,7 +255,10 @@ public class GetUserDatabasesRequest extends Request {
         }
 
         /**
-         * RegionId.
+         * <p>The region ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>cn-hangzhou</p>
          */
         public Builder regionId(String regionId) {
             this.putBodyParameter("RegionId", regionId);
@@ -237,7 +267,10 @@ public class GetUserDatabasesRequest extends Request {
         }
 
         /**
-         * SearchKey.
+         * <p>The search keyword.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>gateway</p>
          */
         public Builder searchKey(String searchKey) {
             this.putBodyParameter("SearchKey", searchKey);

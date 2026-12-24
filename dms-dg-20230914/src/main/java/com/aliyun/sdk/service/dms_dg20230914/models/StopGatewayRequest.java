@@ -1,11 +1,17 @@
 // This file is auto-generated, don't edit it. Thanks.
 package com.aliyun.sdk.service.dms_dg20230914.models;
 
+import com.aliyun.sdk.gateway.pop.*;
+import darabonba.core.*;
+import darabonba.core.async.*;
+import darabonba.core.sync.*;
+import darabonba.core.client.*;
 import darabonba.core.RequestModel;
 import darabonba.core.TeaModel;
 import com.aliyun.sdk.gateway.pop.models.*;
 
 /**
+ * 
  * {@link StopGatewayRequest} extends {@link RequestModel}
  *
  * <p>StopGatewayRequest</p>
@@ -34,7 +40,7 @@ public class StopGatewayRequest extends Request {
         return builder().build();
     }
 
-    @Override
+@Override
     public Builder toBuilder() {
         return new Builder(this);
     }
@@ -68,7 +74,11 @@ public class StopGatewayRequest extends Request {
         } 
 
         /**
-         * GatewayId.
+         * <p>The ID of the gateway.</p>
+         * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>dg-nmz841r7b681****</p>
          */
         public Builder gatewayId(String gatewayId) {
             this.putBodyParameter("GatewayId", gatewayId);
@@ -77,7 +87,10 @@ public class StopGatewayRequest extends Request {
         }
 
         /**
-         * GatewayInstanceId.
+         * <p>The ID of the gateway node instance.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>dg-node-hvsGB7qVCaaW****-v-0</p>
          */
         public Builder gatewayInstanceId(String gatewayInstanceId) {
             this.putBodyParameter("GatewayInstanceId", gatewayInstanceId);

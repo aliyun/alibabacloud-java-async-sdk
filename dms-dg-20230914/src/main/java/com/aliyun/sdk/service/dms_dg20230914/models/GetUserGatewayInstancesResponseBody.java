@@ -1,16 +1,25 @@
 // This file is auto-generated, don't edit it. Thanks.
 package com.aliyun.sdk.service.dms_dg20230914.models;
 
+import com.aliyun.sdk.gateway.pop.*;
+import darabonba.core.*;
+import darabonba.core.async.*;
+import darabonba.core.sync.*;
+import darabonba.core.client.*;
 import darabonba.core.RequestModel;
 import darabonba.core.TeaModel;
 import com.aliyun.sdk.gateway.pop.models.*;
 
 /**
+ * 
  * {@link GetUserGatewayInstancesResponseBody} extends {@link TeaModel}
  *
  * <p>GetUserGatewayInstancesResponseBody</p>
  */
 public class GetUserGatewayInstancesResponseBody extends TeaModel {
+    @com.aliyun.core.annotation.NameInMap("AccessDeniedDetail")
+    private AccessDeniedDetail accessDeniedDetail;
+
     @com.aliyun.core.annotation.NameInMap("Code")
     private String code;
 
@@ -18,7 +27,7 @@ public class GetUserGatewayInstancesResponseBody extends TeaModel {
     private String errorMsg;
 
     @com.aliyun.core.annotation.NameInMap("GatewayInstanceList")
-    private java.util.List < GatewayInstanceList> gatewayInstanceList;
+    private java.util.List<GatewayInstanceList> gatewayInstanceList;
 
     @com.aliyun.core.annotation.NameInMap("RequestId")
     private String requestId;
@@ -27,6 +36,7 @@ public class GetUserGatewayInstancesResponseBody extends TeaModel {
     private Boolean success;
 
     private GetUserGatewayInstancesResponseBody(Builder builder) {
+        this.accessDeniedDetail = builder.accessDeniedDetail;
         this.code = builder.code;
         this.errorMsg = builder.errorMsg;
         this.gatewayInstanceList = builder.gatewayInstanceList;
@@ -40,6 +50,17 @@ public class GetUserGatewayInstancesResponseBody extends TeaModel {
 
     public static GetUserGatewayInstancesResponseBody create() {
         return builder().build();
+    }
+
+    public Builder toBuilder() {
+        return new Builder(this);
+    }
+
+    /**
+     * @return accessDeniedDetail
+     */
+    public AccessDeniedDetail getAccessDeniedDetail() {
+        return this.accessDeniedDetail;
     }
 
     /**
@@ -59,7 +80,7 @@ public class GetUserGatewayInstancesResponseBody extends TeaModel {
     /**
      * @return gatewayInstanceList
      */
-    public java.util.List < GatewayInstanceList> getGatewayInstanceList() {
+    public java.util.List<GatewayInstanceList> getGatewayInstanceList() {
         return this.gatewayInstanceList;
     }
 
@@ -78,14 +99,38 @@ public class GetUserGatewayInstancesResponseBody extends TeaModel {
     }
 
     public static final class Builder {
+        private AccessDeniedDetail accessDeniedDetail; 
         private String code; 
         private String errorMsg; 
-        private java.util.List < GatewayInstanceList> gatewayInstanceList; 
+        private java.util.List<GatewayInstanceList> gatewayInstanceList; 
         private String requestId; 
         private Boolean success; 
 
+        private Builder() {
+        } 
+
+        private Builder(GetUserGatewayInstancesResponseBody model) {
+            this.accessDeniedDetail = model.accessDeniedDetail;
+            this.code = model.code;
+            this.errorMsg = model.errorMsg;
+            this.gatewayInstanceList = model.gatewayInstanceList;
+            this.requestId = model.requestId;
+            this.success = model.success;
+        } 
+
         /**
-         * Code.
+         * <p>The details of the access denial.</p>
+         */
+        public Builder accessDeniedDetail(AccessDeniedDetail accessDeniedDetail) {
+            this.accessDeniedDetail = accessDeniedDetail;
+            return this;
+        }
+
+        /**
+         * <p>The response code.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>200</p>
          */
         public Builder code(String code) {
             this.code = code;
@@ -93,7 +138,10 @@ public class GetUserGatewayInstancesResponseBody extends TeaModel {
         }
 
         /**
-         * ErrorMsg.
+         * <p>The error message.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Gateway exception, please launch local dg first</p>
          */
         public Builder errorMsg(String errorMsg) {
             this.errorMsg = errorMsg;
@@ -101,15 +149,18 @@ public class GetUserGatewayInstancesResponseBody extends TeaModel {
         }
 
         /**
-         * GatewayInstanceList.
+         * <p>The list of gateway node instances.</p>
          */
-        public Builder gatewayInstanceList(java.util.List < GatewayInstanceList> gatewayInstanceList) {
+        public Builder gatewayInstanceList(java.util.List<GatewayInstanceList> gatewayInstanceList) {
             this.gatewayInstanceList = gatewayInstanceList;
             return this;
         }
 
         /**
-         * RequestId.
+         * <p>The request ID, which is used to locate logs and troubleshoot issues.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>514F794F-7E30-5DAA-97C0-0B0D75DA0259</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -117,7 +168,14 @@ public class GetUserGatewayInstancesResponseBody extends TeaModel {
         }
 
         /**
-         * Success.
+         * <p>Indicates whether the request is successful. Valid values:</p>
+         * <ul>
+         * <li><strong>true</strong>: The request is successful.                                 </li>
+         * <li><strong>false</strong>: The request fails.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder success(Boolean success) {
             this.success = success;
@@ -130,6 +188,213 @@ public class GetUserGatewayInstancesResponseBody extends TeaModel {
 
     } 
 
+    /**
+     * 
+     * {@link GetUserGatewayInstancesResponseBody} extends {@link TeaModel}
+     *
+     * <p>GetUserGatewayInstancesResponseBody</p>
+     */
+    public static class AccessDeniedDetail extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("AuthAction")
+        private String authAction;
+
+        @com.aliyun.core.annotation.NameInMap("AuthPrincipalDisplayName")
+        private String authPrincipalDisplayName;
+
+        @com.aliyun.core.annotation.NameInMap("AuthPrincipalOwnerId")
+        private String authPrincipalOwnerId;
+
+        @com.aliyun.core.annotation.NameInMap("AuthPrincipalType")
+        private String authPrincipalType;
+
+        @com.aliyun.core.annotation.NameInMap("EncodedDiagnosticMessage")
+        private String encodedDiagnosticMessage;
+
+        @com.aliyun.core.annotation.NameInMap("NoPermissionType")
+        private String noPermissionType;
+
+        @com.aliyun.core.annotation.NameInMap("PolicyType")
+        private String policyType;
+
+        private AccessDeniedDetail(Builder builder) {
+            this.authAction = builder.authAction;
+            this.authPrincipalDisplayName = builder.authPrincipalDisplayName;
+            this.authPrincipalOwnerId = builder.authPrincipalOwnerId;
+            this.authPrincipalType = builder.authPrincipalType;
+            this.encodedDiagnosticMessage = builder.encodedDiagnosticMessage;
+            this.noPermissionType = builder.noPermissionType;
+            this.policyType = builder.policyType;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static AccessDeniedDetail create() {
+            return builder().build();
+        }
+
+        /**
+         * @return authAction
+         */
+        public String getAuthAction() {
+            return this.authAction;
+        }
+
+        /**
+         * @return authPrincipalDisplayName
+         */
+        public String getAuthPrincipalDisplayName() {
+            return this.authPrincipalDisplayName;
+        }
+
+        /**
+         * @return authPrincipalOwnerId
+         */
+        public String getAuthPrincipalOwnerId() {
+            return this.authPrincipalOwnerId;
+        }
+
+        /**
+         * @return authPrincipalType
+         */
+        public String getAuthPrincipalType() {
+            return this.authPrincipalType;
+        }
+
+        /**
+         * @return encodedDiagnosticMessage
+         */
+        public String getEncodedDiagnosticMessage() {
+            return this.encodedDiagnosticMessage;
+        }
+
+        /**
+         * @return noPermissionType
+         */
+        public String getNoPermissionType() {
+            return this.noPermissionType;
+        }
+
+        /**
+         * @return policyType
+         */
+        public String getPolicyType() {
+            return this.policyType;
+        }
+
+        public static final class Builder {
+            private String authAction; 
+            private String authPrincipalDisplayName; 
+            private String authPrincipalOwnerId; 
+            private String authPrincipalType; 
+            private String encodedDiagnosticMessage; 
+            private String noPermissionType; 
+            private String policyType; 
+
+            private Builder() {
+            } 
+
+            private Builder(AccessDeniedDetail model) {
+                this.authAction = model.authAction;
+                this.authPrincipalDisplayName = model.authPrincipalDisplayName;
+                this.authPrincipalOwnerId = model.authPrincipalOwnerId;
+                this.authPrincipalType = model.authPrincipalType;
+                this.encodedDiagnosticMessage = model.encodedDiagnosticMessage;
+                this.noPermissionType = model.noPermissionType;
+                this.policyType = model.policyType;
+            } 
+
+            /**
+             * <p>The API operation name.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>dms-dg:GetUserGatewayInstances</p>
+             */
+            public Builder authAction(String authAction) {
+                this.authAction = authAction;
+                return this;
+            }
+
+            /**
+             * <p>The identity identifier used for authentication in the request.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>23894333884425****</p>
+             */
+            public Builder authPrincipalDisplayName(String authPrincipalDisplayName) {
+                this.authPrincipalDisplayName = authPrincipalDisplayName;
+                return this;
+            }
+
+            /**
+             * <p>The ID of the principal owner.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1218522260143***</p>
+             */
+            public Builder authPrincipalOwnerId(String authPrincipalOwnerId) {
+                this.authPrincipalOwnerId = authPrincipalOwnerId;
+                return this;
+            }
+
+            /**
+             * <p>The type of the principal.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>SubUser</p>
+             */
+            public Builder authPrincipalType(String authPrincipalType) {
+                this.authPrincipalType = authPrincipalType;
+                return this;
+            }
+
+            /**
+             * <p>The encoded complete diagnostic message.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>AQEAAAAAaKvGBjQwQzQ3OUI0LUVDNjQtNTIwQi1CRENDLTY5MDVDQ0Y3N0MxRA==</p>
+             */
+            public Builder encodedDiagnosticMessage(String encodedDiagnosticMessage) {
+                this.encodedDiagnosticMessage = encodedDiagnosticMessage;
+                return this;
+            }
+
+            /**
+             * <p>The cause of the authentication failure.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>ExplicitDeny</p>
+             */
+            public Builder noPermissionType(String noPermissionType) {
+                this.noPermissionType = noPermissionType;
+                return this;
+            }
+
+            /**
+             * <p>The type of the policy that caused the authentication failure.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>COST_OPTIMIZED</p>
+             */
+            public Builder policyType(String policyType) {
+                this.policyType = policyType;
+                return this;
+            }
+
+            public AccessDeniedDetail build() {
+                return new AccessDeniedDetail(this);
+            } 
+
+        } 
+
+    }
+    /**
+     * 
+     * {@link GetUserGatewayInstancesResponseBody} extends {@link TeaModel}
+     *
+     * <p>GetUserGatewayInstancesResponseBody</p>
+     */
     public static class GatewayInstanceList extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("ConnectEndpointType")
         private String connectEndpointType;
@@ -288,8 +553,29 @@ public class GetUserGatewayInstancesResponseBody extends TeaModel {
             private String outputIP; 
             private String regionId; 
 
+            private Builder() {
+            } 
+
+            private Builder(GatewayInstanceList model) {
+                this.connectEndpointType = model.connectEndpointType;
+                this.currentDaemonVersion = model.currentDaemonVersion;
+                this.currentVersion = model.currentVersion;
+                this.endPoint = model.endPoint;
+                this.gatewayId = model.gatewayId;
+                this.gatewayInstanceId = model.gatewayInstanceId;
+                this.gatewayInstanceStatus = model.gatewayInstanceStatus;
+                this.lastUpdateTime = model.lastUpdateTime;
+                this.localIP = model.localIP;
+                this.message = model.message;
+                this.outputIP = model.outputIP;
+                this.regionId = model.regionId;
+            } 
+
             /**
-             * 连接类型
+             * <p>The connection type.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>internet</p>
              */
             public Builder connectEndpointType(String connectEndpointType) {
                 this.connectEndpointType = connectEndpointType;
@@ -297,7 +583,10 @@ public class GetUserGatewayInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * 进程的版本号
+             * <p>The version of the daemon process.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>3.0</p>
              */
             public Builder currentDaemonVersion(String currentDaemonVersion) {
                 this.currentDaemonVersion = currentDaemonVersion;
@@ -305,7 +594,10 @@ public class GetUserGatewayInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * 版本号
+             * <p>The version number.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>3.0</p>
              */
             public Builder currentVersion(String currentVersion) {
                 this.currentVersion = currentVersion;
@@ -313,7 +605,10 @@ public class GetUserGatewayInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * 端点地址
+             * <p>The endpoint address.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>127.0.XX.XX</p>
              */
             public Builder endPoint(String endPoint) {
                 this.endPoint = endPoint;
@@ -321,7 +616,10 @@ public class GetUserGatewayInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * 网关ID
+             * <p>The gateway ID.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>dg-159t17m19ps0****</p>
              */
             public Builder gatewayId(String gatewayId) {
                 this.gatewayId = gatewayId;
@@ -329,7 +627,10 @@ public class GetUserGatewayInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * 代表资源一级ID的资源属性字段
+             * <p>The gateway node ID.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>dg-node-wJOb0tO-gaaWFCug****</p>
              */
             public Builder gatewayInstanceId(String gatewayInstanceId) {
                 this.gatewayInstanceId = gatewayInstanceId;
@@ -337,7 +638,10 @@ public class GetUserGatewayInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * GatewayInstanceStatus.
+             * <p>The status of the gateway node.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>STOPPED</p>
              */
             public Builder gatewayInstanceStatus(String gatewayInstanceStatus) {
                 this.gatewayInstanceStatus = gatewayInstanceStatus;
@@ -345,7 +649,10 @@ public class GetUserGatewayInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * 上次更新时间戳
+             * <p>The timestamp when the gateway node was last updated.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1699330233000</p>
              */
             public Builder lastUpdateTime(Long lastUpdateTime) {
                 this.lastUpdateTime = lastUpdateTime;
@@ -353,7 +660,10 @@ public class GetUserGatewayInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * 本地IP地址
+             * <p>The local IP address.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>127.0.XX.XX</p>
              */
             public Builder localIP(String localIP) {
                 this.localIP = localIP;
@@ -361,7 +671,10 @@ public class GetUserGatewayInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * 提示信息
+             * <p>The message.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>SUCCESS</p>
              */
             public Builder message(String message) {
                 this.message = message;
@@ -369,7 +682,10 @@ public class GetUserGatewayInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * 主机
+             * <p>The host.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>127.0.0.1</p>
              */
             public Builder outputIP(String outputIP) {
                 this.outputIP = outputIP;
@@ -377,7 +693,10 @@ public class GetUserGatewayInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * 代表region的资源属性字段
+             * <p>The region where the gateway node is located.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>cn-hangzhou</p>
              */
             public Builder regionId(String regionId) {
                 this.regionId = regionId;

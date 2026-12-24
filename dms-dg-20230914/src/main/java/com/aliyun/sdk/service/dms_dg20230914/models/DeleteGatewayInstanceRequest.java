@@ -1,11 +1,17 @@
 // This file is auto-generated, don't edit it. Thanks.
 package com.aliyun.sdk.service.dms_dg20230914.models;
 
+import com.aliyun.sdk.gateway.pop.*;
+import darabonba.core.*;
+import darabonba.core.async.*;
+import darabonba.core.sync.*;
+import darabonba.core.client.*;
 import darabonba.core.RequestModel;
 import darabonba.core.TeaModel;
 import com.aliyun.sdk.gateway.pop.models.*;
 
 /**
+ * 
  * {@link DeleteGatewayInstanceRequest} extends {@link RequestModel}
  *
  * <p>DeleteGatewayInstanceRequest</p>
@@ -41,7 +47,7 @@ public class DeleteGatewayInstanceRequest extends Request {
         return builder().build();
     }
 
-    @Override
+@Override
     public Builder toBuilder() {
         return new Builder(this);
     }
@@ -84,7 +90,11 @@ public class DeleteGatewayInstanceRequest extends Request {
         } 
 
         /**
-         * GatewayId.
+         * <p>The gateway ID.</p>
+         * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>dg-nmz841r7b681****</p>
          */
         public Builder gatewayId(String gatewayId) {
             this.putBodyParameter("GatewayId", gatewayId);
@@ -93,7 +103,11 @@ public class DeleteGatewayInstanceRequest extends Request {
         }
 
         /**
-         * GatewayInstanceId.
+         * <p>The gateway node ID.</p>
+         * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>dg-node-QeH6VfT8GRnPrYWX****</p>
          */
         public Builder gatewayInstanceId(String gatewayInstanceId) {
             this.putBodyParameter("GatewayInstanceId", gatewayInstanceId);
@@ -102,7 +116,11 @@ public class DeleteGatewayInstanceRequest extends Request {
         }
 
         /**
-         * RegionId.
+         * <p>The region where the gateway is located.</p>
+         * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>cn-hangzhou</p>
          */
         public Builder regionId(String regionId) {
             this.putBodyParameter("RegionId", regionId);

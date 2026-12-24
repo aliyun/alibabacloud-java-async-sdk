@@ -1,11 +1,17 @@
 // This file is auto-generated, don't edit it. Thanks.
 package com.aliyun.sdk.service.dms_dg20230914.models;
 
+import com.aliyun.sdk.gateway.pop.*;
+import darabonba.core.*;
+import darabonba.core.async.*;
+import darabonba.core.sync.*;
+import darabonba.core.client.*;
 import darabonba.core.RequestModel;
 import darabonba.core.TeaModel;
 import com.aliyun.sdk.gateway.pop.models.*;
 
 /**
+ * 
  * {@link RetryDatabaseRequest} extends {@link RequestModel}
  *
  * <p>RetryDatabaseRequest</p>
@@ -77,7 +83,7 @@ public class RetryDatabaseRequest extends Request {
         return builder().build();
     }
 
-    @Override
+@Override
     public Builder toBuilder() {
         return new Builder(this);
     }
@@ -183,7 +189,10 @@ public class RetryDatabaseRequest extends Request {
         } 
 
         /**
-         * ClientToken.
+         * <p>A client-generated token to ensure the idempotence of the request. The token must be unique across requests and is case-sensitive. It can contain up to 64 ASCII characters.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>demo-request-20261109-0001</p>
          */
         public Builder clientToken(String clientToken) {
             this.putBodyParameter("ClientToken", clientToken);
@@ -192,7 +201,10 @@ public class RetryDatabaseRequest extends Request {
         }
 
         /**
-         * DbDescription.
+         * <p>The description of the database.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>test</p>
          */
         public Builder dbDescription(String dbDescription) {
             this.putBodyParameter("DbDescription", dbDescription);
@@ -201,7 +213,10 @@ public class RetryDatabaseRequest extends Request {
         }
 
         /**
-         * DbName.
+         * <p>The name of the database.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>test</p>
          */
         public Builder dbName(String dbName) {
             this.putBodyParameter("DbName", dbName);
@@ -210,7 +225,10 @@ public class RetryDatabaseRequest extends Request {
         }
 
         /**
-         * DbPassword.
+         * <p>The password used to access the database.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>HongRui****</p>
          */
         public Builder dbPassword(String dbPassword) {
             this.putBodyParameter("DbPassword", dbPassword);
@@ -219,7 +237,10 @@ public class RetryDatabaseRequest extends Request {
         }
 
         /**
-         * DbType.
+         * <p>The type of the database.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>MYSQL</p>
          */
         public Builder dbType(String dbType) {
             this.putBodyParameter("DbType", dbType);
@@ -228,7 +249,10 @@ public class RetryDatabaseRequest extends Request {
         }
 
         /**
-         * DbUserName.
+         * <p>The username used to access the database.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>test</p>
          */
         public Builder dbUserName(String dbUserName) {
             this.putBodyParameter("DbUserName", dbUserName);
@@ -237,7 +261,11 @@ public class RetryDatabaseRequest extends Request {
         }
 
         /**
-         * GatewayId.
+         * <p>The ID of the database gateway.</p>
+         * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>dg-nmz841r7b681****</p>
          */
         public Builder gatewayId(String gatewayId) {
             this.putBodyParameter("GatewayId", gatewayId);
@@ -246,7 +274,11 @@ public class RetryDatabaseRequest extends Request {
         }
 
         /**
-         * Host.
+         * <p>The hostname or IP address of the database.</p>
+         * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>127.0.XX.XX</p>
          */
         public Builder host(String host) {
             this.putBodyParameter("Host", host);
@@ -255,7 +287,11 @@ public class RetryDatabaseRequest extends Request {
         }
 
         /**
-         * Port.
+         * <p>The port number of the database.</p>
+         * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>3306</p>
          */
         public Builder port(Integer port) {
             this.putBodyParameter("Port", port);
@@ -264,7 +300,11 @@ public class RetryDatabaseRequest extends Request {
         }
 
         /**
-         * RegionId.
+         * <p>The ID of the region.</p>
+         * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>cn-hangzhou</p>
          */
         public Builder regionId(String regionId) {
             this.putBodyParameter("RegionId", regionId);

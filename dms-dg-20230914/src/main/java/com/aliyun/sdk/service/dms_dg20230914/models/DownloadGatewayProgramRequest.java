@@ -1,11 +1,17 @@
 // This file is auto-generated, don't edit it. Thanks.
 package com.aliyun.sdk.service.dms_dg20230914.models;
 
+import com.aliyun.sdk.gateway.pop.*;
+import darabonba.core.*;
+import darabonba.core.async.*;
+import darabonba.core.sync.*;
+import darabonba.core.client.*;
 import darabonba.core.RequestModel;
 import darabonba.core.TeaModel;
 import com.aliyun.sdk.gateway.pop.models.*;
 
 /**
+ * 
  * {@link DownloadGatewayProgramRequest} extends {@link RequestModel}
  *
  * <p>DownloadGatewayProgramRequest</p>
@@ -33,7 +39,7 @@ public class DownloadGatewayProgramRequest extends Request {
         return builder().build();
     }
 
-    @Override
+@Override
     public Builder toBuilder() {
         return new Builder(this);
     }
@@ -67,7 +73,10 @@ public class DownloadGatewayProgramRequest extends Request {
         } 
 
         /**
-         * DgVersion.
+         * <p>The DG version.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>3.0</p>
          */
         public Builder dgVersion(String dgVersion) {
             this.putBodyParameter("DgVersion", dgVersion);
@@ -76,7 +85,10 @@ public class DownloadGatewayProgramRequest extends Request {
         }
 
         /**
-         * UserOS.
+         * <p>The operating system of the user.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>LINUX</p>
          */
         public Builder userOS(String userOS) {
             this.putBodyParameter("UserOS", userOS);

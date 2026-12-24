@@ -1,11 +1,17 @@
 // This file is auto-generated, don't edit it. Thanks.
 package com.aliyun.sdk.service.dms_dg20230914.models;
 
+import com.aliyun.sdk.gateway.pop.*;
+import darabonba.core.*;
+import darabonba.core.async.*;
+import darabonba.core.sync.*;
+import darabonba.core.client.*;
 import darabonba.core.RequestModel;
 import darabonba.core.TeaModel;
 import com.aliyun.sdk.gateway.pop.models.*;
 
 /**
+ * 
  * {@link ModifyGatewayRequest} extends {@link RequestModel}
  *
  * <p>ModifyGatewayRequest</p>
@@ -40,7 +46,7 @@ public class ModifyGatewayRequest extends Request {
         return builder().build();
     }
 
-    @Override
+@Override
     public Builder toBuilder() {
         return new Builder(this);
     }
@@ -83,7 +89,10 @@ public class ModifyGatewayRequest extends Request {
         } 
 
         /**
-         * GatewayDesc.
+         * <p>The gateway description.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>DG_Test</p>
          */
         public Builder gatewayDesc(String gatewayDesc) {
             this.putBodyParameter("GatewayDesc", gatewayDesc);
@@ -92,7 +101,11 @@ public class ModifyGatewayRequest extends Request {
         }
 
         /**
-         * GatewayId.
+         * <p>The gateway ID.</p>
+         * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>dg-nmz841r7b681****</p>
          */
         public Builder gatewayId(String gatewayId) {
             this.putBodyParameter("GatewayId", gatewayId);
@@ -101,7 +114,11 @@ public class ModifyGatewayRequest extends Request {
         }
 
         /**
-         * GatewayName.
+         * <p>The gateway name.</p>
+         * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>test</p>
          */
         public Builder gatewayName(String gatewayName) {
             this.putBodyParameter("GatewayName", gatewayName);

@@ -1,11 +1,17 @@
 // This file is auto-generated, don't edit it. Thanks.
 package com.aliyun.sdk.service.dms_dg20230914.models;
 
+import com.aliyun.sdk.gateway.pop.*;
+import darabonba.core.*;
+import darabonba.core.async.*;
+import darabonba.core.sync.*;
+import darabonba.core.client.*;
 import darabonba.core.RequestModel;
 import darabonba.core.TeaModel;
 import com.aliyun.sdk.gateway.pop.models.*;
 
 /**
+ * 
  * {@link AddDatabaseRequest} extends {@link RequestModel}
  *
  * <p>AddDatabaseRequest</p>
@@ -77,7 +83,7 @@ public class AddDatabaseRequest extends Request {
         return builder().build();
     }
 
-    @Override
+@Override
     public Builder toBuilder() {
         return new Builder(this);
     }
@@ -183,7 +189,10 @@ public class AddDatabaseRequest extends Request {
         } 
 
         /**
-         * ClientToken.
+         * <p>The client token that is used to ensure the idempotence of the request. The client generates the token. The token must be unique across different requests and is case-sensitive. The token can be up to 64 ASCII characters in length.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>ETnLKlblzczshOTUbOCzxxxx</p>
          */
         public Builder clientToken(String clientToken) {
             this.putBodyParameter("ClientToken", clientToken);
@@ -192,7 +201,10 @@ public class AddDatabaseRequest extends Request {
         }
 
         /**
-         * DbDescription.
+         * <p>The description of the database.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>test</p>
          */
         public Builder dbDescription(String dbDescription) {
             this.putBodyParameter("DbDescription", dbDescription);
@@ -201,7 +213,10 @@ public class AddDatabaseRequest extends Request {
         }
 
         /**
-         * DbName.
+         * <p>The name of the database.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>test</p>
          */
         public Builder dbName(String dbName) {
             this.putBodyParameter("DbName", dbName);
@@ -210,7 +225,13 @@ public class AddDatabaseRequest extends Request {
         }
 
         /**
-         * DbPassword.
+         * <p>The password used to access the database.</p>
+         * <blockquote>
+         * <p>Used only to verify whether the database connection is successful. No other operations are performed.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>1234!2#%A***</p>
          */
         public Builder dbPassword(String dbPassword) {
             this.putBodyParameter("DbPassword", dbPassword);
@@ -219,7 +240,10 @@ public class AddDatabaseRequest extends Request {
         }
 
         /**
-         * DbType.
+         * <p>The type of the database.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>MYSQL</p>
          */
         public Builder dbType(String dbType) {
             this.putBodyParameter("DbType", dbType);
@@ -228,7 +252,10 @@ public class AddDatabaseRequest extends Request {
         }
 
         /**
-         * DbUserName.
+         * <p>The username used to access the database.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>test_usr</p>
          */
         public Builder dbUserName(String dbUserName) {
             this.putBodyParameter("DbUserName", dbUserName);
@@ -237,7 +264,11 @@ public class AddDatabaseRequest extends Request {
         }
 
         /**
-         * GatewayId.
+         * <p>The ID of the gateway.</p>
+         * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>dg-8d9bqu1030m****</p>
          */
         public Builder gatewayId(String gatewayId) {
             this.putBodyParameter("GatewayId", gatewayId);
@@ -246,7 +277,11 @@ public class AddDatabaseRequest extends Request {
         }
 
         /**
-         * Host.
+         * <p>The address used to access the database through the host where the gateway is deployed.</p>
+         * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>127.0.XX.XX</p>
          */
         public Builder host(String host) {
             this.putBodyParameter("Host", host);
@@ -255,7 +290,11 @@ public class AddDatabaseRequest extends Request {
         }
 
         /**
-         * Port.
+         * <p>The port used to access the database through the host where the gateway is deployed.</p>
+         * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>3306</p>
          */
         public Builder port(Integer port) {
             this.putBodyParameter("Port", port);
@@ -264,7 +303,11 @@ public class AddDatabaseRequest extends Request {
         }
 
         /**
-         * RegionId.
+         * <p>The region where the database resides.</p>
+         * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>cn-hangzhou</p>
          */
         public Builder regionId(String regionId) {
             this.putBodyParameter("RegionId", regionId);
