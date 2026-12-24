@@ -171,7 +171,10 @@ public class ExperimentConfig extends TeaModel {
         } 
 
         /**
-         * <p>The endpoint connector ID, which is required in user or agent mode.</p>
+         * <p>The ID of the endpoint connector. This parameter is required when the mode is set to user or agent.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>otv-odezh-1x1h75w7330v19783f2n4ootvro96751</p>
          */
         public Builder endpointConnectorId(String endpointConnectorId) {
             this.endpointConnectorId = endpointConnectorId;
@@ -179,7 +182,7 @@ public class ExperimentConfig extends TeaModel {
         }
 
         /**
-         * <p>The experiment label (A, B, C, D, or E).</p>
+         * <p>The experiment label (A/B/C/D/E).</p>
          * 
          * <strong>example:</strong>
          * <p>A</p>
@@ -190,7 +193,7 @@ public class ExperimentConfig extends TeaModel {
         }
 
         /**
-         * <p>The model name, which can be set to agent for agent scenarios.</p>
+         * <p>The model name. Set this parameter to agent for agent scenarios.</p>
          * 
          * <strong>example:</strong>
          * <p>qwen-max</p>
@@ -231,7 +234,7 @@ public class ExperimentConfig extends TeaModel {
         }
 
         /**
-         * <p>The prompt message template, which supports {{variable name}} placeholders.</p>
+         * <p>The prompt message template. This template supports the {{variable name}} placeholder.</p>
          * 
          * <strong>example:</strong>
          * <p>[{&quot;role&quot;:&quot;user&quot;,&quot;content&quot;:&quot;Please answer: {{question}}&quot;}]</p>
@@ -242,7 +245,7 @@ public class ExperimentConfig extends TeaModel {
         }
 
         /**
-         * <p>The agent request body template, which is required in agent mode and supports {{variable name}} placeholders.</p>
+         * <p>The request body template for the agent. This parameter is required in agent mode and supports the {{variable name}} placeholder.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;input&quot;:&quot;{{question}}&quot;}</p>
@@ -253,7 +256,7 @@ public class ExperimentConfig extends TeaModel {
         }
 
         /**
-         * <p>The agent request header template, which is optional in agent mode and supports {{variable name}} placeholders.</p>
+         * <p>The request header template for the agent. This parameter is optional in agent mode and supports the {{variable name}} placeholder.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;Content-Type: application/json&quot; }</p>
@@ -264,7 +267,7 @@ public class ExperimentConfig extends TeaModel {
         }
 
         /**
-         * <p>The agent request method. Valid values: POST (default) and GET.</p>
+         * <p>The request method for the agent. Valid values: POST (default) and GET.</p>
          * 
          * <strong>example:</strong>
          * <p>POST</p>

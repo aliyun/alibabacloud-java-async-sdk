@@ -80,7 +80,10 @@ public class GetLoopieArtifactDownloadUrlResponseBody extends TeaModel {
         } 
 
         /**
-         * expire.
+         * <p>The expiration time of the download URL. The value is a UNIX timestamp in seconds.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1796115900</p>
          */
         public Builder expire(Long expire) {
             this.expire = expire;
@@ -88,7 +91,10 @@ public class GetLoopieArtifactDownloadUrlResponseBody extends TeaModel {
         }
 
         /**
-         * requestId.
+         * <p>The unique identifier of the request, which is used for troubleshooting.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>7B6B5D4C-3F28-4AE2-9BCF-98B4A7A3C211</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -96,7 +102,10 @@ public class GetLoopieArtifactDownloadUrlResponseBody extends TeaModel {
         }
 
         /**
-         * url.
+         * <p>The signed temporary download URL. Use the URL within its validity period and keep it secure to prevent leakage.</p>
+         * 
+         * <strong>example:</strong>
+         * <p><a href="https://example-bucket.oss-cn-beijing.aliyuncs.com/threads/thread-abc123/report.md?Expires=1796115900&Signature=">https://example-bucket.oss-cn-beijing.aliyuncs.com/threads/thread-abc123/report.md?Expires=1796115900&amp;Signature=</a>****</p>
          */
         public Builder url(String url) {
             this.url = url;

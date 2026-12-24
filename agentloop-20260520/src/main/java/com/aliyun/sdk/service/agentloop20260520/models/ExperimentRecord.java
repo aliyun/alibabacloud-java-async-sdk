@@ -35,6 +35,9 @@ public class ExperimentRecord extends TeaModel {
     @com.aliyun.core.annotation.NameInMap("datasetProject")
     private String datasetProject;
 
+    @com.aliyun.core.annotation.NameInMap("datasetVersion")
+    private String datasetVersion;
+
     @com.aliyun.core.annotation.NameInMap("errorMessage")
     private String errorMessage;
 
@@ -93,6 +96,7 @@ public class ExperimentRecord extends TeaModel {
         this.dataSourceType = builder.dataSourceType;
         this.datasetId = builder.datasetId;
         this.datasetProject = builder.datasetProject;
+        this.datasetVersion = builder.datasetVersion;
         this.errorMessage = builder.errorMessage;
         this.evaluationTaskId = builder.evaluationTaskId;
         this.evaluators = builder.evaluators;
@@ -164,6 +168,13 @@ public class ExperimentRecord extends TeaModel {
      */
     public String getDatasetProject() {
         return this.datasetProject;
+    }
+
+    /**
+     * @return datasetVersion
+     */
+    public String getDatasetVersion() {
+        return this.datasetVersion;
     }
 
     /**
@@ -292,6 +303,7 @@ public class ExperimentRecord extends TeaModel {
         private String dataSourceType; 
         private String datasetId; 
         private String datasetProject; 
+        private String datasetVersion; 
         private String errorMessage; 
         private String evaluationTaskId; 
         private java.util.List<Evaluator> evaluators; 
@@ -320,6 +332,7 @@ public class ExperimentRecord extends TeaModel {
             this.dataSourceType = model.dataSourceType;
             this.datasetId = model.datasetId;
             this.datasetProject = model.datasetProject;
+            this.datasetVersion = model.datasetVersion;
             this.errorMessage = model.errorMessage;
             this.evaluationTaskId = model.evaluationTaskId;
             this.evaluators = model.evaluators;
@@ -402,6 +415,17 @@ public class ExperimentRecord extends TeaModel {
          */
         public Builder datasetProject(String datasetProject) {
             this.datasetProject = datasetProject;
+            return this;
+        }
+
+        /**
+         * <p>The dataset historical version number.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>v1</p>
+         */
+        public Builder datasetVersion(String datasetVersion) {
+            this.datasetVersion = datasetVersion;
             return this;
         }
 

@@ -38,6 +38,10 @@ public class UpdateExperimentPlanRequest extends Request {
     private String datasetProject;
 
     @com.aliyun.core.annotation.Body
+    @com.aliyun.core.annotation.NameInMap("datasetVersion")
+    private String datasetVersion;
+
+    @com.aliyun.core.annotation.Body
     @com.aliyun.core.annotation.NameInMap("description")
     private String description;
 
@@ -80,6 +84,7 @@ public class UpdateExperimentPlanRequest extends Request {
         this.config = builder.config;
         this.datasetId = builder.datasetId;
         this.datasetProject = builder.datasetProject;
+        this.datasetVersion = builder.datasetVersion;
         this.description = builder.description;
         this.evaluators = builder.evaluators;
         this.experimentType = builder.experimentType;
@@ -137,6 +142,13 @@ public class UpdateExperimentPlanRequest extends Request {
      */
     public String getDatasetProject() {
         return this.datasetProject;
+    }
+
+    /**
+     * @return datasetVersion
+     */
+    public String getDatasetVersion() {
+        return this.datasetVersion;
     }
 
     /**
@@ -208,6 +220,7 @@ public class UpdateExperimentPlanRequest extends Request {
         private java.util.Map<String, ?> config; 
         private String datasetId; 
         private String datasetProject; 
+        private String datasetVersion; 
         private String description; 
         private java.util.List<Evaluator> evaluators; 
         private String experimentType; 
@@ -229,6 +242,7 @@ public class UpdateExperimentPlanRequest extends Request {
             this.config = request.config;
             this.datasetId = request.datasetId;
             this.datasetProject = request.datasetProject;
+            this.datasetVersion = request.datasetVersion;
             this.description = request.description;
             this.evaluators = request.evaluators;
             this.experimentType = request.experimentType;
@@ -297,6 +311,18 @@ public class UpdateExperimentPlanRequest extends Request {
         public Builder datasetProject(String datasetProject) {
             this.putBodyParameter("datasetProject", datasetProject);
             this.datasetProject = datasetProject;
+            return this;
+        }
+
+        /**
+         * <p>Optional. If omitted, the original value is retained. If an empty string or an explicit null is specified, the system reverts to the current real-time data.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>v1</p>
+         */
+        public Builder datasetVersion(String datasetVersion) {
+            this.putBodyParameter("datasetVersion", datasetVersion);
+            this.datasetVersion = datasetVersion;
             return this;
         }
 

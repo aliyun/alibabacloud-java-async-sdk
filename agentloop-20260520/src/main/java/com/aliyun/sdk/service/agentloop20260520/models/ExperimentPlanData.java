@@ -26,6 +26,9 @@ public class ExperimentPlanData extends TeaModel {
     @com.aliyun.core.annotation.NameInMap("datasetId")
     private String datasetId;
 
+    @com.aliyun.core.annotation.NameInMap("datasetVersion")
+    private String datasetVersion;
+
     @com.aliyun.core.annotation.NameInMap("description")
     private String description;
 
@@ -57,6 +60,7 @@ public class ExperimentPlanData extends TeaModel {
         this.config = builder.config;
         this.createdAt = builder.createdAt;
         this.datasetId = builder.datasetId;
+        this.datasetVersion = builder.datasetVersion;
         this.description = builder.description;
         this.experimentCount = builder.experimentCount;
         this.experimentType = builder.experimentType;
@@ -99,6 +103,13 @@ public class ExperimentPlanData extends TeaModel {
      */
     public String getDatasetId() {
         return this.datasetId;
+    }
+
+    /**
+     * @return datasetVersion
+     */
+    public String getDatasetVersion() {
+        return this.datasetVersion;
     }
 
     /**
@@ -168,6 +179,7 @@ public class ExperimentPlanData extends TeaModel {
         private java.util.Map<String, ?> config; 
         private Long createdAt; 
         private String datasetId; 
+        private String datasetVersion; 
         private String description; 
         private Integer experimentCount; 
         private String experimentType; 
@@ -185,6 +197,7 @@ public class ExperimentPlanData extends TeaModel {
             this.config = model.config;
             this.createdAt = model.createdAt;
             this.datasetId = model.datasetId;
+            this.datasetVersion = model.datasetVersion;
             this.description = model.description;
             this.experimentCount = model.experimentCount;
             this.experimentType = model.experimentType;
@@ -226,6 +239,17 @@ public class ExperimentPlanData extends TeaModel {
          */
         public Builder datasetId(String datasetId) {
             this.datasetId = datasetId;
+            return this;
+        }
+
+        /**
+         * <p>The dataset historical version number.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>v1</p>
+         */
+        public Builder datasetVersion(String datasetVersion) {
+            this.datasetVersion = datasetVersion;
             return this;
         }
 

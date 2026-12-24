@@ -30,6 +30,10 @@ public class CreateExperimentPlanRequest extends Request {
     private String datasetId;
 
     @com.aliyun.core.annotation.Body
+    @com.aliyun.core.annotation.NameInMap("datasetVersion")
+    private String datasetVersion;
+
+    @com.aliyun.core.annotation.Body
     @com.aliyun.core.annotation.NameInMap("description")
     private String description;
 
@@ -73,6 +77,7 @@ public class CreateExperimentPlanRequest extends Request {
         this.agentSpace = builder.agentSpace;
         this.config = builder.config;
         this.datasetId = builder.datasetId;
+        this.datasetVersion = builder.datasetVersion;
         this.description = builder.description;
         this.evaluators = builder.evaluators;
         this.experimentType = builder.experimentType;
@@ -116,6 +121,13 @@ public class CreateExperimentPlanRequest extends Request {
      */
     public String getDatasetId() {
         return this.datasetId;
+    }
+
+    /**
+     * @return datasetVersion
+     */
+    public String getDatasetVersion() {
+        return this.datasetVersion;
     }
 
     /**
@@ -185,6 +197,7 @@ public class CreateExperimentPlanRequest extends Request {
         private String agentSpace; 
         private java.util.Map<String, ?> config; 
         private String datasetId; 
+        private String datasetVersion; 
         private String description; 
         private java.util.List<Evaluator> evaluators; 
         private String experimentType; 
@@ -204,6 +217,7 @@ public class CreateExperimentPlanRequest extends Request {
             this.agentSpace = request.agentSpace;
             this.config = request.config;
             this.datasetId = request.datasetId;
+            this.datasetVersion = request.datasetVersion;
             this.description = request.description;
             this.evaluators = request.evaluators;
             this.experimentType = request.experimentType;
@@ -248,6 +262,18 @@ public class CreateExperimentPlanRequest extends Request {
         public Builder datasetId(String datasetId) {
             this.putBodyParameter("datasetId", datasetId);
             this.datasetId = datasetId;
+            return this;
+        }
+
+        /**
+         * <p>Optional. If missing or blank, the current real-time data is used.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>v1</p>
+         */
+        public Builder datasetVersion(String datasetVersion) {
+            this.putBodyParameter("datasetVersion", datasetVersion);
+            this.datasetVersion = datasetVersion;
             return this;
         }
 
