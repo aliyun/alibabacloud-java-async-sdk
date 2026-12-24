@@ -171,10 +171,7 @@ public class BrandKnowledgeBase extends TeaModel {
         } 
 
         /**
-         * <p>The creation time, represented as a UNIX timestamp in milliseconds.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>1795658400000</p>
+         * CreatedAt.
          */
         public Builder createdAt(Long createdAt) {
             this.createdAt = createdAt;
@@ -182,10 +179,7 @@ public class BrandKnowledgeBase extends TeaModel {
         }
 
         /**
-         * <p>The profile of the brand or collection object.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>Provides software services to enterprises</p>
+         * Description.
          */
         public Builder description(String description) {
             this.description = description;
@@ -193,10 +187,7 @@ public class BrandKnowledgeBase extends TeaModel {
         }
 
         /**
-         * <p>The ID of the brand knowledge base.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>bkb_example001</p>
+         * KnowledgeBaseId.
          */
         public Builder knowledgeBaseId(String knowledgeBaseId) {
             this.knowledgeBaseId = knowledgeBaseId;
@@ -204,10 +195,7 @@ public class BrandKnowledgeBase extends TeaModel {
         }
 
         /**
-         * <p>The brand name.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>Example Technology</p>
+         * Name.
          */
         public Builder name(String name) {
             this.name = name;
@@ -215,10 +203,7 @@ public class BrandKnowledgeBase extends TeaModel {
         }
 
         /**
-         * <p>The URL of the official brand website.</p>
-         * 
-         * <strong>example:</strong>
-         * <p><a href="https://example.com/">https://example.com/</a></p>
+         * OfficialSiteUrl.
          */
         public Builder officialSiteUrl(String officialSiteUrl) {
             this.officialSiteUrl = officialSiteUrl;
@@ -226,7 +211,7 @@ public class BrandKnowledgeBase extends TeaModel {
         }
 
         /**
-         * <p>The structured brand profile.</p>
+         * Profile.
          */
         public Builder profile(BrandKnowledgeProfile profile) {
             this.profile = profile;
@@ -234,7 +219,7 @@ public class BrandKnowledgeBase extends TeaModel {
         }
 
         /**
-         * <p>The list of suggested questions for GEO monitoring.</p>
+         * Questions.
          */
         public Builder questions(java.util.List<BrandKnowledgeQuestion> questions) {
             this.questions = questions;
@@ -242,10 +227,7 @@ public class BrandKnowledgeBase extends TeaModel {
         }
 
         /**
-         * <p>The status of the brand knowledge base.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>ACTIVE</p>
+         * Status.
          */
         public Builder status(String status) {
             this.status = status;
@@ -253,10 +235,7 @@ public class BrandKnowledgeBase extends TeaModel {
         }
 
         /**
-         * <p>The last update time, represented as a UNIX timestamp in milliseconds.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>1795658460000</p>
+         * UpdatedAt.
          */
         public Builder updatedAt(Long updatedAt) {
             this.updatedAt = updatedAt;
@@ -264,10 +243,7 @@ public class BrandKnowledgeBase extends TeaModel {
         }
 
         /**
-         * <p>The record version number used to detect concurrent modifications.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>2</p>
+         * Version.
          */
         public Builder version(Long version) {
             this.version = version;

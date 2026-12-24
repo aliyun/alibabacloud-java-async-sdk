@@ -93,10 +93,7 @@ public class BrandKnowledgeChunk extends TeaModel {
         } 
 
         /**
-         * <p>The knowledge base chunk ID.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>chunk_example001</p>
+         * ChunkId.
          */
         public Builder chunkId(String chunkId) {
             this.chunkId = chunkId;
@@ -104,10 +101,7 @@ public class BrandKnowledgeChunk extends TeaModel {
         }
 
         /**
-         * <p>The extracted or parsed content.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>Sample Technology provides enterprise software services</p>
+         * Content.
          */
         public Builder content(String content) {
             this.content = content;
@@ -115,10 +109,7 @@ public class BrandKnowledgeChunk extends TeaModel {
         }
 
         /**
-         * <p>The hierarchical title of the chunk in the original document.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>Products and services</p>
+         * HierarchicalTitle.
          */
         public Builder hierarchicalTitle(String hierarchicalTitle) {
             this.hierarchicalTitle = hierarchicalTitle;
@@ -126,10 +117,7 @@ public class BrandKnowledgeChunk extends TeaModel {
         }
 
         /**
-         * <p>The page number of the chunk in the source document.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>2</p>
+         * PageNumber.
          */
         public Builder pageNumber(Integer pageNumber) {
             this.pageNumber = pageNumber;

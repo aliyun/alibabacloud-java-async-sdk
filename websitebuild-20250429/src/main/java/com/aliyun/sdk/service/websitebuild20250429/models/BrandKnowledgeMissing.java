@@ -67,10 +67,7 @@ public class BrandKnowledgeMissing extends TeaModel {
         } 
 
         /**
-         * <p>The content not covered in the materials.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>Missing the main feature differences between the Standard Edition and the Professional Edition</p>
+         * Missing.
          */
         public Builder missing(String missing) {
             this.missing = missing;
@@ -78,10 +75,7 @@ public class BrandKnowledgeMissing extends TeaModel {
         }
 
         /**
-         * <p>The suggested supplementary materials.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>Supplement the existing service version comparison table</p>
+         * SuggestMaterial.
          */
         public Builder suggestMaterial(String suggestMaterial) {
             this.suggestMaterial = suggestMaterial;

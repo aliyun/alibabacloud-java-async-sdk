@@ -26,10 +26,20 @@ public class RetryChannelPublishRequest extends Request {
     @com.aliyun.core.annotation.Validation(required = true)
     private String draftId;
 
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ExpectedWebsiteDraftVersion")
+    private Long expectedWebsiteDraftVersion;
+
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("WebsiteId")
+    private String websiteId;
+
     private RetryChannelPublishRequest(Builder builder) {
         super(builder);
         this.regionId = builder.regionId;
         this.draftId = builder.draftId;
+        this.expectedWebsiteDraftVersion = builder.expectedWebsiteDraftVersion;
+        this.websiteId = builder.websiteId;
     }
 
     public static Builder builder() {
@@ -59,9 +69,25 @@ public class RetryChannelPublishRequest extends Request {
         return this.draftId;
     }
 
+    /**
+     * @return expectedWebsiteDraftVersion
+     */
+    public Long getExpectedWebsiteDraftVersion() {
+        return this.expectedWebsiteDraftVersion;
+    }
+
+    /**
+     * @return websiteId
+     */
+    public String getWebsiteId() {
+        return this.websiteId;
+    }
+
     public static final class Builder extends Request.Builder<RetryChannelPublishRequest, Builder> {
         private String regionId; 
         private String draftId; 
+        private Long expectedWebsiteDraftVersion; 
+        private String websiteId; 
 
         private Builder() {
             super();
@@ -71,6 +97,8 @@ public class RetryChannelPublishRequest extends Request {
             super(request);
             this.regionId = request.regionId;
             this.draftId = request.draftId;
+            this.expectedWebsiteDraftVersion = request.expectedWebsiteDraftVersion;
+            this.websiteId = request.websiteId;
         } 
 
         /**
@@ -92,6 +120,30 @@ public class RetryChannelPublishRequest extends Request {
         public Builder draftId(String draftId) {
             this.putQueryParameter("DraftId", draftId);
             this.draftId = draftId;
+            return this;
+        }
+
+        /**
+         * <p>The expected version of the website draft. Set this parameter to 0 for the first request, and use the most recently retrieved value for subsequent requests.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
+         */
+        public Builder expectedWebsiteDraftVersion(Long expectedWebsiteDraftVersion) {
+            this.putQueryParameter("ExpectedWebsiteDraftVersion", expectedWebsiteDraftVersion);
+            this.expectedWebsiteDraftVersion = expectedWebsiteDraftVersion;
+            return this;
+        }
+
+        /**
+         * <p>The ID of the target website corresponding to this website draft.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>WS20261126000000000001</p>
+         */
+        public Builder websiteId(String websiteId) {
+            this.putQueryParameter("WebsiteId", websiteId);
+            this.websiteId = websiteId;
             return this;
         }
 

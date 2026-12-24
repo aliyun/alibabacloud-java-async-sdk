@@ -450,6 +450,9 @@ public class CreateDistributionResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("DraftId")
         private String draftId;
 
+        @com.aliyun.core.annotation.NameInMap("DraftVersion")
+        private Long draftVersion;
+
         @com.aliyun.core.annotation.NameInMap("ExternalId")
         private String externalId;
 
@@ -479,6 +482,7 @@ public class CreateDistributionResponseBody extends TeaModel {
             this.channelType = builder.channelType;
             this.coverImages = builder.coverImages;
             this.draftId = builder.draftId;
+            this.draftVersion = builder.draftVersion;
             this.externalId = builder.externalId;
             this.externalUrl = builder.externalUrl;
             this.failReason = builder.failReason;
@@ -566,6 +570,13 @@ public class CreateDistributionResponseBody extends TeaModel {
         }
 
         /**
+         * @return draftVersion
+         */
+        public Long getDraftVersion() {
+            return this.draftVersion;
+        }
+
+        /**
          * @return externalId
          */
         public String getExternalId() {
@@ -618,6 +629,7 @@ public class CreateDistributionResponseBody extends TeaModel {
             private String channelType; 
             private java.util.List<CoverImages> coverImages; 
             private String draftId; 
+            private Long draftVersion; 
             private String externalId; 
             private String externalUrl; 
             private String failReason; 
@@ -639,6 +651,7 @@ public class CreateDistributionResponseBody extends TeaModel {
                 this.channelType = model.channelType;
                 this.coverImages = model.coverImages;
                 this.draftId = model.draftId;
+                this.draftVersion = model.draftVersion;
                 this.externalId = model.externalId;
                 this.externalUrl = model.externalUrl;
                 this.failReason = model.failReason;
@@ -751,6 +764,17 @@ public class CreateDistributionResponseBody extends TeaModel {
              */
             public Builder draftId(String draftId) {
                 this.draftId = draftId;
+                return this;
+            }
+
+            /**
+             * <p>The current website draft version. This value is empty or 0 for old batches.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1</p>
+             */
+            public Builder draftVersion(Long draftVersion) {
+                this.draftVersion = draftVersion;
                 return this;
             }
 

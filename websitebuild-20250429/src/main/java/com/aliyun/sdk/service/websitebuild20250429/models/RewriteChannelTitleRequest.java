@@ -27,14 +27,24 @@ public class RewriteChannelTitleRequest extends Request {
     private String draftId;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ExpectedWebsiteDraftVersion")
+    private Long expectedWebsiteDraftVersion;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("UserRequirement")
     private String userRequirement;
+
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("WebsiteId")
+    private String websiteId;
 
     private RewriteChannelTitleRequest(Builder builder) {
         super(builder);
         this.regionId = builder.regionId;
         this.draftId = builder.draftId;
+        this.expectedWebsiteDraftVersion = builder.expectedWebsiteDraftVersion;
         this.userRequirement = builder.userRequirement;
+        this.websiteId = builder.websiteId;
     }
 
     public static Builder builder() {
@@ -65,16 +75,32 @@ public class RewriteChannelTitleRequest extends Request {
     }
 
     /**
+     * @return expectedWebsiteDraftVersion
+     */
+    public Long getExpectedWebsiteDraftVersion() {
+        return this.expectedWebsiteDraftVersion;
+    }
+
+    /**
      * @return userRequirement
      */
     public String getUserRequirement() {
         return this.userRequirement;
     }
 
+    /**
+     * @return websiteId
+     */
+    public String getWebsiteId() {
+        return this.websiteId;
+    }
+
     public static final class Builder extends Request.Builder<RewriteChannelTitleRequest, Builder> {
         private String regionId; 
         private String draftId; 
+        private Long expectedWebsiteDraftVersion; 
         private String userRequirement; 
+        private String websiteId; 
 
         private Builder() {
             super();
@@ -84,7 +110,9 @@ public class RewriteChannelTitleRequest extends Request {
             super(request);
             this.regionId = request.regionId;
             this.draftId = request.draftId;
+            this.expectedWebsiteDraftVersion = request.expectedWebsiteDraftVersion;
             this.userRequirement = request.userRequirement;
+            this.websiteId = request.websiteId;
         } 
 
         /**
@@ -110,6 +138,18 @@ public class RewriteChannelTitleRequest extends Request {
         }
 
         /**
+         * <p>The expected version of the website draft. Set this parameter to 0 for the first request and use the most recently retrieved value for subsequent requests.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
+         */
+        public Builder expectedWebsiteDraftVersion(Long expectedWebsiteDraftVersion) {
+            this.putQueryParameter("ExpectedWebsiteDraftVersion", expectedWebsiteDraftVersion);
+            this.expectedWebsiteDraftVersion = expectedWebsiteDraftVersion;
+            return this;
+        }
+
+        /**
          * <p>The custom requirement specified by the user. This parameter is optional and accepts free text.</p>
          * 
          * <strong>example:</strong>
@@ -118,6 +158,18 @@ public class RewriteChannelTitleRequest extends Request {
         public Builder userRequirement(String userRequirement) {
             this.putQueryParameter("UserRequirement", userRequirement);
             this.userRequirement = userRequirement;
+            return this;
+        }
+
+        /**
+         * <p>The ID of the target website corresponding to the current website draft.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>WS20261126000000000001</p>
+         */
+        public Builder websiteId(String websiteId) {
+            this.putQueryParameter("WebsiteId", websiteId);
+            this.websiteId = websiteId;
             return this;
         }
 

@@ -340,7 +340,7 @@ public class BrandKnowledgeDocument extends TeaModel {
         } 
 
         /**
-         * <p>Specifies whether the content is sufficient to be included as a candidate for plan summaries.</p>
+         * ContentSufficient.
          */
         public Builder contentSufficient(Boolean contentSufficient) {
             this.contentSufficient = contentSufficient;
@@ -348,10 +348,7 @@ public class BrandKnowledgeDocument extends TeaModel {
         }
 
         /**
-         * <p>The MIME type of the file.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>application/pdf</p>
+         * ContentType.
          */
         public Builder contentType(String contentType) {
             this.contentType = contentType;
@@ -359,10 +356,7 @@ public class BrandKnowledgeDocument extends TeaModel {
         }
 
         /**
-         * <p>The creation time in UNIX milliseconds.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>1735660800000</p>
+         * CreatedAt.
          */
         public Builder createdAt(Long createdAt) {
             this.createdAt = createdAt;
@@ -370,7 +364,7 @@ public class BrandKnowledgeDocument extends TeaModel {
         }
 
         /**
-         * <p>Specifies whether deletion is currently allowed.</p>
+         * Deletable.
          */
         public Builder deletable(Boolean deletable) {
             this.deletable = deletable;
@@ -378,10 +372,7 @@ public class BrandKnowledgeDocument extends TeaModel {
         }
 
         /**
-         * <p>The display title.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>Wanxiaozhi Product Introduction</p>
+         * DisplayTitle.
          */
         public Builder displayTitle(String displayTitle) {
             this.displayTitle = displayTitle;
@@ -389,10 +380,7 @@ public class BrandKnowledgeDocument extends TeaModel {
         }
 
         /**
-         * <p>The document category.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>PRODUCT</p>
+         * DocCategory.
          */
         public Builder docCategory(String docCategory) {
             this.docCategory = docCategory;
@@ -400,10 +388,7 @@ public class BrandKnowledgeDocument extends TeaModel {
         }
 
         /**
-         * <p>The brand knowledge document ID.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>bkd_3f7a1c2e9b7d4a5f8c0e1d2b3a4c5d6e</p>
+         * DocumentId.
          */
         public Builder documentId(String documentId) {
             this.documentId = documentId;
@@ -411,7 +396,7 @@ public class BrandKnowledgeDocument extends TeaModel {
         }
 
         /**
-         * <p>Specifies whether the brand material corresponding to the document is enabled for retrieval.</p>
+         * Enabled.
          */
         public Builder enabled(Boolean enabled) {
             this.enabled = enabled;
@@ -419,10 +404,7 @@ public class BrandKnowledgeDocument extends TeaModel {
         }
 
         /**
-         * <p>The stable error code for main processing failures.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>BRAND_KNOWLEDGE_PARSE_FAILED</p>
+         * ErrorCode.
          */
         public Builder errorCode(String errorCode) {
             this.errorCode = errorCode;
@@ -430,10 +412,7 @@ public class BrandKnowledgeDocument extends TeaModel {
         }
 
         /**
-         * <p>The desensitized error message for main processing failures.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>Document parsing failed. Please re-upload</p>
+         * ErrorMessage.
          */
         public Builder errorMessage(String errorMessage) {
             this.errorMessage = errorMessage;
@@ -441,10 +420,7 @@ public class BrandKnowledgeDocument extends TeaModel {
         }
 
         /**
-         * <p>The file size in bytes.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>1048576</p>
+         * FileSize.
          */
         public Builder fileSize(Long fileSize) {
             this.fileSize = fileSize;
@@ -452,7 +428,7 @@ public class BrandKnowledgeDocument extends TeaModel {
         }
 
         /**
-         * <p>The summary keywords.</p>
+         * KeyTopics.
          */
         public Builder keyTopics(java.util.List<String> keyTopics) {
             this.keyTopics = keyTopics;
@@ -460,10 +436,7 @@ public class BrandKnowledgeDocument extends TeaModel {
         }
 
         /**
-         * <p>The ID of the brand knowledge base to which the document belongs.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>bkb_example001</p>
+         * KnowledgeBaseId.
          */
         public Builder knowledgeBaseId(String knowledgeBaseId) {
             this.knowledgeBaseId = knowledgeBaseId;
@@ -471,10 +444,7 @@ public class BrandKnowledgeDocument extends TeaModel {
         }
 
         /**
-         * <p>The brand material ID.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>bkm_example001</p>
+         * MaterialId.
          */
         public Builder materialId(String materialId) {
             this.materialId = materialId;
@@ -482,10 +452,7 @@ public class BrandKnowledgeDocument extends TeaModel {
         }
 
         /**
-         * <p>The one-line summary, which is used only to construct retrieval queries and cannot be used as factual evidence.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>Introduces the product positioning and core capabilities of the Wanxiaozhi AI website building platform, which can be used as a reference for content topic selection</p>
+         * OneLineSummary.
          */
         public Builder oneLineSummary(String oneLineSummary) {
             this.oneLineSummary = oneLineSummary;
@@ -493,10 +460,7 @@ public class BrandKnowledgeDocument extends TeaModel {
         }
 
         /**
-         * <p>The original file name.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>Wanxiaozhi Product Introduction.pdf</p>
+         * OriginalName.
          */
         public Builder originalName(String originalName) {
             this.originalName = originalName;
@@ -504,10 +468,7 @@ public class BrandKnowledgeDocument extends TeaModel {
         }
 
         /**
-         * <p>The workspace ID, which is the GEO workspace for brand marketing, namely appWorkspaceId.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>d4e5f60718293a4b5c6d7e8f90a1b2c3</p>
+         * ProjectId.
          */
         public Builder projectId(String projectId) {
             this.projectId = projectId;
@@ -515,10 +476,7 @@ public class BrandKnowledgeDocument extends TeaModel {
         }
 
         /**
-         * <p>The time when the document is ready for citation, in UNIX milliseconds.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>1735660900000</p>
+         * ReadyAt.
          */
         public Builder readyAt(Long readyAt) {
             this.readyAt = readyAt;
@@ -526,10 +484,7 @@ public class BrandKnowledgeDocument extends TeaModel {
         }
 
         /**
-         * <p>The document processing status.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>READY</p>
+         * Status.
          */
         public Builder status(String status) {
             this.status = status;
@@ -537,10 +492,7 @@ public class BrandKnowledgeDocument extends TeaModel {
         }
 
         /**
-         * <p>The text displayed on the status page.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>Parsing completed and available for content plans</p>
+         * StatusMessage.
          */
         public Builder statusMessage(String statusMessage) {
             this.statusMessage = statusMessage;
@@ -548,10 +500,7 @@ public class BrandKnowledgeDocument extends TeaModel {
         }
 
         /**
-         * <p>The stable error code for summary failures.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>BRAND_KNOWLEDGE_SUMMARY_TIMEOUT</p>
+         * SummaryErrorCode.
          */
         public Builder summaryErrorCode(String summaryErrorCode) {
             this.summaryErrorCode = summaryErrorCode;
@@ -559,10 +508,7 @@ public class BrandKnowledgeDocument extends TeaModel {
         }
 
         /**
-         * <p>The summary status.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>SUCCEEDED</p>
+         * SummaryStatus.
          */
         public Builder summaryStatus(String summaryStatus) {
             this.summaryStatus = summaryStatus;
@@ -570,10 +516,7 @@ public class BrandKnowledgeDocument extends TeaModel {
         }
 
         /**
-         * <p>The last update time in UNIX milliseconds.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>1735660900000</p>
+         * UpdatedAt.
          */
         public Builder updatedAt(Long updatedAt) {
             this.updatedAt = updatedAt;

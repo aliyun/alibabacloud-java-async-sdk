@@ -18,11 +18,16 @@ import com.aliyun.sdk.gateway.pop.models.*;
  */
 public class CreateAIStaffConversationRequest extends Request {
     @com.aliyun.core.annotation.Body
+    @com.aliyun.core.annotation.NameInMap("KnowledgeBaseId")
+    private String knowledgeBaseId;
+
+    @com.aliyun.core.annotation.Body
     @com.aliyun.core.annotation.NameInMap("Text")
     private String text;
 
     private CreateAIStaffConversationRequest(Builder builder) {
         super(builder);
+        this.knowledgeBaseId = builder.knowledgeBaseId;
         this.text = builder.text;
     }
 
@@ -40,6 +45,13 @@ public class CreateAIStaffConversationRequest extends Request {
     }
 
     /**
+     * @return knowledgeBaseId
+     */
+    public String getKnowledgeBaseId() {
+        return this.knowledgeBaseId;
+    }
+
+    /**
      * @return text
      */
     public String getText() {
@@ -47,6 +59,7 @@ public class CreateAIStaffConversationRequest extends Request {
     }
 
     public static final class Builder extends Request.Builder<CreateAIStaffConversationRequest, Builder> {
+        private String knowledgeBaseId; 
         private String text; 
 
         private Builder() {
@@ -55,8 +68,21 @@ public class CreateAIStaffConversationRequest extends Request {
 
         private Builder(CreateAIStaffConversationRequest request) {
             super(request);
+            this.knowledgeBaseId = request.knowledgeBaseId;
             this.text = request.text;
         } 
+
+        /**
+         * <p>Optional. If you specify an independent brand knowledge base ID, an empty article session is created after ownership verification, and no site is created. If omitted, the original process applies.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>bkb_0123456789abcdef0123456789abcdef</p>
+         */
+        public Builder knowledgeBaseId(String knowledgeBaseId) {
+            this.putBodyParameter("KnowledgeBaseId", knowledgeBaseId);
+            this.knowledgeBaseId = knowledgeBaseId;
+            return this;
+        }
 
         /**
          * <p>The text of the user question. The first 100 characters are truncated and used as the session title.</p>

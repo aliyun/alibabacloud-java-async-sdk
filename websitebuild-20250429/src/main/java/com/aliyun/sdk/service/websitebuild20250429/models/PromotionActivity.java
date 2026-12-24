@@ -275,10 +275,7 @@ public class PromotionActivity extends TeaModel {
         } 
 
         /**
-         * <p>The campaign code.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>acwfradoj5u</p>
+         * ActivityCode.
          */
         public Builder activityCode(String activityCode) {
             this.activityCode = activityCode;
@@ -286,10 +283,7 @@ public class PromotionActivity extends TeaModel {
         }
 
         /**
-         * <p>The campaign name.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>IP CIDR block filtering statistics</p>
+         * ActivityName.
          */
         public Builder activityName(String activityName) {
             this.activityName = activityName;
@@ -297,10 +291,7 @@ public class PromotionActivity extends TeaModel {
         }
 
         /**
-         * <p>The campaign type.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>SCALE_IN</p>
+         * ActivityType.
          */
         public Builder activityType(String activityType) {
             this.activityType = activityType;
@@ -308,10 +299,7 @@ public class PromotionActivity extends TeaModel {
         }
 
         /**
-         * <p>The consumed quota.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>100</p>
+         * ConsumedQuota.
          */
         public Builder consumedQuota(Long consumedQuota) {
             this.consumedQuota = consumedQuota;
@@ -319,10 +307,7 @@ public class PromotionActivity extends TeaModel {
         }
 
         /**
-         * <p>The creation time.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>2025-10-11T21:13:38.164526965+08:00</p>
+         * CreateTime.
          */
         public Builder createTime(String createTime) {
             this.createTime = createTime;
@@ -330,10 +315,7 @@ public class PromotionActivity extends TeaModel {
         }
 
         /**
-         * <p>The creator.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>123414</p>
+         * CreatedBy.
          */
         public Builder createdBy(String createdBy) {
             this.createdBy = createdBy;
@@ -341,10 +323,7 @@ public class PromotionActivity extends TeaModel {
         }
 
         /**
-         * <p>The eligibility configuration in JSON format.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>{}</p>
+         * EligibilityConfig.
          */
         public Builder eligibilityConfig(String eligibilityConfig) {
             this.eligibilityConfig = eligibilityConfig;
@@ -352,10 +331,7 @@ public class PromotionActivity extends TeaModel {
         }
 
         /**
-         * <p>The end date.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>2026-04-22 10:18:51 +0800</p>
+         * EndDate.
          */
         public Builder endDate(String endDate) {
             this.endDate = endDate;
@@ -363,10 +339,7 @@ public class PromotionActivity extends TeaModel {
         }
 
         /**
-         * <p>The privilege configuration in JSON format.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>{}</p>
+         * OfferConfig.
          */
         public Builder offerConfig(String offerConfig) {
             this.offerConfig = offerConfig;
@@ -374,10 +347,7 @@ public class PromotionActivity extends TeaModel {
         }
 
         /**
-         * <p>The privilege configuration summary.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>{}</p>
+         * OfferConfigSummary.
          */
         public Builder offerConfigSummary(String offerConfigSummary) {
             this.offerConfigSummary = offerConfigSummary;
@@ -385,10 +355,7 @@ public class PromotionActivity extends TeaModel {
         }
 
         /**
-         * <p>The remaining quota.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>10</p>
+         * RemainingQuota.
          */
         public Builder remainingQuota(Long remainingQuota) {
             this.remainingQuota = remainingQuota;
@@ -396,10 +363,7 @@ public class PromotionActivity extends TeaModel {
         }
 
         /**
-         * <p>The start date.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>2026-05-12T16:00:00.000Z</p>
+         * StartDate.
          */
         public Builder startDate(String startDate) {
             this.startDate = startDate;
@@ -407,10 +371,7 @@ public class PromotionActivity extends TeaModel {
         }
 
         /**
-         * <p>The campaign status.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>FE_ABORTING</p>
+         * Status.
          */
         public Builder status(String status) {
             this.status = status;
@@ -418,10 +379,7 @@ public class PromotionActivity extends TeaModel {
         }
 
         /**
-         * <p>The total quota.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>10</p>
+         * TotalQuota.
          */
         public Builder totalQuota(Long totalQuota) {
             this.totalQuota = totalQuota;
@@ -429,10 +387,7 @@ public class PromotionActivity extends TeaModel {
         }
 
         /**
-         * <p>The touchpoint configuration in JSON format.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>{}</p>
+         * TouchpointConfig.
          */
         public Builder touchpointConfig(String touchpointConfig) {
             this.touchpointConfig = touchpointConfig;
@@ -440,10 +395,7 @@ public class PromotionActivity extends TeaModel {
         }
 
         /**
-         * <p>The update time.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>2025-10-11T21:13:38.164526965+08:00</p>
+         * UpdateTime.
          */
         public Builder updateTime(String updateTime) {
             this.updateTime = updateTime;
@@ -451,10 +403,7 @@ public class PromotionActivity extends TeaModel {
         }
 
         /**
-         * <p>The updater.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>123414</p>
+         * UpdatedBy.
          */
         public Builder updatedBy(String updatedBy) {
             this.updatedBy = updatedBy;
@@ -462,10 +411,7 @@ public class PromotionActivity extends TeaModel {
         }
 
         /**
-         * <p>The warning threshold.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>0</p>
+         * WarningThreshold.
          */
         public Builder warningThreshold(Integer warningThreshold) {
             this.warningThreshold = warningThreshold;

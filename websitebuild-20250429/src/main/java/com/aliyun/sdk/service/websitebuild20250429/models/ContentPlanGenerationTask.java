@@ -249,7 +249,7 @@ public class ContentPlanGenerationTask extends TeaModel {
         } 
 
         /**
-         * <p>The analysis conclusions, returned only after the analysis task succeeds.</p>
+         * Analysis.
          */
         public Builder analysis(Analysis analysis) {
             this.analysis = analysis;
@@ -257,10 +257,7 @@ public class ContentPlanGenerationTask extends TeaModel {
         }
 
         /**
-         * <p>The ID of the analysis task on which the scheduling task is based.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>cpt_1a2b3c4d5e6f708192a3b4c5d6e7f809</p>
+         * AnalysisTaskId.
          */
         public Builder analysisTaskId(String analysisTaskId) {
             this.analysisTaskId = analysisTaskId;
@@ -268,10 +265,7 @@ public class ContentPlanGenerationTask extends TeaModel {
         }
 
         /**
-         * <p>The current configuration version of the workspace when the analysis is initiated.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>12</p>
+         * ConfigRevision.
          */
         public Builder configRevision(Long configRevision) {
             this.configRevision = configRevision;
@@ -279,10 +273,7 @@ public class ContentPlanGenerationTask extends TeaModel {
         }
 
         /**
-         * <p>The ID of the GEO diagnostic task used by the analysis node.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>1f2e3d4c-5b6a-4798-8a9b-c0d1e2f3a4b5</p>
+         * DiagnosisTaskId.
          */
         public Builder diagnosisTaskId(String diagnosisTaskId) {
             this.diagnosisTaskId = diagnosisTaskId;
@@ -290,10 +281,7 @@ public class ContentPlanGenerationTask extends TeaModel {
         }
 
         /**
-         * <p>The error code for the failure.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>CONTENT_PLAN_AGENT_TIMEOUT</p>
+         * ErrorCode.
          */
         public Builder errorCode(String errorCode) {
             this.errorCode = errorCode;
@@ -301,10 +289,7 @@ public class ContentPlanGenerationTask extends TeaModel {
         }
 
         /**
-         * <p>The error message for the failure.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>Content plan generation timed out. Please try again later</p>
+         * ErrorMessage.
          */
         public Builder errorMessage(String errorMessage) {
             this.errorMessage = errorMessage;
@@ -312,10 +297,7 @@ public class ContentPlanGenerationTask extends TeaModel {
         }
 
         /**
-         * <p>The ID of the content plan generated after the scheduling task succeeds.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>plan_3f7a1c2e9b7d4a5f8c0e1d2b3a4c5d6e</p>
+         * PlanId.
          */
         public Builder planId(String planId) {
             this.planId = planId;
@@ -323,10 +305,7 @@ public class ContentPlanGenerationTask extends TeaModel {
         }
 
         /**
-         * <p>The task progress, ranging from 0 to 10000.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>10000</p>
+         * Progress.
          */
         public Builder progress(Integer progress) {
             this.progress = progress;
@@ -334,10 +313,7 @@ public class ContentPlanGenerationTask extends TeaModel {
         }
 
         /**
-         * <p>The ID of the workspace, which refers to the GEO workspace for brand marketing, namely the appWorkspaceId.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>d4e5f60718293a4b5c6d7e8f90a1b2c3</p>
+         * ProjectId.
          */
         public Builder projectId(String projectId) {
             this.projectId = projectId;
@@ -345,10 +321,7 @@ public class ContentPlanGenerationTask extends TeaModel {
         }
 
         /**
-         * <p>The workspace configuration version on which the diagnostic report is based. The analysis, scheduling, and article generation processes always read this version.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>12</p>
+         * ReportConfigRevision.
          */
         public Builder reportConfigRevision(Long reportConfigRevision) {
             this.reportConfigRevision = reportConfigRevision;
@@ -356,10 +329,7 @@ public class ContentPlanGenerationTask extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the diagnostic report is generated based on an outdated configuration. If the value is true, the frontend should prompt the user.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>false</p>
+         * StaleConfig.
          */
         public Builder staleConfig(Boolean staleConfig) {
             this.staleConfig = staleConfig;
@@ -367,10 +337,7 @@ public class ContentPlanGenerationTask extends TeaModel {
         }
 
         /**
-         * <p>The task status.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>SUCCEEDED</p>
+         * Status.
          */
         public Builder status(String status) {
             this.status = status;
@@ -378,10 +345,7 @@ public class ContentPlanGenerationTask extends TeaModel {
         }
 
         /**
-         * <p>The submission time, in milliseconds.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>1735660800000</p>
+         * SubmittedAt.
          */
         public Builder submittedAt(Long submittedAt) {
             this.submittedAt = submittedAt;
@@ -389,10 +353,7 @@ public class ContentPlanGenerationTask extends TeaModel {
         }
 
         /**
-         * <p>The ID of the generation task.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>cpt_9b7d4a5f8c0e1d2b3a4c5d6e3f7a1c2e</p>
+         * TaskId.
          */
         public Builder taskId(String taskId) {
             this.taskId = taskId;
@@ -400,10 +361,7 @@ public class ContentPlanGenerationTask extends TeaModel {
         }
 
         /**
-         * <p>The task type. Valid values: ANALYSIS and SCHEDULE.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>SCHEDULE</p>
+         * TaskType.
          */
         public Builder taskType(String taskType) {
             this.taskType = taskType;
@@ -411,10 +369,7 @@ public class ContentPlanGenerationTask extends TeaModel {
         }
 
         /**
-         * <p>The last update time, in milliseconds.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>1735660900000</p>
+         * UpdatedAt.
          */
         public Builder updatedAt(Long updatedAt) {
             this.updatedAt = updatedAt;
@@ -493,10 +448,7 @@ public class ContentPlanGenerationTask extends TeaModel {
             } 
 
             /**
-             * <p>The module content.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>The current brand mention rate in the AI website builder category is lower than the industry average, and user perception is mostly focused on pricing</p>
+             * Content.
              */
             public Builder content(String content) {
                 this.content = content;
@@ -504,7 +456,7 @@ public class ContentPlanGenerationTask extends TeaModel {
             }
 
             /**
-             * <p>The key questions.</p>
+             * KeyQuestions.
              */
             public Builder keyQuestions(java.util.List<String> keyQuestions) {
                 this.keyQuestions = keyQuestions;
@@ -512,10 +464,7 @@ public class ContentPlanGenerationTask extends TeaModel {
             }
 
             /**
-             * <p>The module title.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>Current status of brand awareness</p>
+             * Title.
              */
             public Builder title(String title) {
                 this.title = title;
@@ -595,7 +544,7 @@ public class ContentPlanGenerationTask extends TeaModel {
             } 
 
             /**
-             * <p>The analysis modules.</p>
+             * Modules.
              */
             public Builder modules(java.util.List<Modules> modules) {
                 this.modules = modules;
@@ -603,7 +552,7 @@ public class ContentPlanGenerationTask extends TeaModel {
             }
 
             /**
-             * <p>The reference article writing guidelines, which include only structure and perspective, excluding third-party facts.</p>
+             * ReferenceWritingNotes.
              */
             public Builder referenceWritingNotes(java.util.List<String> referenceWritingNotes) {
                 this.referenceWritingNotes = referenceWritingNotes;
@@ -611,10 +560,7 @@ public class ContentPlanGenerationTask extends TeaModel {
             }
 
             /**
-             * <p>The analysis summary.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>Insufficient brand awareness is the current main shortcoming. It is recommended to prioritize adding content related to product capabilities</p>
+             * Summary.
              */
             public Builder summary(String summary) {
                 this.summary = summary;

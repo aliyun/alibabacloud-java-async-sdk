@@ -210,10 +210,7 @@ public class BrandKnowledgeMaterial extends TeaModel {
         } 
 
         /**
-         * <p>The document ID of the current available version.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>bkd_example001</p>
+         * CurrentDocumentId.
          */
         public Builder currentDocumentId(String currentDocumentId) {
             this.currentDocumentId = currentDocumentId;
@@ -221,7 +218,7 @@ public class BrandKnowledgeMaterial extends TeaModel {
         }
 
         /**
-         * <p>Specifies whether the material is enabled for retrieval.</p>
+         * Enabled.
          */
         public Builder enabled(Boolean enabled) {
             this.enabled = enabled;
@@ -229,10 +226,7 @@ public class BrandKnowledgeMaterial extends TeaModel {
         }
 
         /**
-         * <p>The error message displayed when a single page fails to be imported.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>Material quota exceeded</p>
+         * ImportErrorMessage.
          */
         public Builder importErrorMessage(String importErrorMessage) {
             this.importErrorMessage = importErrorMessage;
@@ -240,10 +234,7 @@ public class BrandKnowledgeMaterial extends TeaModel {
         }
 
         /**
-         * <p>The import status of the web material.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>SUCCEEDED</p>
+         * ImportStatus.
          */
         public Builder importStatus(String importStatus) {
             this.importStatus = importStatus;
@@ -251,10 +242,7 @@ public class BrandKnowledgeMaterial extends TeaModel {
         }
 
         /**
-         * <p>The ID of the brand knowledge base.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>bkb_example001</p>
+         * KnowledgeBaseId.
          */
         public Builder knowledgeBaseId(String knowledgeBaseId) {
             this.knowledgeBaseId = knowledgeBaseId;
@@ -262,10 +250,7 @@ public class BrandKnowledgeMaterial extends TeaModel {
         }
 
         /**
-         * <p>The ID of the brand material.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>bkm_example001</p>
+         * MaterialId.
          */
         public Builder materialId(String materialId) {
             this.materialId = materialId;
@@ -273,10 +258,7 @@ public class BrandKnowledgeMaterial extends TeaModel {
         }
 
         /**
-         * <p>The name of the material.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>Official website product introduction</p>
+         * Name.
          */
         public Builder name(String name) {
             this.name = name;
@@ -284,10 +266,7 @@ public class BrandKnowledgeMaterial extends TeaModel {
         }
 
         /**
-         * <p>The document ID of the new version being processed.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>bkd_example002</p>
+         * PendingDocumentId.
          */
         public Builder pendingDocumentId(String pendingDocumentId) {
             this.pendingDocumentId = pendingDocumentId;
@@ -295,10 +274,7 @@ public class BrandKnowledgeMaterial extends TeaModel {
         }
 
         /**
-         * <p>The source type of the material.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>WEB</p>
+         * SourceType.
          */
         public Builder sourceType(String sourceType) {
             this.sourceType = sourceType;
@@ -306,10 +282,7 @@ public class BrandKnowledgeMaterial extends TeaModel {
         }
 
         /**
-         * <p>The source web address of the material.</p>
-         * 
-         * <strong>example:</strong>
-         * <p><a href="https://example.com/about">https://example.com/about</a></p>
+         * SourceUrl.
          */
         public Builder sourceUrl(String sourceUrl) {
             this.sourceUrl = sourceUrl;
@@ -317,10 +290,7 @@ public class BrandKnowledgeMaterial extends TeaModel {
         }
 
         /**
-         * <p>The business status of the material.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>ACTIVE</p>
+         * Status.
          */
         public Builder status(String status) {
             this.status = status;
@@ -328,10 +298,7 @@ public class BrandKnowledgeMaterial extends TeaModel {
         }
 
         /**
-         * <p>The version number of the record, which is used to detect concurrent modifications.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>2</p>
+         * Version.
          */
         public Builder version(Long version) {
             this.version = version;
@@ -339,10 +306,7 @@ public class BrandKnowledgeMaterial extends TeaModel {
         }
 
         /**
-         * <p>The ID of the Wanxiaozhi site.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>WS20261126000000000001</p>
+         * WebsiteId.
          */
         public Builder websiteId(String websiteId) {
             this.websiteId = websiteId;

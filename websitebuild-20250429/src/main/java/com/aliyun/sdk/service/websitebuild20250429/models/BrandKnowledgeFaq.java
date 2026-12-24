@@ -67,10 +67,7 @@ public class BrandKnowledgeFaq extends TeaModel {
         } 
 
         /**
-         * <p>The answer to the FAQ.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>Implementation services can be provided within the agreed scope</p>
+         * Answer.
          */
         public Builder answer(String answer) {
             this.answer = answer;
@@ -78,10 +75,7 @@ public class BrandKnowledgeFaq extends TeaModel {
         }
 
         /**
-         * <p>The FAQ text.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>Are implementation services provided?</p>
+         * Question.
          */
         public Builder question(String question) {
             this.question = question;

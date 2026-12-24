@@ -119,10 +119,7 @@ public class BrandKnowledgeUpload extends TeaModel {
         } 
 
         /**
-         * <p>The knowledge base document ID.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>bkd_example001</p>
+         * DocumentId.
          */
         public Builder documentId(String documentId) {
             this.documentId = documentId;
@@ -130,10 +127,7 @@ public class BrandKnowledgeUpload extends TeaModel {
         }
 
         /**
-         * <p>The expiration time of the temporary URL, in UNIX milliseconds.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>1795659000000</p>
+         * ExpiresAt.
          */
         public Builder expiresAt(Long expiresAt) {
             this.expiresAt = expiresAt;
@@ -141,10 +135,7 @@ public class BrandKnowledgeUpload extends TeaModel {
         }
 
         /**
-         * <p>The fields to be submitted as-is during form upload.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>{&quot;key&quot;:&quot;example/document.pdf&quot;}</p>
+         * FormFields.
          */
         public Builder formFields(java.util.Map<String, String> formFields) {
             this.formFields = formFields;
@@ -152,10 +143,7 @@ public class BrandKnowledgeUpload extends TeaModel {
         }
 
         /**
-         * <p>The HTTP request headers included in the upload request.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>{&quot;Content-Type&quot;:&quot;application/pdf&quot;}</p>
+         * Headers.
          */
         public Builder headers(java.util.Map<String, String> headers) {
             this.headers = headers;
@@ -163,10 +151,7 @@ public class BrandKnowledgeUpload extends TeaModel {
         }
 
         /**
-         * <p>The HTTP method used for uploading original documents.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>POST</p>
+         * Method.
          */
         public Builder method(String method) {
             this.method = method;
@@ -174,10 +159,7 @@ public class BrandKnowledgeUpload extends TeaModel {
         }
 
         /**
-         * <p>The temporary destination URL for uploading original documents.</p>
-         * 
-         * <strong>example:</strong>
-         * <p><a href="https://example.com/upload">https://example.com/upload</a></p>
+         * UploadUrl.
          */
         public Builder uploadUrl(String uploadUrl) {
             this.uploadUrl = uploadUrl;

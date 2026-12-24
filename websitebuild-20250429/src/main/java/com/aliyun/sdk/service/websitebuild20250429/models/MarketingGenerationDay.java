@@ -93,10 +93,7 @@ public class MarketingGenerationDay extends TeaModel {
         } 
 
         /**
-         * <p>The number of article generation tasks on the day.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>5</p>
+         * ArticleTasks.
          */
         public Builder articleTasks(Long articleTasks) {
             this.articleTasks = articleTasks;
@@ -104,10 +101,7 @@ public class MarketingGenerationDay extends TeaModel {
         }
 
         /**
-         * <p>The statistical date. Format: yyyy-MM-dd.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>2026-11-26</p>
+         * Date.
          */
         public Builder date(String date) {
             this.date = date;
@@ -115,10 +109,7 @@ public class MarketingGenerationDay extends TeaModel {
         }
 
         /**
-         * <p>The number of image generation tasks on the day.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>2</p>
+         * ImageTasks.
          */
         public Builder imageTasks(Long imageTasks) {
             this.imageTasks = imageTasks;
@@ -126,10 +117,7 @@ public class MarketingGenerationDay extends TeaModel {
         }
 
         /**
-         * <p>The number of video generation tasks on the day.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>1</p>
+         * VideoTasks.
          */
         public Builder videoTasks(Long videoTasks) {
             this.videoTasks = videoTasks;

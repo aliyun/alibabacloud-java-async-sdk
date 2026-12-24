@@ -275,10 +275,7 @@ public class BrandKnowledgeProfileAnalysis extends TeaModel {
         } 
 
         /**
-         * <p>The differentiating advantages of the brand.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>Provides implementation support based on business processes</p>
+         * Advantages.
          */
         public Builder advantages(String advantages) {
             this.advantages = advantages;
@@ -286,10 +283,7 @@ public class BrandKnowledgeProfileAnalysis extends TeaModel {
         }
 
         /**
-         * <p>The knowledge base version at the start of the analysis.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>1</p>
+         * BaseVersion.
          */
         public Builder baseVersion(Long baseVersion) {
             this.baseVersion = baseVersion;
@@ -297,10 +291,7 @@ public class BrandKnowledgeProfileAnalysis extends TeaModel {
         }
 
         /**
-         * <p>The profile of the brand or collected object.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>Provides software services to enterprises</p>
+         * Description.
          */
         public Builder description(String description) {
             this.description = description;
@@ -308,7 +299,7 @@ public class BrandKnowledgeProfileAnalysis extends TeaModel {
         }
 
         /**
-         * <p>The list of source evidence used to support the analysis results.</p>
+         * Evidence.
          */
         public Builder evidence(java.util.List<BrandKnowledgeProfileEvidence> evidence) {
             this.evidence = evidence;
@@ -316,7 +307,7 @@ public class BrandKnowledgeProfileAnalysis extends TeaModel {
         }
 
         /**
-         * <p>The materials not read during this analysis and the corresponding reasons.</p>
+         * ExcludedMaterials.
          */
         public Builder excludedMaterials(java.util.List<String> excludedMaterials) {
             this.excludedMaterials = excludedMaterials;
@@ -324,7 +315,7 @@ public class BrandKnowledgeProfileAnalysis extends TeaModel {
         }
 
         /**
-         * <p>The list of brand FAQs with answers.</p>
+         * Faqs.
          */
         public Builder faqs(java.util.List<BrandKnowledgeProfileFaq> faqs) {
             this.faqs = faqs;
@@ -332,7 +323,7 @@ public class BrandKnowledgeProfileAnalysis extends TeaModel {
         }
 
         /**
-         * <p>The independent brand impression, saved after a successful analysis.</p>
+         * Impression.
          */
         public Builder impression(BrandKnowledgeProfile impression) {
             this.impression = impression;
@@ -340,7 +331,7 @@ public class BrandKnowledgeProfileAnalysis extends TeaModel {
         }
 
         /**
-         * <p>The list of core brand keywords.</p>
+         * Keywords.
          */
         public Builder keywords(java.util.List<String> keywords) {
             this.keywords = keywords;
@@ -348,10 +339,7 @@ public class BrandKnowledgeProfileAnalysis extends TeaModel {
         }
 
         /**
-         * <p>The brand name.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>Sample Technology</p>
+         * Name.
          */
         public Builder name(String name) {
             this.name = name;
@@ -359,10 +347,7 @@ public class BrandKnowledgeProfileAnalysis extends TeaModel {
         }
 
         /**
-         * <p>The one-sentence positioning statement of the brand.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>Software service provider for small and medium-sized enterprises</p>
+         * Positioning.
          */
         public Builder positioning(String positioning) {
             this.positioning = positioning;
@@ -370,10 +355,7 @@ public class BrandKnowledgeProfileAnalysis extends TeaModel {
         }
 
         /**
-         * <p>The main products and services of the brand.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>Enterprise collaboration software and implementation services</p>
+         * Products.
          */
         public Builder products(String products) {
             this.products = products;
@@ -381,7 +363,7 @@ public class BrandKnowledgeProfileAnalysis extends TeaModel {
         }
 
         /**
-         * <p>The list of suggested questions for GEO monitoring.</p>
+         * Questions.
          */
         public Builder questions(java.util.List<BrandKnowledgeQuestion> questions) {
             this.questions = questions;
@@ -389,7 +371,7 @@ public class BrandKnowledgeProfileAnalysis extends TeaModel {
         }
 
         /**
-         * <p>The list of web page IDs successfully read during the analysis.</p>
+         * ReadPageIds.
          */
         public Builder readPageIds(java.util.List<String> readPageIds) {
             this.readPageIds = readPageIds;
@@ -397,7 +379,7 @@ public class BrandKnowledgeProfileAnalysis extends TeaModel {
         }
 
         /**
-         * <p>The list of source document IDs used for the analysis.</p>
+         * SourceDocumentIds.
          */
         public Builder sourceDocumentIds(java.util.List<String> sourceDocumentIds) {
             this.sourceDocumentIds = sourceDocumentIds;
@@ -405,10 +387,7 @@ public class BrandKnowledgeProfileAnalysis extends TeaModel {
         }
 
         /**
-         * <p>The target audience of the brand.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>Operations teams of small and medium-sized enterprises</p>
+         * TargetAudience.
          */
         public Builder targetAudience(String targetAudience) {
             this.targetAudience = targetAudience;
@@ -416,10 +395,7 @@ public class BrandKnowledgeProfileAnalysis extends TeaModel {
         }
 
         /**
-         * <p>The brand analysis batch ID.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>bwb_example001</p>
+         * TaskId.
          */
         public Builder taskId(String taskId) {
             this.taskId = taskId;
@@ -427,7 +403,7 @@ public class BrandKnowledgeProfileAnalysis extends TeaModel {
         }
 
         /**
-         * <p>The list of web page IDs from which the main content was not read during the analysis.</p>
+         * UnreadPageIds.
          */
         public Builder unreadPageIds(java.util.List<String> unreadPageIds) {
             this.unreadPageIds = unreadPageIds;
@@ -435,10 +411,7 @@ public class BrandKnowledgeProfileAnalysis extends TeaModel {
         }
 
         /**
-         * <p>The writing tone used for content creation.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>Pragmatic and clear</p>
+         * WritingTone.
          */
         public Builder writingTone(String writingTone) {
             this.writingTone = writingTone;

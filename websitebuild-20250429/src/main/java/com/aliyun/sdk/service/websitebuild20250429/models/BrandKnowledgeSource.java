@@ -93,10 +93,7 @@ public class BrandKnowledgeSource extends TeaModel {
         } 
 
         /**
-         * <p>The extracted or parsed content.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>Example Technology provides enterprise software services</p>
+         * Content.
          */
         public Builder content(String content) {
             this.content = content;
@@ -104,10 +101,7 @@ public class BrandKnowledgeSource extends TeaModel {
         }
 
         /**
-         * <p>The content hash of the material body.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855</p>
+         * ContentHash.
          */
         public Builder contentHash(String contentHash) {
             this.contentHash = contentHash;
@@ -115,10 +109,7 @@ public class BrandKnowledgeSource extends TeaModel {
         }
 
         /**
-         * <p>The knowledge base document ID.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>bkd_example001</p>
+         * DocumentId.
          */
         public Builder documentId(String documentId) {
             this.documentId = documentId;
@@ -126,10 +117,7 @@ public class BrandKnowledgeSource extends TeaModel {
         }
 
         /**
-         * <p>The source web address of the material.</p>
-         * 
-         * <strong>example:</strong>
-         * <p><a href="https://example.com/about">https://example.com/about</a></p>
+         * SourceUrl.
          */
         public Builder sourceUrl(String sourceUrl) {
             this.sourceUrl = sourceUrl;

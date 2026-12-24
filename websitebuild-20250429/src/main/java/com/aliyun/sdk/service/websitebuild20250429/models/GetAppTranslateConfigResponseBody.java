@@ -206,7 +206,7 @@ public class GetAppTranslateConfigResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The app name.</p>
+         * <p>The application name.</p>
          * 
          * <strong>example:</strong>
          * <p>dewuApp</p>
@@ -228,9 +228,9 @@ public class GetAppTranslateConfigResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The dynamic error message, which is used to replace <code>%s</code> in the <strong>ErrMessage</strong> error message.</p>
+         * <p>The dynamic error message, which is used to replace <code>%s</code> in the <strong>ErrMessage</strong> response parameter.</p>
          * <blockquote>
-         * <p>If <strong>ErrMessage</strong> returns <strong>The Value of Input Parameter %s is not valid</strong> and <strong>DynamicMessage</strong> returns <strong>DtsJobId</strong>, it indicates that the request parameter <strong>DtsJobId</strong> is invalid.</p>
+         * <p>If <strong>ErrMessage</strong> returns <strong>The Value of Input Parameter %s is not valid</strong> and <strong>DynamicMessage</strong> returns <strong>DtsJobId</strong>, it indicates that the <strong>DtsJobId</strong> request parameter is invalid.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -242,7 +242,7 @@ public class GetAppTranslateConfigResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The returned error parameters.</p>
+         * <p>The error arguments returned.</p>
          */
         public Builder errorArgs(java.util.List<?> errorArgs) {
             this.errorArgs = errorArgs;
@@ -408,7 +408,7 @@ public class GetAppTranslateConfigResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Specifies whether actual fees are charged for newly enabled and unlocked languages in the current request.</p>
+             * <p>Specifies whether actual charges apply to newly enabled and unlocked languages in this request.</p>
              * 
              * <strong>example:</strong>
              * <p>false</p>
@@ -557,7 +557,7 @@ public class GetAppTranslateConfigResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The English name.</p>
+             * <p>The English name of the language.</p>
              * 
              * <strong>example:</strong>
              * <p>English</p>
@@ -579,7 +579,7 @@ public class GetAppTranslateConfigResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The native name.</p>
+             * <p>The native name of the language.</p>
              * 
              * <strong>example:</strong>
              * <p>English</p>
@@ -590,7 +590,7 @@ public class GetAppTranslateConfigResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The Chinese name.</p>
+             * <p>The Chinese name of the language.</p>
              * 
              * <strong>example:</strong>
              * <p>英语</p>

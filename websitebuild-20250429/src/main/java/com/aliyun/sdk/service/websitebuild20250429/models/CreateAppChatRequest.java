@@ -38,6 +38,10 @@ public class CreateAppChatRequest extends Request {
     private String messages;
 
     @com.aliyun.core.annotation.Body
+    @com.aliyun.core.annotation.NameInMap("MetaData")
+    private String metaData;
+
+    @com.aliyun.core.annotation.Body
     @com.aliyun.core.annotation.NameInMap("SiteId")
     private String siteId;
 
@@ -48,6 +52,7 @@ public class CreateAppChatRequest extends Request {
         this.chatId = builder.chatId;
         this.conversationId = builder.conversationId;
         this.messages = builder.messages;
+        this.metaData = builder.metaData;
         this.siteId = builder.siteId;
     }
 
@@ -100,6 +105,13 @@ public class CreateAppChatRequest extends Request {
     }
 
     /**
+     * @return metaData
+     */
+    public String getMetaData() {
+        return this.metaData;
+    }
+
+    /**
      * @return siteId
      */
     public String getSiteId() {
@@ -112,6 +124,7 @@ public class CreateAppChatRequest extends Request {
         private String chatId; 
         private String conversationId; 
         private String messages; 
+        private String metaData; 
         private String siteId; 
 
         private Builder() {
@@ -125,6 +138,7 @@ public class CreateAppChatRequest extends Request {
             this.chatId = request.chatId;
             this.conversationId = request.conversationId;
             this.messages = request.messages;
+            this.metaData = request.metaData;
             this.siteId = request.siteId;
         } 
 
@@ -182,6 +196,18 @@ public class CreateAppChatRequest extends Request {
         public Builder messages(String messages) {
             this.putBodyParameter("Messages", messages);
             this.messages = messages;
+            return this;
+        }
+
+        /**
+         * <p>The JSON object string for the article writing source. Only Wxz3Article supports knowledgeBaseId, projectId, and siteId, which must be consistent with the source in the user message.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;knowledgeBaseId&quot;:&quot;bkb_0123456789abcdef0123456789abcdef&quot;}</p>
+         */
+        public Builder metaData(String metaData) {
+            this.putBodyParameter("MetaData", metaData);
+            this.metaData = metaData;
             return this;
         }
 

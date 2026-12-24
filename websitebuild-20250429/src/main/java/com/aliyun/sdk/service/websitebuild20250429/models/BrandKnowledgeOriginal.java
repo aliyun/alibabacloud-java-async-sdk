@@ -67,10 +67,7 @@ public class BrandKnowledgeOriginal extends TeaModel {
         } 
 
         /**
-         * <p>The temporary download URL used to access the original document.</p>
-         * 
-         * <strong>example:</strong>
-         * <p><a href="https://example.com/download/example.pdf">https://example.com/download/example.pdf</a></p>
+         * DownloadUrl.
          */
         public Builder downloadUrl(String downloadUrl) {
             this.downloadUrl = downloadUrl;
@@ -78,10 +75,7 @@ public class BrandKnowledgeOriginal extends TeaModel {
         }
 
         /**
-         * <p>The expiration time of the temporary link, represented as a UNIX timestamp in milliseconds.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>1795659000000</p>
+         * ExpiresAt.
          */
         public Builder expiresAt(Long expiresAt) {
             this.expiresAt = expiresAt;

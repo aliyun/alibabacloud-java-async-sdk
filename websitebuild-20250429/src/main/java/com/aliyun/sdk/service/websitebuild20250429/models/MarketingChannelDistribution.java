@@ -67,10 +67,7 @@ public class MarketingChannelDistribution extends TeaModel {
         } 
 
         /**
-         * <p>The number of articles in the channel.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>5</p>
+         * ArticleCount.
          */
         public Builder articleCount(Long articleCount) {
             this.articleCount = articleCount;
@@ -78,10 +75,7 @@ public class MarketingChannelDistribution extends TeaModel {
         }
 
         /**
-         * <p>The content distribution channel.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>WEBSITE</p>
+         * Channel.
          */
         public Builder channel(String channel) {
             this.channel = channel;

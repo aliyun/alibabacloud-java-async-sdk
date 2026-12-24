@@ -93,10 +93,7 @@ public class BrandKnowledgeClaim extends TeaModel {
         } 
 
         /**
-         * <p>The claim in the material.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>Standard Edition service starts at 2,000 CNY per month</p>
+         * Claim.
          */
         public Builder claim(String claim) {
             this.claim = claim;
@@ -104,10 +101,7 @@ public class BrandKnowledgeClaim extends TeaModel {
         }
 
         /**
-         * <p>The source text excerpt.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>Standard Edition service starts at 2,000 CNY per month, including basic implementation support</p>
+         * Excerpt.
          */
         public Builder excerpt(String excerpt) {
             this.excerpt = excerpt;
@@ -115,10 +109,7 @@ public class BrandKnowledgeClaim extends TeaModel {
         }
 
         /**
-         * <p>The source material ID.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>bkd_example001</p>
+         * SourceId.
          */
         public Builder sourceId(String sourceId) {
             this.sourceId = sourceId;
@@ -126,10 +117,7 @@ public class BrandKnowledgeClaim extends TeaModel {
         }
 
         /**
-         * <p>The source material name.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>Standard Edition service manual</p>
+         * SourceTitle.
          */
         public Builder sourceTitle(String sourceTitle) {
             this.sourceTitle = sourceTitle;

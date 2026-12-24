@@ -93,10 +93,7 @@ public class BrandKnowledgeQuestion extends TeaModel {
         } 
 
         /**
-         * <p>The full question used for monitoring.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>How to select enterprise software?</p>
+         * Prompt.
          */
         public Builder prompt(String prompt) {
             this.prompt = prompt;
@@ -104,10 +101,7 @@ public class BrandKnowledgeQuestion extends TeaModel {
         }
 
         /**
-         * <p>The purpose of the monitoring issue.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>NORMAL</p>
+         * Purpose.
          */
         public Builder purpose(String purpose) {
             this.purpose = purpose;
@@ -115,10 +109,7 @@ public class BrandKnowledgeQuestion extends TeaModel {
         }
 
         /**
-         * <p>The optional GEO question type. This field is empty if it is not recorded in history.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>product_comparison</p>
+         * QuestionType.
          */
         public Builder questionType(String questionType) {
             this.questionType = questionType;
@@ -126,10 +117,7 @@ public class BrandKnowledgeQuestion extends TeaModel {
         }
 
         /**
-         * <p>The topic of the monitoring issue.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>Product selection</p>
+         * Topic.
          */
         public Builder topic(String topic) {
             this.topic = topic;

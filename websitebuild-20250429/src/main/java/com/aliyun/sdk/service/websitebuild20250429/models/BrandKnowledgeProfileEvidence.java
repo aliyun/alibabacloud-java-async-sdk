@@ -93,10 +93,7 @@ public class BrandKnowledgeProfileEvidence extends TeaModel {
         } 
 
         /**
-         * <p>The excerpt from the original text used to support brand analysis.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>Provides enterprise collaboration software and implementation services</p>
+         * Excerpt.
          */
         public Builder excerpt(String excerpt) {
             this.excerpt = excerpt;
@@ -104,10 +101,7 @@ public class BrandKnowledgeProfileEvidence extends TeaModel {
         }
 
         /**
-         * <p>The brand profile field corresponding to the evidence.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>positioning</p>
+         * Field.
          */
         public Builder field(String field) {
             this.field = field;
@@ -115,10 +109,7 @@ public class BrandKnowledgeProfileEvidence extends TeaModel {
         }
 
         /**
-         * <p>The ID of the web page in the collection batch.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>bwp_example001</p>
+         * PageId.
          */
         public Builder pageId(String pageId) {
             this.pageId = pageId;
@@ -126,10 +117,7 @@ public class BrandKnowledgeProfileEvidence extends TeaModel {
         }
 
         /**
-         * <p>The original web address.</p>
-         * 
-         * <strong>example:</strong>
-         * <p><a href="https://example.com/about">https://example.com/about</a></p>
+         * Url.
          */
         public Builder url(String url) {
             this.url = url;

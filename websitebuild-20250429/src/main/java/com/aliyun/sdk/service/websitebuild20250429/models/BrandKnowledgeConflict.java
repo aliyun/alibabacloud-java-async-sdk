@@ -80,7 +80,7 @@ public class BrandKnowledgeConflict extends TeaModel {
         } 
 
         /**
-         * <p>The statement in the first material.</p>
+         * A.
          */
         public Builder a(BrandKnowledgeClaim a) {
             this.a = a;
@@ -88,7 +88,7 @@ public class BrandKnowledgeConflict extends TeaModel {
         }
 
         /**
-         * <p>The statement in the second material.</p>
+         * B.
          */
         public Builder b(BrandKnowledgeClaim b) {
             this.b = b;
@@ -96,10 +96,7 @@ public class BrandKnowledgeConflict extends TeaModel {
         }
 
         /**
-         * <p>The conflicting item.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>Starting monthly price for the Standard Edition service</p>
+         * Topic.
          */
         public Builder topic(String topic) {
             this.topic = topic;

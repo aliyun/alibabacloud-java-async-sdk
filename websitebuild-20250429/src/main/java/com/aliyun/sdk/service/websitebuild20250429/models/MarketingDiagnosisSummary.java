@@ -119,10 +119,7 @@ public class MarketingDiagnosisSummary extends TeaModel {
         } 
 
         /**
-         * <p>The brand mention rate, as a percentage from 0 to 100, where 25 indicates 25%. This field is empty when the value is missing.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>0.42</p>
+         * BrandMentionRate.
          */
         public Builder brandMentionRate(Double brandMentionRate) {
             this.brandMentionRate = brandMentionRate;
@@ -130,10 +127,7 @@ public class MarketingDiagnosisSummary extends TeaModel {
         }
 
         /**
-         * <p>The brand name used for analysis or diagnosis.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>Example Technology</p>
+         * BrandName.
          */
         public Builder brandName(String brandName) {
             this.brandName = brandName;
@@ -141,10 +135,7 @@ public class MarketingDiagnosisSummary extends TeaModel {
         }
 
         /**
-         * <p>The diagnosis completion time, as a UNIX timestamp in milliseconds.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>1795658460000</p>
+         * CompletedAt.
          */
         public Builder completedAt(Long completedAt) {
             this.completedAt = completedAt;
@@ -152,10 +143,7 @@ public class MarketingDiagnosisSummary extends TeaModel {
         }
 
         /**
-         * <p>The ID of the diagnosis record.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>diagnosis_example001</p>
+         * DiagnosisId.
          */
         public Builder diagnosisId(String diagnosisId) {
             this.diagnosisId = diagnosisId;
@@ -163,10 +151,7 @@ public class MarketingDiagnosisSummary extends TeaModel {
         }
 
         /**
-         * <p>The web address of the diagnosis target.</p>
-         * 
-         * <strong>example:</strong>
-         * <p><a href="https://example.com/">https://example.com/</a></p>
+         * TargetUrl.
          */
         public Builder targetUrl(String targetUrl) {
             this.targetUrl = targetUrl;
@@ -174,10 +159,7 @@ public class MarketingDiagnosisSummary extends TeaModel {
         }
 
         /**
-         * <p>The task ID used to query the processing progress.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>bwb_example001</p>
+         * TaskId.
          */
         public Builder taskId(String taskId) {
             this.taskId = taskId;

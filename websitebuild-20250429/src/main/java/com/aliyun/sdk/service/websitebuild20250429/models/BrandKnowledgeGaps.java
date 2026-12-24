@@ -67,7 +67,7 @@ public class BrandKnowledgeGaps extends TeaModel {
         } 
 
         /**
-         * <p>The material conflicts.</p>
+         * Conflicts.
          */
         public Builder conflicts(java.util.List<BrandKnowledgeConflict> conflicts) {
             this.conflicts = conflicts;
@@ -75,7 +75,7 @@ public class BrandKnowledgeGaps extends TeaModel {
         }
 
         /**
-         * <p>The missing materials.</p>
+         * Missing.
          */
         public Builder missing(java.util.List<BrandKnowledgeMissing> missing) {
             this.missing = missing;

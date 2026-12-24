@@ -34,6 +34,10 @@ public class SaveChannelDraftRequest extends Request {
     private String channelAccountName;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ClearCoverImages")
+    private Boolean clearCoverImages;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("CoverImages")
     private java.util.List<CoverImages> coverImages;
 
@@ -41,6 +45,14 @@ public class SaveChannelDraftRequest extends Request {
     @com.aliyun.core.annotation.NameInMap("DraftId")
     @com.aliyun.core.annotation.Validation(required = true)
     private String draftId;
+
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ExpectedWebsiteDraftVersion")
+    private Long expectedWebsiteDraftVersion;
+
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("WebsiteId")
+    private String websiteId;
 
     @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("WebsiteNavName")
@@ -52,8 +64,11 @@ public class SaveChannelDraftRequest extends Request {
         this.adaptedContent = builder.adaptedContent;
         this.adaptedTitle = builder.adaptedTitle;
         this.channelAccountName = builder.channelAccountName;
+        this.clearCoverImages = builder.clearCoverImages;
         this.coverImages = builder.coverImages;
         this.draftId = builder.draftId;
+        this.expectedWebsiteDraftVersion = builder.expectedWebsiteDraftVersion;
+        this.websiteId = builder.websiteId;
         this.websiteNavName = builder.websiteNavName;
     }
 
@@ -99,6 +114,13 @@ public class SaveChannelDraftRequest extends Request {
     }
 
     /**
+     * @return clearCoverImages
+     */
+    public Boolean getClearCoverImages() {
+        return this.clearCoverImages;
+    }
+
+    /**
      * @return coverImages
      */
     public java.util.List<CoverImages> getCoverImages() {
@@ -113,6 +135,20 @@ public class SaveChannelDraftRequest extends Request {
     }
 
     /**
+     * @return expectedWebsiteDraftVersion
+     */
+    public Long getExpectedWebsiteDraftVersion() {
+        return this.expectedWebsiteDraftVersion;
+    }
+
+    /**
+     * @return websiteId
+     */
+    public String getWebsiteId() {
+        return this.websiteId;
+    }
+
+    /**
      * @return websiteNavName
      */
     public String getWebsiteNavName() {
@@ -124,8 +160,11 @@ public class SaveChannelDraftRequest extends Request {
         private String adaptedContent; 
         private String adaptedTitle; 
         private String channelAccountName; 
+        private Boolean clearCoverImages; 
         private java.util.List<CoverImages> coverImages; 
         private String draftId; 
+        private Long expectedWebsiteDraftVersion; 
+        private String websiteId; 
         private String websiteNavName; 
 
         private Builder() {
@@ -138,8 +177,11 @@ public class SaveChannelDraftRequest extends Request {
             this.adaptedContent = request.adaptedContent;
             this.adaptedTitle = request.adaptedTitle;
             this.channelAccountName = request.channelAccountName;
+            this.clearCoverImages = request.clearCoverImages;
             this.coverImages = request.coverImages;
             this.draftId = request.draftId;
+            this.expectedWebsiteDraftVersion = request.expectedWebsiteDraftVersion;
+            this.websiteId = request.websiteId;
             this.websiteNavName = request.websiteNavName;
         } 
 
@@ -189,7 +231,19 @@ public class SaveChannelDraftRequest extends Request {
         }
 
         /**
-         * <p>The collection of channel cover images (full overwrite).</p>
+         * <p>Specifies whether to clear all channel cover images. If you set this parameter to true, you cannot specify a non-empty cover image list at the same time.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
+         */
+        public Builder clearCoverImages(Boolean clearCoverImages) {
+            this.putQueryParameter("ClearCoverImages", clearCoverImages);
+            this.clearCoverImages = clearCoverImages;
+            return this;
+        }
+
+        /**
+         * <p>The collection of channel cover images. This parameter fully overwrites the existing cover images.</p>
          */
         public Builder coverImages(java.util.List<CoverImages> coverImages) {
             String coverImagesShrink = shrink(coverImages, "CoverImages", "json");
@@ -208,6 +262,30 @@ public class SaveChannelDraftRequest extends Request {
         public Builder draftId(String draftId) {
             this.putQueryParameter("DraftId", draftId);
             this.draftId = draftId;
+            return this;
+        }
+
+        /**
+         * <p>The expected version of the website draft. Set this parameter to 0 for the initial request, and use the most recently retrieved value for subsequent requests.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
+         */
+        public Builder expectedWebsiteDraftVersion(Long expectedWebsiteDraftVersion) {
+            this.putQueryParameter("ExpectedWebsiteDraftVersion", expectedWebsiteDraftVersion);
+            this.expectedWebsiteDraftVersion = expectedWebsiteDraftVersion;
+            return this;
+        }
+
+        /**
+         * <p>The ID of the target website corresponding to the current website draft.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>WS20261126000000000001</p>
+         */
+        public Builder websiteId(String websiteId) {
+            this.putQueryParameter("WebsiteId", websiteId);
+            this.websiteId = websiteId;
             return this;
         }
 

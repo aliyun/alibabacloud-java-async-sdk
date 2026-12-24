@@ -32,6 +32,18 @@ public class CreateDistributionRequest extends Request {
     private java.util.List<String> channels;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ClientToken")
+    private String clientToken;
+
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ExpectedWebsiteDraftVersion")
+    private Long expectedWebsiteDraftVersion;
+
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("TakeOverWebsite")
+    private Boolean takeOverWebsite;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("WebsiteId")
     private String websiteId;
 
@@ -40,6 +52,9 @@ public class CreateDistributionRequest extends Request {
         this.regionId = builder.regionId;
         this.articleId = builder.articleId;
         this.channels = builder.channels;
+        this.clientToken = builder.clientToken;
+        this.expectedWebsiteDraftVersion = builder.expectedWebsiteDraftVersion;
+        this.takeOverWebsite = builder.takeOverWebsite;
         this.websiteId = builder.websiteId;
     }
 
@@ -78,6 +93,27 @@ public class CreateDistributionRequest extends Request {
     }
 
     /**
+     * @return clientToken
+     */
+    public String getClientToken() {
+        return this.clientToken;
+    }
+
+    /**
+     * @return expectedWebsiteDraftVersion
+     */
+    public Long getExpectedWebsiteDraftVersion() {
+        return this.expectedWebsiteDraftVersion;
+    }
+
+    /**
+     * @return takeOverWebsite
+     */
+    public Boolean getTakeOverWebsite() {
+        return this.takeOverWebsite;
+    }
+
+    /**
      * @return websiteId
      */
     public String getWebsiteId() {
@@ -88,6 +124,9 @@ public class CreateDistributionRequest extends Request {
         private String regionId; 
         private String articleId; 
         private java.util.List<String> channels; 
+        private String clientToken; 
+        private Long expectedWebsiteDraftVersion; 
+        private Boolean takeOverWebsite; 
         private String websiteId; 
 
         private Builder() {
@@ -99,6 +138,9 @@ public class CreateDistributionRequest extends Request {
             this.regionId = request.regionId;
             this.articleId = request.articleId;
             this.channels = request.channels;
+            this.clientToken = request.clientToken;
+            this.expectedWebsiteDraftVersion = request.expectedWebsiteDraftVersion;
+            this.takeOverWebsite = request.takeOverWebsite;
             this.websiteId = request.websiteId;
         } 
 
@@ -132,6 +174,42 @@ public class CreateDistributionRequest extends Request {
             String channelsShrink = shrink(channels, "Channels", "json");
             this.putQueryParameter("Channels", channelsShrink);
             this.channels = channels;
+            return this;
+        }
+
+        /**
+         * <p>The website selection request token. Keep this value unchanged for retries of the same request. The length must be 1 to 128 characters.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>selection-01-f86b72f5</p>
+         */
+        public Builder clientToken(String clientToken) {
+            this.putQueryParameter("ClientToken", clientToken);
+            this.clientToken = clientToken;
+            return this;
+        }
+
+        /**
+         * <p>The expected website draft version. Set this parameter to 0 for the first request, and use the most recently retrieved value for subsequent requests.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
+         */
+        public Builder expectedWebsiteDraftVersion(Long expectedWebsiteDraftVersion) {
+            this.putQueryParameter("ExpectedWebsiteDraftVersion", expectedWebsiteDraftVersion);
+            this.expectedWebsiteDraftVersion = expectedWebsiteDraftVersion;
+            return this;
+        }
+
+        /**
+         * <p>Specifies whether to explicitly take over the automatic delivery of this website, which requires manual submission.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
+         */
+        public Builder takeOverWebsite(Boolean takeOverWebsite) {
+            this.putQueryParameter("TakeOverWebsite", takeOverWebsite);
+            this.takeOverWebsite = takeOverWebsite;
             return this;
         }
 

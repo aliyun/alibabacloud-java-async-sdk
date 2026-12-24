@@ -106,10 +106,7 @@ public class BrandKnowledgeIntakePreview extends TeaModel {
         } 
 
         /**
-         * <p>The extracted or parsed body text.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>Example Technology provides enterprise software services</p>
+         * Content.
          */
         public Builder content(String content) {
             this.content = content;
@@ -117,10 +114,7 @@ public class BrandKnowledgeIntakePreview extends TeaModel {
         }
 
         /**
-         * <p>The brand or collection target profile.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>Provides software services to enterprises</p>
+         * Description.
          */
         public Builder description(String description) {
             this.description = description;
@@ -128,7 +122,7 @@ public class BrandKnowledgeIntakePreview extends TeaModel {
         }
 
         /**
-         * <p>The list of web pages discovered or processed.</p>
+         * Pages.
          */
         public Builder pages(java.util.List<BrandKnowledgePageLink> pages) {
             this.pages = pages;
@@ -136,10 +130,7 @@ public class BrandKnowledgeIntakePreview extends TeaModel {
         }
 
         /**
-         * <p>The source web address of the data.</p>
-         * 
-         * <strong>example:</strong>
-         * <p><a href="https://example.com/about">https://example.com/about</a></p>
+         * SourceUrl.
          */
         public Builder sourceUrl(String sourceUrl) {
             this.sourceUrl = sourceUrl;
@@ -147,10 +138,7 @@ public class BrandKnowledgeIntakePreview extends TeaModel {
         }
 
         /**
-         * <p>The web page or content title.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>About Example Technology</p>
+         * Title.
          */
         public Builder title(String title) {
             this.title = title;

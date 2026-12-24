@@ -67,10 +67,7 @@ public class BrandKnowledgePageLink extends TeaModel {
         } 
 
         /**
-         * <p>The web page or content title.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>About Sample Technology</p>
+         * Title.
          */
         public Builder title(String title) {
             this.title = title;
@@ -78,10 +75,7 @@ public class BrandKnowledgePageLink extends TeaModel {
         }
 
         /**
-         * <p>The original web address.</p>
-         * 
-         * <strong>example:</strong>
-         * <p><a href="https://example.com/about">https://example.com/about</a></p>
+         * Url.
          */
         public Builder url(String url) {
             this.url = url;

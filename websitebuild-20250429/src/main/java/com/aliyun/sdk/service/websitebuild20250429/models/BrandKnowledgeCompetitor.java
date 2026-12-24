@@ -80,7 +80,7 @@ public class BrandKnowledgeCompetitor extends TeaModel {
         } 
 
         /**
-         * <p>The competitor aliases.</p>
+         * IdentifierList.
          */
         public Builder identifierList(java.util.List<String> identifierList) {
             this.identifierList = identifierList;
@@ -88,10 +88,7 @@ public class BrandKnowledgeCompetitor extends TeaModel {
         }
 
         /**
-         * <p>The competitor name.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>Sample collaboration</p>
+         * Name.
          */
         public Builder name(String name) {
             this.name = name;
@@ -99,10 +96,7 @@ public class BrandKnowledgeCompetitor extends TeaModel {
         }
 
         /**
-         * <p>The competitor official website.</p>
-         * 
-         * <strong>example:</strong>
-         * <p><a href="https://example.com">https://example.com</a></p>
+         * Url.
          */
         public Builder url(String url) {
             this.url = url;

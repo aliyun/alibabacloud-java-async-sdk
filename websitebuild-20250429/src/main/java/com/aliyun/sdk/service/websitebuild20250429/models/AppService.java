@@ -249,10 +249,7 @@ public class AppService extends TeaModel {
         } 
 
         /**
-         * <p>The business ID of the application instance.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>WS20251211153330000001</p>
+         * BizId.
          */
         public Builder bizId(String bizId) {
             this.bizId = bizId;
@@ -260,10 +257,7 @@ public class AppService extends TeaModel {
         }
 
         /**
-         * <p>The creation time in ISO 8601 format in the UTC time zone (Z).</p>
-         * 
-         * <strong>example:</strong>
-         * <p>2025-07-30T02:08:40Z</p>
+         * CreateTime.
          */
         public Builder createTime(String createTime) {
             this.createTime = createTime;
@@ -271,10 +265,7 @@ public class AppService extends TeaModel {
         }
 
         /**
-         * <p>The deletion flag.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>0</p>
+         * Deleted.
          */
         public Builder deleted(Integer deleted) {
             this.deleted = deleted;
@@ -282,10 +273,7 @@ public class AppService extends TeaModel {
         }
 
         /**
-         * <p>The end time in ISO 8601 format in the UTC time zone (Z).</p>
-         * 
-         * <strong>example:</strong>
-         * <p>2025-07-18T02:23:00Z</p>
+         * EndTime.
          */
         public Builder endTime(String endTime) {
             this.endTime = endTime;
@@ -293,10 +281,7 @@ public class AppService extends TeaModel {
         }
 
         /**
-         * <p>esp bizId</p>
-         * 
-         * <strong>example:</strong>
-         * <p>p20202933455</p>
+         * EspBizId.
          */
         public Builder espBizId(String espBizId) {
             this.espBizId = espBizId;
@@ -304,10 +289,7 @@ public class AppService extends TeaModel {
         }
 
         /**
-         * <p>The modification time.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>Tue Sep 09 10:27:49 CST 2025</p>
+         * GmtModified.
          */
         public Builder gmtModified(String gmtModified) {
             this.gmtModified = gmtModified;
@@ -315,10 +297,7 @@ public class AppService extends TeaModel {
         }
 
         /**
-         * <p>The associated business ID.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>WS20250915163734000001</p>
+         * InstanceBizId.
          */
         public Builder instanceBizId(String instanceBizId) {
             this.instanceBizId = instanceBizId;
@@ -326,10 +305,7 @@ public class AppService extends TeaModel {
         }
 
         /**
-         * <p>The service name.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>Website design service</p>
+         * Name.
          */
         public Builder name(String name) {
             this.name = name;
@@ -337,7 +313,7 @@ public class AppService extends TeaModel {
         }
 
         /**
-         * <p>The list of flow nodes.</p>
+         * NodeList.
          */
         public Builder nodeList(java.util.List<TreeNode> nodeList) {
             this.nodeList = nodeList;
@@ -345,7 +321,7 @@ public class AppService extends TeaModel {
         }
 
         /**
-         * <p>The application service configuration information.</p>
+         * Profile.
          */
         public Builder profile(AppServiceProfile profile) {
             this.profile = profile;
@@ -353,10 +329,7 @@ public class AppService extends TeaModel {
         }
 
         /**
-         * <p>The service type.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>WEBSITE_DESIGN</p>
+         * ServiceType.
          */
         public Builder serviceType(String serviceType) {
             this.serviceType = serviceType;
@@ -364,10 +337,7 @@ public class AppService extends TeaModel {
         }
 
         /**
-         * <p>The service type description.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>Website design service</p>
+         * ServiceTypeText.
          */
         public Builder serviceTypeText(String serviceTypeText) {
             this.serviceTypeText = serviceTypeText;
@@ -375,10 +345,7 @@ public class AppService extends TeaModel {
         }
 
         /**
-         * <p>The application identifier.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>inst-001</p>
+         * Slug.
          */
         public Builder slug(String slug) {
             this.slug = slug;
@@ -386,10 +353,7 @@ public class AppService extends TeaModel {
         }
 
         /**
-         * <p>The start time as a UNIX timestamp in milliseconds.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>1754447102000</p>
+         * StartTime.
          */
         public Builder startTime(String startTime) {
             this.startTime = startTime;
@@ -397,10 +361,7 @@ public class AppService extends TeaModel {
         }
 
         /**
-         * <p>The status.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>success</p>
+         * Status.
          */
         public Builder status(String status) {
             this.status = status;
@@ -408,10 +369,7 @@ public class AppService extends TeaModel {
         }
 
         /**
-         * <p>The user ID.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>123241414</p>
+         * UserId.
          */
         public Builder userId(String userId) {
             this.userId = userId;

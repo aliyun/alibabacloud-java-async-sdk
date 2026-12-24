@@ -106,10 +106,7 @@ public class BrandKnowledgeChunkPage extends TeaModel {
         } 
 
         /**
-         * <p>The current page number, starting from 1.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>1</p>
+         * CurrentPageNum.
          */
         public Builder currentPageNum(Integer currentPageNum) {
             this.currentPageNum = currentPageNum;
@@ -117,7 +114,7 @@ public class BrandKnowledgeChunkPage extends TeaModel {
         }
 
         /**
-         * <p>The list of records on the current page.</p>
+         * Data.
          */
         public Builder data(java.util.List<BrandKnowledgeChunk> data) {
             this.data = data;
@@ -125,10 +122,7 @@ public class BrandKnowledgeChunkPage extends TeaModel {
         }
 
         /**
-         * <p>The maximum number of records returned per page.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>20</p>
+         * PageSize.
          */
         public Builder pageSize(Integer pageSize) {
             this.pageSize = pageSize;
@@ -136,10 +130,7 @@ public class BrandKnowledgeChunkPage extends TeaModel {
         }
 
         /**
-         * <p>The total number of matching records.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>28</p>
+         * TotalItemNum.
          */
         public Builder totalItemNum(Integer totalItemNum) {
             this.totalItemNum = totalItemNum;
@@ -147,10 +138,7 @@ public class BrandKnowledgeChunkPage extends TeaModel {
         }
 
         /**
-         * <p>The total number of pages for matching records.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>2</p>
+         * TotalPageNum.
          */
         public Builder totalPageNum(Integer totalPageNum) {
             this.totalPageNum = totalPageNum;
