@@ -524,6 +524,12 @@ public class ReadOutboundTaskCallListResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("RetryCount")
         private Integer retryCount;
 
+        @com.aliyun.core.annotation.NameInMap("Robot")
+        private Boolean robot;
+
+        @com.aliyun.core.annotation.NameInMap("RobotReason")
+        private String robotReason;
+
         @com.aliyun.core.annotation.NameInMap("SceneId")
         private String sceneId;
 
@@ -572,6 +578,8 @@ public class ReadOutboundTaskCallListResponseBody extends TeaModel {
             this.recordUrl = builder.recordUrl;
             this.remark = builder.remark;
             this.retryCount = builder.retryCount;
+            this.robot = builder.robot;
+            this.robotReason = builder.robotReason;
             this.sceneId = builder.sceneId;
             this.status = builder.status;
             this.structuredLabelTags = builder.structuredLabelTags;
@@ -752,6 +760,20 @@ public class ReadOutboundTaskCallListResponseBody extends TeaModel {
         }
 
         /**
+         * @return robot
+         */
+        public Boolean getRobot() {
+            return this.robot;
+        }
+
+        /**
+         * @return robotReason
+         */
+        public String getRobotReason() {
+            return this.robotReason;
+        }
+
+        /**
          * @return sceneId
          */
         public String getSceneId() {
@@ -831,6 +853,8 @@ public class ReadOutboundTaskCallListResponseBody extends TeaModel {
             private String recordUrl; 
             private String remark; 
             private Integer retryCount; 
+            private Boolean robot; 
+            private String robotReason; 
             private String sceneId; 
             private String status; 
             private java.util.List<StructuredLabelTags> structuredLabelTags; 
@@ -867,6 +891,8 @@ public class ReadOutboundTaskCallListResponseBody extends TeaModel {
                 this.recordUrl = model.recordUrl;
                 this.remark = model.remark;
                 this.retryCount = model.retryCount;
+                this.robot = model.robot;
+                this.robotReason = model.robotReason;
                 this.sceneId = model.sceneId;
                 this.status = model.status;
                 this.structuredLabelTags = model.structuredLabelTags;
@@ -1058,6 +1084,22 @@ public class ReadOutboundTaskCallListResponseBody extends TeaModel {
              */
             public Builder retryCount(Integer retryCount) {
                 this.retryCount = retryCount;
+                return this;
+            }
+
+            /**
+             * Robot.
+             */
+            public Builder robot(Boolean robot) {
+                this.robot = robot;
+                return this;
+            }
+
+            /**
+             * RobotReason.
+             */
+            public Builder robotReason(String robotReason) {
+                this.robotReason = robotReason;
                 return this;
             }
 

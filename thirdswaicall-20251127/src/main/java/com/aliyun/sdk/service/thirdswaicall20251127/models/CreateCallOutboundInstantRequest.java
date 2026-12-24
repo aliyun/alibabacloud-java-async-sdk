@@ -50,6 +50,10 @@ public class CreateCallOutboundInstantRequest extends Request {
     private Boolean encryptCall;
 
     @com.aliyun.core.annotation.Body
+    @com.aliyun.core.annotation.NameInMap("OutBizId")
+    private String outBizId;
+
+    @com.aliyun.core.annotation.Body
     @com.aliyun.core.annotation.NameInMap("PromptVariables")
     private String promptVariables;
 
@@ -67,6 +71,7 @@ public class CreateCallOutboundInstantRequest extends Request {
         this.customerLineCode = builder.customerLineCode;
         this.customerName = builder.customerName;
         this.encryptCall = builder.encryptCall;
+        this.outBizId = builder.outBizId;
         this.promptVariables = builder.promptVariables;
         this.taskId = builder.taskId;
     }
@@ -141,6 +146,13 @@ public class CreateCallOutboundInstantRequest extends Request {
     }
 
     /**
+     * @return outBizId
+     */
+    public String getOutBizId() {
+        return this.outBizId;
+    }
+
+    /**
      * @return promptVariables
      */
     public String getPromptVariables() {
@@ -163,6 +175,7 @@ public class CreateCallOutboundInstantRequest extends Request {
         private String customerLineCode; 
         private String customerName; 
         private Boolean encryptCall; 
+        private String outBizId; 
         private String promptVariables; 
         private Long taskId; 
 
@@ -180,6 +193,7 @@ public class CreateCallOutboundInstantRequest extends Request {
             this.customerLineCode = request.customerLineCode;
             this.customerName = request.customerName;
             this.encryptCall = request.encryptCall;
+            this.outBizId = request.outBizId;
             this.promptVariables = request.promptVariables;
             this.taskId = request.taskId;
         } 
@@ -253,6 +267,15 @@ public class CreateCallOutboundInstantRequest extends Request {
         public Builder encryptCall(Boolean encryptCall) {
             this.putBodyParameter("EncryptCall", encryptCall);
             this.encryptCall = encryptCall;
+            return this;
+        }
+
+        /**
+         * OutBizId.
+         */
+        public Builder outBizId(String outBizId) {
+            this.putBodyParameter("OutBizId", outBizId);
+            this.outBizId = outBizId;
             return this;
         }
 
