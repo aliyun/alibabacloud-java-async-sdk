@@ -176,7 +176,7 @@ public class Receiver extends TeaModel {
         }
 
         /**
-         * <p>The receiver&quot;s account ID.</p>
+         * <p>The ID of the receiver&quot;s account.</p>
          * 
          * <strong>example:</strong>
          * <p>1111</p>

@@ -223,10 +223,7 @@ public class CacheCluster extends TeaModel {
         } 
 
         /**
-         * <p>The cluster ID.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>dc-wqewqr*****</p>
+         * clusterId.
          */
         public Builder clusterId(String clusterId) {
             this.clusterId = clusterId;
@@ -234,10 +231,7 @@ public class CacheCluster extends TeaModel {
         }
 
         /**
-         * <p>The cluster name.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>cluster_name</p>
+         * clusterName.
          */
         public Builder clusterName(String clusterName) {
             this.clusterName = clusterName;
@@ -245,10 +239,7 @@ public class CacheCluster extends TeaModel {
         }
 
         /**
-         * <p>The creation time.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>1744970111419</p>
+         * createdAt.
          */
         public Builder createdAt(Long createdAt) {
             this.createdAt = createdAt;
@@ -256,10 +247,7 @@ public class CacheCluster extends TeaModel {
         }
 
         /**
-         * <p>The name of the creator.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>acs:ram::[accountId]:root</p>
+         * createdBy.
          */
         public Builder createdBy(String createdBy) {
             this.createdBy = createdBy;
@@ -267,10 +255,7 @@ public class CacheCluster extends TeaModel {
         }
 
         /**
-         * <p>The deployed instance version.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>1.0.0</p>
+         * deployInstanceVersion.
          */
         public Builder deployInstanceVersion(String deployInstanceVersion) {
             this.deployInstanceVersion = deployInstanceVersion;
@@ -278,10 +263,7 @@ public class CacheCluster extends TeaModel {
         }
 
         /**
-         * <p>The deployed options version.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>1</p>
+         * deployOptionsVersion.
          */
         public Builder deployOptionsVersion(Long deployOptionsVersion) {
             this.deployOptionsVersion = deployOptionsVersion;
@@ -289,10 +271,7 @@ public class CacheCluster extends TeaModel {
         }
 
         /**
-         * <p>The instance version.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>1.0.0</p>
+         * instanceVersion.
          */
         public Builder instanceVersion(String instanceVersion) {
             this.instanceVersion = instanceVersion;
@@ -300,10 +279,7 @@ public class CacheCluster extends TeaModel {
         }
 
         /**
-         * <p>The cache cluster configuration.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>{&quot;worker.replicas&quot;:&quot;2&quot;}</p>
+         * options.
          */
         public Builder options(java.util.Map<String, String> options) {
             this.options = options;
@@ -311,10 +287,7 @@ public class CacheCluster extends TeaModel {
         }
 
         /**
-         * <p>The options version.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>1</p>
+         * optionsVersion.
          */
         public Builder optionsVersion(Long optionsVersion) {
             this.optionsVersion = optionsVersion;
@@ -322,21 +295,7 @@ public class CacheCluster extends TeaModel {
         }
 
         /**
-         * <p>The cache cluster status. Valid values:</p>
-         * <ul>
-         * <li>NEW: The cluster is created but not started.</li>
-         * <li>STARTING: The cluster is starting.</li>
-         * <li>START_FAILED: The cluster failed to start.</li>
-         * <li>RUNNING: The cluster is running.</li>
-         * <li>PENDING_RESTART: The cluster is pending a restart.</li>
-         * <li>PENDING_TERMINATE: The cluster is pending termination.</li>
-         * <li>TERMINATING: The cluster is being terminated.</li>
-         * <li>TERMINATE_FAILED: The cluster failed to terminate.</li>
-         * <li>TERMINATED: The cluster is terminated.</li>
-         * </ul>
-         * 
-         * <strong>example:</strong>
-         * <p>RUNNING</p>
+         * status.
          */
         public Builder status(String status) {
             this.status = status;
@@ -344,10 +303,7 @@ public class CacheCluster extends TeaModel {
         }
 
         /**
-         * <p>The update time.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>1764555848748</p>
+         * updatedAt.
          */
         public Builder updatedAt(Long updatedAt) {
             this.updatedAt = updatedAt;
@@ -355,10 +311,7 @@ public class CacheCluster extends TeaModel {
         }
 
         /**
-         * <p>The name of the updater.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>acs:ram::[accountId]:root</p>
+         * updatedBy.
          */
         public Builder updatedBy(String updatedBy) {
             this.updatedBy = updatedBy;
@@ -366,7 +319,7 @@ public class CacheCluster extends TeaModel {
         }
 
         /**
-         * <p>The list of vSwitches.</p>
+         * vSwitches.
          */
         public Builder vSwitches(java.util.List<VSwitches> vSwitches) {
             this.vSwitches = vSwitches;
@@ -374,10 +327,7 @@ public class CacheCluster extends TeaModel {
         }
 
         /**
-         * <p>VPC ID</p>
-         * 
-         * <strong>example:</strong>
-         * <p>vpc-2ze****</p>
+         * vpcId.
          */
         public Builder vpcId(String vpcId) {
             this.vpcId = vpcId;
@@ -443,10 +393,7 @@ public class CacheCluster extends TeaModel {
             } 
 
             /**
-             * <p>The vSwitch ID.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>vsw-bp1thxw8sgypzj2j*****</p>
+             * vSwitchId.
              */
             public Builder vSwitchId(String vSwitchId) {
                 this.vSwitchId = vSwitchId;
@@ -454,10 +401,7 @@ public class CacheCluster extends TeaModel {
             }
 
             /**
-             * <p>The zone of the instance.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>cn-hangzhou-e</p>
+             * zone.
              */
             public Builder zone(String zone) {
                 this.zone = zone;

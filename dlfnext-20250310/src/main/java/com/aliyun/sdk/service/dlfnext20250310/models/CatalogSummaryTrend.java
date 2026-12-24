@@ -119,7 +119,7 @@ public class CatalogSummaryTrend extends TeaModel {
         } 
 
         /**
-         * <p>The trend of total metadata requests.</p>
+         * <p>The trend of the total number of metadata requests.</p>
          */
         public Builder apiVisitCount(java.util.List<DateSummary> apiVisitCount) {
             this.apiVisitCount = apiVisitCount;
@@ -127,7 +127,7 @@ public class CatalogSummaryTrend extends TeaModel {
         }
 
         /**
-         * <p>The trend of file access count.</p>
+         * <p>The trend of the file access count.</p>
          */
         public Builder fileAccessCount(java.util.List<DateSummary> fileAccessCount) {
             this.fileAccessCount = fileAccessCount;
@@ -143,7 +143,7 @@ public class CatalogSummaryTrend extends TeaModel {
         }
 
         /**
-         * <p>The trend of total file count.</p>
+         * <p>The trend of the total number of files.</p>
          */
         public Builder totalFileCount(java.util.List<DateSummary> totalFileCount) {
             this.totalFileCount = totalFileCount;
@@ -151,7 +151,7 @@ public class CatalogSummaryTrend extends TeaModel {
         }
 
         /**
-         * <p>The trend of total storage capacity.</p>
+         * <p>The trend of the total storage capacity.</p>
          */
         public Builder totalFileSizeInBytes(java.util.List<DateSummary> totalFileSizeInBytes) {
             this.totalFileSizeInBytes = totalFileSizeInBytes;
@@ -159,7 +159,7 @@ public class CatalogSummaryTrend extends TeaModel {
         }
 
         /**
-         * <p>The trend of total metadata object count.</p>
+         * <p>The trend of the total number of metadata objects.</p>
          */
         public Builder totalMetaCount(java.util.List<DateSummary> totalMetaCount) {
             this.totalMetaCount = totalMetaCount;

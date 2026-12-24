@@ -106,7 +106,7 @@ public class Predicate extends TeaModel {
         } 
 
         /**
-         * <p>The list of child nodes.</p>
+         * children.
          */
         public Builder children(java.util.List<Predicate> children) {
             this.children = children;
@@ -114,10 +114,7 @@ public class Predicate extends TeaModel {
         }
 
         /**
-         * <p>The assertion function.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>{}</p>
+         * function.
          */
         public Builder function(String function) {
             this.function = function;
@@ -125,10 +122,7 @@ public class Predicate extends TeaModel {
         }
 
         /**
-         * <p>The assertion type.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>EXPRESSION</p>
+         * kind.
          */
         public Builder kind(String kind) {
             this.kind = kind;
@@ -136,7 +130,7 @@ public class Predicate extends TeaModel {
         }
 
         /**
-         * <p>The list of literal values.</p>
+         * literals.
          */
         public Builder literals(java.util.List<?> literals) {
             this.literals = literals;
@@ -144,7 +138,7 @@ public class Predicate extends TeaModel {
         }
 
         /**
-         * <p>The transform rule.</p>
+         * transform.
          */
         public Builder transform(Transform transform) {
             this.transform = transform;

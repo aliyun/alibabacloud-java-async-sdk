@@ -240,10 +240,7 @@ public class LanceTableTask extends TeaModel {
         } 
 
         /**
-         * <p>The Lance branch name. It is empty for the main branch.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>regression/child</p>
+         * branch.
          */
         public Builder branch(String branch) {
             this.branch = branch;
@@ -251,10 +248,7 @@ public class LanceTableTask extends TeaModel {
         }
 
         /**
-         * <p>LANCE catalog ID</p>
-         * 
-         * <strong>example:</strong>
-         * <p>clg-lance-0123456789abcdef0123456789abcdef</p>
+         * catalogId.
          */
         public Builder catalogId(String catalogId) {
             this.catalogId = catalogId;
@@ -262,7 +256,7 @@ public class LanceTableTask extends TeaModel {
         }
 
         /**
-         * <p>Specifies whether periodic small file compaction is enabled.</p>
+         * compactEnabled.
          */
         public Builder compactEnabled(Boolean compactEnabled) {
             this.compactEnabled = compactEnabled;
@@ -270,10 +264,7 @@ public class LanceTableTask extends TeaModel {
         }
 
         /**
-         * <p>The JSON object where both keys and values are strings. An empty object {} is returned when not configured.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>{}</p>
+         * <p>JSON object，键和值均为字符串；未配置时返回空对象 {}。</p>
          */
         public Builder config(java.util.Map<String, String> config) {
             this.config = config;
@@ -281,10 +272,7 @@ public class LanceTableTask extends TeaModel {
         }
 
         /**
-         * <p>The configuration version. This value must be passed when updating or deleting.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>1</p>
+         * configVersion.
          */
         public Builder configVersion(Long configVersion) {
             this.configVersion = configVersion;
@@ -292,10 +280,7 @@ public class LanceTableTask extends TeaModel {
         }
 
         /**
-         * <p>The Morax job deployment ID. It is empty when the job has not been submitted.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>00000000-0000-4000-8000-000000000001</p>
+         * deploymentId.
          */
         public Builder deploymentId(String deploymentId) {
             this.deploymentId = deploymentId;
@@ -303,7 +288,7 @@ public class LanceTableTask extends TeaModel {
         }
 
         /**
-         * <p>Specifies whether the nextRunAt time has been reached based on the current database time. This does not indicate that the job has started.</p>
+         * due.
          */
         public Builder due(Boolean due) {
             this.due = due;
@@ -311,7 +296,7 @@ public class LanceTableTask extends TeaModel {
         }
 
         /**
-         * <p>Specifies whether periodic index building is enabled.</p>
+         * indexEnabled.
          */
         public Builder indexEnabled(Boolean indexEnabled) {
             this.indexEnabled = indexEnabled;
@@ -319,10 +304,7 @@ public class LanceTableTask extends TeaModel {
         }
 
         /**
-         * <p>The maintenance interval in seconds.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>3600</p>
+         * intervalSeconds.
          */
         public Builder intervalSeconds(Integer intervalSeconds) {
             this.intervalSeconds = intervalSeconds;
@@ -330,10 +312,7 @@ public class LanceTableTask extends TeaModel {
         }
 
         /**
-         * <p>The Lance namespace. It is case-sensitive and can be up to 2,048 characters in length. An empty string indicates the root namespace. Multiple levels are separated by $.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>default</p>
+         * namespaceName.
          */
         public Builder namespaceName(String namespaceName) {
             this.namespaceName = namespaceName;
@@ -341,10 +320,7 @@ public class LanceTableTask extends TeaModel {
         }
 
         /**
-         * <p>The next allowed scheduling time in Unix epoch milliseconds.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>1704070800000</p>
+         * nextRunAt.
          */
         public Builder nextRunAt(Long nextRunAt) {
             this.nextRunAt = nextRunAt;
@@ -352,10 +328,7 @@ public class LanceTableTask extends TeaModel {
         }
 
         /**
-         * <p>The execution status. SUSPEND indicates idle, and RUNNING indicates that the job is being submitted or tracked.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>RUNNING</p>
+         * status.
          */
         public Builder status(String status) {
             this.status = status;
@@ -363,10 +336,7 @@ public class LanceTableTask extends TeaModel {
         }
 
         /**
-         * <p>The Lance table name. It is case-sensitive and can be up to 2,048 characters in length, excluding the .lance suffix.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>documents</p>
+         * tableName.
          */
         public Builder tableName(String tableName) {
             this.tableName = tableName;
@@ -374,10 +344,7 @@ public class LanceTableTask extends TeaModel {
         }
 
         /**
-         * <p>The OSS URI of the Lance dataset.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>oss://example-bucket/path/documents.lance</p>
+         * tableUri.
          */
         public Builder tableUri(String tableUri) {
             this.tableUri = tableUri;
@@ -385,10 +352,7 @@ public class LanceTableTask extends TeaModel {
         }
 
         /**
-         * <p>The last update time in Unix epoch milliseconds.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>1704067200000</p>
+         * updatedAt.
          */
         public Builder updatedAt(Long updatedAt) {
             this.updatedAt = updatedAt;

@@ -210,10 +210,7 @@ public class Function extends TeaModel {
         } 
 
         /**
-         * <p>The comment information.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>comment</p>
+         * comment.
          */
         public Builder comment(String comment) {
             this.comment = comment;
@@ -221,10 +218,7 @@ public class Function extends TeaModel {
         }
 
         /**
-         * <p>The creation time.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>1741266704867</p>
+         * createdAt.
          */
         public Builder createdAt(Long createdAt) {
             this.createdAt = createdAt;
@@ -232,10 +226,7 @@ public class Function extends TeaModel {
         }
 
         /**
-         * <p>The creator.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>acs:ram::[accountId]:root</p>
+         * createdBy.
          */
         public Builder createdBy(String createdBy) {
             this.createdBy = createdBy;
@@ -243,15 +234,7 @@ public class Function extends TeaModel {
         }
 
         /**
-         * <p>The function metadata definitions.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>{
-         *   &quot;star_rocks&quot;: {
-         *     &quot;type&quot;: &quot;sql&quot;,
-         *     &quot;definition&quot;: &quot;x * y&quot;
-         *   }
-         * }</p>
+         * definitions.
          */
         public Builder definitions(java.util.Map<String, FunctionDefinition> definitions) {
             this.definitions = definitions;
@@ -259,10 +242,7 @@ public class Function extends TeaModel {
         }
 
         /**
-         * <p>Specifies whether the same input always returns the same output.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>true</p>
+         * deterministic.
          */
         public Builder deterministic(Boolean deterministic) {
             this.deterministic = deterministic;
@@ -270,10 +250,7 @@ public class Function extends TeaModel {
         }
 
         /**
-         * <p>ID</p>
-         * 
-         * <strong>example:</strong>
-         * <p>db-xxxx</p>
+         * id.
          */
         public Builder id(String id) {
             this.id = id;
@@ -281,7 +258,7 @@ public class Function extends TeaModel {
         }
 
         /**
-         * <p>The input parameters.</p>
+         * inputParams.
          */
         public Builder inputParams(java.util.List<DataField> inputParams) {
             this.inputParams = inputParams;
@@ -289,10 +266,7 @@ public class Function extends TeaModel {
         }
 
         /**
-         * <p>The function name.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>name</p>
+         * name.
          */
         public Builder name(String name) {
             this.name = name;
@@ -300,10 +274,7 @@ public class Function extends TeaModel {
         }
 
         /**
-         * <p>The extension options.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>{&quot;version&quot;:&quot;1.0&quot;}</p>
+         * options.
          */
         public Builder options(java.util.Map<String, String> options) {
             this.options = options;
@@ -311,10 +282,7 @@ public class Function extends TeaModel {
         }
 
         /**
-         * <p>The owner.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>acs:ram::[accountId]:root</p>
+         * owner.
          */
         public Builder owner(String owner) {
             this.owner = owner;
@@ -322,7 +290,7 @@ public class Function extends TeaModel {
         }
 
         /**
-         * <p>The return fields of the function.</p>
+         * returnParams.
          */
         public Builder returnParams(java.util.List<DataField> returnParams) {
             this.returnParams = returnParams;
@@ -330,10 +298,7 @@ public class Function extends TeaModel {
         }
 
         /**
-         * <p>The update time.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>1764556033696</p>
+         * updatedAt.
          */
         public Builder updatedAt(Long updatedAt) {
             this.updatedAt = updatedAt;
@@ -341,10 +306,7 @@ public class Function extends TeaModel {
         }
 
         /**
-         * <p>The updater.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>acs:ram::[accountId]:root</p>
+         * updatedBy.
          */
         public Builder updatedBy(String updatedBy) {
             this.updatedBy = updatedBy;

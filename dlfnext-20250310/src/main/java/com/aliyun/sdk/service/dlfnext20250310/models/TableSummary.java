@@ -392,10 +392,7 @@ public class TableSummary extends TeaModel {
         } 
 
         /**
-         * <p>The table creation time.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>1744970111419</p>
+         * <p>The time when the table was created.</p>
          */
         public Builder createdAt(Long createdAt) {
             this.createdAt = createdAt;
@@ -404,9 +401,6 @@ public class TableSummary extends TeaModel {
 
         /**
          * <p>The database name.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>default</p>
          */
         public Builder databaseName(String databaseName) {
             this.databaseName = databaseName;
@@ -414,10 +408,7 @@ public class TableSummary extends TeaModel {
         }
 
         /**
-         * <p>The update date of the storage overview data.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>2025-06-01</p>
+         * <p>The date when the storage overview data was updated.</p>
          */
         public Builder generatedDate(String generatedDate) {
             this.generatedDate = generatedDate;
@@ -425,10 +416,7 @@ public class TableSummary extends TeaModel {
         }
 
         /**
-         * <p>The last data access time of the table.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>1744970111419</p>
+         * <p>The time when the table data was last accessed.</p>
          */
         public Builder lastAccessTime(Long lastAccessTime) {
             this.lastAccessTime = lastAccessTime;
@@ -436,10 +424,7 @@ public class TableSummary extends TeaModel {
         }
 
         /**
-         * <p>The last requester.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>acs:ram::[accountId]:root</p>
+         * lastRequester.
          */
         public Builder lastRequester(String lastRequester) {
             this.lastRequester = lastRequester;
@@ -447,10 +432,7 @@ public class TableSummary extends TeaModel {
         }
 
         /**
-         * <p>The storage size of the latest snapshot, in bytes.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>1024</p>
+         * latestSnapshotDataSizeInBytes.
          */
         public Builder latestSnapshotDataSizeInBytes(Long latestSnapshotDataSizeInBytes) {
             this.latestSnapshotDataSizeInBytes = latestSnapshotDataSizeInBytes;
@@ -458,10 +440,7 @@ public class TableSummary extends TeaModel {
         }
 
         /**
-         * <p>The storage size of archived data files.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>10240</p>
+         * objTypeArchiveSize.
          */
         public Builder objTypeArchiveSize(Long objTypeArchiveSize) {
             this.objTypeArchiveSize = objTypeArchiveSize;
@@ -469,10 +448,7 @@ public class TableSummary extends TeaModel {
         }
 
         /**
-         * <p>The storage size of cold archive data files.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>10240</p>
+         * objTypeColdArchiveSize.
          */
         public Builder objTypeColdArchiveSize(Long objTypeColdArchiveSize) {
             this.objTypeColdArchiveSize = objTypeColdArchiveSize;
@@ -480,10 +456,7 @@ public class TableSummary extends TeaModel {
         }
 
         /**
-         * <p>The storage size of infrequently accessed data files.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>10240</p>
+         * objTypeIaSize.
          */
         public Builder objTypeIaSize(Long objTypeIaSize) {
             this.objTypeIaSize = objTypeIaSize;
@@ -491,10 +464,7 @@ public class TableSummary extends TeaModel {
         }
 
         /**
-         * <p>The storage size of standard data files.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>10240</p>
+         * objTypeStandardSize.
          */
         public Builder objTypeStandardSize(Long objTypeStandardSize) {
             this.objTypeStandardSize = objTypeStandardSize;
@@ -503,9 +473,6 @@ public class TableSummary extends TeaModel {
 
         /**
          * <p>The total number of partitions.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>10</p>
          */
         public Builder partitionCount(Long partitionCount) {
             this.partitionCount = partitionCount;
@@ -514,9 +481,6 @@ public class TableSummary extends TeaModel {
 
         /**
          * <p>The storage location.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>oss://clg-xxxx/db-xxxx/tbl-xxxx</p>
          */
         public Builder path(String path) {
             this.path = path;
@@ -524,10 +488,7 @@ public class TableSummary extends TeaModel {
         }
 
         /**
-         * <p>The storage action parameters.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>{&quot;storage-lifecycle.restore-state.duration-day&quot;:&quot;1&quot;}</p>
+         * storageActionParams.
          */
         public Builder storageActionParams(java.util.Map<String, String> storageActionParams) {
             this.storageActionParams = storageActionParams;
@@ -535,10 +496,7 @@ public class TableSummary extends TeaModel {
         }
 
         /**
-         * <p>The storage class conversion time.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>1767491579459</p>
+         * storageActionTimestamp.
          */
         public Builder storageActionTimestamp(Long storageActionTimestamp) {
             this.storageActionTimestamp = storageActionTimestamp;
@@ -546,10 +504,7 @@ public class TableSummary extends TeaModel {
         }
 
         /**
-         * <p>The storage class.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>STANDARD</p>
+         * storageClass.
          */
         public Builder storageClass(String storageClass) {
             this.storageClass = storageClass;
@@ -558,9 +513,6 @@ public class TableSummary extends TeaModel {
 
         /**
          * <p>The table name.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>table1</p>
          */
         public Builder tableName(String tableName) {
             this.tableName = tableName;
@@ -568,10 +520,7 @@ public class TableSummary extends TeaModel {
         }
 
         /**
-         * <p>The top requester of the day.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>acs:ram::[accountId]:root</p>
+         * topRequester.
          */
         public Builder topRequester(String topRequester) {
             this.topRequester = topRequester;
@@ -579,10 +528,7 @@ public class TableSummary extends TeaModel {
         }
 
         /**
-         * <p>The total number of file accesses.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>10</p>
+         * totalFileAccessNum.
          */
         public Builder totalFileAccessNum(Long totalFileAccessNum) {
             this.totalFileAccessNum = totalFileAccessNum;
@@ -590,10 +536,7 @@ public class TableSummary extends TeaModel {
         }
 
         /**
-         * <p>The total number of file accesses in the last 7 days.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>100</p>
+         * totalFileAccessNum30d.
          */
         public Builder totalFileAccessNum30d(Long totalFileAccessNum30d) {
             this.totalFileAccessNum30d = totalFileAccessNum30d;
@@ -601,10 +544,7 @@ public class TableSummary extends TeaModel {
         }
 
         /**
-         * <p>The total number of file accesses in the last 30 days.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>30</p>
+         * totalFileAccessNum7d.
          */
         public Builder totalFileAccessNum7d(Long totalFileAccessNum7d) {
             this.totalFileAccessNum7d = totalFileAccessNum7d;
@@ -612,10 +552,7 @@ public class TableSummary extends TeaModel {
         }
 
         /**
-         * <p>The total number of table files.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>100</p>
+         * <p>The total number of files in the table.</p>
          */
         public Builder totalFileCount(Long totalFileCount) {
             this.totalFileCount = totalFileCount;
@@ -624,9 +561,6 @@ public class TableSummary extends TeaModel {
 
         /**
          * <p>The storage capacity of the table, in bytes.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>1024</p>
          */
         public Builder totalFileSizeInBytes(Long totalFileSizeInBytes) {
             this.totalFileSizeInBytes = totalFileSizeInBytes;
@@ -634,10 +568,7 @@ public class TableSummary extends TeaModel {
         }
 
         /**
-         * <p>The number of metadata files.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>10</p>
+         * totalMetaFileCount.
          */
         public Builder totalMetaFileCount(Long totalMetaFileCount) {
             this.totalMetaFileCount = totalMetaFileCount;
@@ -645,10 +576,7 @@ public class TableSummary extends TeaModel {
         }
 
         /**
-         * <p>The storage size of metadata files.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>10240</p>
+         * totalMetaSizeInBytes.
          */
         public Builder totalMetaSizeInBytes(Long totalMetaSizeInBytes) {
             this.totalMetaSizeInBytes = totalMetaSizeInBytes;
@@ -656,10 +584,7 @@ public class TableSummary extends TeaModel {
         }
 
         /**
-         * <p>The number of standard or infrequently accessed partitions that have not been accessed in the last 180 days.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>0</p>
+         * <p>Creation timestamp in milliseconds</p>
          */
         public Builder unaccessedStdIaPartitionCount180d(Long unaccessedStdIaPartitionCount180d) {
             this.unaccessedStdIaPartitionCount180d = unaccessedStdIaPartitionCount180d;
@@ -667,10 +592,7 @@ public class TableSummary extends TeaModel {
         }
 
         /**
-         * <p>The number of standard storage partitions that have not been accessed in the last 30 days.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>1</p>
+         * <p>Creation timestamp in milliseconds</p>
          */
         public Builder unaccessedStdPartitionCount30d(Long unaccessedStdPartitionCount30d) {
             this.unaccessedStdPartitionCount30d = unaccessedStdPartitionCount30d;
@@ -678,10 +600,7 @@ public class TableSummary extends TeaModel {
         }
 
         /**
-         * <p>The update time.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>1764555981383</p>
+         * updatedAt.
          */
         public Builder updatedAt(Long updatedAt) {
             this.updatedAt = updatedAt;

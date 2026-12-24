@@ -69,7 +69,7 @@ public class ResourceTag extends TeaModel {
         } 
 
         /**
-         * <p>The tag key, up to 128 characters in length.</p>
+         * <p>标签键,最长 128 个字符</p>
          * 
          * <strong>example:</strong>
          * <p>team</p>
@@ -80,7 +80,7 @@ public class ResourceTag extends TeaModel {
         }
 
         /**
-         * <p>The tag value, up to 256 characters in length.</p>
+         * <p>标签值,最长 256 个字符</p>
          * 
          * <strong>example:</strong>
          * <p>recommendation</p>

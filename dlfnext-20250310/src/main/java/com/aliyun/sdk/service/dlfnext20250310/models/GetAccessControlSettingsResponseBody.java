@@ -67,11 +67,7 @@ public class GetAccessControlSettingsResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>Indicates whether the current caller has permissions to update the tenant access control settings. Valid values:</p>
-         * <ul>
-         * <li>true: The caller has permissions to update the settings.</li>
-         * <li>false: The caller does not have permissions to update the settings.</li>
-         * </ul>
+         * <p>Indicates whether the current caller has permissions to update the tenant access control settings. A value of true indicates that the caller has the permissions, and a value of false indicates that the caller does not.</p>
          */
         public Builder canManage(Boolean canManage) {
             this.canManage = canManage;
@@ -79,11 +75,7 @@ public class GetAccessControlSettingsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether catalog visibility control is enabled. Valid values:</p>
-         * <ul>
-         * <li>true: Enabled.</li>
-         * <li>false: Disabled.</li>
-         * </ul>
+         * <p>Indicates whether catalog visibility control is enabled. A value of true indicates that it is enabled, and a value of false indicates that it is disabled.</p>
          */
         public Builder catalogVisibilityEnabled(Boolean catalogVisibilityEnabled) {
             this.catalogVisibilityEnabled = catalogVisibilityEnabled;

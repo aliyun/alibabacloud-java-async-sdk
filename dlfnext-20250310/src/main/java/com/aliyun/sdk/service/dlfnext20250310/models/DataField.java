@@ -107,7 +107,7 @@ public class DataField extends TeaModel {
          * <p>The ID of the table field.</p>
          * 
          * <strong>example:</strong>
-         * <p>1</p>
+         * <p>0</p>
          */
         public Builder id(Integer id) {
             this.id = id;
@@ -126,7 +126,7 @@ public class DataField extends TeaModel {
         }
 
         /**
-         * <p>The type of the table field.</p>
+         * <p>The data type of the table field.</p>
          */
         public Builder type(FullDataType type) {
             this.type = type;

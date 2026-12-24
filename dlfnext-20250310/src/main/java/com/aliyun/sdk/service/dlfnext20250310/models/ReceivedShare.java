@@ -195,7 +195,7 @@ public class ReceivedShare extends TeaModel {
         }
 
         /**
-         * <p>The comment on the share.</p>
+         * <p>The comment of the share.</p>
          * 
          * <strong>example:</strong>
          * <p>demo</p>
@@ -217,7 +217,7 @@ public class ReceivedShare extends TeaModel {
         }
 
         /**
-         * <p>The creator.</p>
+         * <p>The creator of the share.</p>
          * 
          * <strong>example:</strong>
          * <p>acs:ram::[accountId]:root</p>
@@ -228,10 +228,7 @@ public class ReceivedShare extends TeaModel {
         }
 
         /**
-         * <p>Specifies whether write operations are allowed on the shared resources.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>false</p>
+         * enableWrite.
          */
         public Builder enableWrite(Boolean enableWrite) {
             this.enableWrite = enableWrite;
@@ -239,7 +236,7 @@ public class ReceivedShare extends TeaModel {
         }
 
         /**
-         * <p>The share owner.</p>
+         * <p>The owner of the share.</p>
          * 
          * <strong>example:</strong>
          * <p>acs:ram::[accountId]:root</p>
@@ -294,7 +291,7 @@ public class ReceivedShare extends TeaModel {
         }
 
         /**
-         * <p>The updater.</p>
+         * <p>The user who last updated the share.</p>
          * 
          * <strong>example:</strong>
          * <p>acs:ram::[accountId]:root</p>

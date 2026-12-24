@@ -67,10 +67,7 @@ public class TransformInput extends TeaModel {
         } 
 
         /**
-         * <p>The input content.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>INPUT</p>
+         * input.
          */
         public Builder input(Object input) {
             this.input = input;
@@ -78,10 +75,7 @@ public class TransformInput extends TeaModel {
         }
 
         /**
-         * <p>The input type.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>LITERAL</p>
+         * type.
          */
         public Builder type(String type) {
             this.type = type;

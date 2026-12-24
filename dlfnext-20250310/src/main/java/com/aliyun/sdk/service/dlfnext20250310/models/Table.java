@@ -288,10 +288,7 @@ public class Table extends TeaModel {
         } 
 
         /**
-         * <p>The creation time.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>1741266704867</p>
+         * <p>The time when the table was created.</p>
          */
         public Builder createdAt(Long createdAt) {
             this.createdAt = createdAt;
@@ -299,10 +296,7 @@ public class Table extends TeaModel {
         }
 
         /**
-         * <p>The creator.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>acs:ram::[accountId]:root</p>
+         * <p>The user who created the table.</p>
          */
         public Builder createdBy(String createdBy) {
             this.createdBy = createdBy;
@@ -310,7 +304,7 @@ public class Table extends TeaModel {
         }
 
         /**
-         * <p>The Iceberg table metadata.</p>
+         * icebergTableMetadata.
          */
         public Builder icebergTableMetadata(IcebergTableMetadata icebergTableMetadata) {
             this.icebergTableMetadata = icebergTableMetadata;
@@ -319,9 +313,6 @@ public class Table extends TeaModel {
 
         /**
          * <p>The UUID of the table.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>1</p>
          */
         public Builder id(String id) {
             this.id = id;
@@ -329,10 +320,7 @@ public class Table extends TeaModel {
         }
 
         /**
-         * <p>Specifies whether the table is an external table.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>true</p>
+         * <p>Indicates whether the table is an external table.</p>
          */
         public Builder isExternal(Boolean isExternal) {
             this.isExternal = isExternal;
@@ -341,9 +329,6 @@ public class Table extends TeaModel {
 
         /**
          * <p>The name of the table.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>table_test</p>
          */
         public Builder name(String name) {
             this.name = name;
@@ -352,9 +337,6 @@ public class Table extends TeaModel {
 
         /**
          * <p>The owner of the table.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>acs:ram::[accountId]:root</p>
          */
         public Builder owner(String owner) {
             this.owner = owner;
@@ -363,9 +345,6 @@ public class Table extends TeaModel {
 
         /**
          * <p>The path of the table.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>oss://clg-paimon-xxx/db-xxx/tbl-xxxx</p>
          */
         public Builder path(String path) {
             this.path = path;
@@ -373,7 +352,7 @@ public class Table extends TeaModel {
         }
 
         /**
-         * <p>The table schema information.</p>
+         * <p>The table schema.</p>
          */
         public Builder schema(Schema schema) {
             this.schema = schema;
@@ -381,10 +360,7 @@ public class Table extends TeaModel {
         }
 
         /**
-         * <p>The ID of the table schema information.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>1</p>
+         * <p>The ID of the table schema.</p>
          */
         public Builder schemaId(Long schemaId) {
             this.schemaId = schemaId;
@@ -392,10 +368,7 @@ public class Table extends TeaModel {
         }
 
         /**
-         * <p>The table status. A value of active indicates that the table is normal. A value of retained indicates that the table is soft-deleted but still retained in the recycle bin. A value of releasing indicates that the table is about to be permanently purged.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>active</p>
+         * status.
          */
         public Builder status(String status) {
             this.status = status;
@@ -403,10 +376,7 @@ public class Table extends TeaModel {
         }
 
         /**
-         * <p>The storage class transition status.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>None</p>
+         * storageAction.
          */
         public Builder storageAction(String storageAction) {
             this.storageAction = storageAction;
@@ -414,10 +384,7 @@ public class Table extends TeaModel {
         }
 
         /**
-         * <p>The parameters for the storage action.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>{&quot;storage-lifecycle.restore-state.duration-day&quot;:&quot;1&quot;}</p>
+         * storageActionParams.
          */
         public Builder storageActionParams(java.util.Map<String, String> storageActionParams) {
             this.storageActionParams = storageActionParams;
@@ -425,10 +392,7 @@ public class Table extends TeaModel {
         }
 
         /**
-         * <p>The time of the storage class transition.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>1764556155852</p>
+         * storageActionTimestamp.
          */
         public Builder storageActionTimestamp(Long storageActionTimestamp) {
             this.storageActionTimestamp = storageActionTimestamp;
@@ -436,10 +400,7 @@ public class Table extends TeaModel {
         }
 
         /**
-         * <p>The storage class.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>STANDARD</p>
+         * storageClass.
          */
         public Builder storageClass(String storageClass) {
             this.storageClass = storageClass;
@@ -447,10 +408,7 @@ public class Table extends TeaModel {
         }
 
         /**
-         * <p>The refresh status of the storage class.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>CONFIRMED</p>
+         * storageRefreshStatus.
          */
         public Builder storageRefreshStatus(String storageRefreshStatus) {
             this.storageRefreshStatus = storageRefreshStatus;
@@ -458,10 +416,7 @@ public class Table extends TeaModel {
         }
 
         /**
-         * <p>The type.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>PAIMON</p>
+         * type.
          */
         public Builder type(String type) {
             this.type = type;
@@ -469,10 +424,7 @@ public class Table extends TeaModel {
         }
 
         /**
-         * <p>The update time.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>1741266704867</p>
+         * <p>The time when the table was last updated.</p>
          */
         public Builder updatedAt(Long updatedAt) {
             this.updatedAt = updatedAt;
@@ -480,10 +432,7 @@ public class Table extends TeaModel {
         }
 
         /**
-         * <p>The updater.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>acs:ram::[accountId]:root</p>
+         * <p>The user who last updated the table.</p>
          */
         public Builder updatedBy(String updatedBy) {
             this.updatedBy = updatedBy;

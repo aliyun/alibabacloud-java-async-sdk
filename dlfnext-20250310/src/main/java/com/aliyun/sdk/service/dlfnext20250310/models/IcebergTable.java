@@ -171,7 +171,7 @@ public class IcebergTable extends TeaModel {
         } 
 
         /**
-         * <p>The table creation time.</p>
+         * <p>The time when the table was created.</p>
          * 
          * <strong>example:</strong>
          * <p>1747120676378</p>
@@ -182,7 +182,7 @@ public class IcebergTable extends TeaModel {
         }
 
         /**
-         * <p>The table creator.</p>
+         * <p>The user who created the table.</p>
          * 
          * <strong>example:</strong>
          * <p>acs:ram::1045689747920334:root</p>
@@ -201,7 +201,7 @@ public class IcebergTable extends TeaModel {
         }
 
         /**
-         * <p>The table UUID.</p>
+         * <p>The universally unique identifier (UUID) of the table.</p>
          * 
          * <strong>example:</strong>
          * <p>tbl-424fc31c-4876-4df5-97a5-c78f3046e739</p>
@@ -212,7 +212,7 @@ public class IcebergTable extends TeaModel {
         }
 
         /**
-         * <p>The table name.</p>
+         * <p>The name of the table.</p>
          * 
          * <strong>example:</strong>
          * <p>table1</p>
@@ -234,7 +234,7 @@ public class IcebergTable extends TeaModel {
         }
 
         /**
-         * <p>The table URI.</p>
+         * <p>The path of the table.</p>
          * 
          * <strong>example:</strong>
          * <p>oss://clg-iceberg-bcc387be9d24490da5f194bbaf990906/ns-b314a3c3-dff5-4e30-8ba2-0493a60566c7.db/iceberg-tbl-56539259-1879-4d6d-bd6e-d1ddb3364cc9</p>

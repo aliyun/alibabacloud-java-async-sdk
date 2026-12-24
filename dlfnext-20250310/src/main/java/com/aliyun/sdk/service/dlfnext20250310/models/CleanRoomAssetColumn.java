@@ -67,7 +67,7 @@ public class CleanRoomAssetColumn extends TeaModel {
         } 
 
         /**
-         * <p>The name of the field in the source table.</p>
+         * <p>源表中的字段名称。</p>
          * 
          * <strong>example:</strong>
          * <p>user_id</p>
@@ -78,7 +78,7 @@ public class CleanRoomAssetColumn extends TeaModel {
         }
 
         /**
-         * <p>The data type string of the field in the source table, such as STRING, BIGINT, INT, or DOUBLE.</p>
+         * <p>源表字段的数据类型字符串（例如 STRING、BIGINT、INT、DOUBLE 等）。</p>
          * 
          * <strong>example:</strong>
          * <p>STRING</p>

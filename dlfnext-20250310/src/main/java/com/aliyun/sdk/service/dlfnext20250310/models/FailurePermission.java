@@ -81,9 +81,6 @@ public class FailurePermission extends TeaModel {
 
         /**
          * <p>The error code.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>空</p>
          */
         public Builder errorCode(String errorCode) {
             this.errorCode = errorCode;
@@ -92,9 +89,6 @@ public class FailurePermission extends TeaModel {
 
         /**
          * <p>The error message.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>空</p>
          */
         public Builder errorMessage(String errorMessage) {
             this.errorMessage = errorMessage;

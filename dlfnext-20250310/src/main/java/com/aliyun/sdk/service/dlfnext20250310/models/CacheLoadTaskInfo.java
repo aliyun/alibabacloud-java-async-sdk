@@ -262,10 +262,7 @@ public class CacheLoadTaskInfo extends TeaModel {
         } 
 
         /**
-         * <p>The data catalog ID.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>clg-paimon-xxxx</p>
+         * catalogId.
          */
         public Builder catalogId(String catalogId) {
             this.catalogId = catalogId;
@@ -273,10 +270,7 @@ public class CacheLoadTaskInfo extends TeaModel {
         }
 
         /**
-         * <p>The number of files for which cache loading is completed.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>100</p>
+         * completedFiles.
          */
         public Builder completedFiles(Long completedFiles) {
             this.completedFiles = completedFiles;
@@ -284,10 +278,7 @@ public class CacheLoadTaskInfo extends TeaModel {
         }
 
         /**
-         * <p>The database name.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>database_name</p>
+         * database.
          */
         public Builder database(String database) {
             this.database = database;
@@ -295,10 +286,7 @@ public class CacheLoadTaskInfo extends TeaModel {
         }
 
         /**
-         * <p>The number of enumerated files.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>100</p>
+         * enumeratedFiles.
          */
         public Builder enumeratedFiles(Long enumeratedFiles) {
             this.enumeratedFiles = enumeratedFiles;
@@ -306,10 +294,7 @@ public class CacheLoadTaskInfo extends TeaModel {
         }
 
         /**
-         * <p>The file enumeration completion status.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>true</p>
+         * enumerationDone.
          */
         public Builder enumerationDone(Boolean enumerationDone) {
             this.enumerationDone = enumerationDone;
@@ -317,10 +302,7 @@ public class CacheLoadTaskInfo extends TeaModel {
         }
 
         /**
-         * <p>The additional parameters.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>{&quot;key1&quot;:&quot;value1&quot;,&quot;key2&quot;:&quot;value2&quot;}</p>
+         * extraOptions.
          */
         public Builder extraOptions(java.util.Map<String, String> extraOptions) {
             this.extraOptions = extraOptions;
@@ -328,10 +310,7 @@ public class CacheLoadTaskInfo extends TeaModel {
         }
 
         /**
-         * <p>The number of files for which cache loading failed.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>0</p>
+         * failedFiles.
          */
         public Builder failedFiles(Long failedFiles) {
             this.failedFiles = failedFiles;
@@ -339,10 +318,7 @@ public class CacheLoadTaskInfo extends TeaModel {
         }
 
         /**
-         * <p>The most recent error message, which is empty when the task runs normally.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>null</p>
+         * lastError.
          */
         public Builder lastError(String lastError) {
             this.lastError = lastError;
@@ -350,10 +326,7 @@ public class CacheLoadTaskInfo extends TeaModel {
         }
 
         /**
-         * <p>The number of bytes loaded into the cache.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>1024</p>
+         * loadedBytes.
          */
         public Builder loadedBytes(Long loadedBytes) {
             this.loadedBytes = loadedBytes;
@@ -361,10 +334,7 @@ public class CacheLoadTaskInfo extends TeaModel {
         }
 
         /**
-         * <p>The storage location.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>oss://clg-xxxx/db-xxxx/tbl-xxxx</p>
+         * path.
          */
         public Builder path(String path) {
             this.path = path;
@@ -372,10 +342,7 @@ public class CacheLoadTaskInfo extends TeaModel {
         }
 
         /**
-         * <p>The start time of the task execution, in milliseconds.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>1790576716926</p>
+         * startedAt.
          */
         public Builder startedAt(Long startedAt) {
             this.startedAt = startedAt;
@@ -383,10 +350,7 @@ public class CacheLoadTaskInfo extends TeaModel {
         }
 
         /**
-         * <p>The task execution status.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>SUCCEEDED</p>
+         * status.
          */
         public Builder status(String status) {
             this.status = status;
@@ -394,10 +358,7 @@ public class CacheLoadTaskInfo extends TeaModel {
         }
 
         /**
-         * <p>The table name.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>table_name</p>
+         * table.
          */
         public Builder table(String table) {
             this.table = table;
@@ -405,10 +366,7 @@ public class CacheLoadTaskInfo extends TeaModel {
         }
 
         /**
-         * <p>The task ID.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>lc-81afc0f7812ec737-1790576716926</p>
+         * taskId.
          */
         public Builder taskId(String taskId) {
             this.taskId = taskId;
@@ -416,10 +374,7 @@ public class CacheLoadTaskInfo extends TeaModel {
         }
 
         /**
-         * <p>The time when the task was updated, in milliseconds.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>1790576746926</p>
+         * taskUpdatedAt.
          */
         public Builder taskUpdatedAt(Long taskUpdatedAt) {
             this.taskUpdatedAt = taskUpdatedAt;
@@ -427,10 +382,7 @@ public class CacheLoadTaskInfo extends TeaModel {
         }
 
         /**
-         * <p>The total number of bytes.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>1024</p>
+         * totalBytes.
          */
         public Builder totalBytes(Long totalBytes) {
             this.totalBytes = totalBytes;
@@ -438,10 +390,7 @@ public class CacheLoadTaskInfo extends TeaModel {
         }
 
         /**
-         * <p>The total number of files.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>100</p>
+         * totalFiles.
          */
         public Builder totalFiles(Long totalFiles) {
             this.totalFiles = totalFiles;

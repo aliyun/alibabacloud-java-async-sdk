@@ -171,10 +171,7 @@ public class JuiceMeta extends TeaModel {
         } 
 
         /**
-         * <p>The catalog ID.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>clg-paimon-0123456789abcdef0123456789abcdef</p>
+         * catalogId.
          */
         public Builder catalogId(String catalogId) {
             this.catalogId = catalogId;
@@ -182,10 +179,7 @@ public class JuiceMeta extends TeaModel {
         }
 
         /**
-         * <p>The comment.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>shared training data</p>
+         * comment.
          */
         public Builder comment(String comment) {
             this.comment = comment;
@@ -193,10 +187,7 @@ public class JuiceMeta extends TeaModel {
         }
 
         /**
-         * <p>The creation time. UNIX timestamp in milliseconds.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>1704067200000</p>
+         * createdAt.
          */
         public Builder createdAt(Long createdAt) {
             this.createdAt = createdAt;
@@ -204,10 +195,7 @@ public class JuiceMeta extends TeaModel {
         }
 
         /**
-         * <p>The data storage directory.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>oss://example-bucket/db-0123.db/obj_tbl-0123</p>
+         * location.
          */
         public Builder location(String location) {
             this.location = location;
@@ -215,10 +203,7 @@ public class JuiceMeta extends TeaModel {
         }
 
         /**
-         * <p>The file system mount address.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>dlf://example.com:12345/example-volume</p>
+         * metaAddress.
          */
         public Builder metaAddress(String metaAddress) {
             this.metaAddress = metaAddress;
@@ -226,10 +211,7 @@ public class JuiceMeta extends TeaModel {
         }
 
         /**
-         * <p>The JuiceMeta instance name.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>fs1</p>
+         * name.
          */
         public Builder name(String name) {
             this.name = name;
@@ -237,10 +219,7 @@ public class JuiceMeta extends TeaModel {
         }
 
         /**
-         * <p>The instance status. Valid values: CREATING, RUNNING, CREATE_FAILED, DELETING, and DELETE_FAILED.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>RUNNING</p>
+         * status.
          */
         public Builder status(String status) {
             this.status = status;
@@ -248,10 +227,7 @@ public class JuiceMeta extends TeaModel {
         }
 
         /**
-         * <p>The VPC ID.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>vpc-bp1example</p>
+         * vpcId.
          */
         public Builder vpcId(String vpcId) {
             this.vpcId = vpcId;
@@ -259,10 +235,7 @@ public class JuiceMeta extends TeaModel {
         }
 
         /**
-         * <p>The vSwitch ID.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>vsw-bp1example</p>
+         * vswitchId.
          */
         public Builder vswitchId(String vswitchId) {
             this.vswitchId = vswitchId;
@@ -270,10 +243,7 @@ public class JuiceMeta extends TeaModel {
         }
 
         /**
-         * <p>The zone ID.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>cn-hangzhou-j</p>
+         * zoneId.
          */
         public Builder zoneId(String zoneId) {
             this.zoneId = zoneId;

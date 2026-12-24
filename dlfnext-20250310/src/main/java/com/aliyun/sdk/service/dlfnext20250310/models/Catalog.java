@@ -197,10 +197,7 @@ public class Catalog extends TeaModel {
         } 
 
         /**
-         * <p>The creation time.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>1744970111419</p>
+         * <p>The time when the catalog was created.</p>
          */
         public Builder createdAt(Long createdAt) {
             this.createdAt = createdAt;
@@ -208,10 +205,7 @@ public class Catalog extends TeaModel {
         }
 
         /**
-         * <p>The creator.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>acs:ram::[accountId]:root</p>
+         * <p>The user who created the catalog.</p>
          */
         public Builder createdBy(String createdBy) {
             this.createdBy = createdBy;
@@ -220,9 +214,6 @@ public class Catalog extends TeaModel {
 
         /**
          * <p>The ID of the data catalog.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>clg-paimon-xxxx</p>
          */
         public Builder id(String id) {
             this.id = id;
@@ -230,10 +221,7 @@ public class Catalog extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the data catalog is shared.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>false</p>
+         * isShared.
          */
         public Builder isShared(Boolean isShared) {
             this.isShared = isShared;
@@ -242,9 +230,6 @@ public class Catalog extends TeaModel {
 
         /**
          * <p>The name of the data catalog.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>test_catalog</p>
          */
         public Builder name(String name) {
             this.name = name;
@@ -252,10 +237,7 @@ public class Catalog extends TeaModel {
         }
 
         /**
-         * <p>The extended options.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>{&quot;comment&quot;:&quot;Example catalog&quot;}</p>
+         * <p>The extension options.</p>
          */
         public Builder options(java.util.Map<String, String> options) {
             this.options = options;
@@ -264,9 +246,6 @@ public class Catalog extends TeaModel {
 
         /**
          * <p>The owner.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>acs:ram::[accountId]:root</p>
          */
         public Builder owner(String owner) {
             this.owner = owner;
@@ -274,10 +253,7 @@ public class Catalog extends TeaModel {
         }
 
         /**
-         * <p>The share ID.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>share-xxxx</p>
+         * shareId.
          */
         public Builder shareId(String shareId) {
             this.shareId = shareId;
@@ -285,18 +261,7 @@ public class Catalog extends TeaModel {
         }
 
         /**
-         * <p>The status.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>NEW
-         * INITIALIZING
-         * INITIALIZE_FAILED
-         * RUNNING
-         * TERMINATED
-         * DELETING
-         * DELETE_FAILED 
-         * DELETED
-         * STORAGE_RESTRICTED</p>
+         * <p>The status of the catalog.</p>
          */
         public Builder status(String status) {
             this.status = status;
@@ -304,10 +269,7 @@ public class Catalog extends TeaModel {
         }
 
         /**
-         * <p>The type.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>PAIMON</p>
+         * type.
          */
         public Builder type(String type) {
             this.type = type;
@@ -315,10 +277,7 @@ public class Catalog extends TeaModel {
         }
 
         /**
-         * <p>The last update time.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>1744970111419</p>
+         * <p>The time when the catalog was last modified.</p>
          */
         public Builder updatedAt(Long updatedAt) {
             this.updatedAt = updatedAt;
@@ -326,10 +285,7 @@ public class Catalog extends TeaModel {
         }
 
         /**
-         * <p>The last updater.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>acs:ram::[accountId]:root</p>
+         * <p>The user who last modified the catalog.</p>
          */
         public Builder updatedBy(String updatedBy) {
             this.updatedBy = updatedBy;

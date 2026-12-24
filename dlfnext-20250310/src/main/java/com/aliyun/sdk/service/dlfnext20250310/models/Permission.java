@@ -185,9 +185,6 @@ public class Permission extends TeaModel {
 
         /**
          * <p>The access type.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>DROP</p>
          */
         public Builder access(String access) {
             this.access = access;
@@ -195,14 +192,7 @@ public class Permission extends TeaModel {
         }
 
         /**
-         * <p>The column masking transformation rules mapped by column name. The key is the column name, and the value is the corresponding masking transformation configuration.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>{
-         *   &quot;phone&quot;: {
-         *     &quot;expression&quot;: &quot;CONCAT(&quot;<em><strong>-</strong>-</em>***&quot;)&quot;
-         *   }
-         * }</p>
+         * columnMasking.
          */
         public Builder columnMasking(java.util.Map<String, ColumnMask> columnMasking) {
             this.columnMasking = columnMasking;
@@ -210,7 +200,7 @@ public class Permission extends TeaModel {
         }
 
         /**
-         * <p>The custom columns.</p>
+         * columns.
          */
         public Builder columns(Columns columns) {
             this.columns = columns;
@@ -219,9 +209,6 @@ public class Permission extends TeaModel {
 
         /**
          * <p>The database name.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>database_name</p>
          */
         public Builder database(String database) {
             this.database = database;
@@ -229,10 +216,7 @@ public class Permission extends TeaModel {
         }
 
         /**
-         * <p>The expiration time.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>1762398431157</p>
+         * expireTime.
          */
         public Builder expireTime(String expireTime) {
             this.expireTime = expireTime;
@@ -240,10 +224,7 @@ public class Permission extends TeaModel {
         }
 
         /**
-         * <p>The function name.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>function_name</p>
+         * function.
          */
         public Builder function(String function) {
             this.function = function;
@@ -251,10 +232,7 @@ public class Permission extends TeaModel {
         }
 
         /**
-         * <p>The user resource descriptor.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>acs:ram::[accountId]:user/user_name</p>
+         * <p>The resource descriptor for the user.</p>
          */
         public Builder principal(String principal) {
             this.principal = principal;
@@ -262,10 +240,7 @@ public class Permission extends TeaModel {
         }
 
         /**
-         * <p>The permission resource type.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>CATALOG</p>
+         * <p>The resource type.</p>
          */
         public Builder resourceType(String resourceType) {
             this.resourceType = resourceType;
@@ -273,7 +248,7 @@ public class Permission extends TeaModel {
         }
 
         /**
-         * <p>The row filter.</p>
+         * rowFilter.
          */
         public Builder rowFilter(RowFilter rowFilter) {
             this.rowFilter = rowFilter;
@@ -281,10 +256,7 @@ public class Permission extends TeaModel {
         }
 
         /**
-         * <p>The table name.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>table_name</p>
+         * <p>The data table name.</p>
          */
         public Builder table(String table) {
             this.table = table;
@@ -292,10 +264,7 @@ public class Permission extends TeaModel {
         }
 
         /**
-         * <p>The view name.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>view_name</p>
+         * view.
          */
         public Builder view(String view) {
             this.view = view;
@@ -361,7 +330,7 @@ public class Permission extends TeaModel {
             } 
 
             /**
-             * <p>The list of included column names.</p>
+             * columnNames.
              */
             public Builder columnNames(java.util.List<String> columnNames) {
                 this.columnNames = columnNames;
@@ -369,7 +338,7 @@ public class Permission extends TeaModel {
             }
 
             /**
-             * <p>The list of excluded column names.</p>
+             * excludedColumnNames.
              */
             public Builder excludedColumnNames(java.util.List<String> excludedColumnNames) {
                 this.excludedColumnNames = excludedColumnNames;

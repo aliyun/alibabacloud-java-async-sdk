@@ -93,7 +93,7 @@ public class Transform extends TeaModel {
         } 
 
         /**
-         * <p>The target data type.</p>
+         * castType.
          */
         public Builder castType(FullDataType castType) {
             this.castType = castType;
@@ -101,7 +101,7 @@ public class Transform extends TeaModel {
         }
 
         /**
-         * <p>The field reference object.</p>
+         * fieldRef.
          */
         public Builder fieldRef(FieldRef fieldRef) {
             this.fieldRef = fieldRef;
@@ -109,7 +109,7 @@ public class Transform extends TeaModel {
         }
 
         /**
-         * <p>The input parameters.</p>
+         * inputs.
          */
         public Builder inputs(java.util.List<TransformInput> inputs) {
             this.inputs = inputs;
@@ -117,10 +117,7 @@ public class Transform extends TeaModel {
         }
 
         /**
-         * <p>The name of the transformation function.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>transform_name</p>
+         * name.
          */
         public Builder name(String name) {
             this.name = name;

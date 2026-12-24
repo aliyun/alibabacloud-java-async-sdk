@@ -80,7 +80,7 @@ public class Move extends TeaModel {
         } 
 
         /**
-         * <p>The name of the column.</p>
+         * <p>The name of the field.</p>
          * 
          * <strong>example:</strong>
          * <p>other_col_test</p>
@@ -91,7 +91,7 @@ public class Move extends TeaModel {
         }
 
         /**
-         * <p>The name of the reference column.</p>
+         * <p>The name of the reference field.</p>
          * 
          * <strong>example:</strong>
          * <p>col_test</p>
@@ -102,7 +102,7 @@ public class Move extends TeaModel {
         }
 
         /**
-         * <p>The move type.</p>
+         * <p>The type of shift.</p>
          * 
          * <strong>example:</strong>
          * <p>FIRST</p>

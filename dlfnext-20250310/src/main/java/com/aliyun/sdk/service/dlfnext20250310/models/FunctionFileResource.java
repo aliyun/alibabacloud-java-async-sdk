@@ -67,10 +67,7 @@ public class FunctionFileResource extends TeaModel {
         } 
 
         /**
-         * <p>The resource type.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>JAR</p>
+         * resourceType.
          */
         public Builder resourceType(String resourceType) {
             this.resourceType = resourceType;
@@ -78,10 +75,7 @@ public class FunctionFileResource extends TeaModel {
         }
 
         /**
-         * <p>The resource path.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>oss://tmp/SimpleUdf.jar</p>
+         * uri.
          */
         public Builder uri(String uri) {
             this.uri = uri;

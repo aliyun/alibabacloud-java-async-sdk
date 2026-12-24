@@ -120,9 +120,6 @@ public class FunctionDefinition extends TeaModel {
 
         /**
          * <p>required in FileFunctionDefinition</p>
-         * 
-         * <strong>example:</strong>
-         * <p>com.aliyun.pai.flinkjob.udf.CtrKV</p>
          */
         public Builder className(String className) {
             this.className = className;
@@ -131,9 +128,6 @@ public class FunctionDefinition extends TeaModel {
 
         /**
          * <p>required in SQLFunctionDefinition/LambdaFunctionDefinition</p>
-         * 
-         * <strong>example:</strong>
-         * <p>{}</p>
          */
         public Builder definition(String definition) {
             this.definition = definition;
@@ -150,9 +144,6 @@ public class FunctionDefinition extends TeaModel {
 
         /**
          * <p>required in FileFunctionDefinition</p>
-         * 
-         * <strong>example:</strong>
-         * <p>function_name</p>
          */
         public Builder functionName(String functionName) {
             this.functionName = functionName;
@@ -161,9 +152,6 @@ public class FunctionDefinition extends TeaModel {
 
         /**
          * <p>required in LambdaFunctionDefinition/FileFunctionDefinition</p>
-         * 
-         * <strong>example:</strong>
-         * <p>zh-CN</p>
          */
         public Builder language(String language) {
             this.language = language;
@@ -171,10 +159,7 @@ public class FunctionDefinition extends TeaModel {
         }
 
         /**
-         * <p>The type.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>PAIMON</p>
+         * type.
          */
         public Builder type(String type) {
             this.type = type;

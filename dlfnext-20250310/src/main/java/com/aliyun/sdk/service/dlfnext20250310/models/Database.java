@@ -184,7 +184,7 @@ public class Database extends TeaModel {
         } 
 
         /**
-         * <p>The creation time.</p>
+         * <p>The time when the database was created.</p>
          * 
          * <strong>example:</strong>
          * <p>1744970111419</p>
@@ -195,7 +195,7 @@ public class Database extends TeaModel {
         }
 
         /**
-         * <p>The creator.</p>
+         * <p>The user who created the database.</p>
          * 
          * <strong>example:</strong>
          * <p>acs:ram::[accountId]:root</p>
@@ -206,7 +206,7 @@ public class Database extends TeaModel {
         }
 
         /**
-         * <p>The database UUID.</p>
+         * <p>The UUID of the database.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -217,7 +217,7 @@ public class Database extends TeaModel {
         }
 
         /**
-         * <p>The database storage path.</p>
+         * <p>The storage path of the database.</p>
          * 
          * <strong>example:</strong>
          * <p>oss://clg-paimon-xxx/db-xxx</p>
@@ -228,7 +228,7 @@ public class Database extends TeaModel {
         }
 
         /**
-         * <p>The database name.</p>
+         * <p>The name of the database.</p>
          * 
          * <strong>example:</strong>
          * <p>test_database</p>
@@ -239,10 +239,7 @@ public class Database extends TeaModel {
         }
 
         /**
-         * <p>The extended options.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>{&quot;comment&quot;:&quot;Created by test&quot;}</p>
+         * <p>The extension options.</p>
          */
         public Builder options(java.util.Map<String, String> options) {
             this.options = options;
@@ -250,7 +247,7 @@ public class Database extends TeaModel {
         }
 
         /**
-         * <p>The database owner.</p>
+         * <p>The owner of the database.</p>
          * 
          * <strong>example:</strong>
          * <p>acs:ram::[accountId]:root</p>
@@ -261,10 +258,7 @@ public class Database extends TeaModel {
         }
 
         /**
-         * <p>The database status.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>active</p>
+         * status.
          */
         public Builder status(String status) {
             this.status = status;
@@ -272,10 +266,7 @@ public class Database extends TeaModel {
         }
 
         /**
-         * <p>The number of tables in the database.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>0</p>
+         * tableCount.
          */
         public Builder tableCount(Long tableCount) {
             this.tableCount = tableCount;
@@ -283,7 +274,7 @@ public class Database extends TeaModel {
         }
 
         /**
-         * <p>The update time.</p>
+         * <p>The time when the database was last updated.</p>
          * 
          * <strong>example:</strong>
          * <p>1744970111419</p>
@@ -294,7 +285,7 @@ public class Database extends TeaModel {
         }
 
         /**
-         * <p>The updater.</p>
+         * <p>The user who last updated the database.</p>
          * 
          * <strong>example:</strong>
          * <p>acs:ram::[accountId]:root</p>

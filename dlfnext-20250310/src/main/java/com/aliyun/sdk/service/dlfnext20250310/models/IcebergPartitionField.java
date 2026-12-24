@@ -126,7 +126,7 @@ public class IcebergPartitionField extends TeaModel {
         }
 
         /**
-         * <p>The transform rule.</p>
+         * <p>The transformation rule.</p>
          * 
          * <strong>example:</strong>
          * <p>day</p>

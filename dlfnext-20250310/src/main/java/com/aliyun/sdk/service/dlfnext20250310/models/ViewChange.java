@@ -119,10 +119,7 @@ public class ViewChange extends TeaModel {
         } 
 
         /**
-         * <p>The type of the view change operation.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>updateComment</p>
+         * action.
          */
         public Builder action(String action) {
             this.action = action;
@@ -130,10 +127,7 @@ public class ViewChange extends TeaModel {
         }
 
         /**
-         * <p>The view comment. Required when you perform the updateComment operation.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>View update description</p>
+         * <p>required in UpdateComment</p>
          */
         public Builder comment(String comment) {
             this.comment = comment;
@@ -141,10 +135,7 @@ public class ViewChange extends TeaModel {
         }
 
         /**
-         * <p>The dialect used in the view query statement. Required when you perform the addDialect, updateDialect, or dropDialect operation.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>flink</p>
+         * <p>required in AddDialect/UpdateDialect/DropDialect</p>
          */
         public Builder dialect(String dialect) {
             this.dialect = dialect;
@@ -152,10 +143,7 @@ public class ViewChange extends TeaModel {
         }
 
         /**
-         * <p>The key of the view property. Required when you perform the setOption or removeOption operation.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>view_option</p>
+         * <p>required in SetOption/RemoveOption</p>
          */
         public Builder key(String key) {
             this.key = key;
@@ -163,10 +151,7 @@ public class ViewChange extends TeaModel {
         }
 
         /**
-         * <p>The view query statement. Required when you perform the addDialect or updateDialect operation.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>SELECT region, SUM(amount) AS total_amount FROM sales GROUP BY region</p>
+         * <p>required in AddDialect/UpdateDialect</p>
          */
         public Builder query(String query) {
             this.query = query;
@@ -174,10 +159,7 @@ public class ViewChange extends TeaModel {
         }
 
         /**
-         * <p>The value of the view property. Required when you perform the setOption operation.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>enabled</p>
+         * <p>required in SetOption</p>
          */
         public Builder value(String value) {
             this.value = value;

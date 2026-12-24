@@ -80,10 +80,7 @@ public class FieldRef extends TeaModel {
         } 
 
         /**
-         * <p>The data sequence of the field.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>1</p>
+         * index.
          */
         public Builder index(Integer index) {
             this.index = index;
@@ -91,10 +88,7 @@ public class FieldRef extends TeaModel {
         }
 
         /**
-         * <p>The field name.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>name</p>
+         * name.
          */
         public Builder name(String name) {
             this.name = name;
@@ -102,7 +96,7 @@ public class FieldRef extends TeaModel {
         }
 
         /**
-         * <p>The data type of the field.</p>
+         * type.
          */
         public Builder type(FullDataType type) {
             this.type = type;

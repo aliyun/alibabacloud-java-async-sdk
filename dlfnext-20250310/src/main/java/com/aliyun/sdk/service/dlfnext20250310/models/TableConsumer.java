@@ -80,10 +80,7 @@ public class TableConsumer extends TeaModel {
         } 
 
         /**
-         * <p>Consumer ID</p>
-         * 
-         * <strong>example:</strong>
-         * <p>paimon-table1-id</p>
+         * consumerId.
          */
         public Builder consumerId(String consumerId) {
             this.consumerId = consumerId;
@@ -91,10 +88,7 @@ public class TableConsumer extends TeaModel {
         }
 
         /**
-         * <p>The last modified time of the consumer file in Unix milliseconds.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>1791792221185</p>
+         * lastModifiedTime.
          */
         public Builder lastModifiedTime(Long lastModifiedTime) {
             this.lastModifiedTime = lastModifiedTime;
@@ -102,10 +96,7 @@ public class TableConsumer extends TeaModel {
         }
 
         /**
-         * <p>The ID of the next snapshot to be consumed.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>123</p>
+         * nextSnapshot.
          */
         public Builder nextSnapshot(Long nextSnapshot) {
             this.nextSnapshot = nextSnapshot;

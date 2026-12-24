@@ -171,7 +171,7 @@ public class Share extends TeaModel {
         } 
 
         /**
-         * <p>The comment information of the share.</p>
+         * <p>The comment on the share.</p>
          * 
          * <strong>example:</strong>
          * <p>demo</p>
@@ -182,7 +182,7 @@ public class Share extends TeaModel {
         }
 
         /**
-         * <p>The creation time of the share.</p>
+         * <p>The time when the share was created.</p>
          * 
          * <strong>example:</strong>
          * <p>1744970111419</p>
@@ -193,7 +193,7 @@ public class Share extends TeaModel {
         }
 
         /**
-         * <p>The creator.</p>
+         * <p>The user who created the share.</p>
          * 
          * <strong>example:</strong>
          * <p>acs:ram::[accountId]:root</p>
@@ -204,10 +204,7 @@ public class Share extends TeaModel {
         }
 
         /**
-         * <p>Specifies whether write operations are allowed on shared resources.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>false</p>
+         * enableWrite.
          */
         public Builder enableWrite(Boolean enableWrite) {
             this.enableWrite = enableWrite;
@@ -259,7 +256,7 @@ public class Share extends TeaModel {
         }
 
         /**
-         * <p>The update time.</p>
+         * <p>The time when the share was last updated.</p>
          * 
          * <strong>example:</strong>
          * <p>1744970111419</p>
@@ -270,7 +267,7 @@ public class Share extends TeaModel {
         }
 
         /**
-         * <p>The updater.</p>
+         * <p>The user who last updated the share.</p>
          * 
          * <strong>example:</strong>
          * <p>acs:ram::[accountId]:root</p>

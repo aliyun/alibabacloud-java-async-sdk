@@ -78,7 +78,7 @@ public class PartitionSummaries extends TeaModel {
         }
 
         /**
-         * <p>The partitions.</p>
+         * <p>A list of partition storage overviews.</p>
          */
         public Builder partitions(java.util.List<PartitionSummary> partitions) {
             this.partitions = partitions;

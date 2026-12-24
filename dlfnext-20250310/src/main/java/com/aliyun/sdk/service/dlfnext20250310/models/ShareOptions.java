@@ -93,10 +93,7 @@ public class ShareOptions extends TeaModel {
         } 
 
         /**
-         * <p>The maximum number of catalogs.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>100</p>
+         * catalogSizeLimit.
          */
         public Builder catalogSizeLimit(Integer catalogSizeLimit) {
             this.catalogSizeLimit = catalogSizeLimit;
@@ -104,10 +101,7 @@ public class ShareOptions extends TeaModel {
         }
 
         /**
-         * <p>The maximum number of recipients.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>100</p>
+         * receiverSizeLimit.
          */
         public Builder receiverSizeLimit(Integer receiverSizeLimit) {
             this.receiverSizeLimit = receiverSizeLimit;
@@ -115,10 +109,7 @@ public class ShareOptions extends TeaModel {
         }
 
         /**
-         * <p>The maximum shared resource count.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>100</p>
+         * shareResourceSizeLimit.
          */
         public Builder shareResourceSizeLimit(Integer shareResourceSizeLimit) {
             this.shareResourceSizeLimit = shareResourceSizeLimit;
@@ -126,10 +117,7 @@ public class ShareOptions extends TeaModel {
         }
 
         /**
-         * <p>The maximum number of shares.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>100</p>
+         * shareSizeLimit.
          */
         public Builder shareSizeLimit(Integer shareSizeLimit) {
             this.shareSizeLimit = shareSizeLimit;

@@ -80,7 +80,7 @@ public class CleanRoomAnalysisOutput extends TeaModel {
         } 
 
         /**
-         * <p>The maximum number of rows allowed for output in a single run. The value must be a positive integer ranging from 1 to 2147483646.</p>
+         * <p>单次运行允许输出的最大行数，须为正整数，范围 1 至 2147483646。</p>
          * 
          * <strong>example:</strong>
          * <p>10000</p>
@@ -91,7 +91,7 @@ public class CleanRoomAnalysisOutput extends TeaModel {
         }
 
         /**
-         * <p>The name of the logical output table, which must match the regular expression [a-z][a-z0-9_]{0,127}. At runtime, a runId suffix is appended, and the data is written directly to the destination Paimon database configured by the workspace creator.</p>
+         * <p>逻辑输出表名，匹配 [a-z][a-z0-9_]{0,127}；运行时附加 runId 后缀直接写入空间创建者配置的目标 Paimon 库。</p>
          * 
          * <strong>example:</strong>
          * <p>overlap_summary</p>
@@ -102,7 +102,7 @@ public class CleanRoomAnalysisOutput extends TeaModel {
         }
 
         /**
-         * <p>The destination output database information frozen when the analysis version is submitted. This information is derived from the outputDestination configuration of the workspace creator and does not need to be specified when submitting an analysis request.</p>
+         * <p>该分析版本提交时冻结的目标输出库信息（来自空间创建者的 outputDestination 配置），提交分析请求时无需填写。</p>
          */
         public Builder outputDestination(CleanRoomOutputDestination outputDestination) {
             this.outputDestination = outputDestination;

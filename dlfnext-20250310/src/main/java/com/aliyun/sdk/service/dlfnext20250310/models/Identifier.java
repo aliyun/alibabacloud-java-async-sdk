@@ -67,7 +67,7 @@ public class Identifier extends TeaModel {
         } 
 
         /**
-         * <p>The database name.</p>
+         * <p>Database name.</p>
          * 
          * <strong>example:</strong>
          * <p>database_name</p>
@@ -78,7 +78,7 @@ public class Identifier extends TeaModel {
         }
 
         /**
-         * <p>The table name.</p>
+         * <p>Table name.</p>
          * 
          * <strong>example:</strong>
          * <p>table_name</p>

@@ -249,10 +249,7 @@ public class PartitionSummary extends TeaModel {
         } 
 
         /**
-         * <p>The creation time of the partition.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>1744970111419</p>
+         * <p>The time when the partition was created.</p>
          */
         public Builder createdAt(Long createdAt) {
             this.createdAt = createdAt;
@@ -261,9 +258,6 @@ public class PartitionSummary extends TeaModel {
 
         /**
          * <p>The name of the database.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>default</p>
          */
         public Builder databaseName(String databaseName) {
             this.databaseName = databaseName;
@@ -272,9 +266,6 @@ public class PartitionSummary extends TeaModel {
 
         /**
          * <p>The time when the data was last accessed.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>1744970111419</p>
          */
         public Builder lastAccessTime(Long lastAccessTime) {
             this.lastAccessTime = lastAccessTime;
@@ -282,10 +273,7 @@ public class PartitionSummary extends TeaModel {
         }
 
         /**
-         * <p>The last requester.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>acs:ram::[accountId]:root</p>
+         * lastRequester.
          */
         public Builder lastRequester(String lastRequester) {
             this.lastRequester = lastRequester;
@@ -294,9 +282,6 @@ public class PartitionSummary extends TeaModel {
 
         /**
          * <p>The name of the partition.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>hh=18</p>
          */
         public Builder partitionName(String partitionName) {
             this.partitionName = partitionName;
@@ -304,10 +289,7 @@ public class PartitionSummary extends TeaModel {
         }
 
         /**
-         * <p>The storage action parameters.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>{&quot;storage-lifecycle.restore-state.duration-day&quot;:&quot;1&quot;}</p>
+         * storageActionParams.
          */
         public Builder storageActionParams(java.util.Map<String, String> storageActionParams) {
             this.storageActionParams = storageActionParams;
@@ -315,10 +297,7 @@ public class PartitionSummary extends TeaModel {
         }
 
         /**
-         * <p>The time when the storage class was changed.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>1764556155852</p>
+         * storageActionTimestamp.
          */
         public Builder storageActionTimestamp(Long storageActionTimestamp) {
             this.storageActionTimestamp = storageActionTimestamp;
@@ -326,10 +305,7 @@ public class PartitionSummary extends TeaModel {
         }
 
         /**
-         * <p>The storage class.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>STANDARD</p>
+         * storageClass.
          */
         public Builder storageClass(String storageClass) {
             this.storageClass = storageClass;
@@ -338,9 +314,6 @@ public class PartitionSummary extends TeaModel {
 
         /**
          * <p>The name of the table.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>table_name</p>
          */
         public Builder tableName(String tableName) {
             this.tableName = tableName;
@@ -348,10 +321,7 @@ public class PartitionSummary extends TeaModel {
         }
 
         /**
-         * <p>The top requester of the day.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>acs:ram::[accountId]:root</p>
+         * topRequester.
          */
         public Builder topRequester(String topRequester) {
             this.topRequester = topRequester;
@@ -359,10 +329,7 @@ public class PartitionSummary extends TeaModel {
         }
 
         /**
-         * <p>The total number of file accesses.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>10</p>
+         * totalFileAccessNum.
          */
         public Builder totalFileAccessNum(Long totalFileAccessNum) {
             this.totalFileAccessNum = totalFileAccessNum;
@@ -370,10 +337,7 @@ public class PartitionSummary extends TeaModel {
         }
 
         /**
-         * <p>The total number of file accesses in the last 30 days.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>100</p>
+         * totalFileAccessNum30d.
          */
         public Builder totalFileAccessNum30d(Long totalFileAccessNum30d) {
             this.totalFileAccessNum30d = totalFileAccessNum30d;
@@ -381,10 +345,7 @@ public class PartitionSummary extends TeaModel {
         }
 
         /**
-         * <p>The total number of file accesses in the last 7 days.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>70</p>
+         * totalFileAccessNum7d.
          */
         public Builder totalFileAccessNum7d(Long totalFileAccessNum7d) {
             this.totalFileAccessNum7d = totalFileAccessNum7d;
@@ -393,9 +354,6 @@ public class PartitionSummary extends TeaModel {
 
         /**
          * <p>The total number of files.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>2</p>
          */
         public Builder totalFileCount(Long totalFileCount) {
             this.totalFileCount = totalFileCount;
@@ -404,9 +362,6 @@ public class PartitionSummary extends TeaModel {
 
         /**
          * <p>The storage capacity in bytes.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>2048</p>
          */
         public Builder totalFileSizeInBytes(Long totalFileSizeInBytes) {
             this.totalFileSizeInBytes = totalFileSizeInBytes;
@@ -414,10 +369,7 @@ public class PartitionSummary extends TeaModel {
         }
 
         /**
-         * <p>The last update time.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>1744970111419</p>
+         * <p>The time of the last update.</p>
          */
         public Builder updatedAt(Long updatedAt) {
             this.updatedAt = updatedAt;
