@@ -22,6 +22,11 @@ public class ListCloudPermissionTemplatesRequest extends Request {
     private String regionId;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ApprovalExemptStatus")
+    @com.aliyun.core.annotation.Validation(maxLength = 32)
+    private String approvalExemptStatus;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("CloudAccountId")
     @com.aliyun.core.annotation.Validation(required = true, maxLength = 64)
     private String cloudAccountId;
@@ -59,9 +64,15 @@ public class ListCloudPermissionTemplatesRequest extends Request {
     @com.aliyun.core.annotation.NameInMap("NextToken")
     private String nextToken;
 
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("Status")
+    @com.aliyun.core.annotation.Validation(maxLength = 32)
+    private String status;
+
     private ListCloudPermissionTemplatesRequest(Builder builder) {
         super(builder);
         this.regionId = builder.regionId;
+        this.approvalExemptStatus = builder.approvalExemptStatus;
         this.cloudAccountId = builder.cloudAccountId;
         this.cloudPermissionTemplateNamePrefix = builder.cloudPermissionTemplateNamePrefix;
         this.cloudPermissionTemplateSharingMode = builder.cloudPermissionTemplateSharingMode;
@@ -70,6 +81,7 @@ public class ListCloudPermissionTemplatesRequest extends Request {
         this.instanceId = builder.instanceId;
         this.maxResults = builder.maxResults;
         this.nextToken = builder.nextToken;
+        this.status = builder.status;
     }
 
     public static Builder builder() {
@@ -90,6 +102,13 @@ public class ListCloudPermissionTemplatesRequest extends Request {
      */
     public String getRegionId() {
         return this.regionId;
+    }
+
+    /**
+     * @return approvalExemptStatus
+     */
+    public String getApprovalExemptStatus() {
+        return this.approvalExemptStatus;
     }
 
     /**
@@ -148,8 +167,16 @@ public class ListCloudPermissionTemplatesRequest extends Request {
         return this.nextToken;
     }
 
+    /**
+     * @return status
+     */
+    public String getStatus() {
+        return this.status;
+    }
+
     public static final class Builder extends Request.Builder<ListCloudPermissionTemplatesRequest, Builder> {
         private String regionId; 
+        private String approvalExemptStatus; 
         private String cloudAccountId; 
         private String cloudPermissionTemplateNamePrefix; 
         private String cloudPermissionTemplateSharingMode; 
@@ -158,6 +185,7 @@ public class ListCloudPermissionTemplatesRequest extends Request {
         private String instanceId; 
         private Long maxResults; 
         private String nextToken; 
+        private String status; 
 
         private Builder() {
             super();
@@ -166,6 +194,7 @@ public class ListCloudPermissionTemplatesRequest extends Request {
         private Builder(ListCloudPermissionTemplatesRequest request) {
             super(request);
             this.regionId = request.regionId;
+            this.approvalExemptStatus = request.approvalExemptStatus;
             this.cloudAccountId = request.cloudAccountId;
             this.cloudPermissionTemplateNamePrefix = request.cloudPermissionTemplateNamePrefix;
             this.cloudPermissionTemplateSharingMode = request.cloudPermissionTemplateSharingMode;
@@ -174,6 +203,7 @@ public class ListCloudPermissionTemplatesRequest extends Request {
             this.instanceId = request.instanceId;
             this.maxResults = request.maxResults;
             this.nextToken = request.nextToken;
+            this.status = request.status;
         } 
 
         /**
@@ -182,6 +212,18 @@ public class ListCloudPermissionTemplatesRequest extends Request {
         public Builder regionId(String regionId) {
             this.putHostParameter("RegionId", regionId);
             this.regionId = regionId;
+            return this;
+        }
+
+        /**
+         * <p>The status of the approval exemption configuration. Valid values: enabled and disabled. If this parameter is omitted, this condition is not restricted and intersects with other conditions.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>enabled</p>
+         */
+        public Builder approvalExemptStatus(String approvalExemptStatus) {
+            this.putQueryParameter("ApprovalExemptStatus", approvalExemptStatus);
+            this.approvalExemptStatus = approvalExemptStatus;
             return this;
         }
 
@@ -280,6 +322,18 @@ public class ListCloudPermissionTemplatesRequest extends Request {
         public Builder nextToken(String nextToken) {
             this.putQueryParameter("NextToken", nextToken);
             this.nextToken = nextToken;
+            return this;
+        }
+
+        /**
+         * <p>The status of the permission template. Valid values: initializing, init_failed, enabled, disabled, and updating. If this parameter is omitted, this condition is not restricted and intersects with other conditions.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>initializing</p>
+         */
+        public Builder status(String status) {
+            this.putQueryParameter("Status", status);
+            this.status = status;
             return this;
         }
 

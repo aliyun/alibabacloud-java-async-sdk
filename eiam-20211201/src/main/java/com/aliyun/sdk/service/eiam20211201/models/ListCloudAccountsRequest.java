@@ -22,6 +22,16 @@ public class ListCloudAccountsRequest extends Request {
     private String regionId;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("CloudAccountHealth")
+    @com.aliyun.core.annotation.Validation(maxLength = 32)
+    private String cloudAccountHealth;
+
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("CloudAccountNameStartsWith")
+    @com.aliyun.core.annotation.Validation(maxLength = 64)
+    private String cloudAccountNameStartsWith;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("Filter")
     private java.util.List<Filter> filter;
 
@@ -39,13 +49,21 @@ public class ListCloudAccountsRequest extends Request {
     @com.aliyun.core.annotation.NameInMap("NextToken")
     private String nextToken;
 
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("PrivilegeStatus")
+    @com.aliyun.core.annotation.Validation(maxLength = 32)
+    private String privilegeStatus;
+
     private ListCloudAccountsRequest(Builder builder) {
         super(builder);
         this.regionId = builder.regionId;
+        this.cloudAccountHealth = builder.cloudAccountHealth;
+        this.cloudAccountNameStartsWith = builder.cloudAccountNameStartsWith;
         this.filter = builder.filter;
         this.instanceId = builder.instanceId;
         this.maxResults = builder.maxResults;
         this.nextToken = builder.nextToken;
+        this.privilegeStatus = builder.privilegeStatus;
     }
 
     public static Builder builder() {
@@ -66,6 +84,20 @@ public class ListCloudAccountsRequest extends Request {
      */
     public String getRegionId() {
         return this.regionId;
+    }
+
+    /**
+     * @return cloudAccountHealth
+     */
+    public String getCloudAccountHealth() {
+        return this.cloudAccountHealth;
+    }
+
+    /**
+     * @return cloudAccountNameStartsWith
+     */
+    public String getCloudAccountNameStartsWith() {
+        return this.cloudAccountNameStartsWith;
     }
 
     /**
@@ -96,12 +128,22 @@ public class ListCloudAccountsRequest extends Request {
         return this.nextToken;
     }
 
+    /**
+     * @return privilegeStatus
+     */
+    public String getPrivilegeStatus() {
+        return this.privilegeStatus;
+    }
+
     public static final class Builder extends Request.Builder<ListCloudAccountsRequest, Builder> {
         private String regionId; 
+        private String cloudAccountHealth; 
+        private String cloudAccountNameStartsWith; 
         private java.util.List<Filter> filter; 
         private String instanceId; 
         private Integer maxResults; 
         private String nextToken; 
+        private String privilegeStatus; 
 
         private Builder() {
             super();
@@ -110,10 +152,13 @@ public class ListCloudAccountsRequest extends Request {
         private Builder(ListCloudAccountsRequest request) {
             super(request);
             this.regionId = request.regionId;
+            this.cloudAccountHealth = request.cloudAccountHealth;
+            this.cloudAccountNameStartsWith = request.cloudAccountNameStartsWith;
             this.filter = request.filter;
             this.instanceId = request.instanceId;
             this.maxResults = request.maxResults;
             this.nextToken = request.nextToken;
+            this.privilegeStatus = request.privilegeStatus;
         } 
 
         /**
@@ -122,6 +167,30 @@ public class ListCloudAccountsRequest extends Request {
         public Builder regionId(String regionId) {
             this.putHostParameter("RegionId", regionId);
             this.regionId = regionId;
+            return this;
+        }
+
+        /**
+         * <p>The health status of the cloud account. Valid values: healthy, unhealthy, and unknown. If omitted, this condition is not applied and is intersected with other conditions.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>healthy</p>
+         */
+        public Builder cloudAccountHealth(String cloudAccountHealth) {
+            this.putQueryParameter("CloudAccountHealth", cloudAccountHealth);
+            this.cloudAccountHealth = cloudAccountHealth;
+            return this;
+        }
+
+        /**
+         * <p>The prefix of the cloud account name. Matches by name prefix. Wildcards are treated as literal characters. If omitted, this condition is not applied and is intersected with other conditions.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>prod</p>
+         */
+        public Builder cloudAccountNameStartsWith(String cloudAccountNameStartsWith) {
+            this.putQueryParameter("CloudAccountNameStartsWith", cloudAccountNameStartsWith);
+            this.cloudAccountNameStartsWith = cloudAccountNameStartsWith;
             return this;
         }
 
@@ -175,6 +244,18 @@ public class ListCloudAccountsRequest extends Request {
         public Builder nextToken(String nextToken) {
             this.putQueryParameter("NextToken", nextToken);
             this.nextToken = nextToken;
+            return this;
+        }
+
+        /**
+         * <p>The privilege status. Valid values: enabled and disabled. If omitted, this condition is not applied and is intersected with other conditions.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>enabled</p>
+         */
+        public Builder privilegeStatus(String privilegeStatus) {
+            this.putQueryParameter("PrivilegeStatus", privilegeStatus);
+            this.privilegeStatus = privilegeStatus;
             return this;
         }
 

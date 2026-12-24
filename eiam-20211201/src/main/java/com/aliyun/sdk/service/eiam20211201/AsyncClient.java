@@ -1214,7 +1214,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Make sure that the current instance is no longer in use. After an EIAM instance is deleted, all related data is deleted.</p>
+     * <p>Make sure that the instance is no longer in use. After an EIAM instance is deleted, all related data is deleted.</p>
      * 
      * @param request the request parameters of GetInstanceLicense  GetInstanceLicenseRequest
      * @return GetInstanceLicenseResponse

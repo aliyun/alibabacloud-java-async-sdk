@@ -460,7 +460,7 @@ public class ListApplicationsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The common scenarios. A value of standard indicates a standard application, and a value of model_service indicates a model service application. For existing applications, standard is returned.</p>
+             * <p>The scenarios of the application. A value of standard indicates a standard application, and a value of model_service indicates a model service application.</p>
              * 
              * <strong>example:</strong>
              * <p>standard</p>
@@ -530,12 +530,12 @@ public class ListApplicationsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The features supported by the application. The value is returned as a JSON array string. Valid values:</p>
+             * <p>The features supported by the application, returned as a JSON array string. Valid values:</p>
              * <ul>
              * <li>sso: single sign-on.</li>
              * <li>slo: single logout.</li>
              * <li>provision: account synchronization.</li>
-             * <li>api_invoke: API publication. </li>
+             * <li>api_invoke: API invocation. </li>
              * <li>m2m_client: M2M client capability.</li>
              * <li>resource_server: API service capability.</li>
              * <li>other: fallback.</li>
@@ -572,7 +572,7 @@ public class ListApplicationsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ServiceCode of the cloud service that manages the application template.</p>
+             * <p>The service code of the cloud service that manages the application template.</p>
              * 
              * <strong>example:</strong>
              * <p>rpa</p>

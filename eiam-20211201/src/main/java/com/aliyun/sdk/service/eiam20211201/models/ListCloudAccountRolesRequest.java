@@ -27,6 +27,16 @@ public class ListCloudAccountRolesRequest extends Request {
     private String cloudAccountId;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("CloudAccountRoleHealth")
+    @com.aliyun.core.annotation.Validation(maxLength = 32)
+    private String cloudAccountRoleHealth;
+
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("CloudAccountRoleNameStartsWith")
+    @com.aliyun.core.annotation.Validation(maxLength = 128)
+    private String cloudAccountRoleNameStartsWith;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("Filter")
     private java.util.List<Filter> filter;
 
@@ -44,14 +54,22 @@ public class ListCloudAccountRolesRequest extends Request {
     @com.aliyun.core.annotation.NameInMap("NextToken")
     private String nextToken;
 
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("Status")
+    @com.aliyun.core.annotation.Validation(maxLength = 32)
+    private String status;
+
     private ListCloudAccountRolesRequest(Builder builder) {
         super(builder);
         this.regionId = builder.regionId;
         this.cloudAccountId = builder.cloudAccountId;
+        this.cloudAccountRoleHealth = builder.cloudAccountRoleHealth;
+        this.cloudAccountRoleNameStartsWith = builder.cloudAccountRoleNameStartsWith;
         this.filter = builder.filter;
         this.instanceId = builder.instanceId;
         this.maxResults = builder.maxResults;
         this.nextToken = builder.nextToken;
+        this.status = builder.status;
     }
 
     public static Builder builder() {
@@ -82,6 +100,20 @@ public class ListCloudAccountRolesRequest extends Request {
     }
 
     /**
+     * @return cloudAccountRoleHealth
+     */
+    public String getCloudAccountRoleHealth() {
+        return this.cloudAccountRoleHealth;
+    }
+
+    /**
+     * @return cloudAccountRoleNameStartsWith
+     */
+    public String getCloudAccountRoleNameStartsWith() {
+        return this.cloudAccountRoleNameStartsWith;
+    }
+
+    /**
      * @return filter
      */
     public java.util.List<Filter> getFilter() {
@@ -109,13 +141,23 @@ public class ListCloudAccountRolesRequest extends Request {
         return this.nextToken;
     }
 
+    /**
+     * @return status
+     */
+    public String getStatus() {
+        return this.status;
+    }
+
     public static final class Builder extends Request.Builder<ListCloudAccountRolesRequest, Builder> {
         private String regionId; 
         private String cloudAccountId; 
+        private String cloudAccountRoleHealth; 
+        private String cloudAccountRoleNameStartsWith; 
         private java.util.List<Filter> filter; 
         private String instanceId; 
         private Integer maxResults; 
         private String nextToken; 
+        private String status; 
 
         private Builder() {
             super();
@@ -125,10 +167,13 @@ public class ListCloudAccountRolesRequest extends Request {
             super(request);
             this.regionId = request.regionId;
             this.cloudAccountId = request.cloudAccountId;
+            this.cloudAccountRoleHealth = request.cloudAccountRoleHealth;
+            this.cloudAccountRoleNameStartsWith = request.cloudAccountRoleNameStartsWith;
             this.filter = request.filter;
             this.instanceId = request.instanceId;
             this.maxResults = request.maxResults;
             this.nextToken = request.nextToken;
+            this.status = request.status;
         } 
 
         /**
@@ -150,6 +195,30 @@ public class ListCloudAccountRolesRequest extends Request {
         public Builder cloudAccountId(String cloudAccountId) {
             this.putQueryParameter("CloudAccountId", cloudAccountId);
             this.cloudAccountId = cloudAccountId;
+            return this;
+        }
+
+        /**
+         * <p>The health status of the cloud role. Valid values: healthy, unhealthy, and unknown. If omitted, this condition is not applied and is intersected with other conditions.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>healthy</p>
+         */
+        public Builder cloudAccountRoleHealth(String cloudAccountRoleHealth) {
+            this.putQueryParameter("CloudAccountRoleHealth", cloudAccountRoleHealth);
+            this.cloudAccountRoleHealth = cloudAccountRoleHealth;
+            return this;
+        }
+
+        /**
+         * <p>The prefix of the cloud role name. Matches by name prefix. Wildcards are treated as literal characters. If omitted, this condition is not applied and is intersected with other conditions.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>prod</p>
+         */
+        public Builder cloudAccountRoleNameStartsWith(String cloudAccountRoleNameStartsWith) {
+            this.putQueryParameter("CloudAccountRoleNameStartsWith", cloudAccountRoleNameStartsWith);
+            this.cloudAccountRoleNameStartsWith = cloudAccountRoleNameStartsWith;
             return this;
         }
 
@@ -205,6 +274,18 @@ public class ListCloudAccountRolesRequest extends Request {
         public Builder nextToken(String nextToken) {
             this.putQueryParameter("NextToken", nextToken);
             this.nextToken = nextToken;
+            return this;
+        }
+
+        /**
+         * <p>The status of the cloud role. Valid values: enabled and disabled. If omitted, this condition is not applied and is intersected with other conditions.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>enabled</p>
+         */
+        public Builder status(String status) {
+            this.putQueryParameter("Status", status);
+            this.status = status;
             return this;
         }
 
