@@ -528,9 +528,6 @@ public class DescribeUserResponseBody extends TeaModel {
 
             /**
              * <p>The extended information.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>{}</p>
              */
             public Builder extras(java.util.Map<String, String> extras) {
                 this.extras = extras;

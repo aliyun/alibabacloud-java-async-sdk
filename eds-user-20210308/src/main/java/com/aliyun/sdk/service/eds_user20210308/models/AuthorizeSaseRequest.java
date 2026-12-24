@@ -17,8 +17,13 @@ import com.aliyun.sdk.gateway.pop.models.*;
  * <p>AuthorizeSaseRequest</p>
  */
 public class AuthorizeSaseRequest extends Request {
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("BusinessChannel")
+    private String businessChannel;
+
     private AuthorizeSaseRequest(Builder builder) {
         super(builder);
+        this.businessChannel = builder.businessChannel;
     }
 
     public static Builder builder() {
@@ -34,7 +39,15 @@ public class AuthorizeSaseRequest extends Request {
         return new Builder(this);
     }
 
+    /**
+     * @return businessChannel
+     */
+    public String getBusinessChannel() {
+        return this.businessChannel;
+    }
+
     public static final class Builder extends Request.Builder<AuthorizeSaseRequest, Builder> {
+        private String businessChannel; 
 
         private Builder() {
             super();
@@ -42,7 +55,17 @@ public class AuthorizeSaseRequest extends Request {
 
         private Builder(AuthorizeSaseRequest request) {
             super(request);
+            this.businessChannel = request.businessChannel;
         } 
+
+        /**
+         * BusinessChannel.
+         */
+        public Builder businessChannel(String businessChannel) {
+            this.putQueryParameter("BusinessChannel", businessChannel);
+            this.businessChannel = businessChannel;
+            return this;
+        }
 
         @Override
         public AuthorizeSaseRequest build() {

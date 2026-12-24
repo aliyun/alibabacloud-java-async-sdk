@@ -346,9 +346,6 @@ public class FilterUsersRequest extends Request {
 
         /**
          * <p>The mapping of fuzzy match conditions for user information. This parameter supports fields such as username, description, phone number, email address, nickname, and employee ID.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>{&quot;nameFilter&quot;:&quot;alice&quot;}</p>
          */
         public Builder filterMap(java.util.Map<String, String> filterMap) {
             String filterMapShrink = shrink(filterMap, "FilterMap", "json");
@@ -495,9 +492,6 @@ public class FilterUsersRequest extends Request {
 
         /**
          * <p>The mapping of switches for additional return information. This parameter controls whether to display desktop policy information.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>{&quot;resourcePolicy&quot;:&quot;true&quot;}</p>
          */
         public Builder showExtras(java.util.Map<String, String> showExtras) {
             this.putQueryParameter("ShowExtras", showExtras);

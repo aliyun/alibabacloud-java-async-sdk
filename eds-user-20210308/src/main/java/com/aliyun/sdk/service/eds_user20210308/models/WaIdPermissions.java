@@ -106,10 +106,7 @@ public class WaIdPermissions extends TeaModel {
         } 
 
         /**
-         * <p>code</p>
-         * 
-         * <strong>example:</strong>
-         * <p>DESKTOP_LIST</p>
+         * Code.
          */
         public Builder code(String code) {
             this.code = code;
@@ -117,7 +114,7 @@ public class WaIdPermissions extends TeaModel {
         }
 
         /**
-         * <p>basic</p>
+         * IsBasicChild.
          */
         public Builder isBasicChild(Boolean isBasicChild) {
             this.isBasicChild = isBasicChild;
@@ -125,10 +122,7 @@ public class WaIdPermissions extends TeaModel {
         }
 
         /**
-         * <p>name</p>
-         * 
-         * <strong>example:</strong>
-         * <p>Cloud computer list</p>
+         * Name.
          */
         public Builder name(String name) {
             this.name = name;
@@ -136,7 +130,7 @@ public class WaIdPermissions extends TeaModel {
         }
 
         /**
-         * <p>subPermissions</p>
+         * SubPermissions.
          */
         public Builder subPermissions(java.util.List<WaIdPermissions> subPermissions) {
             this.subPermissions = subPermissions;
@@ -144,10 +138,7 @@ public class WaIdPermissions extends TeaModel {
         }
 
         /**
-         * <p>type</p>
-         * 
-         * <strong>example:</strong>
-         * <p>ConsoleAction</p>
+         * Type.
          */
         public Builder type(String type) {
             this.type = type;

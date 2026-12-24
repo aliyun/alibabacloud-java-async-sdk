@@ -107,7 +107,7 @@ public class ThirdApp extends TeaModel {
          * <p>The application name.</p>
          * 
          * <strong>example:</strong>
-         * <p>示例业务应用</p>
+         * <p>Sample business application</p>
          */
         public Builder name(String name) {
             this.name = name;
@@ -336,6 +336,9 @@ public class ThirdApp extends TeaModel {
 
             /**
              * <p>The logout endpoint.</p>
+             * 
+             * <strong>example:</strong>
+             * <p><a href="https://example.com/app/login/app-example/oidc/logout">https://example.com/app/login/app-example/oidc/logout</a></p>
              */
             public Builder logoutEndpoint(String logoutEndpoint) {
                 this.logoutEndpoint = logoutEndpoint;
@@ -344,6 +347,9 @@ public class ThirdApp extends TeaModel {
 
             /**
              * <p>The revocation endpoint.</p>
+             * 
+             * <strong>example:</strong>
+             * <p><a href="https://example.com/app/login/app-example/oidc/revoke">https://example.com/app/login/app-example/oidc/revoke</a></p>
              */
             public Builder revokeEndpoint(String revokeEndpoint) {
                 this.revokeEndpoint = revokeEndpoint;
@@ -558,7 +564,7 @@ public class ThirdApp extends TeaModel {
             }
 
             /**
-             * <p>Specifies whether to enable authorized logon.</p>
+             * <p>Specifies whether authorization logon is enabled.</p>
              */
             public Builder enableAuthLogin(Boolean enableAuthLogin) {
                 this.enableAuthLogin = enableAuthLogin;
@@ -566,7 +572,7 @@ public class ThirdApp extends TeaModel {
             }
 
             /**
-             * <p>The endpoints.</p>
+             * <p>The domain name.</p>
              */
             public Builder endpoints(Endpoints endpoints) {
                 this.endpoints = endpoints;
@@ -574,7 +580,7 @@ public class ThirdApp extends TeaModel {
             }
 
             /**
-             * <p>The grant scopes.</p>
+             * <p>The authorization.</p>
              */
             public Builder grantScopes(java.util.List<String> grantScopes) {
                 this.grantScopes = grantScopes;
@@ -582,7 +588,7 @@ public class ThirdApp extends TeaModel {
             }
 
             /**
-             * <p>The grant types.</p>
+             * <p>The type.</p>
              */
             public Builder grantTypes(java.util.List<String> grantTypes) {
                 this.grantTypes = grantTypes;
@@ -690,7 +696,7 @@ public class ThirdApp extends TeaModel {
             } 
 
             /**
-             * <p>Specifies whether it is enabled.</p>
+             * <p>Specifies whether the secret is enabled.</p>
              */
             public Builder enable(Boolean enable) {
                 this.enable = enable;
