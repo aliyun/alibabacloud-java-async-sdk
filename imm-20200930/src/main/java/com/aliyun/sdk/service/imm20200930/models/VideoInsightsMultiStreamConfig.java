@@ -54,10 +54,7 @@ public class VideoInsightsMultiStreamConfig extends TeaModel {
         } 
 
         /**
-         * <p>Specifies whether video multi-stream is supported.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>false</p>
+         * Enable.
          */
         public Builder enable(Boolean enable) {
             this.enable = enable;

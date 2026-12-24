@@ -67,7 +67,7 @@ public class ReverseImageConfig extends TeaModel {
         } 
 
         /**
-         * <p>The image-to-image search configuration.</p>
+         * Image.
          */
         public Builder image(ImageReverseImageConfig image) {
             this.image = image;
@@ -75,7 +75,7 @@ public class ReverseImageConfig extends TeaModel {
         }
 
         /**
-         * <p>The image-to-video search configuration.</p>
+         * Video.
          */
         public Builder video(VideoReverseImageConfig video) {
             this.video = video;

@@ -83,7 +83,7 @@ public class ContextualMessage extends TeaModel {
          * <p>The message content.</p>
          * 
          * <strong>example:</strong>
-         * <p>你好</p>
+         * <p>Hello</p>
          */
         public Builder content(String content) {
             this.content = content;
@@ -91,7 +91,7 @@ public class ContextualMessage extends TeaModel {
         }
 
         /**
-         * <p>The files involved in the dialogue.</p>
+         * <p>The list of files in the conversation.</p>
          */
         public Builder files(java.util.List<ContextualFile> files) {
             this.files = files;
@@ -99,7 +99,7 @@ public class ContextualMessage extends TeaModel {
         }
 
         /**
-         * <p>The role in the dialogue.</p>
+         * <p>The conversation role.</p>
          * 
          * <strong>example:</strong>
          * <p>user</p>

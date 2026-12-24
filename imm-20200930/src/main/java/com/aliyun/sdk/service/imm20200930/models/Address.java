@@ -135,7 +135,7 @@ public class Address extends TeaModel {
          * <p>The full address.</p>
          * 
          * <strong>example:</strong>
-         * <p>中国浙江省杭州市余杭区文一西路969号</p>
+         * <p>No. 969 West Wenyi Road, Yuhang District, Hangzhou, Zhejiang, China</p>
          */
         public Builder addressLine(String addressLine) {
             this.addressLine = addressLine;
@@ -146,7 +146,7 @@ public class Address extends TeaModel {
          * <p>The city.</p>
          * 
          * <strong>example:</strong>
-         * <p>杭州市</p>
+         * <p>Hangzhou</p>
          */
         public Builder city(String city) {
             this.city = city;
@@ -157,7 +157,7 @@ public class Address extends TeaModel {
          * <p>The country or region.</p>
          * 
          * <strong>example:</strong>
-         * <p>中国</p>
+         * <p>China</p>
          */
         public Builder country(String country) {
             this.country = country;
@@ -168,7 +168,7 @@ public class Address extends TeaModel {
          * <p>The district.</p>
          * 
          * <strong>example:</strong>
-         * <p>余杭区</p>
+         * <p>Yuhang District</p>
          */
         public Builder district(String district) {
             this.district = district;
@@ -176,10 +176,10 @@ public class Address extends TeaModel {
         }
 
         /**
-         * <p>The BCP 47 language code.</p>
+         * <p>The language, in BCP 47 format.</p>
          * 
          * <strong>example:</strong>
-         * <p>zh-hans</p>
+         * <p>zh-Hans</p>
          */
         public Builder language(String language) {
             this.language = language;
@@ -190,7 +190,7 @@ public class Address extends TeaModel {
          * <p>The province.</p>
          * 
          * <strong>example:</strong>
-         * <p>浙江省</p>
+         * <p>Zhejiang Province</p>
          */
         public Builder province(String province) {
             this.province = province;
@@ -201,7 +201,7 @@ public class Address extends TeaModel {
          * <p>The street.</p>
          * 
          * <strong>example:</strong>
-         * <p>文一西路</p>
+         * <p>West Wenyi Road</p>
          */
         public Builder township(String township) {
             this.township = township;

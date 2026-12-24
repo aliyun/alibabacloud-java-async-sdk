@@ -109,7 +109,7 @@ public class AddressForStory extends TeaModel {
          * <p>The city.</p>
          * 
          * <strong>example:</strong>
-         * <p>杭州市</p>
+         * <p>Hangzhou</p>
          */
         public Builder city(String city) {
             this.city = city;
@@ -120,7 +120,7 @@ public class AddressForStory extends TeaModel {
          * <p>The country.</p>
          * 
          * <strong>example:</strong>
-         * <p>中国</p>
+         * <p>China</p>
          */
         public Builder country(String country) {
             this.country = country;
@@ -131,7 +131,7 @@ public class AddressForStory extends TeaModel {
          * <p>The district.</p>
          * 
          * <strong>example:</strong>
-         * <p>滨江区</p>
+         * <p>Binjiang District</p>
          */
         public Builder district(String district) {
             this.district = district;
@@ -142,7 +142,7 @@ public class AddressForStory extends TeaModel {
          * <p>The province.</p>
          * 
          * <strong>example:</strong>
-         * <p>浙江省</p>
+         * <p>Zhejiang Province</p>
          */
         public Builder province(String province) {
             this.province = province;
@@ -153,7 +153,7 @@ public class AddressForStory extends TeaModel {
          * <p>The township.</p>
          * 
          * <strong>example:</strong>
-         * <p>长河街道</p>
+         * <p>Changhe Subdistrict</p>
          */
         public Builder township(String township) {
             this.township = township;

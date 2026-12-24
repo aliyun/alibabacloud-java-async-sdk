@@ -67,10 +67,7 @@ public class InsightsLabel extends TeaModel {
         } 
 
         /**
-         * <p>The label description.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>有人摔倒</p>
+         * Description.
          */
         public Builder description(String description) {
             this.description = description;
@@ -78,10 +75,7 @@ public class InsightsLabel extends TeaModel {
         }
 
         /**
-         * <p>The label name.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>摔倒</p>
+         * Name.
          */
         public Builder name(String name) {
             this.name = name;

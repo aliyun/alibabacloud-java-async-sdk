@@ -67,7 +67,7 @@ public class ToolCall extends TeaModel {
         } 
 
         /**
-         * <p>The definition of the function that can be called by the AI assistant.</p>
+         * Function.
          */
         public Builder function(FunctionCall function) {
             this.function = function;
@@ -75,10 +75,7 @@ public class ToolCall extends TeaModel {
         }
 
         /**
-         * <p>The type of the tool.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>function</p>
+         * Type.
          */
         public Builder type(String type) {
             this.type = type;

@@ -54,7 +54,7 @@ public class DeleteTriggerResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The request ID.</p>
+         * <p>The ID of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>FEDC9B1F-30F2-4C1F-8ED2-B7860187****</p>

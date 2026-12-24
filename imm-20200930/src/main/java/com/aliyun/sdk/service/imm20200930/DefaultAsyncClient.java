@@ -259,14 +259,14 @@ public final class DefaultAsyncClient implements AsyncClient {
      * <b>description</b> :
      * <h3>Precautions</h3>
      * <ul>
-     * <li>Before using this interface, please make sure you fully understand the billing method and <a href="https://help.aliyun.com/zh/imm/product-overview/billable-items?spm=openapi-amp.newDocPublishment.0.0.1ecd281fi27Zgk">pricing</a> of the Intelligent Media Management product.</li>
-     * <li>Before calling this interface, ensure that you have indexed the files into the dataset (Dataset) through binding (<a href="https://help.aliyun.com/zh/imm/developer-reference/api-imm-2020-09-30-createbinding?spm=a2c4g.11186623.0.0.a3d76f44xJrOnF">CreateBinding</a>) or active indexing (<a href="https://help.aliyun.com/zh/imm/developer-reference/api-imm-2020-09-30-indexfilemeta?spm=a2c4g.11186623.help-menu-search-62354.d_0">IndexFileMeta</a> or <a href="https://help.aliyun.com/zh/imm/developer-reference/api-imm-2020-09-30-batchindexfilemeta?spm=a2c4g.11186623.help-menu-62354.d_5_2_4_2_1_1.f1d86f44iBs3QZ">BatchIndexFileMeta</a>).</li>
-     * <li>The returned result is only an example. Depending on the <a href="https://help.aliyun.com/zh/imm/user-guide/workflow-templates-and-operators?spm=a2c4g.11186623.0.0.a3d775abr3hDFp">workflow template configuration</a>, the categories and content of the file metadata information obtained may differ from the example. If you have any questions, please join the DingTalk group by searching for the group number 21714099 in DingTalk.</li>
+     * <li>Before calling this operation, make sure that you fully understand the billing methods and <a href="https://www.alibabacloud.com/help/en/imm/product-overview/billable-items">pricing</a> of Intelligent Media Management.</li>
+     * <li>Before calling this operation, make sure that you have indexed files into a dataset by using bindings (<a href="https://www.alibabacloud.com/help/en/imm/developer-reference/api-imm-2020-09-30-createbinding">CreateBinding</a>) or active indexing (<a href="https://www.alibabacloud.com/help/en/imm/developer-reference/api-imm-2020-09-30-indexfilemeta">IndexFileMeta</a> or <a href="https://www.alibabacloud.com/help/en/imm/developer-reference/api-imm-2020-09-30-batchindexfilemeta">BatchIndexFileMeta</a>).</li>
+     * <li>The returned results are for reference only. Depending on the <a href="https://www.alibabacloud.com/help/en/imm/user-guide/workflow-templates-and-operators">workflow template configurations</a>, the categories and content of the obtained file metadata may differ from the examples. If you have any questions, search for the DingTalk group ID 21714099 in DingTalk to join the group and provide feedback.</li>
      * </ul>
-     * <h3>Usage Restrictions</h3>
+     * <h3>Limits</h3>
      * <ul>
-     * <li>The maximum length of the historical conversation is 100, including both user and assistant messages.</li>
-     * <li>Each message should not exceed 1000 Chinese characters.</li>
+     * <li>The maximum length of the conversation history is 100 messages, including user and assistant messages.</li>
+     * <li>The length of each message cannot exceed 1,000 Chinese characters.</li>
      * </ul>
      * 
      * @param request the request parameters of ContextualAnswer  ContextualAnswerRequest
@@ -302,7 +302,7 @@ public final class DefaultAsyncClient implements AsyncClient {
      * <ul>
      * <li>Make sure that you fully understand the billing methods and <a href="https://www.alibabacloud.com/help/en/imm/product-overview/billable-items">pricing</a> of Intelligent Media Management before you call this operation.</li>
      * <li>Before you call this operation, make sure that you have indexed files into a dataset by using the binding method (<a href="https://www.alibabacloud.com/help/en/imm/developer-reference/api-imm-2020-09-30-createbinding">CreateBinding</a>) or the active indexing method (<a href="https://www.alibabacloud.com/help/en/imm/developer-reference/api-imm-2020-09-30-indexfilemeta">IndexFileMeta</a> or <a href="https://www.alibabacloud.com/help/en/imm/developer-reference/api-imm-2020-09-30-batchindexfilemeta">BatchIndexFileMeta</a>).</li>
-     * <li>The returned results are for reference only. Based on different <a href="https://www.alibabacloud.com/help/en/imm/user-guide/workflow-templates-and-operators">workflow template configurations</a>, the categories and content of the obtained file metadata may differ from the examples. If you have any questions, search for the DingTalk group number 21714099 in DingTalk to join the group and provide feedback.</li>
+     * <li>The return results are for reference only. Depending on the <a href="https://www.alibabacloud.com/help/en/imm/user-guide/workflow-templates-and-operators">workflow template configurations</a>, the categories and content of the obtained file metadata may differ from the examples. If you have any questions, search for the DingTalk group number 21714099 in DingTalk to join the group and provide feedback.</li>
      * </ul>
      * <h3>Limits</h3>
      * <ul>
@@ -330,16 +330,16 @@ public final class DefaultAsyncClient implements AsyncClient {
     /**
      * <b>description</b> :
      * <blockquote>
-     * <p>This API is in public preview. If you have any questions, join the DingTalk group to provide feedback. For the DingTalk group number, see <a href="https://help.aliyun.com/document_detail/84454.html">Contact us</a>.</p>
+     * <p>This API operation is in public preview. If you encounter any issues, join the DingTalk group for feedback. For the DingTalk group ID, refer to <a href="https://help.aliyun.com/document_detail/84454.html">Contact us</a>.</p>
      * </blockquote>
      * <ul>
-     * <li><strong>Before using this API, make sure you understand the billing methods and <a href="https://help.aliyun.com/document_detail/477042.html">pricing</a> of Intelligent Media Management (IMM)</strong>.<blockquote>
-     * <p>Notice: The completion time of asynchronous tasks is not guaranteed.</p>
+     * <li><strong>Before calling this API operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/477042.html">pricing</a> of Intelligent Media Management.</strong><blockquote>
+     * <p>Notice: Asynchronous tasks do not guarantee timeliness.</p>
      * </blockquote>
      * </li>
-     * <li>File count limit: A compressed file can contain a maximum of 80,000 files.</li>
-     * <li>File size limit: The maximum size is 200 GB for ZIP and RAR files, and 50 GB for 7z files.</li>
-     * <li>This is an asynchronous API. Task information is saved for 7 days after a task starts and is then deleted. To view the task information, call the <a href="https://help.aliyun.com/document_detail/478241.html">GetTask</a> or <a href="https://help.aliyun.com/document_detail/478242.html">ListTasks</a> operation with the returned <code>TaskId</code>. You can also set the <a href="https://help.aliyun.com/document_detail/2743997.html">Notification</a> parameter to receive task information through notification messages.</li>
+     * <li>File count limit: An archive can contain up to 80,000 files.</li>
+     * <li>File size limit: The maximum size is 200 GB for ZIP and RAR formats, and 50 GB for 7z format.</li>
+     * <li>This API operation is asynchronous. After a task starts, the task information is retained for only 7 days and cannot be retrieved after this period. Call the <a href="https://help.aliyun.com/document_detail/478241.html">GetTask</a> or <a href="https://help.aliyun.com/document_detail/478242.html">ListTasks</a> API operation to obtain the returned <code>TaskId</code> and view the task information. You can also configure the <a href="https://help.aliyun.com/document_detail/2743997.html">Notification</a> parameter to receive task information through message notifications.</li>
      * </ul>
      * 
      * @param request the request parameters of CreateArchiveFileInspectionTask  CreateArchiveFileInspectionTaskRequest
@@ -361,7 +361,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>If you want to process data using <a href="https://help.aliyun.com/document_detail/99372.html">Object Storage Service (OSS) data processing</a>, make sure you <a href="https://help.aliyun.com/document_detail/478206.html">bind an OSS bucket</a> before you create a batch processing task.</p>
+     * <p>Creates a batch task. If you need to process data by using the <a href="https://help.aliyun.com/document_detail/99372.html">OSS data processing method</a>, make sure that you have <a href="https://help.aliyun.com/document_detail/478206.html">bound an OSS bucket</a>.</p>
      * 
      * @param request the request parameters of CreateBatch  CreateBatchRequest
      * @return CreateBatchResponse
@@ -441,9 +441,9 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>  Before you call this operation, make sure that you are familiar with the <a href="https://help.aliyun.com/document_detail/477042.html">billing</a> of Intelligent Media Management (IMM).****</p>
      * <ul>
-     * <li>Before you call this operation, make sure that you have indexed file metadata into the dataset automatically by calling the <a href="https://help.aliyun.com/document_detail/478202.html">CreateBinding</a> operation or manually by calling the <a href="https://help.aliyun.com/document_detail/478166.html">IndexFileMeta</a> or <a href="https://help.aliyun.com/document_detail/478167.html">BatchIndexFileMeta</a> operation.</li>
+     * <li><strong>Before calling this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/477042.html">pricing</a> of Intelligent Media Management.</strong></li>
+     * <li>Before calling this operation, make sure that you have indexed files into a dataset by creating a binding (<a href="https://help.aliyun.com/document_detail/478202.html">CreateBinding</a>) or actively indexing files (<a href="https://help.aliyun.com/document_detail/478166.html">IndexFileMeta</a> or <a href="https://help.aliyun.com/document_detail/478167.html">BatchIndexFileMeta</a>).</li>
      * </ul>
      * 
      * @param request the request parameters of CreateCustomizedStory  CreateCustomizedStoryRequest
@@ -523,16 +523,12 @@ public final class DefaultAsyncClient implements AsyncClient {
     /**
      * <b>description</b> :
      * <ul>
-     * <li><p><strong>Before you use this operation, review the billing methods and <a href="https://help.aliyun.com/document_detail/477042.html">pricing</a></strong></p>
-     * <blockquote>
-     * <p>Notice: 
-     * The execution time of asynchronous tasks is not guaranteed.</p>
+     * <li><strong>Before you call this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/477042.html">pricing</a> of Intelligent Media Management.</strong><blockquote>
+     * <p>Notice: Asynchronous tasks do not guarantee immediate completion.</p>
      * </blockquote>
      * </li>
-     * <li><p>For each input image, only the face with the largest bounding box is used for the face search.</p>
-     * </li>
-     * <li><p>This is an asynchronous operation. After a task starts, the task information is retained for 7 days and cannot be retrieved after this period. To retrieve task information, you can call the <a href="https://help.aliyun.com/document_detail/478241.html">GetTask</a> or <a href="https://help.aliyun.com/document_detail/478242.html">ListTasks</a> operation with the returned <code>TaskId</code>. Alternatively, you can configure the <a href="https://help.aliyun.com/document_detail/2743997.html">Notification</a> parameter to receive asynchronous notifications that contain task information.</p>
-     * </li>
+     * <li>For each input image, only the face with the largest bounding box is selected for the face search.</li>
+     * <li>This operation is asynchronous. After a task starts, the task information is retained for only 7 days and cannot be retrieved after this period. Call the <a href="https://help.aliyun.com/document_detail/478241.html">GetTask</a> or <a href="https://help.aliyun.com/document_detail/478242.html">ListTasks</a> operation to obtain the returned <code>TaskId</code> and view the task information. You can also configure the <a href="https://help.aliyun.com/document_detail/2743997.html">Notification</a> parameter to receive task information through message notifications.</li>
      * </ul>
      * 
      * @param request the request parameters of CreateFacesSearchingTask  CreateFacesSearchingTaskRequest
@@ -646,17 +642,15 @@ public final class DefaultAsyncClient implements AsyncClient {
     /**
      * <b>description</b> :
      * <blockquote>
-     * <p>This API is in public preview. If you have any questions, join our DingTalk group to provide feedback. For the group number, see <a href="https://help.aliyun.com/document_detail/84454.html">Contact us</a>.</p>
+     * <p>This API operation is in public preview. If you encounter any issues, join the DingTalk group for feedback. For the DingTalk group ID, refer to <a href="https://help.aliyun.com/document_detail/84454.html">Contact us</a>.</p>
      * </blockquote>
      * <ul>
-     * <li><strong>Before you use this API, review the billing methods and <a href="https://help.aliyun.com/document_detail/477042.html">pricing</a> for Intelligent Media Management.</strong><blockquote>
-     * <p>Notice: Timeliness is not guaranteed for asynchronous tasks.</p>
-     * </blockquote>
-     * </li>
-     * <li>File count limit: A compressed package can contain a maximum of 80,000 files.</li>
-     * <li>File size limit: 200 GB for Zip and RAR formats, and 50 GB for 7z format.</li>
-     * <li>File decompression tasks use stream decompression, which outputs files as they are decompressed. If an operation is aborted due to file corruption, the files that have already been decompressed are not deleted.</li>
-     * <li>This is an asynchronous API. Task information is stored for only 7 days and cannot be retrieved after this period. To view the task information, you can call the <a href="https://help.aliyun.com/document_detail/478241.html">GetTask</a> or <a href="https://help.aliyun.com/document_detail/478242.html">ListTasks</a> operation with the returned <code>TaskId</code>. Alternatively, you can set the <a href="https://help.aliyun.com/document_detail/2743997.html">Notification</a> parameter to receive task information through an asynchronous notification message.</li>
+     * <li><strong>Before you call this API operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/477042.html">pricing</a> of Intelligent Media Management.</strong>
+     * <notice>Asynchronous tasks do not guarantee timeliness.</notice></li>
+     * <li>File count limit: An archive can contain up to 80,000 files.</li>
+     * <li>File size limit: ZIP and RAR formats support up to 200 GB, and the 7z format supports up to 50 GB.</li>
+     * <li>File extraction tasks use streaming decompression, decompressing and outputting files simultaneously during processing. If file corruption occurs during decompression, causing the decompression operation to abort, the already decompressed files are not deleted.</li>
+     * <li>This API operation is asynchronous. After a task starts, task information is retained for only 7 days. You cannot retrieve the information after 7 days. Call the <a href="https://help.aliyun.com/document_detail/478241.html">GetTask</a> or <a href="https://help.aliyun.com/document_detail/478242.html">ListTasks</a> API operation to obtain the returned <code>TaskId</code> and view the task information. You can also configure the <a href="https://help.aliyun.com/document_detail/2743997.html">Notification</a> parameter to receive task information through message notifications.</li>
      * </ul>
      * 
      * @param request the request parameters of CreateFileUncompressionTask  CreateFileUncompressionTaskRequest
@@ -679,9 +673,9 @@ public final class DefaultAsyncClient implements AsyncClient {
     /**
      * <b>description</b> :
      * <ul>
-     * <li><strong>Before you call this operation, make sure that you fully understand the billing methods and</strong> <a href="https://www.alibabacloud.com/help/en/imm/product-overview/billing-overview">pricing</a> <strong>of Intelligent Media Management (IMM). Fees are charged for highlight extraction and media processing.</strong></li>
+     * <li>**Before you call this operation, make sure that you fully understand the billing methods and <strong><a href="https://www.alibabacloud.com/help/en/imm/product-overview/billing-overview">pricing</a></strong> of Intelligent Media Management. You will be charged for highlight extraction and media processing.</li>
      * <li>Before you call this operation, make sure that an available project exists in the current region. For more information, see <a href="https://www.alibabacloud.com/help/en/imm/developer-reference/api-imm-2020-09-30-createproject">Project management</a>.<blockquote>
-     * <p>Notice: Asynchronous tasks do not guarantee timeliness.</notice></p>
+     * <p>Notice: Asynchronous tasks do not guarantee immediate completion.</p>
      * </blockquote>
      * </li>
      * </ul>
@@ -705,33 +699,24 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
+     * <p><strong>Before you call this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/477042.html">pricing</a> of Intelligent Media Management.</strong>
+     * <notice>Asynchronous tasks do not guarantee timeliness.</notice></p>
      * <ul>
-     * <li><p><strong>Before you use this operation, make sure that you understand the billing methods and <a href="https://help.aliyun.com/document_detail/477042.html">pricing</a> of Intelligent Media Management.</strong></p>
-     * <blockquote>
-     * <p>Notice: 
-     * The execution time of asynchronous tasks is not guaranteed.</p>
-     * </blockquote>
-     * </li>
-     * <li><p>Image requirements:</p>
-     * <ul>
-     * <li>Image URLs support the HTTP and HTTPS protocols.</li>
-     * <li>The following image formats are supported: PNG, JPG, JPEG, BMP, GIF, and WEBP.</li>
-     * <li>The image size cannot exceed 20 MB for both synchronous and asynchronous invocations. The height or width cannot exceed 30,000 pixels, and the total number of pixels cannot exceed 250 million. For GIF images, the total number of pixels cannot exceed 4,194,304, and the height or width cannot exceed 30,000 pixels.</li>
-     * <li>The image download timeout period is 3 seconds. If the download takes longer than 3 seconds, a timeout error is returned.</li>
-     * <li>For best results, the image resolution should be at least 256 × 256 pixels. Low resolution may affect detection accuracy.</li>
-     * <li>The response time for image detection depends on the image download time. Ensure the storage service where the image is stored is stable and reliable. Use Alibaba Cloud Object Storage Service (OSS) or CDN.</li>
+     * <li>Image requirements:<ul>
+     * <li>Image URLs support the following protocols: HTTP and HTTPS.</li>
+     * <li>Images support the following formats: PNG, JPG, JPEG, BMP, GIF, and WEBP.</li>
+     * <li>The image size is limited to 20 MB (applicable to both synchronous and asynchronous calls). The height or width cannot exceed 30,000 pixels (px), and the total number of pixels cannot exceed 250 million (px). For GIF images, the total number of pixels cannot exceed 4,194,304 (px), and the height or width cannot exceed 30,000 pixels (px).</li>
+     * <li>The image download time is limited to 3 seconds. If the download time exceeds 3 seconds, a download timeout error is returned.</li>
+     * <li>We recommend that the image resolution be no less than 256 × 256 px. A low resolution may affect the recognition effect.</li>
+     * <li>The response time of the image detection API operation depends on the image download time. Make sure that the storage service where the detected images are stored is stable and reliable. We recommend that you use Alibaba Cloud OSS or CDN caching.</li>
      * </ul>
      * </li>
-     * <li><p>This is an asynchronous operation. After a task starts, its information is saved for only 7 days. You cannot query the information after this period. To view task information, you can call the <a href="https://help.aliyun.com/document_detail/478241.html">GetTask</a> or <a href="https://help.aliyun.com/document_detail/478242.html">ListTasks</a> operation and use the returned <code>TaskId</code>. Alternatively, you can set the <a href="https://help.aliyun.com/document_detail/2743997.html">Notification</a> parameter to receive task information through asynchronous notification messages.</p>
-     * <blockquote>
-     * <p>The detection results are returned in an asynchronous notification message. The Suggestion field in the message has one of the following values:</p>
+     * <li>This operation is asynchronous. After a task starts, the task information is retained for only 7 days. You cannot obtain the task information after 7 days. Call the <a href="https://help.aliyun.com/document_detail/478241.html">GetTask</a> or <a href="https://help.aliyun.com/document_detail/478242.html">ListTasks</a> operation to obtain the returned <code>TaskId</code> and view the task information. You can also set the <a href="https://help.aliyun.com/document_detail/2743997.html">Notification</a> parameter to obtain the task information through message notifications.<blockquote>
+     * <p>Detection results are returned through asynchronous message notifications. Valid values of the Suggestion field in asynchronous message notifications:</p>
      * <ul>
-     * <li><p>pass: The image passed the review. No non-compliant content was detected.</p>
-     * </li>
-     * <li><p>block: The image failed the review. Non-compliant content was detected. The Categories field indicates the non-compliant category. For more information about the categories, see Content Moderation detection results.</p>
-     * </li>
-     * <li><p>review: The image requires manual review. After the manual review is complete, another asynchronous notification message is sent to inform you of the result.</p>
-     * </li>
+     * <li>pass: The image passes the check. No non-compliant content is detected.</li>
+     * <li>block: Non-compliant content is detected. The Categories field indicates the non-compliant categories. For more information, see content moderation results.</li>
+     * <li>review: Manual review is required. After the manual review is completed, another asynchronous message notification is sent to inform you of the review result.&gt;</li>
      * </ul>
      * </blockquote>
      * </li>
@@ -808,16 +793,16 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <ul>
-     * <li><strong>Before you use this operation, you must understand the billing methods and <a href="https://help.aliyun.com/document_detail/477042.html">pricing</a> of Intelligent Media Management (IMM)</strong>.<blockquote>
-     * <p>Notice: Asynchronous tasks do not have a guaranteed processing time.</p>
+     * <p><strong>Before you call this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/477042.html">pricing</a> of Intelligent Media Management.</strong></p>
+     * <blockquote>
+     * <p>Notice: The completion time of asynchronous tasks is not guaranteed.</p>
      * </blockquote>
-     * </li>
-     * <li>Before you call this operation, you must index files into a dataset. You can index files by binding data sources using <a href="https://help.aliyun.com/document_detail/478202.html">CreateBinding</a> or by indexing files using <a href="https://help.aliyun.com/document_detail/478166.html">IndexFileMeta</a> or <a href="https://help.aliyun.com/document_detail/478167.html">BatchIndexFileMeta</a>.</li>
-     * <li>Each call to this operation processes the files in the specified <code>Dataset</code> <strong>incrementally</strong>. You can call this operation periodically to process new files.</li>
-     * <li>After clustering is complete, you can call the <a href="https://help.aliyun.com/document_detail/478189.html">QueryLocationDateClusters</a> operation to retrieve the clustering results.</li>
-     * <li>Deleting a file from a dataset does not change the spatio-temporal clusters. To delete existing spatio-temporal clusters, you can call the <a href="https://help.aliyun.com/document_detail/478191.html">DeleteLocationDateCluster</a> operation.</li>
-     * <li>This is an asynchronous operation. After a task starts, its information is saved for only 7 days. You cannot retrieve task information after 7 days. You can call the <a href="~~GetTask~~">GetTask</a> or <a href="~~ListTasks~~">ListTasks</a> operation to view task information using the returned <code>TaskId</code>. You can also configure the <a href="https://help.aliyun.com/document_detail/2743997.html">Notification</a> parameter to receive task information through message notifications.</li>
+     * <ul>
+     * <li>Before you call this operation, make sure that you have indexed files into a dataset by using the binding method (<a href="https://help.aliyun.com/document_detail/478202.html">CreateBinding</a>) or the active indexing method (<a href="https://help.aliyun.com/document_detail/478166.html">IndexFileMeta</a> or <a href="https://help.aliyun.com/document_detail/478167.html">BatchIndexFileMeta</a>).</li>
+     * <li>Each time you call this operation, the files in the dataset are processed <strong>incrementally</strong>. You can call this operation on a regular basis to process new files based on the newly added files.</li>
+     * <li>After the clustering is complete, you can call the <a href="https://help.aliyun.com/document_detail/478189.html">QueryLocationDateClusters</a> operation to obtain the clustering results.</li>
+     * <li>Deleting files from a dataset does not change the spatiotemporal clusters. To delete existing spatiotemporal clusters, call the <a href="https://help.aliyun.com/document_detail/478191.html">DeleteLocationDateCluster</a> operation. </li>
+     * <li>This operation is asynchronous. After the task starts, the task information is retained for only 7 days. You cannot obtain the task information after 7 days. Call the <a href="~~GetTask~~">GetTask</a> or <a href="~~ListTasks~~">ListTasks</a> operation to obtain the returned TaskId and view the task information. You can also set the <a href="https://help.aliyun.com/document_detail/2743997.html">Notification</a> parameter to obtain the task information through message notifications.</li>
      * </ul>
      * 
      * @param request the request parameters of CreateLocationDateClusteringTask  CreateLocationDateClusteringTaskRequest
@@ -840,20 +825,14 @@ public final class DefaultAsyncClient implements AsyncClient {
     /**
      * <b>description</b> :
      * <ul>
-     * <li><p><strong>Before you call this operation, ensure you understand the billing methods and <a href="https://help.aliyun.com/document_detail/88317.html">pricing</a> for Intelligent Media Management.</strong></p>
-     * </li>
-     * <li><p>Before calling this operation, ensure a project is available in the current region. For more information, see <a href="https://help.aliyun.com/document_detail/478152.html">Project Management</a>.</p>
-     * <blockquote>
-     * <p>Notice: 
-     * The completion time of an asynchronous task is not guaranteed.</p>
+     * <li><strong>Before using this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/88317.html">pricing</a> of Intelligent Media Management.</strong></li>
+     * <li>Before calling this operation, make sure that an available project exists in the current region. For more information, see <a href="https://help.aliyun.com/document_detail/478152.html">Project management</a>.<blockquote>
+     * <p>Notice: Asynchronous tasks do not guarantee immediate execution.</p>
      * </blockquote>
      * </li>
-     * <li><p>When you use this operation for media transcoding, it processes only one video, audio, or subtitle stream by default. You can also configure the number of streams to process.</p>
-     * </li>
-     * <li><p>When you use this operation for media concatenation, you can specify a maximum of 11 media files. Parameters for operations such as media transcoding and frame capture apply to the final concatenated output.</p>
-     * </li>
-     * <li><p>This operation is asynchronous. After a task starts, its information is retained for only 7 days. After this period, you cannot retrieve it. To view task information, call the <a href="https://help.aliyun.com/document_detail/478241.html">GetTask</a> or <a href="https://help.aliyun.com/document_detail/478242.html">ListTasks</a> operation with the returned <code>TaskId</code>. You can also set the <a href="https://help.aliyun.com/document_detail/2743997.html">Notification</a> parameter to receive task information via message notifications.</p>
-     * </li>
+     * <li>When you use this operation for media transcoding, only one video, audio, or subtitle stream is processed by default. You can configure the number of video, audio, or subtitle streams to be processed.</li>
+     * <li>When you use this operation for media concatenation, a maximum of 11 media files are supported. The configured parameters such as transcoding and frame extraction apply to the concatenated media data.</li>
+     * <li>This operation is asynchronous. After a task starts, the task information is retained for only 7 days and cannot be retrieved after 7 days. Call the <a href="https://help.aliyun.com/document_detail/478241.html">GetTask</a> or <a href="https://help.aliyun.com/document_detail/478242.html">ListTasks</a> operation to obtain the returned TaskId and view the task information. You can also configure the <a href="https://help.aliyun.com/document_detail/2743997.html">Notification</a> parameter to obtain the task information through message notifications.</li>
      * </ul>
      * 
      * @param request the request parameters of CreateMediaConvertTask  CreateMediaConvertTaskRequest
@@ -955,16 +934,16 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <ul>
-     * <li><strong>Before calling this operation, review the billing methods and <a href="https://help.aliyun.com/document_detail/477042.html">pricing</a> of Intelligent Media Management (IMM).</strong><blockquote>
-     * <p>Notice: The execution time of asynchronous tasks is not guaranteed.</p>
+     * <p><strong>Before you call this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/477042.html">pricing</a> of Intelligent Media Management.</strong></p>
+     * <blockquote>
+     * <p>Notice: Asynchronous tasks do not guarantee timeliness.</p>
      * </blockquote>
-     * </li>
-     * <li>Before calling this operation, index files to a dataset. You can index files by attaching a data source using <a href="https://help.aliyun.com/document_detail/478202.html">CreateBinding</a>, or by actively indexing files using <a href="https://help.aliyun.com/document_detail/478166.html">IndexFileMeta</a> or <a href="https://help.aliyun.com/document_detail/478167.html">BatchIndexFileMeta</a>.</li>
-     * <li>Each call to this operation <strong>incrementally</strong> processes the files in the specified <code>Dataset</code>. You can call this operation periodically to process new files.</li>
-     * <li>After clustering completes, call the <a href="https://help.aliyun.com/document_detail/611304.html">QuerySimilarImageClusters</a> operation to retrieve the clustering results.</li>
-     * <li>Each similar image cluster must contain at least two images. Deleting a file from a dataset changes the similar image clusters. If deleting an image reduces a cluster to fewer than two images, the cluster is automatically deleted.</li>
-     * <li>This operation is asynchronous. After a task starts, its information is retained for only seven days. You cannot query the information after this period. Call the <a href="https://help.aliyun.com/document_detail/478241.html">GetTask</a> or <a href="https://help.aliyun.com/document_detail/478242.html">ListTasks</a> operation and use the returned <code>TaskId</code> to view task information. You can also set the <a href="https://help.aliyun.com/document_detail/2743997.html">Notification</a> parameter to receive asynchronous notification messages about the task.</li>
+     * <ul>
+     * <li>Before you call this operation, make sure that you have indexed files into a dataset by using bindings (<a href="https://help.aliyun.com/document_detail/478202.html">CreateBinding</a>) or active indexing (<a href="https://help.aliyun.com/document_detail/478166.html">IndexFileMeta</a> or <a href="https://help.aliyun.com/document_detail/478167.html">BatchIndexFileMeta</a>).</li>
+     * <li>Each time you call this operation, the files in the <code>Dataset</code> are processed <strong>incrementally</strong>. You can call this operation on a regular basis to process new files as they are added.</li>
+     * <li>After the clustering is complete, you can call the <a href="https://help.aliyun.com/document_detail/611304.html">QuerySimilarImageClusters</a> operation to obtain the clustering results.</li>
+     * <li>Each similar image cluster must contain at least two images. Deleting files from the dataset causes changes to the similar image clusters. If the number of images in a cluster drops below two after you delete images from the dataset, the cluster is automatically deleted.</li>
+     * <li>This operation is asynchronous. After the task starts, the task information is retained for only 7 days and cannot be retrieved after 7 days. Call the <a href="https://help.aliyun.com/document_detail/478241.html">GetTask</a> or <a href="https://help.aliyun.com/document_detail/478242.html">ListTasks</a> operation to obtain the returned <code>TaskId</code> and view the task information. You can also configure the <a href="https://help.aliyun.com/document_detail/2743997.html">Notification</a> parameter to obtain the task information through message notifications.</li>
      * </ul>
      * 
      * @param request the request parameters of CreateSimilarImageClusteringTask  CreateSimilarImageClusteringTaskRequest
@@ -1011,7 +990,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>To process data from <a href="https://help.aliyun.com/document_detail/99372.html">Object Storage Service</a>, ensure that you have <a href="https://help.aliyun.com/document_detail/478206.html">attached an OSS bucket</a>.</p>
+     * <p>Creates a trigger task. If you need to process data by using the <a href="https://help.aliyun.com/document_detail/99372.html">OSS data processing method</a>, make sure that you have <a href="https://help.aliyun.com/document_detail/478206.html">bound an OSS bucket</a>.</p>
      * 
      * @param request the request parameters of CreateTrigger  CreateTriggerRequest
      * @return CreateTriggerResponse
@@ -1033,20 +1012,14 @@ public final class DefaultAsyncClient implements AsyncClient {
     /**
      * <b>description</b> :
      * <ul>
-     * <li><p><strong>Before you call this operation, make sure that you understand the billing methods and <a href="https://help.aliyun.com/document_detail/2747104.html">pricing</a> of Intelligent Media Management.</strong></p>
-     * </li>
-     * <li><p>Before you call this operation, make sure that you have created a project in Intelligent Media Management. For more information, see <a href="https://help.aliyun.com/document_detail/478153.html">Create a project</a>.</p>
-     * <blockquote>
-     * <p>Notice: 
-     * The completion time of asynchronous tasks is not guaranteed.</p>
+     * <li><strong>Before you call this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/2747104.html">pricing</a> of Intelligent Media Management.</strong></li>
+     * <li>Before you call this operation, make sure that you have created a project in Intelligent Media Management. For more information, see <a href="https://help.aliyun.com/document_detail/478153.html">Create a project</a>.<blockquote>
+     * <p>Notice: Asynchronous tasks do not guarantee real-time processing.</p>
      * </blockquote>
      * </li>
-     * <li><p>For more information about the features of this operation, see <a href="https://help.aliyun.com/document_detail/477189.html">Video label detection</a>.</p>
-     * </li>
-     * <li><p>This operation supports multiple video formats, such as MP4, MPEG-TS, MKV, MOV, AVI, FLV, and M3U8.</p>
-     * </li>
-     * <li><p>This is an asynchronous operation. After a task starts, its information is stored for seven days. You cannot retrieve the information after this period. Call the <a href="https://help.aliyun.com/document_detail/478241.html">GetTask</a> or <a href="https://help.aliyun.com/document_detail/478242.html">ListTasks</a> operation with the returned <code>TaskId</code> to view task information. You can also set the <a href="https://help.aliyun.com/document_detail/2743997.html">Notification</a> parameter to receive task information through message notifications.</p>
-     * </li>
+     * <li>For more information about the features of this operation, see <a href="https://help.aliyun.com/document_detail/477189.html">Video label detection</a>.</li>
+     * <li>This operation supports multiple video formats, such as MP4, MPEG-TS, MKV, MOV, AVI, FLV, and M3U8.</li>
+     * <li>This operation is asynchronous. After a task starts, the task information is retained for only 7 days. You cannot obtain the task information after 7 days. Call the <a href="https://help.aliyun.com/document_detail/478241.html">GetTask</a> or <a href="https://help.aliyun.com/document_detail/478242.html">ListTasks</a> operation to obtain the returned <code>TaskId</code> and view the task information. You can also configure the <a href="https://help.aliyun.com/document_detail/2743997.html">Notification</a> parameter to obtain the task information through message notifications.</li>
      * </ul>
      * 
      * @param request the request parameters of CreateVideoLabelClassificationTask  CreateVideoLabelClassificationTaskRequest
@@ -1069,30 +1042,23 @@ public final class DefaultAsyncClient implements AsyncClient {
     /**
      * <b>description</b> :
      * <ul>
-     * <li><p><strong>Before you use this operation, make sure that you understand the billing methods and <a href="https://help.aliyun.com/document_detail/88317.html">pricing</a> of Intelligent Media Management.</strong></p>
-     * <blockquote>
-     * <p>Notice: 
-     * The completion time of asynchronous tasks is not guaranteed.</p>
-     * </blockquote>
-     * </li>
-     * <li><p>The detection results are returned in an asynchronous notification message. The Suggestion field in the asynchronous notification message can have the following values:</p>
-     * <ul>
-     * <li>pass: The video passed the review. No non-compliant content was detected.</li>
-     * <li>block: The video must be blocked. This value is returned when non-compliant content is detected. The Categories field indicates the category of the non-compliant content. For more information about the categories, see <a href="https://help.aliyun.com/document_detail/2743995.html">Content Moderation detection results</a>.</li>
-     * <li>review: The video requires manual review. After the manual review is complete, another asynchronous notification message is sent with the result.</li>
+     * <li><strong>Before you call this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/88317.html">pricing</a> of Intelligent Media Management.</strong>
+     * <notice>Asynchronous tasks do not guarantee timeliness.</notice></li>
+     * <li>Detection results are returned through asynchronous message notifications. Valid values of the Suggestion field in the asynchronous message notification:<ul>
+     * <li>pass: Approved. No non-compliant content is detected.</li>
+     * <li>block: Blocked. Non-compliant content is detected. The Categories field indicates the non-compliant categories. For more information about the categories, see <a href="https://help.aliyun.com/document_detail/2743995.html">Content moderation results</a>.</li>
+     * <li>review: Manual review required. After the manual review is completed, another asynchronous message notification is sent to inform you of the manual review result.</li>
      * </ul>
      * </li>
-     * <li><p>Video snapshot requirements:</p>
-     * <ul>
-     * <li>Video frame URLs support the HTTP and HTTPS protocols.</li>
-     * <li>Supported video frame formats: PNG, JPG, JPEG, BMP, GIF, and WEBP.</li>
+     * <li>Requirements for video frame capture:<ul>
+     * <li>Video frame URLs support the following protocols: HTTP and HTTPS.</li>
+     * <li>Video frames support the following formats: PNG, JPG, JPEG, BMP, GIF, and WEBP.</li>
      * <li>The size of a video frame cannot exceed 10 MB.</li>
-     * <li>The recommended resolution for video frames is at least 256 × 256 pixels. A lower resolution may affect detection accuracy.</li>
-     * <li>The response time for the video detection operation depends on the download time of the video frames. Make sure that the storage service for your video frames is stable and reliable. We recommend that you use Alibaba Cloud Object Storage Service (OSS) or cache frames with Alibaba Cloud CDN.</li>
+     * <li>The resolution of a video frame should be no less than 256 × 256 pixels. A lower resolution may affect the recognition accuracy.</li>
+     * <li>The response time of the video detection API operation depends on the download time of video frames. Make sure that the storage service where the video frames are stored is stable and reliable. We recommend that you use Alibaba Cloud Object Storage Service (OSS) or Content Delivery Network (CDN) caching.</li>
      * </ul>
      * </li>
-     * <li><p>This is an asynchronous operation. After a task is created, the task information is saved for only 7 days. After this period, the information cannot be retrieved. You can call the <a href="https://help.aliyun.com/document_detail/478241.html">GetTask</a> or <a href="https://help.aliyun.com/document_detail/478242.html">ListTasks</a> operation to query the task information using the returned <code>TaskId</code>. You can also set the <a href="https://help.aliyun.com/document_detail/2743997.html">Notification</a> parameter to receive task information through asynchronous notification messages.</p>
-     * </li>
+     * <li>This operation is asynchronous. After a task starts, the task information is retained for only 7 days. You cannot obtain the task information after 7 days. Call the <a href="https://help.aliyun.com/document_detail/478241.html">GetTask</a> or <a href="https://help.aliyun.com/document_detail/478242.html">ListTasks</a> operation to obtain the returned TaskId and view the task information. You can also set the <a href="https://help.aliyun.com/document_detail/2743997.html">Notification</a> parameter to obtain the task information through message notifications.&gt;</li>
      * </ul>
      * 
      * @param request the request parameters of CreateVideoModerationTask  CreateVideoModerationTaskRequest
@@ -1114,9 +1080,9 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>  You can delete only a batch processing task that is in one of the following states: Ready, Failed, Suspended, and Succeeded.</p>
      * <ul>
-     * <li>Before you delete a batch processing task, you can call the <a href="https://help.aliyun.com/document_detail/479922.html">GetBatch</a> operation to query the task status. This ensures a successful deletion.</li>
+     * <li>You can delete a batch task only when it is in the Ready, Failed, Suspended, or Succeeded state. You cannot delete tasks in other running states.</li>
+     * <li>Before deleting a batch task, call <a href="https://help.aliyun.com/document_detail/479922.html">GetBatch</a> to query the batch task status and ensure that the task can be successfully deleted.</li>
      * </ul>
      * 
      * @param request the request parameters of DeleteBatch  DeleteBatchRequest
@@ -1162,9 +1128,9 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>  Before you delete a dataset, make sure that you have deleted all indexes in the dataset. For more information about how to delete indexes, see <a href="https://help.aliyun.com/document_detail/478172.html">DeleteFileMeta</a> and <a href="https://help.aliyun.com/document_detail/478173.html">BatchDeleteFileMeta</a>.</p>
      * <ul>
-     * <li>Before you <a href="https://help.aliyun.com/document_detail/478160.html">delete a dataset</a>, make sure that you have deleted all bindings between the dataset and Object Storage Service (OSS) buckets. For more information about how to delete a binding, see <a href="https://help.aliyun.com/document_detail/478205.html">DeleteBinding</a>. The <a href="https://help.aliyun.com/document_detail/478205.html">DeleteBinding</a> operation does not delete an index that is manually created, even if you set the <code>Cleanup</code> parameter to <code>true</code>. To delete indexes that are manually created, you must call the <a href="https://help.aliyun.com/document_detail/478172.html">DeleteFileMeta</a> or <a href="https://help.aliyun.com/document_detail/478173.html">BatchDeleteFileMeta</a> operation. For more information about the differences between automatically and manually created indexes, see <a href="https://help.aliyun.com/document_detail/478166.html">Create a metadata index</a>.</li>
+     * <li>Before you delete a dataset, make sure that you have deleted all index files created in the dataset. For more information about how to delete index files, refer to <a href="https://help.aliyun.com/document_detail/478172.html">DeleteFileMeta</a> and <a href="https://help.aliyun.com/document_detail/478173.html">BatchDeleteFileMeta</a>.</li>
+     * <li>Before you delete a <a href="https://help.aliyun.com/document_detail/478160.html">dataset</a>, make sure that you have dissociated the dataset from the OSS bucket. For more information about how to dissociate the dataset, refer to <a href="https://help.aliyun.com/document_detail/478205.html">DeleteBinding</a>. Even if you set the <code>Cleanup</code> request parameter of <a href="https://help.aliyun.com/document_detail/478205.html">DeleteBinding</a> to <code>true</code>, manually added index files are not deleted. In this case, you must still use <a href="https://help.aliyun.com/document_detail/478172.html">DeleteFileMeta</a> and <a href="https://help.aliyun.com/document_detail/478173.html">BatchDeleteFileMeta</a> to manually delete the index files. For more information about the differences between automatically and manually created index files, refer to <a href="https://help.aliyun.com/document_detail/478166.html">Create metadata indexes</a>.</li>
      * </ul>
      * 
      * @param request the request parameters of DeleteDataset  DeleteDatasetRequest
@@ -1186,13 +1152,15 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>  Before you call this operation, make sure that you are familiar with the <a href="https://help.aliyun.com/document_detail/477042.html">billing</a> of Intelligent Media Management (IMM).****</p>
      * <ul>
-     * <li>A successful deletion message is returned regardless of whether the metadata of the file exists in the dataset.<blockquote>
+     * <li><strong>Before you call this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/477042.html">pricing</a> of Intelligent Media Management.</strong></li>
+     * <li>A success response is returned regardless of whether the metadata of the file exists in the dataset.<blockquote>
+     * <ul>
+     * <li>Deleting metadata in a dataset <strong>does not</strong> delete the files stored in OSS or PDS. To delete the files, use the operations provided by OSS or PDS.</li>
+     * </ul>
      * </blockquote>
      * </li>
-     * <li>The objects stored in Object Storage Service (OSS) or Photo and Drive Service are <strong>not</strong> deleted if you delete metadata from a dataset. If you want to delete the file, call the corresponding operations of OSS and Photo and Drive Service.</li>
-     * <li>When you delete file metadata, the corresponding face clustering group information and story (if any) are changed, but the spatiotemporal clustering is not changed.</li>
+     * <li>When you delete the metadata of a file, the corresponding face clustering group information and stories (if any) are updated accordingly, but the spatiotemporal clustering remains unchanged.</li>
      * </ul>
      * 
      * @param request the request parameters of DeleteFileMeta  DeleteFileMetaRequest
@@ -1214,10 +1182,10 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>  Before you call this operation, make sure that you are familiar with the <a href="https://help.aliyun.com/document_detail/477042.html">billing</a> of IMM.****</p>
      * <ul>
-     * <li>Before you call this operation, you must call the <a href="https://help.aliyun.com/document_detail/478188.html">CreateLocationDateClusteringTask</a> operation to perform spatiotemporal clustering.</li>
-     * <li>A successful deletion is returned regardless of whether a spatiotemporal clustering group ID exists.</li>
+     * <li><strong>Make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/477042.html">pricing</a> of Intelligent Media Management before you call this operation.</strong></li>
+     * <li>Before you call this operation, call the <a href="https://help.aliyun.com/document_detail/478188.html">CreateLocationDateClusteringTask</a> operation to perform spatiotemporal clustering.</li>
+     * <li>A success response is returned regardless of whether the specified spatiotemporal clustering group ID exists.</li>
      * </ul>
      * 
      * @param request the request parameters of DeleteLocationDateCluster  DeleteLocationDateClusterRequest
@@ -1288,7 +1256,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>You can delete a trigger only if the trigger is in one of the following states: Ready, Failed, Suspended, and Succeeded. You cannot delete a trigger that is in the Running state.</p>
+     * <p>You can delete a trigger when the task is in the Ready, Failed, Suspended, or Succeeded state. You cannot delete a trigger for a task that is in the Running state.</p>
      * 
      * @param request the request parameters of DeleteTrigger  DeleteTriggerRequest
      * @return DeleteTriggerResponse
@@ -1467,10 +1435,10 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>  Before you call this operation, make sure that you are familiar with the <a href="https://help.aliyun.com/document_detail/88317.html">billing</a> of Intelligent Media Management (IMM).****</p>
      * <ul>
-     * <li>Make sure that the specified project exists in the current region. For more information, see <a href="https://help.aliyun.com/document_detail/478273.html">Project management</a>.<a href="~~478152~~"></a></li>
-     * <li>For information about the image encoding formats supported by this operation, see <a href="https://help.aliyun.com/document_detail/475569.html">Limits</a>.</li>
+     * <li><strong>Before you call this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/88317.html">pricing</a> of Intelligent Media Management.</strong></li>
+     * <li>Before you call this operation, make sure that an available project (<a href="https://help.aliyun.com/document_detail/478273.html">Project</a>) exists in the current region. For more information, see <a href="https://help.aliyun.com/document_detail/478152.html">Project management</a>.</li>
+     * <li>For more information about the input images supported by this feature, see <a href="https://help.aliyun.com/document_detail/475569.html">Image limits</a>.</li>
      * </ul>
      * 
      * @param request the request parameters of DetectImageScore  DetectImageScoreRequest
@@ -1543,10 +1511,12 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>  Before you call this operation, make sure that you are familiar with the <a href="https://help.aliyun.com/document_detail/477042.html">billing</a> of Intelligent Media Management (IMM).****</p>
-     * <blockquote>
-     * <p> The text compliance detection feature only supports Chinese characters.</p>
+     * <ul>
+     * <li><strong>Before you use this API operation, make sure that you fully understand the billing method and <a href="https://help.aliyun.com/document_detail/477042.html">pricing</a> of Intelligent Media Management.</strong><blockquote>
+     * <p>Text compliance detection supports only Chinese.</p>
      * </blockquote>
+     * </li>
+     * </ul>
      * 
      * @param request the request parameters of DetectTextAnomaly  DetectTextAnomalyRequest
      * @return DetectTextAnomalyResponse
@@ -1809,8 +1779,8 @@ public final class DefaultAsyncClient implements AsyncClient {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>Before you call this operation, make sure that you have created a project in Intelligent Media Management (IMM). For more information, see <a href="https://help.aliyun.com/document_detail/478153.html">Create a project</a>.</li>
-     * <li>Before you call this operation, make sure that you have created a blind watermark extraction task for an image and obtained the <code>TaskId</code> of the task.</li>
+     * <li>Before calling this operation, ensure that you have created a project in Intelligent Media Management. For more information, see <a href="https://help.aliyun.com/document_detail/478153.html">Create a project</a>.</li>
+     * <li>Before calling this operation, ensure that you have created an image blind watermark extraction task and obtained the <code>TaskId</code> of the task.</li>
      * </ul>
      * 
      * @param request the request parameters of GetDecodeBlindWatermarkResult  GetDecodeBlindWatermarkResultRequest
@@ -1900,8 +1870,8 @@ public final class DefaultAsyncClient implements AsyncClient {
     /**
      * <b>description</b> :
      * <ul>
-     * <li><strong>Before you use this operation, make sure that you are familiar with the billing of Intelligent Media Management (IMM) and its <a href="https://help.aliyun.com/document_detail/477042.html">pricing</a>.</strong></li>
-     * <li>Before you call this operation, make sure that you have called the <a href="https://help.aliyun.com/document_detail/478206.html">AttachOSSBucket</a> operation to bind a project to an OSS bucket.</li>
+     * <li><strong>Before you call this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/477042.html">pricing</a> of Intelligent Media Management.</strong></li>
+     * <li>Before you call this operation, make sure that you have called the <a href="https://help.aliyun.com/document_detail/478206.html">Bind an OSS bucket</a> operation to bind the project to an OSS bucket.</li>
      * </ul>
      * 
      * @param request the request parameters of GetOSSBucketAttachment  GetOSSBucketAttachmentRequest
@@ -1949,8 +1919,8 @@ public final class DefaultAsyncClient implements AsyncClient {
      * <b>description</b> :
      * <ul>
      * <li><strong>Before you call this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/477042.html">pricing</a> of Intelligent Media Management.</strong></li>
-     * <li>Before you call this operation, make sure that you have indexed files into a dataset by using bindings (<a href="https://help.aliyun.com/document_detail/478202.html">CreateBinding</a>) or active indexing (<a href="https://help.aliyun.com/document_detail/478166.html">IndexFileMeta</a> or <a href="https://help.aliyun.com/document_detail/478167.html">BatchIndexFileMeta</a>).</li>
-     * <li>Before you call this operation, make sure that you have generated album stories by calling the <a href="https://help.aliyun.com/document_detail/478193.html">Create a story</a> or <a href="https://help.aliyun.com/document_detail/478196.html">Create a custom story</a> operation.</li>
+     * <li>Before calling this operation, make sure that you have indexed files into a dataset by using bindings (<a href="https://help.aliyun.com/document_detail/478202.html">CreateBinding</a>) or active indexing (<a href="https://help.aliyun.com/document_detail/478166.html">IndexFileMeta</a> or <a href="https://help.aliyun.com/document_detail/478167.html">BatchIndexFileMeta</a>).</li>
+     * <li>Before calling this operation, make sure that you have generated album stories by using the <a href="https://help.aliyun.com/document_detail/478193.html">Create a story</a> or <a href="https://help.aliyun.com/document_detail/478196.html">Create a custom story</a> operation.</li>
      * </ul>
      * 
      * @param request the request parameters of GetStory  GetStoryRequest
@@ -1972,7 +1942,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>*Before you use this operation, make sure that you are familiar with the billing of Intelligent Media Management and its <a href="https://help.aliyun.com/document_detail/477042.html">pricing</a>.**.</p>
+     * <p><em>Before you call this API operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/477042.html">pricing</a> of Intelligent Media Management.</em>*</p>
      * 
      * @param request the request parameters of GetTask  GetTaskRequest
      * @return GetTaskResponse
@@ -2012,8 +1982,8 @@ public final class DefaultAsyncClient implements AsyncClient {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>Before you call this operation, make sure that you have created a project (<a href="https://help.aliyun.com/document_detail/478273.html">Project</a>) in Intelligent Media Management. For more information, see <a href="https://help.aliyun.com/document_detail/478153.html">CreateProject</a>.</li>
-     * <li>Before you call this operation, make sure that you have created a <a href="https://help.aliyun.com/document_detail/478223.html">video label detection task</a> and obtained the <code>TaskId</code> of the task.</li>
+     * <li>Before calling this operation, ensure that you have created a project (<a href="https://help.aliyun.com/document_detail/478273.html">Project</a>) in Intelligent Media Management. For more information, see <a href="https://help.aliyun.com/document_detail/478153.html">Create a project</a>.</li>
+     * <li>Before calling this operation, ensure that you have created a <a href="https://help.aliyun.com/document_detail/478223.html">video tagging task</a> and obtained the <code>TaskId</code> of the task.</li>
      * </ul>
      * 
      * @param request the request parameters of GetVideoLabelClassificationResult  GetVideoLabelClassificationResultRequest
@@ -2127,7 +2097,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p><em>Before calling this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/477042.html">pricing</a> of Intelligent Media Management.</em>*</p>
+     * <p><em>Before you call this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/477042.html">pricing</a> of Intelligent Media Management.</em>*</p>
      * 
      * @param request the request parameters of ListBindings  ListBindingsRequest
      * @return ListBindingsResponse
@@ -2205,7 +2175,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Before you call this operation, make sure that you are familiar with the <a href="https://help.aliyun.com/document_detail/477042.html">billing</a> of Intelligent Media Management (IMM).</p>
+     * <p><em>Before you call this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/477042.html">pricing</a> of Intelligent Media Management.</em>*</p>
      * 
      * @param request the request parameters of ListTasks  ListTasksRequest
      * @return ListTasksResponse
@@ -2245,8 +2215,8 @@ public final class DefaultAsyncClient implements AsyncClient {
     /**
      * <b>description</b> :
      * <ul>
-     * <li><strong>Before you call this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/477042.html">pricing</a> of Intelligent Media Management.</strong></li>
-     * <li>Before you call this operation, make sure that you have grouped all faces in the dataset (<a href="~~CreateDataset~~">CreateDataset</a>) by creating a face clustering task (<a href="~~CreateFigureClusteringTask~~">CreateFigureClusteringTask</a>).</li>
+     * <li><strong>Before calling this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/477042.html">pricing</a> of Intelligent Media Management.</strong></li>
+     * <li>Before calling this operation, make sure that you have grouped all faces in the dataset (<a href="~~CreateDataset~~">CreateDataset</a>) by creating a face clustering task (<a href="~~CreateFigureClusteringTask~~">CreateFigureClusteringTask</a>).</li>
      * </ul>
      * 
      * @param request the request parameters of QueryFigureClusters  QueryFigureClustersRequest
@@ -2292,9 +2262,9 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>  Before you call this operation, make sure that you are familiar with the <a href="https://help.aliyun.com/document_detail/477042.html">billing</a> of Intelligent Media Management (IMM).****</p>
      * <ul>
-     * <li>Before you call this operation, you must call the <a href="https://help.aliyun.com/document_detail/611302.html">CreateSimilarImageClusteringTask</a> operation to cluster similar images in the dataset.</li>
+     * <li><strong>Before you call this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/477042.html">pricing</a> of Intelligent Media Management.</strong></li>
+     * <li>Before you call this operation, call the <a href="https://help.aliyun.com/document_detail/611302.html">CreateSimilarImageClusteringTask</a> operation to cluster similar images in the dataset.</li>
      * </ul>
      * 
      * @param request the request parameters of QuerySimilarImageClusters  QuerySimilarImageClustersRequest
@@ -2318,7 +2288,7 @@ public final class DefaultAsyncClient implements AsyncClient {
      * <b>description</b> :
      * <ul>
      * <li><strong>Before calling this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/477042.html">pricing</a> of Intelligent Media Management.</strong></li>
-     * <li>Before calling this operation, make sure that you have indexed files into a dataset by using bindings (<a href="https://help.aliyun.com/document_detail/478202.html">CreateBinding</a>) or active indexing (<a href="https://help.aliyun.com/document_detail/478166.html">IndexFileMeta</a> or <a href="https://help.aliyun.com/document_detail/478167.html">BatchIndexFileMeta</a>).</li>
+     * <li>Before calling this operation, make sure that you have indexed files into a dataset by using the binding method (<a href="https://help.aliyun.com/document_detail/478202.html">CreateBinding</a>) or the active indexing method (<a href="https://help.aliyun.com/document_detail/478166.html">IndexFileMeta</a> or <a href="https://help.aliyun.com/document_detail/478167.html">BatchIndexFileMeta</a>).</li>
      * <li>Before calling this operation, make sure that you have generated album stories by using the <a href="https://help.aliyun.com/document_detail/478193.html">Create a story</a> or <a href="https://help.aliyun.com/document_detail/478196.html">Create a custom story</a> operation.</li>
      * </ul>
      * 
@@ -2389,7 +2359,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>You can resume a batch processing task only when the task is in the Suspended or Failed state. A batch processing task continues to provide services after you resume the task.</p>
+     * <p>Only batch tasks in the Suspended or Failed state can be resumed. After a batch task is resumed, it continues to execute unfinished tasks.</p>
      * 
      * @param request the request parameters of ResumeBatch  ResumeBatchRequest
      * @return ResumeBatchResponse
@@ -2410,7 +2380,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>You can resume only a trigger that is in the Suspended or Failed state. After you resume a trigger, the trigger continues to provide services as expected.</p>
+     * <p>Only triggers in the Suspended or Failed state can be resumed. After a trigger is resumed, it continues to execute unfinished tasks.</p>
      * 
      * @param request the request parameters of ResumeTrigger  ResumeTriggerRequest
      * @return ResumeTriggerResponse
@@ -2431,9 +2401,9 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>  Before you call this operation, make sure that you are familiar with the <a href="https://help.aliyun.com/document_detail/88317.html">billing</a> of Intelligent Media Management (IMM).****</p>
      * <ul>
-     * <li>Before you call this operation, make sure that you have created a face clustering task by calling the <a href="https://help.aliyun.com/document_detail/478180.html">CreateFigureClusteringTask</a> operation to cluster all faces in the dataset.</li>
+     * <li><strong>Before you use this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/88317.html">pricing</a> of Intelligent Media Management.</strong></li>
+     * <li>Before you call this operation, make sure that you have clustered all faces in the dataset by creating a figure clustering task (<a href="https://help.aliyun.com/document_detail/478180.html">CreateFigureClusteringTask</a>).</li>
      * </ul>
      * 
      * @param request the request parameters of SearchImageFigureCluster  SearchImageFigureClusterRequest
@@ -2630,7 +2600,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>You can suspend a batch processing task that is in the Running state. You can call the <a href="https://help.aliyun.com/document_detail/479914.html">ResumeBatch</a> operation to resume a batch processing task that is suspended.</p>
+     * <p>You can pause a task when it is in the Running state. To resume the task, call the <a href="https://help.aliyun.com/document_detail/479914.html">ResumeBatch</a> operation.</p>
      * 
      * @param request the request parameters of SuspendBatch  SuspendBatchRequest
      * @return SuspendBatchResponse
@@ -2651,7 +2621,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>The operation can be used to suspend a trigger only in the Running state. If you want to resume a suspended trigger, call the <a href="https://help.aliyun.com/document_detail/479919.html">ResumeTrigger</a> operation.</p>
+     * <p>You can pause a trigger when it is in the Running state. To resume execution, call the <a href="https://help.aliyun.com/document_detail/479919.html">ResumeTrigger</a> operation.</p>
      * 
      * @param request the request parameters of SuspendTrigger  SuspendTriggerRequest
      * @return SuspendTriggerResponse
@@ -2673,8 +2643,8 @@ public final class DefaultAsyncClient implements AsyncClient {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>You can update a batch processing task only when its status is Ready or Failed. The update does not change the current status of the task.</li>
-     * <li>After the update, an incomplete batch processing task does not automatically resume. To resume the task, call the <a href="https://help.aliyun.com/document_detail/479914.html">ResumeBatch</a> operation.</li>
+     * <li>When you update a batch task, the task can be updated only when its status is Ready or Failed. The update does not change the current task status.</li>
+     * <li>After the update is complete, the previously unfinished batch task does not automatically resume execution. You can call the <a href="https://help.aliyun.com/document_detail/479914.html">ResumeBatch</a> operation to resume the execution of the batch task.</li>
      * </ul>
      * 
      * @param request the request parameters of UpdateBatch  UpdateBatchRequest
@@ -2839,9 +2809,9 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>  You can update only a trigger that is in the Ready or Failed state. The update operation does not change the trigger status.</p>
      * <ul>
-     * <li>After you update a trigger, the uncompleted tasks under the original trigger are no longer executed. You can call the <a href="https://help.aliyun.com/document_detail/479916.html">ResumeTrigger</a> operation to resume the execution of the trigger.</li>
+     * <li>Only trigger tasks in the Ready or Failed state can be updated. The update does not change the task status.</li>
+     * <li>After the update is complete, previously unfinished trigger tasks are no longer executed. You can call the <a href="https://help.aliyun.com/document_detail/479916.html">ResumeTrigger</a> operation to resume the execution of the trigger task.</li>
      * </ul>
      * 
      * @param request the request parameters of UpdateTrigger  UpdateTriggerRequest

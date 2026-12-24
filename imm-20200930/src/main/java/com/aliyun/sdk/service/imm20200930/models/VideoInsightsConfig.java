@@ -80,7 +80,7 @@ public class VideoInsightsConfig extends TeaModel {
         } 
 
         /**
-         * <p>The video synopsis configuration.</p>
+         * Caption.
          */
         public Builder caption(VideoInsightsCaptionConfig caption) {
             this.caption = caption;
@@ -88,7 +88,7 @@ public class VideoInsightsConfig extends TeaModel {
         }
 
         /**
-         * <p>The label configuration.</p>
+         * Label.
          */
         public Builder label(VideoInsightsLabelConfig label) {
             this.label = label;
@@ -96,7 +96,7 @@ public class VideoInsightsConfig extends TeaModel {
         }
 
         /**
-         * <p>The video multi-stream configuration.</p>
+         * MultiStream.
          */
         public Builder multiStream(VideoInsightsMultiStreamConfig multiStream) {
             this.multiStream = multiStream;

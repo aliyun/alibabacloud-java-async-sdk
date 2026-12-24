@@ -113,7 +113,7 @@ public class GetImageModerationResultRequest extends Request {
         }
 
         /**
-         * <p>The project name.</p>
+         * <p>The name of the project.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -126,7 +126,7 @@ public class GetImageModerationResultRequest extends Request {
         }
 
         /**
-         * <p>The task ID.</p>
+         * <p>The ID of the task.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -139,7 +139,7 @@ public class GetImageModerationResultRequest extends Request {
         }
 
         /**
-         * <p>The task type.</p>
+         * <p>The type of the task.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

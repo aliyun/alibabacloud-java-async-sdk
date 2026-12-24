@@ -80,10 +80,7 @@ public class PPTDetails extends TeaModel {
         } 
 
         /**
-         * <p>The image path of the PPT frame capture.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>&quot;ppts/video_snapshots_0.jpg&quot;</p>
+         * ImagePath.
          */
         public Builder imagePath(String imagePath) {
             this.imagePath = imagePath;
@@ -91,10 +88,7 @@ public class PPTDetails extends TeaModel {
         }
 
         /**
-         * <p>The index of the PPT frame capture.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>0</p>
+         * PPTShotIndex.
          */
         public Builder PPTShotIndex(Long PPTShotIndex) {
             this.PPTShotIndex = PPTShotIndex;
@@ -102,10 +96,7 @@ public class PPTDetails extends TeaModel {
         }
 
         /**
-         * <p>The time in the video.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>5000</p>
+         * StartTime.
          */
         public Builder startTime(Long startTime) {
             this.startTime = startTime;

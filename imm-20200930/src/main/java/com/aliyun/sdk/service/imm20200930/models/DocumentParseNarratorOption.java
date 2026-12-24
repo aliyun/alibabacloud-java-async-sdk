@@ -54,7 +54,7 @@ public class DocumentParseNarratorOption extends TeaModel {
         } 
 
         /**
-         * <p>The article reading guide.</p>
+         * Narrate.
          */
         public Builder narrate(Boolean narrate) {
             this.narrate = narrate;

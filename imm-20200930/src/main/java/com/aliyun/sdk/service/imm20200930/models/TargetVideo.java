@@ -95,8 +95,8 @@ public class TargetVideo extends TeaModel {
         /**
          * <p>Specifies whether to disable video stream generation. Valid values:</p>
          * <ul>
-         * <li>true: Disabled. The output file does not contain a video stream.</li>
-         * <li>false (default): Not disabled.</li>
+         * <li>true: Disables video stream generation. The output file will not contain a video stream.</li>
+         * <li>false: Does not disable video stream generation. This is the default value.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -108,9 +108,9 @@ public class TargetVideo extends TeaModel {
         }
 
         /**
-         * <p>The video processing parameters. This parameter does not take effect when the <strong>TranscodeVideo</strong> parameter is empty or when <strong>TranscodeVideo.Codec</strong> is set to copy.</p>
+         * <p>The video processing parameters. This parameter is invalid when the <strong>TranscodeVideo</strong> parameter is empty or <strong>TranscodeVideo.Codec</strong> is set to copy.</p>
          * <blockquote>
-         * <p>This parameter is not supported for the GenerateVideoPlaylist API.</p>
+         * <p>This parameter is not supported when the API is GenerateVideoPlaylist.</p>
          * </blockquote>
          */
         public Builder filterVideo(FilterVideo filterVideo) {
@@ -119,12 +119,12 @@ public class TargetVideo extends TeaModel {
         }
 
         /**
-         * <p>The list of video stream index numbers to process from the source file. An empty value (default) indicates that the video stream with the smallest index number (the first video stream) is processed. An index number greater than 100 indicates that all video streams are processed.</p>
+         * <p>The list of index numbers of the video streams in the source file to be processed. An empty value (default) indicates that the video stream with the smallest index number (the first video stream) is processed. An index number greater than 100 indicates that all video streams are processed.</p>
          * <ul>
-         * <li>Example: <code>[0,1]</code> processes video streams with index numbers 0 and 1. <code>[1]</code> processes the video stream with index number 1. <code>[101]</code> processes all video streams.</li>
+         * <li>Example: <code>[0,1]</code> processes the video streams with index numbers 0 and 1; <code>[1]</code> processes the video stream with index number 1; <code>[101]</code> processes all video streams.</li>
          * </ul>
          * <blockquote>
-         * <p>Only video streams with existing index numbers are processed. If a video stream corresponding to an index number does not exist, that index number is ignored.</p>
+         * <p>Only video streams with existing index numbers are processed. If a video stream corresponding to an index number does not exist, the index number is ignored.</p>
          * </blockquote>
          */
         public Builder stream(java.util.List<Integer> stream) {
@@ -133,9 +133,9 @@ public class TargetVideo extends TeaModel {
         }
 
         /**
-         * <p>The video transcoding parameters. An empty value indicates that video processing is disabled and the output file does not contain a video stream.</p>
+         * <p>The video transcoding parameters. An empty value indicates that video processing is disabled, and the output file will not contain a video stream.</p>
          * <blockquote>
-         * <p>Setting this parameter to an empty value to disable video processing is not recommended.</p>
+         * <p>Do not disable video processing by setting this parameter to an empty value.</p>
          * </blockquote>
          */
         public Builder transcodeVideo(TranscodeVideo transcodeVideo) {
@@ -267,7 +267,7 @@ public class TargetVideo extends TeaModel {
             } 
 
             /**
-             * <p>The duration for which the mosaic is applied, in seconds (s). The default value is until the end of the video.</p>
+             * <p>The duration of the mosaic effect, in seconds. By default, the effect lasts until the end of the video.</p>
              * 
              * <strong>example:</strong>
              * <p>15</p>
@@ -278,11 +278,11 @@ public class TargetVideo extends TeaModel {
             }
 
             /**
-             * <p>The meanings differ depending on whether the value is an integer or decimal:</p>
+             * <p>The horizontal offset. The meaning varies based on whether the value is an integer or a decimal:</p>
              * <ul>
-             * <li>0 (default): Both the offset in pixels and the ratio of horizontal offset to output resolution height are 0.</li>
-             * <li>Integer: The offset in pixels (px). Value range: [1,4096].</li>
-             * <li>Decimal: The ratio of horizontal offset to output resolution height. Value range: (0,1).</li>
+             * <li>0: The offset in pixels and the ratio of the horizontal offset to the output resolution height are both 0. This is the default value.</li>
+             * <li>Integer: The offset in pixels (px). Valid values: [1, 4096].</li>
+             * <li>Decimal: The ratio of the horizontal offset to the output resolution height. Valid values: (0, 1).</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -294,11 +294,11 @@ public class TargetVideo extends TeaModel {
             }
 
             /**
-             * <p>Default value: 0. The meanings differ depending on whether the value is an integer or decimal:</p>
+             * <p>The vertical offset. Default value: 0. The meaning varies based on whether the value is an integer or a decimal:</p>
              * <ul>
-             * <li>0 (default): Both the offset in pixels and the ratio of vertical offset to output resolution height are 0.</li>
-             * <li>Integer: The offset in pixels (px). Value range: [1,4096].</li>
-             * <li>Decimal: The ratio of vertical offset to output resolution height. Value range: (0,1).</li>
+             * <li>0: The offset in pixels and the ratio of the vertical offset to the output resolution height are both 0. This is the default value.</li>
+             * <li>Integer: The offset in pixels (px). Valid values: [1, 4096].</li>
+             * <li>Decimal: The ratio of the vertical offset to the output resolution height. Valid values: (0, 1).</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -310,10 +310,10 @@ public class TargetVideo extends TeaModel {
             }
 
             /**
-             * <p>The height of the mosaic. The default value is the decimal 1.0, which fills the entire output video height. The meanings differ depending on whether the value is an integer or decimal:</p>
+             * <p>The height of the mosaic. Default value: 1.0 (decimal), which means the mosaic fills the height of the output video. The meaning varies based on whether the value is an integer or a decimal:</p>
              * <ul>
-             * <li>Integer: The pixel value, in pixels (px). Value range: [1,4096].</li>
-             * <li>Decimal: The ratio relative to the output video resolution height. Value range: (0,1).</li>
+             * <li>Integer: The height in pixels (px). Valid values: [1, 4096].</li>
+             * <li>Decimal: The ratio of the mosaic height to the output video resolution height. Valid values: (0, 1).</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -327,10 +327,10 @@ public class TargetVideo extends TeaModel {
             /**
              * <p>The reference position for adding the mosaic. Valid values:</p>
              * <ul>
-             * <li>topleft (default): top-left corner</li>
-             * <li>topright: top-right corner</li>
-             * <li>bottomright: bottom-right corner</li>
-             * <li>bottomleft: bottom-left corner</li>
+             * <li>topleft: Top-left corner. This is the default value.</li>
+             * <li>topright: Top-right corner.</li>
+             * <li>bottomright: Bottom-right corner.</li>
+             * <li>bottomleft: Bottom-left corner.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -342,7 +342,7 @@ public class TargetVideo extends TeaModel {
             }
 
             /**
-             * <p>The start time for adding the mosaic, in seconds (s). The default value is the start time of the video.</p>
+             * <p>The start time for adding the mosaic, in seconds. By default, the mosaic is added from the start of the video.</p>
              * 
              * <strong>example:</strong>
              * <p>0</p>
@@ -353,10 +353,10 @@ public class TargetVideo extends TeaModel {
             }
 
             /**
-             * <p>The width of the mosaic. The default value is the decimal 1.0, which fills the entire output video width. The meanings differ depending on whether the value is an integer or decimal:</p>
+             * <p>The width of the mosaic. Default value: 1.0 (decimal), which means the mosaic fills the width of the output video. The meaning varies based on whether the value is an integer or a decimal:</p>
              * <ul>
-             * <li>Integer: The pixel value, in pixels (px). Value range: [1,4096].</li>
-             * <li>Decimal: The ratio relative to the output video resolution width. Value range: (0,1).</li>
+             * <li>Integer: The width in pixels (px). Valid values: [1, 4096].</li>
+             * <li>Decimal: The ratio of the mosaic width to the output video resolution width. Valid values: (0, 1).</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -466,7 +466,7 @@ public class TargetVideo extends TeaModel {
             } 
 
             /**
-             * <p>The blur radius. Value range: 1 to 100. A larger value typically results in a more blurred area.</p>
+             * <p>The blur radius. Valid values: 1 to 100. Generally, a larger value results in a more blurred license plate area.</p>
              * 
              * <strong>example:</strong>
              * <p>100</p>
@@ -477,10 +477,10 @@ public class TargetVideo extends TeaModel {
             }
 
             /**
-             * <p>The face confidence threshold, which sets the lower limit of confidence for face recognition. If the confidence value of a detected face is lower than this threshold, the face is not desensitized.</p>
+             * <p>The face confidence threshold, which specifies the lower limit of confidence for face recognition. If the confidence of a detected face is less than this threshold, the face is not desensitized.</p>
              * <ul>
-             * <li>Value range: 0.0 to 1.0.</li>
-             * <li>Default value: 0.0 (no confidence filtering is performed).</li>
+             * <li>Valid values: 0.0 to 1.0.</li>
+             * <li>Default value: 0.0, which indicates that confidence filtering is not performed.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -492,10 +492,10 @@ public class TargetVideo extends TeaModel {
             }
 
             /**
-             * <p>The minimum face size threshold, which sets the minimum size of faces to be desensitized. If the width or height of a detected face is smaller than this threshold, the face is not desensitized. Unit: pixels. Default value: 0, which indicates no restriction on face size.</p>
+             * <p>The minimum face size threshold, which specifies the minimum size of a face to be desensitized. If the width or height of a detected face is less than this threshold, the face is not desensitized. Unit: pixels. Default value: 0, which indicates that no limit is imposed on the face size.</p>
              * 
              * <strong>example:</strong>
-             * <p>0.4</p>
+             * <p>0</p>
              */
             public Builder minSize(Integer minSize) {
                 this.minSize = minSize;
@@ -503,10 +503,13 @@ public class TargetVideo extends TeaModel {
             }
 
             /**
-             * <p>The detection box scaling ratio. Value range: 0.1 to 5.0. Scales both the width and height of the detection box based on its center.
-             * • &gt; 1.0: Enlarges the blur area.
-             * • &lt; 1.0: Reduces the blur area.
-             * • = 1.0: Uses the original detection box.</p>
+             * <p>The scaling ratio of the detection box. Valid values: 0.1 to 5.0. The width and height of the detection box are scaled simultaneously based on the center of the detection box.
+             * • &gt; 1.0
+             * : Expands the blurred area.
+             * • &lt; 1.0
+             * : Shrinks the blurred area.
+             * • = 1.0
+             * : Uses the original detection box.</p>
              * 
              * <strong>example:</strong>
              * <p>1.0</p>
@@ -517,10 +520,13 @@ public class TargetVideo extends TeaModel {
             }
 
             /**
-             * <p>The transparency and edge feathering intensity of the blur area. Value range: 0.0 to 1.0.
-             * • 0.0: Displays the full blur effect.
-             * • 1.0: No blur processing is performed. Only the original image is displayed.
-             * • 0.0 to 1.0: A larger value results in a higher proportion of the original image, a smaller actual blur radius, and typically a larger edge feathering range.</p>
+             * <p>The transparency of the blurred area and the edge feathering intensity. Valid values: 0.0 to 1.0.
+             * • 0.0
+             * : Displays the full blur effect.
+             * • 1.0
+             * : Does not apply blur and displays only the original image.
+             * • 0.0 to 1.0
+             * : A larger value indicates a higher proportion of the original image, a smaller actual blur radius, and generally a larger edge feathering range.</p>
              * 
              * <strong>example:</strong>
              * <p>0.0</p>
@@ -629,7 +635,7 @@ public class TargetVideo extends TeaModel {
             } 
 
             /**
-             * <p>The blur radius. Value range: 1 to 100. A larger value typically results in a more blurred area.</p>
+             * <p>The blur radius. Valid values: 1 to 100. Generally, a larger value results in a more blurred license plate area.</p>
              * 
              * <strong>example:</strong>
              * <p>100</p>
@@ -640,10 +646,10 @@ public class TargetVideo extends TeaModel {
             }
 
             /**
-             * <p>The license plate confidence threshold, which sets the lower limit of confidence for license plate recognition. If the confidence value of a detected license plate is lower than this threshold, the license plate is not desensitized.</p>
+             * <p>The license plate confidence threshold, which specifies the lower limit of confidence for license plate recognition. If the confidence of a detected license plate is less than this threshold, the license plate is not desensitized.</p>
              * <ul>
-             * <li>Value range: 0.0 to 1.0.</li>
-             * <li>Default value: 0.0 (no confidence filtering is performed).</li>
+             * <li>Valid values: 0.0 to 1.0.</li>
+             * <li>Default value: 0.0, which indicates that confidence filtering is not performed.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -655,10 +661,10 @@ public class TargetVideo extends TeaModel {
             }
 
             /**
-             * <p>The minimum license plate size threshold, which sets the minimum size of license plates to be desensitized. If the width or height of a detected license plate is smaller than this threshold, the license plate is not desensitized. Unit: pixels. Default value: 0, which indicates no restriction on license plate size.</p>
+             * <p>The minimum license plate size threshold, which specifies the minimum size of a license plate to be desensitized. If the width or height of a detected license plate is less than this threshold, the license plate is not desensitized. Unit: pixels. Default value: 0, which indicates that no limit is imposed on the license plate size.</p>
              * 
              * <strong>example:</strong>
-             * <p>0.4</p>
+             * <p>0</p>
              */
             public Builder minSize(Integer minSize) {
                 this.minSize = minSize;
@@ -666,10 +672,13 @@ public class TargetVideo extends TeaModel {
             }
 
             /**
-             * <p>The detection box scaling ratio. Value range: 0.1 to 5.0. Scales both the width and height of the detection box based on its center.
-             * • &gt; 1.0: Enlarges the blur area.
-             * • &lt; 1.0: Reduces the blur area.
-             * • = 1.0: Uses the original detection box.</p>
+             * <p>The scaling ratio of the detection box. Valid values: 0.1 to 5.0. The width and height of the detection box are scaled simultaneously based on the center of the detection box.
+             * • &gt; 1.0
+             * : Expands the blurred area.
+             * • &lt; 1.0
+             * : Shrinks the blurred area.
+             * • = 1.0
+             * : Uses the original detection box.</p>
              * 
              * <strong>example:</strong>
              * <p>1.0</p>
@@ -680,10 +689,13 @@ public class TargetVideo extends TeaModel {
             }
 
             /**
-             * <p>The transparency and edge feathering intensity of the blur area. Value range: 0.0 to 1.0.
-             * • 0.0: Displays the full blur effect.
-             * • 1.0: No blur processing is performed. Only the original image is displayed.
-             * • 0.0 to 1.0: A larger value results in a higher proportion of the original image, a smaller actual blur radius, and typically a larger edge feathering range.</p>
+             * <p>The transparency of the blurred area and the edge feathering intensity. Valid values: 0.0 to 1.0.
+             * • 0.0
+             * : Displays the full blur effect.
+             * • 1.0
+             * : Does not apply blur and displays only the original image.
+             * • 0.0 to 1.0
+             * : A larger value indicates a higher proportion of the original image, a smaller actual blur radius, and generally a larger edge feathering range.</p>
              * 
              * <strong>example:</strong>
              * <p>0.0</p>
@@ -755,7 +767,7 @@ public class TargetVideo extends TeaModel {
             /**
              * <p>The face desensitization configuration.</p>
              * <blockquote>
-             * <p>This feature is in public preview. If you have any questions, join the DingTalk group for feedback. For the DingTalk group number, see <a href="https://help.aliyun.com/document_detail/84454.html">Contact us</a>.</p>
+             * <p>This feature is in public preview. If you encounter any issues, join the DingTalk group for feedback. For the DingTalk group ID, refer to <a href="https://help.aliyun.com/document_detail/84454.html">Contact us</a>.</p>
              * </blockquote>
              */
             public Builder face(Face face) {
@@ -766,7 +778,7 @@ public class TargetVideo extends TeaModel {
             /**
              * <p>The license plate desensitization configuration.</p>
              * <blockquote>
-             * <p>This feature is in public preview. If you have any questions, join the DingTalk group for feedback. For the DingTalk group number, see <a href="https://help.aliyun.com/document_detail/84454.html">Contact us</a>.</p>
+             * <p>This feature is in public preview. If you encounter any issues, join the DingTalk group for feedback. For the DingTalk group ID, refer to <a href="https://help.aliyun.com/document_detail/84454.html">Contact us</a>.</p>
              * </blockquote>
              */
             public Builder licensePlate(LicensePlate licensePlate) {
@@ -776,6 +788,81 @@ public class TargetVideo extends TeaModel {
 
             public Desensitization build() {
                 return new Desensitization(this);
+            } 
+
+        } 
+
+    }
+    /**
+     * 
+     * {@link TargetVideo} extends {@link TeaModel}
+     *
+     * <p>TargetVideo</p>
+     */
+    public static class SuperResolution extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("Strength")
+        private String strength;
+
+        @com.aliyun.core.annotation.NameInMap("Type")
+        private String type;
+
+        private SuperResolution(Builder builder) {
+            this.strength = builder.strength;
+            this.type = builder.type;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static SuperResolution create() {
+            return builder().build();
+        }
+
+        /**
+         * @return strength
+         */
+        public String getStrength() {
+            return this.strength;
+        }
+
+        /**
+         * @return type
+         */
+        public String getType() {
+            return this.type;
+        }
+
+        public static final class Builder {
+            private String strength; 
+            private String type; 
+
+            private Builder() {
+            } 
+
+            private Builder(SuperResolution model) {
+                this.strength = model.strength;
+                this.type = model.type;
+            } 
+
+            /**
+             * Strength.
+             */
+            public Builder strength(String strength) {
+                this.strength = strength;
+                return this;
+            }
+
+            /**
+             * Type.
+             */
+            public Builder type(String type) {
+                this.type = type;
+                return this;
+            }
+
+            public SuperResolution build() {
+                return new SuperResolution(this);
             } 
 
         } 
@@ -1016,9 +1103,9 @@ public class TargetVideo extends TeaModel {
             } 
 
             /**
-             * <p>The border color of the watermark text. The format is #RRGGBB. Default value: #000000. Values such as &quot;red&quot; and &quot;green&quot; are also supported.</p>
+             * <p>The stroke color of the text watermark. Format: #RRGGBB. Default value: #000000. Values such as red and green are also supported.</p>
              * <blockquote>
-             * <p>Notice:  This parameter takes effect when the <code>Type</code> parameter is set to <code>text</code>.</notice></p>
+             * <p>Notice:  This parameter takes effect only when the Type parameter is set to text.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -1030,9 +1117,9 @@ public class TargetVideo extends TeaModel {
             }
 
             /**
-             * <p>The border width of the text watermark, in pixels (px). The value must be an integer. Value range: [0,4096]. Default value: 0.</p>
+             * <p>The stroke width of the text watermark, in pixels (px). The value must be an integer. Valid values: [0, 4096]. Default value: 0.</p>
              * <blockquote>
-             * <p>Notice:  This parameter takes effect when the <code>Type</code> parameter is set to <code>text</code>.</notice></p>
+             * <p>Notice:  This parameter takes effect only when the Type parameter is set to text.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -1044,9 +1131,9 @@ public class TargetVideo extends TeaModel {
             }
 
             /**
-             * <p>The content of the text watermark. The default value is empty.</p>
+             * <p>The content of the text watermark. Default value: empty.</p>
              * <blockquote>
-             * <p>Notice:  This parameter takes effect when the <code>Type</code> parameter is set to <code>text</code>.</notice></p>
+             * <p>Notice:  This parameter takes effect only when the Type parameter is set to text.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -1058,7 +1145,7 @@ public class TargetVideo extends TeaModel {
             }
 
             /**
-             * <p>The duration for which the watermark is displayed, in seconds (s). The default value is until the end of the video.</p>
+             * <p>The duration of the watermark, in seconds. By default, the watermark lasts until the end of the video.</p>
              * 
              * <strong>example:</strong>
              * <p>0</p>
@@ -1069,11 +1156,11 @@ public class TargetVideo extends TeaModel {
             }
 
             /**
-             * <p>The meanings differ depending on whether the value is an integer or decimal:</p>
+             * <p>The horizontal offset. The meaning varies based on whether the value is an integer or a decimal:</p>
              * <ul>
-             * <li>0 (default): Both the offset in pixels and the ratio of horizontal offset to output resolution height are 0.</li>
-             * <li>Integer: The offset in pixels (px). Value range: [1,4096].</li>
-             * <li>Decimal: The ratio of horizontal offset to output resolution height. Value range: (0,1).</li>
+             * <li>0: The offset in pixels and the ratio of the horizontal offset to the output resolution height are both 0. This is the default value.</li>
+             * <li>Integer: The offset in pixels (px). Valid values: [1, 4096].</li>
+             * <li>Decimal: The ratio of the horizontal offset to the output resolution height. Valid values: (0, 1).</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1085,13 +1172,13 @@ public class TargetVideo extends TeaModel {
             }
 
             /**
-             * <p>The meanings differ depending on whether the value is an integer or decimal:</p>
+             * <p>The vertical offset. The meaning varies based on whether the value is an integer or a decimal:</p>
              * <ul>
-             * <li><p>0 (default): Both the offset in pixels and the ratio of vertical offset to output resolution height are 0.</p>
+             * <li><p>0: The offset in pixels and the ratio of the vertical offset to the output resolution height are both 0. This is the default value.</p>
              * </li>
-             * <li><p>Integer: The offset in pixels (px). Value range: [1,4096].</p>
+             * <li><p>Integer: The offset in pixels (px). Valid values: [1, 4096].</p>
              * </li>
-             * <li><p>Decimal: The ratio of vertical offset to output resolution height. Value range: (0,1).</p>
+             * <li><p>Decimal: The ratio of the vertical offset to the output resolution height. Valid values: (0, 1).</p>
              * </li>
              * </ul>
              * 
@@ -1104,9 +1191,9 @@ public class TargetVideo extends TeaModel {
             }
 
             /**
-             * <p>The font transparency of the text watermark. Value range: (0,1]. Default value: 1, which indicates fully opaque.</p>
+             * <p>The font transparency of the text watermark. Valid values: (0, 1]. Default value: 1, which indicates completely opaque.</p>
              * <blockquote>
-             * <p>Notice:  This parameter takes effect when the <code>Type</code> parameter is set to <code>text</code>.</notice></p>
+             * <p>Notice:  This parameter takes effect only when the Type parameter is set to text.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -1118,9 +1205,9 @@ public class TargetVideo extends TeaModel {
             }
 
             /**
-             * <p>The font color of the watermark text. The format is #RRGGBB. Default value: #000000. Values such as &quot;red&quot; and &quot;green&quot; are also supported.</p>
+             * <p>The font color of the text watermark. Format: #RRGGBB. Default value: #000000. Values such as red and green are also supported.</p>
              * <blockquote>
-             * <p>Notice:  This parameter takes effect when the <code>Type</code> parameter is set to <code>text</code>.</notice></p>
+             * <p>Notice:  This parameter takes effect only when the Type parameter is set to text.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -1134,13 +1221,13 @@ public class TargetVideo extends TeaModel {
             /**
              * <p>The font name of the text watermark. Valid values:</p>
              * <ul>
-             * <li>SourceHanSans-Regular (default)</li>
+             * <li>SourceHanSans-Regular: Default value.</li>
              * <li>SourceHanSans-Bold</li>
              * <li>SourceHanSerif-Regular</li>
              * <li>SourceHanSerif-Bold</li>
              * </ul>
              * <blockquote>
-             * <p>Notice:  This parameter takes effect when the <code>Type</code> parameter is set to <code>text</code>.</notice></p>
+             * <p>Notice:  This parameter takes effect only when the Type parameter is set to text.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -1152,9 +1239,9 @@ public class TargetVideo extends TeaModel {
             }
 
             /**
-             * <p>The font size of the text watermark. Default value: 16. The value must be an integer. Value range: (4,120).</p>
+             * <p>The font size of the text watermark. Default value: 16. The value must be an integer. Valid values: (4, 120).</p>
              * <blockquote>
-             * <p>Notice:  This parameter takes effect when the <code>Type</code> parameter is set to <code>text</code>.</notice></p>
+             * <p>Notice:  This parameter takes effect only when the Type parameter is set to text.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -1166,10 +1253,10 @@ public class TargetVideo extends TeaModel {
             }
 
             /**
-             * <p>The height of the watermark image. The default value is the original height of the watermark image. The meanings differ depending on whether the value is an integer or decimal:</p>
+             * <p>The height of the watermark image. Default value: the height of the original watermark image. The meaning varies based on whether the value is an integer or a decimal:</p>
              * <ul>
-             * <li>Integer: The pixel value of the logo removal height, in pixels (px). Value range: [1,4096].</li>
-             * <li>Decimal: The ratio relative to the output video resolution height. Value range: (0,1).</li>
+             * <li>Integer: The height in pixels (px). Valid values: [1, 4096].</li>
+             * <li>Decimal: The ratio of the watermark height to the output video resolution height. Valid values: (0, 1).</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1183,10 +1270,10 @@ public class TargetVideo extends TeaModel {
             /**
              * <p>The reference position for adding the watermark. Valid values:</p>
              * <ul>
-             * <li>topleft (default): top-left corner</li>
-             * <li>topright: top-right corner</li>
-             * <li>bottomright: bottom-right corner</li>
-             * <li>bottomleft: bottom-left corner</li>
+             * <li>topleft: Top-left corner. This is the default value.</li>
+             * <li>topright: Top-right corner.</li>
+             * <li>bottomright: Bottom-right corner.</li>
+             * <li>bottomleft: Bottom-left corner.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1198,7 +1285,7 @@ public class TargetVideo extends TeaModel {
             }
 
             /**
-             * <p>The start time for adding the watermark, in seconds (s). The default value is the start time of the video.</p>
+             * <p>The start time for adding the watermark, in seconds. By default, the watermark is added from the start of the video.</p>
              * 
              * <strong>example:</strong>
              * <p>0</p>
@@ -1211,8 +1298,8 @@ public class TargetVideo extends TeaModel {
             /**
              * <p>The watermark type. Valid values:</p>
              * <ul>
-             * <li>text (default): text watermark.</li>
-             * <li>file: image or animated image watermark.</li>
+             * <li>text: Text watermark. This is the default value.</li>
+             * <li>file: Image or animated image watermark.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1224,10 +1311,10 @@ public class TargetVideo extends TeaModel {
             }
 
             /**
-             * <p>The OSS URI of the watermark file. Supported formats are PNG and MOV.</p>
-             * <p>The OSS URI format is <code>oss://&lt;bucket&gt;/&lt;object&gt;</code>, where <code>&lt;bucket&gt;</code> is the name of an OSS bucket in the same region as the current project, and <code>&lt;object&gt;</code> is the full path of the file including the file name extension.</p>
+             * <p>The OSS URL of the watermark file. Supported formats are PNG and MOV.</p>
+             * <p>The OSS URL format is <code>oss://&lt;bucket&gt;/&lt;object&gt;</code>, where <code>&lt;bucket&gt;</code> is the name of the OSS bucket that resides in the same region as the current project, and <code>&lt;object&gt;</code> is the full path of the file including the file name extension.</p>
              * <blockquote>
-             * <p>Notice:  This parameter takes effect when the <code>Type</code> parameter is set to <code>file</code>.</notice></p>
+             * <p>Notice:  This parameter takes effect only when the Type parameter is set to file.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -1239,10 +1326,10 @@ public class TargetVideo extends TeaModel {
             }
 
             /**
-             * <p>The width of the watermark image. The default value is the original width of the watermark image. The meanings differ depending on whether the value is an integer or decimal:</p>
+             * <p>The width of the watermark image. Default value: the width of the original watermark image. The meaning varies based on whether the value is an integer or a decimal:</p>
              * <ul>
-             * <li>Integer: The pixel value of the logo removal width, in pixels (px). Value range: [1,4096].</li>
-             * <li>Decimal: The ratio relative to the output video resolution width. Value range: (0,1).</li>
+             * <li>Integer: The width in pixels (px). Valid values: [1, 4096].</li>
+             * <li>Decimal: The ratio of the watermark width to the output video resolution width. Valid values: (0, 1).</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1276,6 +1363,9 @@ public class TargetVideo extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("Speed")
         private Float speed;
 
+        @com.aliyun.core.annotation.NameInMap("SuperResolution")
+        private SuperResolution superResolution;
+
         @com.aliyun.core.annotation.NameInMap("Watermarks")
         private java.util.List<Watermarks> watermarks;
 
@@ -1283,6 +1373,7 @@ public class TargetVideo extends TeaModel {
             this.delogos = builder.delogos;
             this.desensitization = builder.desensitization;
             this.speed = builder.speed;
+            this.superResolution = builder.superResolution;
             this.watermarks = builder.watermarks;
         }
 
@@ -1316,6 +1407,13 @@ public class TargetVideo extends TeaModel {
         }
 
         /**
+         * @return superResolution
+         */
+        public SuperResolution getSuperResolution() {
+            return this.superResolution;
+        }
+
+        /**
          * @return watermarks
          */
         public java.util.List<Watermarks> getWatermarks() {
@@ -1326,6 +1424,7 @@ public class TargetVideo extends TeaModel {
             private java.util.List<Delogos> delogos; 
             private Desensitization desensitization; 
             private Float speed; 
+            private SuperResolution superResolution; 
             private java.util.List<Watermarks> watermarks; 
 
             private Builder() {
@@ -1335,11 +1434,12 @@ public class TargetVideo extends TeaModel {
                 this.delogos = model.delogos;
                 this.desensitization = model.desensitization;
                 this.speed = model.speed;
+                this.superResolution = model.superResolution;
                 this.watermarks = model.watermarks;
             } 
 
             /**
-             * <p>Blurs a rectangular area of the video to remove logos, station marks, and similar elements.</p>
+             * <p>Blurs a rectangular area of the video to remove logos, station logos, and other watermarks.</p>
              */
             public Builder delogos(java.util.List<Delogos> delogos) {
                 this.delogos = delogos;
@@ -1352,7 +1452,7 @@ public class TargetVideo extends TeaModel {
              * <p>Notice: </p>
              * </blockquote>
              * <ul>
-             * <li>This parameter is applicable only to the CreateMediaConvertTask API.</li>
+             * <li>Only applicable to the CreateMediaConvertTask API.</li>
              * </ul>
              */
             public Builder desensitization(Desensitization desensitization) {
@@ -1361,17 +1461,17 @@ public class TargetVideo extends TeaModel {
             }
 
             /**
-             * <p>The video playback speed setting. Value range: [0.5,1.0]. Default value: 1.0.</p>
+             * <p>The video playback speed setting. Valid values: [0.5, 1.0]. Default value: 1.0.</p>
              * <blockquote>
              * <ul>
-             * <li>This is the ratio of the transcoded media file playback speed to the source media file default playback speed, not speed-up transcoding.</li>
+             * <li>The ratio of the default playback speed of the transcoded media file to that of the source media file. This is not speed-adjusted transcoding.</li>
              * </ul>
              * </blockquote>
              * <blockquote>
              * <p>Notice: </p>
              * </blockquote>
              * <ul>
-             * <li>This parameter is applicable only to the CreateMediaConvertTask API.</li>
+             * <li>Only applicable to the CreateMediaConvertTask API.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1379,6 +1479,14 @@ public class TargetVideo extends TeaModel {
              */
             public Builder speed(Float speed) {
                 this.speed = speed;
+                return this;
+            }
+
+            /**
+             * SuperResolution.
+             */
+            public Builder superResolution(SuperResolution superResolution) {
+                this.superResolution = superResolution;
                 return this;
             }
 
@@ -1658,10 +1766,10 @@ public class TargetVideo extends TeaModel {
             } 
 
             /**
-             * <p>Specifies whether to enable adaptive long/short side mode. Valid values:</p>
+             * <p>Specifies whether to enable adaptive long and short sides. Valid values:</p>
              * <ul>
-             * <li>true: Enabled. The format of the <strong>Resolution</strong> parameter is <code>long side × short side</code>.</li>
-             * <li>false (default): Disabled. The format of the <strong>Resolution</strong> parameter is <code>width × height</code>.</li>
+             * <li>true: Enables adaptive long and short sides. In this case, the format of the <strong>Resolution</strong> parameter is <code>long side × short side</code>.</li>
+             * <li>false: Disables adaptive long and short sides. In this case, the format of the <strong>Resolution</strong> parameter is <code>width × height</code>. This is the default value.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1684,9 +1792,9 @@ public class TargetVideo extends TeaModel {
             }
 
             /**
-             * <p>The video stream bitrate, in bits per second (bit/s).</p>
+             * <p>The bitrate of the video stream, in bit/s.</p>
              * <blockquote>
-             * <p>This parameter is mutually exclusive with <strong>CRF</strong>. If both this parameter and <strong>CRF</strong> are empty, encoding is performed with a <strong>CRF</strong> value of 23.</p>
+             * <p>This parameter is mutually exclusive with <strong>CRF</strong>. If both this parameter and <strong>CRF</strong> are empty, the video is encoded with <strong>CRF</strong> set to 23.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -1701,13 +1809,13 @@ public class TargetVideo extends TeaModel {
              * <p>The video bitrate option. Valid values:</p>
              * <ul>
              * <li>fixed: Always uses the specified target video bitrate.</li>
-             * <li>adaptive: Uses the source video bitrate when it is lower than the specified target video bitrate.</li>
-             * <li>fall: Returns a failure when the source video bitrate is lower than the specified target video bitrate.</li>
+             * <li>adaptive: Uses the source video bitrate if it is less than the specified target video bitrate.</li>
+             * <li>fall: Returns a failure if the source video bitrate is less than the specified target video bitrate.</li>
              * </ul>
              * <p>Default value:</p>
              * <ul>
-             * <li>For the CreateMediaConvert API, the default value is fixed.</li>
-             * <li>For the GenerateVideoPlaylist API, the default value is adaptive.</li>
+             * <li>When the API is CreateMediaConvert, the default value is fixed.</li>
+             * <li>When the API is GenerateVideoPlaylist, the default value is adaptive.</li>
              * </ul>
              * <blockquote>
              * <p>This parameter must be set together with the <strong>Bitrate</strong> parameter.</p>
@@ -1722,9 +1830,9 @@ public class TargetVideo extends TeaModel {
             }
 
             /**
-             * <p>The decoding buffer size for variable bitrate, in bits per second (bps).</p>
+             * <p>The decode buffer size for variable bitrate, in bps.</p>
              * <blockquote>
-             * <p>This parameter takes effect only when used together with the <strong>CRF</strong> parameter.</p>
+             * <p>This parameter is valid only when used together with the <strong>CRF</strong> parameter.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -1736,7 +1844,7 @@ public class TargetVideo extends TeaModel {
             }
 
             /**
-             * <p>Specifies the constant quality mode. This parameter is mutually exclusive with the <strong>Bitrate</strong> parameter. The value range is [0,51]. A larger value results in lower video quality. The recommended value range is [18,38].</p>
+             * <p>Specifies the constant quality mode. This parameter is mutually exclusive with the <strong>Bitrate</strong> parameter. Valid values: [0, 51]. A larger value indicates lower image quality. Recommended values: [18, 38].</p>
              * 
              * <strong>example:</strong>
              * <p>18</p>
@@ -1747,11 +1855,11 @@ public class TargetVideo extends TeaModel {
             }
 
             /**
-             * <p>The video encoding format. Valid values:</p>
+             * <p>The video codec. Valid values:</p>
              * <ul>
-             * <li>For the CreateMediaConvert API: copy (default), h264, h265, vp9.
-             * <warning>When this parameter is set to copy, the video streams to be processed are directly copied to the output file, and other parameters under <strong>TranscodeVideo</strong> do not take effect. copy cannot be used for video concatenation and is typically used for container format conversion scenarios.</warning></li>
-             * <li>For the GenerateVideoPlaylist API: h264 (default), h265.</li>
+             * <li>When the API is CreateMediaConvert: copy (default), h264, h265, and vp9.
+             * <warning>When this parameter is set to copy, the video stream to be processed is directly copied to the output file, and the other parameters under <strong>TranscodeVideo</strong> become invalid. The copy value cannot be used for video concatenation and is typically used in remuxing scenarios.</li>
+             * <li>When the API is GenerateVideoPlaylist: h264 (default) and h265.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1763,7 +1871,7 @@ public class TargetVideo extends TeaModel {
             }
 
             /**
-             * <p>The video frame rate. The default value is the same as the source video.</p>
+             * <p>The video frame rate. By default, this parameter is consistent with the source video.</p>
              * 
              * <strong>example:</strong>
              * <p>25</p>
@@ -1777,13 +1885,13 @@ public class TargetVideo extends TeaModel {
              * <p>The frame rate option. Valid values:</p>
              * <ul>
              * <li>fixed: Always uses the specified target video frame rate.</li>
-             * <li>adaptive: Uses the source video frame rate when it is lower than the specified target video frame rate.</li>
-             * <li>fall: Returns a failure when the source video frame rate is lower than the specified target video frame rate.</li>
+             * <li>adaptive: Uses the source video frame rate if it is less than the specified target video frame rate.</li>
+             * <li>fall: Returns a failure if the source video frame rate is less than the specified target video frame rate.</li>
              * </ul>
              * <p>Default value:</p>
              * <ul>
-             * <li>For the CreateMediaConvert API, the default value is fixed.</li>
-             * <li>For the GenerateVideoPlaylist API, the default value is adaptive.</li>
+             * <li>When the API is CreateMediaConvert, the default value is fixed.</li>
+             * <li>When the API is GenerateVideoPlaylist, the default value is adaptive.</li>
              * </ul>
              * <blockquote>
              * <p>This parameter must be set together with the <strong>FrameRate</strong> parameter.</p>
@@ -1800,7 +1908,7 @@ public class TargetVideo extends TeaModel {
             /**
              * <p>The number of frames between keyframes. Default value: 150.</p>
              * <blockquote>
-             * <p>This parameter is not supported for the GenerateVideoPlaylist API.</p>
+             * <p>This parameter is not supported when the API is GenerateVideoPlaylist.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -1812,9 +1920,9 @@ public class TargetVideo extends TeaModel {
             }
 
             /**
-             * <p>The maximum bitrate limit for variable bitrate. When using this parameter, the BufferSize parameter must be specified.</p>
+             * <p>The maximum bitrate limit for variable bitrate. When this parameter is used, the BufferSize parameter must be specified.</p>
              * <blockquote>
-             * <p>This parameter takes effect only when used together with the <strong>CRF</strong> parameter.</p>
+             * <p>This parameter is valid only when used together with the <strong>CRF</strong> parameter.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -1826,7 +1934,7 @@ public class TargetVideo extends TeaModel {
             }
 
             /**
-             * <p>The pixel format. The default value is the same as the source video. Valid values:</p>
+             * <p>The pixel format. By default, this parameter is consistent with the source video. Valid values:</p>
              * <ul>
              * <li>yuv420p</li>
              * <li>yuv422p</li>
@@ -1837,7 +1945,7 @@ public class TargetVideo extends TeaModel {
              * <li>yuva420p</li>
              * </ul>
              * <blockquote>
-             * <p>yuva420p is available only for the CreateMediaConvert API, and the <strong>Codec</strong> parameter must be set to vp9.</p>
+             * <p>yuva420p is available only when the API is CreateMediaConvert and the <strong>Codec</strong> parameter is set to vp9.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -1860,13 +1968,13 @@ public class TargetVideo extends TeaModel {
             }
 
             /**
-             * <p>The resolution of the output video in the format of <code>widthxheight</code>. The default value is the same as the playback resolution of the source video. You can specify both width and height, or specify only width or height. You can also use the <strong>AdaptiveResolutionDirection</strong> parameter to specify both long and short sides, or only the long side or short side. The value range for a single side is (0,4096].</p>
+             * <p>The resolution of the output video. Format: <code>width x height</code>. By default, this parameter is consistent with the playback resolution of the source video. You can configure both width and height, or configure only width or height. You can also configure both long and short sides, or configure only the long side or short side together with the <strong>AdaptiveResolutionDirection</strong> parameter. The valid value for a single side is (0, 4096].</p>
              * <ul>
-             * <li>Example 1: If <strong>AdaptiveResolutionDirection</strong> is false, <code>1280x720</code> sets the width to 1280 and height to 720. <code>1280x</code> sets the width to 1280 and keeps the height the same as the source video. <code>x720</code> sets the height to 720 and keeps the width the same as the source video.</li>
-             * <li>Example 2: If <strong>AdaptiveResolutionDirection</strong> is true, <code>1280x720</code> sets the long side to 1280 and short side to 720. <code>1280x</code> sets the long side to 1280 and keeps the short side the same as the source video. <code>x720</code> sets the short side to 720 and keeps the long side the same as the source video.</li>
+             * <li>Example 1: If <strong>AdaptiveResolutionDirection</strong> is false, <code>1280x720</code> sets the width to 1280 and the height to 720; <code>1280x</code> sets the width to 1280 and keeps the height the same as the source video; <code>x720</code> sets the height to 720 and keeps the width the same as the source video.</li>
+             * <li>Example 2: If <strong>AdaptiveResolutionDirection</strong> is true, <code>1280x720</code> sets the long side to 1280 and the short side to 720; <code>1280x</code> sets the long side to 1280 and keeps the short side the same as the source video; <code>x720</code> sets the short side to 720 and keeps the long side the same as the source video.</li>
              * </ul>
              * <blockquote>
-             * <p>If the source video contains rotation information, the width/height and long/short side determination is based on the post-rotation state, which is the playback resolution.</p>
+             * <p>If the source video contains rotation information, the width, height, long side, and short side are determined based on the rotated state, which is the playback resolution.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -1881,13 +1989,13 @@ public class TargetVideo extends TeaModel {
              * <p>The resolution option. Valid values:</p>
              * <ul>
              * <li>fixed: Always uses the specified target video resolution.</li>
-             * <li>adaptive: Uses the source video resolution when the source video resolution area is smaller than the specified target video resolution area.</li>
-             * <li>fall: Returns a failure when the source video resolution area is smaller than the specified target video resolution area.</li>
+             * <li>adaptive: Uses the source video resolution if its area is less than the area of the specified target video resolution.</li>
+             * <li>fall: Returns a failure if the area of the source video resolution is less than the area of the specified target video resolution.</li>
              * </ul>
              * <p>Default value:</p>
              * <ul>
-             * <li>For the CreateMediaConvert API, the default value is fixed.</li>
-             * <li>For the GenerateVideoPlaylist API, the default value is adaptive.</li>
+             * <li>When the API is CreateMediaConvert, the default value is fixed.</li>
+             * <li>When the API is GenerateVideoPlaylist, the default value is adaptive.</li>
              * </ul>
              * <blockquote>
              * <p>This parameter must be set together with the <strong>Resolution</strong> parameter.</p>
@@ -1902,9 +2010,9 @@ public class TargetVideo extends TeaModel {
             }
 
             /**
-             * <p>The clockwise rotation degree of the video. Valid values:</p>
+             * <p>The clockwise rotation angle of the video. Valid values:</p>
              * <ul>
-             * <li>0 (default)</li>
+             * <li>0: Default value.</li>
              * <li>90</li>
              * <li>180</li>
              * <li>270</li>
@@ -1921,10 +2029,10 @@ public class TargetVideo extends TeaModel {
             /**
              * <p>The scaling mode. Valid values:</p>
              * <ul>
-             * <li>stretch (default): Fixed width/height or long/short sides. Forces scaling and stretches to fill blank areas.</li>
-             * <li>crop: Proportional scaling. Scales to the minimum resolution that extends beyond the specified width/height or long/short side rectangle, then center-crops the excess.</li>
-             * <li>fill: Proportional scaling. Scales to the maximum resolution within the specified width/height or long/short side rectangle, then fills blank areas with black using center alignment.</li>
-             * <li>fit: Proportional scaling. Scales to the maximum resolution within the specified width/height or long/short side rectangle.</li>
+             * <li>stretch: Fixes the width and height or the long and short sides, forces scaling, and stretches the video to fill the blank areas. This is the default value.</li>
+             * <li>crop: Scales the video proportionally to the minimum resolution that extends beyond the rectangular frame of the specified width and height or long and short sides, and then crops the excess part from the center.</li>
+             * <li>fill: Scales the video proportionally to the maximum resolution within the rectangular frame of the specified width and height or long and short sides, and then fills the blank areas with black from the center.</li>
+             * <li>fit: Scales the video proportionally to the maximum resolution within the rectangular frame of the specified width and height or long and short sides.</li>
              * </ul>
              * <blockquote>
              * <p>This parameter must be set together with the <strong>Resolution</strong> parameter.</p>
@@ -1939,12 +2047,13 @@ public class TargetVideo extends TeaModel {
             }
 
             /**
-             * <p>Enables the lightweight HD mode. Valid values:</p>
-             * <p>0: Default value. Disabled.</p>
-             * <p>1: Uses the lightweight HD mode for transcoding.</p>
+             * <p>Specifies whether to enable the lightweight high-definition mode. Valid values:</p>
+             * <p>0: Disables the lightweight high-definition mode. This is the default value.</p>
+             * <p>1: Enables the lightweight high-definition mode for transcoding.</p>
              * <blockquote>
-             * <p>For optimal results, use the officially recommended Bitrate or CRF parameters for video transcoding encoding with lightweight HD.</p>
-             * <p>Notice: Lightweight HD supports only h.264/h.265 formats, only yuv420p, 8-bit depth, and does not support multi-target video transcoding output or video concatenation. For more information, see <a href="https://help.aliyun.com/document_detail/2984556.html">Lightweight HD product introduction</a>.</p>
+             * <p>For the best results, use the officially recommended Bitrate or CRF parameter for video transcoding in lightweight high-definition mode.</p>
+             * <p>Notice: The lightweight high-definition mode supports only the H.264 and H.265 formats, yuv420p, and 8-bit depth. It does not support multi-target video transcoding output or video concatenation. For more information, refer to <a href="https://help.aliyun.com/document_detail/2984556.html">Lightweight high-definition mode product introduction</a>.
+             * </notice></p>
              * </blockquote>
              * 
              * <strong>example:</strong>

@@ -93,7 +93,7 @@ public class Codes extends TeaModel {
         } 
 
         /**
-         * <p>The boundary of the code.</p>
+         * <p>The boundary information of the code.</p>
          */
         public Builder boundary(Boundary boundary) {
             this.boundary = boundary;
@@ -101,7 +101,7 @@ public class Codes extends TeaModel {
         }
 
         /**
-         * <p>The confidence level of the code. A greater value indicates a higher confidence level. A value exceeding 0.8 signifies a high degree of confidence in the result.</p>
+         * <p>The confidence level of the code. A higher confidence level indicates higher reliability. A value greater than 0.8 is considered reliable.</p>
          * 
          * <strong>example:</strong>
          * <p>0.9</p>
@@ -112,7 +112,7 @@ public class Codes extends TeaModel {
         }
 
         /**
-         * <p>The content of the code.</p>
+         * <p>The code content.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="https://www.example.com">https://www.example.com</a></p>
@@ -123,12 +123,7 @@ public class Codes extends TeaModel {
         }
 
         /**
-         * <p>The type of the code.</p>
-         * <p>Enumerated values:</p>
-         * <ul>
-         * <li>qrcode</li>
-         * <li>barcode</li>
-         * </ul>
+         * <p>The code type.</p>
          * 
          * <strong>example:</strong>
          * <p>qrcode</p>

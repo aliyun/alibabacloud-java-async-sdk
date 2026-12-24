@@ -80,7 +80,7 @@ public class InsightsConfig extends TeaModel {
         } 
 
         /**
-         * <p>The image content-aware configuration.</p>
+         * Image.
          */
         public Builder image(ImageInsightsConfig image) {
             this.image = image;
@@ -88,10 +88,7 @@ public class InsightsConfig extends TeaModel {
         }
 
         /**
-         * <p>The language.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>zh-Hans</p>
+         * Language.
          */
         public Builder language(String language) {
             this.language = language;
@@ -99,7 +96,7 @@ public class InsightsConfig extends TeaModel {
         }
 
         /**
-         * <p>The video content-aware configuration.</p>
+         * Video.
          */
         public Builder video(VideoInsightsConfig video) {
             this.video = video;

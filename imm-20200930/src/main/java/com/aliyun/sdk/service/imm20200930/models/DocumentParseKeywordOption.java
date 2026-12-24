@@ -67,10 +67,7 @@ public class DocumentParseKeywordOption extends TeaModel {
         } 
 
         /**
-         * <p>The number of keywords to extract. The value must be an integer from 0 to 10.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>1</p>
+         * Count.
          */
         public Builder count(Integer count) {
             this.count = count;
@@ -78,7 +75,7 @@ public class DocumentParseKeywordOption extends TeaModel {
         }
 
         /**
-         * <p>Specifies whether to extract keywords.</p>
+         * Extract.
          */
         public Builder extract(Boolean extract) {
             this.extract = extract;

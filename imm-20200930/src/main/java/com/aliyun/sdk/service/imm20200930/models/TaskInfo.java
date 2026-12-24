@@ -195,7 +195,7 @@ public class TaskInfo extends TeaModel {
         }
 
         /**
-         * <p>The end time of the task.</p>
+         * <p>The task end time.</p>
          * 
          * <strong>example:</strong>
          * <p>2021-12-24T03:01:49.480109219Z</p>
@@ -217,7 +217,7 @@ public class TaskInfo extends TeaModel {
         }
 
         /**
-         * <p>The progress of the task.</p>
+         * <p>The task progress.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -228,7 +228,7 @@ public class TaskInfo extends TeaModel {
         }
 
         /**
-         * <p>The start time of the task.</p>
+         * <p>The task start time.</p>
          * 
          * <strong>example:</strong>
          * <p>2021-12-24T03:01:41.662060377Z</p>
@@ -239,11 +239,14 @@ public class TaskInfo extends TeaModel {
         }
 
         /**
-         * <p>The status of the task. Valid values:</p>
+         * <p>The task running status. Valid values:</p>
          * <ul>
-         * <li>Running: The task is running.</li>
-         * <li>Succeeded: The task is successful.</li>
-         * <li>Failed: The task failed.</li>
+         * <li><p>Running: The task is running.</p>
+         * </li>
+         * <li><p>Succeeded: The task succeeded.</p>
+         * </li>
+         * <li><p>Failed: The task failed.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -255,7 +258,10 @@ public class TaskInfo extends TeaModel {
         }
 
         /**
-         * <p>The tags of the task. You can search for tasks by tag.</p>
+         * <p>The tag information of the task, used to search for tasks by tag.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;key&quot;: &quot;val&quot;}</p>
          */
         public Builder tags(java.util.Map<String, ?> tags) {
             this.tags = tags;
@@ -263,7 +269,7 @@ public class TaskInfo extends TeaModel {
         }
 
         /**
-         * <p>The ID of the task.</p>
+         * <p>The task ID.</p>
          * 
          * <strong>example:</strong>
          * <p>c2b277b9-0d30-4882-ad6d-ad661382****</p>
@@ -274,7 +280,7 @@ public class TaskInfo extends TeaModel {
         }
 
         /**
-         * <p>The parameter definition in the JSON string format. For more information, see the Request parameters section of the topic about an asynchronous processing task.</p>
+         * <p>The format is a JSON string. The content refers to the request parameter definitions for various data processing asynchronous nodes.</p>
          * 
          * <strong>example:</strong>
          * <p>{
@@ -290,7 +296,7 @@ public class TaskInfo extends TeaModel {
         }
 
         /**
-         * <p>The type of the task.</p>
+         * <p>The task type.</p>
          * 
          * <strong>example:</strong>
          * <p>VideoLabelClassification</p>
@@ -301,7 +307,7 @@ public class TaskInfo extends TeaModel {
         }
 
         /**
-         * <p>The custom user data.</p>
+         * <p>The user-defined data.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;ID&quot;: &quot;user1&quot;,&quot;Name&quot;: &quot;test-user1&quot;,&quot;Avatar&quot;: &quot;<a href="http://example.com?id=user1%22%7D">http://example.com?id=user1&quot;}</a></p>

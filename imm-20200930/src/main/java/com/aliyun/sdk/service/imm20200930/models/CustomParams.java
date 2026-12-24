@@ -67,10 +67,7 @@ public class CustomParams extends TeaModel {
         } 
 
         /**
-         * <p>The name of the parameter.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>Normalize</p>
+         * Name.
          */
         public Builder name(String name) {
             this.name = name;
@@ -78,7 +75,7 @@ public class CustomParams extends TeaModel {
         }
 
         /**
-         * <p>The properties.</p>
+         * Properties.
          */
         public Builder properties(java.util.List<Property> properties) {
             this.properties = properties;

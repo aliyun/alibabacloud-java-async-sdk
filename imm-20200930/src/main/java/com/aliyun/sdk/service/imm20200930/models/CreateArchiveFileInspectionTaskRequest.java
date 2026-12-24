@@ -153,8 +153,8 @@ public class CreateArchiveFileInspectionTaskRequest extends Request {
         }
 
         /**
-         * <p><strong>Leave this parameter empty if you do not have special requirements.</strong></p>
-         * <p>The configuration for chained authorization. This parameter is not required. For more information, see <a href="https://help.aliyun.com/document_detail/465340.html">Use chained authorization to access resources of other entities</a>.</p>
+         * <p><strong>Leave this parameter empty unless otherwise required.</strong></p>
+         * <p>The chain authorization configuration. This parameter is optional. For more information, see <a href="https://help.aliyun.com/document_detail/465340.html">Use chain authorization to access resources of other entities</a>.</p>
          */
         public Builder credentialConfig(CredentialConfig credentialConfig) {
             String credentialConfigShrink = shrink(credentialConfig, "CredentialConfig", "json");
@@ -164,9 +164,9 @@ public class CreateArchiveFileInspectionTaskRequest extends Request {
         }
 
         /**
-         * <p>The notification configuration. For more information, see Notification. For the format of asynchronous notification messages, see <a href="https://help.aliyun.com/document_detail/2743997.html">Asynchronous notification message format</a>.</p>
+         * <p>The message notification configuration. For details, click Notification. For the format of asynchronous notification messages, see <a href="https://help.aliyun.com/document_detail/2743997.html">Asynchronous notification message format</a>.</p>
          * <blockquote>
-         * <p>Currently, API callbacks in IMM do not support custom webhook addresses. Use MNS instead.</p>
+         * <p>Currently, Intelligent Media Management does not support specifying a callback URL for API call callbacks. Use MNS.</p>
          * </blockquote>
          */
         public Builder notification(Notification notification) {
@@ -177,7 +177,7 @@ public class CreateArchiveFileInspectionTaskRequest extends Request {
         }
 
         /**
-         * <p>The password of the compressed file. If the file is encrypted, provide the password to inspect its contents.</p>
+         * <p>The password to compress the file. If the file is encrypted and compressed, you must provide the password to view the information in the compressed file.</p>
          * 
          * <strong>example:</strong>
          * <p>123456</p>
@@ -189,7 +189,7 @@ public class CreateArchiveFileInspectionTaskRequest extends Request {
         }
 
         /**
-         * <p>The project name. For more information, see <a href="https://help.aliyun.com/document_detail/478153.html">Create a project</a>.</p>
+         * <p>The name of the project. For more information about how to obtain the project name, see <a href="https://help.aliyun.com/document_detail/478153.html">Create a project</a>.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -202,8 +202,8 @@ public class CreateArchiveFileInspectionTaskRequest extends Request {
         }
 
         /**
-         * <p>The location of the compressed file.</p>
-         * <p>The Object Storage Service (OSS) URI must be in the oss\://${Bucket}/${Object} format. In this format, <code>${Bucket}</code> is the name of the OSS bucket that is in the same region as the current project, and <code>${Object}</code> is the full path of the file, including the file name extension.</p>
+         * <p>The storage location of the archive.</p>
+         * <p>The OSS address format is oss://${Bucket}/${Object}, where <code>${Bucket}</code> is the name of the OSS bucket that resides in the same region as the current project, and <code>${Object}</code> is the full path of compressed file, including compressed file name extension.</p>
          * 
          * <strong>example:</strong>
          * <p>oss://bucket/test-object.zip</p>
@@ -215,7 +215,7 @@ public class CreateArchiveFileInspectionTaskRequest extends Request {
         }
 
         /**
-         * <p>Custom information that is returned in the asynchronous notification message. You can use this information to associate the notification message with your services. The maximum length is 2,048 bytes.</p>
+         * <p>The custom user data. This data is returned in asynchronous message notifications to help you associate and process the notifications in your system. The maximum length is 2,048 bytes.</p>
          * 
          * <strong>example:</strong>
          * <p>test-data</p>

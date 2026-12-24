@@ -106,7 +106,7 @@ public class ClusterForReq extends TeaModel {
         } 
 
         /**
-         * <p>The cover.</p>
+         * <p>The cover information object.</p>
          */
         public Builder cover(Cover cover) {
             this.cover = cover;
@@ -136,7 +136,7 @@ public class ClusterForReq extends TeaModel {
         }
 
         /**
-         * <p>The name of the cluster.</p>
+         * <p>The group name.</p>
          * 
          * <strong>example:</strong>
          * <p>abc</p>
@@ -147,7 +147,7 @@ public class ClusterForReq extends TeaModel {
         }
 
         /**
-         * <p>The ID of the cluster.</p>
+         * <p>The group object ID.</p>
          * 
          * <strong>example:</strong>
          * <p>Cluster-99b1c333-86dc-45da-8c6****</p>
@@ -203,7 +203,7 @@ public class ClusterForReq extends TeaModel {
             } 
 
             /**
-             * <p>The person ID.</p>
+             * <p>The figure object ID.</p>
              * 
              * <strong>example:</strong>
              * <p>2cb3c51e-b406-4b0c-af1b-897d88e1****</p>
@@ -260,7 +260,7 @@ public class ClusterForReq extends TeaModel {
             } 
 
             /**
-             * <p>The persons.</p>
+             * <p>The list of figures.</p>
              */
             public Builder figures(java.util.List<Figures> figures) {
                 this.figures = figures;

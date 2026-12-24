@@ -67,7 +67,7 @@ public class DocumentParseSummaryOption extends TeaModel {
         } 
 
         /**
-         * <p>Document chapter summary</p>
+         * ChapterSummarize.
          */
         public Builder chapterSummarize(Boolean chapterSummarize) {
             this.chapterSummarize = chapterSummarize;
@@ -75,7 +75,7 @@ public class DocumentParseSummaryOption extends TeaModel {
         }
 
         /**
-         * <p>Article summary</p>
+         * Summarize.
          */
         public Builder summarize(Boolean summarize) {
             this.summarize = summarize;

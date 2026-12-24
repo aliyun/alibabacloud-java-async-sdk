@@ -54,10 +54,7 @@ public class VideoReadPPTOption extends TeaModel {
         } 
 
         /**
-         * <p>Specifies whether to fetch.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>true</p>
+         * Extract.
          */
         public Builder extract(Boolean extract) {
             this.extract = extract;

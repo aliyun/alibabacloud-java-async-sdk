@@ -145,7 +145,7 @@ public class Binding extends TeaModel {
         } 
 
         /**
-         * <p>The timestamp when the binding between the dataset and the OSS bucket was created. The format is RFC3339Nano.</p>
+         * <p>The timestamp when the association between the dataset and the OSS bucket was created, in RFC3339Nano format.</p>
          * 
          * <strong>example:</strong>
          * <p>2021-06-29T14:50:13.011643661+08:00</p>
@@ -169,10 +169,8 @@ public class Binding extends TeaModel {
         /**
          * <p>The scan type. Valid values:</p>
          * <ul>
-         * <li><p>FullScanning: A full scan is in progress.</p>
-         * </li>
-         * <li><p>IncrementalScanning: An incremental scan is in progress.</p>
-         * </li>
+         * <li>FullScanning: A full scan is in progress.</li>
+         * <li>IncrementalScanning: An incremental scan is in progress.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -198,7 +196,7 @@ public class Binding extends TeaModel {
          * <p>Reason</p>
          * 
          * <strong>example:</strong>
-         * <p>pause usage</p>
+         * <p>Suspended</p>
          */
         public Builder reason(String reason) {
             this.reason = reason;
@@ -206,20 +204,14 @@ public class Binding extends TeaModel {
         }
 
         /**
-         * <p>The state of the binding between the dataset and the OSS bucket. Valid values:</p>
+         * <p>The state of the association between the dataset and the OSS bucket. Valid values:</p>
          * <ul>
-         * <li><p>Ready: The binding is being prepared after it is created.</p>
-         * </li>
-         * <li><p>Stopped: The binding is paused.</p>
-         * </li>
-         * <li><p>Running: The binding is running.</p>
-         * </li>
-         * <li><p>Retrying: The binding is being retried after it is created.</p>
-         * </li>
-         * <li><p>Failed: The binding failed to be created.</p>
-         * </li>
-         * <li><p>Deleted: The binding is deleted.</p>
-         * </li>
+         * <li>Ready: The association is being prepared after creation.</li>
+         * <li>Stopped: The association is suspended.</li>
+         * <li>Running: The association is running.</li>
+         * <li>Retrying: The association creation is being retried.</li>
+         * <li>Failed: The association failed to be created.</li>
+         * <li>Deleted: The association is deleted.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -231,8 +223,8 @@ public class Binding extends TeaModel {
         }
 
         /**
-         * <p>The URI of the Object Storage Service (OSS) bucket attached to the dataset.</p>
-         * <p>The format of an OSS bucket URI is <code>oss://${bucketname}</code>. The <code>bucketname</code> is the name of an OSS bucket that is in the same region as the current project.</p>
+         * <p>The URI of the Object Storage Service (OSS) bucket associated with the dataset.</p>
+         * <p>The OSS bucket URI is in the <code>oss://${bucketname}</code> format, where <code>bucketname</code> is the name of the OSS bucket that resides in the same region as the current project.</p>
          * 
          * <strong>example:</strong>
          * <p>oss://examplebucket</p>
@@ -243,9 +235,9 @@ public class Binding extends TeaModel {
         }
 
         /**
-         * <p>The timestamp when the binding between the dataset and the OSS bucket was last modified. The format is RFC3339Nano.</p>
+         * <p>The timestamp when the association between the dataset and the OSS bucket was updated, in RFC3339Nano format.</p>
          * <blockquote>
-         * <p>After a binding is created, if the binding has not been paused or restarted, this timestamp is the same as the creation timestamp.</p>
+         * <p>After an association is created, if it has not been suspended or restarted, the update timestamp is the same as the creation timestamp.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>

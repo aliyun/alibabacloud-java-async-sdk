@@ -80,7 +80,7 @@ public class VideoInsightsCaptionConfig extends TeaModel {
         } 
 
         /**
-         * <p>Specifies whether to enable video captioning.</p>
+         * Enable.
          */
         public Builder enable(Boolean enable) {
             this.enable = enable;
@@ -88,7 +88,7 @@ public class VideoInsightsCaptionConfig extends TeaModel {
         }
 
         /**
-         * <p>The person reference configuration.</p>
+         * PersonReference.
          */
         public Builder personReference(PersonReferenceConfig personReference) {
             this.personReference = personReference;
@@ -96,10 +96,7 @@ public class VideoInsightsCaptionConfig extends TeaModel {
         }
 
         /**
-         * <p>The custom prompt for video captioning.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>请用一句话描述这个视频</p>
+         * Prompt.
          */
         public Builder prompt(String prompt) {
             this.prompt = prompt;

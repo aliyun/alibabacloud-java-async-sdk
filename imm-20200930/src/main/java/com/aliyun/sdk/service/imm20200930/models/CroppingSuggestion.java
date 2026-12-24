@@ -80,7 +80,7 @@ public class CroppingSuggestion extends TeaModel {
         } 
 
         /**
-         * <p>The aspect ratio.</p>
+         * <p>The aspect ratio for image cropping.</p>
          * 
          * <strong>example:</strong>
          * <p>2:3</p>
@@ -91,7 +91,7 @@ public class CroppingSuggestion extends TeaModel {
         }
 
         /**
-         * <p>The boundary of the cropping.</p>
+         * <p>The cropping boundary information.</p>
          */
         public Builder boundary(Boundary boundary) {
             this.boundary = boundary;
@@ -99,10 +99,10 @@ public class CroppingSuggestion extends TeaModel {
         }
 
         /**
-         * <p>The confidence score. Valid values: 0 to 1. A higher score indicates greater confidence in the result.</p>
+         * <p>The confidence level. Valid values: 0 to 1, where 0 indicates the lowest confidence and 1 indicates the highest confidence.</p>
          * 
          * <strong>example:</strong>
-         * <p>0.7079545259475708</p>
+         * <p>0.742</p>
          */
         public Builder confidence(Float confidence) {
             this.confidence = confidence;

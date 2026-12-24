@@ -106,7 +106,7 @@ public class Boundary extends TeaModel {
         } 
 
         /**
-         * <p>The height. Unit: pixel.</p>
+         * <p>Height</p>
          * 
          * <strong>example:</strong>
          * <p>300</p>
@@ -117,7 +117,7 @@ public class Boundary extends TeaModel {
         }
 
         /**
-         * <p>The distance from the X-coordinate of the vertex to the left edge.</p>
+         * <p>Left</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -128,10 +128,7 @@ public class Boundary extends TeaModel {
         }
 
         /**
-         * <p>The polygon formed by a number of points. This parameter takes effect only when the boundary describes a polygon rather than a rectangle.</p>
-         * <blockquote>
-         * <p> This parameter is mutually exclusive to the following parameters that form a rectangle: Width, Height, Left, and Top. A boundary describes only a rectangle or a polygon.</p>
-         * </blockquote>
+         * <p>The polygon coordinate list.</p>
          */
         public Builder polygon(java.util.List<PointInt64> polygon) {
             this.polygon = polygon;
@@ -139,7 +136,7 @@ public class Boundary extends TeaModel {
         }
 
         /**
-         * <p>The distance from the Y-coordinate of the vertex to the top.</p>
+         * <p>Top</p>
          * 
          * <strong>example:</strong>
          * <p>30</p>
@@ -150,7 +147,7 @@ public class Boundary extends TeaModel {
         }
 
         /**
-         * <p>The width. Unit: pixel.</p>
+         * <p>Width</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>

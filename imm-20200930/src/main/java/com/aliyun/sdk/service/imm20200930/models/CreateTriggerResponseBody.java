@@ -67,7 +67,7 @@ public class CreateTriggerResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The data ingestion ID.</p>
+         * <p>The data access ID.</p>
          * 
          * <strong>example:</strong>
          * <p>trigger-9f72636a-0f0c-4baf-ae78-38b27b******</p>
@@ -78,7 +78,7 @@ public class CreateTriggerResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID.</p>
+         * <p>The ID of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>EC564A9A-BA5C-4499-A087-D9B9E76E*****</p>

@@ -67,7 +67,7 @@ public class Body extends TeaModel {
         } 
 
         /**
-         * <p>The boundary of the human body.</p>
+         * <p>The human body boundary object.</p>
          */
         public Builder boundary(Boundary boundary) {
             this.boundary = boundary;
@@ -75,10 +75,10 @@ public class Body extends TeaModel {
         }
 
         /**
-         * <p>The confidence level of the result. A higher value indicates greater confidence. Specifically, a value exceeding 0.8 signifies a high degree of confidence in the result.</p>
+         * <p>The confidence level of the human body. A higher confidence level indicates greater reliability. A value greater than 0.8 is considered reliable.</p>
          * 
          * <strong>example:</strong>
-         * <p>0.75</p>
+         * <p>0.82</p>
          */
         public Builder confidence(Float confidence) {
             this.confidence = confidence;

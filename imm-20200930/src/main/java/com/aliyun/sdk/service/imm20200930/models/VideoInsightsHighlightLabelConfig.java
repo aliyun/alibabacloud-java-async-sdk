@@ -67,10 +67,7 @@ public class VideoInsightsHighlightLabelConfig extends TeaModel {
         } 
 
         /**
-         * <p>Specifies whether highlight labels are supported.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>false</p>
+         * Enable.
          */
         public Builder enable(Boolean enable) {
             this.enable = enable;
@@ -78,7 +75,7 @@ public class VideoInsightsHighlightLabelConfig extends TeaModel {
         }
 
         /**
-         * <p>The list of labels.</p>
+         * Labels.
          */
         public Builder labels(java.util.List<InsightsLabel> labels) {
             this.labels = labels;

@@ -379,7 +379,7 @@ public class Figure extends TeaModel {
         } 
 
         /**
-         * <p>The age.</p>
+         * <p>Age</p>
          * 
          * <strong>example:</strong>
          * <p>29</p>
@@ -390,7 +390,7 @@ public class Figure extends TeaModel {
         }
 
         /**
-         * <p>The age standard deviation.</p>
+         * <p>AgeSD</p>
          * 
          * <strong>example:</strong>
          * <p>5</p>
@@ -401,7 +401,7 @@ public class Figure extends TeaModel {
         }
 
         /**
-         * <p>The face attractiveness score. A higher score indicates greater attractiveness. Valid values: 0 to 1.</p>
+         * <p>Attractive</p>
          * 
          * <strong>example:</strong>
          * <p>0.96</p>
@@ -412,7 +412,7 @@ public class Figure extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the person has a beard.</p>
+         * <p>Beard</p>
          * 
          * <strong>example:</strong>
          * <p>none</p>
@@ -423,7 +423,7 @@ public class Figure extends TeaModel {
         }
 
         /**
-         * <p>The confidence score for whether the person has a beard. Valid values: 0 (lowest confidence) to 1 (highest confidence).</p>
+         * <p>BeardConfidence</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -434,7 +434,7 @@ public class Figure extends TeaModel {
         }
 
         /**
-         * <p>The face boundary information.</p>
+         * <p>Boundary</p>
          */
         public Builder boundary(Boundary boundary) {
             this.boundary = boundary;
@@ -442,7 +442,7 @@ public class Figure extends TeaModel {
         }
 
         /**
-         * <p>The emotion.</p>
+         * <p>Emotion</p>
          * 
          * <strong>example:</strong>
          * <p>happiness</p>
@@ -453,7 +453,7 @@ public class Figure extends TeaModel {
         }
 
         /**
-         * <p>The emotion confidence score. Valid values: 0 (lowest confidence) to 1 (highest confidence).</p>
+         * <p>EmotionConfidence</p>
          * 
          * <strong>example:</strong>
          * <p>0.707845687866210</p>
@@ -464,7 +464,7 @@ public class Figure extends TeaModel {
         }
 
         /**
-         * <p>The face quality score, which evaluates whether the image quality is suitable for face recognition. A higher score indicates better quality. Valid values: 0 to 1.</p>
+         * <p>FaceQuality</p>
          * 
          * <strong>example:</strong>
          * <p>0.960875928401947</p>
@@ -475,7 +475,7 @@ public class Figure extends TeaModel {
         }
 
         /**
-         * <p>The clustering confidence score. Valid values: 0 (lowest confidence) to 1 (highest confidence).</p>
+         * <p>FigureClusterConfidence</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -486,13 +486,7 @@ public class Figure extends TeaModel {
         }
 
         /**
-         * <p>The figure cluster ID. The following reserved special cluster ID names are included:</p>
-         * <ul>
-         * <li><p>figure-cluster-id-independent: The face does not currently belong to any suitable group. After new images are added to the dataset and face clustering is performed, the face may be assigned to a group.</p>
-         * </li>
-         * <li><p>figure-cluster-id-unavailable: The face has not been clustered yet. This means that after new images were added to the dataset, face clustering has not been performed.</p>
-         * </li>
-         * </ul>
+         * <p>FigureClusterId</p>
          * 
          * <strong>example:</strong>
          * <p>Cluster-dbe72fec-b84c-4ab6-885b-3678e64****</p>
@@ -503,7 +497,7 @@ public class Figure extends TeaModel {
         }
 
         /**
-         * <p>The confidence score of the figure object. Valid values: 0 (lowest confidence) to 1 (highest confidence).</p>
+         * <p>FigureConfidence</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -514,7 +508,7 @@ public class Figure extends TeaModel {
         }
 
         /**
-         * <p>The ID of the figure object.</p>
+         * <p>FigureId</p>
          * 
          * <strong>example:</strong>
          * <p>868a9e74-cde5-4c7a-9013-28bb984****</p>
@@ -525,7 +519,7 @@ public class Figure extends TeaModel {
         }
 
         /**
-         * <p>The figure type.</p>
+         * <p>FigureType</p>
          * 
          * <strong>example:</strong>
          * <p>face</p>
@@ -536,7 +530,7 @@ public class Figure extends TeaModel {
         }
 
         /**
-         * <p>The gender.</p>
+         * <p>Gender</p>
          * 
          * <strong>example:</strong>
          * <p>female</p>
@@ -547,7 +541,7 @@ public class Figure extends TeaModel {
         }
 
         /**
-         * <p>The gender confidence score. Valid values: 0 (lowest confidence) to 1 (highest confidence).</p>
+         * <p>GenderConfidence</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -558,7 +552,7 @@ public class Figure extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the person is wearing glasses.</p>
+         * <p>Glasses</p>
          * 
          * <strong>example:</strong>
          * <p>none</p>
@@ -569,7 +563,7 @@ public class Figure extends TeaModel {
         }
 
         /**
-         * <p>The confidence score for whether the person is wearing glasses. Valid values: 0 (lowest confidence) to 1 (highest confidence).</p>
+         * <p>GlassesConfidence</p>
          * 
          * <strong>example:</strong>
          * <p>0.8</p>
@@ -580,7 +574,7 @@ public class Figure extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the person is wearing a hat.</p>
+         * <p>Hat</p>
          * 
          * <strong>example:</strong>
          * <p>none</p>
@@ -591,7 +585,7 @@ public class Figure extends TeaModel {
         }
 
         /**
-         * <p>The confidence score for whether the person is wearing a hat. Valid values: 0 (lowest confidence) to 1 (highest confidence).</p>
+         * <p>HatConfidence</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -602,7 +596,7 @@ public class Figure extends TeaModel {
         }
 
         /**
-         * <p>The head pose information.</p>
+         * HeadPose.
          */
         public Builder headPose(HeadPose headPose) {
             this.headPose = headPose;
@@ -610,7 +604,7 @@ public class Figure extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the person is wearing a mask.</p>
+         * <p>Mask</p>
          * 
          * <strong>example:</strong>
          * <p>none</p>
@@ -621,7 +615,7 @@ public class Figure extends TeaModel {
         }
 
         /**
-         * <p>The confidence score for whether the person is wearing a mask. Valid values: 0 (lowest confidence) to 1 (highest confidence).</p>
+         * <p>MaskConfidence</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -632,7 +626,7 @@ public class Figure extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the mouth is open.</p>
+         * <p>Mouth</p>
          * 
          * <strong>example:</strong>
          * <p>close</p>
@@ -643,7 +637,7 @@ public class Figure extends TeaModel {
         }
 
         /**
-         * <p>The confidence score for whether the mouth is open. Valid values: 0 (lowest confidence) to 1 (highest confidence).</p>
+         * <p>MouthConfidence</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -654,7 +648,7 @@ public class Figure extends TeaModel {
         }
 
         /**
-         * <p>The sharpness score. A higher score indicates a clearer face. Valid values: 0 to 1.</p>
+         * <p>Sharpness</p>
          * 
          * <strong>example:</strong>
          * <p>0.7</p>

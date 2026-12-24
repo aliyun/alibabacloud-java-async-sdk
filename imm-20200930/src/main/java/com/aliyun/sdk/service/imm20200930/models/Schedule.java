@@ -80,10 +80,7 @@ public class Schedule extends TeaModel {
         } 
 
         /**
-         * <p>The learning rate decay. This parameter takes effect only when LRScheduler is set to StepLR.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>0.97</p>
+         * Gamma.
          */
         public Builder gamma(Float gamma) {
             this.gamma = gamma;
@@ -91,10 +88,7 @@ public class Schedule extends TeaModel {
         }
 
         /**
-         * <p>The learning rate scheduler.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>StepLR</p>
+         * LRScheduler.
          */
         public Builder LRScheduler(String LRScheduler) {
             this.LRScheduler = LRScheduler;
@@ -102,10 +96,7 @@ public class Schedule extends TeaModel {
         }
 
         /**
-         * <p>The number of epochs the learning rate is changed after. This parameter takes effect only when LRScheduler is set to StepLR.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>1</p>
+         * StepSize.
          */
         public Builder stepSize(Long stepSize) {
             this.stepSize = stepSize;

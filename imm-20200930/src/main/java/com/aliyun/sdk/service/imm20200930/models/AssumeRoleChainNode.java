@@ -83,7 +83,7 @@ public class AssumeRoleChainNode extends TeaModel {
         } 
 
         /**
-         * <p>The UID of the account.</p>
+         * <p>The account UID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -95,7 +95,7 @@ public class AssumeRoleChainNode extends TeaModel {
         }
 
         /**
-         * <p>The role.</p>
+         * <p>The authorized role.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -107,10 +107,10 @@ public class AssumeRoleChainNode extends TeaModel {
         }
 
         /**
-         * <p>The type of the account. Valid values:</p>
+         * <p>The account type. Valid values:</p>
          * <ul>
-         * <li>user: Alibaba Cloud account.</li>
-         * <li>service: Alibaba Cloud service.</li>
+         * <li>user: Alibaba Cloud account</li>
+         * <li>service: Alibaba Cloud service</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 

@@ -67,7 +67,7 @@ public class CreateBatchResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The batch processing task ID.</p>
+         * <p>The ID of the batch task.</p>
          * 
          * <strong>example:</strong>
          * <p>batch-4eb9223f-3e88-42d3-a578-3f2852******</p>

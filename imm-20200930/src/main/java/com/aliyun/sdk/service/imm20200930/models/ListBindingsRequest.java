@@ -167,7 +167,7 @@ public class ListBindingsRequest extends Request {
         /**
          * <ul>
          * <li>The maximum number of bindings to return. Valid values: 0 to 200.</li>
-         * <li>If this parameter is not specified or is set to 0, the default value is 100.</li>
+         * <li>If you do not specify this parameter or set it to 0, the default value is 100.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -193,7 +193,7 @@ public class ListBindingsRequest extends Request {
 
         /**
          * <ul>
-         * <li>The pagination token that is used when the total number of bindings exceeds the value of MaxResults.</li>
+         * <li>The token used to return the next page when the total number of bindings exceeds the value of MaxResults.</li>
          * <li>The list of bindings is returned in lexicographical order starting from the NextToken value.</li>
          * <li>Leave this parameter empty when you call this operation for the first time.</li>
          * </ul>
@@ -221,7 +221,7 @@ public class ListBindingsRequest extends Request {
         }
 
         /**
-         * <p>The URI of the source OSS bucket, which is used to filter the bindings associated with the bucket.</p>
+         * <p>The URI of the source OSS bucket.</p>
          * 
          * <strong>example:</strong>
          * <p>oss://example-bucket</p>

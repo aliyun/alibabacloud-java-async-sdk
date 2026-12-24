@@ -67,10 +67,10 @@ public class Answer extends TeaModel {
         } 
 
         /**
-         * <p>The answer.</p>
+         * <p>The answer content.</p>
          * 
          * <strong>example:</strong>
-         * <p>你好</p>
+         * <p>Hello</p>
          */
         public Builder content(String content) {
             this.content = content;
@@ -78,7 +78,7 @@ public class Answer extends TeaModel {
         }
 
         /**
-         * <p>The reference sources of the answer.</p>
+         * <p>The sources of the answer content, namely the reference files.</p>
          */
         public Builder references(java.util.List<ReferenceFile> references) {
             this.references = references;

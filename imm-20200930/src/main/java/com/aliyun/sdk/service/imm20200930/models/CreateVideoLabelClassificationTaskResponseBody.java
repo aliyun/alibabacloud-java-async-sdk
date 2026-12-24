@@ -80,7 +80,7 @@ public class CreateVideoLabelClassificationTaskResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The event ID of the task. You can use this ID to query task information notifications in the <a href="https://www.aliyun.com/product/aliware/eventbridge">EventBridge</a> service.</p>
+         * <p>The event ID of the task. You can use the <a href="https://www.aliyun.com/product/aliware/eventbridge">EventBridge</a> service to query this ID and obtain task information notifications.</p>
          * 
          * <strong>example:</strong>
          * <p>03F-1Qt1Yn5RZZ0Zh3ZdYlDblv7****</p>
@@ -102,7 +102,7 @@ public class CreateVideoLabelClassificationTaskResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the task. You can use the <a href="https://help.aliyun.com/document_detail/478241.html">GetTask</a> operation to view task information or the <a href="https://help.aliyun.com/document_detail/478224.html">GetVideoLabelClassificationResult</a> operation to obtain the results of the video label detection task.</p>
+         * <p>The ID of the task. You can call the <a href="~~GetTask~~">GetTask</a> operation to view the task information or call the <a href="https://help.aliyun.com/document_detail/478224.html">GetVideoLabelClassificationResult</a> operation to obtain the results of the video label detection task.</p>
          * 
          * <strong>example:</strong>
          * <p>VideoLabelClassification-2f157087-91df-4fda-8c3e-232407ec*****</p>

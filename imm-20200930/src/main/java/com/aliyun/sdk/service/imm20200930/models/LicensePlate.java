@@ -102,7 +102,7 @@ public class LicensePlate extends TeaModel {
          * <p>The license plate number.</p>
          * 
          * <strong>example:</strong>
-         * <p>鲁A8***8</p>
+         * <p>川A0123</p>
          */
         public Builder content(String content) {
             this.content = content;

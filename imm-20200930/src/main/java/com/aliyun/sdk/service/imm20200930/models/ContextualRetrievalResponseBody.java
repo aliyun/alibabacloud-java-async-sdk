@@ -67,7 +67,7 @@ public class ContextualRetrievalResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The ID of the request.</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>6E93D6C9-5AC0-49F9-914D-E02678D3****</p>
@@ -78,7 +78,7 @@ public class ContextualRetrievalResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The list of retrieved files. The document-related structural content is included in File.Elements.</p>
+         * <p>The list of retrieved files. The structural content related to the document is included in File.Elements.</p>
          */
         public Builder results(java.util.List<File> results) {
             this.results = results;

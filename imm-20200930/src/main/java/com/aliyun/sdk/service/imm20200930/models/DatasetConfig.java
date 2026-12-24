@@ -80,7 +80,7 @@ public class DatasetConfig extends TeaModel {
         } 
 
         /**
-         * <p>The content awareness configuration.</p>
+         * Insights.
          */
         public Builder insights(InsightsConfig insights) {
             this.insights = insights;
@@ -88,7 +88,7 @@ public class DatasetConfig extends TeaModel {
         }
 
         /**
-         * <p>The reverse image search configuration.</p>
+         * ReverseImage.
          */
         public Builder reverseImage(ReverseImageConfig reverseImage) {
             this.reverseImage = reverseImage;
@@ -96,7 +96,7 @@ public class DatasetConfig extends TeaModel {
         }
 
         /**
-         * <p>The intelligent clustering configuration.</p>
+         * SmartCluster.
          */
         public Builder smartCluster(SmartClusterConfig smartCluster) {
             this.smartCluster = smartCluster;

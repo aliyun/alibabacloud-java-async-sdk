@@ -80,7 +80,7 @@ public class VideoInsightsLabelConfig extends TeaModel {
         } 
 
         /**
-         * <p>The highlight label configuration.</p>
+         * Highlight.
          */
         public Builder highlight(VideoInsightsHighlightLabelConfig highlight) {
             this.highlight = highlight;
@@ -88,7 +88,7 @@ public class VideoInsightsLabelConfig extends TeaModel {
         }
 
         /**
-         * <p>The system label configuration.</p>
+         * System.
          */
         public Builder system(VideoInsightsSystemLabelConfig system) {
             this.system = system;
@@ -96,7 +96,7 @@ public class VideoInsightsLabelConfig extends TeaModel {
         }
 
         /**
-         * <p>The custom label configuration.</p>
+         * UserDefined.
          */
         public Builder userDefined(VideoInsightsUserDefinedLabelConfig userDefined) {
             this.userDefined = userDefined;

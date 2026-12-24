@@ -210,7 +210,7 @@ public class DataIngestion extends TeaModel {
         } 
 
         /**
-         * <p>A list of processing templates.</p>
+         * <p>The list of processing templates.</p>
          */
         public Builder actions(java.util.List<Actions> actions) {
             this.actions = actions;
@@ -218,7 +218,7 @@ public class DataIngestion extends TeaModel {
         }
 
         /**
-         * <p>The time when the task was created.</p>
+         * <p>The task creation time.</p>
          * 
          * <strong>example:</strong>
          * <p>2020-11-10T03:50:28Z</p>
@@ -240,7 +240,7 @@ public class DataIngestion extends TeaModel {
         }
 
         /**
-         * <p>The unique ID of the data ingestion.</p>
+         * <p>The unique identifier of the data import.</p>
          * 
          * <strong>example:</strong>
          * <p>trigger-9f72636a-0f0c-4baf-ae78-38b27bfe****</p>
@@ -270,7 +270,7 @@ public class DataIngestion extends TeaModel {
         }
 
         /**
-         * <p>The notification for task completion.</p>
+         * <p>The task completion notification.</p>
          */
         public Builder notification(Notification notification) {
             this.notification = notification;
@@ -278,7 +278,7 @@ public class DataIngestion extends TeaModel {
         }
 
         /**
-         * <p>The scanning phase.</p>
+         * <p>The scan phase.</p>
          * 
          * <strong>example:</strong>
          * <p>IncrementalScanning</p>
@@ -300,18 +300,13 @@ public class DataIngestion extends TeaModel {
         }
 
         /**
-         * <p>The state of the batch processing task:</p>
+         * <p>The batch task status. Valid values:</p>
          * <ul>
-         * <li><p>Ready: The task is ready. A newly created task is in the Ready state.</p>
-         * </li>
-         * <li><p>Running: The task is running. This is the state of a task that is executing normally.</p>
-         * </li>
-         * <li><p>Failed: The task failed. An error occurred during task execution, and the task cannot be automatically recovered.</p>
-         * </li>
-         * <li><p>Suspended: The task is paused.</p>
-         * </li>
-         * <li><p>Succeeded: The task is complete.</p>
-         * </li>
+         * <li>Ready: The task is ready. A newly created task is in the Ready state.</li>
+         * <li>Running: The task is running. This is the normal execution state.</li>
+         * <li>Failed: The task failed. An error occurred during task execution and the task cannot be automatically recovered.</li>
+         * <li>Suspended: The task is suspended.</li>
+         * <li>Succeeded: The task is completed.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -332,6 +327,9 @@ public class DataIngestion extends TeaModel {
 
         /**
          * <p>The task tags.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;key1&quot;: &quot;value1&quot;, &quot;key2&quot;: &quot;value2&quot;}</p>
          */
         public Builder tags(java.util.Map<String, ?> tags) {
             this.tags = tags;
@@ -339,7 +337,7 @@ public class DataIngestion extends TeaModel {
         }
 
         /**
-         * <p>The time when the task was last updated.</p>
+         * <p>The task update time.</p>
          * 
          * <strong>example:</strong>
          * <p>2021-12-18T07:40:29Z</p>
@@ -421,7 +419,7 @@ public class DataIngestion extends TeaModel {
             } 
 
             /**
-             * <p>The configuration of the fast-fail policy for data processing.</p>
+             * <p>The fast-fail policy configuration for data processing.</p>
              */
             public Builder fastFailPolicy(FastFailPolicy fastFailPolicy) {
                 this.fastFailPolicy = fastFailPolicy;
@@ -533,7 +531,7 @@ public class DataIngestion extends TeaModel {
             } 
 
             /**
-             * <p>The MNS Endpoint.</p>
+             * <p>The MNS endpoint.</p>
              * 
              * <strong>example:</strong>
              * <p><a href="http://1111111111.mns.cn-hangzhou.aliyuncs.com">http://1111111111.mns.cn-hangzhou.aliyuncs.com</a></p>

@@ -67,7 +67,7 @@ public class AddStoryFilesResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The objects that were added.</p>
+         * <p>The list of added files.</p>
          */
         public Builder files(java.util.List<Files> files) {
             this.files = files;
@@ -168,7 +168,7 @@ public class AddStoryFilesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The error message that is returned.</p>
+             * <p>The error message.</p>
              * 
              * <strong>example:</strong>
              * <p>The specified resource %s is not found.</p>
@@ -179,8 +179,8 @@ public class AddStoryFilesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The URI of the object.</p>
-             * <p>The OSS URI follows the <code>oss://{bucketname}/{objectname}</code> format, where <code>bucketname</code> is the name of the bucket in the same region as the current project and <code>objectname</code> is the path of the object with the extension included.</p>
+             * <p>The file address.</p>
+             * <p>The address format is <code>oss://{bucketname}/{objectname}</code>, where <code>bucketname</code> is the name of the OSS bucket that resides in the same region as the current project, and <code>objectname</code> is the file path including the file name.</p>
              * 
              * <strong>example:</strong>
              * <p>oss://test-bucket/test-object</p>

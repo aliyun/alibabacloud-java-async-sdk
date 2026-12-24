@@ -67,7 +67,7 @@ public class DetectTextAnomalyResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The request ID.</p>
+         * <p>The ID of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>91AC8C98-0F36-49D2-8290-742E24DF*****</p>
@@ -78,10 +78,12 @@ public class DetectTextAnomalyResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the text contains anomalies. Valid values:</p>
+         * <p>Indicates whether the text content is compliant. Valid values:</p>
          * <ul>
-         * <li>pass: the text does not contain anomalies.</li>
-         * <li>block: the text contains anomalies.</li>
+         * <li><p>pass: Compliant.</p>
+         * </li>
+         * <li><p>block: Non-compliant.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>

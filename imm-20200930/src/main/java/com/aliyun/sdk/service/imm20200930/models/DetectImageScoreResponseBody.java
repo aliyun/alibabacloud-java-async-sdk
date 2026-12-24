@@ -67,7 +67,7 @@ public class DetectImageScoreResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The quality score of the image.</p>
+         * <p>The image score.</p>
          */
         public Builder imageScore(ImageScore imageScore) {
             this.imageScore = imageScore;
@@ -75,7 +75,7 @@ public class DetectImageScoreResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID.</p>
+         * <p>The ID of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>6E93D6C9-5AC0-49F9-914D-E02678D3****</p>
@@ -131,7 +131,7 @@ public class DetectImageScoreResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The overall quality score.</p>
+             * <p>The overall visual quality score of the image.</p>
              * 
              * <strong>example:</strong>
              * <p>0.6</p>

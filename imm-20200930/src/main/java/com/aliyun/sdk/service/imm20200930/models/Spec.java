@@ -159,7 +159,7 @@ public class Spec extends TeaModel {
         } 
 
         /**
-         * <p>The custom parameters for model training.</p>
+         * Backbone.
          */
         public Builder backbone(CustomParams backbone) {
             this.backbone = backbone;
@@ -167,10 +167,7 @@ public class Spec extends TeaModel {
         }
 
         /**
-         * <p>The number of output classes of the last layer.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>10</p>
+         * ClassNum.
          */
         public Builder classNum(Long classNum) {
             this.classNum = classNum;
@@ -178,7 +175,7 @@ public class Spec extends TeaModel {
         }
 
         /**
-         * <p>The custom parameters for model training.</p>
+         * Head.
          */
         public Builder head(CustomParams head) {
             this.head = head;
@@ -186,10 +183,7 @@ public class Spec extends TeaModel {
         }
 
         /**
-         * <p>3</p>
-         * 
-         * <strong>example:</strong>
-         * <p>3</p>
+         * InputChannel.
          */
         public Builder inputChannel(Long inputChannel) {
             this.inputChannel = inputChannel;
@@ -197,7 +191,7 @@ public class Spec extends TeaModel {
         }
 
         /**
-         * <p>The custom parameters for model training.</p>
+         * Loss.
          */
         public Builder loss(CustomParams loss) {
             this.loss = loss;
@@ -205,7 +199,6 @@ public class Spec extends TeaModel {
         }
 
         /**
-         * <p>The name of the model. The available model names vary with the model category.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -217,7 +210,7 @@ public class Spec extends TeaModel {
         }
 
         /**
-         * <p>The custom parameters for model training.</p>
+         * Neck.
          */
         public Builder neck(CustomParams neck) {
             this.neck = neck;
@@ -225,10 +218,7 @@ public class Spec extends TeaModel {
         }
 
         /**
-         * <p>The number of face landmarks. This parameter is required for face detection. In most cases, you can set the parameter to 5.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>5</p>
+         * NumLandmarks.
          */
         public Builder numLandmarks(Long numLandmarks) {
             this.numLandmarks = numLandmarks;
@@ -236,10 +226,7 @@ public class Spec extends TeaModel {
         }
 
         /**
-         * <p>The path to the pretrained model.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>oss://bucket/abc/xxx.json</p>
+         * PretrainedPath.
          */
         public Builder pretrainedPath(String pretrainedPath) {
             this.pretrainedPath = pretrainedPath;

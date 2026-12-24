@@ -119,10 +119,7 @@ public class Illustration extends TeaModel {
         } 
 
         /**
-         * <p>The index of the image.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>0</p>
+         * ImageIndex.
          */
         public Builder imageIndex(Integer imageIndex) {
             this.imageIndex = imageIndex;
@@ -130,10 +127,7 @@ public class Illustration extends TeaModel {
         }
 
         /**
-         * <p>The relative path of the image.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>&quot;imgs/page_0_img_image_box_770_540_1367_860.png&quot;</p>
+         * ImagePath.
          */
         public Builder imagePath(String imagePath) {
             this.imagePath = imagePath;
@@ -141,7 +135,7 @@ public class Illustration extends TeaModel {
         }
 
         /**
-         * <p>The normalized coordinate of the image on the page.</p>
+         * NormalizedBox.
          */
         public Builder normalizedBox(java.util.List<Float> normalizedBox) {
             this.normalizedBox = normalizedBox;
@@ -149,10 +143,7 @@ public class Illustration extends TeaModel {
         }
 
         /**
-         * <p>The page number where the image is located.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>1</p>
+         * PageNumber.
          */
         public Builder pageNumber(Integer pageNumber) {
             this.pageNumber = pageNumber;
@@ -160,10 +151,7 @@ public class Illustration extends TeaModel {
         }
 
         /**
-         * <p>The text result recognized by optical character recognition (OCR) from the image.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>&quot;图片&quot;</p>
+         * Text.
          */
         public Builder text(String text) {
             this.text = text;
@@ -171,10 +159,7 @@ public class Illustration extends TeaModel {
         }
 
         /**
-         * <p>The type of the image.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>image、table、code</p>
+         * Type.
          */
         public Builder type(String type) {
             this.type = type;

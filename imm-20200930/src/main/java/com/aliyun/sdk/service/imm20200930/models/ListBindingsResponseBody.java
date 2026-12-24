@@ -89,8 +89,8 @@ public class ListBindingsResponseBody extends TeaModel {
 
         /**
          * <ul>
-         * <li>The pagination token that is used when the total number of bindings exceeds the value of MaxResults.</li>
-         * <li>Use this value as NextToken in the next request to obtain the remaining bindings.</li>
+         * <li>The token used to return the next page when the total number of bindings exceeds the value of MaxResults.</li>
+         * <li>Use this value as NextToken to obtain the remaining bindings in the next request.</li>
          * <li>This parameter is returned only when not all bindings are returned.</li>
          * </ul>
          * 
@@ -103,7 +103,7 @@ public class ListBindingsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the request.</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>EFDFD356-C928-4A36-951A-6EB5A592****</p>

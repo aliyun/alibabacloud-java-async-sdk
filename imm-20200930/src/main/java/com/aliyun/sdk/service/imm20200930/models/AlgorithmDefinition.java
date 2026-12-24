@@ -158,10 +158,7 @@ public class AlgorithmDefinition extends TeaModel {
         } 
 
         /**
-         * <p>The ID of the algorithm definition.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>8fc6e718-8d19-495f-a510-bcee3c598588</p>
+         * AlgorithmDefinitionId.
          */
         public Builder algorithmDefinitionId(String algorithmDefinitionId) {
             this.algorithmDefinitionId = algorithmDefinitionId;
@@ -169,10 +166,7 @@ public class AlgorithmDefinition extends TeaModel {
         }
 
         /**
-         * <p>The creation time.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>2023-05-31T10:19:40.572325888+08:00</p>
+         * CreateTime.
          */
         public Builder createTime(String createTime) {
             this.createTime = createTime;
@@ -180,7 +174,7 @@ public class AlgorithmDefinition extends TeaModel {
         }
 
         /**
-         * <p>Custom labels.</p>
+         * CustomLabels.
          */
         public Builder customLabels(java.util.List<java.util.Map<String, String>> customLabels) {
             this.customLabels = customLabels;
@@ -188,10 +182,7 @@ public class AlgorithmDefinition extends TeaModel {
         }
 
         /**
-         * <p>The description.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>test</p>
+         * Description.
          */
         public Builder description(String description) {
             this.description = description;
@@ -199,10 +190,7 @@ public class AlgorithmDefinition extends TeaModel {
         }
 
         /**
-         * <p>The name of the algorithm.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>algoName</p>
+         * Name.
          */
         public Builder name(String name) {
             this.name = name;
@@ -210,10 +198,7 @@ public class AlgorithmDefinition extends TeaModel {
         }
 
         /**
-         * <p>The ID of the Alibaba Cloud account.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>user1</p>
+         * OwnerId.
          */
         public Builder ownerId(String ownerId) {
             this.ownerId = ownerId;
@@ -221,10 +206,7 @@ public class AlgorithmDefinition extends TeaModel {
         }
 
         /**
-         * <p>The name of the project.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>traningtest</p>
+         * ProjectName.
          */
         public Builder projectName(String projectName) {
             this.projectName = projectName;
@@ -232,7 +214,7 @@ public class AlgorithmDefinition extends TeaModel {
         }
 
         /**
-         * <p>The model training parameters.</p>
+         * TrainingSpecification.
          */
         public Builder trainingSpecification(TrainingSpecification trainingSpecification) {
             this.trainingSpecification = trainingSpecification;
@@ -240,10 +222,7 @@ public class AlgorithmDefinition extends TeaModel {
         }
 
         /**
-         * <p>The update time.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>2023-05-31T10:19:40.572325888+08:00</p>
+         * UpdateTime.
          */
         public Builder updateTime(String updateTime) {
             this.updateTime = updateTime;

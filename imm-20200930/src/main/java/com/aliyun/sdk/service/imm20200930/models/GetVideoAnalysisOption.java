@@ -145,10 +145,7 @@ public class GetVideoAnalysisOption extends TeaModel {
         } 
 
         /**
-         * <p>Specifies whether to retrieve the chapter-based summary of the video.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>false</p>
+         * ChapterSummary.
          */
         public Builder chapterSummary(Boolean chapterSummary) {
             this.chapterSummary = chapterSummary;
@@ -156,10 +153,7 @@ public class GetVideoAnalysisOption extends TeaModel {
         }
 
         /**
-         * <p>Specifies whether to retrieve keywords.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>false</p>
+         * Keyword.
          */
         public Builder keyword(Boolean keyword) {
             this.keyword = keyword;
@@ -167,10 +161,7 @@ public class GetVideoAnalysisOption extends TeaModel {
         }
 
         /**
-         * <p>Specifies whether to retrieve the PPT from the video. Default value: false.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>false</p>
+         * PPT.
          */
         public Builder PPT(Boolean PPT) {
             this.PPT = PPT;
@@ -178,10 +169,7 @@ public class GetVideoAnalysisOption extends TeaModel {
         }
 
         /**
-         * <p>Specifies whether to retrieve the generated questions and corresponding answers.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>false</p>
+         * Question.
          */
         public Builder question(Boolean question) {
             this.question = question;
@@ -189,10 +177,7 @@ public class GetVideoAnalysisOption extends TeaModel {
         }
 
         /**
-         * <p>Specifies whether to retrieve the full-text summary.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>false</p>
+         * Summary.
          */
         public Builder summary(Boolean summary) {
             this.summary = summary;
@@ -200,10 +185,7 @@ public class GetVideoAnalysisOption extends TeaModel {
         }
 
         /**
-         * <p>Specifies whether to retrieve the dialogue in the video. Default value: false.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>false</p>
+         * Transcript.
          */
         public Builder transcript(Boolean transcript) {
             this.transcript = transcript;
@@ -211,10 +193,7 @@ public class GetVideoAnalysisOption extends TeaModel {
         }
 
         /**
-         * <p>Specifies whether to retrieve the segmented summary generated from the dialogue in the video. Default value: false.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>false</p>
+         * TranscriptChapterSummary.
          */
         public Builder transcriptChapterSummary(Boolean transcriptChapterSummary) {
             this.transcriptChapterSummary = transcriptChapterSummary;
@@ -222,10 +201,7 @@ public class GetVideoAnalysisOption extends TeaModel {
         }
 
         /**
-         * <p>Specifies whether to retrieve the summary generated from the dialogue in the video. Default value: false.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>false</p>
+         * TranscriptSummary.
          */
         public Builder transcriptSummary(Boolean transcriptSummary) {
             this.transcriptSummary = transcriptSummary;

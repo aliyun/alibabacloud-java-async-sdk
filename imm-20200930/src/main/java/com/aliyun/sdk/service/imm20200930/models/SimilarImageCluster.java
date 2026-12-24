@@ -117,7 +117,12 @@ public class SimilarImageCluster extends TeaModel {
         }
 
         /**
-         * <p>The custom tag.</p>
+         * <p>The custom labels.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{
+         *       &quot;MyLabel&quot;: &quot;test&quot;
+         * }</p>
          */
         public Builder customLabels(java.util.Map<String, ?> customLabels) {
             this.customLabels = customLabels;
@@ -125,7 +130,7 @@ public class SimilarImageCluster extends TeaModel {
         }
 
         /**
-         * <p>The similar images.</p>
+         * <p>The list of similar image files.</p>
          */
         public Builder files(java.util.List<SimilarImage> files) {
             this.files = files;
@@ -133,7 +138,7 @@ public class SimilarImageCluster extends TeaModel {
         }
 
         /**
-         * <p>The ID of the cluster.</p>
+         * <p>The similar image classification ID.</p>
          * 
          * <strong>example:</strong>
          * <p>SimilarImageCluster-748a041e-4ebc-4487-9e74-9c89b1****</p>
@@ -144,7 +149,7 @@ public class SimilarImageCluster extends TeaModel {
         }
 
         /**
-         * <p>The time when the cluster was updated.</p>
+         * <p>The update time.</p>
          * 
          * <strong>example:</strong>
          * <p>2023-02-08T09:42:34.354969088+08:00</p>

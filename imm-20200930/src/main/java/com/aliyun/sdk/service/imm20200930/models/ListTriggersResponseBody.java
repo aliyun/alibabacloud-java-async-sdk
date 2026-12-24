@@ -80,8 +80,9 @@ public class ListTriggersResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>A pagination token. It can be used in the next request to retrieve a new page of results.</p>
-         * <p>If NextToken is empty, no next page exists.</p>
+         * <p>The pagination token.</p>
+         * <p>If the total number of files exceeds the value of MaxResults, this token is used for pagination. The list of file information is returned in lexicographical order starting from NextToken.</p>
+         * <p>Leave this parameter empty when you call this operation for the first time.</p>
          * 
          * <strong>example:</strong>
          * <p>MTIzNDU2Nzg6aW1tdGVzdDpleGFtcGxlYnVja2V0OmRhdGFzZXQwMDE6b3NzOi8vZXhhbXBsZWJ1Y2tldC9zYW1wbGVvYmplY3QxLmpwZw==</p>
@@ -103,7 +104,7 @@ public class ListTriggersResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The triggers.</p>
+         * <p>The list of triggers.</p>
          */
         public Builder triggers(java.util.List<DataIngestion> triggers) {
             this.triggers = triggers;

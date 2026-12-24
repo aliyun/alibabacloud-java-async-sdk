@@ -140,7 +140,7 @@ public class UpdateBatchRequest extends Request {
         }
 
         /**
-         * <p>A list of data processing templates.</p>
+         * <p>The list of processing templates.</p>
          */
         public Builder actions(java.util.List<Actions> actions) {
             String actionsShrink = shrink(actions, "Actions", "json");
@@ -150,7 +150,7 @@ public class UpdateBatchRequest extends Request {
         }
 
         /**
-         * <p>The ID of the batch processing task. For more information, see <a href="https://help.aliyun.com/document_detail/606694.html">Create a batch processing task</a>.</p>
+         * <p>The ID of the batch task. For more information about how to obtain the batch task ID, see <a href="https://help.aliyun.com/document_detail/606694.html">Create a batch task</a>.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -163,7 +163,7 @@ public class UpdateBatchRequest extends Request {
         }
 
         /**
-         * <p>The data source configuration.</p>
+         * <p>The input datasource config.</p>
          */
         public Builder input(Input input) {
             String inputShrink = shrink(input, "Input", "json");
@@ -173,7 +173,7 @@ public class UpdateBatchRequest extends Request {
         }
 
         /**
-         * <p>The project name. For more information, see <a href="https://help.aliyun.com/document_detail/478153.html">Create a project</a>.</p>
+         * <p>The name of the project. For more information about how to obtain the project name, see <a href="https://help.aliyun.com/document_detail/478153.html">Create a project</a>.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -186,7 +186,7 @@ public class UpdateBatchRequest extends Request {
         }
 
         /**
-         * <p>Custom tags used to search for and filter asynchronous tasks.</p>
+         * <p>The custom tags used to search and filter asynchronous tasks.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;key&quot;:&quot;val&quot;}</p>
@@ -258,7 +258,7 @@ public class UpdateBatchRequest extends Request {
             } 
 
             /**
-             * <p>The template name.</p>
+             * <p>The name of the template.</p>
              * 
              * <strong>example:</strong>
              * <p>doc/convert</p>
@@ -269,7 +269,7 @@ public class UpdateBatchRequest extends Request {
             }
 
             /**
-             * <p>A list of template parameters.</p>
+             * <p>The list of template parameters.</p>
              */
             public Builder parameters(java.util.List<String> parameters) {
                 this.parameters = parameters;

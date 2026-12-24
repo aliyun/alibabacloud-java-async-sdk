@@ -67,10 +67,7 @@ public class Optimization extends TeaModel {
         } 
 
         /**
-         * <p>The initial learning rate.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>0.01</p>
+         * LearningRate.
          */
         public Builder learningRate(Float learningRate) {
             this.learningRate = learningRate;
@@ -78,10 +75,7 @@ public class Optimization extends TeaModel {
         }
 
         /**
-         * <p>The optimization method.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>SGD</p>
+         * Optimizer.
          */
         public Builder optimizer(String optimizer) {
             this.optimizer = optimizer;

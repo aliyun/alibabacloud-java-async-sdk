@@ -67,7 +67,7 @@ public class AssumeRoleChain extends TeaModel {
         } 
 
         /**
-         * <p>The authorization chains.</p>
+         * <p>The list of authorization links.</p>
          */
         public Builder chain(java.util.List<AssumeRoleChainNode> chain) {
             this.chain = chain;
@@ -75,10 +75,19 @@ public class AssumeRoleChain extends TeaModel {
         }
 
         /**
-         * <p>The policy.</p>
+         * <p>The authorization policy.</p>
          * 
          * <strong>example:</strong>
-         * <p>test</p>
+         * <p>{
+         *   &quot;Statement&quot;: [
+         *     {
+         *       &quot;Action&quot;: &quot;oss:<em>&quot;,
+         *       &quot;Effect&quot;: &quot;Allow&quot;,
+         *       &quot;Resource&quot;: &quot;</em>&quot;
+         *     }
+         *   ],
+         *   &quot;Version&quot;: &quot;1&quot;
+         * }</p>
          */
         public Builder policy(String policy) {
             this.policy = policy;

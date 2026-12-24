@@ -359,9 +359,6 @@ public class Project extends TeaModel {
 
         /**
          * <p>The description of the project.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>test project</p>
          */
         public Builder description(String description) {
             this.description = description;

@@ -54,10 +54,7 @@ public class DocumentReadNarratorOption extends TeaModel {
         } 
 
         /**
-         * <p>Specifies whether to fetch.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>true</p>
+         * Narrate.
          */
         public Builder narrate(Boolean narrate) {
             this.narrate = narrate;

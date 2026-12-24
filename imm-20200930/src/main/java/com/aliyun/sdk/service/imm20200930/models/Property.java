@@ -93,10 +93,7 @@ public class Property extends TeaModel {
         } 
 
         /**
-         * <p>If you set the ValueType field to array, you must specify the type of the elements within the array. The enumerated values include float, integer, and string.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>float</p>
+         * ItemsType.
          */
         public Builder itemsType(String itemsType) {
             this.itemsType = itemsType;
@@ -104,10 +101,7 @@ public class Property extends TeaModel {
         }
 
         /**
-         * <p>The property name.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>channels</p>
+         * Name.
          */
         public Builder name(String name) {
             this.name = name;
@@ -115,10 +109,7 @@ public class Property extends TeaModel {
         }
 
         /**
-         * <p>The value.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>[40, 80, 160, 320]</p>
+         * Value.
          */
         public Builder value(String value) {
             this.value = value;
@@ -126,10 +117,7 @@ public class Property extends TeaModel {
         }
 
         /**
-         * <p>The type of the property. Supported enumerated values: float, integer, string, and array.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>array</p>
+         * ValueType.
          */
         public Builder valueType(String valueType) {
             this.valueType = valueType;

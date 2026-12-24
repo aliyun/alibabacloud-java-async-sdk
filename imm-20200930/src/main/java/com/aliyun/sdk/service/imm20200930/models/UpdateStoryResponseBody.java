@@ -54,7 +54,7 @@ public class UpdateStoryResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The request ID.</p>
+         * <p>The ID of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>6E93D6C9-5AC0-49F9-914D-E02678D3****</p>

@@ -206,7 +206,7 @@ public class CreateVideoModerationTaskRequest extends Request {
         }
 
         /**
-         * <p>The interval for video snapshots, in seconds. The value can be an integer from 1 to 600. The default value is 1.</p>
+         * <p>The interval at which video frames are captured, in seconds. Valid values: 1 to 600. Default value: 1.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -218,7 +218,7 @@ public class CreateVideoModerationTaskRequest extends Request {
         }
 
         /**
-         * <p>The maximum number of frames that can be captured for this detection task. The value can be an integer from 5 to 3,600. The default value is 200.</p>
+         * <p>The maximum number of frames that the system captures for the video in the current detection task. Valid values: 5 to 3600. Default value: 200.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -230,7 +230,7 @@ public class CreateVideoModerationTaskRequest extends Request {
         }
 
         /**
-         * <p>The notification configuration. For the format of asynchronous notification messages, see the metadata index section in <a href="https://help.aliyun.com/document_detail/2743997.html">Asynchronous notification message format</a>.</p>
+         * <p>The message notification configuration. For more information, see the Notification parameter. For the format of asynchronous notification messages, see the Metadata index section in <a href="https://help.aliyun.com/document_detail/2743997.html">Asynchronous notification message format</a>.</p>
          */
         public Builder notification(Notification notification) {
             String notificationShrink = shrink(notification, "Notification", "json");
@@ -240,7 +240,7 @@ public class CreateVideoModerationTaskRequest extends Request {
         }
 
         /**
-         * <p>The name of the project. For more information about how to get the project name, see <a href="https://help.aliyun.com/document_detail/478153.html">Create a project</a>.</p>
+         * <p>The name of the project. For more information about how to obtain the project name, see <a href="https://help.aliyun.com/document_detail/478153.html">Create a project</a>.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -263,8 +263,8 @@ public class CreateVideoModerationTaskRequest extends Request {
         }
 
         /**
-         * <p>The OSS URI of the video.</p>
-         * <p>The OSS URI must follow the format oss\://${Bucket}/${Object}. <code>${Bucket}</code> is the name of the OSS bucket in the same region as the project. <code>${Object}</code> is the full path of the file, including the file name extension.</p>
+         * <p>The OSS URL of the video.</p>
+         * <p>The OSS URL format is oss://${Bucket}/${Object}. ${Bucket} is the name of the OSS bucket that resides in the same region as the current project. ${Object} is the full path of the file, including the file name extension.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -277,7 +277,7 @@ public class CreateVideoModerationTaskRequest extends Request {
         }
 
         /**
-         * <p>Custom tags used to search for tasks.</p>
+         * <p>The custom tag information, which is used to search for tasks.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;test&quot;: &quot;val1&quot;}</p>
@@ -290,7 +290,7 @@ public class CreateVideoModerationTaskRequest extends Request {
         }
 
         /**
-         * <p>Custom information that is returned in the asynchronous notification message. Use this information to associate the notification message with your internal system. The maximum length is 2,048 bytes.</p>
+         * <p>The custom user information. This information is returned in the asynchronous message notification to help you associate and process the message notification in your system. The maximum length is 2,048 bytes.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;ID&quot;: &quot;user1&quot;,&quot;Name&quot;: &quot;test-user1&quot;,&quot;Avatar&quot;: &quot;<a href="http://example.com?id=user1%22%7D">http://example.com?id=user1&quot;}</a></p>

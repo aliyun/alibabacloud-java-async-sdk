@@ -69,7 +69,6 @@ public class Runtime extends TeaModel {
         } 
 
         /**
-         * <p>The hyperparameter information for the model training runtime.</p>
          * <p>This parameter is required.</p>
          */
         public Builder hyperparameters(Hyperparameters hyperparameters) {
@@ -78,7 +77,6 @@ public class Runtime extends TeaModel {
         }
 
         /**
-         * <p>The execution resource configuration information.</p>
          * <p>This parameter is required.</p>
          */
         public Builder resource(Resource resource) {

@@ -197,10 +197,7 @@ public class Message extends TeaModel {
         } 
 
         /**
-         * <p>Assistant type.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>doc/translate</p>
+         * AssistantType.
          */
         public Builder assistantType(String assistantType) {
             this.assistantType = assistantType;
@@ -208,10 +205,7 @@ public class Message extends TeaModel {
         }
 
         /**
-         * <p>The content of the question.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>你好，哪个公园距离我最近？</p>
+         * Content.
          */
         public Builder content(String content) {
             this.content = content;
@@ -219,10 +213,7 @@ public class Message extends TeaModel {
         }
 
         /**
-         * <p>The time when the message was created.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>2022-01-14T10:10:52.83948013+08:00</p>
+         * CreateTime.
          */
         public Builder createTime(String createTime) {
             this.createTime = createTime;
@@ -230,10 +221,7 @@ public class Message extends TeaModel {
         }
 
         /**
-         * <p>The dataset that the answer references to.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>test-dataset</p>
+         * DatasetName.
          */
         public Builder datasetName(String datasetName) {
             this.datasetName = datasetName;
@@ -241,10 +229,7 @@ public class Message extends TeaModel {
         }
 
         /**
-         * <p>The language of the answer.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>zh-Hans</p>
+         * Language.
          */
         public Builder language(String language) {
             this.language = language;
@@ -252,10 +237,7 @@ public class Message extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the message is a regenerated answer.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>false</p>
+         * Regenerate.
          */
         public Builder regenerate(Boolean regenerate) {
             this.regenerate = regenerate;
@@ -263,10 +245,7 @@ public class Message extends TeaModel {
         }
 
         /**
-         * <p>The answer.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>你好，我是你的助手</p>
+         * Reply.
          */
         public Builder reply(String reply) {
             this.reply = reply;
@@ -274,10 +253,7 @@ public class Message extends TeaModel {
         }
 
         /**
-         * <p>Rate</p>
-         * 
-         * <strong>example:</strong>
-         * <p>0.99</p>
+         * Score.
          */
         public Builder score(Double score) {
             this.score = score;
@@ -285,10 +261,7 @@ public class Message extends TeaModel {
         }
 
         /**
-         * <p>The URI of the source file from which the answer was generated.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>oss://test-bucket/sample.docx</p>
+         * SourceURI.
          */
         public Builder sourceURI(String sourceURI) {
             this.sourceURI = sourceURI;
@@ -296,10 +269,7 @@ public class Message extends TeaModel {
         }
 
         /**
-         * <p>The compliance check results. Valid values: pass block</p>
-         * 
-         * <strong>example:</strong>
-         * <p>pass</p>
+         * Suggestion.
          */
         public Builder suggestion(String suggestion) {
             this.suggestion = suggestion;
@@ -307,10 +277,7 @@ public class Message extends TeaModel {
         }
 
         /**
-         * <p>The tone of the answer.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>professional</p>
+         * Tone.
          */
         public Builder tone(String tone) {
             this.tone = tone;
@@ -318,10 +285,7 @@ public class Message extends TeaModel {
         }
 
         /**
-         * <p>The topic in the question.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>根据 AssistantType 不同具体含义不同。</p>
+         * Topic.
          */
         public Builder topic(String topic) {
             this.topic = topic;

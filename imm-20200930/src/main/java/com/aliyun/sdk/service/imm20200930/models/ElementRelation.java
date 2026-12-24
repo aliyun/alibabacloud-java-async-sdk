@@ -67,7 +67,7 @@ public class ElementRelation extends TeaModel {
         } 
 
         /**
-         * <p>The ID of the element.</p>
+         * <p>The ID of the document snippet.</p>
          * 
          * <strong>example:</strong>
          * <p>id1</p>

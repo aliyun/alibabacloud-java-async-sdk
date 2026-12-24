@@ -112,7 +112,7 @@ public class ContextualAnswerRequest extends Request {
         }
 
         /**
-         * <p>The content of the files involved in the current Q&amp;A. It is recommended to use the return value of the ContextualRetrieval interface as input.</p>
+         * <p>The file content involved in the current Q&amp;A. Use the response of the ContextualRetrieval operation as the input parameter.</p>
          */
         public Builder files(java.util.List<ContextualFile> files) {
             String filesShrink = shrink(files, "Files", "json");
@@ -122,9 +122,7 @@ public class ContextualAnswerRequest extends Request {
         }
 
         /**
-         * <p>Yes, the history of conversations and tool invocations. The latest message is at the end (index n-1), and the oldest message is at the beginning (index 0).
-         * It must be in the form of user-assistant pairs, with a total count of 2*n+1, and the length of the latest question should not exceed 1000 characters.
-         * The length of the historical conversation is limited to 100.</p>
+         * <p>The conversation history and tool calling history. The latest message is at the end (index n-1), and the oldest message is at the beginning (index 0). The messages must be in user-assistant pairs, with a total of 2*n+1 messages, and the length of the latest question cannot exceed 1,000 characters. The conversation history is limited to 100 messages.</p>
          * <p>This parameter is required.</p>
          */
         public Builder messages(java.util.List<ContextualMessage> messages) {
@@ -135,7 +133,7 @@ public class ContextualAnswerRequest extends Request {
         }
 
         /**
-         * <p>Project name. For how to obtain it, see <a href="https://help.aliyun.com/zh/imm/getting-started/create-a-project-1?spm=a2c4g.11186623.help-menu-search-62354.d_0">Creating a Project</a>.</p>
+         * <p>The name of the project. For more information about how to obtain the project name, see <a href="https://www.alibabacloud.com/help/en/imm/getting-started/create-a-project-1">Create a project</a>.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

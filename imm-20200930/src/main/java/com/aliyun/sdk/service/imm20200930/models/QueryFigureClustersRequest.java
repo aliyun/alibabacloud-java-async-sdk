@@ -294,7 +294,7 @@ public class QueryFigureClustersRequest extends Request {
         }
 
         /**
-         * <p>The field used for sorting. By default, this parameter is left empty, which indicates that the results are sorted by cluster ID.</p>
+         * <p>The field by which to sort. By default, this parameter is empty, which indicates that the results are sorted by cluster ID.</p>
          * 
          * <strong>example:</strong>
          * <p>ImageCount</p>

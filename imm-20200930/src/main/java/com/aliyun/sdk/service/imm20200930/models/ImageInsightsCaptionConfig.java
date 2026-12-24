@@ -67,7 +67,7 @@ public class ImageInsightsCaptionConfig extends TeaModel {
         } 
 
         /**
-         * <p>Specifies whether to enable this feature.</p>
+         * Enable.
          */
         public Builder enable(Boolean enable) {
             this.enable = enable;
@@ -75,10 +75,7 @@ public class ImageInsightsCaptionConfig extends TeaModel {
         }
 
         /**
-         * <p>The prompt.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>Provide a concise title for this monitoring section, capturing the core subject and key event. Keep the title within 10 characters.</p>
+         * Prompt.
          */
         public Builder prompt(String prompt) {
             this.prompt = prompt;

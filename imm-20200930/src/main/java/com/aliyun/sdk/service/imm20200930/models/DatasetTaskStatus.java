@@ -80,10 +80,7 @@ public class DatasetTaskStatus extends TeaModel {
         } 
 
         /**
-         * <p>The time of the last completion.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>2024-06-29T14:50:13.011643661+08:00</p>
+         * LastSucceededTime.
          */
         public Builder lastSucceededTime(String lastSucceededTime) {
             this.lastSucceededTime = lastSucceededTime;
@@ -91,10 +88,7 @@ public class DatasetTaskStatus extends TeaModel {
         }
 
         /**
-         * <p>The start time of the task.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>2024-06-29T14:50:13.011643661+08:00</p>
+         * StartTime.
          */
         public Builder startTime(String startTime) {
             this.startTime = startTime;
@@ -102,10 +96,7 @@ public class DatasetTaskStatus extends TeaModel {
         }
 
         /**
-         * <p>The status of the task.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>Succeeded</p>
+         * Status.
          */
         public Builder status(String status) {
             this.status = status;

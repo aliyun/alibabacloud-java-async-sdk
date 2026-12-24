@@ -54,10 +54,7 @@ public class VideoInsightsSystemLabelConfig extends TeaModel {
         } 
 
         /**
-         * <p>Specifies whether system labels are supported.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>false</p>
+         * Enable.
          */
         public Builder enable(Boolean enable) {
             this.enable = enable;

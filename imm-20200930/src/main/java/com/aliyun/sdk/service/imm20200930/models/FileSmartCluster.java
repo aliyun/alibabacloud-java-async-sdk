@@ -67,10 +67,7 @@ public class FileSmartCluster extends TeaModel {
         } 
 
         /**
-         * <p>Similarity</p>
-         * 
-         * <strong>example:</strong>
-         * <p>0.9</p>
+         * Similarity.
          */
         public Builder similarity(Float similarity) {
             this.similarity = similarity;
@@ -78,10 +75,7 @@ public class FileSmartCluster extends TeaModel {
         }
 
         /**
-         * <p>SmartClusterId</p>
-         * 
-         * <strong>example:</strong>
-         * <p>SmartCluster-12cd1645-deae-4b5e-9434-613747b75f6d</p>
+         * SmartClusterId.
          */
         public Builder smartClusterId(String smartClusterId) {
             this.smartClusterId = smartClusterId;

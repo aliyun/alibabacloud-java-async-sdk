@@ -1134,9 +1134,6 @@ public class File extends TeaModel {
 
         /**
          * <p>The allowed origins for cross-origin requests.</p>
-         * 
-         * <strong>example:</strong>
-         * <p><a href="https://aliyundoc.com">https://aliyundoc.com</a></p>
          */
         public Builder accessControlAllowOrigin(String accessControlAllowOrigin) {
             this.accessControlAllowOrigin = accessControlAllowOrigin;
@@ -1145,9 +1142,6 @@ public class File extends TeaModel {
 
         /**
          * <p>The allowed methods for the cross-origin request.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>PUT</p>
          */
         public Builder accessControlRequestMethod(String accessControlRequestMethod) {
             this.accessControlRequestMethod = accessControlRequestMethod;
@@ -1164,9 +1158,6 @@ public class File extends TeaModel {
 
         /**
          * <p>The album.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>FirstAlbum</p>
          */
         public Builder album(String album) {
             this.album = album;
@@ -1175,9 +1166,6 @@ public class File extends TeaModel {
 
         /**
          * <p>The album artist.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>Jane</p>
          */
         public Builder albumArtist(String albumArtist) {
             this.albumArtist = albumArtist;
@@ -1186,9 +1174,6 @@ public class File extends TeaModel {
 
         /**
          * <p>The artist.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>Jane</p>
          */
         public Builder artist(String artist) {
             this.artist = artist;
@@ -1213,9 +1198,6 @@ public class File extends TeaModel {
 
         /**
          * <p>The bitrate, in bit/s.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>13091201</p>
          */
         public Builder bitrate(Long bitrate) {
             this.bitrate = bitrate;
@@ -1225,9 +1207,6 @@ public class File extends TeaModel {
         /**
          * <p>The web cache behavior that the browser should use when the object is downloaded.</p>
          * <p>This parameter is returned only if the Cache-Control HTTP header is set for the OSS object. For more information, see <a href="https://help.aliyun.com/document_detail/31859.html">Manage object metadata</a>.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>no-cache</p>
          */
         public Builder cacheControl(String cacheControl) {
             this.cacheControl = cacheControl;
@@ -1236,9 +1215,6 @@ public class File extends TeaModel {
 
         /**
          * <p>The composer.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>Jane</p>
          */
         public Builder composer(String composer) {
             this.composer = composer;
@@ -1248,9 +1224,6 @@ public class File extends TeaModel {
         /**
          * <p>The name of the object when it is downloaded.</p>
          * <p>This parameter is returned only if the Content-Disposition HTTP header is set for the OSS object. For more information, see <a href="https://help.aliyun.com/document_detail/31859.html">Manage object metadata</a>.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>attachment; filename =test.jpg</p>
          */
         public Builder contentDisposition(String contentDisposition) {
             this.contentDisposition = contentDisposition;
@@ -1260,9 +1233,6 @@ public class File extends TeaModel {
         /**
          * <p>The content encoding format of the object when it is downloaded.</p>
          * <p>This parameter is returned only if the Content-Encoding HTTP header is set for the OSS object. For more information, see <a href="https://help.aliyun.com/document_detail/31859.html">Manage object metadata</a>.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>UTF-8</p>
          */
         public Builder contentEncoding(String contentEncoding) {
             this.contentEncoding = contentEncoding;
@@ -1272,9 +1242,6 @@ public class File extends TeaModel {
         /**
          * <p>The language of the object content.</p>
          * <p>This parameter is returned only if the Content-Language HTTP header is set for the OSS object. For more information, see <a href="https://help.aliyun.com/document_detail/31859.html">Manage object metadata</a>.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>zh-CN</p>
          */
         public Builder contentLanguage(String contentLanguage) {
             this.contentLanguage = contentLanguage;
@@ -1283,9 +1250,6 @@ public class File extends TeaModel {
 
         /**
          * <p>The MD5 hash of the object content.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>HZwoCnxPZ/fvhz4oRJ2+Fw==</p>
          */
         public Builder contentMd5(String contentMd5) {
             this.contentMd5 = contentMd5;
@@ -1294,9 +1258,6 @@ public class File extends TeaModel {
 
         /**
          * <p>The content type of the file (MIME type).</p>
-         * 
-         * <strong>example:</strong>
-         * <p>image/jpeg</p>
          */
         public Builder contentType(String contentType) {
             this.contentType = contentType;
@@ -1305,9 +1266,6 @@ public class File extends TeaModel {
 
         /**
          * <p>The time when the metadata was created. The time is in the RFC3339Nano format.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>2021-06-29T14:50:13.011643661+08:00</p>
          */
         public Builder createTime(String createTime) {
             this.createTime = createTime;
@@ -1327,9 +1285,6 @@ public class File extends TeaModel {
 
         /**
          * <p>The custom ID of the file, which you can use to associate the file with an ID in your business system. When the file is indexed into a dataset, this ID is stored as a metadata attribute. We recommend using a globally unique value.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>member-image-id-0001</p>
          */
         public Builder customId(String customId) {
             this.customId = customId;
@@ -1338,13 +1293,6 @@ public class File extends TeaModel {
 
         /**
          * <p>Custom key-value labels for the file. This parameter is optional and can be used to store business-specific data and to filter queries.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>{
-         *       &quot;MemberName&quot;: &quot;Tim&quot;,
-         *       &quot;Enabled&quot;: &quot;True&quot;,
-         *       &quot;ItemCount&quot;: &quot;10&quot;
-         * }</p>
          */
         public Builder customLabels(java.util.Map<String, ?> customLabels) {
             this.customLabels = customLabels;
@@ -1353,9 +1301,6 @@ public class File extends TeaModel {
 
         /**
          * <p>The dataset name. For more information, see <a href="https://help.aliyun.com/document_detail/478160.html">Create a dataset</a>.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>test-dataset</p>
          */
         public Builder datasetName(String datasetName) {
             this.datasetName = datasetName;
@@ -1364,9 +1309,6 @@ public class File extends TeaModel {
 
         /**
          * <p>The total duration of the video, in seconds.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>15.263000</p>
          */
         public Builder duration(Double duration) {
             this.duration = duration;
@@ -1375,9 +1317,6 @@ public class File extends TeaModel {
 
         /**
          * <p>An ETag is generated when an object is created. The ETag identifies the content of an object.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>&quot;1D9C280A7C4F67F7EF873E28449****&quot;</p>
          */
         public Builder eTag(String eTag) {
             this.eTag = eTag;
@@ -1386,9 +1325,6 @@ public class File extends TeaModel {
 
         /**
          * <p>The original EXIF information of the image, stored as a serialized JSON object. For more information, see <a href="https://help.aliyun.com/document_detail/44975.html">Obtain image information</a>.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>{&quot;Compression&quot;:{&quot;value&quot;:&quot;6&quot;},&quot;DateTime&quot;:{&quot;value&quot;:&quot;2020:08:19 17:11:11&quot;}}</p>
          */
         public Builder EXIF(String EXIF) {
             this.EXIF = EXIF;
@@ -1405,9 +1341,6 @@ public class File extends TeaModel {
 
         /**
          * <p>The number of figures.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>10</p>
          */
         public Builder figureCount(Long figureCount) {
             this.figureCount = figureCount;
@@ -1424,9 +1357,6 @@ public class File extends TeaModel {
 
         /**
          * <p>The time when the file was last accessed. The time is in the RFC3339Nano format.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>2021-06-29T14:50:13.011643661+08:00</p>
          */
         public Builder fileAccessTime(String fileAccessTime) {
             this.fileAccessTime = fileAccessTime;
@@ -1435,9 +1365,6 @@ public class File extends TeaModel {
 
         /**
          * <p>The time when the file was created. The time is in the RFC3339Nano format.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>2021-06-29T14:50:13.011643661+08:00</p>
          */
         public Builder fileCreateTime(String fileCreateTime) {
             this.fileCreateTime = fileCreateTime;
@@ -1446,9 +1373,6 @@ public class File extends TeaModel {
 
         /**
          * <p>The hash of the file.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>1d9c280a7c4f67f7ef873e28449dbe17</p>
          */
         public Builder fileHash(String fileHash) {
             this.fileHash = fileHash;
@@ -1457,9 +1381,6 @@ public class File extends TeaModel {
 
         /**
          * <p>The time when the file was last modified. The time is in the RFC3339Nano format.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>2021-06-29T14:50:13.011643661+08:00</p>
          */
         public Builder fileModifiedTime(String fileModifiedTime) {
             this.fileModifiedTime = fileModifiedTime;
@@ -1468,9 +1389,6 @@ public class File extends TeaModel {
 
         /**
          * <p>The name of the file. For an OSS object, this parameter is the ObjectKey.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>sampleobject.jpg</p>
          */
         public Builder filename(String filename) {
             this.filename = filename;
@@ -1479,9 +1397,6 @@ public class File extends TeaModel {
 
         /**
          * <p>The full name of the media format.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>QuickTime / MOV</p>
          */
         public Builder formatLongName(String formatLongName) {
             this.formatLongName = formatLongName;
@@ -1490,9 +1405,6 @@ public class File extends TeaModel {
 
         /**
          * <p>The name of the media format.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>mov</p>
          */
         public Builder formatName(String formatName) {
             this.formatName = formatName;
@@ -1501,9 +1413,6 @@ public class File extends TeaModel {
 
         /**
          * <p>The height of the image, in pixels (px).</p>
-         * 
-         * <strong>example:</strong>
-         * <p>500</p>
          */
         public Builder imageHeight(Long imageHeight) {
             this.imageHeight = imageHeight;
@@ -1520,9 +1429,6 @@ public class File extends TeaModel {
 
         /**
          * <p>The width of the image, in pixels (px).</p>
-         * 
-         * <strong>example:</strong>
-         * <p>270</p>
          */
         public Builder imageWidth(Long imageWidth) {
             this.imageWidth = imageWidth;
@@ -1550,9 +1456,6 @@ public class File extends TeaModel {
 
         /**
          * <p>The language in BCP 47 format.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>eng</p>
          */
         public Builder language(String language) {
             this.language = language;
@@ -1561,9 +1464,6 @@ public class File extends TeaModel {
 
         /**
          * <p>The GPS latitude and longitude.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>30.134390,120.074997</p>
          */
         public Builder latLong(String latLong) {
             this.latLong = latLong;
@@ -1572,9 +1472,6 @@ public class File extends TeaModel {
 
         /**
          * <p>The media type of the file.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>image</p>
          */
         public Builder mediaType(String mediaType) {
             this.mediaType = mediaType;
@@ -1594,9 +1491,6 @@ public class File extends TeaModel {
 
         /**
          * <p>The text detected in the image.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>阿里云IMM</p>
          */
         public Builder OCRTexts(String OCRTexts) {
             this.OCRTexts = OCRTexts;
@@ -1605,9 +1499,6 @@ public class File extends TeaModel {
 
         /**
          * <p>The CRC-64 value of the object.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>559890638950338001</p>
          */
         public Builder OSSCRC64(String OSSCRC64) {
             this.OSSCRC64 = OSSCRC64;
@@ -1616,9 +1507,6 @@ public class File extends TeaModel {
 
         /**
          * <p>The OSS delete marker.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>CAEQMhiBgIDXiaaB0BYiIGQzYmRkZGUxMTM1ZDRjOTZhNjk4YjRjMTAyZjhl****</p>
          */
         public Builder OSSDeleteMarker(String OSSDeleteMarker) {
             this.OSSDeleteMarker = OSSDeleteMarker;
@@ -1628,9 +1516,6 @@ public class File extends TeaModel {
         /**
          * <p>The expiration time of the OSS object.</p>
          * <p>This parameter is returned only if the Expires HTTP header is set for the OSS object. For more information, see <a href="https://help.aliyun.com/document_detail/31859.html">Manage object metadata</a>.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>2120-01-01T12:00:00.000Z</p>
          */
         public Builder OSSExpiration(String OSSExpiration) {
             this.OSSExpiration = OSSExpiration;
@@ -1639,9 +1524,6 @@ public class File extends TeaModel {
 
         /**
          * <p>The type of the OSS object. A common value is <code>Normal</code>.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>Normal</p>
          */
         public Builder OSSObjectType(String OSSObjectType) {
             this.OSSObjectType = OSSObjectType;
@@ -1650,9 +1532,6 @@ public class File extends TeaModel {
 
         /**
          * <p>The storage class of the OSS object.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>Standard</p>
          */
         public Builder OSSStorageClass(String OSSStorageClass) {
             this.OSSStorageClass = OSSStorageClass;
@@ -1662,9 +1541,6 @@ public class File extends TeaModel {
         /**
          * <p>The tags of the OSS object.</p>
          * <p>For more information, see <a href="https://help.aliyun.com/document_detail/106678.html">Object tagging</a>.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>{&quot;key&quot;: &quot;val&quot;}</p>
          */
         public Builder OSSTagging(java.util.Map<String, ?> OSSTagging) {
             this.OSSTagging = OSSTagging;
@@ -1674,9 +1550,6 @@ public class File extends TeaModel {
         /**
          * <p>The number of tags on the OSS object.</p>
          * <p>This parameter is returned only if tags are set for the OSS object. For more information, see <a href="https://help.aliyun.com/document_detail/106678.html">Object tagging</a>.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>2</p>
          */
         public Builder OSSTaggingCount(Long OSSTaggingCount) {
             this.OSSTaggingCount = OSSTaggingCount;
@@ -1685,9 +1558,6 @@ public class File extends TeaModel {
 
         /**
          * <p>The URI of the OSS file. This parameter is returned only if the URI is a PDS address.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>oss://examplebucket/sampleobject.jpg</p>
          */
         public Builder OSSURI(String OSSURI) {
             this.OSSURI = OSSURI;
@@ -1697,9 +1567,6 @@ public class File extends TeaModel {
         /**
          * <p>The user-defined metadata of the OSS object.</p>
          * <p>This parameter is returned only if user-defined metadata is set for the OSS object. For more information, see <a href="https://help.aliyun.com/document_detail/31859.html">Manage object metadata</a>.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>{&quot;key&quot;: &quot;val&quot;}</p>
          */
         public Builder OSSUserMeta(java.util.Map<String, ?> OSSUserMeta) {
             this.OSSUserMeta = OSSUserMeta;
@@ -1709,9 +1576,6 @@ public class File extends TeaModel {
         /**
          * <p>The version ID of the OSS object.</p>
          * <p>This parameter is returned only if versioning is enabled for the bucket. For more information, see <a href="https://help.aliyun.com/document_detail/109695.html">Overview of versioning</a>.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>CAEQNhiBgMDJgZCA0BYiIDc4MGZjZGI2OTBjOTRmNTE5NmU5NmFhZjhjYmY0****</p>
          */
         public Builder OSSVersionId(String OSSVersionId) {
             this.OSSVersionId = OSSVersionId;
@@ -1720,9 +1584,6 @@ public class File extends TeaModel {
 
         /**
          * <p>The access control list (ACL) of the OSS object.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>default</p>
          */
         public Builder objectACL(String objectACL) {
             this.objectACL = objectACL;
@@ -1731,9 +1592,6 @@ public class File extends TeaModel {
 
         /**
          * <p>The unique ID of the object.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>75d5de2c50754e3dadd5c35dbca5f9949369e37eb342a73821f690c94c36c7f7</p>
          */
         public Builder objectId(String objectId) {
             this.objectId = objectId;
@@ -1742,9 +1600,6 @@ public class File extends TeaModel {
 
         /**
          * <p>File index status.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>Indexed</p>
          */
         public Builder objectStatus(String objectStatus) {
             this.objectStatus = objectStatus;
@@ -1753,9 +1608,6 @@ public class File extends TeaModel {
 
         /**
          * <p>The type of the object. The value is always <strong>file</strong>.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>file</p>
          */
         public Builder objectType(String objectType) {
             this.objectType = objectType;
@@ -1765,9 +1617,6 @@ public class File extends TeaModel {
         /**
          * <p>The rotation value of the image, read from its EXIF data.</p>
          * <p>This parameter is returned only if this value is available in the EXIF data.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>0</p>
          */
         public Builder orientation(Long orientation) {
             this.orientation = orientation;
@@ -1776,9 +1625,6 @@ public class File extends TeaModel {
 
         /**
          * <p>The ID of the Alibaba Cloud account.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>102321002467****</p>
          */
         public Builder ownerId(String ownerId) {
             this.ownerId = ownerId;
@@ -1790,9 +1636,6 @@ public class File extends TeaModel {
          * <blockquote>
          * <p>This feature is not supported.</p>
          * </blockquote>
-         * 
-         * <strong>example:</strong>
-         * <p>5</p>
          */
         public Builder pageCount(Long pageCount) {
             this.pageCount = pageCount;
@@ -1801,9 +1644,6 @@ public class File extends TeaModel {
 
         /**
          * <p>The performer.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>Jane</p>
          */
         public Builder performer(String performer) {
             this.performer = performer;
@@ -1812,9 +1652,6 @@ public class File extends TeaModel {
 
         /**
          * <p>The time when the photo was taken.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>2021-06-29T14:50:13.011643661+08:00</p>
          */
         public Builder produceTime(String produceTime) {
             this.produceTime = produceTime;
@@ -1823,9 +1660,6 @@ public class File extends TeaModel {
 
         /**
          * <p>The number of programs in the media container.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>1</p>
          */
         public Builder programCount(Long programCount) {
             this.programCount = programCount;
@@ -1834,9 +1668,6 @@ public class File extends TeaModel {
 
         /**
          * <p>The project name. For more information, see <a href="https://help.aliyun.com/document_detail/478153.html">Create a project</a>.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>test-project</p>
          */
         public Builder projectName(String projectName) {
             this.projectName = projectName;
@@ -1845,9 +1676,6 @@ public class File extends TeaModel {
 
         /**
          * <p>The reason the file failed to be indexed.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>[InternalError] The request has been failed due to some unknown error. status: 500, requestId: CC5ACFBD-BB7A-496D-A9D6-****</p>
          */
         public Builder reason(String reason) {
             this.reason = reason;
@@ -1873,9 +1701,6 @@ public class File extends TeaModel {
         /**
          * <p>The encryption algorithm of the object.</p>
          * <p>This parameter is returned only if server-side encryption is enabled for the bucket. For more information, see <a href="https://help.aliyun.com/document_detail/31871.html">Server-side encryption</a>.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>SM4</p>
          */
         public Builder serverSideDataEncryption(String serverSideDataEncryption) {
             this.serverSideDataEncryption = serverSideDataEncryption;
@@ -1885,9 +1710,6 @@ public class File extends TeaModel {
         /**
          * <p>The server-side encryption method.</p>
          * <p>This parameter is returned only if server-side encryption is enabled for the bucket. For more information, see <a href="https://help.aliyun.com/document_detail/31871.html">Server-side encryption</a>.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>AES256</p>
          */
         public Builder serverSideEncryption(String serverSideEncryption) {
             this.serverSideEncryption = serverSideEncryption;
@@ -1896,9 +1718,6 @@ public class File extends TeaModel {
 
         /**
          * <p>The encryption algorithm used for server-side encryption with customer-provided keys.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>SM4</p>
          */
         public Builder serverSideEncryptionCustomerAlgorithm(String serverSideEncryptionCustomerAlgorithm) {
             this.serverSideEncryptionCustomerAlgorithm = serverSideEncryptionCustomerAlgorithm;
@@ -1908,9 +1727,6 @@ public class File extends TeaModel {
         /**
          * <p>The ID of the customer master key (CMK) that is managed by KMS.</p>
          * <p>This parameter is returned only if server-side encryption is enabled for the bucket. For more information, see <a href="https://help.aliyun.com/document_detail/31871.html">Server-side encryption</a>.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>9468da86-3509-4f8d-a61e-6eab1eac****</p>
          */
         public Builder serverSideEncryptionKeyId(String serverSideEncryptionKeyId) {
             this.serverSideEncryptionKeyId = serverSideEncryptionKeyId;
@@ -1919,9 +1735,6 @@ public class File extends TeaModel {
 
         /**
          * <p>The size of the file, in bytes.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>1000</p>
          */
         public Builder size(Long size) {
             this.size = size;
@@ -1930,9 +1743,6 @@ public class File extends TeaModel {
 
         /**
          * <p>The start time of the first frame, in seconds.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>0.000000</p>
          */
         public Builder startTime(Double startTime) {
             this.startTime = startTime;
@@ -1941,9 +1751,6 @@ public class File extends TeaModel {
 
         /**
          * <p>The number of media streams in the media container.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>1</p>
          */
         public Builder streamCount(Long streamCount) {
             this.streamCount = streamCount;
@@ -1963,9 +1770,6 @@ public class File extends TeaModel {
          * <blockquote>
          * <p>This feature is not supported.</p>
          * </blockquote>
-         * 
-         * <strong>example:</strong>
-         * <p>&quot;&quot;</p>
          */
         public Builder timezone(String timezone) {
             this.timezone = timezone;
@@ -1974,9 +1778,6 @@ public class File extends TeaModel {
 
         /**
          * <p>The title of the file.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>test</p>
          */
         public Builder title(String title) {
             this.title = title;
@@ -1988,11 +1789,6 @@ public class File extends TeaModel {
          * <blockquote>
          * <p>This feature is not supported.</p>
          * </blockquote>
-         * 
-         * <strong>example:</strong>
-         * <ul>
-         * <li></li>
-         * </ul>
          */
         public Builder travelClusterId(String travelClusterId) {
             this.travelClusterId = travelClusterId;
@@ -2003,9 +1799,6 @@ public class File extends TeaModel {
          * <p>The address of the file.</p>
          * <p>An OSS URI must be in the <code>oss://${Bucket}/${Object}</code> format, where <code>${Bucket}</code> is the name of the bucket in the same region as the current project and <code>${Object}</code> is the full path to the object, including the file extension.</p>
          * <p>A PDS URI must be in the <code>pds://domains/${domain}/drives/${drive}/files/${file}/revisions/${revision}</code> format.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>oss://test-bucket/test-object.jpg</p>
          */
         public Builder URI(String URI) {
             this.URI = URI;
@@ -2014,9 +1807,6 @@ public class File extends TeaModel {
 
         /**
          * <p>The time when the metadata was last updated. The time is in the RFC3339Nano format.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>2021-06-29T14:50:13.011643661+08:00</p>
          */
         public Builder updateTime(String updateTime) {
             this.updateTime = updateTime;
@@ -2025,9 +1815,6 @@ public class File extends TeaModel {
 
         /**
          * <p>The height of the video, in pixels (px).</p>
-         * 
-         * <strong>example:</strong>
-         * <p>1920</p>
          */
         public Builder videoHeight(Long videoHeight) {
             this.videoHeight = videoHeight;
@@ -2044,9 +1831,6 @@ public class File extends TeaModel {
 
         /**
          * <p>The width of the video, in pixels (px).</p>
-         * 
-         * <strong>example:</strong>
-         * <p>1080</p>
          */
         public Builder videoWidth(Long videoWidth) {
             this.videoWidth = videoWidth;

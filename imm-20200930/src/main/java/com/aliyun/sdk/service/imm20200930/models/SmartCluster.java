@@ -29,6 +29,9 @@ public class SmartCluster extends TeaModel {
     @com.aliyun.core.annotation.NameInMap("Description")
     private String description;
 
+    @com.aliyun.core.annotation.NameInMap("MetaLockVersion")
+    private Long metaLockVersion;
+
     @com.aliyun.core.annotation.NameInMap("Name")
     private String name;
 
@@ -64,6 +67,7 @@ public class SmartCluster extends TeaModel {
         this.createTime = builder.createTime;
         this.datasetName = builder.datasetName;
         this.description = builder.description;
+        this.metaLockVersion = builder.metaLockVersion;
         this.name = builder.name;
         this.objectId = builder.objectId;
         this.objectStatus = builder.objectStatus;
@@ -114,6 +118,13 @@ public class SmartCluster extends TeaModel {
      */
     public String getDescription() {
         return this.description;
+    }
+
+    /**
+     * @return metaLockVersion
+     */
+    public Long getMetaLockVersion() {
+        return this.metaLockVersion;
     }
 
     /**
@@ -191,6 +202,7 @@ public class SmartCluster extends TeaModel {
         private String createTime; 
         private String datasetName; 
         private String description; 
+        private Long metaLockVersion; 
         private String name; 
         private String objectId; 
         private String objectStatus; 
@@ -210,6 +222,7 @@ public class SmartCluster extends TeaModel {
             this.createTime = model.createTime;
             this.datasetName = model.datasetName;
             this.description = model.description;
+            this.metaLockVersion = model.metaLockVersion;
             this.name = model.name;
             this.objectId = model.objectId;
             this.objectStatus = model.objectStatus;
@@ -223,10 +236,7 @@ public class SmartCluster extends TeaModel {
         } 
 
         /**
-         * <p>The category of the grouping.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>figure</p>
+         * ClusterType.
          */
         public Builder clusterType(String clusterType) {
             this.clusterType = clusterType;
@@ -234,10 +244,7 @@ public class SmartCluster extends TeaModel {
         }
 
         /**
-         * <p>The time when the grouping was created.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>2022-01-14T10:17:18.102700407+08:00</p>
+         * CreateTime.
          */
         public Builder createTime(String createTime) {
             this.createTime = createTime;
@@ -245,10 +252,7 @@ public class SmartCluster extends TeaModel {
         }
 
         /**
-         * <p>The dataset name.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>MyDataset</p>
+         * DatasetName.
          */
         public Builder datasetName(String datasetName) {
             this.datasetName = datasetName;
@@ -256,10 +260,7 @@ public class SmartCluster extends TeaModel {
         }
 
         /**
-         * <p>The description of the grouping.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>这是一个智能分组的描述示例，它用于展示记录的格式。</p>
+         * Description.
          */
         public Builder description(String description) {
             this.description = description;
@@ -267,10 +268,15 @@ public class SmartCluster extends TeaModel {
         }
 
         /**
-         * <p>The grouping name.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>MySmartCluster1</p>
+         * MetaLockVersion.
+         */
+        public Builder metaLockVersion(Long metaLockVersion) {
+            this.metaLockVersion = metaLockVersion;
+            return this;
+        }
+
+        /**
+         * Name.
          */
         public Builder name(String name) {
             this.name = name;
@@ -278,10 +284,7 @@ public class SmartCluster extends TeaModel {
         }
 
         /**
-         * <p>The intelligent grouping ID.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>SmartCluster-12cd1645-deae-4b5e-9434-613747b75f6d</p>
+         * ObjectId.
          */
         public Builder objectId(String objectId) {
             this.objectId = objectId;
@@ -289,10 +292,7 @@ public class SmartCluster extends TeaModel {
         }
 
         /**
-         * <p>The status of the grouping.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>Succeeded</p>
+         * ObjectStatus.
          */
         public Builder objectStatus(String objectStatus) {
             this.objectStatus = objectStatus;
@@ -300,10 +300,7 @@ public class SmartCluster extends TeaModel {
         }
 
         /**
-         * <p>The grouping type.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>smart-cluster</p>
+         * ObjectType.
          */
         public Builder objectType(String objectType) {
             this.objectType = objectType;
@@ -311,10 +308,7 @@ public class SmartCluster extends TeaModel {
         }
 
         /**
-         * <p>The user ID.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>1023210024677934</p>
+         * OwnerId.
          */
         public Builder ownerId(String ownerId) {
             this.ownerId = ownerId;
@@ -322,10 +316,7 @@ public class SmartCluster extends TeaModel {
         }
 
         /**
-         * <p>The project name.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>MyProject</p>
+         * ProjectName.
          */
         public Builder projectName(String projectName) {
             this.projectName = projectName;
@@ -333,10 +324,7 @@ public class SmartCluster extends TeaModel {
         }
 
         /**
-         * <p>The reason why the grouping failed.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>[InvalidArgument.BaseURIs] Each BaseURI must contain exactly one figure</p>
+         * Reason.
          */
         public Builder reason(String reason) {
             this.reason = reason;
@@ -344,7 +332,7 @@ public class SmartCluster extends TeaModel {
         }
 
         /**
-         * <p>The grouping rule. This parameter is deprecated. Use the Rules parameter instead.</p>
+         * Rule.
          */
         public Builder rule(SmartClusterRule rule) {
             this.rule = rule;
@@ -352,7 +340,7 @@ public class SmartCluster extends TeaModel {
         }
 
         /**
-         * <p>The list of grouping rules.</p>
+         * Rules.
          */
         public Builder rules(java.util.List<SmartClusterRule> rules) {
             this.rules = rules;
@@ -360,10 +348,7 @@ public class SmartCluster extends TeaModel {
         }
 
         /**
-         * <p>The time when the grouping was last updated.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>2022-01-14T10:17:18.102700407+08:00</p>
+         * UpdateTime.
          */
         public Builder updateTime(String updateTime) {
             this.updateTime = updateTime;

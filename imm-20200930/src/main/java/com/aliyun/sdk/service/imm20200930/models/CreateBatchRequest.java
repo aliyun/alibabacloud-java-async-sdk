@@ -156,7 +156,7 @@ public class CreateBatchRequest extends Request {
         }
 
         /**
-         * <p>A list of processing templates.</p>
+         * <p>The list of processing templates.</p>
          * <p>This parameter is required.</p>
          */
         public Builder actions(java.util.List<Actions> actions) {
@@ -167,7 +167,7 @@ public class CreateBatchRequest extends Request {
         }
 
         /**
-         * <p>The input data source configuration.</p>
+         * <p>The input datasource config.</p>
          * <p>This parameter is required.</p>
          */
         public Builder input(Input input) {
@@ -178,9 +178,9 @@ public class CreateBatchRequest extends Request {
         }
 
         /**
-         * <p>The notification recipient. Multiple middleware services are supported. For details about the message format, see Asynchronous notification message. Select one of the following methods to receive messages:</p>
-         * <p>Activate and access EventBridge in the same region as Intelligent Media Management (IMM) to promptly receive task notifications. For more information, see IMM events.
-         * Activate MNS in the same region as IMM and configure a subscription.</p>
+         * <p>The notification recipient. Multiple message middleware services are supported. For details about the asynchronous notification message format, select one of the following methods to accept messages. The usage methods are as follows:</p>
+         * <p>Activate and integrate the EventBridge event bus service in the same region as Intelligent Media Management (IMM) to obtain node information notifications promptly. For more information, see IMM events.
+         * Activate Message Service (MNS) in the same region as IMM and configure a subscribe relationship.</p>
          */
         public Builder notification(Notification notification) {
             String notificationShrink = shrink(notification, "Notification", "json");
@@ -190,7 +190,7 @@ public class CreateBatchRequest extends Request {
         }
 
         /**
-         * <p>The project name. For more information, see <a href="https://help.aliyun.com/document_detail/478153.html">Create a project</a>.</p>
+         * <p>The name of the project. For information about how to obtain the project name, see <a href="https://help.aliyun.com/document_detail/478153.html">Create a project</a>.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -203,8 +203,8 @@ public class CreateBatchRequest extends Request {
         }
 
         /**
-         * <p>The service role that grants IMM the permissions to access other cloud resources, such as OSS. The default value is AliyunIMMBatchTriggerRole.</p>
-         * <p>To use a custom service role, create a service role and grant permissions to the role in the RAM console. For more information, see <a href="https://help.aliyun.com/document_detail/116800.html">Create a service role</a> and <a href="https://help.aliyun.com/document_detail/116147.html">Grant permissions to a RAM role</a>.</p>
+         * <p>The service role that grants IMM the permissions to access other cloud resources, such as OSS. Default value: AliyunIMMBatchTriggerRole.</p>
+         * <p>To use a custom service role, you can create a standard service role in the Resource Access Management (RAM) console and grant permissions to the role. For more information, see <a href="https://help.aliyun.com/document_detail/116800.html">Create a standard service role</a> and <a href="https://help.aliyun.com/document_detail/116147.html">Grant permissions to the role</a>.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -217,7 +217,7 @@ public class CreateBatchRequest extends Request {
         }
 
         /**
-         * <p>Custom tags used to search and filter asynchronous tasks.</p>
+         * <p>The custom tags used to search and filter asynchronous tasks.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;key&quot;: &quot;val&quot;}</p>
@@ -303,7 +303,7 @@ public class CreateBatchRequest extends Request {
             } 
 
             /**
-             * <p>The fast-fail policy configuration.</p>
+             * <p>The configuration of the fast-fail execution policy.</p>
              */
             public Builder fastFailPolicy(FastFailPolicy fastFailPolicy) {
                 this.fastFailPolicy = fastFailPolicy;
@@ -311,7 +311,7 @@ public class CreateBatchRequest extends Request {
             }
 
             /**
-             * <p>The template name.</p>
+             * <p>The name of the template.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -323,7 +323,7 @@ public class CreateBatchRequest extends Request {
             }
 
             /**
-             * <p>A list of template parameters.</p>
+             * <p>The list of template parameters.</p>
              */
             public Builder parameters(java.util.List<String> parameters) {
                 this.parameters = parameters;
@@ -377,7 +377,7 @@ public class CreateBatchRequest extends Request {
             } 
 
             /**
-             * <p>The parameters for MNS notifications.</p>
+             * <p>The MNS notification parameter object.</p>
              */
             public Builder MNS(MNS MNS) {
                 this.MNS = MNS;

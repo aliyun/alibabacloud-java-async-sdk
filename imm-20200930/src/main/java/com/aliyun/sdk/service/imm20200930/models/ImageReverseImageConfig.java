@@ -54,7 +54,7 @@ public class ImageReverseImageConfig extends TeaModel {
         } 
 
         /**
-         * <p>Specifies whether to enable the feature.</p>
+         * Enable.
          */
         public Builder enable(Boolean enable) {
             this.enable = enable;

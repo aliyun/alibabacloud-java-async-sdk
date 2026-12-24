@@ -93,7 +93,7 @@ public class SmartClusterRule extends TeaModel {
         } 
 
         /**
-         * <p>The array of URIs for the reference files.</p>
+         * BaseURIs.
          */
         public Builder baseURIs(java.util.List<String> baseURIs) {
             this.baseURIs = baseURIs;
@@ -101,7 +101,7 @@ public class SmartClusterRule extends TeaModel {
         }
 
         /**
-         * <p>The keywords.</p>
+         * Keywords.
          */
         public Builder keywords(java.util.List<String> keywords) {
             this.keywords = keywords;
@@ -109,10 +109,7 @@ public class SmartClusterRule extends TeaModel {
         }
 
         /**
-         * <p>The rule type.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>figure</p>
+         * RuleType.
          */
         public Builder ruleType(String ruleType) {
             this.ruleType = ruleType;
@@ -120,10 +117,7 @@ public class SmartClusterRule extends TeaModel {
         }
 
         /**
-         * <p>The sensitivity.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>0.5</p>
+         * Sensitivity.
          */
         public Builder sensitivity(Float sensitivity) {
             this.sensitivity = sensitivity;

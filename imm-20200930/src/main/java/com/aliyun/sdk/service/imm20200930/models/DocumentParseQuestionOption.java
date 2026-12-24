@@ -67,10 +67,7 @@ public class DocumentParseQuestionOption extends TeaModel {
         } 
 
         /**
-         * <p>Number of questions (range: 0 to 10)</p>
-         * 
-         * <strong>example:</strong>
-         * <p>1</p>
+         * Count.
          */
         public Builder count(Integer count) {
             this.count = count;
@@ -78,7 +75,7 @@ public class DocumentParseQuestionOption extends TeaModel {
         }
 
         /**
-         * <p>Whether to extract</p>
+         * Extract.
          */
         public Builder extract(Boolean extract) {
             this.extract = extract;

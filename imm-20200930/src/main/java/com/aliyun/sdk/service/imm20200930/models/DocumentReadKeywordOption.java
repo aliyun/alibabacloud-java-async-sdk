@@ -67,10 +67,7 @@ public class DocumentReadKeywordOption extends TeaModel {
         } 
 
         /**
-         * <p>The number of keywords. Valid values: 0 to 10.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>1</p>
+         * Count.
          */
         public Builder count(Integer count) {
             this.count = count;
@@ -78,10 +75,7 @@ public class DocumentReadKeywordOption extends TeaModel {
         }
 
         /**
-         * <p>Specifies whether to extract keywords.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>true</p>
+         * Extract.
          */
         public Builder extract(Boolean extract) {
             this.extract = extract;

@@ -158,10 +158,7 @@ public class App extends TeaModel {
         } 
 
         /**
-         * <p>The application description.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>The largest e-commerce shopping mall in China</p>
+         * AppDescription.
          */
         public Builder appDescription(String appDescription) {
             this.appDescription = appDescription;
@@ -169,10 +166,7 @@ public class App extends TeaModel {
         }
 
         /**
-         * <p>The application ID.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>1234567890</p>
+         * AppId.
          */
         public Builder appId(String appId) {
             this.appId = appId;
@@ -180,10 +174,7 @@ public class App extends TeaModel {
         }
 
         /**
-         * <p>The key returned when the application is created.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>ryBOBW0Z6NnQ3fV9</p>
+         * AppKey.
          */
         public Builder appKey(String appKey) {
             this.appKey = appKey;
@@ -191,10 +182,7 @@ public class App extends TeaModel {
         }
 
         /**
-         * <p>The application name.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>Taobao</p>
+         * AppName.
          */
         public Builder appName(String appName) {
             this.appName = appName;
@@ -202,10 +190,7 @@ public class App extends TeaModel {
         }
 
         /**
-         * <p>The region where the application is used. Valid values: 0: Chinese mainland. 1: Outside the Chinese mainland.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>0</p>
+         * AppRegion.
          */
         public Builder appRegion(Long appRegion) {
             this.appRegion = appRegion;
@@ -213,10 +198,7 @@ public class App extends TeaModel {
         }
 
         /**
-         * <p>The application type. Valid values: 0: Android. 1: iOS.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>0</p>
+         * AppType.
          */
         public Builder appType(Long appType) {
             this.appType = appType;
@@ -224,10 +206,7 @@ public class App extends TeaModel {
         }
 
         /**
-         * <p>The English name of the application.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>Taobao</p>
+         * EnglishName.
          */
         public Builder englishName(String englishName) {
             this.englishName = englishName;
@@ -235,10 +214,7 @@ public class App extends TeaModel {
         }
 
         /**
-         * <p>The customer ID.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>1023210024677934</p>
+         * OwnerId.
          */
         public Builder ownerId(String ownerId) {
             this.ownerId = ownerId;
@@ -246,10 +222,7 @@ public class App extends TeaModel {
         }
 
         /**
-         * <p>PackageName</p>
-         * 
-         * <strong>example:</strong>
-         * <p>ThisIsAPackageName</p>
+         * PackageName.
          */
         public Builder packageName(String packageName) {
             this.packageName = packageName;

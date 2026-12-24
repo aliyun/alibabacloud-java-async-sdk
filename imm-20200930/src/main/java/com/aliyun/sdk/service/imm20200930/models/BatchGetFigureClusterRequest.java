@@ -113,7 +113,7 @@ public class BatchGetFigureClusterRequest extends Request {
         }
 
         /**
-         * <p>The name of the dataset.</p>
+         * <p>The dataset name.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -137,7 +137,7 @@ public class BatchGetFigureClusterRequest extends Request {
         }
 
         /**
-         * <p>The name of the project.</p>
+         * <p>The project name.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

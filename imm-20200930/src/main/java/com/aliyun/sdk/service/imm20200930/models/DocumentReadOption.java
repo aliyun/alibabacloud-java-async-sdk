@@ -93,7 +93,7 @@ public class DocumentReadOption extends TeaModel {
         } 
 
         /**
-         * <p>The document intensive reading keyword extraction options.</p>
+         * Keyword.
          */
         public Builder keyword(DocumentReadKeywordOption keyword) {
             this.keyword = keyword;
@@ -101,7 +101,7 @@ public class DocumentReadOption extends TeaModel {
         }
 
         /**
-         * <p>The document intensive reading guide options.</p>
+         * Narrator.
          */
         public Builder narrator(DocumentReadNarratorOption narrator) {
             this.narrator = narrator;
@@ -109,7 +109,7 @@ public class DocumentReadOption extends TeaModel {
         }
 
         /**
-         * <p>The document intensive reading question guide options.</p>
+         * Question.
          */
         public Builder question(DocumentReadQuestionOption question) {
             this.question = question;
@@ -117,7 +117,7 @@ public class DocumentReadOption extends TeaModel {
         }
 
         /**
-         * <p>The document intensive reading summary options.</p>
+         * Summary.
          */
         public Builder summary(DocumentReadSummaryOption summary) {
             this.summary = summary;

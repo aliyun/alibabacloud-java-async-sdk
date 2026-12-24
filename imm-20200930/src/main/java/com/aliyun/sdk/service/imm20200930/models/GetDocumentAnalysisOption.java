@@ -145,10 +145,7 @@ public class GetDocumentAnalysisOption extends TeaModel {
         } 
 
         /**
-         * <p>Specifies whether to retrieve chapter-by-chapter summaries of the document.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>false</p>
+         * ChapterSummary.
          */
         public Builder chapterSummary(Boolean chapterSummary) {
             this.chapterSummary = chapterSummary;
@@ -156,7 +153,7 @@ public class GetDocumentAnalysisOption extends TeaModel {
         }
 
         /**
-         * <p>The options for retrieving chapter-by-chapter summaries of the document.</p>
+         * ChapterSummaryOption.
          */
         public Builder chapterSummaryOption(DocumentChapterSummarizeOption chapterSummaryOption) {
             this.chapterSummaryOption = chapterSummaryOption;
@@ -164,10 +161,7 @@ public class GetDocumentAnalysisOption extends TeaModel {
         }
 
         /**
-         * <p>Specifies whether to retrieve images extracted from the document, such as pictures, tables, and formulas.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>false</p>
+         * Images.
          */
         public Builder images(Boolean images) {
             this.images = images;
@@ -175,10 +169,7 @@ public class GetDocumentAnalysisOption extends TeaModel {
         }
 
         /**
-         * <p>Specifies whether to retrieve keywords.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>false</p>
+         * Keyword.
          */
         public Builder keyword(Boolean keyword) {
             this.keyword = keyword;
@@ -186,10 +177,7 @@ public class GetDocumentAnalysisOption extends TeaModel {
         }
 
         /**
-         * <p>Specifies whether to retrieve the layout.jsonl file.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>false</p>
+         * Layouts.
          */
         public Builder layouts(Boolean layouts) {
             this.layouts = layouts;
@@ -197,10 +185,7 @@ public class GetDocumentAnalysisOption extends TeaModel {
         }
 
         /**
-         * <p>Specifies whether to retrieve the document reading guide results.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>false</p>
+         * Narrator.
          */
         public Builder narrator(Boolean narrator) {
             this.narrator = narrator;
@@ -208,10 +193,7 @@ public class GetDocumentAnalysisOption extends TeaModel {
         }
 
         /**
-         * <p>Specifies whether to retrieve the generated questions and corresponding answers.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>false</p>
+         * Question.
          */
         public Builder question(Boolean question) {
             this.question = question;
@@ -219,10 +201,7 @@ public class GetDocumentAnalysisOption extends TeaModel {
         }
 
         /**
-         * <p>Specifies whether to retrieve the full-text summary.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>true</p>
+         * Summary.
          */
         public Builder summary(Boolean summary) {
             this.summary = summary;

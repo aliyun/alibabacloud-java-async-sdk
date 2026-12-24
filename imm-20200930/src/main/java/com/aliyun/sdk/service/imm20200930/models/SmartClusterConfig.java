@@ -54,7 +54,7 @@ public class SmartClusterConfig extends TeaModel {
         } 
 
         /**
-         * <p>The figure clustering configuration.</p>
+         * Figure.
          */
         public Builder figure(FigureClusterConfig figure) {
             this.figure = figure;

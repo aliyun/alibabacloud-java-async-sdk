@@ -54,7 +54,7 @@ public class ImageInsightsConfig extends TeaModel {
         } 
 
         /**
-         * <p>The image content recognition Caption configuration.</p>
+         * Caption.
          */
         public Builder caption(ImageInsightsCaptionConfig caption) {
             this.caption = caption;

@@ -127,7 +127,7 @@ public class GetTaskRequest extends Request {
         }
 
         /**
-         * <p>The project name. For information about how to obtain the project name, see <a href="https://help.aliyun.com/document_detail/478153.html">Create a project</a>.</p>
+         * <p>The project name. For more information about how to obtain the project name, see <a href="https://help.aliyun.com/document_detail/478153.html">Create a project</a>.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -142,8 +142,8 @@ public class GetTaskRequest extends Request {
         /**
          * <p>Specifies whether to return the original request parameters used to create the task. Valid values:</p>
          * <ul>
-         * <li>true</li>
-         * <li>false (default)</li>
+         * <li>true: Returns the original request parameters.</li>
+         * <li>false: Does not return the original request parameters. This is the default value.</li>
          * </ul>
          * <p>This parameter takes effect only for the following task types:</p>
          * <ul>
@@ -158,7 +158,7 @@ public class GetTaskRequest extends Request {
          * <li>StoryCreation</li>
          * <li>LocationDateClustering</li>
          * <li>ImageSplicing</li>
-         * <li>FacesSearching.</li>
+         * <li>FacesSearching</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -171,7 +171,7 @@ public class GetTaskRequest extends Request {
         }
 
         /**
-         * <p>The ID of the task that you want to query. This value is returned when you create the task.</p>
+         * <p>The ID of the task to query. This value is returned as a response parameter when the task is created.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -184,7 +184,7 @@ public class GetTaskRequest extends Request {
         }
 
         /**
-         * <p>The type of the task. For valid values, see <a href="https://help.aliyun.com/document_detail/2743993.html">Task type list</a>.</p>
+         * <p>The task type. For valid values, see <a href="https://help.aliyun.com/document_detail/2743993.html">Task types</a>.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

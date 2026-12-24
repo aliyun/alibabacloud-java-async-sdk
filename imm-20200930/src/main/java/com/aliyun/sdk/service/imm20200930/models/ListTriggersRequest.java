@@ -167,8 +167,8 @@ public class ListTriggersRequest extends Request {
         }
 
         /**
-         * <p>The maximum number of entries to return. Valid values: 0 to 100.</p>
-         * <p>Default value: 100.</p>
+         * <p>The maximum number of files to return. Valid values: 0 to 100.</p>
+         * <p>If this parameter is not specified or is set to 0, the default value is 100.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -180,9 +180,9 @@ public class ListTriggersRequest extends Request {
         }
 
         /**
-         * <p>The pagination token that is used in the next request to retrieve a new page of results.</p>
-         * <p>If the total number of triggers is greater than the value of MaxResults, you must specify NextToken.</p>
-         * <p>You do not need to specify this parameter for the first request.</p>
+         * <p>The pagination token.</p>
+         * <p>If the total number of files exceeds the value of MaxResults, this token is used for pagination. The list of file information is returned in lexicographical order starting from NextToken.</p>
+         * <p>Leave this parameter empty when you call this operation for the first time.</p>
          * 
          * <strong>example:</strong>
          * <p>MTIzNDU2Nzg6aW1tdGVzdDpleGFtcGxlYnVja2V0OmRhdGFzZXQwMDE6b3NzOi8vZXhhbXBsZWJ1Y2tldC9zYW1wbGVvYmplY3QxLmpwZw==</p>
@@ -194,10 +194,10 @@ public class ListTriggersRequest extends Request {
         }
 
         /**
-         * <p>The sort order. Default value: DESC.</p>
+         * <p>The sort order. Default value: DESC. Valid values:</p>
          * <ul>
-         * <li>ASC (default): ascending order.</li>
-         * <li>DESC: descending order.</li>
+         * <li>ASC: Ascending order.</li>
+         * <li>DESC: Descending order.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -210,7 +210,7 @@ public class ListTriggersRequest extends Request {
         }
 
         /**
-         * <p>The name of the project. You can obtain the name of the project from the response of the <a href="https://help.aliyun.com/document_detail/478153.html">CreateProject</a> operation.</p>
+         * <p>The name of the project. For information about how to obtain the project name, see <a href="https://help.aliyun.com/document_detail/478153.html">Create a project</a>.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -225,8 +225,10 @@ public class ListTriggersRequest extends Request {
         /**
          * <p>The sort field. Valid values:</p>
          * <ul>
-         * <li>CreateTime: the point in time when the trigger is created.</li>
-         * <li>UpdateTime: the most recent point in time when the trigger is updated.</li>
+         * <li><p>CreateTime: Sorts by task creation time.</p>
+         * </li>
+         * <li><p>UpdateTime: Sorts by task update time.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -239,13 +241,13 @@ public class ListTriggersRequest extends Request {
         }
 
         /**
-         * <p>The status of the trigger. Valid values:</p>
+         * <p>The task status. Valid values:</p>
          * <ul>
-         * <li>Ready: The trigger is ready.</li>
-         * <li>Running: The trigger is running.</li>
-         * <li>Failed: The trigger failed and cannot be automatically recovered.</li>
-         * <li>Suspended: The trigger is suspended.</li>
-         * <li>Succeeded: The trigger is complete.</li>
+         * <li>Ready: The task is ready. Newly created tasks are in the Ready state.</li>
+         * <li>Running: The task is running. This is the normal state of a running task.</li>
+         * <li>Failed: The task failed. An error occurred during task execution and the task cannot be automatically recovered.</li>
+         * <li>Suspended: The task is suspended.</li>
+         * <li>Succeeded: The task is completed.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -258,7 +260,7 @@ public class ListTriggersRequest extends Request {
         }
 
         /**
-         * <p>The custom tag. You can specify this parameter only if you specified Tags when you called the CreateTrigger operation.</p>
+         * <p>The custom task tags. If you specified the Tags parameter when creating a task, you can use this parameter to search for the task.</p>
          * 
          * <strong>example:</strong>
          * <p>test=val1</p>

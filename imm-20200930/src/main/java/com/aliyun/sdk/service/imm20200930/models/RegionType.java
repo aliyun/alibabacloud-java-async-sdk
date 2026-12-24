@@ -67,10 +67,10 @@ public class RegionType extends TeaModel {
         } 
 
         /**
-         * <p>The name of the region.</p>
+         * <p>The region name.</p>
          * 
          * <strong>example:</strong>
-         * <p>华北2（北京）</p>
+         * <p>China North 2 (Beijing)</p>
          */
         public Builder localName(String localName) {
             this.localName = localName;
@@ -78,7 +78,7 @@ public class RegionType extends TeaModel {
         }
 
         /**
-         * <p>The ID of the region.</p>
+         * <p>The region ID.</p>
          * 
          * <strong>example:</strong>
          * <p>cn-beijing</p>

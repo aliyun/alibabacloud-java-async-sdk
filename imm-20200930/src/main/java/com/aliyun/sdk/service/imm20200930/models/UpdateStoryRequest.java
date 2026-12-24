@@ -169,7 +169,7 @@ public class UpdateStoryRequest extends Request {
         }
 
         /**
-         * <p>The cover image of the story.</p>
+         * <p>The cover image.</p>
          */
         public Builder cover(Cover cover) {
             String coverShrink = shrink(cover, "Cover", "json");
@@ -191,7 +191,7 @@ public class UpdateStoryRequest extends Request {
         }
 
         /**
-         * <p>The custom tags. You can specify up to 100 custom tags.</p>
+         * <p>The custom labels. A maximum of 100 custom labels are supported.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;key&quot;: &quot;value&quot;}</p>
@@ -301,8 +301,7 @@ public class UpdateStoryRequest extends Request {
             } 
 
             /**
-             * <p>The URI of the cover image.</p>
-             * <p>Specify the OSS URI in the oss://${Bucket}/${Object} format, where <code>${Bucket}</code> is the name of the bucket in the same region as the current project and <code>${Object}</code> is the path of the object with the extension included.</p>
+             * <p>The storage location of the image file. The OSS address must follow the <code>oss://${Bucket}/${Object}</code> format, where <code>${Bucket}</code> is the name of the OSS bucket that resides in the same area as the current project, and <code>${Object}</code> is the full path of the file, including the file name extension.</p>
              * 
              * <strong>example:</strong>
              * <p>oss://test-bucket/test-object</p>

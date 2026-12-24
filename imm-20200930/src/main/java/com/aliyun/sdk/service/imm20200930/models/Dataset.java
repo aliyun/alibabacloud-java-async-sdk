@@ -237,7 +237,7 @@ public class Dataset extends TeaModel {
         } 
 
         /**
-         * <p>The number of OSS buckets currently bound to the dataset.</p>
+         * <p>The current number of OSS buckets bound to the dataset.</p>
          * 
          * <strong>example:</strong>
          * <p>2</p>
@@ -259,7 +259,7 @@ public class Dataset extends TeaModel {
         }
 
         /**
-         * <p>The maximum number of bindings allowed for each dataset.</p>
+         * <p>The maximum number of bindings for each dataset.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -270,7 +270,7 @@ public class Dataset extends TeaModel {
         }
 
         /**
-         * <p>The maximum number of metadata entities allowed in the dataset.</p>
+         * <p>The maximum number of metadata entities in the dataset.</p>
          * 
          * <strong>example:</strong>
          * <p>10000000000</p>
@@ -281,7 +281,7 @@ public class Dataset extends TeaModel {
         }
 
         /**
-         * <p>The maximum number of files allowed in the dataset.</p>
+         * <p>The maximum number of files in the dataset.</p>
          * 
          * <strong>example:</strong>
          * <p>100000000</p>
@@ -292,7 +292,7 @@ public class Dataset extends TeaModel {
         }
 
         /**
-         * <p>The maximum number of metadata relationships allowed in the dataset.</p>
+         * <p>The maximum number of metadata relations in the dataset.</p>
          * 
          * <strong>example:</strong>
          * <p>100000000000</p>
@@ -303,7 +303,7 @@ public class Dataset extends TeaModel {
         }
 
         /**
-         * <p>The maximum total file size allowed in the dataset, in bytes.</p>
+         * <p>The maximum total size of files in the dataset, in bytes.</p>
          * 
          * <strong>example:</strong>
          * <p>90000000000000000</p>
@@ -314,7 +314,7 @@ public class Dataset extends TeaModel {
         }
 
         /**
-         * <p>The dataset name.</p>
+         * <p>The name of the dataset.</p>
          * 
          * <strong>example:</strong>
          * <p>dataset001</p>
@@ -328,7 +328,7 @@ public class Dataset extends TeaModel {
          * <p>The description of the dataset.</p>
          * 
          * <strong>example:</strong>
-         * <p>测试数据集</p>
+         * <p>Test dataset</p>
          */
         public Builder description(String description) {
             this.description = description;
@@ -347,7 +347,7 @@ public class Dataset extends TeaModel {
         }
 
         /**
-         * <p>The project name.</p>
+         * <p>The name of the project.</p>
          * 
          * <strong>example:</strong>
          * <p>immtest</p>
@@ -358,10 +358,10 @@ public class Dataset extends TeaModel {
         }
 
         /**
-         * <p>The workflow template ID.</p>
+         * <p>The ID of the workflow template.</p>
          * 
          * <strong>example:</strong>
-         * <p>DefaultId</p>
+         * <p>Official:ImageManagement</p>
          */
         public Builder templateId(String templateId) {
             this.templateId = templateId;
@@ -369,7 +369,7 @@ public class Dataset extends TeaModel {
         }
 
         /**
-         * <p>The total file size in the dataset, in bytes.</p>
+         * <p>The total size of files in the dataset, in bytes.</p>
          * 
          * <strong>example:</strong>
          * <p>100000</p>
@@ -380,9 +380,9 @@ public class Dataset extends TeaModel {
         }
 
         /**
-         * <p>The timestamp when the dataset was last modified, in RFC3339Nano format.</p>
+         * <p>The timestamp when the dataset was last updated, in RFC3339Nano format.</p>
          * <blockquote>
-         * <p>If the dataset has not been updated since it was created, this timestamp is the same as the creation timestamp.</p>
+         * <p>After a dataset is created, if the dataset has not been updated, the update timestamp is the same as the creation timestamp.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>

@@ -80,10 +80,7 @@ public class DocumentReadSummaryOption extends TeaModel {
         } 
 
         /**
-         * <p>Specifies whether to extract the chapter-level summary of the article.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>true</p>
+         * ChapterSummarize.
          */
         public Builder chapterSummarize(Boolean chapterSummarize) {
             this.chapterSummarize = chapterSummarize;
@@ -91,7 +88,7 @@ public class DocumentReadSummaryOption extends TeaModel {
         }
 
         /**
-         * <p>The chapter-level summary options for the article.</p>
+         * ChapterSummarizeOption.
          */
         public Builder chapterSummarizeOption(DocumentChapterSummarizeOption chapterSummarizeOption) {
             this.chapterSummarizeOption = chapterSummarizeOption;
@@ -99,10 +96,7 @@ public class DocumentReadSummaryOption extends TeaModel {
         }
 
         /**
-         * <p>Specifies whether to extract the article summary.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>true</p>
+         * Summarize.
          */
         public Builder summarize(Boolean summarize) {
             this.summarize = summarize;
