@@ -26,10 +26,21 @@ public class ImageRemovalProAsyncRequest extends Request {
     @com.aliyun.core.annotation.Validation(required = true)
     private String imageUrl;
 
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("Mode")
+    private String mode;
+
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("Prompt")
+    @com.aliyun.core.annotation.Validation(maxLength = 200)
+    private String prompt;
+
     private ImageRemovalProAsyncRequest(Builder builder) {
         super(builder);
         this.bizId = builder.bizId;
         this.imageUrl = builder.imageUrl;
+        this.mode = builder.mode;
+        this.prompt = builder.prompt;
     }
 
     public static Builder builder() {
@@ -59,9 +70,25 @@ public class ImageRemovalProAsyncRequest extends Request {
         return this.imageUrl;
     }
 
+    /**
+     * @return mode
+     */
+    public String getMode() {
+        return this.mode;
+    }
+
+    /**
+     * @return prompt
+     */
+    public String getPrompt() {
+        return this.prompt;
+    }
+
     public static final class Builder extends Request.Builder<ImageRemovalProAsyncRequest, Builder> {
         private String bizId; 
         private String imageUrl; 
+        private String mode; 
+        private String prompt; 
 
         private Builder() {
             super();
@@ -71,6 +98,8 @@ public class ImageRemovalProAsyncRequest extends Request {
             super(request);
             this.bizId = request.bizId;
             this.imageUrl = request.imageUrl;
+            this.mode = request.mode;
+            this.prompt = request.prompt;
         } 
 
         /**
@@ -86,7 +115,7 @@ public class ImageRemovalProAsyncRequest extends Request {
         }
 
         /**
-         * <p>The URL of the original image. The image must be in JPG, JPEG, PNG, BMP, or WEBP format. The resolution must be between 256×256 and 3000×3000, and the file size must be less than or equal to 10 MB.</p>
+         * <p>The URL of the original image. The image must be in JPG, JPEG, PNG, BMP, or WEBP format. The resolution must be between 256×256 and 3000×3000 pixels, and the file size must be less than or equal to 10 MB.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -95,6 +124,30 @@ public class ImageRemovalProAsyncRequest extends Request {
         public Builder imageUrl(String imageUrl) {
             this.putQueryParameter("ImageUrl", imageUrl);
             this.imageUrl = imageUrl;
+            return this;
+        }
+
+        /**
+         * <p>The erasure mode. Valid values: lite and plus. The lite value uses the original intelligent erasure pipeline, and the plus value uses Vidu 2.5. If this parameter is not passed, is null, or is an empty string, the default value is lite.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>lite</p>
+         */
+        public Builder mode(String mode) {
+            this.putQueryParameter("Mode", mode);
+            this.mode = mode;
+            return this;
+        }
+
+        /**
+         * <p>The content in the image that needs to be protected. The maximum length is 200 characters. This parameter takes effect only in plus mode. You do not need to enter a complete erasure prompt. If this parameter is not passed, is null, or is an empty string, no user protection requirements are added.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Protect the size ruler and size code, and protect all non-brand logo text on the product</p>
+         */
+        public Builder prompt(String prompt) {
+            this.putQueryParameter("Prompt", prompt);
+            this.prompt = prompt;
             return this;
         }
 

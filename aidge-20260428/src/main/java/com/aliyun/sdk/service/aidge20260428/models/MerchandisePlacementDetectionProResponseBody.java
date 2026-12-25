@@ -169,20 +169,237 @@ public class MerchandisePlacementDetectionProResponseBody extends TeaModel {
      *
      * <p>MerchandisePlacementDetectionProResponseBody</p>
      */
-    public static class DataData extends TeaModel {
-        @com.aliyun.core.annotation.NameInMap("Bbox2d")
-        private java.util.List<Integer> bbox2d;
+    public static class Top1 extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("Score")
+        private Double score;
 
-        @com.aliyun.core.annotation.NameInMap("DetectedSkuName")
-        private String detectedSkuName;
+        @com.aliyun.core.annotation.NameInMap("SkuId")
+        private String skuId;
+
+        @com.aliyun.core.annotation.NameInMap("SkuName")
+        private String skuName;
+
+        private Top1(Builder builder) {
+            this.score = builder.score;
+            this.skuId = builder.skuId;
+            this.skuName = builder.skuName;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static Top1 create() {
+            return builder().build();
+        }
+
+        /**
+         * @return score
+         */
+        public Double getScore() {
+            return this.score;
+        }
+
+        /**
+         * @return skuId
+         */
+        public String getSkuId() {
+            return this.skuId;
+        }
+
+        /**
+         * @return skuName
+         */
+        public String getSkuName() {
+            return this.skuName;
+        }
+
+        public static final class Builder {
+            private Double score; 
+            private String skuId; 
+            private String skuName; 
+
+            private Builder() {
+            } 
+
+            private Builder(Top1 model) {
+                this.score = model.score;
+                this.skuId = model.skuId;
+                this.skuName = model.skuName;
+            } 
+
+            /**
+             * Score.
+             */
+            public Builder score(Double score) {
+                this.score = score;
+                return this;
+            }
+
+            /**
+             * SkuId.
+             */
+            public Builder skuId(String skuId) {
+                this.skuId = skuId;
+                return this;
+            }
+
+            /**
+             * SkuName.
+             */
+            public Builder skuName(String skuName) {
+                this.skuName = skuName;
+                return this;
+            }
+
+            public Top1 build() {
+                return new Top1(this);
+            } 
+
+        } 
+
+    }
+    /**
+     * 
+     * {@link MerchandisePlacementDetectionProResponseBody} extends {@link TeaModel}
+     *
+     * <p>MerchandisePlacementDetectionProResponseBody</p>
+     */
+    public static class Topk extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("Rank")
+        private Integer rank;
+
+        @com.aliyun.core.annotation.NameInMap("Score")
+        private Double score;
+
+        @com.aliyun.core.annotation.NameInMap("SkuId")
+        private String skuId;
+
+        @com.aliyun.core.annotation.NameInMap("SkuName")
+        private String skuName;
+
+        private Topk(Builder builder) {
+            this.rank = builder.rank;
+            this.score = builder.score;
+            this.skuId = builder.skuId;
+            this.skuName = builder.skuName;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static Topk create() {
+            return builder().build();
+        }
+
+        /**
+         * @return rank
+         */
+        public Integer getRank() {
+            return this.rank;
+        }
+
+        /**
+         * @return score
+         */
+        public Double getScore() {
+            return this.score;
+        }
+
+        /**
+         * @return skuId
+         */
+        public String getSkuId() {
+            return this.skuId;
+        }
+
+        /**
+         * @return skuName
+         */
+        public String getSkuName() {
+            return this.skuName;
+        }
+
+        public static final class Builder {
+            private Integer rank; 
+            private Double score; 
+            private String skuId; 
+            private String skuName; 
+
+            private Builder() {
+            } 
+
+            private Builder(Topk model) {
+                this.rank = model.rank;
+                this.score = model.score;
+                this.skuId = model.skuId;
+                this.skuName = model.skuName;
+            } 
+
+            /**
+             * Rank.
+             */
+            public Builder rank(Integer rank) {
+                this.rank = rank;
+                return this;
+            }
+
+            /**
+             * Score.
+             */
+            public Builder score(Double score) {
+                this.score = score;
+                return this;
+            }
+
+            /**
+             * SkuId.
+             */
+            public Builder skuId(String skuId) {
+                this.skuId = skuId;
+                return this;
+            }
+
+            /**
+             * SkuName.
+             */
+            public Builder skuName(String skuName) {
+                this.skuName = skuName;
+                return this;
+            }
+
+            public Topk build() {
+                return new Topk(this);
+            } 
+
+        } 
+
+    }
+    /**
+     * 
+     * {@link MerchandisePlacementDetectionProResponseBody} extends {@link TeaModel}
+     *
+     * <p>MerchandisePlacementDetectionProResponseBody</p>
+     */
+    public static class DataData extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("Bbox")
+        private java.util.List<Double> bbox;
 
         @com.aliyun.core.annotation.NameInMap("Idx")
         private Integer idx;
 
+        @com.aliyun.core.annotation.NameInMap("Top1")
+        private Top1 top1;
+
+        @com.aliyun.core.annotation.NameInMap("Topk")
+        private java.util.List<Topk> topk;
+
         private DataData(Builder builder) {
-            this.bbox2d = builder.bbox2d;
-            this.detectedSkuName = builder.detectedSkuName;
+            this.bbox = builder.bbox;
             this.idx = builder.idx;
+            this.top1 = builder.top1;
+            this.topk = builder.topk;
         }
 
         public static Builder builder() {
@@ -194,17 +411,10 @@ public class MerchandisePlacementDetectionProResponseBody extends TeaModel {
         }
 
         /**
-         * @return bbox2d
+         * @return bbox
          */
-        public java.util.List<Integer> getBbox2d() {
-            return this.bbox2d;
-        }
-
-        /**
-         * @return detectedSkuName
-         */
-        public String getDetectedSkuName() {
-            return this.detectedSkuName;
+        public java.util.List<Double> getBbox() {
+            return this.bbox;
         }
 
         /**
@@ -214,36 +424,41 @@ public class MerchandisePlacementDetectionProResponseBody extends TeaModel {
             return this.idx;
         }
 
+        /**
+         * @return top1
+         */
+        public Top1 getTop1() {
+            return this.top1;
+        }
+
+        /**
+         * @return topk
+         */
+        public java.util.List<Topk> getTopk() {
+            return this.topk;
+        }
+
         public static final class Builder {
-            private java.util.List<Integer> bbox2d; 
-            private String detectedSkuName; 
+            private java.util.List<Double> bbox; 
             private Integer idx; 
+            private Top1 top1; 
+            private java.util.List<Topk> topk; 
 
             private Builder() {
             } 
 
             private Builder(DataData model) {
-                this.bbox2d = model.bbox2d;
-                this.detectedSkuName = model.detectedSkuName;
+                this.bbox = model.bbox;
                 this.idx = model.idx;
+                this.top1 = model.top1;
+                this.topk = model.topk;
             } 
 
             /**
-             * <p>The normalized bounding box coordinates in the [x1,y1,x2,y2] format. Valid values: 0 to 1000.</p>
+             * Bbox.
              */
-            public Builder bbox2d(java.util.List<Integer> bbox2d) {
-                this.bbox2d = bbox2d;
-                return this;
-            }
-
-            /**
-             * <p>The recognized product name. If the name cannot be determined, the value is unknown.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>unknown</p>
-             */
-            public Builder detectedSkuName(String detectedSkuName) {
-                this.detectedSkuName = detectedSkuName;
+            public Builder bbox(java.util.List<Double> bbox) {
+                this.bbox = bbox;
                 return this;
             }
 
@@ -255,6 +470,22 @@ public class MerchandisePlacementDetectionProResponseBody extends TeaModel {
              */
             public Builder idx(Integer idx) {
                 this.idx = idx;
+                return this;
+            }
+
+            /**
+             * Top1.
+             */
+            public Builder top1(Top1 top1) {
+                this.top1 = top1;
+                return this;
+            }
+
+            /**
+             * Topk.
+             */
+            public Builder topk(java.util.List<Topk> topk) {
+                this.topk = topk;
                 return this;
             }
 

@@ -117,7 +117,7 @@ public class ProductHotspotDetectionResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The product hot zone recognition results.</p>
+         * <p>The product hot zone recognition result.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -147,7 +147,7 @@ public class ProductHotspotDetectionResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the call was successful.</p>
+         * <p>Indicates whether the call is successful.</p>
          * 
          * <strong>example:</strong>
          * <p>True</p>
@@ -358,7 +358,7 @@ public class ProductHotspotDetectionResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The detection boxes for product instances.</p>
+             * <p>The detection boxes of product instances.</p>
              */
             public Builder boxes(java.util.List<Boxes> boxes) {
                 this.boxes = boxes;

@@ -23,8 +23,16 @@ public class MerchandisePlacementDetectionProRequest extends Request {
     private String imageUrl;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("RagId")
+    private String ragId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("Rule")
     private String rule;
+
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("TopK")
+    private Integer topK;
 
     @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("Type")
@@ -33,7 +41,9 @@ public class MerchandisePlacementDetectionProRequest extends Request {
     private MerchandisePlacementDetectionProRequest(Builder builder) {
         super(builder);
         this.imageUrl = builder.imageUrl;
+        this.ragId = builder.ragId;
         this.rule = builder.rule;
+        this.topK = builder.topK;
         this.type = builder.type;
     }
 
@@ -58,10 +68,24 @@ public class MerchandisePlacementDetectionProRequest extends Request {
     }
 
     /**
+     * @return ragId
+     */
+    public String getRagId() {
+        return this.ragId;
+    }
+
+    /**
      * @return rule
      */
     public String getRule() {
         return this.rule;
+    }
+
+    /**
+     * @return topK
+     */
+    public Integer getTopK() {
+        return this.topK;
     }
 
     /**
@@ -73,7 +97,9 @@ public class MerchandisePlacementDetectionProRequest extends Request {
 
     public static final class Builder extends Request.Builder<MerchandisePlacementDetectionProRequest, Builder> {
         private String imageUrl; 
+        private String ragId; 
         private String rule; 
+        private Integer topK; 
         private String type; 
 
         private Builder() {
@@ -83,7 +109,9 @@ public class MerchandisePlacementDetectionProRequest extends Request {
         private Builder(MerchandisePlacementDetectionProRequest request) {
             super(request);
             this.imageUrl = request.imageUrl;
+            this.ragId = request.ragId;
             this.rule = request.rule;
+            this.topK = request.topK;
             this.type = request.type;
         } 
 
@@ -101,6 +129,15 @@ public class MerchandisePlacementDetectionProRequest extends Request {
         }
 
         /**
+         * RagId.
+         */
+        public Builder ragId(String ragId) {
+            this.putQueryParameter("RagId", ragId);
+            this.ragId = ragId;
+            return this;
+        }
+
+        /**
          * <p>The detection rule. If this parameter is not empty, it takes precedence as the model prompt.</p>
          * 
          * <strong>example:</strong>
@@ -109,6 +146,15 @@ public class MerchandisePlacementDetectionProRequest extends Request {
         public Builder rule(String rule) {
             this.putQueryParameter("Rule", rule);
             this.rule = rule;
+            return this;
+        }
+
+        /**
+         * TopK.
+         */
+        public Builder topK(Integer topK) {
+            this.putQueryParameter("TopK", topK);
+            this.topK = topK;
             return this;
         }
 

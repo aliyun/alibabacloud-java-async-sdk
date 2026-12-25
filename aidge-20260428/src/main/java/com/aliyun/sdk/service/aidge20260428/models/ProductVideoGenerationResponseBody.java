@@ -106,10 +106,7 @@ public class ProductVideoGenerationResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The error code.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>success</p>
+         * Code.
          */
         public Builder code(String code) {
             this.code = code;
@@ -117,7 +114,7 @@ public class ProductVideoGenerationResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The task acceptance result.</p>
+         * Data.
          */
         public Builder data(Data data) {
             this.data = data;
@@ -125,10 +122,7 @@ public class ProductVideoGenerationResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The returned message or failure description.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>Task submitted</p>
+         * Message.
          */
         public Builder message(String message) {
             this.message = message;
@@ -136,10 +130,7 @@ public class ProductVideoGenerationResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Id of the request</p>
-         * 
-         * <strong>example:</strong>
-         * <p>70CBEFDF-BB17-1EB3-8A21-569F3124738F</p>
+         * RequestId.
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -147,10 +138,7 @@ public class ProductVideoGenerationResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the call is successful.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>True</p>
+         * Success.
          */
         public Builder success(Boolean success) {
             this.success = success;
@@ -229,10 +217,7 @@ public class ProductVideoGenerationResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The planning path written upon acceptance. Valid values: DIRECT (with script) and AUTO_PLAN (automatic planning).</p>
-             * 
-             * <strong>example:</strong>
-             * <p>AUTO_PLAN</p>
+             * route.
              */
             public Builder route(String route) {
                 this.route = route;
@@ -240,10 +225,7 @@ public class ProductVideoGenerationResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The current status.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>PENDING</p>
+             * status.
              */
             public Builder status(String status) {
                 this.status = status;
@@ -251,10 +233,7 @@ public class ProductVideoGenerationResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The task ID of this service.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>task_778fa8bd21804828a5d147050e30edac</p>
+             * task_id.
              */
             public Builder taskId(String taskId) {
                 this.taskId = taskId;

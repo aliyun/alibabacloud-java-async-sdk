@@ -106,7 +106,7 @@ public class ImageRemovalProResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The error code. This parameter is not returned when the call is successful.</p>
+         * <p>The status code, such as &quot;success&quot;.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -117,7 +117,7 @@ public class ImageRemovalProResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The result of Intelligent removal Pro.</p>
+         * <p>The Smart Erasure Pro result.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -136,7 +136,7 @@ public class ImageRemovalProResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Id of the request</p>
+         * <p>The request ID, which is used to identify a unique API call.</p>
          * 
          * <strong>example:</strong>
          * <p>E1AD60F1-BAC7-546B-9533-E7AD02B16E3F</p>
@@ -181,7 +181,7 @@ public class ImageRemovalProResponseBody extends TeaModel {
         private String taskId;
 
         @com.aliyun.core.annotation.NameInMap("UsageMap")
-        private java.util.Map<String, Long> usageMap;
+        private java.util.Map<String, ?> usageMap;
 
         private Data(Builder builder) {
             this.imageUrl = builder.imageUrl;
@@ -214,14 +214,14 @@ public class ImageRemovalProResponseBody extends TeaModel {
         /**
          * @return usageMap
          */
-        public java.util.Map<String, Long> getUsageMap() {
+        public java.util.Map<String, ?> getUsageMap() {
             return this.usageMap;
         }
 
         public static final class Builder {
             private String imageUrl; 
             private String taskId; 
-            private java.util.Map<String, Long> usageMap; 
+            private java.util.Map<String, ?> usageMap; 
 
             private Builder() {
             } 
@@ -233,7 +233,7 @@ public class ImageRemovalProResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The URL of the processed image. This parameter is returned in synchronous mode.</p>
+             * <p>The URL of the processed result image.</p>
              * 
              * <strong>example:</strong>
              * <p><a href="https://aib-image.oss-ap-southeast-1.aliyuncs.com/ai_desc%2F250cc947-9cd5-4df0-9c23-44eba5d0dfc30.jpg?OSSAccessKeyId=LTAI5tSEGj****ixZgHLc3bV&Expires=4999655814&Signature=shvGNDmkyv9MLT*****OxYglJCpAE%3D">https://aib-image.oss-ap-southeast-1.aliyuncs.com/ai_desc%2F250cc947-9cd5-4df0-9c23-44eba5d0dfc30.jpg?OSSAccessKeyId=LTAI5tSEGj****ixZgHLc3bV&amp;Expires=4999655814&amp;Signature=shvGNDmkyv9MLT*****OxYglJCpAE%3D</a></p>
@@ -244,7 +244,7 @@ public class ImageRemovalProResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the asynchronous task. This parameter is returned in asynchronous mode and is used to query the task result.</p>
+             * <p>The asynchronous task ID, which is returned in asynchronous mode and used to query the task result.</p>
              * 
              * <strong>example:</strong>
              * <p>ed9d8504-6141-9fbb-8345-4fa36433483f</p>
@@ -255,12 +255,12 @@ public class ImageRemovalProResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The usage details. This parameter is returned in synchronous mode.</p>
+             * <p>The usage details, which are returned in synchronous mode.</p>
              * 
              * <strong>example:</strong>
              * <p>{&quot;ProcessedImageCount&quot;:1}</p>
              */
-            public Builder usageMap(java.util.Map<String, Long> usageMap) {
+            public Builder usageMap(java.util.Map<String, ?> usageMap) {
                 this.usageMap = usageMap;
                 return this;
             }

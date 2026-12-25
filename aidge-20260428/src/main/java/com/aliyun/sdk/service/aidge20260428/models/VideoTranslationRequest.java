@@ -17,14 +17,26 @@ import com.aliyun.sdk.gateway.pop.models.*;
  * <p>VideoTranslationRequest</p>
  */
 public class VideoTranslationRequest extends Request {
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("BizCode")
+    private String bizCode;
+
     @com.aliyun.core.annotation.Body
     @com.aliyun.core.annotation.NameInMap("Capabilities")
     @com.aliyun.core.annotation.Validation(required = true)
     private java.util.List<String> capabilities;
 
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("EnableLipSync")
+    private Boolean enableLipSync;
+
     @com.aliyun.core.annotation.Body
     @com.aliyun.core.annotation.NameInMap("EnableQualityCheck")
     private Boolean enableQualityCheck;
+
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("EnhanceSpeechClarity")
+    private Boolean enhanceSpeechClarity;
 
     @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("EraseOnly")
@@ -53,8 +65,11 @@ public class VideoTranslationRequest extends Request {
 
     private VideoTranslationRequest(Builder builder) {
         super(builder);
+        this.bizCode = builder.bizCode;
         this.capabilities = builder.capabilities;
+        this.enableLipSync = builder.enableLipSync;
         this.enableQualityCheck = builder.enableQualityCheck;
+        this.enhanceSpeechClarity = builder.enhanceSpeechClarity;
         this.eraseOnly = builder.eraseOnly;
         this.removeLogo = builder.removeLogo;
         this.sourceLanguage = builder.sourceLanguage;
@@ -77,6 +92,13 @@ public class VideoTranslationRequest extends Request {
     }
 
     /**
+     * @return bizCode
+     */
+    public String getBizCode() {
+        return this.bizCode;
+    }
+
+    /**
      * @return capabilities
      */
     public java.util.List<String> getCapabilities() {
@@ -84,10 +106,24 @@ public class VideoTranslationRequest extends Request {
     }
 
     /**
+     * @return enableLipSync
+     */
+    public Boolean getEnableLipSync() {
+        return this.enableLipSync;
+    }
+
+    /**
      * @return enableQualityCheck
      */
     public Boolean getEnableQualityCheck() {
         return this.enableQualityCheck;
+    }
+
+    /**
+     * @return enhanceSpeechClarity
+     */
+    public Boolean getEnhanceSpeechClarity() {
+        return this.enhanceSpeechClarity;
     }
 
     /**
@@ -133,8 +169,11 @@ public class VideoTranslationRequest extends Request {
     }
 
     public static final class Builder extends Request.Builder<VideoTranslationRequest, Builder> {
+        private String bizCode; 
         private java.util.List<String> capabilities; 
+        private Boolean enableLipSync; 
         private Boolean enableQualityCheck; 
+        private Boolean enhanceSpeechClarity; 
         private Boolean eraseOnly; 
         private Boolean removeLogo; 
         private String sourceLanguage; 
@@ -148,8 +187,11 @@ public class VideoTranslationRequest extends Request {
 
         private Builder(VideoTranslationRequest request) {
             super(request);
+            this.bizCode = request.bizCode;
             this.capabilities = request.capabilities;
+            this.enableLipSync = request.enableLipSync;
             this.enableQualityCheck = request.enableQualityCheck;
+            this.enhanceSpeechClarity = request.enhanceSpeechClarity;
             this.eraseOnly = request.eraseOnly;
             this.removeLogo = request.removeLogo;
             this.sourceLanguage = request.sourceLanguage;
@@ -159,7 +201,19 @@ public class VideoTranslationRequest extends Request {
         } 
 
         /**
-         * <p>The list of translation features. Valid values: <code>speech</code> and <code>visual</code>. You can select both. At least one feature must be specified. Duplicate values are not accepted.</p>
+         * <p>The font business code.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>BizCode</p>
+         */
+        public Builder bizCode(String bizCode) {
+            this.putQueryParameter("BizCode", bizCode);
+            this.bizCode = bizCode;
+            return this;
+        }
+
+        /**
+         * <p>The list of translation capabilities. Valid values: speech and visual. You can select both. At least one capability must be specified. Duplicate values are not accepted.</p>
          * <p>This parameter is required.</p>
          */
         public Builder capabilities(java.util.List<String> capabilities) {
@@ -170,7 +224,19 @@ public class VideoTranslationRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to enable the quality check for on-screen text processing. This parameter takes effect only when <code>visual</code> is included and explicitly set to <code>true</code>. If only <code>speech</code> is selected, this parameter is ignored, no quality check is performed, no quality check fields are returned, and no error is reported due to this parameter. Enabling the quality check may increase the processing time. Do not enable it unless necessary. Default value: <code>false</code>.</p>
+         * <p>Specifies whether to enable lip sync. Default value: false.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>false</p>
+         */
+        public Builder enableLipSync(Boolean enableLipSync) {
+            this.putQueryParameter("EnableLipSync", enableLipSync);
+            this.enableLipSync = enableLipSync;
+            return this;
+        }
+
+        /**
+         * <p>Specifies whether to enable the quality check for on-screen text processing. This parameter takes effect only when the Capabilities parameter includes visual and is explicitly set to true. If only speech is selected, this parameter is ignored. The system does not perform quality checks, return quality check fields, or report errors due to this parameter. Enabling the quality check may increase the waiting time. Do not enable it unless necessary. Default value: false.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -182,11 +248,20 @@ public class VideoTranslationRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to only erase on-screen text without translation. This parameter is valid only when <code>visual</code> is included. Valid values:</p>
+         * <p>Specifies whether to enable speech clarity enhancement. Default value: false. This parameter takes effect only when Capabilities includes speech.</p>
+         */
+        public Builder enhanceSpeechClarity(Boolean enhanceSpeechClarity) {
+            this.putQueryParameter("EnhanceSpeechClarity", enhanceSpeechClarity);
+            this.enhanceSpeechClarity = enhanceSpeechClarity;
+            return this;
+        }
+
+        /**
+         * <p>Specifies whether to only erase on-screen text without translation. This parameter is valid only when the Capabilities parameter includes visual. Valid values:</p>
          * <ul>
-         * <li><code>true</code>: Erases the on-screen text without translation.</li>
-         * <li><code>false</code>: Translates the on-screen text.
-         * Default value: <code>false</code>.</li>
+         * <li>true: Erases only the on-screen text without translation.</li>
+         * <li>false: Translates the on-screen text.
+         * Default value: false.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -199,11 +274,11 @@ public class VideoTranslationRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to erase brand logos. This parameter is valid only when <code>visual</code> is included. Valid values:</p>
+         * <p>Specifies whether to erase brand logos. This parameter is valid only when the Capabilities parameter includes visual. Valid values:</p>
          * <ul>
-         * <li><code>true</code>: Erases brand logos.</li>
-         * <li><code>false</code>: Retains brand logos.
-         * Default value: <code>false</code>. This parameter is independent of <code>EraseOnly</code>.</li>
+         * <li>true: Erases brand logos.</li>
+         * <li>false: Retains brand logos.
+         * Default value: false. This parameter is independent of the EraseOnly parameter.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -216,7 +291,7 @@ public class VideoTranslationRequest extends Request {
         }
 
         /**
-         * <p>The original language of the video (source language). For supported languages, see Language support.</p>
+         * <p>The language of the original video (source language). For supported languages, see Language support.</p>
          * 
          * <strong>example:</strong>
          * <p>zh</p>
@@ -228,11 +303,11 @@ public class VideoTranslationRequest extends Request {
         }
 
         /**
-         * <p>The subtitle processing mode. This parameter is valid only when <code>speech</code> is included. Valid values:</p>
+         * <p>Specifies the subtitle processing mode. This parameter is valid only when the Capabilities parameter includes speech. Valid values:</p>
          * <ul>
-         * <li><code>erase</code>: Erases only the original subtitles.</li>
-         * <li><code>replace</code>: Replaces the original subtitles with translated subtitles. This erases the original subtitles and adds subtitles synchronized with the translated speech.</li>
-         * <li>If this parameter is not specified, the original subtitles are not processed. This means the original subtitles are not erased and no new subtitles are added.</li>
+         * <li>erase: Erases only the original subtitles.</li>
+         * <li>replace: Replaces the original subtitles with translated subtitles. The original subtitles are erased and subtitles synchronized with the translated speech are added.</li>
+         * <li>If this parameter is not specified, the original subtitles are not processed. The original subtitles are not erased and no new subtitles are added.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -245,7 +320,7 @@ public class VideoTranslationRequest extends Request {
         }
 
         /**
-         * <p>The target language. This parameter is required when <code>speech</code> is included. If only <code>visual</code> is included and <code>EraseOnly</code> is set to true, this parameter is optional and will be ignored if provided. In other cases, this parameter is required.</p>
+         * <p>Required when the Capabilities parameter includes speech. If only visual is included and EraseOnly is set to true, this parameter is optional and is ignored if provided. Required in all other cases.</p>
          * 
          * <strong>example:</strong>
          * <p>en</p>
@@ -257,7 +332,7 @@ public class VideoTranslationRequest extends Request {
         }
 
         /**
-         * <p>The URL of the video. Supported formats: MP4 and MOV. Maximum size: 200 MB.</p>
+         * <p>The URL of the video (MP4/MOV, ≤ 200 MB).</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
