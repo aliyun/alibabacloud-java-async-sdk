@@ -118,10 +118,10 @@ public class ListTagResourcesRequest extends Request {
         } 
 
         /**
-         * <p>The token for the next query.</p>
+         * <p>The token used to start the next query.</p>
          * 
          * <strong>example:</strong>
-         * <hr>
+         * <p>000</p>
          */
         public Builder nextToken(String nextToken) {
             this.putQueryParameter("next_token", nextToken);
@@ -143,7 +143,7 @@ public class ListTagResourcesRequest extends Request {
         }
 
         /**
-         * <p>The list of resource IDs to query.</p>
+         * <p>The IDs of the resources to query.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -157,8 +157,7 @@ public class ListTagResourcesRequest extends Request {
         }
 
         /**
-         * <p>The resource type.</p>
-         * <p>Valid values:</p>
+         * <p>The resource type. Valid values:</p>
          * <ul>
          * <li>CLUSTER: cluster.</li>
          * </ul>
@@ -174,10 +173,10 @@ public class ListTagResourcesRequest extends Request {
         }
 
         /**
-         * <p>The list of tags to query. You can specify a maximum of 20 tags.</p>
+         * <p>The tags to query. You can specify up to 20 tags.</p>
          * 
          * <strong>example:</strong>
-         * <p>[{&quot;key&quot;:&quot;env&quot;,&quot;value&quot;,&quot;dev&quot;},{&quot;key&quot;:&quot;dev&quot;, &quot;value&quot;:&quot;IT&quot;}]</p>
+         * <p>[{&quot;key&quot;: &quot;env&quot;, &quot;value&quot;: &quot;dev&quot;}, {&quot;key&quot;: &quot;dev&quot;, &quot;value&quot;: &quot;IT&quot;}]</p>
          */
         public Builder tags(java.util.List<Tag> tags) {
             String tagsShrink = shrink(tags, "tags", "json");

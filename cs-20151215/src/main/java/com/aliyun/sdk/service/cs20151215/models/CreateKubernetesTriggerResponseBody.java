@@ -106,7 +106,7 @@ public class CreateKubernetesTriggerResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The action of the trigger. For example, <code>redeploy</code>: Redeploys the resources.</p>
+         * <p>The action of the trigger. For example, <code>redeploy</code> indicates redeployment.</p>
          * 
          * <strong>example:</strong>
          * <p>redeploy</p>
@@ -139,7 +139,7 @@ public class CreateKubernetesTriggerResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The project name of the trigger.</p>
+         * <p>The name of the trigger project.</p>
          * 
          * <strong>example:</strong>
          * <p>default/test-app</p>
@@ -150,10 +150,13 @@ public class CreateKubernetesTriggerResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The type of the trigger. Valid values:</p>
+         * <p>The type of the trigger.</p>
+         * <p>Valid values:</p>
          * <ul>
-         * <li><code>deployment</code>: The trigger for stateless applications.</li>
-         * <li><code>application</code>: The trigger for applications in Hybrid Cloud Application Center.</li>
+         * <li><p><code>deployment</code>: the trigger for stateless applications. </p>
+         * </li>
+         * <li><p><code>application</code>: the trigger for Hybrid Cloud Application Center applications.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>

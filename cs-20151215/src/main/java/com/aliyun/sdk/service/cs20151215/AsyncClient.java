@@ -105,7 +105,7 @@ public interface AsyncClient extends SdkAutoCloseable {
     /**
      * <b>description</b> :
      * <blockquote>
-     * <p>Notice: This API is not yet available. Stay tuned.</p>
+     * <p>Notice: This API is not yet available. Stay tuned.</notice></p>
      * </blockquote>
      * 
      * @param request the request parameters of CreateAutoRepairPolicy  CreateAutoRepairPolicyRequest
@@ -232,6 +232,9 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<DeleteClusterInspectConfigResponse> deleteClusterInspectConfig(DeleteClusterInspectConfigRequest request);
 
     /**
+     * <b>description</b> :
+     * <p>前置条件：集群需处于 running 状态（可通过 DescribeClustersV1 查询集群 state）；集群处于 initial、unavailable、failed 等非 running 状态时调用会返回 InvalidClusterStatus.Forbidden(400)。</p>
+     * 
      * @param request the request parameters of DeleteClusterNodepool  DeleteClusterNodepoolRequest
      * @return DeleteClusterNodepoolResponse
      */
@@ -261,6 +264,9 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<DeleteKubernetesTriggerResponse> deleteKubernetesTrigger(DeleteKubernetesTriggerRequest request);
 
     /**
+     * <b>description</b> :
+     * <p>前置条件：目标组件实例需处于 active 状态（可通过 ListNodePoolComponentInstances 查询当前状态）；处于 installing、upgrading 等中间状态时需等待状态变更为 active 后再卸载，否则返回 InvalidNodePoolStatus.Forbidden。</p>
+     * 
      * @param request the request parameters of DeleteNodePoolComponentInstance  DeleteNodePoolComponentInstanceRequest
      * @return DeleteNodePoolComponentInstanceResponse
      */
@@ -382,12 +388,12 @@ public interface AsyncClient extends SdkAutoCloseable {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>When removing nodes, perform standard operations through this API or the <a href="https://cs.console.aliyun.com">Container Service console</a>. Do not manually remove nodes by running the <code>kubectl delete node</code> command.</li>
-     * <li>Do not actively release nodes or remove instances directly in the ECS or Auto Scaling console or by calling related APIs. Do not allow nodes to be passively released because a subscription instance expires. In these cases, the nodes are directly shut down and automatically removed from the Container Service console.</li>
-     * <li>If the expected number of nodes is configured for a node pool, the node pool automatically scales out instances based on the configurations to maintain the expected number of nodes.</li>
-     * <li>Removing nodes involves pod migration, which may affect your services. Perform this operation during off-peak hours. Unexpected risks may occur during the operation. Back up your data in advance.</li>
-     * <li>When removing nodes, ACK performs drain operations. Ensure that other nodes in the cluster have sufficient resources to prevent application pods from failing to be scheduled.</li>
-     * <li>Check the node affinity rules and scheduling policies of the pods on the nodes to be removed to ensure that the pods can be scheduled to other nodes.</li>
+     * <li>When removing a node, perform standard operations through this API or the <a href="https://cs.console.aliyun.com">Container Service console</a>. Do not manually remove nodes by running the <code>kubectl delete node</code> command.</li>
+     * <li>Do not actively release nodes or remove instances directly in the ECS or Auto Scaling console or by calling related APIs, or passively release nodes when a subscription instance expires. In these cases, the nodes are directly shut down and automatically removed from the Container Service console.</li>
+     * <li>If a desired number of nodes is configured for a node pool, the node pool automatically scales out instances based on the configurations to maintain the node count at the desired value.</li>
+     * <li>Removing a node involves pod migration, which may affect your services. Perform this operation during off-peak hours. Unexpected risks may occur during the operation. Back up your data in advance.</li>
+     * <li>When a node is removed, ACK drains the node. Ensure that other nodes in the cluster have sufficient resources to prevent scheduling failures for application pods.</li>
+     * <li>Check the node affinity rules and scheduling policies of the pods on the node to be removed to ensure that the pods can be scheduled to other nodes after the node is removed.</li>
      * </ul>
      * 
      * @param request the request parameters of DescribeClusterNodePools  DescribeClusterNodePoolsRequest
@@ -503,6 +509,9 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<DescribePolicyDetailsResponse> describePolicyDetails(DescribePolicyDetailsRequest request);
 
     /**
+     * <b>description</b> :
+     * <p>前置条件：集群需已安装 gatekeeper 与 policy-template-controller 组件（或托管版 managed-gatekeeper 与 managed-policy-template-controller），否则返回 InvalidOperation.NotInstallRequiredAddon(400)。如需审计相关统计，可另安装日志组件 logtail-ds 或 loongcollector。上述组件可通过 InstallClusterAddons 安装。</p>
+     * 
      * @param request the request parameters of DescribePolicyGovernanceInCluster  DescribePolicyGovernanceInClusterRequest
      * @return DescribePolicyGovernanceInClusterResponse
      */
@@ -691,7 +700,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>The standalone native AG-UI API that returns a text/event-stream upon successful stream establishment.</p>
+     * <p>The standalone native AG-UI endpoint that returns text/event-stream after a stream is successfully established.</p>
      * 
      * @param request the request parameters of InvokeAgent  InvokeAgentRequest
      * @return InvokeAgentResponse
@@ -786,6 +795,12 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<ListOperationPlansForRegionResponse> listOperationPlansForRegion(ListOperationPlansForRegionRequest request);
 
     /**
+     * @param request the request parameters of ListSessions  ListSessionsRequest
+     * @return ListSessionsResponse
+     */
+    CompletableFuture<ListSessionsResponse> listSessions(ListSessionsRequest request);
+
+    /**
      * @param request the request parameters of ListTagResources  ListTagResourcesRequest
      * @return ListTagResourcesResponse
      */
@@ -814,7 +829,7 @@ public interface AsyncClient extends SdkAutoCloseable {
     /**
      * <b>description</b> :
      * <blockquote>
-     * <p>Notice: This API is not yet available. Stay tuned.</p>
+     * <p>Notice: This API is not yet available. Stay tuned.</notice></p>
      * </blockquote>
      * 
      * @param request the request parameters of ModifyAutoRepairPolicy  ModifyAutoRepairPolicyRequest
@@ -868,7 +883,7 @@ public interface AsyncClient extends SdkAutoCloseable {
     /**
      * <b>description</b> :
      * <blockquote>
-     * <p>ACK allows you to modify the kubelet configurations of nodes in a node pool. After the modification, the new configurations automatically take effect on the existing nodes in the node pool and are applied to newly added nodes.</p>
+     * <p>Container Service for Kubernetes (ACK) allows you to modify the kubelet configurations of nodes in a node pool. After the modification, the new configurations automatically take effect on the existing nodes in the node pool. New nodes added to the node pool also use the new configurations.</p>
      * </blockquote>
      * 
      * @param request the request parameters of ModifyNodePoolNodeConfig  ModifyNodePoolNodeConfigRequest
@@ -902,9 +917,9 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<PauseClusterUpgradeResponse> pauseClusterUpgrade(PauseClusterUpgradeRequest request);
 
     /**
-     * @deprecated OpenAPI PauseComponentUpgrade is deprecated, please use CS::2015-12-15::PauseTask instead.  * @description 暂停集群组件的升级任务。
-     * 请求说明：该接口为 POST 请求，请求体不可为空，至少需传入空 JSON 对象 `{}`，否则返回 400（Request body can\\"t be empty）。
-     * > 该接口已废弃，建议改用 PauseTask 暂停组件升级任务。
+     * @deprecated OpenAPI PauseComponentUpgrade is deprecated, please use CS::2015-12-15::PauseTask instead.  * @description Pauses the upgrade task for a cluster component.
+     * Request description: This operation uses the POST method. The request body cannot be empty. You must pass at least an empty JSON object `{}`. Otherwise, a 400 error (Request body can\\"t be empty) is returned.
+     * > **[Deprecated]** This operation is deprecated. Use PauseTask to pause a component upgrade task.
      * 
      * @param request the request parameters of PauseComponentUpgrade  PauseComponentUpgradeRequest
      * @return PauseComponentUpgradeResponse
@@ -941,6 +956,9 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<RemoveNodePoolNodesResponse> removeNodePoolNodes(RemoveNodePoolNodesRequest request);
 
     /**
+     * <b>description</b> :
+     * <p>前置条件：调用账号需已存在服务关联角色 AliyunCSDefaultRole（信任服务 cs.aliyuncs.com），否则调用会返回 EntityNotExist.Role。可在容器服务 ACK 控制台的授权页面完成一键授权，或通过 RAM CreateRole 创建该角色，信任策略中 Principal.Service 设置为 cs.aliyuncs.com；角色创建后可能需要等待短暂时间生效。</p>
+     * 
      * @param request the request parameters of RepairClusterNodePool  RepairClusterNodePoolRequest
      * @return RepairClusterNodePoolResponse
      */
@@ -1085,10 +1103,10 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Do not disable or delete the KMS key used for encryption at rest in the KMS console or by calling API operations while enabling or disabling the feature, or after the feature is enabled. Otherwise, the API server of the cluster becomes unavailable. As a result, objects such as Secrets and ServiceAccounts cannot be retrieved, which affects the normal operation of your applications. For more information, see <a href="https://help.aliyun.com/document_detail/177372.html">Use Alibaba Cloud KMS to encrypt Secrets at rest</a>.</p>
+     * <p>Do not use the KMS console or OpenAPI to disable or delete the KMS key used by this feature while enabling or disabling the encryption at rest feature, or after the feature is successfully enabled. Otherwise, the cluster API server becomes unavailable, which prevents you from retrieving objects such as Secrets and ServiceAccounts and affects the normal operation of your applications. For more information, see <a href="https://help.aliyun.com/document_detail/177372.html">Use Alibaba Cloud KMS to encrypt Secrets at rest</a>.</p>
      * <ul>
-     * <li>The user or role that calls this API operation must be granted the required cluster RBAC permissions, such as the O&amp;M engineer or administrator permissions. Otherwise, the &quot;ForbiddenUpdateKMSState&quot; error code is returned.</li>
-     * <li>After this API operation is successfully called, the cluster status changes to &quot;Updating&quot;. After the update is complete, the cluster status changes back to &quot;Running&quot;. You must wait at least 5 minutes after an update is complete before you can call this API operation for the same cluster again. Otherwise, the &quot;409&quot; status code is returned.</li>
+     * <li>The user or role that calls this API must be granted the required cluster RBAC permissions (O&amp;M engineer or administrator permissions). Otherwise, the &quot;ForbiddenUpdateKMSState&quot; error code is returned.</li>
+     * <li>After this API is successfully called, the cluster status changes to &quot;Updating&quot;. After the update is complete, the cluster status changes back to &quot;Running&quot;. After an update is complete for a cluster, you must wait at least 5 minutes before calling this API again. Otherwise, the &quot;409&quot; status code is returned.</li>
      * </ul>
      * 
      * @param request the request parameters of UpdateKMSEncryption  UpdateKMSEncryptionRequest
@@ -1135,13 +1153,13 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>After you successfully call the UpgradeCluster operation, the API returns the task_id of the upgrade task. You can manage the task by calling the following task operations:</p>
+     * <p>After you successfully call the UpgradeCluster operation, the API returns the <code>task_id</code> of the upgrade task. You can manage the task by calling the following task operations:</p>
      * <ul>
      * <li><a href="https://help.aliyun.com/document_detail/2667985.html">Call DescribeTaskInfo to query task details</a></li>
      * <li><a href="https://help.aliyun.com/document_detail/2667986.html">Call PauseTask to pause a running task</a></li>
      * <li><a href="https://help.aliyun.com/document_detail/2667987.html">Call ResumeTask to resume a paused task</a></li>
      * <li><a href="https://help.aliyun.com/document_detail/2667988.html">Call CancelTask to cancel a running task</a><blockquote>
-     * <p>Notice: Starting from July 4, 2026, the request parameters rolling_policy and rolling_policy.max_parallelism no longer take effect. Use <a href="https://help.aliyun.com/document_detail/2667922.html">UpgradeClusterNodepool</a> to upgrade worker nodes. For more information about the changes, see <a href="https://help.aliyun.com/document_detail/2932733.html">Announcement on changes to request and response parameters of ACK cluster management operations and operation deprecation</a>.</notice></p>
+     * <p>Notice: Starting July 4, 2026, the request parameters rolling_policy and rolling_policy.max_parallelism no longer take effect. Use <a href="https://help.aliyun.com/document_detail/2667922.html">UpgradeClusterNodepool</a> to upgrade worker nodes. For more information, see <a href="https://help.aliyun.com/document_detail/2932733.html">Announcement on changes to request and response parameters of ACK cluster management operations and operation deprecation</a>.</notice></p>
      * </blockquote>
      * </li>
      * </ul>

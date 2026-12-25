@@ -88,7 +88,7 @@ public class ListNodePoolComponentsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The maximum number of results per page. Default value: 200.</p>
+         * <p>The maximum number of results to return. Default value: 200.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>

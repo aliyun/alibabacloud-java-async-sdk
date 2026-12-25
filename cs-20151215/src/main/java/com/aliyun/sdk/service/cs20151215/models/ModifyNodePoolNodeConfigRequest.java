@@ -145,7 +145,7 @@ public class ModifyNodePoolNodeConfigRequest extends Request {
         } 
 
         /**
-         * <p>The cluster ID.</p>
+         * <p>The ID of the cluster.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -158,7 +158,7 @@ public class ModifyNodePoolNodeConfigRequest extends Request {
         }
 
         /**
-         * <p>The node pool ID.</p>
+         * <p>The ID of the node pool.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -171,7 +171,7 @@ public class ModifyNodePoolNodeConfigRequest extends Request {
         }
 
         /**
-         * <p>The containerd runtime configurations.</p>
+         * <p>The containerd runtime configuration.</p>
          */
         public Builder containerdConfig(ContainerdConfig containerdConfig) {
             this.putBodyParameter("containerd_config", containerdConfig);
@@ -275,7 +275,7 @@ public class ModifyNodePoolNodeConfigRequest extends Request {
             } 
 
             /**
-             * <p>The hugepage configurations.</p>
+             * <p>The hugepage configuration.</p>
              */
             public Builder hugepage(Hugepage hugepage) {
                 this.hugepage = hugepage;
@@ -361,7 +361,7 @@ public class ModifyNodePoolNodeConfigRequest extends Request {
             }
 
             /**
-             * <p>Nodes in the node pool are updated in batches. This parameter specifies the maximum number of nodes that can be updated in parallel in each batch.</p>
+             * <p>Node updates in the node pool are performed in batches. This parameter specifies the maximum number of nodes that can be updated in parallel in each batch.</p>
              * <p>Valid values: 1 to 10.</p>
              * <p>Default value: 10.</p>
              * 

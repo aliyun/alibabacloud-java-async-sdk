@@ -261,7 +261,7 @@ public class InvokeAgentResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The tool output text for the TOOL_CALL_RESULT event, which may be truncated.</p>
+         * <p>The output text of the tool for the TOOL_CALL_RESULT event. The text may be truncated.</p>
          * 
          * <strong>example:</strong>
          * <p>done</p>
@@ -272,7 +272,7 @@ public class InvokeAgentResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The incremental fragment of text, reasoning, or tool parameters. Fragments with the same ID are concatenated in order.</p>
+         * <p>The incremental fragment of text, reasoning, or tool parameters. Fragments with the same ID are concatenated in sequence.</p>
          * 
          * <strong>example:</strong>
          * <p>Hello</p>
@@ -338,7 +338,7 @@ public class InvokeAgentResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The role of the message. The role is assistant for text messages and tool for tool results.</p>
+         * <p>The role of the message. The role is assistant for current text messages and tool for tool results.</p>
          * 
          * <strong>example:</strong>
          * <p>assistant</p>
@@ -360,7 +360,7 @@ public class InvokeAgentResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The session snapshot for the STATE_SNAPSHOT event, which includes sessionId and requestId.</p>
+         * <p>The thread snapshot for the STATE_SNAPSHOT event, which includes sessionId and requestId.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;sessionId&quot;:&quot;abcdef0123456789abcdef0123456789&quot;,&quot;requestId&quot;:&quot;req-1&quot;}</p>
@@ -371,7 +371,7 @@ public class InvokeAgentResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The thread ID for RUN_STARTED and RUN_FINISHED events. It is consistent with the request and the session snapshot.</p>
+         * <p>The thread ID for RUN_STARTED and RUN_FINISHED events. This ID is consistent with the request and the thread snapshot.</p>
          * 
          * <strong>example:</strong>
          * <p>abcdef0123456789abcdef0123456789</p>
@@ -382,7 +382,7 @@ public class InvokeAgentResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The tool invoke ID. It associates TOOL_CALL_START/ARGS/END/RESULT events with approval interrupts.</p>
+         * <p>The tool invoke ID. This ID associates TOOL_CALL_START, ARGS, END, and RESULT events with approval breaks.</p>
          * 
          * <strong>example:</strong>
          * <p>call-1</p>
@@ -404,7 +404,7 @@ public class InvokeAgentResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The event type of the SSE data object. For the required fields of each event type, see the response description.</p>
+         * <p>The event type of the Server-Sent Events (SSE) data object. For the required fields of each event type, see the response description.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -416,7 +416,7 @@ public class InvokeAgentResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The extension value of the CUSTOM event, which can be any JSON object or null.</p>
+         * <p>The extension value of the CUSTOM event. The value can be any JSON object or null.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;reference&quot;:null,&quot;actions&quot;:[],&quot;messageId&quot;:null}</p>
@@ -563,7 +563,7 @@ public class InvokeAgentResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The interrupt ID, which is used as resume[].interruptId when resuming the run.</p>
+             * <p>The ID of the interrupt. This ID is used as resume[].interruptId when resuming the run.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -578,7 +578,7 @@ public class InvokeAgentResponseBody extends TeaModel {
              * <p>The approval description or follow-up question text displayed to the user.</p>
              * 
              * <strong>example:</strong>
-             * <p>Do you want to proceed?</p>
+             * <p>Execute?</p>
              */
             public Builder message(String message) {
                 this.message = message;
@@ -586,7 +586,7 @@ public class InvokeAgentResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The optional extension information of the interrupt, which cannot replace tool events.</p>
+             * <p>The optional extension information of the interrupt. This information cannot replace tool events.</p>
              * 
              * <strong>example:</strong>
              * <p>{}</p>
@@ -609,7 +609,7 @@ public class InvokeAgentResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The JSON Schema for the response. Tool approval requires decision=yes/no, and follow-up questions use strings.</p>
+             * <p>The JSON schema of the response. Tool approval requires decision=yes/no, and follow-up questions use strings.</p>
              * 
              * <strong>example:</strong>
              * <p>{&quot;type&quot;:&quot;object&quot;,&quot;properties&quot;:{&quot;decision&quot;:{&quot;type&quot;:&quot;string&quot;,&quot;enum&quot;:[&quot;yes&quot;,&quot;no&quot;]}},&quot;required&quot;:[&quot;decision&quot;]}</p>
@@ -620,7 +620,7 @@ public class InvokeAgentResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The optional associated tool invoke ID, which is the same as the toolCallId of the preceding TOOL_CALL_START event.</p>
+             * <p>The optional associated tool invoke ID. This ID is the same as the toolCallId of the preceding TOOL_CALL_START event.</p>
              * 
              * <strong>example:</strong>
              * <p>call-1</p>
@@ -702,7 +702,7 @@ public class InvokeAgentResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The outcome type. A value of success indicates normal completion, and interrupt indicates waiting for a response. When the value is interrupt, the interrupts array contains at least one item.</p>
+             * <p>The outcome type. A value of success indicates normal completion. A value of interrupt indicates waiting for a response, and the interrupts array contains at least one item.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>

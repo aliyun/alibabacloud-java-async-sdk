@@ -74,7 +74,7 @@ public class InstallClusterAddonsRequest extends Request {
         } 
 
         /**
-         * <p>The ID of the cluster.</p>
+         * <p>The cluster ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -88,9 +88,6 @@ public class InstallClusterAddonsRequest extends Request {
 
         /**
          * <p>The request body parameters.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>ags-metrics-collector</p>
          */
         public Builder body(java.util.List<InstallClusterAddonsRequestBody> body) {
             this.putBodyParameter("body", body);
@@ -184,7 +181,7 @@ public class InstallClusterAddonsRequest extends Request {
             }
 
             /**
-             * <p>The name of the component. You can call the <a href="https://help.aliyun.com/document_detail/2667939.html">ListAddons</a> operation to query the information about available components, including component names and versions.</p>
+             * <p>The component name. You can call the <a href="https://help.aliyun.com/document_detail/2667939.html">ListAddons</a> operation to query the information about available components, including the component names and versions.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -196,7 +193,7 @@ public class InstallClusterAddonsRequest extends Request {
             }
 
             /**
-             * <p>The version of the component. You can call the <a href="https://help.aliyun.com/document_detail/2667939.html">ListAddons</a> operation to query the information about available components, including component names and versions.</p>
+             * <p>The component version. You can call the <a href="https://help.aliyun.com/document_detail/2667939.html">ListAddons</a> operation to query the information about available components, including the component names and versions.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>

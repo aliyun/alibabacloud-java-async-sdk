@@ -75,7 +75,7 @@ public class DescribeClusterNodePoolDetailRequest extends Request {
         } 
 
         /**
-         * <p>クラスターの ID。</p>
+         * <p>The cluster ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -88,7 +88,7 @@ public class DescribeClusterNodePoolDetailRequest extends Request {
         }
 
         /**
-         * <p>ノードプールの ID。</p>
+         * <p>The node pool ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

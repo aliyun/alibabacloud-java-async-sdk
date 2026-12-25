@@ -256,7 +256,7 @@ public class DescribeTaskInfoResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The error message of the node fault.</p>
+         * <p>The error message of the task.</p>
          */
         public Builder error(Error error) {
             this.error = error;
@@ -273,6 +273,9 @@ public class DescribeTaskInfoResponseBody extends TeaModel {
 
         /**
          * <p>The output of the task.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;i-example&quot;:&quot;success to bootstrap machines i-example&quot;}</p>
          */
         public Builder outputs(java.util.Map<String, ?> outputs) {
             this.outputs = outputs;
@@ -281,6 +284,9 @@ public class DescribeTaskInfoResponseBody extends TeaModel {
 
         /**
          * <p>The task parameters.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;instances&quot;:[&quot;i-example&quot;],&quot;keep_instance_name&quot;:true}</p>
          */
         public Builder parameters(java.util.Map<String, ?> parameters) {
             this.parameters = parameters;
@@ -312,7 +318,7 @@ public class DescribeTaskInfoResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The execution target of the task.</p>
+         * <p>The execution object of the task.</p>
          */
         public Builder target(Target target) {
             this.target = target;
@@ -339,7 +345,7 @@ public class DescribeTaskInfoResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The task type. The type of a scale-out task is <code>cluster_scaleout</code>.</p>
+         * <p>The task type. For a scale-out task, the value is <code>cluster_scaleout</code>.</p>
          * 
          * <strong>example:</strong>
          * <p>cluster_scaleout</p>
@@ -716,7 +722,7 @@ public class DescribeTaskInfoResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The end time of the task stage. The format is YYYY-MM-DD HH:mm:ss.</p>
+             * <p>The end time of the task stage. Format: YYYY-MM-DD HH:mm:ss.</p>
              * 
              * <strong>example:</strong>
              * <p>2022-12-15 23:00:00</p>
@@ -739,6 +745,9 @@ public class DescribeTaskInfoResponseBody extends TeaModel {
 
             /**
              * <p>The output of the task stage.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>{&quot;i-example&quot;:&quot;success to bootstrap machines i-example&quot;}</p>
              */
             public Builder outputs(java.util.Map<String, ?> outputs) {
                 this.outputs = outputs;
@@ -746,7 +755,7 @@ public class DescribeTaskInfoResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The start time of the task stage. The format is YYYY-MM-DD HH:mm:ss.</p>
+             * <p>The start time of the task stage. Format: YYYY-MM-DD HH:mm:ss.</p>
              * 
              * <strong>example:</strong>
              * <p>2022-12-15 23:00:00</p>
@@ -827,7 +836,7 @@ public class DescribeTaskInfoResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The ID of the task execution target.</p>
+             * <p>The ID of the execution object.</p>
              * 
              * <strong>example:</strong>
              * <p>c78592bfe92244365b3c3ad47f1de****</p>
@@ -838,7 +847,7 @@ public class DescribeTaskInfoResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The object type of the execute target of the node.</p>
+             * <p>The object type of the node to execute.</p>
              * 
              * <strong>example:</strong>
              * <p>cluster</p>
@@ -908,7 +917,7 @@ public class DescribeTaskInfoResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The resource operated by the task. For example, if the operated resource during scale-out is an instance, this value is the instance ID.</p>
+             * <p>The resource operated by the task. For example, if the task is a scale-out task and the operated resource is an instance, this value is the instance ID.</p>
              * 
              * <strong>example:</strong>
              * <p>i-xxx</p>

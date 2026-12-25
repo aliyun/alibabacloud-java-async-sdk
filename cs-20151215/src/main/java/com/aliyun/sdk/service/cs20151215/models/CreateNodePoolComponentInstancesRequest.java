@@ -154,7 +154,7 @@ public class CreateNodePoolComponentInstancesRequest extends Request {
         }
 
         /**
-         * <p>The list of nodes specified for the rolling update. Default value: all nodes.</p>
+         * <p>The list of nodes specified for the rolling update. By default, all nodes are updated.</p>
          */
         public Builder nodeNames(java.util.List<String> nodeNames) {
             this.putBodyParameter("node_names", nodeNames);
@@ -231,7 +231,7 @@ public class CreateNodePoolComponentInstancesRequest extends Request {
             } 
 
             /**
-             * <p>The environment variable name.</p>
+             * <p>The name of the environment variable.</p>
              * 
              * <strong>example:</strong>
              * <p>LOG_LEVEL</p>
@@ -242,7 +242,7 @@ public class CreateNodePoolComponentInstancesRequest extends Request {
             }
 
             /**
-             * <p>The environment variable value.</p>
+             * <p>The value of the environment variable.</p>
              * 
              * <strong>example:</strong>
              * <p>info</p>
@@ -405,7 +405,7 @@ public class CreateNodePoolComponentInstancesRequest extends Request {
             } 
 
             /**
-             * <p>The component configuration.</p>
+             * <p>The configuration of the component.</p>
              */
             public Builder config(Config config) {
                 this.config = config;
@@ -413,7 +413,7 @@ public class CreateNodePoolComponentInstancesRequest extends Request {
             }
 
             /**
-             * <p>The component name.</p>
+             * <p>The name of the component.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -425,7 +425,7 @@ public class CreateNodePoolComponentInstancesRequest extends Request {
             }
 
             /**
-             * <p>The component version.</p>
+             * <p>The version of the component.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -522,7 +522,7 @@ public class CreateNodePoolComponentInstancesRequest extends Request {
             } 
 
             /**
-             * <p>The upgrade interval between batches, in seconds. Default value: 0.</p>
+             * <p>The interval between batches in seconds. Default value: 0.</p>
              * 
              * <strong>example:</strong>
              * <p>10</p>
@@ -533,7 +533,7 @@ public class CreateNodePoolComponentInstancesRequest extends Request {
             }
 
             /**
-             * <p>The maximum number of nodes allowed to fail during the rolling update. Default value: 0. A value of 0 indicates that the task fails if any node fails. A value greater than 0 indicates that the task fails and stops if the cumulative number of failed nodes exceeds this value.</p>
+             * <p>The maximum number of nodes that can fail during the rolling update. Default value: 0. A value of 0 indicates that the task fails if any node fails. A value greater than 0 indicates that the task fails and stops if the cumulative number of failed nodes exceeds this value.</p>
              * 
              * <strong>example:</strong>
              * <p>0</p>
@@ -544,7 +544,7 @@ public class CreateNodePoolComponentInstancesRequest extends Request {
             }
 
             /**
-             * <p>The maximum number of parallel operations per batch. Default value: 1.</p>
+             * <p>The maximum number of parallel updates per batch. Default value: 1.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -555,7 +555,7 @@ public class CreateNodePoolComponentInstancesRequest extends Request {
             }
 
             /**
-             * <p>The automatic pause policy during the node upgrade. Valid values: NotPause, FirstBatch, and EveryBatch. Default value: NotPause.</p>
+             * <p>The auto-pause policy during the node upgrade process. Valid values: NotPause, FirstBatch, and EveryBatch. Default value: NotPause.</p>
              * 
              * <strong>example:</strong>
              * <p>NotPause</p>

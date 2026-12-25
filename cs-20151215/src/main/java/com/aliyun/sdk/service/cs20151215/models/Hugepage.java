@@ -119,7 +119,10 @@ public class Hugepage extends TeaModel {
         } 
 
         /**
-         * khugepagedAllocSleepMillisecs.
+         * <p>The amount of time that khugepaged waits before retrying after failing to allocate a large page. Unit: milliseconds.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>120000</p>
          */
         public Builder khugepagedAllocSleepMillisecs(Long khugepagedAllocSleepMillisecs) {
             this.khugepagedAllocSleepMillisecs = khugepagedAllocSleepMillisecs;
@@ -127,7 +130,10 @@ public class Hugepage extends TeaModel {
         }
 
         /**
-         * khugepagedDefrag.
+         * <p>Specifies whether khugepaged is allowed to defragment memory when attempting to merge large pages. 0 indicates disabled, and 1 indicates enabled.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>0</p>
          */
         public Builder khugepagedDefrag(Long khugepagedDefrag) {
             this.khugepagedDefrag = khugepagedDefrag;
@@ -135,7 +141,10 @@ public class Hugepage extends TeaModel {
         }
 
         /**
-         * khugepagedPagesToScan.
+         * <p>The number of memory pages that khugepaged scans in each cycle. Unit: pages.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>4096</p>
          */
         public Builder khugepagedPagesToScan(Long khugepagedPagesToScan) {
             this.khugepagedPagesToScan = khugepagedPagesToScan;
@@ -143,7 +152,10 @@ public class Hugepage extends TeaModel {
         }
 
         /**
-         * khugepagedScanSleepMillisecs.
+         * <p>The wait time between two scan cycles of khugepaged. Unit: milliseconds.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>10000</p>
          */
         public Builder khugepagedScanSleepMillisecs(Long khugepagedScanSleepMillisecs) {
             this.khugepagedScanSleepMillisecs = khugepagedScanSleepMillisecs;
@@ -151,7 +163,10 @@ public class Hugepage extends TeaModel {
         }
 
         /**
-         * transparentDefrag.
+         * <p>The memory defragmentation policy used when allocating transparent huge pages. For example, <code>madvise</code> indicates that synchronous defragmentation is performed only on memory regions marked by applications with <code>MADV_HUGEPAGE</code>.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>madvise</p>
          */
         public Builder transparentDefrag(String transparentDefrag) {
             this.transparentDefrag = transparentDefrag;
@@ -159,7 +174,10 @@ public class Hugepage extends TeaModel {
         }
 
         /**
-         * transparentEnabled.
+         * <p>The enablement mode for transparent huge pages. For example, <code>always</code> indicates that transparent huge pages are enabled system-wide.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>always</p>
          */
         public Builder transparentEnabled(String transparentEnabled) {
             this.transparentEnabled = transparentEnabled;

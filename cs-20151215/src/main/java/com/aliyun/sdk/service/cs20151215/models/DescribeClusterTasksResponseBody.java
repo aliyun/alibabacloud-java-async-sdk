@@ -94,6 +94,9 @@ public class DescribeClusterTasksResponseBody extends TeaModel {
 
         /**
          * <p>The pagination token.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>0123456789ab4cde8f0123456789abcd</p>
          */
         public Builder nextToken(String nextToken) {
             this.nextToken = nextToken;
@@ -120,7 +123,7 @@ public class DescribeClusterTasksResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The array of tasks.</p>
+         * <p>The task array.</p>
          */
         public Builder tasks(java.util.List<Tasks> tasks) {
             this.tasks = tasks;
@@ -210,7 +213,7 @@ public class DescribeClusterTasksResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of items per page.</p>
+             * <p>The number of entries per page.</p>
              * 
              * <strong>example:</strong>
              * <p>10</p>
@@ -435,7 +438,7 @@ public class DescribeClusterTasksResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The node fault message.</p>
+             * <p>The task fault message.</p>
              */
             public Builder error(Error error) {
                 this.error = error;
@@ -443,7 +446,7 @@ public class DescribeClusterTasksResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The task status.</p>
+             * <p>The task state.</p>
              * 
              * <strong>example:</strong>
              * <p>success</p>

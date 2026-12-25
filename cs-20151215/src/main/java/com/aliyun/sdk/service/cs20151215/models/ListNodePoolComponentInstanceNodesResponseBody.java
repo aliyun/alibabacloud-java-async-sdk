@@ -93,7 +93,7 @@ public class ListNodePoolComponentInstanceNodesResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The maximum number of records returned in a single response for pagination.</p>
+         * <p>The maximum number of records to return in a single response for pagination.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -115,7 +115,7 @@ public class ListNodePoolComponentInstanceNodesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The list of nodes.</p>
+         * <p>The node list.</p>
          */
         public Builder nodeList(java.util.List<NodeList> nodeList) {
             this.nodeList = nodeList;
@@ -280,7 +280,7 @@ public class ListNodePoolComponentInstanceNodesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The custom configuration revision of the component on the node.</p>
+             * <p>The custom configuration version number of the component on the node.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -385,7 +385,7 @@ public class ListNodePoolComponentInstanceNodesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The detailed information about the component on the node.</p>
+             * <p>The details object of the component on the node.</p>
              */
             public Builder component(Component component) {
                 this.component = component;

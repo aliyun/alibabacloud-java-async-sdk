@@ -80,7 +80,7 @@ public class ModifyNodePoolNodeConfigResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The node pool ID.</p>
+         * <p>The ID of the node pool.</p>
          * 
          * <strong>example:</strong>
          * <p>np737c3ac1ac684703b9e10673aa2c****</p>
@@ -91,7 +91,7 @@ public class ModifyNodePoolNodeConfigResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID.</p>
+         * <p>The ID of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>D7631D83-6E98-1949-B665-766A62****</p>
@@ -102,7 +102,7 @@ public class ModifyNodePoolNodeConfigResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The task ID.</p>
+         * <p>The ID of the task.</p>
          * 
          * <strong>example:</strong>
          * <p>T-5fd211e924e1d00787****</p>

@@ -355,7 +355,7 @@ public class DescribePolicyInstancesResponse extends Response {
             } 
 
             /**
-             * <p>The UID of the policy instance enforcer.</p>
+             * <p>The UID of the policy instance implementer.</p>
              * 
              * <strong>example:</strong>
              * <p>16298168****</p>
@@ -443,12 +443,12 @@ public class DescribePolicyInstancesResponse extends Response {
             }
 
             /**
-             * <p>The enforcement scope of the policy instance. A value of &quot;*&quot; indicates all namespaces in the cluster. Otherwise, the names of the target namespaces are returned, separated by commas (,).</p>
+             * <p>The enforcement scope of the policy instance.</p>
+             * <p>A value of * indicates all namespaces in the cluster.</p>
+             * <p>Otherwise, the names of the affected namespaces are returned. Multiple namespaces are separated by commas (,).</p>
              * 
              * <strong>example:</strong>
-             * <ul>
-             * <li></li>
-             * </ul>
+             * <p>nwnyxfi</p>
              */
             public Builder policyScope(String policyScope) {
                 this.policyScope = policyScope;
@@ -473,7 +473,7 @@ public class DescribePolicyInstancesResponse extends Response {
             }
 
             /**
-             * <p><strong>[Deprecated]</strong> The creation time. Do not use this parameter.</p>
+             * <p><strong>[Deprecated]</strong> The creation time. Do not use this field.</p>
              * 
              * <strong>example:</strong>
              * <p>2024-10-29T18:09:12+08:00</p>
@@ -484,7 +484,7 @@ public class DescribePolicyInstancesResponse extends Response {
             }
 
             /**
-             * <p><strong>[Deprecated]</strong> The update time. Do not use this parameter.</p>
+             * <p><strong>[Deprecated]</strong> The update time. Do not use this field.</p>
              * 
              * <strong>example:</strong>
              * <p>2024-10-29T18:09:12+08:00</p>
@@ -495,7 +495,7 @@ public class DescribePolicyInstancesResponse extends Response {
             }
 
             /**
-             * <p><strong>[Deprecated]</strong> The resource ID. Do not use this parameter.</p>
+             * <p><strong>[Deprecated]</strong> The resource ID. Do not use this field.</p>
              * 
              * <strong>example:</strong>
              * <p>123456***</p>
@@ -506,7 +506,7 @@ public class DescribePolicyInstancesResponse extends Response {
             }
 
             /**
-             * <p><strong>[Deprecated]</strong> The count of processed violations in the cluster. Do not use this parameter.</p>
+             * <p><strong>[Deprecated]</strong> The count of processed violations in the cluster. Do not use this field.</p>
              * 
              * <strong>example:</strong>
              * <p>0</p>
@@ -517,7 +517,7 @@ public class DescribePolicyInstancesResponse extends Response {
             }
 
             /**
-             * <p><strong>[Deprecated]</strong> The deletion status. Do not use this parameter.</p>
+             * <p><strong>[Deprecated]</strong> The deletion status. Do not use this field.</p>
              * 
              * <strong>example:</strong>
              * <p>0</p>

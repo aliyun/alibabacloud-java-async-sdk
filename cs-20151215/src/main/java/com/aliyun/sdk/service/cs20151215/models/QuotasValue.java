@@ -93,7 +93,7 @@ public class QuotasValue extends TeaModel {
         } 
 
         /**
-         * <p>The quota value. If the quota is exceeded, <a href="https://quotas.console.aliyun.com/products/csk/quotas">submit an application in Quota Center</a> to increase the quota.</p>
+         * <p>The quota value. To increase the quota, <a href="https://quotas.console.aliyun.com/products/csk/quotas">submit an application in Quota Center</a>.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -115,7 +115,7 @@ public class QuotasValue extends TeaModel {
         }
 
         /**
-         * <p>Specifies whether the quota can be adjusted.</p>
+         * <p>Specifies whether the quota is adjustable.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>

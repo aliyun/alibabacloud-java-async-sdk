@@ -87,7 +87,7 @@ public class DescribeRegionsRequest extends Request {
         } 
 
         /**
-         * <p>Filters the returned results by language, such as Chinese or English.</p>
+         * <p>Filters the returned results by Chinese or English.</p>
          * 
          * <strong>example:</strong>
          * <p>zh-CN</p>

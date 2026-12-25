@@ -67,7 +67,7 @@ public class AttachInstancesResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The list of node addition information.</p>
+         * <p>The list of node addition results.</p>
          */
         public Builder list(java.util.List<List> list) {
             this.list = list;

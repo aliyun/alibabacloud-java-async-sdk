@@ -61,6 +61,7 @@ public class PauseTaskRequest extends Request {
 
         /**
          * <p>The task ID.</p>
+         * <p>Note: The task must be in the running state. Only cluster upgrade tasks (cluster_upgrade) can be paused. Calling this operation for other task types may return an error.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

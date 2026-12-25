@@ -167,7 +167,10 @@ public class DescribeEventsForRegionRequest extends Request {
         }
 
         /**
-         * <p>The pagination token. Set the value to the next_token value returned by the previous API call.</p>
+         * <p>The pagination token. Set the value to the next_token value returned from the previous API call.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>0123456789ab4cde8f0123456789abcd</p>
          */
         public Builder nextToken(String nextToken) {
             this.putQueryParameter("next_token", nextToken);
@@ -188,7 +191,7 @@ public class DescribeEventsForRegionRequest extends Request {
         }
 
         /**
-         * <p>The maximum number of results to display per page.</p>
+         * <p>The maximum number of results to display on each page.</p>
          * <p>Valid values: 1 to 100.</p>
          * <p>Default value: 50.</p>
          * 

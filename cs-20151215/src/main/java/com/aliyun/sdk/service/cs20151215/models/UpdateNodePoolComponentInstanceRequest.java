@@ -186,7 +186,7 @@ public class UpdateNodePoolComponentInstanceRequest extends Request {
         }
 
         /**
-         * <p>The component name.</p>
+         * <p>The name of the component.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -199,7 +199,7 @@ public class UpdateNodePoolComponentInstanceRequest extends Request {
         }
 
         /**
-         * <p>The node component configuration.</p>
+         * <p>The configuration of the node component.</p>
          */
         public Builder config(Config config) {
             this.putBodyParameter("config", config);
@@ -238,7 +238,7 @@ public class UpdateNodePoolComponentInstanceRequest extends Request {
         }
 
         /**
-         * <p>The node component version.</p>
+         * <p>The version of the node component.</p>
          * 
          * <strong>example:</strong>
          * <p>1.33.3-aliyun.1</p>
@@ -527,7 +527,7 @@ public class UpdateNodePoolComponentInstanceRequest extends Request {
             }
 
             /**
-             * <p>The automatic pause policy during the node upgrade process. Valid values: NotPause, FirstBatch, and EveryBatch. Default value: NotPause.</p>
+             * <p>The automatic pause policy during the node upgrade. Valid values: NotPause, FirstBatch, and EveryBatch. Default value: NotPause.</p>
              * 
              * <strong>example:</strong>
              * <p>NotPause</p>

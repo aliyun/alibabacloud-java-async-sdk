@@ -205,7 +205,7 @@ public class ModifyAutoRepairPolicyRequest extends Request {
             } 
 
             /**
-             * <p>The name of the incident.</p>
+             * <p>The name of the fault.</p>
              * 
              * <strong>example:</strong>
              * <p>Node.FaultNeedReboot.HOST</p>
@@ -286,7 +286,7 @@ public class ModifyAutoRepairPolicyRequest extends Request {
             } 
 
             /**
-             * <p>The <code>key</code> of the label.</p>
+             * <p>The key of the label.</p>
              * 
              * <strong>example:</strong>
              * <p>k8s.aliyun.com/incident</p>
@@ -297,7 +297,7 @@ public class ModifyAutoRepairPolicyRequest extends Request {
             }
 
             /**
-             * <p>The <code>value</code> of the label.</p>
+             * <p>The value of the label.</p>
              * 
              * <strong>example:</strong>
              * <p>approved</p>
@@ -367,7 +367,7 @@ public class ModifyAutoRepairPolicyRequest extends Request {
             } 
 
             /**
-             * <p>The <code>key</code> of the label.</p>
+             * <p>The key of the label.</p>
              * 
              * <strong>example:</strong>
              * <p>k8s.aliyun.com/incident</p>
@@ -378,7 +378,7 @@ public class ModifyAutoRepairPolicyRequest extends Request {
             }
 
             /**
-             * <p>The <code>value</code> of the label.</p>
+             * <p>The value of the label.</p>
              * 
              * <strong>example:</strong>
              * <p>inquiring</p>
@@ -474,7 +474,7 @@ public class ModifyAutoRepairPolicyRequest extends Request {
             } 
 
             /**
-             * <p>The label configuration for authorization confirmation. Adding the following labels to the node authorizes ACK to execute the operation for this stage. After completing the operation for this stage, ACK automatically removes the authorization inquiry and confirmation labels for this stage. If you do not promptly add the following labels to grant authorization, ACK does not execute the action for this stage or subsequent actions, and the node may remain in an impaired state.</p>
+             * <p>The label configuration for authorization confirmation. When you add the following labels to the node, you authorize ACK to execute the operation for this stage. After completing the operation for this stage, ACK automatically removes the authorization inquiry and confirmation labels corresponding to this stage. If you do not add the following labels to grant authorization in time, ACK will not execute the action for this stage and subsequent actions, and the node may remain in a damaged state.</p>
              */
             public Builder approvedLabel(ApprovedLabel approvedLabel) {
                 this.approvedLabel = approvedLabel;
@@ -584,7 +584,7 @@ public class ModifyAutoRepairPolicyRequest extends Request {
             } 
 
             /**
-             * <p>The parameter settings for the flow.</p>
+             * <p>The parameter settings of the flow.</p>
              */
             public Builder config(java.util.Map<String, ?> config) {
                 this.config = config;
@@ -592,7 +592,7 @@ public class ModifyAutoRepairPolicyRequest extends Request {
             }
 
             /**
-             * <p>The configuration for the manual intervention procedure.</p>
+             * <p>The manual intervention configuration.</p>
              */
             public Builder intervention(Intervention intervention) {
                 this.intervention = intervention;
@@ -670,7 +670,7 @@ public class ModifyAutoRepairPolicyRequest extends Request {
             } 
 
             /**
-             * <p>The list of identified incidents.</p>
+             * <p>The list of identified faults.</p>
              */
             public Builder incidents(java.util.List<Incidents> incidents) {
                 this.incidents = incidents;

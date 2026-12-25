@@ -374,7 +374,7 @@ public class ListNodePoolComponentInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The version number of the component configuration.</p>
+             * <p>The configuration revision of the component.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
