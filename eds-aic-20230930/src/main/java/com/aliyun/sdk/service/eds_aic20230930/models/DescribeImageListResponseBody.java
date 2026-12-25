@@ -254,6 +254,9 @@ public class DescribeImageListResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("ImageRegionList")
         private java.util.List<String> imageRegionList;
 
+        @com.aliyun.core.annotation.NameInMap("ImageSource")
+        private String imageSource;
+
         @com.aliyun.core.annotation.NameInMap("ImageType")
         private String imageType;
 
@@ -268,6 +271,15 @@ public class DescribeImageListResponseBody extends TeaModel {
 
         @com.aliyun.core.annotation.NameInMap("RenderingType")
         private String renderingType;
+
+        @com.aliyun.core.annotation.NameInMap("SnapshotAssociated")
+        private Boolean snapshotAssociated;
+
+        @com.aliyun.core.annotation.NameInMap("SnapshotId")
+        private String snapshotId;
+
+        @com.aliyun.core.annotation.NameInMap("SnapshotSizeGb")
+        private Integer snapshotSizeGb;
 
         @com.aliyun.core.annotation.NameInMap("Status")
         private String status;
@@ -285,11 +297,15 @@ public class DescribeImageListResponseBody extends TeaModel {
             this.imageName = builder.imageName;
             this.imageRegionDistributeMap = builder.imageRegionDistributeMap;
             this.imageRegionList = builder.imageRegionList;
+            this.imageSource = builder.imageSource;
             this.imageType = builder.imageType;
             this.imageVersion = builder.imageVersion;
             this.language = builder.language;
             this.releaseTime = builder.releaseTime;
             this.renderingType = builder.renderingType;
+            this.snapshotAssociated = builder.snapshotAssociated;
+            this.snapshotId = builder.snapshotId;
+            this.snapshotSizeGb = builder.snapshotSizeGb;
             this.status = builder.status;
             this.systemType = builder.systemType;
         }
@@ -366,6 +382,13 @@ public class DescribeImageListResponseBody extends TeaModel {
         }
 
         /**
+         * @return imageSource
+         */
+        public String getImageSource() {
+            return this.imageSource;
+        }
+
+        /**
          * @return imageType
          */
         public String getImageType() {
@@ -401,6 +424,27 @@ public class DescribeImageListResponseBody extends TeaModel {
         }
 
         /**
+         * @return snapshotAssociated
+         */
+        public Boolean getSnapshotAssociated() {
+            return this.snapshotAssociated;
+        }
+
+        /**
+         * @return snapshotId
+         */
+        public String getSnapshotId() {
+            return this.snapshotId;
+        }
+
+        /**
+         * @return snapshotSizeGb
+         */
+        public Integer getSnapshotSizeGb() {
+            return this.snapshotSizeGb;
+        }
+
+        /**
          * @return status
          */
         public String getStatus() {
@@ -424,11 +468,15 @@ public class DescribeImageListResponseBody extends TeaModel {
             private String imageName; 
             private java.util.Map<String, DataImageRegionDistributeMapValue> imageRegionDistributeMap; 
             private java.util.List<String> imageRegionList; 
+            private String imageSource; 
             private String imageType; 
             private String imageVersion; 
             private String language; 
             private String releaseTime; 
             private String renderingType; 
+            private Boolean snapshotAssociated; 
+            private String snapshotId; 
+            private Integer snapshotSizeGb; 
             private String status; 
             private String systemType; 
 
@@ -445,11 +493,15 @@ public class DescribeImageListResponseBody extends TeaModel {
                 this.imageName = model.imageName;
                 this.imageRegionDistributeMap = model.imageRegionDistributeMap;
                 this.imageRegionList = model.imageRegionList;
+                this.imageSource = model.imageSource;
                 this.imageType = model.imageType;
                 this.imageVersion = model.imageVersion;
                 this.language = model.language;
                 this.releaseTime = model.releaseTime;
                 this.renderingType = model.renderingType;
+                this.snapshotAssociated = model.snapshotAssociated;
+                this.snapshotId = model.snapshotId;
+                this.snapshotSizeGb = model.snapshotSizeGb;
                 this.status = model.status;
                 this.systemType = model.systemType;
             } 
@@ -529,7 +581,10 @@ public class DescribeImageListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The image distribution information by region. The key is the region, and the value is the distribution information.</p>
+             * <p>The image distribution region information. The key is the region and the value is the distribution information.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>{&quot;cn-hangzhou&quot;:{&quot;DistributeStatus&quot;:&quot;AVAILABLE&quot;,&quot;Progress&quot;:&quot;100%&quot;}}</p>
              */
             public Builder imageRegionDistributeMap(java.util.Map<String, DataImageRegionDistributeMapValue> imageRegionDistributeMap) {
                 this.imageRegionDistributeMap = imageRegionDistributeMap;
@@ -541,6 +596,17 @@ public class DescribeImageListResponseBody extends TeaModel {
              */
             public Builder imageRegionList(java.util.List<String> imageRegionList) {
                 this.imageRegionList = imageRegionList;
+                return this;
+            }
+
+            /**
+             * <p>The image source: user creation, import, or push.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>User creation</p>
+             */
+            public Builder imageSource(String imageSource) {
+                this.imageSource = imageSource;
                 return this;
             }
 
@@ -596,6 +662,39 @@ public class DescribeImageListResponseBody extends TeaModel {
              */
             public Builder renderingType(String renderingType) {
                 this.renderingType = renderingType;
+                return this;
+            }
+
+            /**
+             * <p>Indicates whether an available data cloud disk snapshot is associated.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>false</p>
+             */
+            public Builder snapshotAssociated(Boolean snapshotAssociated) {
+                this.snapshotAssociated = snapshotAssociated;
+                return this;
+            }
+
+            /**
+             * <p>The centralized ID of the associated data cloud disk snapshot. This parameter is empty if no snapshot is associated.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>s-bp1iw2kvmy0u63yaqq10</p>
+             */
+            public Builder snapshotId(String snapshotId) {
+                this.snapshotId = snapshotId;
+                return this;
+            }
+
+            /**
+             * <p>The snapshot size (GB).</p>
+             * 
+             * <strong>example:</strong>
+             * <p>10</p>
+             */
+            public Builder snapshotSizeGb(Integer snapshotSizeGb) {
+                this.snapshotSizeGb = snapshotSizeGb;
                 return this;
             }
 
