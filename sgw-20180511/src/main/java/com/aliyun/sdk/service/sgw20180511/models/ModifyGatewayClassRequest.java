@@ -1,29 +1,34 @@
 // This file is auto-generated, don't edit it. Thanks.
 package com.aliyun.sdk.service.sgw20180511.models;
 
-import com.aliyun.core.annotation.*;
+import com.aliyun.sdk.gateway.pop.*;
+import darabonba.core.*;
+import darabonba.core.async.*;
+import darabonba.core.sync.*;
+import darabonba.core.client.*;
 import darabonba.core.RequestModel;
 import darabonba.core.TeaModel;
 import com.aliyun.sdk.gateway.pop.models.*;
 
 /**
+ * 
  * {@link ModifyGatewayClassRequest} extends {@link RequestModel}
  *
  * <p>ModifyGatewayClassRequest</p>
  */
 public class ModifyGatewayClassRequest extends Request {
-    @Query
-    @NameInMap("GatewayClass")
-    @Validation(required = true)
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("GatewayClass")
+    @com.aliyun.core.annotation.Validation(required = true)
     private String gatewayClass;
 
-    @Query
-    @NameInMap("GatewayId")
-    @Validation(required = true)
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("GatewayId")
+    @com.aliyun.core.annotation.Validation(required = true)
     private String gatewayId;
 
-    @Query
-    @NameInMap("SecurityToken")
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("SecurityToken")
     private String securityToken;
 
     private ModifyGatewayClassRequest(Builder builder) {
@@ -41,7 +46,7 @@ public class ModifyGatewayClassRequest extends Request {
         return builder().build();
     }
 
-    @Override
+@Override
     public Builder toBuilder() {
         return new Builder(this);
     }
@@ -84,7 +89,21 @@ public class ModifyGatewayClassRequest extends Request {
         } 
 
         /**
-         * GatewayClass.
+         * <p>The target specification for the gateway upgrade. You can call the DescribeGatewayModificationClasses operation to query the specifications to which the gateway can be upgraded. Valid values:</p>
+         * <ul>
+         * <li><p>Basic: Basic.</p>
+         * </li>
+         * <li><p>Standard: Standard.</p>
+         * </li>
+         * <li><p>Enhanced: Enhanced.</p>
+         * </li>
+         * <li><p>Advanced: Advanced.</p>
+         * </li>
+         * </ul>
+         * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Enhanced</p>
          */
         public Builder gatewayClass(String gatewayClass) {
             this.putQueryParameter("GatewayClass", gatewayClass);
@@ -93,7 +112,11 @@ public class ModifyGatewayClassRequest extends Request {
         }
 
         /**
-         * GatewayId.
+         * <p>The gateway ID.</p>
+         * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>gw-0001xv7580031yzun***</p>
          */
         public Builder gatewayId(String gatewayId) {
             this.putQueryParameter("GatewayId", gatewayId);

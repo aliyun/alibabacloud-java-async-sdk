@@ -1,32 +1,37 @@
 // This file is auto-generated, don't edit it. Thanks.
 package com.aliyun.sdk.service.sgw20180511.models;
 
-import com.aliyun.core.annotation.*;
+import com.aliyun.sdk.gateway.pop.*;
+import darabonba.core.*;
+import darabonba.core.async.*;
+import darabonba.core.sync.*;
+import darabonba.core.client.*;
 import darabonba.core.RequestModel;
 import darabonba.core.TeaModel;
 import com.aliyun.sdk.gateway.pop.models.*;
 
 /**
+ * 
  * {@link DescribeGatewaySMBUsersRequest} extends {@link RequestModel}
  *
  * <p>DescribeGatewaySMBUsersRequest</p>
  */
 public class DescribeGatewaySMBUsersRequest extends Request {
-    @Query
-    @NameInMap("GatewayId")
-    @Validation(required = true)
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("GatewayId")
+    @com.aliyun.core.annotation.Validation(required = true)
     private String gatewayId;
 
-    @Query
-    @NameInMap("PageNumber")
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("PageNumber")
     private Integer pageNumber;
 
-    @Query
-    @NameInMap("PageSize")
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("PageSize")
     private Integer pageSize;
 
-    @Query
-    @NameInMap("SecurityToken")
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("SecurityToken")
     private String securityToken;
 
     private DescribeGatewaySMBUsersRequest(Builder builder) {
@@ -45,7 +50,7 @@ public class DescribeGatewaySMBUsersRequest extends Request {
         return builder().build();
     }
 
-    @Override
+@Override
     public Builder toBuilder() {
         return new Builder(this);
     }
@@ -97,7 +102,11 @@ public class DescribeGatewaySMBUsersRequest extends Request {
         } 
 
         /**
-         * GatewayId.
+         * <p>The ID of the gateway.</p>
+         * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>gw-000eg44nmxbsfwbv***</p>
          */
         public Builder gatewayId(String gatewayId) {
             this.putQueryParameter("GatewayId", gatewayId);
@@ -106,7 +115,16 @@ public class DescribeGatewaySMBUsersRequest extends Request {
         }
 
         /**
-         * PageNumber.
+         * <p>The page number to return for a paged query.</p>
+         * <ul>
+         * <li><p>Start value: 1.</p>
+         * </li>
+         * <li><p>Default value: 1.</p>
+         * </li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
          */
         public Builder pageNumber(Integer pageNumber) {
             this.putQueryParameter("PageNumber", pageNumber);
@@ -115,7 +133,16 @@ public class DescribeGatewaySMBUsersRequest extends Request {
         }
 
         /**
-         * PageSize.
+         * <p>The number of entries to return on each page for a paged query.</p>
+         * <ul>
+         * <li><p>Maximum value: 50.</p>
+         * </li>
+         * <li><p>Default value: 10.</p>
+         * </li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>10</p>
          */
         public Builder pageSize(Integer pageSize) {
             this.putQueryParameter("PageSize", pageSize);

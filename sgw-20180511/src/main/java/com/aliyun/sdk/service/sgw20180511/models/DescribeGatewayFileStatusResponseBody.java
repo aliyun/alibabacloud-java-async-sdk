@@ -1,30 +1,35 @@
 // This file is auto-generated, don't edit it. Thanks.
 package com.aliyun.sdk.service.sgw20180511.models;
 
-import com.aliyun.core.annotation.*;
+import com.aliyun.sdk.gateway.pop.*;
+import darabonba.core.*;
+import darabonba.core.async.*;
+import darabonba.core.sync.*;
+import darabonba.core.client.*;
 import darabonba.core.RequestModel;
 import darabonba.core.TeaModel;
 import com.aliyun.sdk.gateway.pop.models.*;
 
 /**
+ * 
  * {@link DescribeGatewayFileStatusResponseBody} extends {@link TeaModel}
  *
  * <p>DescribeGatewayFileStatusResponseBody</p>
  */
 public class DescribeGatewayFileStatusResponseBody extends TeaModel {
-    @NameInMap("Code")
+    @com.aliyun.core.annotation.NameInMap("Code")
     private String code;
 
-    @NameInMap("Message")
+    @com.aliyun.core.annotation.NameInMap("Message")
     private String message;
 
-    @NameInMap("RequestId")
+    @com.aliyun.core.annotation.NameInMap("RequestId")
     private String requestId;
 
-    @NameInMap("Status")
+    @com.aliyun.core.annotation.NameInMap("Status")
     private String status;
 
-    @NameInMap("Success")
+    @com.aliyun.core.annotation.NameInMap("Success")
     private Boolean success;
 
     private DescribeGatewayFileStatusResponseBody(Builder builder) {
@@ -41,6 +46,10 @@ public class DescribeGatewayFileStatusResponseBody extends TeaModel {
 
     public static DescribeGatewayFileStatusResponseBody create() {
         return builder().build();
+    }
+
+    public Builder toBuilder() {
+        return new Builder(this);
     }
 
     /**
@@ -85,8 +94,22 @@ public class DescribeGatewayFileStatusResponseBody extends TeaModel {
         private String status; 
         private Boolean success; 
 
+        private Builder() {
+        } 
+
+        private Builder(DescribeGatewayFileStatusResponseBody model) {
+            this.code = model.code;
+            this.message = model.message;
+            this.requestId = model.requestId;
+            this.status = model.status;
+            this.success = model.success;
+        } 
+
         /**
-         * Code.
+         * <p>The status code. A status code of 200 indicates that the request was successful.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>200</p>
          */
         public Builder code(String code) {
             this.code = code;
@@ -94,7 +117,10 @@ public class DescribeGatewayFileStatusResponseBody extends TeaModel {
         }
 
         /**
-         * Message.
+         * <p>The description of the request result.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>successful</p>
          */
         public Builder message(String message) {
             this.message = message;
@@ -102,7 +128,10 @@ public class DescribeGatewayFileStatusResponseBody extends TeaModel {
         }
 
         /**
-         * RequestId.
+         * <p>The ID of the request.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1EDBC004-6B1C-4511-ACF5-0B4875BA****</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -110,7 +139,19 @@ public class DescribeGatewayFileStatusResponseBody extends TeaModel {
         }
 
         /**
-         * Status.
+         * <p>The status of the file in the file share of the file gateway. The following values are returned:</p>
+         * <ul>
+         * <li>Not found: The file path does not exist.</li>
+         * <li>Clean: The file is synchronized.</li>
+         * <li>Waiting to upload: The file is waiting to be uploaded.</li>
+         * <li>Uploading: The file is being uploaded.</li>
+         * <li>Waiting to download: The file is waiting to be downloaded.</li>
+         * <li>Downloading: The file is being downloaded.</li>
+         * <li>Unknown status: The file status is unknown. We recommend that you retry the request.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>Clean</p>
          */
         public Builder status(String status) {
             this.status = status;
@@ -118,7 +159,14 @@ public class DescribeGatewayFileStatusResponseBody extends TeaModel {
         }
 
         /**
-         * Success.
+         * <p>The result of the request. The following values are returned:</p>
+         * <ul>
+         * <li>true: The request was successful.</li>
+         * <li>false: The request failed.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder success(Boolean success) {
             this.success = success;

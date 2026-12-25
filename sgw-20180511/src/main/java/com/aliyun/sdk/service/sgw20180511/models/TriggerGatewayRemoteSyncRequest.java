@@ -1,33 +1,38 @@
 // This file is auto-generated, don't edit it. Thanks.
 package com.aliyun.sdk.service.sgw20180511.models;
 
-import com.aliyun.core.annotation.*;
+import com.aliyun.sdk.gateway.pop.*;
+import darabonba.core.*;
+import darabonba.core.async.*;
+import darabonba.core.sync.*;
+import darabonba.core.client.*;
 import darabonba.core.RequestModel;
 import darabonba.core.TeaModel;
 import com.aliyun.sdk.gateway.pop.models.*;
 
 /**
+ * 
  * {@link TriggerGatewayRemoteSyncRequest} extends {@link RequestModel}
  *
  * <p>TriggerGatewayRemoteSyncRequest</p>
  */
 public class TriggerGatewayRemoteSyncRequest extends Request {
-    @Query
-    @NameInMap("GatewayId")
-    @Validation(required = true)
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("GatewayId")
+    @com.aliyun.core.annotation.Validation(required = true)
     private String gatewayId;
 
-    @Query
-    @NameInMap("IndexId")
-    @Validation(required = true)
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("IndexId")
+    @com.aliyun.core.annotation.Validation(required = true)
     private String indexId;
 
-    @Query
-    @NameInMap("Path")
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("Path")
     private String path;
 
-    @Query
-    @NameInMap("SecurityToken")
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("SecurityToken")
     private String securityToken;
 
     private TriggerGatewayRemoteSyncRequest(Builder builder) {
@@ -46,7 +51,7 @@ public class TriggerGatewayRemoteSyncRequest extends Request {
         return builder().build();
     }
 
-    @Override
+@Override
     public Builder toBuilder() {
         return new Builder(this);
     }
@@ -98,7 +103,11 @@ public class TriggerGatewayRemoteSyncRequest extends Request {
         } 
 
         /**
-         * GatewayId.
+         * <p>The gateway ID.</p>
+         * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>gw-0004wacp5e4ll1542****</p>
          */
         public Builder gatewayId(String gatewayId) {
             this.putQueryParameter("GatewayId", gatewayId);
@@ -107,7 +116,11 @@ public class TriggerGatewayRemoteSyncRequest extends Request {
         }
 
         /**
-         * IndexId.
+         * <p>The ID of the share.</p>
+         * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>NFSshare_12012112****</p>
          */
         public Builder indexId(String indexId) {
             this.putQueryParameter("IndexId", indexId);
@@ -116,7 +129,10 @@ public class TriggerGatewayRemoteSyncRequest extends Request {
         }
 
         /**
-         * Path.
+         * <p>The path on which you want to trigger reverse synchronization.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>/dirchild24120121****</p>
          */
         public Builder path(String path) {
             this.putQueryParameter("Path", path);

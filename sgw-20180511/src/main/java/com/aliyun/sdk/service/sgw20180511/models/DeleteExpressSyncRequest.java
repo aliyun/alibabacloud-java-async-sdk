@@ -1,24 +1,29 @@
 // This file is auto-generated, don't edit it. Thanks.
 package com.aliyun.sdk.service.sgw20180511.models;
 
-import com.aliyun.core.annotation.*;
+import com.aliyun.sdk.gateway.pop.*;
+import darabonba.core.*;
+import darabonba.core.async.*;
+import darabonba.core.sync.*;
+import darabonba.core.client.*;
 import darabonba.core.RequestModel;
 import darabonba.core.TeaModel;
 import com.aliyun.sdk.gateway.pop.models.*;
 
 /**
+ * 
  * {@link DeleteExpressSyncRequest} extends {@link RequestModel}
  *
  * <p>DeleteExpressSyncRequest</p>
  */
 public class DeleteExpressSyncRequest extends Request {
-    @Query
-    @NameInMap("ExpressSyncId")
-    @Validation(required = true)
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ExpressSyncId")
+    @com.aliyun.core.annotation.Validation(required = true)
     private String expressSyncId;
 
-    @Query
-    @NameInMap("SecurityToken")
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("SecurityToken")
     private String securityToken;
 
     private DeleteExpressSyncRequest(Builder builder) {
@@ -35,7 +40,7 @@ public class DeleteExpressSyncRequest extends Request {
         return builder().build();
     }
 
-    @Override
+@Override
     public Builder toBuilder() {
         return new Builder(this);
     }
@@ -69,7 +74,11 @@ public class DeleteExpressSyncRequest extends Request {
         } 
 
         /**
-         * ExpressSyncId.
+         * <p>The ID of the express synchronization group.</p>
+         * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>sync-0001xv7je357xn8tr***</p>
          */
         public Builder expressSyncId(String expressSyncId) {
             this.putQueryParameter("ExpressSyncId", expressSyncId);

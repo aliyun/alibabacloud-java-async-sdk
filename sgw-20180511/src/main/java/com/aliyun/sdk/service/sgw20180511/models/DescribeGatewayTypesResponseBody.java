@@ -1,30 +1,35 @@
 // This file is auto-generated, don't edit it. Thanks.
 package com.aliyun.sdk.service.sgw20180511.models;
 
-import com.aliyun.core.annotation.*;
+import com.aliyun.sdk.gateway.pop.*;
+import darabonba.core.*;
+import darabonba.core.async.*;
+import darabonba.core.sync.*;
+import darabonba.core.client.*;
 import darabonba.core.RequestModel;
 import darabonba.core.TeaModel;
 import com.aliyun.sdk.gateway.pop.models.*;
 
 /**
+ * 
  * {@link DescribeGatewayTypesResponseBody} extends {@link TeaModel}
  *
  * <p>DescribeGatewayTypesResponseBody</p>
  */
 public class DescribeGatewayTypesResponseBody extends TeaModel {
-    @NameInMap("Code")
+    @com.aliyun.core.annotation.NameInMap("Code")
     private String code;
 
-    @NameInMap("Message")
+    @com.aliyun.core.annotation.NameInMap("Message")
     private String message;
 
-    @NameInMap("RequestId")
+    @com.aliyun.core.annotation.NameInMap("RequestId")
     private String requestId;
 
-    @NameInMap("Success")
+    @com.aliyun.core.annotation.NameInMap("Success")
     private Boolean success;
 
-    @NameInMap("Types")
+    @com.aliyun.core.annotation.NameInMap("Types")
     private String types;
 
     private DescribeGatewayTypesResponseBody(Builder builder) {
@@ -41,6 +46,10 @@ public class DescribeGatewayTypesResponseBody extends TeaModel {
 
     public static DescribeGatewayTypesResponseBody create() {
         return builder().build();
+    }
+
+    public Builder toBuilder() {
+        return new Builder(this);
     }
 
     /**
@@ -85,8 +94,22 @@ public class DescribeGatewayTypesResponseBody extends TeaModel {
         private Boolean success; 
         private String types; 
 
+        private Builder() {
+        } 
+
+        private Builder(DescribeGatewayTypesResponseBody model) {
+            this.code = model.code;
+            this.message = model.message;
+            this.requestId = model.requestId;
+            this.success = model.success;
+            this.types = model.types;
+        } 
+
         /**
-         * Code.
+         * <p>The status code. A status code of 200 indicates that the request is successful.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>200</p>
          */
         public Builder code(String code) {
             this.code = code;
@@ -94,7 +117,10 @@ public class DescribeGatewayTypesResponseBody extends TeaModel {
         }
 
         /**
-         * Message.
+         * <p>The description of the request result.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>successful</p>
          */
         public Builder message(String message) {
             this.message = message;
@@ -102,7 +128,10 @@ public class DescribeGatewayTypesResponseBody extends TeaModel {
         }
 
         /**
-         * RequestId.
+         * <p>The request ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>787ECFD0-5F30-44C0-BB8F-56A964F66D01</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -110,7 +139,10 @@ public class DescribeGatewayTypesResponseBody extends TeaModel {
         }
 
         /**
-         * Success.
+         * <p>Indicates whether the request is successful.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder success(Boolean success) {
             this.success = success;
@@ -118,7 +150,14 @@ public class DescribeGatewayTypesResponseBody extends TeaModel {
         }
 
         /**
-         * Types.
+         * <p>The available types of the gateway. The gateway types are separated by commas. Possible values:</p>
+         * <ul>
+         * <li>File: file gateway.</li>
+         * <li>Iscsi: iSCSI gateway.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>File,Iscsi</p>
          */
         public Builder types(String types) {
             this.types = types;

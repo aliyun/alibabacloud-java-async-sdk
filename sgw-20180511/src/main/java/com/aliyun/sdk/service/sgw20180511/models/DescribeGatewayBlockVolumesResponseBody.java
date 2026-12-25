@@ -1,30 +1,35 @@
 // This file is auto-generated, don't edit it. Thanks.
 package com.aliyun.sdk.service.sgw20180511.models;
 
-import com.aliyun.core.annotation.*;
+import com.aliyun.sdk.gateway.pop.*;
+import darabonba.core.*;
+import darabonba.core.async.*;
+import darabonba.core.sync.*;
+import darabonba.core.client.*;
 import darabonba.core.RequestModel;
 import darabonba.core.TeaModel;
 import com.aliyun.sdk.gateway.pop.models.*;
 
 /**
+ * 
  * {@link DescribeGatewayBlockVolumesResponseBody} extends {@link TeaModel}
  *
  * <p>DescribeGatewayBlockVolumesResponseBody</p>
  */
 public class DescribeGatewayBlockVolumesResponseBody extends TeaModel {
-    @NameInMap("BlockVolumes")
+    @com.aliyun.core.annotation.NameInMap("BlockVolumes")
     private BlockVolumes blockVolumes;
 
-    @NameInMap("Code")
+    @com.aliyun.core.annotation.NameInMap("Code")
     private String code;
 
-    @NameInMap("Message")
+    @com.aliyun.core.annotation.NameInMap("Message")
     private String message;
 
-    @NameInMap("RequestId")
+    @com.aliyun.core.annotation.NameInMap("RequestId")
     private String requestId;
 
-    @NameInMap("Success")
+    @com.aliyun.core.annotation.NameInMap("Success")
     private Boolean success;
 
     private DescribeGatewayBlockVolumesResponseBody(Builder builder) {
@@ -41,6 +46,10 @@ public class DescribeGatewayBlockVolumesResponseBody extends TeaModel {
 
     public static DescribeGatewayBlockVolumesResponseBody create() {
         return builder().build();
+    }
+
+    public Builder toBuilder() {
+        return new Builder(this);
     }
 
     /**
@@ -85,6 +94,17 @@ public class DescribeGatewayBlockVolumesResponseBody extends TeaModel {
         private String requestId; 
         private Boolean success; 
 
+        private Builder() {
+        } 
+
+        private Builder(DescribeGatewayBlockVolumesResponseBody model) {
+            this.blockVolumes = model.blockVolumes;
+            this.code = model.code;
+            this.message = model.message;
+            this.requestId = model.requestId;
+            this.success = model.success;
+        } 
+
         /**
          * BlockVolumes.
          */
@@ -94,7 +114,10 @@ public class DescribeGatewayBlockVolumesResponseBody extends TeaModel {
         }
 
         /**
-         * Code.
+         * <p>The status code. A status code of 200 indicates that the request is successful.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>200</p>
          */
         public Builder code(String code) {
             this.code = code;
@@ -102,7 +125,10 @@ public class DescribeGatewayBlockVolumesResponseBody extends TeaModel {
         }
 
         /**
-         * Message.
+         * <p>The description of the request result.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>successful</p>
          */
         public Builder message(String message) {
             this.message = message;
@@ -110,7 +136,10 @@ public class DescribeGatewayBlockVolumesResponseBody extends TeaModel {
         }
 
         /**
-         * RequestId.
+         * <p>The request ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>787D4AD4-5536-4C36-9FB0-D74C0554D344</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -118,7 +147,10 @@ public class DescribeGatewayBlockVolumesResponseBody extends TeaModel {
         }
 
         /**
-         * Success.
+         * <p>Indicates whether the request is successful.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder success(Boolean success) {
             this.success = success;
@@ -131,77 +163,86 @@ public class DescribeGatewayBlockVolumesResponseBody extends TeaModel {
 
     } 
 
+    /**
+     * 
+     * {@link DescribeGatewayBlockVolumesResponseBody} extends {@link TeaModel}
+     *
+     * <p>DescribeGatewayBlockVolumesResponseBody</p>
+     */
     public static class BlockVolume extends TeaModel {
-        @NameInMap("Address")
+        @com.aliyun.core.annotation.NameInMap("Address")
         private String address;
 
-        @NameInMap("CacheMode")
+        @com.aliyun.core.annotation.NameInMap("CacheMode")
         private String cacheMode;
 
-        @NameInMap("ChapEnabled")
+        @com.aliyun.core.annotation.NameInMap("ChapEnabled")
         private Boolean chapEnabled;
 
-        @NameInMap("ChapInUser")
+        @com.aliyun.core.annotation.NameInMap("ChapInUser")
         private String chapInUser;
 
-        @NameInMap("ChunkSize")
+        @com.aliyun.core.annotation.NameInMap("ChunkSize")
         private Integer chunkSize;
 
-        @NameInMap("DiskId")
+        @com.aliyun.core.annotation.NameInMap("DiskId")
         private String diskId;
 
-        @NameInMap("DiskType")
+        @com.aliyun.core.annotation.NameInMap("DiskType")
         private String diskType;
 
-        @NameInMap("Enabled")
+        @com.aliyun.core.annotation.NameInMap("Enabled")
         private Boolean enabled;
 
-        @NameInMap("IndexId")
+        @com.aliyun.core.annotation.NameInMap("IndexId")
         private String indexId;
 
-        @NameInMap("LocalPath")
+        @com.aliyun.core.annotation.NameInMap("LocalPath")
         private String localPath;
 
-        @NameInMap("LunId")
+        @com.aliyun.core.annotation.NameInMap("LunId")
         private Integer lunId;
 
-        @NameInMap("Name")
+        @com.aliyun.core.annotation.NameInMap("Name")
         private String name;
 
-        @NameInMap("OssBucketName")
+        @com.aliyun.core.annotation.NameInMap("OssBucketName")
         private String ossBucketName;
 
-        @NameInMap("OssBucketSsl")
+        @com.aliyun.core.annotation.NameInMap("OssBucketRegionId")
+        private String ossBucketRegionId;
+
+        @com.aliyun.core.annotation.NameInMap("OssBucketSsl")
         private Boolean ossBucketSsl;
 
-        @NameInMap("OssEndpoint")
+        @com.aliyun.core.annotation.NameInMap("OssEndpoint")
         private String ossEndpoint;
 
-        @NameInMap("Port")
+        @com.aliyun.core.annotation.NameInMap("Port")
         private Integer port;
 
-        @NameInMap("Protocol")
+        @com.aliyun.core.annotation.NameInMap("Protocol")
         private String protocol;
 
-        @NameInMap("Size")
+        @com.aliyun.core.annotation.NameInMap("Size")
         private Long size;
 
-        @NameInMap("State")
+        @com.aliyun.core.annotation.NameInMap("State")
         private String state;
 
-        @NameInMap("Status")
+        @com.aliyun.core.annotation.NameInMap("Status")
         private Integer status;
 
-        @NameInMap("Target")
+        @com.aliyun.core.annotation.NameInMap("Target")
         private String target;
 
-        @NameInMap("TotalDownload")
+        @com.aliyun.core.annotation.NameInMap("TotalDownload")
         private Long totalDownload;
 
-        @NameInMap("TotalUpload")
+        @com.aliyun.core.annotation.NameInMap("TotalUpload")
         private Long totalUpload;
 
-        @NameInMap("VolumeState")
+        @com.aliyun.core.annotation.NameInMap("VolumeState")
         private Integer volumeState;
 
         private BlockVolume(Builder builder) {
@@ -218,6 +259,7 @@ public class DescribeGatewayBlockVolumesResponseBody extends TeaModel {
             this.lunId = builder.lunId;
             this.name = builder.name;
             this.ossBucketName = builder.ossBucketName;
+            this.ossBucketRegionId = builder.ossBucketRegionId;
             this.ossBucketSsl = builder.ossBucketSsl;
             this.ossEndpoint = builder.ossEndpoint;
             this.port = builder.port;
@@ -331,6 +373,13 @@ public class DescribeGatewayBlockVolumesResponseBody extends TeaModel {
         }
 
         /**
+         * @return ossBucketRegionId
+         */
+        public String getOssBucketRegionId() {
+            return this.ossBucketRegionId;
+        }
+
+        /**
          * @return ossBucketSsl
          */
         public Boolean getOssBucketSsl() {
@@ -421,6 +470,7 @@ public class DescribeGatewayBlockVolumesResponseBody extends TeaModel {
             private Integer lunId; 
             private String name; 
             private String ossBucketName; 
+            private String ossBucketRegionId; 
             private Boolean ossBucketSsl; 
             private String ossEndpoint; 
             private Integer port; 
@@ -432,6 +482,37 @@ public class DescribeGatewayBlockVolumesResponseBody extends TeaModel {
             private Long totalDownload; 
             private Long totalUpload; 
             private Integer volumeState; 
+
+            private Builder() {
+            } 
+
+            private Builder(BlockVolume model) {
+                this.address = model.address;
+                this.cacheMode = model.cacheMode;
+                this.chapEnabled = model.chapEnabled;
+                this.chapInUser = model.chapInUser;
+                this.chunkSize = model.chunkSize;
+                this.diskId = model.diskId;
+                this.diskType = model.diskType;
+                this.enabled = model.enabled;
+                this.indexId = model.indexId;
+                this.localPath = model.localPath;
+                this.lunId = model.lunId;
+                this.name = model.name;
+                this.ossBucketName = model.ossBucketName;
+                this.ossBucketRegionId = model.ossBucketRegionId;
+                this.ossBucketSsl = model.ossBucketSsl;
+                this.ossEndpoint = model.ossEndpoint;
+                this.port = model.port;
+                this.protocol = model.protocol;
+                this.size = model.size;
+                this.state = model.state;
+                this.status = model.status;
+                this.target = model.target;
+                this.totalDownload = model.totalDownload;
+                this.totalUpload = model.totalUpload;
+                this.volumeState = model.volumeState;
+            } 
 
             /**
              * Address.
@@ -514,7 +595,7 @@ public class DescribeGatewayBlockVolumesResponseBody extends TeaModel {
             }
 
             /**
-             * LUN ID。
+             * LunId.
              */
             public Builder lunId(Integer lunId) {
                 this.lunId = lunId;
@@ -534,6 +615,14 @@ public class DescribeGatewayBlockVolumesResponseBody extends TeaModel {
              */
             public Builder ossBucketName(String ossBucketName) {
                 this.ossBucketName = ossBucketName;
+                return this;
+            }
+
+            /**
+             * OssBucketRegionId.
+             */
+            public Builder ossBucketRegionId(String ossBucketRegionId) {
+                this.ossBucketRegionId = ossBucketRegionId;
                 return this;
             }
 
@@ -632,9 +721,15 @@ public class DescribeGatewayBlockVolumesResponseBody extends TeaModel {
         } 
 
     }
+    /**
+     * 
+     * {@link DescribeGatewayBlockVolumesResponseBody} extends {@link TeaModel}
+     *
+     * <p>DescribeGatewayBlockVolumesResponseBody</p>
+     */
     public static class BlockVolumes extends TeaModel {
-        @NameInMap("BlockVolume")
-        private java.util.List < BlockVolume> blockVolume;
+        @com.aliyun.core.annotation.NameInMap("BlockVolume")
+        private java.util.List<BlockVolume> blockVolume;
 
         private BlockVolumes(Builder builder) {
             this.blockVolume = builder.blockVolume;
@@ -651,17 +746,24 @@ public class DescribeGatewayBlockVolumesResponseBody extends TeaModel {
         /**
          * @return blockVolume
          */
-        public java.util.List < BlockVolume> getBlockVolume() {
+        public java.util.List<BlockVolume> getBlockVolume() {
             return this.blockVolume;
         }
 
         public static final class Builder {
-            private java.util.List < BlockVolume> blockVolume; 
+            private java.util.List<BlockVolume> blockVolume; 
+
+            private Builder() {
+            } 
+
+            private Builder(BlockVolumes model) {
+                this.blockVolume = model.blockVolume;
+            } 
 
             /**
              * BlockVolume.
              */
-            public Builder blockVolume(java.util.List < BlockVolume> blockVolume) {
+            public Builder blockVolume(java.util.List<BlockVolume> blockVolume) {
                 this.blockVolume = blockVolume;
                 return this;
             }

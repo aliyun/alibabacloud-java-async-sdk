@@ -1,48 +1,53 @@
 // This file is auto-generated, don't edit it. Thanks.
 package com.aliyun.sdk.service.sgw20180511.models;
 
-import com.aliyun.core.annotation.*;
+import com.aliyun.sdk.gateway.pop.*;
+import darabonba.core.*;
+import darabonba.core.async.*;
+import darabonba.core.sync.*;
+import darabonba.core.client.*;
 import darabonba.core.RequestModel;
 import darabonba.core.TeaModel;
 import com.aliyun.sdk.gateway.pop.models.*;
 
 /**
+ * 
  * {@link DescribeGatewayNFSClientsResponseBody} extends {@link TeaModel}
  *
  * <p>DescribeGatewayNFSClientsResponseBody</p>
  */
 public class DescribeGatewayNFSClientsResponseBody extends TeaModel {
-    @NameInMap("ClientInfoList")
+    @com.aliyun.core.annotation.NameInMap("ClientInfoList")
     private ClientInfoList clientInfoList;
 
-    @NameInMap("Code")
+    @com.aliyun.core.annotation.NameInMap("Code")
     private String code;
 
-    @NameInMap("Message")
+    @com.aliyun.core.annotation.NameInMap("Message")
     private String message;
 
-    @NameInMap("PageNumber")
+    @com.aliyun.core.annotation.NameInMap("PageNumber")
     private Integer pageNumber;
 
-    @NameInMap("PageSize")
+    @com.aliyun.core.annotation.NameInMap("PageSize")
     private Integer pageSize;
 
-    @NameInMap("RequestId")
+    @com.aliyun.core.annotation.NameInMap("RequestId")
     private String requestId;
 
-    @NameInMap("Success")
+    @com.aliyun.core.annotation.NameInMap("Success")
     private Boolean success;
 
-    @NameInMap("TotalCount")
+    @com.aliyun.core.annotation.NameInMap("TotalCount")
     private Integer totalCount;
 
-    @NameInMap("Version3Enabled")
+    @com.aliyun.core.annotation.NameInMap("Version3Enabled")
     private Boolean version3Enabled;
 
-    @NameInMap("Version40Enabled")
+    @com.aliyun.core.annotation.NameInMap("Version40Enabled")
     private Boolean version40Enabled;
 
-    @NameInMap("Version41Enabled")
+    @com.aliyun.core.annotation.NameInMap("Version41Enabled")
     private Boolean version41Enabled;
 
     private DescribeGatewayNFSClientsResponseBody(Builder builder) {
@@ -65,6 +70,10 @@ public class DescribeGatewayNFSClientsResponseBody extends TeaModel {
 
     public static DescribeGatewayNFSClientsResponseBody create() {
         return builder().build();
+    }
+
+    public Builder toBuilder() {
+        return new Builder(this);
     }
 
     /**
@@ -157,6 +166,23 @@ public class DescribeGatewayNFSClientsResponseBody extends TeaModel {
         private Boolean version40Enabled; 
         private Boolean version41Enabled; 
 
+        private Builder() {
+        } 
+
+        private Builder(DescribeGatewayNFSClientsResponseBody model) {
+            this.clientInfoList = model.clientInfoList;
+            this.code = model.code;
+            this.message = model.message;
+            this.pageNumber = model.pageNumber;
+            this.pageSize = model.pageSize;
+            this.requestId = model.requestId;
+            this.success = model.success;
+            this.totalCount = model.totalCount;
+            this.version3Enabled = model.version3Enabled;
+            this.version40Enabled = model.version40Enabled;
+            this.version41Enabled = model.version41Enabled;
+        } 
+
         /**
          * ClientInfoList.
          */
@@ -166,7 +192,10 @@ public class DescribeGatewayNFSClientsResponseBody extends TeaModel {
         }
 
         /**
-         * Code.
+         * <p>The status code. The status code 200 indicates that the request was successful.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>200</p>
          */
         public Builder code(String code) {
             this.code = code;
@@ -174,7 +203,10 @@ public class DescribeGatewayNFSClientsResponseBody extends TeaModel {
         }
 
         /**
-         * Message.
+         * <p>The returned message.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>successful</p>
          */
         public Builder message(String message) {
             this.message = message;
@@ -182,7 +214,10 @@ public class DescribeGatewayNFSClientsResponseBody extends TeaModel {
         }
 
         /**
-         * PageNumber.
+         * <p>The page number of the returned page.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
          */
         public Builder pageNumber(Integer pageNumber) {
             this.pageNumber = pageNumber;
@@ -190,7 +225,10 @@ public class DescribeGatewayNFSClientsResponseBody extends TeaModel {
         }
 
         /**
-         * PageSize.
+         * <p>The number of entries returned per page.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>10</p>
          */
         public Builder pageSize(Integer pageSize) {
             this.pageSize = pageSize;
@@ -198,7 +236,10 @@ public class DescribeGatewayNFSClientsResponseBody extends TeaModel {
         }
 
         /**
-         * RequestId.
+         * <p>The ID of the request.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>F694EBF3-59AB-1DDD-B5B4-87CB7D6A****</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -206,7 +247,14 @@ public class DescribeGatewayNFSClientsResponseBody extends TeaModel {
         }
 
         /**
-         * Success.
+         * <p>Indicates whether the request was successful. Valid values:</p>
+         * <ul>
+         * <li>true: The request was successful.</li>
+         * <li>false: The request failed.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder success(Boolean success) {
             this.success = success;
@@ -214,7 +262,10 @@ public class DescribeGatewayNFSClientsResponseBody extends TeaModel {
         }
 
         /**
-         * TotalCount.
+         * <p>The total number of clients.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
          */
         public Builder totalCount(Integer totalCount) {
             this.totalCount = totalCount;
@@ -222,7 +273,14 @@ public class DescribeGatewayNFSClientsResponseBody extends TeaModel {
         }
 
         /**
-         * Version3Enabled.
+         * <p>Indicates whether the gateway supports NFS v3 mounts. Valid values:</p>
+         * <ul>
+         * <li>true: The gateway supports NFS v3 mounts.</li>
+         * <li>false: The gateway does not support NFS v3 mounts.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder version3Enabled(Boolean version3Enabled) {
             this.version3Enabled = version3Enabled;
@@ -230,7 +288,14 @@ public class DescribeGatewayNFSClientsResponseBody extends TeaModel {
         }
 
         /**
-         * Version40Enabled.
+         * <p>Indicates whether the gateway supports NFS v4.0 mounts. Valid values:</p>
+         * <ul>
+         * <li>true: The gateway supports NFS v4.0 mounts.</li>
+         * <li>false: The gateway does not support NFS v4.0 mounts.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder version40Enabled(Boolean version40Enabled) {
             this.version40Enabled = version40Enabled;
@@ -238,7 +303,14 @@ public class DescribeGatewayNFSClientsResponseBody extends TeaModel {
         }
 
         /**
-         * Version41Enabled.
+         * <p>Indicates whether the gateway supports NFS v4.1 mounts. Valid values:</p>
+         * <ul>
+         * <li>true: The gateway supports NFS v4.1 mounts.</li>
+         * <li>false: The gateway does not support NFS v4.1 mounts.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>false</p>
          */
         public Builder version41Enabled(Boolean version41Enabled) {
             this.version41Enabled = version41Enabled;
@@ -251,17 +323,23 @@ public class DescribeGatewayNFSClientsResponseBody extends TeaModel {
 
     } 
 
+    /**
+     * 
+     * {@link DescribeGatewayNFSClientsResponseBody} extends {@link TeaModel}
+     *
+     * <p>DescribeGatewayNFSClientsResponseBody</p>
+     */
     public static class ClientInfo extends TeaModel {
-        @NameInMap("ClientIpAddr")
+        @com.aliyun.core.annotation.NameInMap("ClientIpAddr")
         private String clientIpAddr;
 
-        @NameInMap("HasNFSv3")
+        @com.aliyun.core.annotation.NameInMap("HasNFSv3")
         private Boolean hasNFSv3;
 
-        @NameInMap("HasNFSv40")
+        @com.aliyun.core.annotation.NameInMap("HasNFSv40")
         private Boolean hasNFSv40;
 
-        @NameInMap("HasNFSv41")
+        @com.aliyun.core.annotation.NameInMap("HasNFSv41")
         private Boolean hasNFSv41;
 
         private ClientInfo(Builder builder) {
@@ -313,6 +391,16 @@ public class DescribeGatewayNFSClientsResponseBody extends TeaModel {
             private Boolean hasNFSv40; 
             private Boolean hasNFSv41; 
 
+            private Builder() {
+            } 
+
+            private Builder(ClientInfo model) {
+                this.clientIpAddr = model.clientIpAddr;
+                this.hasNFSv3 = model.hasNFSv3;
+                this.hasNFSv40 = model.hasNFSv40;
+                this.hasNFSv41 = model.hasNFSv41;
+            } 
+
             /**
              * ClientIpAddr.
              */
@@ -352,9 +440,15 @@ public class DescribeGatewayNFSClientsResponseBody extends TeaModel {
         } 
 
     }
+    /**
+     * 
+     * {@link DescribeGatewayNFSClientsResponseBody} extends {@link TeaModel}
+     *
+     * <p>DescribeGatewayNFSClientsResponseBody</p>
+     */
     public static class ClientInfoList extends TeaModel {
-        @NameInMap("ClientInfo")
-        private java.util.List < ClientInfo> clientInfo;
+        @com.aliyun.core.annotation.NameInMap("ClientInfo")
+        private java.util.List<ClientInfo> clientInfo;
 
         private ClientInfoList(Builder builder) {
             this.clientInfo = builder.clientInfo;
@@ -371,17 +465,24 @@ public class DescribeGatewayNFSClientsResponseBody extends TeaModel {
         /**
          * @return clientInfo
          */
-        public java.util.List < ClientInfo> getClientInfo() {
+        public java.util.List<ClientInfo> getClientInfo() {
             return this.clientInfo;
         }
 
         public static final class Builder {
-            private java.util.List < ClientInfo> clientInfo; 
+            private java.util.List<ClientInfo> clientInfo; 
+
+            private Builder() {
+            } 
+
+            private Builder(ClientInfoList model) {
+                this.clientInfo = model.clientInfo;
+            } 
 
             /**
              * ClientInfo.
              */
-            public Builder clientInfo(java.util.List < ClientInfo> clientInfo) {
+            public Builder clientInfo(java.util.List<ClientInfo> clientInfo) {
                 this.clientInfo = clientInfo;
                 return this;
             }

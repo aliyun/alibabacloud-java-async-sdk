@@ -1,37 +1,42 @@
 // This file is auto-generated, don't edit it. Thanks.
 package com.aliyun.sdk.service.sgw20180511.models;
 
-import com.aliyun.core.annotation.*;
+import com.aliyun.sdk.gateway.pop.*;
+import darabonba.core.*;
+import darabonba.core.async.*;
+import darabonba.core.sync.*;
+import darabonba.core.client.*;
 import darabonba.core.RequestModel;
 import darabonba.core.TeaModel;
 import com.aliyun.sdk.gateway.pop.models.*;
 
 /**
+ * 
  * {@link CreateGatewayCacheDiskRequest} extends {@link RequestModel}
  *
  * <p>CreateGatewayCacheDiskRequest</p>
  */
 public class CreateGatewayCacheDiskRequest extends Request {
-    @Query
-    @NameInMap("CacheDiskCategory")
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("CacheDiskCategory")
     private String cacheDiskCategory;
 
-    @Query
-    @NameInMap("CacheDiskSizeInGB")
-    @Validation(required = true)
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("CacheDiskSizeInGB")
+    @com.aliyun.core.annotation.Validation(required = true)
     private Long cacheDiskSizeInGB;
 
-    @Query
-    @NameInMap("GatewayId")
-    @Validation(required = true)
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("GatewayId")
+    @com.aliyun.core.annotation.Validation(required = true)
     private String gatewayId;
 
-    @Query
-    @NameInMap("PerformanceLevel")
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("PerformanceLevel")
     private String performanceLevel;
 
-    @Query
-    @NameInMap("SecurityToken")
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("SecurityToken")
     private String securityToken;
 
     private CreateGatewayCacheDiskRequest(Builder builder) {
@@ -51,7 +56,7 @@ public class CreateGatewayCacheDiskRequest extends Request {
         return builder().build();
     }
 
-    @Override
+@Override
     public Builder toBuilder() {
         return new Builder(this);
     }
@@ -112,7 +117,10 @@ public class CreateGatewayCacheDiskRequest extends Request {
         } 
 
         /**
-         * CacheDiskCategory.
+         * <p>The type of the cache disk. Only ESSDs are supported. Set the value to cloud_essd.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>cloud_essd</p>
          */
         public Builder cacheDiskCategory(String cacheDiskCategory) {
             this.putQueryParameter("CacheDiskCategory", cacheDiskCategory);
@@ -121,7 +129,18 @@ public class CreateGatewayCacheDiskRequest extends Request {
         }
 
         /**
-         * CacheDiskSizeInGB.
+         * <p>The capacity of the cache disk. Unit: GB. The capacity requirements for the cache disk are as follows:</p>
+         * <ul>
+         * <li>For a Basic Edition gateway, the cache disk capacity ranges from 40 GB to 4,096 GB.</li>
+         * <li>For a Standard Edition gateway, the cache disk capacity ranges from 40 GB to 8,192 GB.</li>
+         * <li>For an Enhanced Edition or Performance Edition gateway, the cache disk capacity ranges from 40 GB to 32,768 GB.</li>
+         * <li>If CacheDiskCategory is set to cloud_essd and PerformanceLevel is set to PL2, the minimum cache disk capacity is 461 GB.</li>
+         * <li>If CacheDiskCategory is set to cloud_essd and PerformanceLevel is set to PL3, the minimum cache disk capacity is 1,261 GB.</li>
+         * </ul>
+         * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>100</p>
          */
         public Builder cacheDiskSizeInGB(Long cacheDiskSizeInGB) {
             this.putQueryParameter("CacheDiskSizeInGB", cacheDiskSizeInGB);
@@ -130,7 +149,11 @@ public class CreateGatewayCacheDiskRequest extends Request {
         }
 
         /**
-         * GatewayId.
+         * <p>The ID of the gateway.</p>
+         * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>gw-000eg44nmxbsfwbvq***</p>
          */
         public Builder gatewayId(String gatewayId) {
             this.putQueryParameter("GatewayId", gatewayId);
@@ -139,7 +162,15 @@ public class CreateGatewayCacheDiskRequest extends Request {
         }
 
         /**
-         * PerformanceLevel.
+         * <p>The performance level of the ESSD. This parameter is required when CacheDiskCategory is set to cloud_essd. Valid values:</p>
+         * <ul>
+         * <li>PL1</li>
+         * <li>PL2</li>
+         * <li>PL3</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>PL1</p>
          */
         public Builder performanceLevel(String performanceLevel) {
             this.putQueryParameter("PerformanceLevel", performanceLevel);

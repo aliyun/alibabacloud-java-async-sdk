@@ -1,80 +1,89 @@
 // This file is auto-generated, don't edit it. Thanks.
 package com.aliyun.sdk.service.sgw20180511.models;
 
-import com.aliyun.core.annotation.*;
+import com.aliyun.sdk.gateway.pop.*;
+import darabonba.core.*;
+import darabonba.core.async.*;
+import darabonba.core.sync.*;
+import darabonba.core.client.*;
 import darabonba.core.RequestModel;
 import darabonba.core.TeaModel;
 import com.aliyun.sdk.gateway.pop.models.*;
 
 /**
+ * 
  * {@link CreateGatewayBlockVolumeRequest} extends {@link RequestModel}
  *
  * <p>CreateGatewayBlockVolumeRequest</p>
  */
 public class CreateGatewayBlockVolumeRequest extends Request {
-    @Query
-    @NameInMap("CacheMode")
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("CacheMode")
     private String cacheMode;
 
-    @Query
-    @NameInMap("ChapEnabled")
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ChapEnabled")
     private Boolean chapEnabled;
 
-    @Query
-    @NameInMap("ChapInPassword")
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ChapInPassword")
     private String chapInPassword;
 
-    @Query
-    @NameInMap("ChapInUser")
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ChapInUser")
     private String chapInUser;
 
-    @Query
-    @NameInMap("ChunkSize")
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ChunkSize")
     private Integer chunkSize;
 
-    @Query
-    @NameInMap("GatewayId")
-    @Validation(required = true)
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("GatewayId")
+    @com.aliyun.core.annotation.Validation(required = true)
     private String gatewayId;
 
-    @Query
-    @NameInMap("LocalFilePath")
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("LocalFilePath")
     private String localFilePath;
 
-    @Query
-    @NameInMap("Name")
-    @Validation(required = true)
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("Name")
+    @com.aliyun.core.annotation.Validation(required = true)
     private String name;
 
-    @Query
-    @NameInMap("OssBucketName")
-    @Validation(required = true)
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("OssBucketName")
+    @com.aliyun.core.annotation.Validation(required = true)
     private String ossBucketName;
 
-    @Query
-    @NameInMap("OssBucketSsl")
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("OssBucketRegionId")
+    private String ossBucketRegionId;
+
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("OssBucketSsl")
     private Boolean ossBucketSsl;
 
-    @Query
-    @NameInMap("OssEndpoint")
-    @Validation(required = true)
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("OssEndpoint")
+    @com.aliyun.core.annotation.Validation(required = true)
     private String ossEndpoint;
 
-    @Query
-    @NameInMap("Recovery")
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("Recovery")
     private Boolean recovery;
 
-    @Query
-    @NameInMap("SecurityToken")
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("SecurityToken")
     private String securityToken;
 
-    @Query
-    @NameInMap("Size")
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("Size")
     private Long size;
 
-    @Query
-    @NameInMap("VolumeProtocol")
-    @Validation(required = true)
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("VolumeProtocol")
+    @com.aliyun.core.annotation.Validation(required = true)
     private String volumeProtocol;
 
     private CreateGatewayBlockVolumeRequest(Builder builder) {
@@ -88,6 +97,7 @@ public class CreateGatewayBlockVolumeRequest extends Request {
         this.localFilePath = builder.localFilePath;
         this.name = builder.name;
         this.ossBucketName = builder.ossBucketName;
+        this.ossBucketRegionId = builder.ossBucketRegionId;
         this.ossBucketSsl = builder.ossBucketSsl;
         this.ossEndpoint = builder.ossEndpoint;
         this.recovery = builder.recovery;
@@ -104,7 +114,7 @@ public class CreateGatewayBlockVolumeRequest extends Request {
         return builder().build();
     }
 
-    @Override
+@Override
     public Builder toBuilder() {
         return new Builder(this);
     }
@@ -173,6 +183,13 @@ public class CreateGatewayBlockVolumeRequest extends Request {
     }
 
     /**
+     * @return ossBucketRegionId
+     */
+    public String getOssBucketRegionId() {
+        return this.ossBucketRegionId;
+    }
+
+    /**
      * @return ossBucketSsl
      */
     public Boolean getOssBucketSsl() {
@@ -224,6 +241,7 @@ public class CreateGatewayBlockVolumeRequest extends Request {
         private String localFilePath; 
         private String name; 
         private String ossBucketName; 
+        private String ossBucketRegionId; 
         private Boolean ossBucketSsl; 
         private String ossEndpoint; 
         private Boolean recovery; 
@@ -246,6 +264,7 @@ public class CreateGatewayBlockVolumeRequest extends Request {
             this.localFilePath = request.localFilePath;
             this.name = request.name;
             this.ossBucketName = request.ossBucketName;
+            this.ossBucketRegionId = request.ossBucketRegionId;
             this.ossBucketSsl = request.ossBucketSsl;
             this.ossEndpoint = request.ossEndpoint;
             this.recovery = request.recovery;
@@ -255,7 +274,22 @@ public class CreateGatewayBlockVolumeRequest extends Request {
         } 
 
         /**
-         * CacheMode.
+         * <p>The cache mode of the block volume. Default value: Cache. Valid values:</p>
+         * <ul>
+         * <li><p>Cache: cache mode.</p>
+         * </li>
+         * <li><p>WriteThrough: write-through mode.</p>
+         * </li>
+         * </ul>
+         * <blockquote>
+         * <ul>
+         * <li>This parameter is required.</li>
+         * <li>In cache mode, read and write operations preferentially access the local cache of the gateway. In write-through mode, read and write operations directly access the OSS bucket in the cloud. In most cases, the cache mode provides better read and write performance.</li>
+         * </ul>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>Cache</p>
          */
         public Builder cacheMode(String cacheMode) {
             this.putQueryParameter("CacheMode", cacheMode);
@@ -264,7 +298,11 @@ public class CreateGatewayBlockVolumeRequest extends Request {
         }
 
         /**
-         * ChapEnabled.
+         * <p>Specifies whether to enable Challenge-Handshake Authentication Protocol (CHAP) authentication for iSCSI access to the block volume. Currently, only CHAP inbound authentication is supported.</p>
+         * <p>Default value: false.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>false</p>
          */
         public Builder chapEnabled(Boolean chapEnabled) {
             this.putQueryParameter("ChapEnabled", chapEnabled);
@@ -273,7 +311,13 @@ public class CreateGatewayBlockVolumeRequest extends Request {
         }
 
         /**
-         * ChapInPassword.
+         * <p>The password for inbound authentication when CHAP authentication is enabled for iSCSI access to the block volume. The password must be 12 to 16 characters in length, and can contain letters, digits, and the following special characters: !, @, #, $, %, ^, &amp;, and *.</p>
+         * <blockquote>
+         * <p>This parameter does not take effect if CHAP authentication is disabled.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>chapInPassword</p>
          */
         public Builder chapInPassword(String chapInPassword) {
             this.putQueryParameter("ChapInPassword", chapInPassword);
@@ -282,7 +326,13 @@ public class CreateGatewayBlockVolumeRequest extends Request {
         }
 
         /**
-         * ChapInUser.
+         * <p>The username for inbound authentication when CHAP authentication is enabled for iSCSI access to the block volume. The username must be 1 to 32 characters in length, and can contain letters and digits.</p>
+         * <blockquote>
+         * <p>This parameter does not take effect if CHAP authentication is disabled.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>chapInUser</p>
          */
         public Builder chapInUser(String chapInUser) {
             this.putQueryParameter("ChapInUser", chapInUser);
@@ -291,7 +341,26 @@ public class CreateGatewayBlockVolumeRequest extends Request {
         }
 
         /**
-         * ChunkSize.
+         * <p>The storage allocation unit of the block volume. This is the minimum allocation unit of the block volume. For optimal storage efficiency, we recommend that you set this parameter to the same value as the storage allocation unit of your application. Unit: bytes. Valid values:</p>
+         * <ul>
+         * <li><p>8192</p>
+         * </li>
+         * <li><p>16384</p>
+         * </li>
+         * <li><p>32768</p>
+         * </li>
+         * <li><p>65536</p>
+         * </li>
+         * <li><p>131072</p>
+         * </li>
+         * </ul>
+         * <p>Default value: 32768.</p>
+         * <blockquote>
+         * <p>This parameter does not take effect if recovery is enabled.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>32768</p>
          */
         public Builder chunkSize(Integer chunkSize) {
             this.putQueryParameter("ChunkSize", chunkSize);
@@ -300,7 +369,11 @@ public class CreateGatewayBlockVolumeRequest extends Request {
         }
 
         /**
-         * GatewayId.
+         * <p>The ID of the gateway.</p>
+         * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>gw-000dt67z4ijngqvh1***</p>
          */
         public Builder gatewayId(String gatewayId) {
             this.putQueryParameter("GatewayId", gatewayId);
@@ -309,7 +382,16 @@ public class CreateGatewayBlockVolumeRequest extends Request {
         }
 
         /**
-         * LocalFilePath.
+         * <p>The internal device name of the cache disk used by the block volume. You can obtain the name by calling the DescribeGatewayCaches operation.</p>
+         * <blockquote>
+         * <ul>
+         * <li>If CacheMode is set to Cache, LocalFilePath is required.</li>
+         * <li>If CacheMode is set to WriteThrough, this parameter does not take effect.</li>
+         * </ul>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>/dev/vdb</p>
          */
         public Builder localFilePath(String localFilePath) {
             this.putQueryParameter("LocalFilePath", localFilePath);
@@ -318,7 +400,11 @@ public class CreateGatewayBlockVolumeRequest extends Request {
         }
 
         /**
-         * Name.
+         * <p>The name of the block volume. The name must be 1 to 32 characters in length, and can contain lowercase letters and digits. It must start with a lowercase letter.</p>
+         * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>name</p>
          */
         public Builder name(String name) {
             this.putQueryParameter("Name", name);
@@ -327,7 +413,14 @@ public class CreateGatewayBlockVolumeRequest extends Request {
         }
 
         /**
-         * OssBucketName.
+         * <p>The name of the OSS bucket that corresponds to the block volume.</p>
+         * <blockquote>
+         * <p>Block volumes do not support OSS buckets with the back-to-origin feature.</p>
+         * </blockquote>
+         * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>bucketName</p>
          */
         public Builder ossBucketName(String ossBucketName) {
             this.putQueryParameter("OssBucketName", ossBucketName);
@@ -336,7 +429,23 @@ public class CreateGatewayBlockVolumeRequest extends Request {
         }
 
         /**
-         * OssBucketSsl.
+         * <p>The ID of the region where the OSS bucket that corresponds to the block volume is located.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>cn-hangzhou</p>
+         */
+        public Builder ossBucketRegionId(String ossBucketRegionId) {
+            this.putQueryParameter("OssBucketRegionId", ossBucketRegionId);
+            this.ossBucketRegionId = ossBucketRegionId;
+            return this;
+        }
+
+        /**
+         * <p>Specifies whether to enable SSL access to the OSS bucket for the block volume.</p>
+         * <p>Default value: true.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder ossBucketSsl(Boolean ossBucketSsl) {
             this.putQueryParameter("OssBucketSsl", ossBucketSsl);
@@ -345,7 +454,14 @@ public class CreateGatewayBlockVolumeRequest extends Request {
         }
 
         /**
-         * OssEndpoint.
+         * <p>The endpoint of the region where the OSS bucket that corresponds to the block volume is located.</p>
+         * <blockquote>
+         * <p>Endpoints are classified into internal endpoints and public endpoints. If the OSS bucket and the gateway are in the same region, we recommend that you use an internal endpoint, such as oss-cn-shanghai-internal.aliyuncs.com.</p>
+         * </blockquote>
+         * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>oss-cn-shanghai-internal.aliyuncs.com</p>
          */
         public Builder ossEndpoint(String ossEndpoint) {
             this.putQueryParameter("OssEndpoint", ossEndpoint);
@@ -354,7 +470,11 @@ public class CreateGatewayBlockVolumeRequest extends Request {
         }
 
         /**
-         * Recovery.
+         * <p>Specifies whether to enable recovery for the block volume. If recovery is enabled and the OSS bucket was previously used as cloud storage for a block volume, the gateway attempts to use the metadata set in the bucket to recover the block volume.</p>
+         * <p>Default value: false. A new block volume is created by using the OSS bucket.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>false</p>
          */
         public Builder recovery(Boolean recovery) {
             this.putQueryParameter("Recovery", recovery);
@@ -372,7 +492,15 @@ public class CreateGatewayBlockVolumeRequest extends Request {
         }
 
         /**
-         * Size.
+         * <p>The capacity of the block volume. Unit: GB. Valid values:</p>
+         * <p>1 to 262144.</p>
+         * <p>Default value: 100.</p>
+         * <blockquote>
+         * <p>This parameter does not take effect if recovery is enabled.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>100</p>
          */
         public Builder size(Long size) {
             this.putQueryParameter("Size", size);
@@ -381,7 +509,11 @@ public class CreateGatewayBlockVolumeRequest extends Request {
         }
 
         /**
-         * VolumeProtocol.
+         * <p>The protocol of the block volume. Valid value: iSCSI.</p>
+         * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>iSCSI</p>
          */
         public Builder volumeProtocol(String volumeProtocol) {
             this.putQueryParameter("VolumeProtocol", volumeProtocol);

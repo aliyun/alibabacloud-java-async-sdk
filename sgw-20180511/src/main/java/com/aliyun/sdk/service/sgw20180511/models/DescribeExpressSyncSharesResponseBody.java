@@ -1,30 +1,35 @@
 // This file is auto-generated, don't edit it. Thanks.
 package com.aliyun.sdk.service.sgw20180511.models;
 
-import com.aliyun.core.annotation.*;
+import com.aliyun.sdk.gateway.pop.*;
+import darabonba.core.*;
+import darabonba.core.async.*;
+import darabonba.core.sync.*;
+import darabonba.core.client.*;
 import darabonba.core.RequestModel;
 import darabonba.core.TeaModel;
 import com.aliyun.sdk.gateway.pop.models.*;
 
 /**
+ * 
  * {@link DescribeExpressSyncSharesResponseBody} extends {@link TeaModel}
  *
  * <p>DescribeExpressSyncSharesResponseBody</p>
  */
 public class DescribeExpressSyncSharesResponseBody extends TeaModel {
-    @NameInMap("Code")
+    @com.aliyun.core.annotation.NameInMap("Code")
     private String code;
 
-    @NameInMap("Message")
+    @com.aliyun.core.annotation.NameInMap("Message")
     private String message;
 
-    @NameInMap("RequestId")
+    @com.aliyun.core.annotation.NameInMap("RequestId")
     private String requestId;
 
-    @NameInMap("Shares")
+    @com.aliyun.core.annotation.NameInMap("Shares")
     private Shares shares;
 
-    @NameInMap("Success")
+    @com.aliyun.core.annotation.NameInMap("Success")
     private Boolean success;
 
     private DescribeExpressSyncSharesResponseBody(Builder builder) {
@@ -41,6 +46,10 @@ public class DescribeExpressSyncSharesResponseBody extends TeaModel {
 
     public static DescribeExpressSyncSharesResponseBody create() {
         return builder().build();
+    }
+
+    public Builder toBuilder() {
+        return new Builder(this);
     }
 
     /**
@@ -85,8 +94,22 @@ public class DescribeExpressSyncSharesResponseBody extends TeaModel {
         private Shares shares; 
         private Boolean success; 
 
+        private Builder() {
+        } 
+
+        private Builder(DescribeExpressSyncSharesResponseBody model) {
+            this.code = model.code;
+            this.message = model.message;
+            this.requestId = model.requestId;
+            this.shares = model.shares;
+            this.success = model.success;
+        } 
+
         /**
-         * Code.
+         * <p>The status code. A status code of 200 indicates that the request was successful.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>200</p>
          */
         public Builder code(String code) {
             this.code = code;
@@ -94,7 +117,10 @@ public class DescribeExpressSyncSharesResponseBody extends TeaModel {
         }
 
         /**
-         * Message.
+         * <p>The description of the request result.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>successful</p>
          */
         public Builder message(String message) {
             this.message = message;
@@ -102,7 +128,10 @@ public class DescribeExpressSyncSharesResponseBody extends TeaModel {
         }
 
         /**
-         * RequestId.
+         * <p>The request ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>EA258616-36AD-4609-A0A6-2B17C28CBF88</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -118,7 +147,10 @@ public class DescribeExpressSyncSharesResponseBody extends TeaModel {
         }
 
         /**
-         * Success.
+         * <p>Indicates whether the request was successful.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder success(Boolean success) {
             this.success = success;
@@ -131,32 +163,38 @@ public class DescribeExpressSyncSharesResponseBody extends TeaModel {
 
     } 
 
+    /**
+     * 
+     * {@link DescribeExpressSyncSharesResponseBody} extends {@link TeaModel}
+     *
+     * <p>DescribeExpressSyncSharesResponseBody</p>
+     */
     public static class Share extends TeaModel {
-        @NameInMap("ExpressSyncId")
+        @com.aliyun.core.annotation.NameInMap("ExpressSyncId")
         private String expressSyncId;
 
-        @NameInMap("ExpressSyncState")
+        @com.aliyun.core.annotation.NameInMap("ExpressSyncState")
         private String expressSyncState;
 
-        @NameInMap("GatewayId")
+        @com.aliyun.core.annotation.NameInMap("GatewayId")
         private String gatewayId;
 
-        @NameInMap("GatewayName")
+        @com.aliyun.core.annotation.NameInMap("GatewayName")
         private String gatewayName;
 
-        @NameInMap("GatewayRegion")
+        @com.aliyun.core.annotation.NameInMap("GatewayRegion")
         private String gatewayRegion;
 
-        @NameInMap("MnsQueue")
+        @com.aliyun.core.annotation.NameInMap("MnsQueue")
         private String mnsQueue;
 
-        @NameInMap("ShareName")
+        @com.aliyun.core.annotation.NameInMap("ShareName")
         private String shareName;
 
-        @NameInMap("StorageBundleId")
+        @com.aliyun.core.annotation.NameInMap("StorageBundleId")
         private String storageBundleId;
 
-        @NameInMap("SyncProgress")
+        @com.aliyun.core.annotation.NameInMap("SyncProgress")
         private Integer syncProgress;
 
         private Share(Builder builder) {
@@ -253,6 +291,21 @@ public class DescribeExpressSyncSharesResponseBody extends TeaModel {
             private String storageBundleId; 
             private Integer syncProgress; 
 
+            private Builder() {
+            } 
+
+            private Builder(Share model) {
+                this.expressSyncId = model.expressSyncId;
+                this.expressSyncState = model.expressSyncState;
+                this.gatewayId = model.gatewayId;
+                this.gatewayName = model.gatewayName;
+                this.gatewayRegion = model.gatewayRegion;
+                this.mnsQueue = model.mnsQueue;
+                this.shareName = model.shareName;
+                this.storageBundleId = model.storageBundleId;
+                this.syncProgress = model.syncProgress;
+            } 
+
             /**
              * ExpressSyncId.
              */
@@ -332,9 +385,15 @@ public class DescribeExpressSyncSharesResponseBody extends TeaModel {
         } 
 
     }
+    /**
+     * 
+     * {@link DescribeExpressSyncSharesResponseBody} extends {@link TeaModel}
+     *
+     * <p>DescribeExpressSyncSharesResponseBody</p>
+     */
     public static class Shares extends TeaModel {
-        @NameInMap("Share")
-        private java.util.List < Share> share;
+        @com.aliyun.core.annotation.NameInMap("Share")
+        private java.util.List<Share> share;
 
         private Shares(Builder builder) {
             this.share = builder.share;
@@ -351,17 +410,24 @@ public class DescribeExpressSyncSharesResponseBody extends TeaModel {
         /**
          * @return share
          */
-        public java.util.List < Share> getShare() {
+        public java.util.List<Share> getShare() {
             return this.share;
         }
 
         public static final class Builder {
-            private java.util.List < Share> share; 
+            private java.util.List<Share> share; 
+
+            private Builder() {
+            } 
+
+            private Builder(Shares model) {
+                this.share = model.share;
+            } 
 
             /**
              * Share.
              */
-            public Builder share(java.util.List < Share> share) {
+            public Builder share(java.util.List<Share> share) {
                 this.share = share;
                 return this;
             }

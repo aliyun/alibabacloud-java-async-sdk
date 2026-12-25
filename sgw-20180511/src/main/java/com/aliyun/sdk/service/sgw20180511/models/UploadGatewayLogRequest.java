@@ -1,25 +1,35 @@
 // This file is auto-generated, don't edit it. Thanks.
 package com.aliyun.sdk.service.sgw20180511.models;
 
-import com.aliyun.core.annotation.*;
+import com.aliyun.sdk.gateway.pop.*;
+import darabonba.core.*;
+import darabonba.core.async.*;
+import darabonba.core.sync.*;
+import darabonba.core.client.*;
 import darabonba.core.RequestModel;
 import darabonba.core.TeaModel;
 import com.aliyun.sdk.gateway.pop.models.*;
 
 /**
+ * 
  * {@link UploadGatewayLogRequest} extends {@link RequestModel}
  *
  * <p>UploadGatewayLogRequest</p>
  */
 public class UploadGatewayLogRequest extends Request {
-    @Query
-    @NameInMap("GatewayId")
-    @Validation(required = true)
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("GatewayId")
+    @com.aliyun.core.annotation.Validation(required = true)
     private String gatewayId;
+
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("SecurityToken")
+    private String securityToken;
 
     private UploadGatewayLogRequest(Builder builder) {
         super(builder);
         this.gatewayId = builder.gatewayId;
+        this.securityToken = builder.securityToken;
     }
 
     public static Builder builder() {
@@ -30,7 +40,7 @@ public class UploadGatewayLogRequest extends Request {
         return builder().build();
     }
 
-    @Override
+@Override
     public Builder toBuilder() {
         return new Builder(this);
     }
@@ -42,8 +52,16 @@ public class UploadGatewayLogRequest extends Request {
         return this.gatewayId;
     }
 
+    /**
+     * @return securityToken
+     */
+    public String getSecurityToken() {
+        return this.securityToken;
+    }
+
     public static final class Builder extends Request.Builder<UploadGatewayLogRequest, Builder> {
         private String gatewayId; 
+        private String securityToken; 
 
         private Builder() {
             super();
@@ -52,14 +70,28 @@ public class UploadGatewayLogRequest extends Request {
         private Builder(UploadGatewayLogRequest request) {
             super(request);
             this.gatewayId = request.gatewayId;
+            this.securityToken = request.securityToken;
         } 
 
         /**
-         * GatewayId.
+         * <p>The ID of the gateway.</p>
+         * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>gw-0001xv7je3031yzun***</p>
          */
         public Builder gatewayId(String gatewayId) {
             this.putQueryParameter("GatewayId", gatewayId);
             this.gatewayId = gatewayId;
+            return this;
+        }
+
+        /**
+         * SecurityToken.
+         */
+        public Builder securityToken(String securityToken) {
+            this.putQueryParameter("SecurityToken", securityToken);
+            this.securityToken = securityToken;
             return this;
         }
 

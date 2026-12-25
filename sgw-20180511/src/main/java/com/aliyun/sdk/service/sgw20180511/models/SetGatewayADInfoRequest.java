@@ -1,40 +1,45 @@
 // This file is auto-generated, don't edit it. Thanks.
 package com.aliyun.sdk.service.sgw20180511.models;
 
-import com.aliyun.core.annotation.*;
+import com.aliyun.sdk.gateway.pop.*;
+import darabonba.core.*;
+import darabonba.core.async.*;
+import darabonba.core.sync.*;
+import darabonba.core.client.*;
 import darabonba.core.RequestModel;
 import darabonba.core.TeaModel;
 import com.aliyun.sdk.gateway.pop.models.*;
 
 /**
+ * 
  * {@link SetGatewayADInfoRequest} extends {@link RequestModel}
  *
  * <p>SetGatewayADInfoRequest</p>
  */
 public class SetGatewayADInfoRequest extends Request {
-    @Query
-    @NameInMap("GatewayId")
-    @Validation(required = true)
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("GatewayId")
+    @com.aliyun.core.annotation.Validation(required = true)
     private String gatewayId;
 
-    @Query
-    @NameInMap("IsEnabled")
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("IsEnabled")
     private Boolean isEnabled;
 
-    @Query
-    @NameInMap("Password")
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("Password")
     private String password;
 
-    @Query
-    @NameInMap("SecurityToken")
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("SecurityToken")
     private String securityToken;
 
-    @Query
-    @NameInMap("ServerIp")
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ServerIp")
     private String serverIp;
 
-    @Query
-    @NameInMap("Username")
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("Username")
     private String username;
 
     private SetGatewayADInfoRequest(Builder builder) {
@@ -55,7 +60,7 @@ public class SetGatewayADInfoRequest extends Request {
         return builder().build();
     }
 
-    @Override
+@Override
     public Builder toBuilder() {
         return new Builder(this);
     }
@@ -125,7 +130,11 @@ public class SetGatewayADInfoRequest extends Request {
         } 
 
         /**
-         * GatewayId.
+         * <p>The ID of the gateway.</p>
+         * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>gw-000eg44nmxbsfwbv****</p>
          */
         public Builder gatewayId(String gatewayId) {
             this.putQueryParameter("GatewayId", gatewayId);
@@ -134,7 +143,22 @@ public class SetGatewayADInfoRequest extends Request {
         }
 
         /**
-         * IsEnabled.
+         * <p>Specifies whether to enable the AD server. Valid values:</p>
+         * <ul>
+         * <li>true: enables the AD server.</li>
+         * <li>false (default): purges the AD server information.</li>
+         * </ul>
+         * <blockquote>
+         * <p>Notice: </p>
+         * </blockquote>
+         * <ul>
+         * <li>If you want to enable the AD server, all parameters are required.</li>
+         * <li>If you want to disable the AD server, you only need to set IsEnabled to false.</li>
+         * </ul>
+         * </notice>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder isEnabled(Boolean isEnabled) {
             this.putQueryParameter("IsEnabled", isEnabled);
@@ -143,7 +167,14 @@ public class SetGatewayADInfoRequest extends Request {
         }
 
         /**
-         * Password.
+         * <p>The password that is used to connect to the AD server. Valid values:</p>
+         * <ul>
+         * <li>If IsEnabled is set to false, you can leave this parameter empty.</li>
+         * <li>If IsEnabled is set to true, this parameter is required.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>12****</p>
          */
         public Builder password(String password) {
             this.putQueryParameter("Password", password);
@@ -161,7 +192,14 @@ public class SetGatewayADInfoRequest extends Request {
         }
 
         /**
-         * ServerIp.
+         * <p>The IP address of the AD server. Valid values:</p>
+         * <ul>
+         * <li>If IsEnabled is set to false, you can leave this parameter empty.</li>
+         * <li>If IsEnabled is set to true, this parameter is required. You must enter a valid IP address that consists of digits and periods (.).</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>12.12.x.x</p>
          */
         public Builder serverIp(String serverIp) {
             this.putQueryParameter("ServerIp", serverIp);
@@ -170,7 +208,14 @@ public class SetGatewayADInfoRequest extends Request {
         }
 
         /**
-         * Username.
+         * <p>The username that is used to connect to the AD server. Valid values:</p>
+         * <ul>
+         * <li>If IsEnabled is set to false, you can leave this parameter empty.</li>
+         * <li>If IsEnabled is set to true, this parameter is required.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>ale****</p>
          */
         public Builder username(String username) {
             this.putQueryParameter("Username", username);

@@ -1,30 +1,35 @@
 // This file is auto-generated, don't edit it. Thanks.
 package com.aliyun.sdk.service.sgw20180511.models;
 
-import com.aliyun.core.annotation.*;
+import com.aliyun.sdk.gateway.pop.*;
+import darabonba.core.*;
+import darabonba.core.async.*;
+import darabonba.core.sync.*;
+import darabonba.core.client.*;
 import darabonba.core.RequestModel;
 import darabonba.core.TeaModel;
 import com.aliyun.sdk.gateway.pop.models.*;
 
 /**
+ * 
  * {@link DescribeGatewayCachesResponseBody} extends {@link TeaModel}
  *
  * <p>DescribeGatewayCachesResponseBody</p>
  */
 public class DescribeGatewayCachesResponseBody extends TeaModel {
-    @NameInMap("Caches")
+    @com.aliyun.core.annotation.NameInMap("Caches")
     private Caches caches;
 
-    @NameInMap("Code")
+    @com.aliyun.core.annotation.NameInMap("Code")
     private String code;
 
-    @NameInMap("Message")
+    @com.aliyun.core.annotation.NameInMap("Message")
     private String message;
 
-    @NameInMap("RequestId")
+    @com.aliyun.core.annotation.NameInMap("RequestId")
     private String requestId;
 
-    @NameInMap("Success")
+    @com.aliyun.core.annotation.NameInMap("Success")
     private Boolean success;
 
     private DescribeGatewayCachesResponseBody(Builder builder) {
@@ -41,6 +46,10 @@ public class DescribeGatewayCachesResponseBody extends TeaModel {
 
     public static DescribeGatewayCachesResponseBody create() {
         return builder().build();
+    }
+
+    public Builder toBuilder() {
+        return new Builder(this);
     }
 
     /**
@@ -85,6 +94,17 @@ public class DescribeGatewayCachesResponseBody extends TeaModel {
         private String requestId; 
         private Boolean success; 
 
+        private Builder() {
+        } 
+
+        private Builder(DescribeGatewayCachesResponseBody model) {
+            this.caches = model.caches;
+            this.code = model.code;
+            this.message = model.message;
+            this.requestId = model.requestId;
+            this.success = model.success;
+        } 
+
         /**
          * Caches.
          */
@@ -94,7 +114,10 @@ public class DescribeGatewayCachesResponseBody extends TeaModel {
         }
 
         /**
-         * Code.
+         * <p>The status code. A status code of 200 indicates that the request is successful.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>200</p>
          */
         public Builder code(String code) {
             this.code = code;
@@ -102,7 +125,10 @@ public class DescribeGatewayCachesResponseBody extends TeaModel {
         }
 
         /**
-         * Message.
+         * <p>The message that is returned.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>successful</p>
          */
         public Builder message(String message) {
             this.message = message;
@@ -110,7 +136,10 @@ public class DescribeGatewayCachesResponseBody extends TeaModel {
         }
 
         /**
-         * RequestId.
+         * <p>The ID of the request.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>40797B4D-09D9-482E-B163-CCB568BADE35</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -118,7 +147,10 @@ public class DescribeGatewayCachesResponseBody extends TeaModel {
         }
 
         /**
-         * Success.
+         * <p>Indicates whether the request is successful.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder success(Boolean success) {
             this.success = success;
@@ -131,47 +163,53 @@ public class DescribeGatewayCachesResponseBody extends TeaModel {
 
     } 
 
+    /**
+     * 
+     * {@link DescribeGatewayCachesResponseBody} extends {@link TeaModel}
+     *
+     * <p>DescribeGatewayCachesResponseBody</p>
+     */
     public static class Cache extends TeaModel {
-        @NameInMap("BuyURL")
+        @com.aliyun.core.annotation.NameInMap("BuyURL")
         private String buyURL;
 
-        @NameInMap("CacheId")
+        @com.aliyun.core.annotation.NameInMap("CacheId")
         private String cacheId;
 
-        @NameInMap("CacheType")
+        @com.aliyun.core.annotation.NameInMap("CacheType")
         private String cacheType;
 
-        @NameInMap("ExpireStatus")
+        @com.aliyun.core.annotation.NameInMap("ExpireStatus")
         private Integer expireStatus;
 
-        @NameInMap("ExpiredTime")
+        @com.aliyun.core.annotation.NameInMap("ExpiredTime")
         private Long expiredTime;
 
-        @NameInMap("Iops")
+        @com.aliyun.core.annotation.NameInMap("Iops")
         private Long iops;
 
-        @NameInMap("IsDirectExpand")
+        @com.aliyun.core.annotation.NameInMap("IsDirectExpand")
         private String isDirectExpand;
 
-        @NameInMap("IsNoPartition")
+        @com.aliyun.core.annotation.NameInMap("IsNoPartition")
         private Boolean isNoPartition;
 
-        @NameInMap("IsUsed")
+        @com.aliyun.core.annotation.NameInMap("IsUsed")
         private Boolean isUsed;
 
-        @NameInMap("LocalFilePath")
+        @com.aliyun.core.annotation.NameInMap("LocalFilePath")
         private String localFilePath;
 
-        @NameInMap("PerformanceLevel")
+        @com.aliyun.core.annotation.NameInMap("PerformanceLevel")
         private String performanceLevel;
 
-        @NameInMap("RenewURL")
+        @com.aliyun.core.annotation.NameInMap("RenewURL")
         private String renewURL;
 
-        @NameInMap("SizeInGB")
+        @com.aliyun.core.annotation.NameInMap("SizeInGB")
         private Long sizeInGB;
 
-        @NameInMap("SubscriptionInstanceId")
+        @com.aliyun.core.annotation.NameInMap("SubscriptionInstanceId")
         private String subscriptionInstanceId;
 
         private Cache(Builder builder) {
@@ -313,6 +351,26 @@ public class DescribeGatewayCachesResponseBody extends TeaModel {
             private Long sizeInGB; 
             private String subscriptionInstanceId; 
 
+            private Builder() {
+            } 
+
+            private Builder(Cache model) {
+                this.buyURL = model.buyURL;
+                this.cacheId = model.cacheId;
+                this.cacheType = model.cacheType;
+                this.expireStatus = model.expireStatus;
+                this.expiredTime = model.expiredTime;
+                this.iops = model.iops;
+                this.isDirectExpand = model.isDirectExpand;
+                this.isNoPartition = model.isNoPartition;
+                this.isUsed = model.isUsed;
+                this.localFilePath = model.localFilePath;
+                this.performanceLevel = model.performanceLevel;
+                this.renewURL = model.renewURL;
+                this.sizeInGB = model.sizeInGB;
+                this.subscriptionInstanceId = model.subscriptionInstanceId;
+            } 
+
             /**
              * BuyURL.
              */
@@ -354,7 +412,7 @@ public class DescribeGatewayCachesResponseBody extends TeaModel {
             }
 
             /**
-             * IOPS。
+             * Iops.
              */
             public Builder iops(Long iops) {
                 this.iops = iops;
@@ -432,9 +490,15 @@ public class DescribeGatewayCachesResponseBody extends TeaModel {
         } 
 
     }
+    /**
+     * 
+     * {@link DescribeGatewayCachesResponseBody} extends {@link TeaModel}
+     *
+     * <p>DescribeGatewayCachesResponseBody</p>
+     */
     public static class Caches extends TeaModel {
-        @NameInMap("Cache")
-        private java.util.List < Cache> cache;
+        @com.aliyun.core.annotation.NameInMap("Cache")
+        private java.util.List<Cache> cache;
 
         private Caches(Builder builder) {
             this.cache = builder.cache;
@@ -451,17 +515,24 @@ public class DescribeGatewayCachesResponseBody extends TeaModel {
         /**
          * @return cache
          */
-        public java.util.List < Cache> getCache() {
+        public java.util.List<Cache> getCache() {
             return this.cache;
         }
 
         public static final class Builder {
-            private java.util.List < Cache> cache; 
+            private java.util.List<Cache> cache; 
+
+            private Builder() {
+            } 
+
+            private Builder(Caches model) {
+                this.cache = model.cache;
+            } 
 
             /**
              * Cache.
              */
-            public Builder cache(java.util.List < Cache> cache) {
+            public Builder cache(java.util.List<Cache> cache) {
                 this.cache = cache;
                 return this;
             }

@@ -1,39 +1,44 @@
 // This file is auto-generated, don't edit it. Thanks.
 package com.aliyun.sdk.service.sgw20180511.models;
 
-import com.aliyun.core.annotation.*;
+import com.aliyun.sdk.gateway.pop.*;
+import darabonba.core.*;
+import darabonba.core.async.*;
+import darabonba.core.sync.*;
+import darabonba.core.client.*;
 import darabonba.core.RequestModel;
 import darabonba.core.TeaModel;
 import com.aliyun.sdk.gateway.pop.models.*;
 
 /**
+ * 
  * {@link DescribeStorageBundlesResponseBody} extends {@link TeaModel}
  *
  * <p>DescribeStorageBundlesResponseBody</p>
  */
 public class DescribeStorageBundlesResponseBody extends TeaModel {
-    @NameInMap("Code")
+    @com.aliyun.core.annotation.NameInMap("Code")
     private String code;
 
-    @NameInMap("Message")
+    @com.aliyun.core.annotation.NameInMap("Message")
     private String message;
 
-    @NameInMap("PageNumber")
+    @com.aliyun.core.annotation.NameInMap("PageNumber")
     private Integer pageNumber;
 
-    @NameInMap("PageSize")
+    @com.aliyun.core.annotation.NameInMap("PageSize")
     private Integer pageSize;
 
-    @NameInMap("RequestId")
+    @com.aliyun.core.annotation.NameInMap("RequestId")
     private String requestId;
 
-    @NameInMap("StorageBundles")
+    @com.aliyun.core.annotation.NameInMap("StorageBundles")
     private StorageBundles storageBundles;
 
-    @NameInMap("Success")
+    @com.aliyun.core.annotation.NameInMap("Success")
     private Boolean success;
 
-    @NameInMap("TotalCount")
+    @com.aliyun.core.annotation.NameInMap("TotalCount")
     private Integer totalCount;
 
     private DescribeStorageBundlesResponseBody(Builder builder) {
@@ -53,6 +58,10 @@ public class DescribeStorageBundlesResponseBody extends TeaModel {
 
     public static DescribeStorageBundlesResponseBody create() {
         return builder().build();
+    }
+
+    public Builder toBuilder() {
+        return new Builder(this);
     }
 
     /**
@@ -121,8 +130,25 @@ public class DescribeStorageBundlesResponseBody extends TeaModel {
         private Boolean success; 
         private Integer totalCount; 
 
+        private Builder() {
+        } 
+
+        private Builder(DescribeStorageBundlesResponseBody model) {
+            this.code = model.code;
+            this.message = model.message;
+            this.pageNumber = model.pageNumber;
+            this.pageSize = model.pageSize;
+            this.requestId = model.requestId;
+            this.storageBundles = model.storageBundles;
+            this.success = model.success;
+            this.totalCount = model.totalCount;
+        } 
+
         /**
-         * Code.
+         * <p>The status code. A status code of 200 indicates that the request is successful.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>200</p>
          */
         public Builder code(String code) {
             this.code = code;
@@ -130,7 +156,10 @@ public class DescribeStorageBundlesResponseBody extends TeaModel {
         }
 
         /**
-         * Message.
+         * <p>The description of the request result.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>successful</p>
          */
         public Builder message(String message) {
             this.message = message;
@@ -138,7 +167,10 @@ public class DescribeStorageBundlesResponseBody extends TeaModel {
         }
 
         /**
-         * PageNumber.
+         * <p>The page number of the gateway cluster list.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
          */
         public Builder pageNumber(Integer pageNumber) {
             this.pageNumber = pageNumber;
@@ -146,7 +178,10 @@ public class DescribeStorageBundlesResponseBody extends TeaModel {
         }
 
         /**
-         * PageSize.
+         * <p>The number of entries returned on each page.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>10</p>
          */
         public Builder pageSize(Integer pageSize) {
             this.pageSize = pageSize;
@@ -154,7 +189,10 @@ public class DescribeStorageBundlesResponseBody extends TeaModel {
         }
 
         /**
-         * RequestId.
+         * <p>The request ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1EB4639B-0812-4F2D-AB78-194E67645E357</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -170,7 +208,10 @@ public class DescribeStorageBundlesResponseBody extends TeaModel {
         }
 
         /**
-         * Success.
+         * <p>Indicates whether the request is successful.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder success(Boolean success) {
             this.success = success;
@@ -178,7 +219,10 @@ public class DescribeStorageBundlesResponseBody extends TeaModel {
         }
 
         /**
-         * TotalCount.
+         * <p>The total number of gateway clusters.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>20</p>
          */
         public Builder totalCount(Integer totalCount) {
             this.totalCount = totalCount;
@@ -191,20 +235,26 @@ public class DescribeStorageBundlesResponseBody extends TeaModel {
 
     } 
 
+    /**
+     * 
+     * {@link DescribeStorageBundlesResponseBody} extends {@link TeaModel}
+     *
+     * <p>DescribeStorageBundlesResponseBody</p>
+     */
     public static class StorageBundle extends TeaModel {
-        @NameInMap("BackendBucketRegionId")
+        @com.aliyun.core.annotation.NameInMap("BackendBucketRegionId")
         private String backendBucketRegionId;
 
-        @NameInMap("CreatedTime")
+        @com.aliyun.core.annotation.NameInMap("CreatedTime")
         private Long createdTime;
 
-        @NameInMap("Description")
+        @com.aliyun.core.annotation.NameInMap("Description")
         private String description;
 
-        @NameInMap("Name")
+        @com.aliyun.core.annotation.NameInMap("Name")
         private String name;
 
-        @NameInMap("StorageBundleId")
+        @com.aliyun.core.annotation.NameInMap("StorageBundleId")
         private String storageBundleId;
 
         private StorageBundle(Builder builder) {
@@ -265,6 +315,17 @@ public class DescribeStorageBundlesResponseBody extends TeaModel {
             private String name; 
             private String storageBundleId; 
 
+            private Builder() {
+            } 
+
+            private Builder(StorageBundle model) {
+                this.backendBucketRegionId = model.backendBucketRegionId;
+                this.createdTime = model.createdTime;
+                this.description = model.description;
+                this.name = model.name;
+                this.storageBundleId = model.storageBundleId;
+            } 
+
             /**
              * BackendBucketRegionId.
              */
@@ -312,9 +373,15 @@ public class DescribeStorageBundlesResponseBody extends TeaModel {
         } 
 
     }
+    /**
+     * 
+     * {@link DescribeStorageBundlesResponseBody} extends {@link TeaModel}
+     *
+     * <p>DescribeStorageBundlesResponseBody</p>
+     */
     public static class StorageBundles extends TeaModel {
-        @NameInMap("StorageBundle")
-        private java.util.List < StorageBundle> storageBundle;
+        @com.aliyun.core.annotation.NameInMap("StorageBundle")
+        private java.util.List<StorageBundle> storageBundle;
 
         private StorageBundles(Builder builder) {
             this.storageBundle = builder.storageBundle;
@@ -331,17 +398,24 @@ public class DescribeStorageBundlesResponseBody extends TeaModel {
         /**
          * @return storageBundle
          */
-        public java.util.List < StorageBundle> getStorageBundle() {
+        public java.util.List<StorageBundle> getStorageBundle() {
             return this.storageBundle;
         }
 
         public static final class Builder {
-            private java.util.List < StorageBundle> storageBundle; 
+            private java.util.List<StorageBundle> storageBundle; 
+
+            private Builder() {
+            } 
+
+            private Builder(StorageBundles model) {
+                this.storageBundle = model.storageBundle;
+            } 
 
             /**
              * StorageBundle.
              */
-            public Builder storageBundle(java.util.List < StorageBundle> storageBundle) {
+            public Builder storageBundle(java.util.List<StorageBundle> storageBundle) {
                 this.storageBundle = storageBundle;
                 return this;
             }

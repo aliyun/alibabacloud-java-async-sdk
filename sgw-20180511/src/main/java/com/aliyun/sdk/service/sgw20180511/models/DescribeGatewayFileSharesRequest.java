@@ -1,32 +1,37 @@
 // This file is auto-generated, don't edit it. Thanks.
 package com.aliyun.sdk.service.sgw20180511.models;
 
-import com.aliyun.core.annotation.*;
+import com.aliyun.sdk.gateway.pop.*;
+import darabonba.core.*;
+import darabonba.core.async.*;
+import darabonba.core.sync.*;
+import darabonba.core.client.*;
 import darabonba.core.RequestModel;
 import darabonba.core.TeaModel;
 import com.aliyun.sdk.gateway.pop.models.*;
 
 /**
+ * 
  * {@link DescribeGatewayFileSharesRequest} extends {@link RequestModel}
  *
  * <p>DescribeGatewayFileSharesRequest</p>
  */
 public class DescribeGatewayFileSharesRequest extends Request {
-    @Query
-    @NameInMap("GatewayId")
-    @Validation(required = true)
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("GatewayId")
+    @com.aliyun.core.annotation.Validation(required = true)
     private String gatewayId;
 
-    @Query
-    @NameInMap("IndexId")
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("IndexId")
     private String indexId;
 
-    @Query
-    @NameInMap("Refresh")
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("Refresh")
     private Boolean refresh;
 
-    @Query
-    @NameInMap("SecurityToken")
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("SecurityToken")
     private String securityToken;
 
     private DescribeGatewayFileSharesRequest(Builder builder) {
@@ -45,7 +50,7 @@ public class DescribeGatewayFileSharesRequest extends Request {
         return builder().build();
     }
 
-    @Override
+@Override
     public Builder toBuilder() {
         return new Builder(this);
     }
@@ -97,7 +102,11 @@ public class DescribeGatewayFileSharesRequest extends Request {
         } 
 
         /**
-         * GatewayId.
+         * <p>The gateway ID.</p>
+         * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>gw-000eg44nmxbsfwbvq***</p>
          */
         public Builder gatewayId(String gatewayId) {
             this.putQueryParameter("GatewayId", gatewayId);
@@ -106,7 +115,10 @@ public class DescribeGatewayFileSharesRequest extends Request {
         }
 
         /**
-         * IndexId.
+         * <p>The ID of the file sharing. If this field is empty, the configuration information of all file sharing on the gateway is enumerated.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>NFSd-million</p>
          */
         public Builder indexId(String indexId) {
             this.putQueryParameter("IndexId", indexId);
@@ -115,7 +127,10 @@ public class DescribeGatewayFileSharesRequest extends Request {
         }
 
         /**
-         * Refresh.
+         * <p>Specifies whether the Refresh Cache is forcibly executed. Default value: false.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder refresh(Boolean refresh) {
             this.putQueryParameter("Refresh", refresh);

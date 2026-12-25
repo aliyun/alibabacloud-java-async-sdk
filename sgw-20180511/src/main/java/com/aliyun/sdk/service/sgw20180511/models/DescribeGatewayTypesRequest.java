@@ -1,24 +1,29 @@
 // This file is auto-generated, don't edit it. Thanks.
 package com.aliyun.sdk.service.sgw20180511.models;
 
-import com.aliyun.core.annotation.*;
+import com.aliyun.sdk.gateway.pop.*;
+import darabonba.core.*;
+import darabonba.core.async.*;
+import darabonba.core.sync.*;
+import darabonba.core.client.*;
 import darabonba.core.RequestModel;
 import darabonba.core.TeaModel;
 import com.aliyun.sdk.gateway.pop.models.*;
 
 /**
+ * 
  * {@link DescribeGatewayTypesRequest} extends {@link RequestModel}
  *
  * <p>DescribeGatewayTypesRequest</p>
  */
 public class DescribeGatewayTypesRequest extends Request {
-    @Query
-    @NameInMap("GatewayLocation")
-    @Validation(required = true)
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("GatewayLocation")
+    @com.aliyun.core.annotation.Validation(required = true)
     private String gatewayLocation;
 
-    @Query
-    @NameInMap("SecurityToken")
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("SecurityToken")
     private String securityToken;
 
     private DescribeGatewayTypesRequest(Builder builder) {
@@ -35,7 +40,7 @@ public class DescribeGatewayTypesRequest extends Request {
         return builder().build();
     }
 
-    @Override
+@Override
     public Builder toBuilder() {
         return new Builder(this);
     }
@@ -69,7 +74,15 @@ public class DescribeGatewayTypesRequest extends Request {
         } 
 
         /**
-         * GatewayLocation.
+         * <p>The location of the gateway. Valid values:</p>
+         * <ul>
+         * <li>Cloud: a cloud gateway.</li>
+         * <li>On_Premise: an on-premises gateway.</li>
+         * </ul>
+         * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Cloud</p>
          */
         public Builder gatewayLocation(String gatewayLocation) {
             this.putQueryParameter("GatewayLocation", gatewayLocation);

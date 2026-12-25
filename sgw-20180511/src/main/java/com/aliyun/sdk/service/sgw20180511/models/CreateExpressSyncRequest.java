@@ -1,42 +1,47 @@
 // This file is auto-generated, don't edit it. Thanks.
 package com.aliyun.sdk.service.sgw20180511.models;
 
-import com.aliyun.core.annotation.*;
+import com.aliyun.sdk.gateway.pop.*;
+import darabonba.core.*;
+import darabonba.core.async.*;
+import darabonba.core.sync.*;
+import darabonba.core.client.*;
 import darabonba.core.RequestModel;
 import darabonba.core.TeaModel;
 import com.aliyun.sdk.gateway.pop.models.*;
 
 /**
+ * 
  * {@link CreateExpressSyncRequest} extends {@link RequestModel}
  *
  * <p>CreateExpressSyncRequest</p>
  */
 public class CreateExpressSyncRequest extends Request {
-    @Query
-    @NameInMap("BucketName")
-    @Validation(required = true)
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("BucketName")
+    @com.aliyun.core.annotation.Validation(required = true)
     private String bucketName;
 
-    @Query
-    @NameInMap("BucketPrefix")
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("BucketPrefix")
     private String bucketPrefix;
 
-    @Query
-    @NameInMap("BucketRegion")
-    @Validation(required = true)
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("BucketRegion")
+    @com.aliyun.core.annotation.Validation(required = true)
     private String bucketRegion;
 
-    @Query
-    @NameInMap("Description")
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("Description")
     private String description;
 
-    @Query
-    @NameInMap("Name")
-    @Validation(required = true)
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("Name")
+    @com.aliyun.core.annotation.Validation(required = true)
     private String name;
 
-    @Query
-    @NameInMap("SecurityToken")
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("SecurityToken")
     private String securityToken;
 
     private CreateExpressSyncRequest(Builder builder) {
@@ -57,7 +62,7 @@ public class CreateExpressSyncRequest extends Request {
         return builder().build();
     }
 
-    @Override
+@Override
     public Builder toBuilder() {
         return new Builder(this);
     }
@@ -127,7 +132,17 @@ public class CreateExpressSyncRequest extends Request {
         } 
 
         /**
-         * BucketName.
+         * <p>The name of the bucket. Take note of the following items:</p>
+         * <ul>
+         * <li><p>A synchronization group can be associated with only one OSS bucket. All changes made to the data in the bucket are synchronized to the local client.</p>
+         * </li>
+         * <li><p>If you have not created any shares connected to the OSS bucket, create a share between the file gateway and the OSS bucket first.</p>
+         * </li>
+         * </ul>
+         * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>sgw-test***</p>
          */
         public Builder bucketName(String bucketName) {
             this.putQueryParameter("BucketName", bucketName);
@@ -136,7 +151,10 @@ public class CreateExpressSyncRequest extends Request {
         }
 
         /**
-         * BucketPrefix.
+         * <p>The subdirectory of the bucket. If you want to synchronize data changes in a specific subdirectory of the bucket, specify the subdirectory.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>test***</p>
          */
         public Builder bucketPrefix(String bucketPrefix) {
             this.putQueryParameter("BucketPrefix", bucketPrefix);
@@ -145,7 +163,11 @@ public class CreateExpressSyncRequest extends Request {
         }
 
         /**
-         * BucketRegion.
+         * <p>The region where the OSS bucket resides.</p>
+         * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>cn-hangzhou</p>
          */
         public Builder bucketRegion(String bucketRegion) {
             this.putQueryParameter("BucketRegion", bucketRegion);
@@ -154,7 +176,10 @@ public class CreateExpressSyncRequest extends Request {
         }
 
         /**
-         * Description.
+         * <p>The description of the express synchronization group. The description can be up to 255 characters in length.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Synchronization group test</p>
          */
         public Builder description(String description) {
             this.putQueryParameter("Description", description);
@@ -163,7 +188,11 @@ public class CreateExpressSyncRequest extends Request {
         }
 
         /**
-         * Name.
+         * <p>The name of the express synchronization group. The name must be 1 to 128 characters in length, and can contain letters, Chinese characters, digits, periods (.), underscores (_), and hyphens (-). It must start with a letter or a Chinese character.</p>
+         * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>alex-tb***</p>
          */
         public Builder name(String name) {
             this.putQueryParameter("Name", name);

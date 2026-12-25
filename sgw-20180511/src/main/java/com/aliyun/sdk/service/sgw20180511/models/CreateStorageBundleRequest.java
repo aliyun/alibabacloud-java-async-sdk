@@ -1,33 +1,38 @@
 // This file is auto-generated, don't edit it. Thanks.
 package com.aliyun.sdk.service.sgw20180511.models;
 
-import com.aliyun.core.annotation.*;
+import com.aliyun.sdk.gateway.pop.*;
+import darabonba.core.*;
+import darabonba.core.async.*;
+import darabonba.core.sync.*;
+import darabonba.core.client.*;
 import darabonba.core.RequestModel;
 import darabonba.core.TeaModel;
 import com.aliyun.sdk.gateway.pop.models.*;
 
 /**
+ * 
  * {@link CreateStorageBundleRequest} extends {@link RequestModel}
  *
  * <p>CreateStorageBundleRequest</p>
  */
 public class CreateStorageBundleRequest extends Request {
-    @Query
-    @NameInMap("BackendBucketRegionId")
-    @Validation(required = true)
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("BackendBucketRegionId")
+    @com.aliyun.core.annotation.Validation(required = true)
     private String backendBucketRegionId;
 
-    @Query
-    @NameInMap("Description")
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("Description")
     private String description;
 
-    @Query
-    @NameInMap("Name")
-    @Validation(required = true)
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("Name")
+    @com.aliyun.core.annotation.Validation(required = true)
     private String name;
 
-    @Query
-    @NameInMap("SecurityToken")
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("SecurityToken")
     private String securityToken;
 
     private CreateStorageBundleRequest(Builder builder) {
@@ -46,7 +51,7 @@ public class CreateStorageBundleRequest extends Request {
         return builder().build();
     }
 
-    @Override
+@Override
     public Builder toBuilder() {
         return new Builder(this);
     }
@@ -98,7 +103,11 @@ public class CreateStorageBundleRequest extends Request {
         } 
 
         /**
-         * BackendBucketRegionId.
+         * <p>The region where the gateway cluster resides. You can call the DescribeRegions operation to obtain valid region IDs.</p>
+         * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>cn-shanghai</p>
          */
         public Builder backendBucketRegionId(String backendBucketRegionId) {
             this.putQueryParameter("BackendBucketRegionId", backendBucketRegionId);
@@ -107,7 +116,10 @@ public class CreateStorageBundleRequest extends Request {
         }
 
         /**
-         * Description.
+         * <p>The description of the gateway cluster. The description can be up to 128 characters in length.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>For testing</p>
          */
         public Builder description(String description) {
             this.putQueryParameter("Description", description);
@@ -116,7 +128,11 @@ public class CreateStorageBundleRequest extends Request {
         }
 
         /**
-         * Name.
+         * <p>The name of the gateway cluster. The name must be 1 to 60 characters in length, and can contain letters, Chinese characters, digits, periods (.), underscores (_), and hyphens (-). It must start with a letter or a Chinese character.</p>
+         * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>alex-123***</p>
          */
         public Builder name(String name) {
             this.putQueryParameter("Name", name);

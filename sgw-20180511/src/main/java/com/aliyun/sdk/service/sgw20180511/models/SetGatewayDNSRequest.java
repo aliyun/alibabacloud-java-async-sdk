@@ -1,29 +1,34 @@
 // This file is auto-generated, don't edit it. Thanks.
 package com.aliyun.sdk.service.sgw20180511.models;
 
-import com.aliyun.core.annotation.*;
+import com.aliyun.sdk.gateway.pop.*;
+import darabonba.core.*;
+import darabonba.core.async.*;
+import darabonba.core.sync.*;
+import darabonba.core.client.*;
 import darabonba.core.RequestModel;
 import darabonba.core.TeaModel;
 import com.aliyun.sdk.gateway.pop.models.*;
 
 /**
+ * 
  * {@link SetGatewayDNSRequest} extends {@link RequestModel}
  *
  * <p>SetGatewayDNSRequest</p>
  */
 public class SetGatewayDNSRequest extends Request {
-    @Query
-    @NameInMap("DnsServer")
-    @Validation(required = true)
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("DnsServer")
+    @com.aliyun.core.annotation.Validation(required = true)
     private String dnsServer;
 
-    @Query
-    @NameInMap("GatewayId")
-    @Validation(required = true)
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("GatewayId")
+    @com.aliyun.core.annotation.Validation(required = true)
     private String gatewayId;
 
-    @Query
-    @NameInMap("SecurityToken")
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("SecurityToken")
     private String securityToken;
 
     private SetGatewayDNSRequest(Builder builder) {
@@ -41,7 +46,7 @@ public class SetGatewayDNSRequest extends Request {
         return builder().build();
     }
 
-    @Override
+@Override
     public Builder toBuilder() {
         return new Builder(this);
     }
@@ -84,7 +89,11 @@ public class SetGatewayDNSRequest extends Request {
         } 
 
         /**
-         * DnsServer.
+         * <p>The IP addresses of the DNS servers. If you specify multiple IP addresses, separate them with commas.</p>
+         * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>100.100.XX.XX,100.100.XX.XX</p>
          */
         public Builder dnsServer(String dnsServer) {
             this.putQueryParameter("DnsServer", dnsServer);
@@ -93,7 +102,11 @@ public class SetGatewayDNSRequest extends Request {
         }
 
         /**
-         * GatewayId.
+         * <p>The gateway ID.</p>
+         * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>gw-000c6hshwukkbryp****</p>
          */
         public Builder gatewayId(String gatewayId) {
             this.putQueryParameter("GatewayId", gatewayId);

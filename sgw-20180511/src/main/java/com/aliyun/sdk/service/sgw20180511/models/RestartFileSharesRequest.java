@@ -1,29 +1,34 @@
 // This file is auto-generated, don't edit it. Thanks.
 package com.aliyun.sdk.service.sgw20180511.models;
 
-import com.aliyun.core.annotation.*;
+import com.aliyun.sdk.gateway.pop.*;
+import darabonba.core.*;
+import darabonba.core.async.*;
+import darabonba.core.sync.*;
+import darabonba.core.client.*;
 import darabonba.core.RequestModel;
 import darabonba.core.TeaModel;
 import com.aliyun.sdk.gateway.pop.models.*;
 
 /**
+ * 
  * {@link RestartFileSharesRequest} extends {@link RequestModel}
  *
  * <p>RestartFileSharesRequest</p>
  */
 public class RestartFileSharesRequest extends Request {
-    @Query
-    @NameInMap("GatewayId")
-    @Validation(required = true)
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("GatewayId")
+    @com.aliyun.core.annotation.Validation(required = true)
     private String gatewayId;
 
-    @Query
-    @NameInMap("SecurityToken")
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("SecurityToken")
     private String securityToken;
 
-    @Query
-    @NameInMap("ShareProtocol")
-    @Validation(required = true)
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ShareProtocol")
+    @com.aliyun.core.annotation.Validation(required = true)
     private String shareProtocol;
 
     private RestartFileSharesRequest(Builder builder) {
@@ -41,7 +46,7 @@ public class RestartFileSharesRequest extends Request {
         return builder().build();
     }
 
-    @Override
+@Override
     public Builder toBuilder() {
         return new Builder(this);
     }
@@ -84,7 +89,11 @@ public class RestartFileSharesRequest extends Request {
         } 
 
         /**
-         * GatewayId.
+         * <p>The gateway ID.</p>
+         * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>gw-000eg44nmxbsfwbvq***</p>
          */
         public Builder gatewayId(String gatewayId) {
             this.putQueryParameter("GatewayId", gatewayId);
@@ -102,7 +111,17 @@ public class RestartFileSharesRequest extends Request {
         }
 
         /**
-         * ShareProtocol.
+         * <p>The type of file sharing. Valid values:</p>
+         * <ul>
+         * <li><p>SMB</p>
+         * </li>
+         * <li><p>NFS</p>
+         * </li>
+         * </ul>
+         * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>NFS</p>
          */
         public Builder shareProtocol(String shareProtocol) {
             this.putQueryParameter("ShareProtocol", shareProtocol);

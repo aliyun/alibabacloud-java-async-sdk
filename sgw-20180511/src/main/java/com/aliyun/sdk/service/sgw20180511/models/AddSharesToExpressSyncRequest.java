@@ -1,29 +1,34 @@
 // This file is auto-generated, don't edit it. Thanks.
 package com.aliyun.sdk.service.sgw20180511.models;
 
-import com.aliyun.core.annotation.*;
+import com.aliyun.sdk.gateway.pop.*;
+import darabonba.core.*;
+import darabonba.core.async.*;
+import darabonba.core.sync.*;
+import darabonba.core.client.*;
 import darabonba.core.RequestModel;
 import darabonba.core.TeaModel;
 import com.aliyun.sdk.gateway.pop.models.*;
 
 /**
+ * 
  * {@link AddSharesToExpressSyncRequest} extends {@link RequestModel}
  *
  * <p>AddSharesToExpressSyncRequest</p>
  */
 public class AddSharesToExpressSyncRequest extends Request {
-    @Query
-    @NameInMap("ExpressSyncId")
-    @Validation(required = true)
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ExpressSyncId")
+    @com.aliyun.core.annotation.Validation(required = true)
     private String expressSyncId;
 
-    @Query
-    @NameInMap("GatewayShares")
-    @Validation(required = true)
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("GatewayShares")
+    @com.aliyun.core.annotation.Validation(required = true)
     private String gatewayShares;
 
-    @Query
-    @NameInMap("SecurityToken")
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("SecurityToken")
     private String securityToken;
 
     private AddSharesToExpressSyncRequest(Builder builder) {
@@ -41,7 +46,7 @@ public class AddSharesToExpressSyncRequest extends Request {
         return builder().build();
     }
 
-    @Override
+@Override
     public Builder toBuilder() {
         return new Builder(this);
     }
@@ -84,7 +89,11 @@ public class AddSharesToExpressSyncRequest extends Request {
         } 
 
         /**
-         * ExpressSyncId.
+         * <p>The ID of the express synchronization group.</p>
+         * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>sync-0001xv7je357xn8tr***</p>
          */
         public Builder expressSyncId(String expressSyncId) {
             this.putQueryParameter("ExpressSyncId", expressSyncId);
@@ -93,7 +102,11 @@ public class AddSharesToExpressSyncRequest extends Request {
         }
 
         /**
-         * GatewayShares.
+         * <p>The names of the gateway shares. You can add multiple shares. The value is in JSON format. Example: {&quot;GatewayId1&quot;:&quot;Share1,Share2&quot;,&quot;GatewayId2&quot;:&quot;Share1,Share2&quot;}.</p>
+         * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;gw-000gwgp0j3jp8cb3t***&quot;:&quot;share1,share2&quot;,&quot;gw-0001b2otnkdzte62j***&quot;:&quot;weekly&quot;}</p>
          */
         public Builder gatewayShares(String gatewayShares) {
             this.putQueryParameter("GatewayShares", gatewayShares);

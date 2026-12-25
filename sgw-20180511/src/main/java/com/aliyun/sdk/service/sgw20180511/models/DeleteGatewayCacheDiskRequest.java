@@ -1,34 +1,39 @@
 // This file is auto-generated, don't edit it. Thanks.
 package com.aliyun.sdk.service.sgw20180511.models;
 
-import com.aliyun.core.annotation.*;
+import com.aliyun.sdk.gateway.pop.*;
+import darabonba.core.*;
+import darabonba.core.async.*;
+import darabonba.core.sync.*;
+import darabonba.core.client.*;
 import darabonba.core.RequestModel;
 import darabonba.core.TeaModel;
 import com.aliyun.sdk.gateway.pop.models.*;
 
 /**
+ * 
  * {@link DeleteGatewayCacheDiskRequest} extends {@link RequestModel}
  *
  * <p>DeleteGatewayCacheDiskRequest</p>
  */
 public class DeleteGatewayCacheDiskRequest extends Request {
-    @Query
-    @NameInMap("CacheId")
-    @Validation(required = true)
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("CacheId")
+    @com.aliyun.core.annotation.Validation(required = true)
     private String cacheId;
 
-    @Query
-    @NameInMap("GatewayId")
-    @Validation(required = true)
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("GatewayId")
+    @com.aliyun.core.annotation.Validation(required = true)
     private String gatewayId;
 
-    @Query
-    @NameInMap("LocalFilePath")
-    @Validation(required = true)
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("LocalFilePath")
+    @com.aliyun.core.annotation.Validation(required = true)
     private String localFilePath;
 
-    @Query
-    @NameInMap("SecurityToken")
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("SecurityToken")
     private String securityToken;
 
     private DeleteGatewayCacheDiskRequest(Builder builder) {
@@ -47,7 +52,7 @@ public class DeleteGatewayCacheDiskRequest extends Request {
         return builder().build();
     }
 
-    @Override
+@Override
     public Builder toBuilder() {
         return new Builder(this);
     }
@@ -99,7 +104,11 @@ public class DeleteGatewayCacheDiskRequest extends Request {
         } 
 
         /**
-         * CacheId.
+         * <p>The ID of the cache disk. You can obtain the ID by calling the DescribeGatewayCaches operation.</p>
+         * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>d-bp1dcnq8zldree6ok***</p>
          */
         public Builder cacheId(String cacheId) {
             this.putQueryParameter("CacheId", cacheId);
@@ -108,7 +117,11 @@ public class DeleteGatewayCacheDiskRequest extends Request {
         }
 
         /**
-         * GatewayId.
+         * <p>The ID of the gateway.</p>
+         * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>gw-0001xv7je3580031y***</p>
          */
         public Builder gatewayId(String gatewayId) {
             this.putQueryParameter("GatewayId", gatewayId);
@@ -117,7 +130,11 @@ public class DeleteGatewayCacheDiskRequest extends Request {
         }
 
         /**
-         * LocalFilePath.
+         * <p>The internal device name of the cache disk. You can obtain the name by calling the DescribeGatewayCaches operation.</p>
+         * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>/dev/vdb</p>
          */
         public Builder localFilePath(String localFilePath) {
             this.putQueryParameter("LocalFilePath", localFilePath);

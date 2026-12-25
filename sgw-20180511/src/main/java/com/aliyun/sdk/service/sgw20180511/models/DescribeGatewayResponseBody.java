@@ -1,144 +1,152 @@
 // This file is auto-generated, don't edit it. Thanks.
 package com.aliyun.sdk.service.sgw20180511.models;
 
-import com.aliyun.core.annotation.*;
+import com.aliyun.sdk.gateway.pop.*;
+import darabonba.core.*;
+import darabonba.core.async.*;
+import darabonba.core.sync.*;
+import darabonba.core.client.*;
 import darabonba.core.RequestModel;
 import darabonba.core.TeaModel;
 import com.aliyun.sdk.gateway.pop.models.*;
 
 /**
+ * 
  * {@link DescribeGatewayResponseBody} extends {@link TeaModel}
  *
  * <p>DescribeGatewayResponseBody</p>
  */
 public class DescribeGatewayResponseBody extends TeaModel {
-    @NameInMap("ActivatedTime")
+    @com.aliyun.core.annotation.NameInMap("ActivatedTime")
     private Long activatedTime;
 
-    @NameInMap("BuyURL")
+    @com.aliyun.core.annotation.NameInMap("BuyURL")
     private String buyURL;
 
-    @NameInMap("Capacity")
+    @com.aliyun.core.annotation.NameInMap("Capacity")
     private Integer capacity;
 
-    @NameInMap("Category")
+    @com.aliyun.core.annotation.NameInMap("Category")
     private String category;
 
-    @NameInMap("Code")
+    @com.aliyun.core.annotation.NameInMap("Code")
     private String code;
 
-    @NameInMap("CommonBuyInstanceId")
+    @com.aliyun.core.annotation.NameInMap("CommonBuyInstanceId")
     private String commonBuyInstanceId;
 
-    @NameInMap("CreatedTime")
+    @com.aliyun.core.annotation.NameInMap("CreatedTime")
     private Long createdTime;
 
-    @NameInMap("DataLoadInterval")
+    @com.aliyun.core.annotation.NameInMap("DataLoadInterval")
     private Integer dataLoadInterval;
 
-    @NameInMap("DataLoadType")
+    @com.aliyun.core.annotation.NameInMap("DataLoadType")
     private String dataLoadType;
 
-    @NameInMap("Description")
+    @com.aliyun.core.annotation.NameInMap("Description")
     private String description;
 
-    @NameInMap("EcsInstanceId")
+    @com.aliyun.core.annotation.NameInMap("EcsInstanceId")
     private String ecsInstanceId;
 
-    @NameInMap("ElasticGateway")
+    @com.aliyun.core.annotation.NameInMap("ElasticGateway")
     private Boolean elasticGateway;
 
-    @NameInMap("ElasticNodes")
+    @com.aliyun.core.annotation.NameInMap("ElasticNodes")
     private ElasticNodes elasticNodes;
 
-    @NameInMap("ExpireStatus")
+    @com.aliyun.core.annotation.NameInMap("ExpireStatus")
     private Integer expireStatus;
 
-    @NameInMap("ExpiredTime")
+    @com.aliyun.core.annotation.NameInMap("ExpiredTime")
     private Long expiredTime;
 
-    @NameInMap("GatewayClass")
+    @com.aliyun.core.annotation.NameInMap("GatewayClass")
     private String gatewayClass;
 
-    @NameInMap("GatewayId")
+    @com.aliyun.core.annotation.NameInMap("GatewayId")
     private String gatewayId;
 
-    @NameInMap("GatewayRegionId")
+    @com.aliyun.core.annotation.NameInMap("GatewayRegionId")
     private String gatewayRegionId;
 
-    @NameInMap("GatewayType")
+    @com.aliyun.core.annotation.NameInMap("GatewayType")
     private String gatewayType;
 
-    @NameInMap("GatewayVersion")
+    @com.aliyun.core.annotation.NameInMap("GatewayVersion")
     private String gatewayVersion;
 
-    @NameInMap("HighAvailability")
+    @com.aliyun.core.annotation.NameInMap("HighAvailability")
     private Boolean highAvailability;
 
-    @NameInMap("InnerIp")
+    @com.aliyun.core.annotation.NameInMap("InnerIp")
     private String innerIp;
 
-    @NameInMap("InnerIpv6Ip")
+    @com.aliyun.core.annotation.NameInMap("InnerIpv6Ip")
     private String innerIpv6Ip;
 
-    @NameInMap("Ip")
+    @com.aliyun.core.annotation.NameInMap("Ip")
     private String ip;
 
-    @NameInMap("IsPostPaid")
+    @com.aliyun.core.annotation.NameInMap("IsPostPaid")
     private Boolean isPostPaid;
 
-    @NameInMap("IsReleaseAfterExpiration")
+    @com.aliyun.core.annotation.NameInMap("IsReleaseAfterExpiration")
     private Boolean isReleaseAfterExpiration;
 
-    @NameInMap("LastErrorKey")
+    @com.aliyun.core.annotation.NameInMap("LastErrorKey")
     private String lastErrorKey;
 
-    @NameInMap("Location")
+    @com.aliyun.core.annotation.NameInMap("Location")
     private String location;
 
-    @NameInMap("MaxThroughput")
+    @com.aliyun.core.annotation.NameInMap("MaxThroughput")
     private Integer maxThroughput;
 
-    @NameInMap("Message")
+    @com.aliyun.core.annotation.NameInMap("Message")
     private String message;
 
-    @NameInMap("Name")
+    @com.aliyun.core.annotation.NameInMap("Name")
     private String name;
 
-    @NameInMap("PublicNetworkBandwidth")
+    @com.aliyun.core.annotation.NameInMap("PublicNetworkBandwidth")
     private Integer publicNetworkBandwidth;
 
-    @NameInMap("RenewURL")
+    @com.aliyun.core.annotation.NameInMap("RenewURL")
     private String renewURL;
 
-    @NameInMap("RequestId")
+    @com.aliyun.core.annotation.NameInMap("RequestId")
     private String requestId;
 
-    @NameInMap("Status")
+    @com.aliyun.core.annotation.NameInMap("SecondaryVSwitchId")
+    private String secondaryVSwitchId;
+
+    @com.aliyun.core.annotation.NameInMap("Status")
     private String status;
 
-    @NameInMap("StorageBundleId")
+    @com.aliyun.core.annotation.NameInMap("StorageBundleId")
     private String storageBundleId;
 
-    @NameInMap("Success")
+    @com.aliyun.core.annotation.NameInMap("Success")
     private Boolean success;
 
-    @NameInMap("TaskId")
+    @com.aliyun.core.annotation.NameInMap("TaskId")
     private String taskId;
 
-    @NameInMap("Type")
+    @com.aliyun.core.annotation.NameInMap("Type")
     private String type;
 
-    @NameInMap("UntrustedEnvInstanceType")
+    @com.aliyun.core.annotation.NameInMap("UntrustedEnvInstanceType")
     private String untrustedEnvInstanceType;
 
-    @NameInMap("UntrustedEnvOssEndpoint")
+    @com.aliyun.core.annotation.NameInMap("UntrustedEnvOssEndpoint")
     private String untrustedEnvOssEndpoint;
 
-    @NameInMap("VSwitchId")
+    @com.aliyun.core.annotation.NameInMap("VSwitchId")
     private String vSwitchId;
 
-    @NameInMap("VpcId")
+    @com.aliyun.core.annotation.NameInMap("VpcId")
     private String vpcId;
 
     private DescribeGatewayResponseBody(Builder builder) {
@@ -176,6 +184,7 @@ public class DescribeGatewayResponseBody extends TeaModel {
         this.publicNetworkBandwidth = builder.publicNetworkBandwidth;
         this.renewURL = builder.renewURL;
         this.requestId = builder.requestId;
+        this.secondaryVSwitchId = builder.secondaryVSwitchId;
         this.status = builder.status;
         this.storageBundleId = builder.storageBundleId;
         this.success = builder.success;
@@ -193,6 +202,10 @@ public class DescribeGatewayResponseBody extends TeaModel {
 
     public static DescribeGatewayResponseBody create() {
         return builder().build();
+    }
+
+    public Builder toBuilder() {
+        return new Builder(this);
     }
 
     /**
@@ -434,6 +447,13 @@ public class DescribeGatewayResponseBody extends TeaModel {
     }
 
     /**
+     * @return secondaryVSwitchId
+     */
+    public String getSecondaryVSwitchId() {
+        return this.secondaryVSwitchId;
+    }
+
+    /**
      * @return status
      */
     public String getStatus() {
@@ -531,6 +551,7 @@ public class DescribeGatewayResponseBody extends TeaModel {
         private Integer publicNetworkBandwidth; 
         private String renewURL; 
         private String requestId; 
+        private String secondaryVSwitchId; 
         private String status; 
         private String storageBundleId; 
         private Boolean success; 
@@ -541,8 +562,61 @@ public class DescribeGatewayResponseBody extends TeaModel {
         private String vSwitchId; 
         private String vpcId; 
 
+        private Builder() {
+        } 
+
+        private Builder(DescribeGatewayResponseBody model) {
+            this.activatedTime = model.activatedTime;
+            this.buyURL = model.buyURL;
+            this.capacity = model.capacity;
+            this.category = model.category;
+            this.code = model.code;
+            this.commonBuyInstanceId = model.commonBuyInstanceId;
+            this.createdTime = model.createdTime;
+            this.dataLoadInterval = model.dataLoadInterval;
+            this.dataLoadType = model.dataLoadType;
+            this.description = model.description;
+            this.ecsInstanceId = model.ecsInstanceId;
+            this.elasticGateway = model.elasticGateway;
+            this.elasticNodes = model.elasticNodes;
+            this.expireStatus = model.expireStatus;
+            this.expiredTime = model.expiredTime;
+            this.gatewayClass = model.gatewayClass;
+            this.gatewayId = model.gatewayId;
+            this.gatewayRegionId = model.gatewayRegionId;
+            this.gatewayType = model.gatewayType;
+            this.gatewayVersion = model.gatewayVersion;
+            this.highAvailability = model.highAvailability;
+            this.innerIp = model.innerIp;
+            this.innerIpv6Ip = model.innerIpv6Ip;
+            this.ip = model.ip;
+            this.isPostPaid = model.isPostPaid;
+            this.isReleaseAfterExpiration = model.isReleaseAfterExpiration;
+            this.lastErrorKey = model.lastErrorKey;
+            this.location = model.location;
+            this.maxThroughput = model.maxThroughput;
+            this.message = model.message;
+            this.name = model.name;
+            this.publicNetworkBandwidth = model.publicNetworkBandwidth;
+            this.renewURL = model.renewURL;
+            this.requestId = model.requestId;
+            this.secondaryVSwitchId = model.secondaryVSwitchId;
+            this.status = model.status;
+            this.storageBundleId = model.storageBundleId;
+            this.success = model.success;
+            this.taskId = model.taskId;
+            this.type = model.type;
+            this.untrustedEnvInstanceType = model.untrustedEnvInstanceType;
+            this.untrustedEnvOssEndpoint = model.untrustedEnvOssEndpoint;
+            this.vSwitchId = model.vSwitchId;
+            this.vpcId = model.vpcId;
+        } 
+
         /**
-         * ActivatedTime.
+         * <p>The time when the gateway was activated. The timestamp is in seconds.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1578986214</p>
          */
         public Builder activatedTime(Long activatedTime) {
             this.activatedTime = activatedTime;
@@ -550,7 +624,10 @@ public class DescribeGatewayResponseBody extends TeaModel {
         }
 
         /**
-         * BuyURL.
+         * <p>The purchase and payment URL for the subscription gateway when the payment is incomplete.</p>
+         * 
+         * <strong>example:</strong>
+         * <p><a href="https://expense.console.aliyun.com/?returnExpense=true#/order/list/">https://expense.console.aliyun.com/?returnExpense=true#/order/list/</a></p>
          */
         public Builder buyURL(String buyURL) {
             this.buyURL = buyURL;
@@ -558,7 +635,10 @@ public class DescribeGatewayResponseBody extends TeaModel {
         }
 
         /**
-         * Capacity.
+         * <p><strong>[Deprecated]</strong></p>
+         * 
+         * <strong>example:</strong>
+         * <p>500</p>
          */
         public Builder capacity(Integer capacity) {
             this.capacity = capacity;
@@ -566,7 +646,10 @@ public class DescribeGatewayResponseBody extends TeaModel {
         }
 
         /**
-         * Category.
+         * <p>The category of the gateway. Default value: <code>Aliyun</code>.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Aliyun</p>
          */
         public Builder category(String category) {
             this.category = category;
@@ -574,7 +657,10 @@ public class DescribeGatewayResponseBody extends TeaModel {
         }
 
         /**
-         * Code.
+         * <p>The status code. A status code of 200 indicates that the request is successful.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>200</p>
          */
         public Builder code(String code) {
             this.code = code;
@@ -582,7 +668,10 @@ public class DescribeGatewayResponseBody extends TeaModel {
         }
 
         /**
-         * CommonBuyInstanceId.
+         * <p>The instance ID of the subscription gateway in the sales system.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>gw-000fhosecoziy6ri****</p>
          */
         public Builder commonBuyInstanceId(String commonBuyInstanceId) {
             this.commonBuyInstanceId = commonBuyInstanceId;
@@ -590,7 +679,10 @@ public class DescribeGatewayResponseBody extends TeaModel {
         }
 
         /**
-         * CreatedTime.
+         * <p>The time when the gateway was created. The timestamp is in seconds.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1532099461</p>
          */
         public Builder createdTime(Long createdTime) {
             this.createdTime = createdTime;
@@ -598,7 +690,10 @@ public class DescribeGatewayResponseBody extends TeaModel {
         }
 
         /**
-         * DataLoadInterval.
+         * <p><strong>[Deprecated]</strong></p>
+         * 
+         * <strong>example:</strong>
+         * <p>120</p>
          */
         public Builder dataLoadInterval(Integer dataLoadInterval) {
             this.dataLoadInterval = dataLoadInterval;
@@ -606,7 +701,10 @@ public class DescribeGatewayResponseBody extends TeaModel {
         }
 
         /**
-         * DataLoadType.
+         * <p><strong>[Deprecated]</strong></p>
+         * 
+         * <strong>example:</strong>
+         * <p>Deprecated</p>
          */
         public Builder dataLoadType(String dataLoadType) {
             this.dataLoadType = dataLoadType;
@@ -614,7 +712,10 @@ public class DescribeGatewayResponseBody extends TeaModel {
         }
 
         /**
-         * Description.
+         * <p>The description of the gateway.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>For testing</p>
          */
         public Builder description(String description) {
             this.description = description;
@@ -622,7 +723,10 @@ public class DescribeGatewayResponseBody extends TeaModel {
         }
 
         /**
-         * EcsInstanceId.
+         * <p>The ECS instance ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>i-uf62406gy5vyao4y8***</p>
          */
         public Builder ecsInstanceId(String ecsInstanceId) {
             this.ecsInstanceId = ecsInstanceId;
@@ -630,7 +734,10 @@ public class DescribeGatewayResponseBody extends TeaModel {
         }
 
         /**
-         * ElasticGateway.
+         * <p><strong>[Deprecated]</strong></p>
+         * 
+         * <strong>example:</strong>
+         * <p>false</p>
          */
         public Builder elasticGateway(Boolean elasticGateway) {
             this.elasticGateway = elasticGateway;
@@ -646,7 +753,18 @@ public class DescribeGatewayResponseBody extends TeaModel {
         }
 
         /**
-         * ExpireStatus.
+         * <p>The expiration status of the subscription gateway. Valid values:</p>
+         * <ul>
+         * <li><p>0: normal</p>
+         * </li>
+         * <li><p>1: expiring</p>
+         * </li>
+         * <li><p>2: expired</p>
+         * </li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>0</p>
          */
         public Builder expireStatus(Integer expireStatus) {
             this.expireStatus = expireStatus;
@@ -654,7 +772,10 @@ public class DescribeGatewayResponseBody extends TeaModel {
         }
 
         /**
-         * ExpiredTime.
+         * <p>The expiration time of the subscription gateway. The timestamp is in milliseconds.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1532530021</p>
          */
         public Builder expiredTime(Long expiredTime) {
             this.expiredTime = expiredTime;
@@ -662,7 +783,20 @@ public class DescribeGatewayResponseBody extends TeaModel {
         }
 
         /**
-         * GatewayClass.
+         * <p>The specifications of the gateway. This parameter is returned only if the gateway is a cloud gateway. Valid values:</p>
+         * <ul>
+         * <li><p>Basic: basic</p>
+         * </li>
+         * <li><p>Standard: standard</p>
+         * </li>
+         * <li><p>Enhanced: enhanced</p>
+         * </li>
+         * <li><p>Advanced: advanced</p>
+         * </li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>Basic</p>
          */
         public Builder gatewayClass(String gatewayClass) {
             this.gatewayClass = gatewayClass;
@@ -670,7 +804,10 @@ public class DescribeGatewayResponseBody extends TeaModel {
         }
 
         /**
-         * GatewayId.
+         * <p>The gateway ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>gw-0000ewknguw5o96vn***</p>
          */
         public Builder gatewayId(String gatewayId) {
             this.gatewayId = gatewayId;
@@ -678,7 +815,10 @@ public class DescribeGatewayResponseBody extends TeaModel {
         }
 
         /**
-         * GatewayRegionId.
+         * <p>The region of the gateway.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>cn-hangzhou</p>
          */
         public Builder gatewayRegionId(String gatewayRegionId) {
             this.gatewayRegionId = gatewayRegionId;
@@ -686,7 +826,16 @@ public class DescribeGatewayResponseBody extends TeaModel {
         }
 
         /**
-         * GatewayType.
+         * <p>The type of the gateway. Valid values:</p>
+         * <ul>
+         * <li><p>File: file gateway</p>
+         * </li>
+         * <li><p>Iscsi: block gateway</p>
+         * </li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>File</p>
          */
         public Builder gatewayType(String gatewayType) {
             this.gatewayType = gatewayType;
@@ -694,7 +843,10 @@ public class DescribeGatewayResponseBody extends TeaModel {
         }
 
         /**
-         * GatewayVersion.
+         * <p>The version of the gateway.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1.0.39</p>
          */
         public Builder gatewayVersion(String gatewayVersion) {
             this.gatewayVersion = gatewayVersion;
@@ -702,7 +854,10 @@ public class DescribeGatewayResponseBody extends TeaModel {
         }
 
         /**
-         * HighAvailability.
+         * <p>Indicates whether the gateway is a high-availability gateway.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>false</p>
          */
         public Builder highAvailability(Boolean highAvailability) {
             this.highAvailability = highAvailability;
@@ -710,7 +865,10 @@ public class DescribeGatewayResponseBody extends TeaModel {
         }
 
         /**
-         * InnerIp.
+         * <p>The mount IP address.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>172.19.55.65</p>
          */
         public Builder innerIp(String innerIp) {
             this.innerIp = innerIp;
@@ -718,7 +876,10 @@ public class DescribeGatewayResponseBody extends TeaModel {
         }
 
         /**
-         * InnerIpv6Ip.
+         * <p>The IPv6 address.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2408:4004::ffff:ffff:ffff:ffff:ffff:ffff</p>
          */
         public Builder innerIpv6Ip(String innerIpv6Ip) {
             this.innerIpv6Ip = innerIpv6Ip;
@@ -726,7 +887,10 @@ public class DescribeGatewayResponseBody extends TeaModel {
         }
 
         /**
-         * Ip.
+         * <p>The public IP address.</p>
+         * 
+         * <strong>example:</strong>
+         * <p><code>47.101.**.**</code></p>
          */
         public Builder ip(String ip) {
             this.ip = ip;
@@ -734,7 +898,16 @@ public class DescribeGatewayResponseBody extends TeaModel {
         }
 
         /**
-         * IsPostPaid.
+         * <p>Indicates whether the gateway is a pay-as-you-go gateway. Valid values:</p>
+         * <ul>
+         * <li><p>true: The gateway is a pay-as-you-go gateway.</p>
+         * </li>
+         * <li><p>false: The gateway is a subscription gateway.</p>
+         * </li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder isPostPaid(Boolean isPostPaid) {
             this.isPostPaid = isPostPaid;
@@ -742,7 +915,16 @@ public class DescribeGatewayResponseBody extends TeaModel {
         }
 
         /**
-         * IsReleaseAfterExpiration.
+         * <p>Indicates whether an upfront gateway is released upon expiration. Valid values:</p>
+         * <ul>
+         * <li><p>true: The gateway is automatically released and directly accepted.</p>
+         * </li>
+         * <li><p>false: The billing method of the upfront gateway is automatically changed to the pay-as-you-go pattern upon expiration.</p>
+         * </li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>false</p>
          */
         public Builder isReleaseAfterExpiration(Boolean isReleaseAfterExpiration) {
             this.isReleaseAfterExpiration = isReleaseAfterExpiration;
@@ -750,7 +932,10 @@ public class DescribeGatewayResponseBody extends TeaModel {
         }
 
         /**
-         * LastErrorKey.
+         * <p>The error keyword.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>InternalError</p>
          */
         public Builder lastErrorKey(String lastErrorKey) {
             this.lastErrorKey = lastErrorKey;
@@ -758,7 +943,16 @@ public class DescribeGatewayResponseBody extends TeaModel {
         }
 
         /**
-         * Location.
+         * <p>The location of the gateway. Valid values:</p>
+         * <ul>
+         * <li><p>Cloud: cloud gateway</p>
+         * </li>
+         * <li><p>On_Premise: on-premises gateway</p>
+         * </li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>Cloud</p>
          */
         public Builder location(String location) {
             this.location = location;
@@ -766,7 +960,10 @@ public class DescribeGatewayResponseBody extends TeaModel {
         }
 
         /**
-         * MaxThroughput.
+         * <p><strong>[Deprecated]</strong></p>
+         * 
+         * <strong>example:</strong>
+         * <p>30</p>
          */
         public Builder maxThroughput(Integer maxThroughput) {
             this.maxThroughput = maxThroughput;
@@ -774,7 +971,10 @@ public class DescribeGatewayResponseBody extends TeaModel {
         }
 
         /**
-         * Message.
+         * <p>The description of the request result.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>successful</p>
          */
         public Builder message(String message) {
             this.message = message;
@@ -782,7 +982,10 @@ public class DescribeGatewayResponseBody extends TeaModel {
         }
 
         /**
-         * Name.
+         * <p>The name of the gateway.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>alex***</p>
          */
         public Builder name(String name) {
             this.name = name;
@@ -790,7 +993,10 @@ public class DescribeGatewayResponseBody extends TeaModel {
         }
 
         /**
-         * PublicNetworkBandwidth.
+         * <p>The Internet bandwidth for data, in Mbit/s. This parameter is returned if the gateway is a cloud gateway.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>5</p>
          */
         public Builder publicNetworkBandwidth(Integer publicNetworkBandwidth) {
             this.publicNetworkBandwidth = publicNetworkBandwidth;
@@ -798,7 +1004,10 @@ public class DescribeGatewayResponseBody extends TeaModel {
         }
 
         /**
-         * RenewURL.
+         * <p>The renewal URL for the subscription gateway.</p>
+         * 
+         * <strong>example:</strong>
+         * <p><a href="https://common-buy.aliyun.com/?commodityCode=hcs_sgw_csg_pre&orderType=RENEW&instanceId=ca-0007va9bnideidndn***#/renew">https://common-buy.aliyun.com/?commodityCode=hcs_sgw_csg_pre&amp;orderType=RENEW&amp;instanceId=ca-0007va9bnideidndn***#/renew</a></p>
          */
         public Builder renewURL(String renewURL) {
             this.renewURL = renewURL;
@@ -806,7 +1015,10 @@ public class DescribeGatewayResponseBody extends TeaModel {
         }
 
         /**
-         * RequestId.
+         * <p>The request ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>736C7733-FCED-4AFB-8407-C325F210CE03</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -814,7 +1026,51 @@ public class DescribeGatewayResponseBody extends TeaModel {
         }
 
         /**
-         * Status.
+         * <p>The vSwitch ID of the secondary node for the high-availability gateway.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>vsw-bp1xw499jo5****</p>
+         */
+        public Builder secondaryVSwitchId(String secondaryVSwitchId) {
+            this.secondaryVSwitchId = secondaryVSwitchId;
+            return this;
+        }
+
+        /**
+         * <p>The status of the gateway. Valid values:</p>
+         * <ul>
+         * <li><p>Initialized: initialized</p>
+         * </li>
+         * <li><p>Deactivated: deactivated</p>
+         * </li>
+         * <li><p>Activated: activated</p>
+         * </li>
+         * <li><p>Deploying: deploying</p>
+         * </li>
+         * <li><p>Running: running</p>
+         * </li>
+         * <li><p>Stopping: stopping</p>
+         * </li>
+         * <li><p>Stopped: stopped</p>
+         * </li>
+         * <li><p>Starting: starting</p>
+         * </li>
+         * <li><p>Rebooting: rebooting</p>
+         * </li>
+         * <li><p>Deleting: deleting</p>
+         * </li>
+         * <li><p>Failed: failed</p>
+         * </li>
+         * <li><p>Upgrading: upgrading</p>
+         * </li>
+         * <li><p>Modifying: modifying</p>
+         * </li>
+         * <li><p>Unknown: no heartbeat received for a long time</p>
+         * </li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>Initialized</p>
          */
         public Builder status(String status) {
             this.status = status;
@@ -822,7 +1078,10 @@ public class DescribeGatewayResponseBody extends TeaModel {
         }
 
         /**
-         * StorageBundleId.
+         * <p>The ID of the gateway cluster.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>sb-000dt67z4ijqfocpy***</p>
          */
         public Builder storageBundleId(String storageBundleId) {
             this.storageBundleId = storageBundleId;
@@ -830,7 +1089,16 @@ public class DescribeGatewayResponseBody extends TeaModel {
         }
 
         /**
-         * Success.
+         * <p>Indicates whether the request is successful. Valid values:</p>
+         * <ul>
+         * <li><p>true: yes</p>
+         * </li>
+         * <li><p>false: no</p>
+         * </li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder success(Boolean success) {
             this.success = success;
@@ -838,7 +1106,10 @@ public class DescribeGatewayResponseBody extends TeaModel {
         }
 
         /**
-         * TaskId.
+         * <p>The task ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>t-0000iwdggbharrw6r***</p>
          */
         public Builder taskId(String taskId) {
             this.taskId = taskId;
@@ -846,7 +1117,10 @@ public class DescribeGatewayResponseBody extends TeaModel {
         }
 
         /**
-         * Type.
+         * <p>See the GatewayType parameter.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>File</p>
          */
         public Builder type(String type) {
             this.type = type;
@@ -854,7 +1128,11 @@ public class DescribeGatewayResponseBody extends TeaModel {
         }
 
         /**
-         * UntrustedEnvInstanceType.
+         * <p>&lt;props=&quot;china&quot;&gt;The actual specifications of the gateway in untrusted (<a href="https://www.alibabacloud.com/help/en/csg/user-guide/whatis-csg-on-cloud-box">Cloud Box</a>) scenarios.</p>
+         * <p>&lt;props=&quot;intl&quot;&gt;The actual specifications of the gateway in untrusted (<a href="https://www.alibabacloud.com/help/zh/csg/product-overview/whatis-csg-on-cloud-box">Cloud Box</a>) scenarios.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>ecs.g6.large</p>
          */
         public Builder untrustedEnvInstanceType(String untrustedEnvInstanceType) {
             this.untrustedEnvInstanceType = untrustedEnvInstanceType;
@@ -862,7 +1140,11 @@ public class DescribeGatewayResponseBody extends TeaModel {
         }
 
         /**
-         * UntrustedEnvOssEndpoint.
+         * <p>&lt;props=&quot;china&quot;&gt;The OSS endpoint of the gateway in untrusted (<a href="https://www.alibabacloud.com/help/en/csg/user-guide/whatis-csg-on-cloud-box">Cloud Box</a>) scenarios.</p>
+         * <p>&lt;props=&quot;intl&quot;&gt;The OSS endpoint of the gateway in untrusted (<a href="https://www.alibabacloud.com/help/zh/csg/product-overview/whatis-csg-on-cloud-box">Cloud Box</a>) scenarios.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>oss-cn-hangzhou.aliyuncs.com</p>
          */
         public Builder untrustedEnvOssEndpoint(String untrustedEnvOssEndpoint) {
             this.untrustedEnvOssEndpoint = untrustedEnvOssEndpoint;
@@ -870,7 +1152,10 @@ public class DescribeGatewayResponseBody extends TeaModel {
         }
 
         /**
-         * VSwitchId.
+         * <p>The vSwitch ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>vsw-bp1b3mvml55ziekq7e***</p>
          */
         public Builder vSwitchId(String vSwitchId) {
             this.vSwitchId = vSwitchId;
@@ -878,7 +1163,10 @@ public class DescribeGatewayResponseBody extends TeaModel {
         }
 
         /**
-         * VpcId.
+         * <p>The VPC ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>vpc-uf6j237kxmsw08auey***</p>
          */
         public Builder vpcId(String vpcId) {
             this.vpcId = vpcId;
@@ -891,9 +1179,15 @@ public class DescribeGatewayResponseBody extends TeaModel {
 
     } 
 
+    /**
+     * 
+     * {@link DescribeGatewayResponseBody} extends {@link TeaModel}
+     *
+     * <p>DescribeGatewayResponseBody</p>
+     */
     public static class ElasticNodes extends TeaModel {
-        @NameInMap("ElasticNode")
-        private java.util.List < String > elasticNode;
+        @com.aliyun.core.annotation.NameInMap("ElasticNode")
+        private java.util.List<String> elasticNode;
 
         private ElasticNodes(Builder builder) {
             this.elasticNode = builder.elasticNode;
@@ -910,17 +1204,24 @@ public class DescribeGatewayResponseBody extends TeaModel {
         /**
          * @return elasticNode
          */
-        public java.util.List < String > getElasticNode() {
+        public java.util.List<String> getElasticNode() {
             return this.elasticNode;
         }
 
         public static final class Builder {
-            private java.util.List < String > elasticNode; 
+            private java.util.List<String> elasticNode; 
+
+            private Builder() {
+            } 
+
+            private Builder(ElasticNodes model) {
+                this.elasticNode = model.elasticNode;
+            } 
 
             /**
              * ElasticNode.
              */
-            public Builder elasticNode(java.util.List < String > elasticNode) {
+            public Builder elasticNode(java.util.List<String> elasticNode) {
                 this.elasticNode = elasticNode;
                 return this;
             }

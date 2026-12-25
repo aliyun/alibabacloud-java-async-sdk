@@ -1,28 +1,33 @@
 // This file is auto-generated, don't edit it. Thanks.
 package com.aliyun.sdk.service.sgw20180511.models;
 
-import com.aliyun.core.annotation.*;
+import com.aliyun.sdk.gateway.pop.*;
+import darabonba.core.*;
+import darabonba.core.async.*;
+import darabonba.core.sync.*;
+import darabonba.core.client.*;
 import darabonba.core.RequestModel;
 import darabonba.core.TeaModel;
 import com.aliyun.sdk.gateway.pop.models.*;
 
 /**
+ * 
  * {@link DescribeExpressSyncSharesRequest} extends {@link RequestModel}
  *
  * <p>DescribeExpressSyncSharesRequest</p>
  */
 public class DescribeExpressSyncSharesRequest extends Request {
-    @Query
-    @NameInMap("ExpressSyncIds")
-    @Validation(required = true)
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ExpressSyncIds")
+    @com.aliyun.core.annotation.Validation(required = true)
     private String expressSyncIds;
 
-    @Query
-    @NameInMap("IsExternal")
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("IsExternal")
     private Boolean isExternal;
 
-    @Query
-    @NameInMap("SecurityToken")
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("SecurityToken")
     private String securityToken;
 
     private DescribeExpressSyncSharesRequest(Builder builder) {
@@ -40,7 +45,7 @@ public class DescribeExpressSyncSharesRequest extends Request {
         return builder().build();
     }
 
-    @Override
+@Override
     public Builder toBuilder() {
         return new Builder(this);
     }
@@ -83,7 +88,11 @@ public class DescribeExpressSyncSharesRequest extends Request {
         } 
 
         /**
-         * ExpressSyncIds.
+         * <p>A list of express synchronization group IDs. The IDs are separated by commas.</p>
+         * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>sync-0002xetjdlxne2sd***,sync-0004agfrbke1l39p***</p>
          */
         public Builder expressSyncIds(String expressSyncIds) {
             this.putQueryParameter("ExpressSyncIds", expressSyncIds);
@@ -92,7 +101,15 @@ public class DescribeExpressSyncSharesRequest extends Request {
         }
 
         /**
-         * IsExternal.
+         * <p>Specifies whether to query the shares that have been added to the express synchronization group. Valid values:</p>
+         * <ul>
+         * <li>true: queries the information about shares that can be added to the express synchronization group.</li>
+         * <li>false: queries the information about shares that are in the express synchronization group.</li>
+         * </ul>
+         * <p>Default value: false.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder isExternal(Boolean isExternal) {
             this.putQueryParameter("IsExternal", isExternal);

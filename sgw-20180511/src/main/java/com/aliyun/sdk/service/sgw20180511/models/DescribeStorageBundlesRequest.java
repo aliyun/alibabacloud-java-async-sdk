@@ -1,32 +1,37 @@
 // This file is auto-generated, don't edit it. Thanks.
 package com.aliyun.sdk.service.sgw20180511.models;
 
-import com.aliyun.core.annotation.*;
+import com.aliyun.sdk.gateway.pop.*;
+import darabonba.core.*;
+import darabonba.core.async.*;
+import darabonba.core.sync.*;
+import darabonba.core.client.*;
 import darabonba.core.RequestModel;
 import darabonba.core.TeaModel;
 import com.aliyun.sdk.gateway.pop.models.*;
 
 /**
+ * 
  * {@link DescribeStorageBundlesRequest} extends {@link RequestModel}
  *
  * <p>DescribeStorageBundlesRequest</p>
  */
 public class DescribeStorageBundlesRequest extends Request {
-    @Query
-    @NameInMap("BackendBucketRegionId")
-    @Validation(required = true)
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("BackendBucketRegionId")
+    @com.aliyun.core.annotation.Validation(required = true)
     private String backendBucketRegionId;
 
-    @Query
-    @NameInMap("PageNumber")
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("PageNumber")
     private Integer pageNumber;
 
-    @Query
-    @NameInMap("PageSize")
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("PageSize")
     private Integer pageSize;
 
-    @Query
-    @NameInMap("SecurityToken")
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("SecurityToken")
     private String securityToken;
 
     private DescribeStorageBundlesRequest(Builder builder) {
@@ -45,7 +50,7 @@ public class DescribeStorageBundlesRequest extends Request {
         return builder().build();
     }
 
-    @Override
+@Override
     public Builder toBuilder() {
         return new Builder(this);
     }
@@ -97,7 +102,11 @@ public class DescribeStorageBundlesRequest extends Request {
         } 
 
         /**
-         * BackendBucketRegionId.
+         * <p>The region where the gateway cluster resides. You can call the DescribeRegions operation to obtain a valid region ID.</p>
+         * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>cn-hangzhou</p>
          */
         public Builder backendBucketRegionId(String backendBucketRegionId) {
             this.putQueryParameter("BackendBucketRegionId", backendBucketRegionId);
@@ -106,7 +115,12 @@ public class DescribeStorageBundlesRequest extends Request {
         }
 
         /**
-         * PageNumber.
+         * <p>The page number of the gateway cluster list.</p>
+         * <p>Start value: 1.</p>
+         * <p>Default value: 1.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
          */
         public Builder pageNumber(Integer pageNumber) {
             this.putQueryParameter("PageNumber", pageNumber);
@@ -115,7 +129,12 @@ public class DescribeStorageBundlesRequest extends Request {
         }
 
         /**
-         * PageSize.
+         * <p>The number of entries to return on each page for a paged query.</p>
+         * <p>Maximum value: 50.</p>
+         * <p>Default value: 10.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>10</p>
          */
         public Builder pageSize(Integer pageSize) {
             this.putQueryParameter("PageSize", pageSize);

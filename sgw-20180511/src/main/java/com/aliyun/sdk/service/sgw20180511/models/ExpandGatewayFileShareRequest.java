@@ -1,23 +1,28 @@
 // This file is auto-generated, don't edit it. Thanks.
 package com.aliyun.sdk.service.sgw20180511.models;
 
-import com.aliyun.core.annotation.*;
+import com.aliyun.sdk.gateway.pop.*;
+import darabonba.core.*;
+import darabonba.core.async.*;
+import darabonba.core.sync.*;
+import darabonba.core.client.*;
 import darabonba.core.RequestModel;
 import darabonba.core.TeaModel;
 import com.aliyun.sdk.gateway.pop.models.*;
 
 /**
+ * 
  * {@link ExpandGatewayFileShareRequest} extends {@link RequestModel}
  *
  * <p>ExpandGatewayFileShareRequest</p>
  */
 public class ExpandGatewayFileShareRequest extends Request {
-    @Query
-    @NameInMap("GatewayId")
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("GatewayId")
     private String gatewayId;
 
-    @Query
-    @NameInMap("IndexId")
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("IndexId")
     private String indexId;
 
     private ExpandGatewayFileShareRequest(Builder builder) {
@@ -34,7 +39,7 @@ public class ExpandGatewayFileShareRequest extends Request {
         return builder().build();
     }
 
-    @Override
+@Override
     public Builder toBuilder() {
         return new Builder(this);
     }
@@ -68,7 +73,10 @@ public class ExpandGatewayFileShareRequest extends Request {
         } 
 
         /**
-         * GatewayId.
+         * <p>The gateway ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>gw-000eg44nmxbsfwbv****</p>
          */
         public Builder gatewayId(String gatewayId) {
             this.putQueryParameter("GatewayId", gatewayId);
@@ -77,7 +85,10 @@ public class ExpandGatewayFileShareRequest extends Request {
         }
 
         /**
-         * IndexId.
+         * <p>The ID of the share. You can call the DescribeGatewayFileShares operation to query the share ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>SMBpapcn</p>
          */
         public Builder indexId(String indexId) {
             this.putQueryParameter("IndexId", indexId);

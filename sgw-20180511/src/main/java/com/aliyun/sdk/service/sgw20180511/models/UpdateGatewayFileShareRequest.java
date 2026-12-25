@@ -1,146 +1,155 @@
 // This file is auto-generated, don't edit it. Thanks.
 package com.aliyun.sdk.service.sgw20180511.models;
 
-import com.aliyun.core.annotation.*;
+import com.aliyun.sdk.gateway.pop.*;
+import darabonba.core.*;
+import darabonba.core.async.*;
+import darabonba.core.sync.*;
+import darabonba.core.client.*;
 import darabonba.core.RequestModel;
 import darabonba.core.TeaModel;
 import com.aliyun.sdk.gateway.pop.models.*;
 
 /**
+ * 
  * {@link UpdateGatewayFileShareRequest} extends {@link RequestModel}
  *
  * <p>UpdateGatewayFileShareRequest</p>
  */
 public class UpdateGatewayFileShareRequest extends Request {
-    @Query
-    @NameInMap("AccessBasedEnumeration")
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("AccessBasedEnumeration")
     private Boolean accessBasedEnumeration;
 
-    @Query
-    @NameInMap("BackendLimit")
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("BackendLimit")
     private Integer backendLimit;
 
-    @Query
-    @NameInMap("Browsable")
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("Browsable")
     private Boolean browsable;
 
-    @Query
-    @NameInMap("BypassCacheRead")
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("BypassCacheRead")
     private Boolean bypassCacheRead;
 
-    @Query
-    @NameInMap("CacheMode")
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("CacheMode")
     private String cacheMode;
 
-    @Query
-    @NameInMap("ClientSideCmk")
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ClientSideCmk")
     private String clientSideCmk;
 
-    @Query
-    @NameInMap("ClientSideEncryption")
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ClientSideEncryption")
     private Boolean clientSideEncryption;
 
-    @Query
-    @NameInMap("DirectIO")
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("DirectIO")
     private Boolean directIO;
 
-    @Query
-    @NameInMap("DownloadLimit")
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("DownloadLimit")
     private Integer downloadLimit;
 
-    @Query
-    @NameInMap("FastReclaim")
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("FastReclaim")
     private Boolean fastReclaim;
 
-    @Query
-    @NameInMap("FrontendLimit")
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("FrontendLimit")
     private Integer frontendLimit;
 
-    @Query
-    @NameInMap("GatewayId")
-    @Validation(required = true)
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("GatewayId")
+    @com.aliyun.core.annotation.Validation(required = true)
     private String gatewayId;
 
-    @Query
-    @NameInMap("IgnoreDelete")
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("IgnoreDelete")
     private Boolean ignoreDelete;
 
-    @Query
-    @NameInMap("InPlace")
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("InPlace")
     private Boolean inPlace;
 
-    @Query
-    @NameInMap("IndexId")
-    @Validation(required = true)
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("IndexId")
+    @com.aliyun.core.annotation.Validation(required = true)
     private String indexId;
 
-    @Query
-    @NameInMap("KmsRotatePeriod")
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("KmsRotatePeriod")
     private Long kmsRotatePeriod;
 
-    @Query
-    @NameInMap("LagPeriod")
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("LagPeriod")
     private Long lagPeriod;
 
-    @Query
-    @NameInMap("Name")
-    @Validation(required = true)
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("Name")
+    @com.aliyun.core.annotation.Validation(required = true)
     private String name;
 
-    @Query
-    @NameInMap("NfsV4Optimization")
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("NfsV4Optimization")
     private Boolean nfsV4Optimization;
 
-    @Query
-    @NameInMap("PollingInterval")
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("PollingInterval")
     private Integer pollingInterval;
 
-    @Query
-    @NameInMap("ReadOnlyClientList")
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ReadOnlyClientList")
     private String readOnlyClientList;
 
-    @Query
-    @NameInMap("ReadOnlyUserList")
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ReadOnlyUserList")
     private String readOnlyUserList;
 
-    @Query
-    @NameInMap("ReadWriteClientList")
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ReadWriteClientList")
     private String readWriteClientList;
 
-    @Query
-    @NameInMap("ReadWriteUserList")
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ReadWriteUserList")
     private String readWriteUserList;
 
-    @Query
-    @NameInMap("RemoteSync")
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("RemoteSync")
     private Boolean remoteSync;
 
-    @Query
-    @NameInMap("RemoteSyncDownload")
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("RemoteSyncDownload")
     private Boolean remoteSyncDownload;
 
-    @Query
-    @NameInMap("SecurityToken")
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("SecurityToken")
     private String securityToken;
 
-    @Query
-    @NameInMap("ServerSideCmk")
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ServerSideAlgorithm")
+    private String serverSideAlgorithm;
+
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ServerSideCmk")
     private String serverSideCmk;
 
-    @Query
-    @NameInMap("ServerSideEncryption")
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ServerSideEncryption")
     private Boolean serverSideEncryption;
 
-    @Query
-    @NameInMap("Squash")
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("Squash")
     private String squash;
 
-    @Query
-    @NameInMap("TransferAcceleration")
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("TransferAcceleration")
     private Boolean transferAcceleration;
 
-    @Query
-    @NameInMap("WindowsAcl")
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("WindowsAcl")
     private Boolean windowsAcl;
 
     private UpdateGatewayFileShareRequest(Builder builder) {
@@ -172,6 +181,7 @@ public class UpdateGatewayFileShareRequest extends Request {
         this.remoteSync = builder.remoteSync;
         this.remoteSyncDownload = builder.remoteSyncDownload;
         this.securityToken = builder.securityToken;
+        this.serverSideAlgorithm = builder.serverSideAlgorithm;
         this.serverSideCmk = builder.serverSideCmk;
         this.serverSideEncryption = builder.serverSideEncryption;
         this.squash = builder.squash;
@@ -187,7 +197,7 @@ public class UpdateGatewayFileShareRequest extends Request {
         return builder().build();
     }
 
-    @Override
+@Override
     public Builder toBuilder() {
         return new Builder(this);
     }
@@ -382,6 +392,13 @@ public class UpdateGatewayFileShareRequest extends Request {
     }
 
     /**
+     * @return serverSideAlgorithm
+     */
+    public String getServerSideAlgorithm() {
+        return this.serverSideAlgorithm;
+    }
+
+    /**
      * @return serverSideCmk
      */
     public String getServerSideCmk() {
@@ -444,6 +461,7 @@ public class UpdateGatewayFileShareRequest extends Request {
         private Boolean remoteSync; 
         private Boolean remoteSyncDownload; 
         private String securityToken; 
+        private String serverSideAlgorithm; 
         private String serverSideCmk; 
         private Boolean serverSideEncryption; 
         private String squash; 
@@ -483,6 +501,7 @@ public class UpdateGatewayFileShareRequest extends Request {
             this.remoteSync = request.remoteSync;
             this.remoteSyncDownload = request.remoteSyncDownload;
             this.securityToken = request.securityToken;
+            this.serverSideAlgorithm = request.serverSideAlgorithm;
             this.serverSideCmk = request.serverSideCmk;
             this.serverSideEncryption = request.serverSideEncryption;
             this.squash = request.squash;
@@ -491,7 +510,21 @@ public class UpdateGatewayFileShareRequest extends Request {
         } 
 
         /**
-         * AccessBasedEnumeration.
+         * <p>Specifies whether to enable Windows access-based enumeration (ABE) over the SMB protocol. This parameter takes effect only when the `WindowsAcl` parameter is set to `true`. Valid values:</p>
+         * <ul>
+         * <li><p>false (default): No.</p>
+         * </li>
+         * <li><p>true: Yes.</p>
+         * </li>
+         * </ul>
+         * <blockquote>
+         * <ul>
+         * <li>This parameter is available for file gateways that run version 1.0.45 or later.</li>
+         * </ul>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>false</p>
          */
         public Builder accessBasedEnumeration(Boolean accessBasedEnumeration) {
             this.putQueryParameter("AccessBasedEnumeration", accessBasedEnumeration);
@@ -500,7 +533,13 @@ public class UpdateGatewayFileShareRequest extends Request {
         }
 
         /**
-         * BackendLimit.
+         * <p>The maximum upload speed of the file share, in MB/s. Valid values: 0 to 1280. A value of 0 indicates no limit.</p>
+         * <blockquote>
+         * <p>If you also set FrontendLimit, the value of BackendLimit cannot be less than the value of FrontendLimit.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>0</p>
          */
         public Builder backendLimit(Integer backendLimit) {
             this.putQueryParameter("BackendLimit", backendLimit);
@@ -509,7 +548,21 @@ public class UpdateGatewayFileShareRequest extends Request {
         }
 
         /**
-         * Browsable.
+         * <p>Specifies whether the file share is browsable over the SMB protocol. A browsable file share can be discovered in Network Neighborhood. Valid values:</p>
+         * <ul>
+         * <li><p>true (default): Yes.</p>
+         * </li>
+         * <li><p>false: No.</p>
+         * </li>
+         * </ul>
+         * <blockquote>
+         * <ul>
+         * <li>This parameter is invalid for the NFS protocol.</li>
+         * </ul>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>false</p>
          */
         public Builder browsable(Boolean browsable) {
             this.putQueryParameter("Browsable", browsable);
@@ -518,7 +571,21 @@ public class UpdateGatewayFileShareRequest extends Request {
         }
 
         /**
-         * BypassCacheRead.
+         * <p>Specifies whether to enable direct OSS reads for the file share. If enabled, data is read directly from OSS without passing through the gateway cache. Valid values:</p>
+         * <ul>
+         * <li><p>false (default): No.</p>
+         * </li>
+         * <li><p>true: Yes.</p>
+         * </li>
+         * </ul>
+         * <blockquote>
+         * <ul>
+         * <li>This feature is not recommended for most use cases.</li>
+         * </ul>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>false</p>
          */
         public Builder bypassCacheRead(Boolean bypassCacheRead) {
             this.putQueryParameter("BypassCacheRead", bypassCacheRead);
@@ -527,7 +594,10 @@ public class UpdateGatewayFileShareRequest extends Request {
         }
 
         /**
-         * CacheMode.
+         * <p>The cache mode of the file share. Call the DescribeGatewayFileShares operation to obtain the cache mode. This parameter cannot be modified.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Cache</p>
          */
         public Builder cacheMode(String cacheMode) {
             this.putQueryParameter("CacheMode", cacheMode);
@@ -536,7 +606,10 @@ public class UpdateGatewayFileShareRequest extends Request {
         }
 
         /**
-         * ClientSideCmk.
+         * <p>Deprecated.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>b1e08822-1e9c-4f8e-9dd1-a740cb200***</p>
          */
         public Builder clientSideCmk(String clientSideCmk) {
             this.putQueryParameter("ClientSideCmk", clientSideCmk);
@@ -545,7 +618,10 @@ public class UpdateGatewayFileShareRequest extends Request {
         }
 
         /**
-         * ClientSideEncryption.
+         * <p>Deprecated.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>false</p>
          */
         public Builder clientSideEncryption(Boolean clientSideEncryption) {
             this.putQueryParameter("ClientSideEncryption", clientSideEncryption);
@@ -554,7 +630,16 @@ public class UpdateGatewayFileShareRequest extends Request {
         }
 
         /**
-         * DirectIO.
+         * <p>Specifies whether to enable Direct I/O (DirectIO) for data transfer on the file share. Valid values:</p>
+         * <ul>
+         * <li><p>false (default): No.</p>
+         * </li>
+         * <li><p>true: Yes.</p>
+         * </li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>false</p>
          */
         public Builder directIO(Boolean directIO) {
             this.putQueryParameter("DirectIO", directIO);
@@ -563,7 +648,13 @@ public class UpdateGatewayFileShareRequest extends Request {
         }
 
         /**
-         * DownloadLimit.
+         * <p>The maximum download speed of the file share, in MB/s. Valid values: 0 to 12800. A value of 0 indicates no limit. This parameter can be set only if the file share is in replication mode and file data download is enabled. This parameter is available for file gateways that run version 1.3.0 or later.</p>
+         * <blockquote>
+         * <p>This parameter is valid only when remote sync is enabled for the file share or the file share is added to an express synchronization group.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>0</p>
          */
         public Builder downloadLimit(Integer downloadLimit) {
             this.putQueryParameter("DownloadLimit", downloadLimit);
@@ -572,7 +663,19 @@ public class UpdateGatewayFileShareRequest extends Request {
         }
 
         /**
-         * FastReclaim.
+         * <p>Specifies whether to enable upload optimization for the file share. This feature is suitable for scenarios where data is only backed up to the cloud. Valid values:</p>
+         * <ul>
+         * <li><p>false (default): No.</p>
+         * </li>
+         * <li><p>true: Yes.</p>
+         * </li>
+         * </ul>
+         * <blockquote>
+         * <p>This parameter is available for file gateways that run version 1.0.39 or later.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder fastReclaim(Boolean fastReclaim) {
             this.putQueryParameter("FastReclaim", fastReclaim);
@@ -581,7 +684,10 @@ public class UpdateGatewayFileShareRequest extends Request {
         }
 
         /**
-         * FrontendLimit.
+         * <p>The maximum write speed of the file share, in MB/s. Valid values: 0 to 1280. A value of 0 indicates no limit.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>0</p>
          */
         public Builder frontendLimit(Integer frontendLimit) {
             this.putQueryParameter("FrontendLimit", frontendLimit);
@@ -590,7 +696,11 @@ public class UpdateGatewayFileShareRequest extends Request {
         }
 
         /**
-         * GatewayId.
+         * <p>The ID of the gateway.</p>
+         * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>gw-000c6hshwukkbryp****</p>
          */
         public Builder gatewayId(String gatewayId) {
             this.putQueryParameter("GatewayId", gatewayId);
@@ -599,7 +709,19 @@ public class UpdateGatewayFileShareRequest extends Request {
         }
 
         /**
-         * IgnoreDelete.
+         * <p>Specifies whether to ignore file deletions. If this feature is enabled, deleting a file on the gateway does not delete the corresponding file in OSS. Valid values:</p>
+         * <ul>
+         * <li><p>false (default): No.</p>
+         * </li>
+         * <li><p>true: Yes.</p>
+         * </li>
+         * </ul>
+         * <blockquote>
+         * <p>This parameter is available for file gateways that run version 1.0.40 or later.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder ignoreDelete(Boolean ignoreDelete) {
             this.putQueryParameter("IgnoreDelete", ignoreDelete);
@@ -608,7 +730,10 @@ public class UpdateGatewayFileShareRequest extends Request {
         }
 
         /**
-         * InPlace.
+         * <p>This parameter is deprecated. Do not set this parameter.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>false</p>
          */
         public Builder inPlace(Boolean inPlace) {
             this.putQueryParameter("InPlace", inPlace);
@@ -617,7 +742,11 @@ public class UpdateGatewayFileShareRequest extends Request {
         }
 
         /**
-         * IndexId.
+         * <p>The ID of the file share. Call the DescribeGatewayFileShares operation to obtain the ID.</p>
+         * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>NFStest</p>
          */
         public Builder indexId(String indexId) {
             this.putQueryParameter("IndexId", indexId);
@@ -626,7 +755,10 @@ public class UpdateGatewayFileShareRequest extends Request {
         }
 
         /**
-         * KmsRotatePeriod.
+         * <p>Deprecated.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>0</p>
          */
         public Builder kmsRotatePeriod(Long kmsRotatePeriod) {
             this.putQueryParameter("KmsRotatePeriod", kmsRotatePeriod);
@@ -635,7 +767,15 @@ public class UpdateGatewayFileShareRequest extends Request {
         }
 
         /**
-         * LagPeriod.
+         * <p>The synchronization latency, in seconds. This is the delay for synchronizing the gateway&quot;s local cache with OSS. Valid values: 5 to 120. The default value is 5.</p>
+         * <blockquote>
+         * <ul>
+         * <li>This parameter is available for file gateways that run version 1.0.40 or later.</li>
+         * </ul>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>5</p>
          */
         public Builder lagPeriod(Long lagPeriod) {
             this.putQueryParameter("LagPeriod", lagPeriod);
@@ -644,7 +784,11 @@ public class UpdateGatewayFileShareRequest extends Request {
         }
 
         /**
-         * Name.
+         * <p>The name of the file share. Call the DescribeGatewayFileShares operation to obtain the name. This parameter cannot be modified.</p>
+         * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>name</p>
          */
         public Builder name(String name) {
             this.putQueryParameter("Name", name);
@@ -653,7 +797,21 @@ public class UpdateGatewayFileShareRequest extends Request {
         }
 
         /**
-         * NfsV4Optimization.
+         * <p>Specifies whether to enable NFSv4 optimization to improve mount and upload efficiency over the NFS protocol. Valid values:</p>
+         * <ul>
+         * <li><p>false (default): No.</p>
+         * </li>
+         * <li><p>true: Yes.</p>
+         * </li>
+         * </ul>
+         * <blockquote>
+         * <ul>
+         * <li>After you enable this feature, you cannot mount the file share using NFSv3. This parameter is available for file gateways that run version 1.2.0 or later.</li>
+         * </ul>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder nfsV4Optimization(Boolean nfsV4Optimization) {
             this.putQueryParameter("NfsV4Optimization", nfsV4Optimization);
@@ -662,7 +820,13 @@ public class UpdateGatewayFileShareRequest extends Request {
         }
 
         /**
-         * PollingInterval.
+         * <p>The remote sync interval, in seconds. This parameter is required if you enable remote sync. Valid values: 15 to 36000.</p>
+         * <blockquote>
+         * <p>If the file share is in replication mode and remote sync is enabled to download file data, the valid values are 3600 to 36000.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>36000</p>
          */
         public Builder pollingInterval(Integer pollingInterval) {
             this.putQueryParameter("PollingInterval", pollingInterval);
@@ -671,7 +835,10 @@ public class UpdateGatewayFileShareRequest extends Request {
         }
 
         /**
-         * ReadOnlyClientList.
+         * <p>The list of clients that have read-only permissions on the file share over the NFS protocol. The clients can be IP addresses or IP address ranges. Separate multiple clients with commas (,).</p>
+         * 
+         * <strong>example:</strong>
+         * <p>172.16.146.100</p>
          */
         public Builder readOnlyClientList(String readOnlyClientList) {
             this.putQueryParameter("ReadOnlyClientList", readOnlyClientList);
@@ -680,7 +847,15 @@ public class UpdateGatewayFileShareRequest extends Request {
         }
 
         /**
-         * ReadOnlyUserList.
+         * <p>The list of users who have read-only permissions on the file share over the SMB protocol. Separate multiple users with commas (,).</p>
+         * <blockquote>
+         * <ul>
+         * <li>This parameter is invalid for the NFS protocol.</li>
+         * </ul>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>user1,user2</p>
          */
         public Builder readOnlyUserList(String readOnlyUserList) {
             this.putQueryParameter("ReadOnlyUserList", readOnlyUserList);
@@ -689,7 +864,10 @@ public class UpdateGatewayFileShareRequest extends Request {
         }
 
         /**
-         * ReadWriteClientList.
+         * <p>The list of clients that have read and write permissions on the file share over the NFS protocol. The clients can be IP addresses or IP address ranges. Separate multiple clients with commas (,).</p>
+         * 
+         * <strong>example:</strong>
+         * <p>172.16.146.100</p>
          */
         public Builder readWriteClientList(String readWriteClientList) {
             this.putQueryParameter("ReadWriteClientList", readWriteClientList);
@@ -698,7 +876,15 @@ public class UpdateGatewayFileShareRequest extends Request {
         }
 
         /**
-         * ReadWriteUserList.
+         * <p>The list of users who have read and write permissions on the file share over the SMB protocol. Separate multiple users with commas (,).</p>
+         * <blockquote>
+         * <ul>
+         * <li>This parameter is invalid for the NFS protocol.</li>
+         * </ul>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>user1,user2</p>
          */
         public Builder readWriteUserList(String readWriteUserList) {
             this.putQueryParameter("ReadWriteUserList", readWriteUserList);
@@ -707,7 +893,16 @@ public class UpdateGatewayFileShareRequest extends Request {
         }
 
         /**
-         * RemoteSync.
+         * <p>Specifies whether to enable remote sync for the file share. Valid values:</p>
+         * <ul>
+         * <li><p>false (default): No.</p>
+         * </li>
+         * <li><p>true: Yes.</p>
+         * </li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder remoteSync(Boolean remoteSync) {
             this.putQueryParameter("RemoteSync", remoteSync);
@@ -716,7 +911,19 @@ public class UpdateGatewayFileShareRequest extends Request {
         }
 
         /**
-         * RemoteSyncDownload.
+         * <p>Specifies whether to download file data in replication mode. This parameter is available for file gateways that run version 1.2.0 or later. Valid values:</p>
+         * <ul>
+         * <li><p>false (default): No.</p>
+         * </li>
+         * <li><p>true: Yes.</p>
+         * </li>
+         * </ul>
+         * <blockquote>
+         * <p>This parameter is valid only when remote sync is enabled for the file share or the file share is added to an express synchronization group.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>false</p>
          */
         public Builder remoteSyncDownload(Boolean remoteSyncDownload) {
             this.putQueryParameter("RemoteSyncDownload", remoteSyncDownload);
@@ -734,7 +941,22 @@ public class UpdateGatewayFileShareRequest extends Request {
         }
 
         /**
-         * ServerSideCmk.
+         * <p>Deprecated.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>AES256</p>
+         */
+        public Builder serverSideAlgorithm(String serverSideAlgorithm) {
+            this.putQueryParameter("ServerSideAlgorithm", serverSideAlgorithm);
+            this.serverSideAlgorithm = serverSideAlgorithm;
+            return this;
+        }
+
+        /**
+         * <p>Deprecated.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>b1e08822-1e9c-4f8e-9dd1-a740cb200***</p>
          */
         public Builder serverSideCmk(String serverSideCmk) {
             this.putQueryParameter("ServerSideCmk", serverSideCmk);
@@ -743,7 +965,10 @@ public class UpdateGatewayFileShareRequest extends Request {
         }
 
         /**
-         * ServerSideEncryption.
+         * <p>Deprecated.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>false</p>
          */
         public Builder serverSideEncryption(Boolean serverSideEncryption) {
             this.putQueryParameter("ServerSideEncryption", serverSideEncryption);
@@ -752,7 +977,20 @@ public class UpdateGatewayFileShareRequest extends Request {
         }
 
         /**
-         * Squash.
+         * <p>The user mapping for the file share over the NFS protocol. The default value is none. Valid values:</p>
+         * <ul>
+         * <li><p>none</p>
+         * </li>
+         * <li><p>root_squash</p>
+         * </li>
+         * <li><p>all_squash</p>
+         * </li>
+         * <li><p>all_anonymous</p>
+         * </li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>none</p>
          */
         public Builder squash(String squash) {
             this.putQueryParameter("Squash", squash);
@@ -761,7 +999,15 @@ public class UpdateGatewayFileShareRequest extends Request {
         }
 
         /**
-         * TransferAcceleration.
+         * <p>Specifies whether to enable transfer acceleration for the file share. The corresponding OSS bucket must also have transfer acceleration enabled.</p>
+         * <blockquote>
+         * <ul>
+         * <li>This parameter is available for file gateways that run version 1.3.0 or later.</li>
+         * </ul>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>false</p>
          */
         public Builder transferAcceleration(Boolean transferAcceleration) {
             this.putQueryParameter("TransferAcceleration", transferAcceleration);
@@ -770,7 +1016,19 @@ public class UpdateGatewayFileShareRequest extends Request {
         }
 
         /**
-         * WindowsAcl.
+         * <p>Specifies whether to enable access control through a Windows access control list (ACL) over the SMB protocol. This feature requires an Active Directory (AD) domain. Valid values:</p>
+         * <ul>
+         * <li><p>false (default): No.</p>
+         * </li>
+         * <li><p>true: Yes.</p>
+         * </li>
+         * </ul>
+         * <blockquote>
+         * <p>This parameter is available for file gateways that run version 1.0.45 or later.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>false</p>
          */
         public Builder windowsAcl(Boolean windowsAcl) {
             this.putQueryParameter("WindowsAcl", windowsAcl);

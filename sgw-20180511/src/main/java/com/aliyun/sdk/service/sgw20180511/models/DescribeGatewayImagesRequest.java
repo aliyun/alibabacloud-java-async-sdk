@@ -1,24 +1,29 @@
 // This file is auto-generated, don't edit it. Thanks.
 package com.aliyun.sdk.service.sgw20180511.models;
 
-import com.aliyun.core.annotation.*;
+import com.aliyun.sdk.gateway.pop.*;
+import darabonba.core.*;
+import darabonba.core.async.*;
+import darabonba.core.sync.*;
+import darabonba.core.client.*;
 import darabonba.core.RequestModel;
 import darabonba.core.TeaModel;
 import com.aliyun.sdk.gateway.pop.models.*;
 
 /**
+ * 
  * {@link DescribeGatewayImagesRequest} extends {@link RequestModel}
  *
  * <p>DescribeGatewayImagesRequest</p>
  */
 public class DescribeGatewayImagesRequest extends Request {
-    @Query
-    @NameInMap("SecurityToken")
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("SecurityToken")
     private String securityToken;
 
-    @Query
-    @NameInMap("Type")
-    @Validation(required = true)
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("Type")
+    @com.aliyun.core.annotation.Validation(required = true)
     private String type;
 
     private DescribeGatewayImagesRequest(Builder builder) {
@@ -35,7 +40,7 @@ public class DescribeGatewayImagesRequest extends Request {
         return builder().build();
     }
 
-    @Override
+@Override
     public Builder toBuilder() {
         return new Builder(this);
     }
@@ -78,7 +83,17 @@ public class DescribeGatewayImagesRequest extends Request {
         }
 
         /**
-         * Type.
+         * <p>The type of the gateway. Valid values:</p>
+         * <ul>
+         * <li><p>File: file gateway.</p>
+         * </li>
+         * <li><p>Iscsi: block gateway.</p>
+         * </li>
+         * </ul>
+         * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>File</p>
          */
         public Builder type(String type) {
             this.putQueryParameter("Type", type);

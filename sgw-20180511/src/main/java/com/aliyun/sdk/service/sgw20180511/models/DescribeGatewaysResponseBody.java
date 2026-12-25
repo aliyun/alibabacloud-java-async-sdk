@@ -1,39 +1,44 @@
 // This file is auto-generated, don't edit it. Thanks.
 package com.aliyun.sdk.service.sgw20180511.models;
 
-import com.aliyun.core.annotation.*;
+import com.aliyun.sdk.gateway.pop.*;
+import darabonba.core.*;
+import darabonba.core.async.*;
+import darabonba.core.sync.*;
+import darabonba.core.client.*;
 import darabonba.core.RequestModel;
 import darabonba.core.TeaModel;
 import com.aliyun.sdk.gateway.pop.models.*;
 
 /**
+ * 
  * {@link DescribeGatewaysResponseBody} extends {@link TeaModel}
  *
  * <p>DescribeGatewaysResponseBody</p>
  */
 public class DescribeGatewaysResponseBody extends TeaModel {
-    @NameInMap("Code")
+    @com.aliyun.core.annotation.NameInMap("Code")
     private String code;
 
-    @NameInMap("Gateways")
+    @com.aliyun.core.annotation.NameInMap("Gateways")
     private Gateways gateways;
 
-    @NameInMap("Message")
+    @com.aliyun.core.annotation.NameInMap("Message")
     private String message;
 
-    @NameInMap("PageNumber")
+    @com.aliyun.core.annotation.NameInMap("PageNumber")
     private Integer pageNumber;
 
-    @NameInMap("PageSize")
+    @com.aliyun.core.annotation.NameInMap("PageSize")
     private Integer pageSize;
 
-    @NameInMap("RequestId")
+    @com.aliyun.core.annotation.NameInMap("RequestId")
     private String requestId;
 
-    @NameInMap("Success")
+    @com.aliyun.core.annotation.NameInMap("Success")
     private Boolean success;
 
-    @NameInMap("TotalCount")
+    @com.aliyun.core.annotation.NameInMap("TotalCount")
     private Integer totalCount;
 
     private DescribeGatewaysResponseBody(Builder builder) {
@@ -53,6 +58,10 @@ public class DescribeGatewaysResponseBody extends TeaModel {
 
     public static DescribeGatewaysResponseBody create() {
         return builder().build();
+    }
+
+    public Builder toBuilder() {
+        return new Builder(this);
     }
 
     /**
@@ -121,8 +130,25 @@ public class DescribeGatewaysResponseBody extends TeaModel {
         private Boolean success; 
         private Integer totalCount; 
 
+        private Builder() {
+        } 
+
+        private Builder(DescribeGatewaysResponseBody model) {
+            this.code = model.code;
+            this.gateways = model.gateways;
+            this.message = model.message;
+            this.pageNumber = model.pageNumber;
+            this.pageSize = model.pageSize;
+            this.requestId = model.requestId;
+            this.success = model.success;
+            this.totalCount = model.totalCount;
+        } 
+
         /**
-         * Code.
+         * <p>The HTTP status code. A status code of 200 indicates that the request was successful.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>200</p>
          */
         public Builder code(String code) {
             this.code = code;
@@ -138,7 +164,10 @@ public class DescribeGatewaysResponseBody extends TeaModel {
         }
 
         /**
-         * Message.
+         * <p>The description of the request result.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>successful</p>
          */
         public Builder message(String message) {
             this.message = message;
@@ -146,7 +175,10 @@ public class DescribeGatewaysResponseBody extends TeaModel {
         }
 
         /**
-         * PageNumber.
+         * <p>The page number of the gateway list.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
          */
         public Builder pageNumber(Integer pageNumber) {
             this.pageNumber = pageNumber;
@@ -154,7 +186,10 @@ public class DescribeGatewaysResponseBody extends TeaModel {
         }
 
         /**
-         * PageSize.
+         * <p>The number of entries returned per page.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>10</p>
          */
         public Builder pageSize(Integer pageSize) {
             this.pageSize = pageSize;
@@ -162,7 +197,10 @@ public class DescribeGatewaysResponseBody extends TeaModel {
         }
 
         /**
-         * RequestId.
+         * <p>The request ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2C4A8287-66F4-45F9-84E3-866E4232C763</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -170,7 +208,10 @@ public class DescribeGatewaysResponseBody extends TeaModel {
         }
 
         /**
-         * Success.
+         * <p>Indicates whether the request was successful.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder success(Boolean success) {
             this.success = success;
@@ -178,7 +219,10 @@ public class DescribeGatewaysResponseBody extends TeaModel {
         }
 
         /**
-         * TotalCount.
+         * <p>The total number of gateways in the specified gateway cluster.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2</p>
          */
         public Builder totalCount(Integer totalCount) {
             this.totalCount = totalCount;
@@ -191,9 +235,15 @@ public class DescribeGatewaysResponseBody extends TeaModel {
 
     } 
 
+    /**
+     * 
+     * {@link DescribeGatewaysResponseBody} extends {@link TeaModel}
+     *
+     * <p>DescribeGatewaysResponseBody</p>
+     */
     public static class ElasticNodes extends TeaModel {
-        @NameInMap("ElasticNode")
-        private java.util.List < String > elasticNode;
+        @com.aliyun.core.annotation.NameInMap("ElasticNode")
+        private java.util.List<String> elasticNode;
 
         private ElasticNodes(Builder builder) {
             this.elasticNode = builder.elasticNode;
@@ -210,17 +260,24 @@ public class DescribeGatewaysResponseBody extends TeaModel {
         /**
          * @return elasticNode
          */
-        public java.util.List < String > getElasticNode() {
+        public java.util.List<String> getElasticNode() {
             return this.elasticNode;
         }
 
         public static final class Builder {
-            private java.util.List < String > elasticNode; 
+            private java.util.List<String> elasticNode; 
+
+            private Builder() {
+            } 
+
+            private Builder(ElasticNodes model) {
+                this.elasticNode = model.elasticNode;
+            } 
 
             /**
              * ElasticNode.
              */
-            public Builder elasticNode(java.util.List < String > elasticNode) {
+            public Builder elasticNode(java.util.List<String> elasticNode) {
                 this.elasticNode = elasticNode;
                 return this;
             }
@@ -232,119 +289,128 @@ public class DescribeGatewaysResponseBody extends TeaModel {
         } 
 
     }
+    /**
+     * 
+     * {@link DescribeGatewaysResponseBody} extends {@link TeaModel}
+     *
+     * <p>DescribeGatewaysResponseBody</p>
+     */
     public static class Gateway extends TeaModel {
-        @NameInMap("ActivatedTime")
+        @com.aliyun.core.annotation.NameInMap("ActivatedTime")
         private Long activatedTime;
 
-        @NameInMap("BuyURL")
+        @com.aliyun.core.annotation.NameInMap("BuyURL")
         private String buyURL;
 
-        @NameInMap("Capacity")
+        @com.aliyun.core.annotation.NameInMap("Capacity")
         private Integer capacity;
 
-        @NameInMap("Category")
+        @com.aliyun.core.annotation.NameInMap("Category")
         private String category;
 
-        @NameInMap("CommonBuyInstanceId")
+        @com.aliyun.core.annotation.NameInMap("CommonBuyInstanceId")
         private String commonBuyInstanceId;
 
-        @NameInMap("CreatedTime")
+        @com.aliyun.core.annotation.NameInMap("CreatedTime")
         private Long createdTime;
 
-        @NameInMap("DataLoadInterval")
+        @com.aliyun.core.annotation.NameInMap("DataLoadInterval")
         private Integer dataLoadInterval;
 
-        @NameInMap("DataLoadType")
+        @com.aliyun.core.annotation.NameInMap("DataLoadType")
         private String dataLoadType;
 
-        @NameInMap("Description")
+        @com.aliyun.core.annotation.NameInMap("Description")
         private String description;
 
-        @NameInMap("EcsInstanceId")
+        @com.aliyun.core.annotation.NameInMap("EcsInstanceId")
         private String ecsInstanceId;
 
-        @NameInMap("ElasticGateway")
+        @com.aliyun.core.annotation.NameInMap("ElasticGateway")
         private Boolean elasticGateway;
 
-        @NameInMap("ElasticNodes")
+        @com.aliyun.core.annotation.NameInMap("ElasticNodes")
         private ElasticNodes elasticNodes;
 
-        @NameInMap("ExpireStatus")
+        @com.aliyun.core.annotation.NameInMap("ExpireStatus")
         private Integer expireStatus;
 
-        @NameInMap("ExpiredTime")
+        @com.aliyun.core.annotation.NameInMap("ExpiredTime")
         private Long expiredTime;
 
-        @NameInMap("GatewayClass")
+        @com.aliyun.core.annotation.NameInMap("GatewayClass")
         private String gatewayClass;
 
-        @NameInMap("GatewayId")
+        @com.aliyun.core.annotation.NameInMap("GatewayId")
         private String gatewayId;
 
-        @NameInMap("GatewayRegionId")
+        @com.aliyun.core.annotation.NameInMap("GatewayRegionId")
         private String gatewayRegionId;
 
-        @NameInMap("GatewayType")
+        @com.aliyun.core.annotation.NameInMap("GatewayType")
         private String gatewayType;
 
-        @NameInMap("GatewayVersion")
+        @com.aliyun.core.annotation.NameInMap("GatewayVersion")
         private String gatewayVersion;
 
-        @NameInMap("HighAvailability")
+        @com.aliyun.core.annotation.NameInMap("HighAvailability")
         private Boolean highAvailability;
 
-        @NameInMap("InnerIp")
+        @com.aliyun.core.annotation.NameInMap("InnerIp")
         private String innerIp;
 
-        @NameInMap("InnerIpv6Ip")
+        @com.aliyun.core.annotation.NameInMap("InnerIpv6Ip")
         private String innerIpv6Ip;
 
-        @NameInMap("Ip")
+        @com.aliyun.core.annotation.NameInMap("Ip")
         private String ip;
 
-        @NameInMap("IsPostPaid")
+        @com.aliyun.core.annotation.NameInMap("IsPostPaid")
         private Boolean isPostPaid;
 
-        @NameInMap("IsReleaseAfterExpiration")
+        @com.aliyun.core.annotation.NameInMap("IsReleaseAfterExpiration")
         private Boolean isReleaseAfterExpiration;
 
-        @NameInMap("LastErrorKey")
+        @com.aliyun.core.annotation.NameInMap("LastErrorKey")
         private String lastErrorKey;
 
-        @NameInMap("Location")
+        @com.aliyun.core.annotation.NameInMap("Location")
         private String location;
 
-        @NameInMap("MaxThroughput")
+        @com.aliyun.core.annotation.NameInMap("MaxThroughput")
         private Integer maxThroughput;
 
-        @NameInMap("Name")
+        @com.aliyun.core.annotation.NameInMap("Name")
         private String name;
 
-        @NameInMap("PublicNetworkBandwidth")
+        @com.aliyun.core.annotation.NameInMap("PublicNetworkBandwidth")
         private Integer publicNetworkBandwidth;
 
-        @NameInMap("RenewURL")
+        @com.aliyun.core.annotation.NameInMap("RenewURL")
         private String renewURL;
 
-        @NameInMap("Status")
+        @com.aliyun.core.annotation.NameInMap("SecondaryVSwitchId")
+        private String secondaryVSwitchId;
+
+        @com.aliyun.core.annotation.NameInMap("Status")
         private String status;
 
-        @NameInMap("StorageBundleId")
+        @com.aliyun.core.annotation.NameInMap("StorageBundleId")
         private String storageBundleId;
 
-        @NameInMap("TaskId")
+        @com.aliyun.core.annotation.NameInMap("TaskId")
         private String taskId;
 
-        @NameInMap("Type")
+        @com.aliyun.core.annotation.NameInMap("Type")
         private String type;
 
-        @NameInMap("UntrustedEnvInstanceType")
+        @com.aliyun.core.annotation.NameInMap("UntrustedEnvInstanceType")
         private String untrustedEnvInstanceType;
 
-        @NameInMap("VSwitchId")
+        @com.aliyun.core.annotation.NameInMap("VSwitchId")
         private String vSwitchId;
 
-        @NameInMap("VpcId")
+        @com.aliyun.core.annotation.NameInMap("VpcId")
         private String vpcId;
 
         private Gateway(Builder builder) {
@@ -379,6 +445,7 @@ public class DescribeGatewaysResponseBody extends TeaModel {
             this.name = builder.name;
             this.publicNetworkBandwidth = builder.publicNetworkBandwidth;
             this.renewURL = builder.renewURL;
+            this.secondaryVSwitchId = builder.secondaryVSwitchId;
             this.status = builder.status;
             this.storageBundleId = builder.storageBundleId;
             this.taskId = builder.taskId;
@@ -614,6 +681,13 @@ public class DescribeGatewaysResponseBody extends TeaModel {
         }
 
         /**
+         * @return secondaryVSwitchId
+         */
+        public String getSecondaryVSwitchId() {
+            return this.secondaryVSwitchId;
+        }
+
+        /**
          * @return status
          */
         public String getStatus() {
@@ -694,6 +768,7 @@ public class DescribeGatewaysResponseBody extends TeaModel {
             private String name; 
             private Integer publicNetworkBandwidth; 
             private String renewURL; 
+            private String secondaryVSwitchId; 
             private String status; 
             private String storageBundleId; 
             private String taskId; 
@@ -701,6 +776,51 @@ public class DescribeGatewaysResponseBody extends TeaModel {
             private String untrustedEnvInstanceType; 
             private String vSwitchId; 
             private String vpcId; 
+
+            private Builder() {
+            } 
+
+            private Builder(Gateway model) {
+                this.activatedTime = model.activatedTime;
+                this.buyURL = model.buyURL;
+                this.capacity = model.capacity;
+                this.category = model.category;
+                this.commonBuyInstanceId = model.commonBuyInstanceId;
+                this.createdTime = model.createdTime;
+                this.dataLoadInterval = model.dataLoadInterval;
+                this.dataLoadType = model.dataLoadType;
+                this.description = model.description;
+                this.ecsInstanceId = model.ecsInstanceId;
+                this.elasticGateway = model.elasticGateway;
+                this.elasticNodes = model.elasticNodes;
+                this.expireStatus = model.expireStatus;
+                this.expiredTime = model.expiredTime;
+                this.gatewayClass = model.gatewayClass;
+                this.gatewayId = model.gatewayId;
+                this.gatewayRegionId = model.gatewayRegionId;
+                this.gatewayType = model.gatewayType;
+                this.gatewayVersion = model.gatewayVersion;
+                this.highAvailability = model.highAvailability;
+                this.innerIp = model.innerIp;
+                this.innerIpv6Ip = model.innerIpv6Ip;
+                this.ip = model.ip;
+                this.isPostPaid = model.isPostPaid;
+                this.isReleaseAfterExpiration = model.isReleaseAfterExpiration;
+                this.lastErrorKey = model.lastErrorKey;
+                this.location = model.location;
+                this.maxThroughput = model.maxThroughput;
+                this.name = model.name;
+                this.publicNetworkBandwidth = model.publicNetworkBandwidth;
+                this.renewURL = model.renewURL;
+                this.secondaryVSwitchId = model.secondaryVSwitchId;
+                this.status = model.status;
+                this.storageBundleId = model.storageBundleId;
+                this.taskId = model.taskId;
+                this.type = model.type;
+                this.untrustedEnvInstanceType = model.untrustedEnvInstanceType;
+                this.vSwitchId = model.vSwitchId;
+                this.vpcId = model.vpcId;
+            } 
 
             /**
              * ActivatedTime.
@@ -951,6 +1071,14 @@ public class DescribeGatewaysResponseBody extends TeaModel {
             }
 
             /**
+             * SecondaryVSwitchId.
+             */
+            public Builder secondaryVSwitchId(String secondaryVSwitchId) {
+                this.secondaryVSwitchId = secondaryVSwitchId;
+                return this;
+            }
+
+            /**
              * Status.
              */
             public Builder status(String status) {
@@ -1013,9 +1141,15 @@ public class DescribeGatewaysResponseBody extends TeaModel {
         } 
 
     }
+    /**
+     * 
+     * {@link DescribeGatewaysResponseBody} extends {@link TeaModel}
+     *
+     * <p>DescribeGatewaysResponseBody</p>
+     */
     public static class Gateways extends TeaModel {
-        @NameInMap("Gateway")
-        private java.util.List < Gateway> gateway;
+        @com.aliyun.core.annotation.NameInMap("Gateway")
+        private java.util.List<Gateway> gateway;
 
         private Gateways(Builder builder) {
             this.gateway = builder.gateway;
@@ -1032,17 +1166,24 @@ public class DescribeGatewaysResponseBody extends TeaModel {
         /**
          * @return gateway
          */
-        public java.util.List < Gateway> getGateway() {
+        public java.util.List<Gateway> getGateway() {
             return this.gateway;
         }
 
         public static final class Builder {
-            private java.util.List < Gateway> gateway; 
+            private java.util.List<Gateway> gateway; 
+
+            private Builder() {
+            } 
+
+            private Builder(Gateways model) {
+                this.gateway = model.gateway;
+            } 
 
             /**
              * Gateway.
              */
-            public Builder gateway(java.util.List < Gateway> gateway) {
+            public Builder gateway(java.util.List<Gateway> gateway) {
                 this.gateway = gateway;
                 return this;
             }

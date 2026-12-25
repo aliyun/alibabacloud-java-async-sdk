@@ -1,33 +1,38 @@
 // This file is auto-generated, don't edit it. Thanks.
 package com.aliyun.sdk.service.sgw20180511.models;
 
-import com.aliyun.core.annotation.*;
+import com.aliyun.sdk.gateway.pop.*;
+import darabonba.core.*;
+import darabonba.core.async.*;
+import darabonba.core.sync.*;
+import darabonba.core.client.*;
 import darabonba.core.RequestModel;
 import darabonba.core.TeaModel;
 import com.aliyun.sdk.gateway.pop.models.*;
 
 /**
+ * 
  * {@link DeleteGatewayBlockVolumesRequest} extends {@link RequestModel}
  *
  * <p>DeleteGatewayBlockVolumesRequest</p>
  */
 public class DeleteGatewayBlockVolumesRequest extends Request {
-    @Query
-    @NameInMap("GatewayId")
-    @Validation(required = true)
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("GatewayId")
+    @com.aliyun.core.annotation.Validation(required = true)
     private String gatewayId;
 
-    @Query
-    @NameInMap("IndexId")
-    @Validation(required = true)
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("IndexId")
+    @com.aliyun.core.annotation.Validation(required = true)
     private String indexId;
 
-    @Query
-    @NameInMap("IsSourceDeletion")
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("IsSourceDeletion")
     private Boolean isSourceDeletion;
 
-    @Query
-    @NameInMap("SecurityToken")
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("SecurityToken")
     private String securityToken;
 
     private DeleteGatewayBlockVolumesRequest(Builder builder) {
@@ -46,7 +51,7 @@ public class DeleteGatewayBlockVolumesRequest extends Request {
         return builder().build();
     }
 
-    @Override
+@Override
     public Builder toBuilder() {
         return new Builder(this);
     }
@@ -98,7 +103,11 @@ public class DeleteGatewayBlockVolumesRequest extends Request {
         } 
 
         /**
-         * GatewayId.
+         * <p>The gateway ID.</p>
+         * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>gw-000eg44nmxbsfwb***</p>
          */
         public Builder gatewayId(String gatewayId) {
             this.putQueryParameter("GatewayId", gatewayId);
@@ -107,7 +116,11 @@ public class DeleteGatewayBlockVolumesRequest extends Request {
         }
 
         /**
-         * IndexId.
+         * <p>The index ID. You can call the DescribeGatewayBlockVolumes operation to obtain the index ID.</p>
+         * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>NFSalex-gx***</p>
          */
         public Builder indexId(String indexId) {
             this.putQueryParameter("IndexId", indexId);
@@ -116,7 +129,17 @@ public class DeleteGatewayBlockVolumesRequest extends Request {
         }
 
         /**
-         * IsSourceDeletion.
+         * <p>Specifies whether to delete the source data. Valid values:</p>
+         * <ul>
+         * <li><p>true: Deletes the data in the OSS bucket on Alibaba Cloud when the block gateway volume is deleted. Proceed with caution.</p>
+         * </li>
+         * <li><p>false: Does not delete the data in the OSS bucket on Alibaba Cloud when the block gateway volume is deleted.
+         * Default value: false.</p>
+         * </li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder isSourceDeletion(Boolean isSourceDeletion) {
             this.putQueryParameter("IsSourceDeletion", isSourceDeletion);

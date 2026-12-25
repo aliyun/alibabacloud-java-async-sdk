@@ -1,30 +1,35 @@
 // This file is auto-generated, don't edit it. Thanks.
 package com.aliyun.sdk.service.sgw20180511.models;
 
-import com.aliyun.core.annotation.*;
+import com.aliyun.sdk.gateway.pop.*;
+import darabonba.core.*;
+import darabonba.core.async.*;
+import darabonba.core.sync.*;
+import darabonba.core.client.*;
 import darabonba.core.RequestModel;
 import darabonba.core.TeaModel;
 import com.aliyun.sdk.gateway.pop.models.*;
 
 /**
+ * 
  * {@link DescribeGatewayModificationClassesResponseBody} extends {@link TeaModel}
  *
  * <p>DescribeGatewayModificationClassesResponseBody</p>
  */
 public class DescribeGatewayModificationClassesResponseBody extends TeaModel {
-    @NameInMap("Code")
+    @com.aliyun.core.annotation.NameInMap("Code")
     private String code;
 
-    @NameInMap("Message")
+    @com.aliyun.core.annotation.NameInMap("Message")
     private String message;
 
-    @NameInMap("RequestId")
+    @com.aliyun.core.annotation.NameInMap("RequestId")
     private String requestId;
 
-    @NameInMap("Success")
+    @com.aliyun.core.annotation.NameInMap("Success")
     private Boolean success;
 
-    @NameInMap("TargetGatewayClasses")
+    @com.aliyun.core.annotation.NameInMap("TargetGatewayClasses")
     private TargetGatewayClasses targetGatewayClasses;
 
     private DescribeGatewayModificationClassesResponseBody(Builder builder) {
@@ -41,6 +46,10 @@ public class DescribeGatewayModificationClassesResponseBody extends TeaModel {
 
     public static DescribeGatewayModificationClassesResponseBody create() {
         return builder().build();
+    }
+
+    public Builder toBuilder() {
+        return new Builder(this);
     }
 
     /**
@@ -85,8 +94,22 @@ public class DescribeGatewayModificationClassesResponseBody extends TeaModel {
         private Boolean success; 
         private TargetGatewayClasses targetGatewayClasses; 
 
+        private Builder() {
+        } 
+
+        private Builder(DescribeGatewayModificationClassesResponseBody model) {
+            this.code = model.code;
+            this.message = model.message;
+            this.requestId = model.requestId;
+            this.success = model.success;
+            this.targetGatewayClasses = model.targetGatewayClasses;
+        } 
+
         /**
-         * Code.
+         * <p>The status code. A status code of 200 indicates that the request is successful.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>200</p>
          */
         public Builder code(String code) {
             this.code = code;
@@ -94,7 +117,10 @@ public class DescribeGatewayModificationClassesResponseBody extends TeaModel {
         }
 
         /**
-         * Message.
+         * <p>The description of the request result.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>successful</p>
          */
         public Builder message(String message) {
             this.message = message;
@@ -102,7 +128,10 @@ public class DescribeGatewayModificationClassesResponseBody extends TeaModel {
         }
 
         /**
-         * RequestId.
+         * <p>The request ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>FA8951CC-A534-425D-8705-F9A5CF9FD555</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -110,7 +139,10 @@ public class DescribeGatewayModificationClassesResponseBody extends TeaModel {
         }
 
         /**
-         * Success.
+         * <p>Indicates whether the request is successful.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder success(Boolean success) {
             this.success = success;
@@ -131,11 +163,17 @@ public class DescribeGatewayModificationClassesResponseBody extends TeaModel {
 
     } 
 
+    /**
+     * 
+     * {@link DescribeGatewayModificationClassesResponseBody} extends {@link TeaModel}
+     *
+     * <p>DescribeGatewayModificationClassesResponseBody</p>
+     */
     public static class TargetGatewayClass extends TeaModel {
-        @NameInMap("GatewayClass")
+        @com.aliyun.core.annotation.NameInMap("GatewayClass")
         private String gatewayClass;
 
-        @NameInMap("IsAvailable")
+        @com.aliyun.core.annotation.NameInMap("IsAvailable")
         private Boolean isAvailable;
 
         private TargetGatewayClass(Builder builder) {
@@ -169,6 +207,14 @@ public class DescribeGatewayModificationClassesResponseBody extends TeaModel {
             private String gatewayClass; 
             private Boolean isAvailable; 
 
+            private Builder() {
+            } 
+
+            private Builder(TargetGatewayClass model) {
+                this.gatewayClass = model.gatewayClass;
+                this.isAvailable = model.isAvailable;
+            } 
+
             /**
              * GatewayClass.
              */
@@ -192,9 +238,15 @@ public class DescribeGatewayModificationClassesResponseBody extends TeaModel {
         } 
 
     }
+    /**
+     * 
+     * {@link DescribeGatewayModificationClassesResponseBody} extends {@link TeaModel}
+     *
+     * <p>DescribeGatewayModificationClassesResponseBody</p>
+     */
     public static class TargetGatewayClasses extends TeaModel {
-        @NameInMap("TargetGatewayClass")
-        private java.util.List < TargetGatewayClass> targetGatewayClass;
+        @com.aliyun.core.annotation.NameInMap("TargetGatewayClass")
+        private java.util.List<TargetGatewayClass> targetGatewayClass;
 
         private TargetGatewayClasses(Builder builder) {
             this.targetGatewayClass = builder.targetGatewayClass;
@@ -211,17 +263,24 @@ public class DescribeGatewayModificationClassesResponseBody extends TeaModel {
         /**
          * @return targetGatewayClass
          */
-        public java.util.List < TargetGatewayClass> getTargetGatewayClass() {
+        public java.util.List<TargetGatewayClass> getTargetGatewayClass() {
             return this.targetGatewayClass;
         }
 
         public static final class Builder {
-            private java.util.List < TargetGatewayClass> targetGatewayClass; 
+            private java.util.List<TargetGatewayClass> targetGatewayClass; 
+
+            private Builder() {
+            } 
+
+            private Builder(TargetGatewayClasses model) {
+                this.targetGatewayClass = model.targetGatewayClass;
+            } 
 
             /**
              * TargetGatewayClass.
              */
-            public Builder targetGatewayClass(java.util.List < TargetGatewayClass> targetGatewayClass) {
+            public Builder targetGatewayClass(java.util.List<TargetGatewayClass> targetGatewayClass) {
                 this.targetGatewayClass = targetGatewayClass;
                 return this;
             }

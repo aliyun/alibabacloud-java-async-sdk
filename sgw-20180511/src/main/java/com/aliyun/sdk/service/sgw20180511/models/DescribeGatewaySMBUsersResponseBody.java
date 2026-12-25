@@ -1,42 +1,47 @@
 // This file is auto-generated, don't edit it. Thanks.
 package com.aliyun.sdk.service.sgw20180511.models;
 
-import com.aliyun.core.annotation.*;
+import com.aliyun.sdk.gateway.pop.*;
+import darabonba.core.*;
+import darabonba.core.async.*;
+import darabonba.core.sync.*;
+import darabonba.core.client.*;
 import darabonba.core.RequestModel;
 import darabonba.core.TeaModel;
 import com.aliyun.sdk.gateway.pop.models.*;
 
 /**
+ * 
  * {@link DescribeGatewaySMBUsersResponseBody} extends {@link TeaModel}
  *
  * <p>DescribeGatewaySMBUsersResponseBody</p>
  */
 public class DescribeGatewaySMBUsersResponseBody extends TeaModel {
-    @NameInMap("ActiveDirectory")
+    @com.aliyun.core.annotation.NameInMap("ActiveDirectory")
     private Boolean activeDirectory;
 
-    @NameInMap("Code")
+    @com.aliyun.core.annotation.NameInMap("Code")
     private String code;
 
-    @NameInMap("Message")
+    @com.aliyun.core.annotation.NameInMap("Message")
     private String message;
 
-    @NameInMap("PageNumber")
+    @com.aliyun.core.annotation.NameInMap("PageNumber")
     private Integer pageNumber;
 
-    @NameInMap("PageSize")
+    @com.aliyun.core.annotation.NameInMap("PageSize")
     private Integer pageSize;
 
-    @NameInMap("RequestId")
+    @com.aliyun.core.annotation.NameInMap("RequestId")
     private String requestId;
 
-    @NameInMap("Success")
+    @com.aliyun.core.annotation.NameInMap("Success")
     private Boolean success;
 
-    @NameInMap("TotalCount")
+    @com.aliyun.core.annotation.NameInMap("TotalCount")
     private Integer totalCount;
 
-    @NameInMap("Users")
+    @com.aliyun.core.annotation.NameInMap("Users")
     private Users users;
 
     private DescribeGatewaySMBUsersResponseBody(Builder builder) {
@@ -57,6 +62,10 @@ public class DescribeGatewaySMBUsersResponseBody extends TeaModel {
 
     public static DescribeGatewaySMBUsersResponseBody create() {
         return builder().build();
+    }
+
+    public Builder toBuilder() {
+        return new Builder(this);
     }
 
     /**
@@ -133,8 +142,32 @@ public class DescribeGatewaySMBUsersResponseBody extends TeaModel {
         private Integer totalCount; 
         private Users users; 
 
+        private Builder() {
+        } 
+
+        private Builder(DescribeGatewaySMBUsersResponseBody model) {
+            this.activeDirectory = model.activeDirectory;
+            this.code = model.code;
+            this.message = model.message;
+            this.pageNumber = model.pageNumber;
+            this.pageSize = model.pageSize;
+            this.requestId = model.requestId;
+            this.success = model.success;
+            this.totalCount = model.totalCount;
+            this.users = model.users;
+        } 
+
         /**
-         * ActiveDirectory.
+         * <p>Indicates whether the gateway is added to a Windows Active Directory (AD) domain.</p>
+         * <ul>
+         * <li><p>false (default): The gateway is not added.</p>
+         * </li>
+         * <li><p>true: The gateway is added.</p>
+         * </li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>false</p>
          */
         public Builder activeDirectory(Boolean activeDirectory) {
             this.activeDirectory = activeDirectory;
@@ -142,7 +175,10 @@ public class DescribeGatewaySMBUsersResponseBody extends TeaModel {
         }
 
         /**
-         * Code.
+         * <p>The status code. A status code of 200 indicates that the request was successful.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>200</p>
          */
         public Builder code(String code) {
             this.code = code;
@@ -150,7 +186,10 @@ public class DescribeGatewaySMBUsersResponseBody extends TeaModel {
         }
 
         /**
-         * Message.
+         * <p>The description of the request result.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>successful</p>
          */
         public Builder message(String message) {
             this.message = message;
@@ -158,7 +197,10 @@ public class DescribeGatewaySMBUsersResponseBody extends TeaModel {
         }
 
         /**
-         * PageNumber.
+         * <p>The page number.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
          */
         public Builder pageNumber(Integer pageNumber) {
             this.pageNumber = pageNumber;
@@ -166,7 +208,10 @@ public class DescribeGatewaySMBUsersResponseBody extends TeaModel {
         }
 
         /**
-         * PageSize.
+         * <p>The number of entries returned per page.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>10</p>
          */
         public Builder pageSize(Integer pageSize) {
             this.pageSize = pageSize;
@@ -174,7 +219,10 @@ public class DescribeGatewaySMBUsersResponseBody extends TeaModel {
         }
 
         /**
-         * RequestId.
+         * <p>The request ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>4C02F482-FC2E-45BF-88C5-8D40134D11**</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -182,7 +230,10 @@ public class DescribeGatewaySMBUsersResponseBody extends TeaModel {
         }
 
         /**
-         * Success.
+         * <p>Indicates whether the request was successful.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder success(Boolean success) {
             this.success = success;
@@ -190,7 +241,10 @@ public class DescribeGatewaySMBUsersResponseBody extends TeaModel {
         }
 
         /**
-         * TotalCount.
+         * <p>The total number of SMB usernames.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
          */
         public Builder totalCount(Integer totalCount) {
             this.totalCount = totalCount;
@@ -211,8 +265,14 @@ public class DescribeGatewaySMBUsersResponseBody extends TeaModel {
 
     } 
 
+    /**
+     * 
+     * {@link DescribeGatewaySMBUsersResponseBody} extends {@link TeaModel}
+     *
+     * <p>DescribeGatewaySMBUsersResponseBody</p>
+     */
     public static class User extends TeaModel {
-        @NameInMap("Username")
+        @com.aliyun.core.annotation.NameInMap("Username")
         private String username;
 
         private User(Builder builder) {
@@ -237,6 +297,13 @@ public class DescribeGatewaySMBUsersResponseBody extends TeaModel {
         public static final class Builder {
             private String username; 
 
+            private Builder() {
+            } 
+
+            private Builder(User model) {
+                this.username = model.username;
+            } 
+
             /**
              * Username.
              */
@@ -252,9 +319,15 @@ public class DescribeGatewaySMBUsersResponseBody extends TeaModel {
         } 
 
     }
+    /**
+     * 
+     * {@link DescribeGatewaySMBUsersResponseBody} extends {@link TeaModel}
+     *
+     * <p>DescribeGatewaySMBUsersResponseBody</p>
+     */
     public static class Users extends TeaModel {
-        @NameInMap("User")
-        private java.util.List < User> user;
+        @com.aliyun.core.annotation.NameInMap("User")
+        private java.util.List<User> user;
 
         private Users(Builder builder) {
             this.user = builder.user;
@@ -271,17 +344,24 @@ public class DescribeGatewaySMBUsersResponseBody extends TeaModel {
         /**
          * @return user
          */
-        public java.util.List < User> getUser() {
+        public java.util.List<User> getUser() {
             return this.user;
         }
 
         public static final class Builder {
-            private java.util.List < User> user; 
+            private java.util.List<User> user; 
+
+            private Builder() {
+            } 
+
+            private Builder(Users model) {
+                this.user = model.user;
+            } 
 
             /**
              * User.
              */
-            public Builder user(java.util.List < User> user) {
+            public Builder user(java.util.List<User> user) {
                 this.user = user;
                 return this;
             }

@@ -1,34 +1,39 @@
 // This file is auto-generated, don't edit it. Thanks.
 package com.aliyun.sdk.service.sgw20180511.models;
 
-import com.aliyun.core.annotation.*;
+import com.aliyun.sdk.gateway.pop.*;
+import darabonba.core.*;
+import darabonba.core.async.*;
+import darabonba.core.sync.*;
+import darabonba.core.client.*;
 import darabonba.core.RequestModel;
 import darabonba.core.TeaModel;
 import com.aliyun.sdk.gateway.pop.models.*;
 
 /**
+ * 
  * {@link CreateGatewayLoggingRequest} extends {@link RequestModel}
  *
  * <p>CreateGatewayLoggingRequest</p>
  */
 public class CreateGatewayLoggingRequest extends Request {
-    @Query
-    @NameInMap("GatewayId")
-    @Validation(required = true)
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("GatewayId")
+    @com.aliyun.core.annotation.Validation(required = true)
     private String gatewayId;
 
-    @Query
-    @NameInMap("SecurityToken")
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("SecurityToken")
     private String securityToken;
 
-    @Query
-    @NameInMap("SlsLogstore")
-    @Validation(required = true)
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("SlsLogstore")
+    @com.aliyun.core.annotation.Validation(required = true)
     private String slsLogstore;
 
-    @Query
-    @NameInMap("SlsProject")
-    @Validation(required = true)
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("SlsProject")
+    @com.aliyun.core.annotation.Validation(required = true)
     private String slsProject;
 
     private CreateGatewayLoggingRequest(Builder builder) {
@@ -47,7 +52,7 @@ public class CreateGatewayLoggingRequest extends Request {
         return builder().build();
     }
 
-    @Override
+@Override
     public Builder toBuilder() {
         return new Builder(this);
     }
@@ -99,7 +104,11 @@ public class CreateGatewayLoggingRequest extends Request {
         } 
 
         /**
-         * GatewayId.
+         * <p>The gateway ID.</p>
+         * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>gw-000eg44nmxbsfw****</p>
          */
         public Builder gatewayId(String gatewayId) {
             this.putQueryParameter("GatewayId", gatewayId);
@@ -117,7 +126,11 @@ public class CreateGatewayLoggingRequest extends Request {
         }
 
         /**
-         * SlsLogstore.
+         * <p>The Simple Log Service (SLS) Logstore.</p>
+         * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>logs****</p>
          */
         public Builder slsLogstore(String slsLogstore) {
             this.putQueryParameter("SlsLogstore", slsLogstore);
@@ -126,7 +139,11 @@ public class CreateGatewayLoggingRequest extends Request {
         }
 
         /**
-         * SlsProject.
+         * <p>The Simple Log Service (SLS) project.</p>
+         * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>alex****</p>
          */
         public Builder slsProject(String slsProject) {
             this.putQueryParameter("SlsProject", slsProject);

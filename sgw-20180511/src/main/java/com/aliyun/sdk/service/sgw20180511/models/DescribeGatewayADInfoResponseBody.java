@@ -1,39 +1,44 @@
 // This file is auto-generated, don't edit it. Thanks.
 package com.aliyun.sdk.service.sgw20180511.models;
 
-import com.aliyun.core.annotation.*;
+import com.aliyun.sdk.gateway.pop.*;
+import darabonba.core.*;
+import darabonba.core.async.*;
+import darabonba.core.sync.*;
+import darabonba.core.client.*;
 import darabonba.core.RequestModel;
 import darabonba.core.TeaModel;
 import com.aliyun.sdk.gateway.pop.models.*;
 
 /**
+ * 
  * {@link DescribeGatewayADInfoResponseBody} extends {@link TeaModel}
  *
  * <p>DescribeGatewayADInfoResponseBody</p>
  */
 public class DescribeGatewayADInfoResponseBody extends TeaModel {
-    @NameInMap("Code")
+    @com.aliyun.core.annotation.NameInMap("Code")
     private String code;
 
-    @NameInMap("DomainName")
+    @com.aliyun.core.annotation.NameInMap("DomainName")
     private String domainName;
 
-    @NameInMap("IsEnabled")
+    @com.aliyun.core.annotation.NameInMap("IsEnabled")
     private Boolean isEnabled;
 
-    @NameInMap("Message")
+    @com.aliyun.core.annotation.NameInMap("Message")
     private String message;
 
-    @NameInMap("RequestId")
+    @com.aliyun.core.annotation.NameInMap("RequestId")
     private String requestId;
 
-    @NameInMap("ServerIp")
+    @com.aliyun.core.annotation.NameInMap("ServerIp")
     private String serverIp;
 
-    @NameInMap("Success")
+    @com.aliyun.core.annotation.NameInMap("Success")
     private Boolean success;
 
-    @NameInMap("Username")
+    @com.aliyun.core.annotation.NameInMap("Username")
     private String username;
 
     private DescribeGatewayADInfoResponseBody(Builder builder) {
@@ -53,6 +58,10 @@ public class DescribeGatewayADInfoResponseBody extends TeaModel {
 
     public static DescribeGatewayADInfoResponseBody create() {
         return builder().build();
+    }
+
+    public Builder toBuilder() {
+        return new Builder(this);
     }
 
     /**
@@ -121,8 +130,25 @@ public class DescribeGatewayADInfoResponseBody extends TeaModel {
         private Boolean success; 
         private String username; 
 
+        private Builder() {
+        } 
+
+        private Builder(DescribeGatewayADInfoResponseBody model) {
+            this.code = model.code;
+            this.domainName = model.domainName;
+            this.isEnabled = model.isEnabled;
+            this.message = model.message;
+            this.requestId = model.requestId;
+            this.serverIp = model.serverIp;
+            this.success = model.success;
+            this.username = model.username;
+        } 
+
         /**
-         * Code.
+         * <p>The status code. A status code of 200 indicates that the request is successful.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>200</p>
          */
         public Builder code(String code) {
             this.code = code;
@@ -130,7 +156,10 @@ public class DescribeGatewayADInfoResponseBody extends TeaModel {
         }
 
         /**
-         * DomainName.
+         * <p>The domain name used to connect to the AD server.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>ad.aliyundoc.com</p>
          */
         public Builder domainName(String domainName) {
             this.domainName = domainName;
@@ -138,7 +167,16 @@ public class DescribeGatewayADInfoResponseBody extends TeaModel {
         }
 
         /**
-         * IsEnabled.
+         * <p>Indicates whether the AD server is enabled. Valid values:</p>
+         * <ul>
+         * <li><p>true: The AD server is enabled.</p>
+         * </li>
+         * <li><p>false: The AD server is disabled.</p>
+         * </li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder isEnabled(Boolean isEnabled) {
             this.isEnabled = isEnabled;
@@ -146,7 +184,10 @@ public class DescribeGatewayADInfoResponseBody extends TeaModel {
         }
 
         /**
-         * Message.
+         * <p>The description of the request result.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>successful</p>
          */
         public Builder message(String message) {
             this.message = message;
@@ -154,7 +195,10 @@ public class DescribeGatewayADInfoResponseBody extends TeaModel {
         }
 
         /**
-         * RequestId.
+         * <p>The request ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>BB2D3121-8271-5DD7-9957-D52433FF****</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -162,7 +206,10 @@ public class DescribeGatewayADInfoResponseBody extends TeaModel {
         }
 
         /**
-         * ServerIp.
+         * <p>The IP address of the AD server.</p>
+         * 
+         * <strong>example:</strong>
+         * <p><code>47.101.**.**</code>*</p>
          */
         public Builder serverIp(String serverIp) {
             this.serverIp = serverIp;
@@ -170,7 +217,14 @@ public class DescribeGatewayADInfoResponseBody extends TeaModel {
         }
 
         /**
-         * Success.
+         * <p>The call result. Valid values:</p>
+         * <ul>
+         * <li>true: The request is successful.                                </li>
+         * <li>false: The request failed.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder success(Boolean success) {
             this.success = success;
@@ -178,7 +232,10 @@ public class DescribeGatewayADInfoResponseBody extends TeaModel {
         }
 
         /**
-         * Username.
+         * <p>The domain administrator username.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>administrator</p>
          */
         public Builder username(String username) {
             this.username = username;

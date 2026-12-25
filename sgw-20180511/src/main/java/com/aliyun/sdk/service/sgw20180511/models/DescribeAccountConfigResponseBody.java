@@ -1,39 +1,44 @@
 // This file is auto-generated, don't edit it. Thanks.
 package com.aliyun.sdk.service.sgw20180511.models;
 
-import com.aliyun.core.annotation.*;
+import com.aliyun.sdk.gateway.pop.*;
+import darabonba.core.*;
+import darabonba.core.async.*;
+import darabonba.core.sync.*;
+import darabonba.core.client.*;
 import darabonba.core.RequestModel;
 import darabonba.core.TeaModel;
 import com.aliyun.sdk.gateway.pop.models.*;
 
 /**
+ * 
  * {@link DescribeAccountConfigResponseBody} extends {@link TeaModel}
  *
  * <p>DescribeAccountConfigResponseBody</p>
  */
 public class DescribeAccountConfigResponseBody extends TeaModel {
-    @NameInMap("Code")
+    @com.aliyun.core.annotation.NameInMap("Code")
     private String code;
 
-    @NameInMap("IsSupportClientSideEncryption")
+    @com.aliyun.core.annotation.NameInMap("IsSupportClientSideEncryption")
     private Boolean isSupportClientSideEncryption;
 
-    @NameInMap("IsSupportElasticGatewayBeta")
+    @com.aliyun.core.annotation.NameInMap("IsSupportElasticGatewayBeta")
     private Boolean isSupportElasticGatewayBeta;
 
-    @NameInMap("IsSupportGatewayLogging")
+    @com.aliyun.core.annotation.NameInMap("IsSupportGatewayLogging")
     private Boolean isSupportGatewayLogging;
 
-    @NameInMap("IsSupportServerSideEncryption")
+    @com.aliyun.core.annotation.NameInMap("IsSupportServerSideEncryption")
     private Boolean isSupportServerSideEncryption;
 
-    @NameInMap("Message")
+    @com.aliyun.core.annotation.NameInMap("Message")
     private String message;
 
-    @NameInMap("RequestId")
+    @com.aliyun.core.annotation.NameInMap("RequestId")
     private String requestId;
 
-    @NameInMap("Success")
+    @com.aliyun.core.annotation.NameInMap("Success")
     private Boolean success;
 
     private DescribeAccountConfigResponseBody(Builder builder) {
@@ -53,6 +58,10 @@ public class DescribeAccountConfigResponseBody extends TeaModel {
 
     public static DescribeAccountConfigResponseBody create() {
         return builder().build();
+    }
+
+    public Builder toBuilder() {
+        return new Builder(this);
     }
 
     /**
@@ -121,8 +130,25 @@ public class DescribeAccountConfigResponseBody extends TeaModel {
         private String requestId; 
         private Boolean success; 
 
+        private Builder() {
+        } 
+
+        private Builder(DescribeAccountConfigResponseBody model) {
+            this.code = model.code;
+            this.isSupportClientSideEncryption = model.isSupportClientSideEncryption;
+            this.isSupportElasticGatewayBeta = model.isSupportElasticGatewayBeta;
+            this.isSupportGatewayLogging = model.isSupportGatewayLogging;
+            this.isSupportServerSideEncryption = model.isSupportServerSideEncryption;
+            this.message = model.message;
+            this.requestId = model.requestId;
+            this.success = model.success;
+        } 
+
         /**
-         * Code.
+         * <p>The status code. A value of 200 indicates success, and other status codes indicate errors.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>200</p>
          */
         public Builder code(String code) {
             this.code = code;
@@ -130,7 +156,10 @@ public class DescribeAccountConfigResponseBody extends TeaModel {
         }
 
         /**
-         * IsSupportClientSideEncryption.
+         * <p><strong>[Deprecated]</strong>.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder isSupportClientSideEncryption(Boolean isSupportClientSideEncryption) {
             this.isSupportClientSideEncryption = isSupportClientSideEncryption;
@@ -138,7 +167,7 @@ public class DescribeAccountConfigResponseBody extends TeaModel {
         }
 
         /**
-         * IsSupportElasticGatewayBeta.
+         * <p><strong>[Deprecated]</strong>.</p>
          */
         public Builder isSupportElasticGatewayBeta(Boolean isSupportElasticGatewayBeta) {
             this.isSupportElasticGatewayBeta = isSupportElasticGatewayBeta;
@@ -146,7 +175,14 @@ public class DescribeAccountConfigResponseBody extends TeaModel {
         }
 
         /**
-         * IsSupportGatewayLogging.
+         * <p>Indicates whether the account supports gateway log monitoring. Valid values:</p>
+         * <ul>
+         * <li>true: Supported.</li>
+         * <li>false: Not supported.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder isSupportGatewayLogging(Boolean isSupportGatewayLogging) {
             this.isSupportGatewayLogging = isSupportGatewayLogging;
@@ -154,7 +190,10 @@ public class DescribeAccountConfigResponseBody extends TeaModel {
         }
 
         /**
-         * IsSupportServerSideEncryption.
+         * <p><strong>[Deprecated]</strong>.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>false</p>
          */
         public Builder isSupportServerSideEncryption(Boolean isSupportServerSideEncryption) {
             this.isSupportServerSideEncryption = isSupportServerSideEncryption;
@@ -162,7 +201,10 @@ public class DescribeAccountConfigResponseBody extends TeaModel {
         }
 
         /**
-         * Message.
+         * <p>The description of the request result.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>successful</p>
          */
         public Builder message(String message) {
             this.message = message;
@@ -170,7 +212,10 @@ public class DescribeAccountConfigResponseBody extends TeaModel {
         }
 
         /**
-         * RequestId.
+         * <p>The request ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>ADBBF2E5-3B01-54D3-B2CA-F09EBD48****</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -178,7 +223,14 @@ public class DescribeAccountConfigResponseBody extends TeaModel {
         }
 
         /**
-         * Success.
+         * <p>The request result. Valid values:</p>
+         * <ul>
+         * <li>true: The request succeeded.</li>
+         * <li>false: The request failed.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder success(Boolean success) {
             this.success = success;

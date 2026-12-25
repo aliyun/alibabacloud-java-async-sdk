@@ -39,7 +39,11 @@ public final class DefaultAsyncClient implements AsyncClient {
             new TeaPair("cn-hangzhou", "sgw.cn-shanghai.aliyuncs.com"),
             new TeaPair("cn-shenzhen", "sgw.cn-shanghai.aliyuncs.com"),
             new TeaPair("cn-hongkong", "sgw.cn-shanghai.aliyuncs.com"),
-            new TeaPair("us-east-1", "sgw.us-west-1.aliyuncs.com")
+            new TeaPair("us-east-1", "sgw.us-west-1.aliyuncs.com"),
+            new TeaPair("cn-guangzhou", "sgw.cn-shanghai.aliyuncs.com"),
+            new TeaPair("cn-heyuan", "sgw.cn-shanghai.aliyuncs.com"),
+            new TeaPair("cn-wulanchabu", "sgw.cn-shanghai.aliyuncs.com"),
+            new TeaPair("cn-shenzhen-finance-1", "sgw.cn-shanghai-finance-1.aliyuncs.com")
         );
         this.REQUEST = TeaRequest.create().setProduct(product).setEndpointRule(endpointRule).setEndpointMap(endpointMap).setVersion(version);
     }
@@ -49,34 +53,17 @@ public final class DefaultAsyncClient implements AsyncClient {
         this.handler.close();
     }
 
-    @Override
-    public CompletableFuture<ActivateAllInOneGatewayResponse> activateAllInOneGateway(ActivateAllInOneGatewayRequest request) {
-        try {
-            this.handler.validateRequestModel(request);
-            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("ActivateAllInOneGateway").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
-            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(ActivateAllInOneGatewayResponse.create());
-            return this.handler.execute(params);
-        } catch (Exception e) {
-            CompletableFuture<ActivateAllInOneGatewayResponse> future = new CompletableFuture<>();
-            future.completeExceptionally(e);
-            return future;
-        }
-    }
-
-    @Override
-    public CompletableFuture<ActivateGatewayResponse> activateGateway(ActivateGatewayRequest request) {
-        try {
-            this.handler.validateRequestModel(request);
-            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("ActivateGateway").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
-            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(ActivateGatewayResponse.create());
-            return this.handler.execute(params);
-        } catch (Exception e) {
-            CompletableFuture<ActivateGatewayResponse> future = new CompletableFuture<>();
-            future.completeExceptionally(e);
-            return future;
-        }
-    }
-
+    /**
+     * <b>description</b> :
+     * <p>When you call this operation, note the following items:</p>
+     * <ul>
+     * <li>Make sure that you have created an express synchronization group. If not, you can call CreateExpressSync to create an express synchronization group. The bucket of the synchronization group must be the same as the bucket of the share.</li>
+     * <li>If the share name you specify is empty, the request is ignored.</li>
+     * </ul>
+     * 
+     * @param request the request parameters of AddSharesToExpressSync  AddSharesToExpressSyncRequest
+     * @return AddSharesToExpressSyncResponse
+     */
     @Override
     public CompletableFuture<AddSharesToExpressSyncResponse> addSharesToExpressSync(AddSharesToExpressSyncRequest request) {
         try {
@@ -91,146 +78,24 @@ public final class DefaultAsyncClient implements AsyncClient {
         }
     }
 
-    @Override
-    public CompletableFuture<AddTagsToGatewayResponse> addTagsToGateway(AddTagsToGatewayRequest request) {
-        try {
-            this.handler.validateRequestModel(request);
-            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("AddTagsToGateway").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
-            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(AddTagsToGatewayResponse.create());
-            return this.handler.execute(params);
-        } catch (Exception e) {
-            CompletableFuture<AddTagsToGatewayResponse> future = new CompletableFuture<>();
-            future.completeExceptionally(e);
-            return future;
-        }
-    }
-
-    @Override
-    public CompletableFuture<CheckActivationKeyResponse> checkActivationKey(CheckActivationKeyRequest request) {
-        try {
-            this.handler.validateRequestModel(request);
-            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("CheckActivationKey").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
-            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(CheckActivationKeyResponse.create());
-            return this.handler.execute(params);
-        } catch (Exception e) {
-            CompletableFuture<CheckActivationKeyResponse> future = new CompletableFuture<>();
-            future.completeExceptionally(e);
-            return future;
-        }
-    }
-
-    @Override
-    public CompletableFuture<CheckBlockVolumeNameResponse> checkBlockVolumeName(CheckBlockVolumeNameRequest request) {
-        try {
-            this.handler.validateRequestModel(request);
-            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("CheckBlockVolumeName").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
-            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(CheckBlockVolumeNameResponse.create());
-            return this.handler.execute(params);
-        } catch (Exception e) {
-            CompletableFuture<CheckBlockVolumeNameResponse> future = new CompletableFuture<>();
-            future.completeExceptionally(e);
-            return future;
-        }
-    }
-
-    @Override
-    public CompletableFuture<CheckGatewayEssdSupportResponse> checkGatewayEssdSupport(CheckGatewayEssdSupportRequest request) {
-        try {
-            this.handler.validateRequestModel(request);
-            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("CheckGatewayEssdSupport").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
-            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(CheckGatewayEssdSupportResponse.create());
-            return this.handler.execute(params);
-        } catch (Exception e) {
-            CompletableFuture<CheckGatewayEssdSupportResponse> future = new CompletableFuture<>();
-            future.completeExceptionally(e);
-            return future;
-        }
-    }
-
-    @Override
-    public CompletableFuture<CheckMnsServiceResponse> checkMnsService(CheckMnsServiceRequest request) {
-        try {
-            this.handler.validateRequestModel(request);
-            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("CheckMnsService").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
-            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(CheckMnsServiceResponse.create());
-            return this.handler.execute(params);
-        } catch (Exception e) {
-            CompletableFuture<CheckMnsServiceResponse> future = new CompletableFuture<>();
-            future.completeExceptionally(e);
-            return future;
-        }
-    }
-
-    @Override
-    public CompletableFuture<CheckRoleResponse> checkRole(CheckRoleRequest request) {
-        try {
-            this.handler.validateRequestModel(request);
-            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("CheckRole").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
-            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(CheckRoleResponse.create());
-            return this.handler.execute(params);
-        } catch (Exception e) {
-            CompletableFuture<CheckRoleResponse> future = new CompletableFuture<>();
-            future.completeExceptionally(e);
-            return future;
-        }
-    }
-
-    @Override
-    public CompletableFuture<CheckSlrRoleResponse> checkSlrRole(CheckSlrRoleRequest request) {
-        try {
-            this.handler.validateRequestModel(request);
-            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("CheckSlrRole").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
-            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(CheckSlrRoleResponse.create());
-            return this.handler.execute(params);
-        } catch (Exception e) {
-            CompletableFuture<CheckSlrRoleResponse> future = new CompletableFuture<>();
-            future.completeExceptionally(e);
-            return future;
-        }
-    }
-
-    @Override
-    public CompletableFuture<CheckUpgradeVersionResponse> checkUpgradeVersion(CheckUpgradeVersionRequest request) {
-        try {
-            this.handler.validateRequestModel(request);
-            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("CheckUpgradeVersion").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
-            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(CheckUpgradeVersionResponse.create());
-            return this.handler.execute(params);
-        } catch (Exception e) {
-            CompletableFuture<CheckUpgradeVersionResponse> future = new CompletableFuture<>();
-            future.completeExceptionally(e);
-            return future;
-        }
-    }
-
-    @Override
-    public CompletableFuture<CreateCacheResponse> createCache(CreateCacheRequest request) {
-        try {
-            this.handler.validateRequestModel(request);
-            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("CreateCache").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
-            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(CreateCacheResponse.create());
-            return this.handler.execute(params);
-        } catch (Exception e) {
-            CompletableFuture<CreateCacheResponse> future = new CompletableFuture<>();
-            future.completeExceptionally(e);
-            return future;
-        }
-    }
-
-    @Override
-    public CompletableFuture<CreateElasticGatewayPrivateZoneResponse> createElasticGatewayPrivateZone(CreateElasticGatewayPrivateZoneRequest request) {
-        try {
-            this.handler.validateRequestModel(request);
-            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("CreateElasticGatewayPrivateZone").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
-            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(CreateElasticGatewayPrivateZoneResponse.create());
-            return this.handler.execute(params);
-        } catch (Exception e) {
-            CompletableFuture<CreateElasticGatewayPrivateZoneResponse> future = new CompletableFuture<>();
-            future.completeExceptionally(e);
-            return future;
-        }
-    }
-
+    /**
+     * <b>description</b> :
+     * <h3>Operation description</h3>
+     * <p>When you invoke this operation, take note of the following items:
+     * &lt;props=&quot;china&quot;&gt;- Make sure that you fully understand the billing methods and <a href="https://www.alibabacloud.com/help/en/mns/product-overview/pricing-1">pricing</a> of Simple Message Queue (formerly MNS) before you invoke this operation. The fees for Simple Message Queue (formerly MNS) consist of topic and queue fees, and are billed on a daily basis. Each express synchronization group is billed as one topic, and each share added to the synchronization group is billed as one queue.&lt;props=&quot;intl&quot;&gt;- Make sure that you fully understand the billing methods and pricing of Simple Message Queue (formerly MNS) before you invoke this operation. The fees for Simple Message Queue (formerly MNS) consist of topic and queue fees, and are billed on a daily basis. Each express synchronization group is billed as one topic, and each share added to the synchronization group is billed as one queue.</p>
+     * <ul>
+     * <li>The express synchronization feature relies on Simple Message Queue (formerly MNS). Therefore, using express synchronization incurs fees for the corresponding service.</li>
+     * <li>By using the express synchronization feature, you can add one or more shares connected to the same OSS bucket to a synchronization group. Any changes made to the data in the bucket are synchronized to the local clients of all shares in the synchronization group. This eliminates the need to perform reverse synchronization for each share individually, improving the efficiency and accuracy of data synchronization.</li>
+     * <li>Currently, only standard, enhanced, and compute-optimized instance cloud storage gateways support the express synchronization feature.</li>
+     * <li>Confirm that you have created a file gateway and added a cache. If not, create a file gateway and add a cache.</li>
+     * <li>Confirm that you have created an OSS bucket and configured an NFS or SMB share between the file gateway and the OSS bucket.</li>
+     * <li>You can invoke the DescribeSharesBucketInfoForExpressSync operation to query the information about buckets that can be added to an express synchronization group.</li>
+     * <li>Confirm that you have activated Simple Message Queue (formerly MNS) and completed the authorization.</li>
+     * </ul>
+     * 
+     * @param request the request parameters of CreateExpressSync  CreateExpressSyncRequest
+     * @return CreateExpressSyncResponse
+     */
     @Override
     public CompletableFuture<CreateExpressSyncResponse> createExpressSync(CreateExpressSyncRequest request) {
         try {
@@ -245,6 +110,23 @@ public final class DefaultAsyncClient implements AsyncClient {
         }
     }
 
+    /**
+     * <b>description</b> :
+     * <h3>Operation description</h3>
+     * <p>When you invoke this operation, take note of the following items:
+     * &lt;props=&quot;china&quot;&gt;- Make sure that you fully understand the billing methods and <a href="https://www.aliyun.com/price/product?spm=5176.144914.752642.btn2.1fea7d70I6QIr5&aly_as=C81M1m5N#/hcs_sgw/detail">pricing</a> of Cloud Storage Gateway before you invoke this operation.&lt;props=&quot;intl&quot;&gt;- Make sure that you fully understand the billing methods and pricing of Cloud Storage Gateway before you invoke this operation.</p>
+     * <ul>
+     * <li>You have registered an Alibaba Cloud account and completed real-name verification.</li>
+     * <li>You have activated Cloud Storage Gateway.</li>
+     * <li>You have an active VPC and vSwitch in the region where you want to create a cloud gateway.</li>
+     * <li>You have an active Elastic Computing Service in the region where you want to create a cloud gateway, and the server belongs to the VPC that you created.</li>
+     * <li>Before you create a gateway, make sure that you have created a gateway cluster. If you have not created a gateway cluster, you can invoke the <a href="https://help.aliyun.com/document_detail/170260.html">CreateStorageBundle</a> operation to create one.</li>
+     * <li>If the billing method of your gateway is subscription, you must use the purchase URL returned in the response to purchase the gateway after you invoke this operation.</li>
+     * </ul>
+     * 
+     * @param request the request parameters of CreateGateway  CreateGatewayRequest
+     * @return CreateGatewayResponse
+     */
     @Override
     public CompletableFuture<CreateGatewayResponse> createGateway(CreateGatewayRequest request) {
         try {
@@ -259,6 +141,17 @@ public final class DefaultAsyncClient implements AsyncClient {
         }
     }
 
+    /**
+     * <b>description</b> :
+     * <p>When you call this operation, note the following items:</p>
+     * <ul>
+     * <li>A block gateway is created and deployed. If you use the cache mode, the gateway must have an unused cache disk. If you use the write-through mode, a cache disk is not required.</li>
+     * <li>You have an Object Storage Service (OSS) bucket.</li>
+     * </ul>
+     * 
+     * @param request the request parameters of CreateGatewayBlockVolume  CreateGatewayBlockVolumeRequest
+     * @return CreateGatewayBlockVolumeResponse
+     */
     @Override
     public CompletableFuture<CreateGatewayBlockVolumeResponse> createGatewayBlockVolume(CreateGatewayBlockVolumeRequest request) {
         try {
@@ -273,6 +166,19 @@ public final class DefaultAsyncClient implements AsyncClient {
         }
     }
 
+    /**
+     * <b>description</b> :
+     * <h3>Operation description</h3>
+     * <p>When you call this operation, note the following items:</p>
+     * <ul>
+     * <li>This operation is valid only for online gateways.</li>
+     * <li>If the gateway uses the subscription billing method, this operation returns a buyURL. The cache disk is automatically created after you complete the payment.</li>
+     * <li>If the gateway uses the pay-as-you-go billing method, this operation returns the ID of the task that creates the cache disk.</li>
+     * </ul>
+     * 
+     * @param request the request parameters of CreateGatewayCacheDisk  CreateGatewayCacheDiskRequest
+     * @return CreateGatewayCacheDiskResponse
+     */
     @Override
     public CompletableFuture<CreateGatewayCacheDiskResponse> createGatewayCacheDisk(CreateGatewayCacheDiskRequest request) {
         try {
@@ -287,6 +193,17 @@ public final class DefaultAsyncClient implements AsyncClient {
         }
     }
 
+    /**
+     * <b>description</b> :
+     * <p>When you call this operation, take note of the following items:</p>
+     * <ul>
+     * <li>A file gateway is deployed and has an unused cache disk.</li>
+     * <li>You have an Object Storage Service (OSS) bucket.</li>
+     * </ul>
+     * 
+     * @param request the request parameters of CreateGatewayFileShare  CreateGatewayFileShareRequest
+     * @return CreateGatewayFileShareResponse
+     */
     @Override
     public CompletableFuture<CreateGatewayFileShareResponse> createGatewayFileShare(CreateGatewayFileShareRequest request) {
         try {
@@ -301,6 +218,10 @@ public final class DefaultAsyncClient implements AsyncClient {
         }
     }
 
+    /**
+     * @param request the request parameters of CreateGatewayLogging  CreateGatewayLoggingRequest
+     * @return CreateGatewayLoggingResponse
+     */
     @Override
     public CompletableFuture<CreateGatewayLoggingResponse> createGatewayLogging(CreateGatewayLoggingRequest request) {
         try {
@@ -315,6 +236,16 @@ public final class DefaultAsyncClient implements AsyncClient {
         }
     }
 
+    /**
+     * <b>description</b> :
+     * <p>When you call this operation, note the following items:</p>
+     * <ul>
+     * <li>If your Cloud Storage Gateway is connected to an AD server, this operation fails. In this case, you can create an SMB user on the AD server.</li>
+     * </ul>
+     * 
+     * @param request the request parameters of CreateGatewaySMBUser  CreateGatewaySMBUserRequest
+     * @return CreateGatewaySMBUserResponse
+     */
     @Override
     public CompletableFuture<CreateGatewaySMBUserResponse> createGatewaySMBUser(CreateGatewaySMBUserRequest request) {
         try {
@@ -329,6 +260,10 @@ public final class DefaultAsyncClient implements AsyncClient {
         }
     }
 
+    /**
+     * @param request the request parameters of CreateStorageBundle  CreateStorageBundleRequest
+     * @return CreateStorageBundleResponse
+     */
     @Override
     public CompletableFuture<CreateStorageBundleResponse> createStorageBundle(CreateStorageBundleRequest request) {
         try {
@@ -343,34 +278,10 @@ public final class DefaultAsyncClient implements AsyncClient {
         }
     }
 
-    @Override
-    public CompletableFuture<DeleteCSGClientsResponse> deleteCSGClients(DeleteCSGClientsRequest request) {
-        try {
-            this.handler.validateRequestModel(request);
-            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("DeleteCSGClients").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
-            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(DeleteCSGClientsResponse.create());
-            return this.handler.execute(params);
-        } catch (Exception e) {
-            CompletableFuture<DeleteCSGClientsResponse> future = new CompletableFuture<>();
-            future.completeExceptionally(e);
-            return future;
-        }
-    }
-
-    @Override
-    public CompletableFuture<DeleteElasticGatewayPrivateZoneResponse> deleteElasticGatewayPrivateZone(DeleteElasticGatewayPrivateZoneRequest request) {
-        try {
-            this.handler.validateRequestModel(request);
-            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("DeleteElasticGatewayPrivateZone").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
-            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(DeleteElasticGatewayPrivateZoneResponse.create());
-            return this.handler.execute(params);
-        } catch (Exception e) {
-            CompletableFuture<DeleteElasticGatewayPrivateZoneResponse> future = new CompletableFuture<>();
-            future.completeExceptionally(e);
-            return future;
-        }
-    }
-
+    /**
+     * @param request the request parameters of DeleteExpressSync  DeleteExpressSyncRequest
+     * @return DeleteExpressSyncResponse
+     */
     @Override
     public CompletableFuture<DeleteExpressSyncResponse> deleteExpressSync(DeleteExpressSyncRequest request) {
         try {
@@ -385,6 +296,22 @@ public final class DefaultAsyncClient implements AsyncClient {
         }
     }
 
+    /**
+     * <b>description</b> :
+     * <h3>Operation description</h3>
+     * <p>Take note of the following when you invoke this operation:</p>
+     * <ul>
+     * <li>You can delete only pay-as-you-go gateways.</li>
+     * <li>You can delete only gateways that are in the initialization (Initialized), Activated, Running, Unknown, Failed, or Stopped state.</li>
+     * <li>If you have deleted the instance in the Cloud Storage Gateway console but the instance is still displayed in the Resource Management console, this may be caused by cached information or synchronization delays. Wait a moment for the system to automatically update the status. If the status is not updated after a long time, try refreshing the page or wait for automatic synchronization.<blockquote>
+     * <p>Warning: Deleting a gateway causes a break in your business and data synchronization. Proceed with caution.</p>
+     * </blockquote>
+     * </li>
+     * </ul>
+     * 
+     * @param request the request parameters of DeleteGateway  DeleteGatewayRequest
+     * @return DeleteGatewayResponse
+     */
     @Override
     public CompletableFuture<DeleteGatewayResponse> deleteGateway(DeleteGatewayRequest request) {
         try {
@@ -399,6 +326,10 @@ public final class DefaultAsyncClient implements AsyncClient {
         }
     }
 
+    /**
+     * @param request the request parameters of DeleteGatewayBlockVolumes  DeleteGatewayBlockVolumesRequest
+     * @return DeleteGatewayBlockVolumesResponse
+     */
     @Override
     public CompletableFuture<DeleteGatewayBlockVolumesResponse> deleteGatewayBlockVolumes(DeleteGatewayBlockVolumesRequest request) {
         try {
@@ -413,6 +344,17 @@ public final class DefaultAsyncClient implements AsyncClient {
         }
     }
 
+    /**
+     * <b>description</b> :
+     * <p>When you call this operation, take note of the following items:</p>
+     * <ul>
+     * <li>This operation is valid only for online gateways.</li>
+     * <li>You can delete only pay-as-you-go cache disks.</li>
+     * </ul>
+     * 
+     * @param request the request parameters of DeleteGatewayCacheDisk  DeleteGatewayCacheDiskRequest
+     * @return DeleteGatewayCacheDiskResponse
+     */
     @Override
     public CompletableFuture<DeleteGatewayCacheDiskResponse> deleteGatewayCacheDisk(DeleteGatewayCacheDiskRequest request) {
         try {
@@ -427,6 +369,21 @@ public final class DefaultAsyncClient implements AsyncClient {
         }
     }
 
+    /**
+     * <b>description</b> :
+     * <h3>Description</h3>
+     * <blockquote>
+     * <p>Warning: </p>
+     * </blockquote>
+     * <ul>
+     * <li>Deleting a file share interrupts services and data synchronization. Use this operation with caution.</li>
+     * <li>Before you delete a Network File System (NFS) share, unmount it from the client. If you delete the share or the gateway before you unmount it, the mount target cannot be unmounted. Subsequent operations on the mount directory will freeze or become unresponsive.</li>
+     * <li>Deleting a file share does not stop billing for the gateway. If you no longer need the gateway, call the <a href="https://help.aliyun.com/zh/csg/developer-reference/api-sgw-2018-05-11-deletegateway?spm=a2c4g.11186623.help-menu-53923.d_5_1_3_1_3.15947491Vl7Ja9%5C&scm=20140722.H_2874297._.OR_help-T_cn~zh-V_1">DeleteGateway</a> operation to delete the gateway and avoid further charges.</li>
+     * </ul>
+     * 
+     * @param request the request parameters of DeleteGatewayFileShares  DeleteGatewayFileSharesRequest
+     * @return DeleteGatewayFileSharesResponse
+     */
     @Override
     public CompletableFuture<DeleteGatewayFileSharesResponse> deleteGatewayFileShares(DeleteGatewayFileSharesRequest request) {
         try {
@@ -441,6 +398,20 @@ public final class DefaultAsyncClient implements AsyncClient {
         }
     }
 
+    /**
+     * <b>description</b> :
+     * <h3>Operation description</h3>
+     * <p>Take note of the following items when you call this operation:</p>
+     * <ul>
+     * <li>If you no longer need the log monitoring feature, you can call this operation to delete the specified log monitoring.</li>
+     * <li>Make sure that you have created a Cloud Storage Gateway and created gateway log monitoring.</li>
+     * <li>You can delete gateway log monitoring only when its status is Enabled or Disabled.
+     *  &lt;props=&quot;china&quot;&gt;- You can call the <a href="https://www.alibabacloud.com/help/en/csg/developer-reference/api-describegatewaylogging">DescribeGatewayLogging</a> operation to query the status of gateway log monitoring.&lt;props=&quot;intl&quot;&gt;- You can call the <a href="https://www.alibabacloud.com/help/zh/csg/developer-reference/api-describegatewaylogging?spm=a2c63.p38356.0.0.19107582L1BU5t">DescribeGatewayLogging</a> operation to query the status of gateway log monitoring.</li>
+     * </ul>
+     * 
+     * @param request the request parameters of DeleteGatewayLogging  DeleteGatewayLoggingRequest
+     * @return DeleteGatewayLoggingResponse
+     */
     @Override
     public CompletableFuture<DeleteGatewayLoggingResponse> deleteGatewayLogging(DeleteGatewayLoggingRequest request) {
         try {
@@ -455,6 +426,19 @@ public final class DefaultAsyncClient implements AsyncClient {
         }
     }
 
+    /**
+     * <b>description</b> :
+     * <p>When you call this operation, note the following items:</p>
+     * <ul>
+     * <li><p>Make sure that you have created a Cloud Storage Gateway. If you have not created one, you can call the CreateGateway operation to create a Cloud Storage Gateway.</p>
+     * </li>
+     * <li><p>If your Cloud Storage Gateway is connected to an AD server, this operation will fail. In this case, you can delete the SMB user on the AD server.</p>
+     * </li>
+     * </ul>
+     * 
+     * @param request the request parameters of DeleteGatewaySMBUser  DeleteGatewaySMBUserRequest
+     * @return DeleteGatewaySMBUserResponse
+     */
     @Override
     public CompletableFuture<DeleteGatewaySMBUserResponse> deleteGatewaySMBUser(DeleteGatewaySMBUserRequest request) {
         try {
@@ -469,6 +453,10 @@ public final class DefaultAsyncClient implements AsyncClient {
         }
     }
 
+    /**
+     * @param request the request parameters of DeleteStorageBundle  DeleteStorageBundleRequest
+     * @return DeleteStorageBundleResponse
+     */
     @Override
     public CompletableFuture<DeleteStorageBundleResponse> deleteStorageBundle(DeleteStorageBundleRequest request) {
         try {
@@ -483,34 +471,18 @@ public final class DefaultAsyncClient implements AsyncClient {
         }
     }
 
-    @Override
-    public CompletableFuture<DeployCSGClientsResponse> deployCSGClients(DeployCSGClientsRequest request) {
-        try {
-            this.handler.validateRequestModel(request);
-            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("DeployCSGClients").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
-            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(DeployCSGClientsResponse.create());
-            return this.handler.execute(params);
-        } catch (Exception e) {
-            CompletableFuture<DeployCSGClientsResponse> future = new CompletableFuture<>();
-            future.completeExceptionally(e);
-            return future;
-        }
-    }
-
-    @Override
-    public CompletableFuture<DeployCacheDiskResponse> deployCacheDisk(DeployCacheDiskRequest request) {
-        try {
-            this.handler.validateRequestModel(request);
-            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("DeployCacheDisk").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
-            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(DeployCacheDiskResponse.create());
-            return this.handler.execute(params);
-        } catch (Exception e) {
-            CompletableFuture<DeployCacheDiskResponse> future = new CompletableFuture<>();
-            future.completeExceptionally(e);
-            return future;
-        }
-    }
-
+    /**
+     * <b>description</b> :
+     * <p>When you call this operation, note the following:</p>
+     * <ul>
+     * <li>This operation supports only pay-as-you-go cloud-based file gateways.</li>
+     * <li>You can deploy only cloud-based file gateways that are in the Initialized status.</li>
+     * <li>After the gateway is deployed, you can call the DescribeGateway operation to query the status of the gateway. The gateway is successfully deployed if its status is Running.</li>
+     * </ul>
+     * 
+     * @param request the request parameters of DeployGateway  DeployGatewayRequest
+     * @return DeployGatewayResponse
+     */
     @Override
     public CompletableFuture<DeployGatewayResponse> deployGateway(DeployGatewayRequest request) {
         try {
@@ -525,6 +497,10 @@ public final class DefaultAsyncClient implements AsyncClient {
         }
     }
 
+    /**
+     * @param request the request parameters of DescribeAccountConfig  DescribeAccountConfigRequest
+     * @return DescribeAccountConfigResponse
+     */
     @Override
     public CompletableFuture<DescribeAccountConfigResponse> describeAccountConfig(DescribeAccountConfigRequest request) {
         try {
@@ -539,76 +515,10 @@ public final class DefaultAsyncClient implements AsyncClient {
         }
     }
 
-    @Override
-    public CompletableFuture<DescribeBlockVolumeSnapshotsResponse> describeBlockVolumeSnapshots(DescribeBlockVolumeSnapshotsRequest request) {
-        try {
-            this.handler.validateRequestModel(request);
-            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("DescribeBlockVolumeSnapshots").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
-            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(DescribeBlockVolumeSnapshotsResponse.create());
-            return this.handler.execute(params);
-        } catch (Exception e) {
-            CompletableFuture<DescribeBlockVolumeSnapshotsResponse> future = new CompletableFuture<>();
-            future.completeExceptionally(e);
-            return future;
-        }
-    }
-
-    @Override
-    public CompletableFuture<DescribeCSGClientTasksResponse> describeCSGClientTasks(DescribeCSGClientTasksRequest request) {
-        try {
-            this.handler.validateRequestModel(request);
-            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("DescribeCSGClientTasks").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
-            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(DescribeCSGClientTasksResponse.create());
-            return this.handler.execute(params);
-        } catch (Exception e) {
-            CompletableFuture<DescribeCSGClientTasksResponse> future = new CompletableFuture<>();
-            future.completeExceptionally(e);
-            return future;
-        }
-    }
-
-    @Override
-    public CompletableFuture<DescribeCSGClientsResponse> describeCSGClients(DescribeCSGClientsRequest request) {
-        try {
-            this.handler.validateRequestModel(request);
-            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("DescribeCSGClients").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
-            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(DescribeCSGClientsResponse.create());
-            return this.handler.execute(params);
-        } catch (Exception e) {
-            CompletableFuture<DescribeCSGClientsResponse> future = new CompletableFuture<>();
-            future.completeExceptionally(e);
-            return future;
-        }
-    }
-
-    @Override
-    public CompletableFuture<DescribeDashboardResponse> describeDashboard(DescribeDashboardRequest request) {
-        try {
-            this.handler.validateRequestModel(request);
-            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("DescribeDashboard").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
-            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(DescribeDashboardResponse.create());
-            return this.handler.execute(params);
-        } catch (Exception e) {
-            CompletableFuture<DescribeDashboardResponse> future = new CompletableFuture<>();
-            future.completeExceptionally(e);
-            return future;
-        }
-    }
-
-    @Override
-    public CompletableFuture<DescribeExpireCachesResponse> describeExpireCaches(DescribeExpireCachesRequest request) {
-        try {
-            this.handler.validateRequestModel(request);
-            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("DescribeExpireCaches").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
-            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(DescribeExpireCachesResponse.create());
-            return this.handler.execute(params);
-        } catch (Exception e) {
-            CompletableFuture<DescribeExpireCachesResponse> future = new CompletableFuture<>();
-            future.completeExceptionally(e);
-            return future;
-        }
-    }
-
+    /**
+     * @param request the request parameters of DescribeExpressSyncShares  DescribeExpressSyncSharesRequest
+     * @return DescribeExpressSyncSharesResponse
+     */
     @Override
     public CompletableFuture<DescribeExpressSyncSharesResponse> describeExpressSyncShares(DescribeExpressSyncSharesRequest request) {
         try {
@@ -623,6 +533,10 @@ public final class DefaultAsyncClient implements AsyncClient {
         }
     }
 
+    /**
+     * @param request the request parameters of DescribeExpressSyncs  DescribeExpressSyncsRequest
+     * @return DescribeExpressSyncsResponse
+     */
     @Override
     public CompletableFuture<DescribeExpressSyncsResponse> describeExpressSyncs(DescribeExpressSyncsRequest request) {
         try {
@@ -637,6 +551,19 @@ public final class DefaultAsyncClient implements AsyncClient {
         }
     }
 
+    /**
+     * <b>description</b> :
+     * <h3>Operation description</h3>
+     * <p>Take note of the following items when you call this operation:
+     * &lt;props=&quot;china&quot;&gt;- Make sure that you fully understand the billing methods and <a href="https://www.aliyun.com/price/product?spm=5176.144914.752642.btn2.1fea7d70I6QIr5&aly_as=C81M1m5N#/hcs_sgw/detail">pricing</a> of Cloud Storage Gateway before calling this operation.
+     * &lt;props=&quot;intl&quot;&gt;- Make sure that you fully understand the billing methods and pricing of Cloud Storage Gateway before calling this operation.</p>
+     * <ul>
+     * <li>If you need to purchase a gateway, you can use the purchase URL or renewal URL returned by this operation to purchase or renew the gateway.</li>
+     * </ul>
+     * 
+     * @param request the request parameters of DescribeGateway  DescribeGatewayRequest
+     * @return DescribeGatewayResponse
+     */
     @Override
     public CompletableFuture<DescribeGatewayResponse> describeGateway(DescribeGatewayRequest request) {
         try {
@@ -651,6 +578,10 @@ public final class DefaultAsyncClient implements AsyncClient {
         }
     }
 
+    /**
+     * @param request the request parameters of DescribeGatewayADInfo  DescribeGatewayADInfoRequest
+     * @return DescribeGatewayADInfoResponse
+     */
     @Override
     public CompletableFuture<DescribeGatewayADInfoResponse> describeGatewayADInfo(DescribeGatewayADInfoRequest request) {
         try {
@@ -665,65 +596,12 @@ public final class DefaultAsyncClient implements AsyncClient {
         }
     }
 
-    @Override
-    public CompletableFuture<DescribeGatewayActionsResponse> describeGatewayActions(DescribeGatewayActionsRequest request) {
-        try {
-            this.handler.validateRequestModel(request);
-            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("DescribeGatewayActions").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
-            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(DescribeGatewayActionsResponse.create());
-            return this.handler.execute(params);
-        } catch (Exception e) {
-            CompletableFuture<DescribeGatewayActionsResponse> future = new CompletableFuture<>();
-            future.completeExceptionally(e);
-            return future;
-        }
-    }
-
-    @Override
-    public CompletableFuture<DescribeGatewayAuthInfoResponse> describeGatewayAuthInfo(DescribeGatewayAuthInfoRequest request) {
-        try {
-            this.handler.validateRequestModel(request);
-            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("DescribeGatewayAuthInfo").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
-            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(DescribeGatewayAuthInfoResponse.create());
-            return this.handler.execute(params);
-        } catch (Exception e) {
-            CompletableFuture<DescribeGatewayAuthInfoResponse> future = new CompletableFuture<>();
-            future.completeExceptionally(e);
-            return future;
-        }
-    }
-
-    @Override
-    public CompletableFuture<DescribeGatewayAutoPlansResponse> describeGatewayAutoPlans(DescribeGatewayAutoPlansRequest request) {
-        try {
-            this.handler.validateRequestModel(request);
-            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("DescribeGatewayAutoPlans").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
-            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(DescribeGatewayAutoPlansResponse.create());
-            return this.handler.execute(params);
-        } catch (Exception e) {
-            CompletableFuture<DescribeGatewayAutoPlansResponse> future = new CompletableFuture<>();
-            future.completeExceptionally(e);
-            return future;
-        }
-    }
-
-    @Override
-    public CompletableFuture<DescribeGatewayAutoUpgradeConfigurationResponse> describeGatewayAutoUpgradeConfiguration(DescribeGatewayAutoUpgradeConfigurationRequest request) {
-        try {
-            this.handler.validateRequestModel(request);
-            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("DescribeGatewayAutoUpgradeConfiguration").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
-            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(DescribeGatewayAutoUpgradeConfigurationResponse.create());
-            return this.handler.execute(params);
-        } catch (Exception e) {
-            CompletableFuture<DescribeGatewayAutoUpgradeConfigurationResponse> future = new CompletableFuture<>();
-            future.completeExceptionally(e);
-            return future;
-        }
-    }
-
     /**
-      * ****
-      *
+     * <b>description</b> :
+     * <p>**</p>
+     * 
+     * @param request the request parameters of DescribeGatewayBlockVolumes  DescribeGatewayBlockVolumesRequest
+     * @return DescribeGatewayBlockVolumesResponse
      */
     @Override
     public CompletableFuture<DescribeGatewayBlockVolumesResponse> describeGatewayBlockVolumes(DescribeGatewayBlockVolumesRequest request) {
@@ -739,20 +617,21 @@ public final class DefaultAsyncClient implements AsyncClient {
         }
     }
 
-    @Override
-    public CompletableFuture<DescribeGatewayBucketCachesResponse> describeGatewayBucketCaches(DescribeGatewayBucketCachesRequest request) {
-        try {
-            this.handler.validateRequestModel(request);
-            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("DescribeGatewayBucketCaches").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
-            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(DescribeGatewayBucketCachesResponse.create());
-            return this.handler.execute(params);
-        } catch (Exception e) {
-            CompletableFuture<DescribeGatewayBucketCachesResponse> future = new CompletableFuture<>();
-            future.completeExceptionally(e);
-            return future;
-        }
-    }
-
+    /**
+     * <b>description</b> :
+     * <h3>Description</h3>
+     * <p>Before you call this operation, note the following:
+     * &lt;props=&quot;china&quot;&gt;</p>
+     * <ul>
+     * <li>Make sure that you understand the billing methods and <a href="https://www.aliyun.com/price/product?spm=5176.144914.752642.btn2.1fea7d70I6QIr5%5C&aly_as=C81M1m5N#/hcs_sgw/detail">prices</a> of Cloud Storage Gateway.
+     * &lt;props=&quot;intl&quot;&gt;</li>
+     * <li>Make sure that you understand the billing methods and prices of Cloud Storage Gateway.</li>
+     * <li>You can use the renewal link that is returned by this operation to renew your gateway.</li>
+     * </ul>
+     * 
+     * @param request the request parameters of DescribeGatewayCaches  DescribeGatewayCachesRequest
+     * @return DescribeGatewayCachesResponse
+     */
     @Override
     public CompletableFuture<DescribeGatewayCachesResponse> describeGatewayCaches(DescribeGatewayCachesRequest request) {
         try {
@@ -767,20 +646,10 @@ public final class DefaultAsyncClient implements AsyncClient {
         }
     }
 
-    @Override
-    public CompletableFuture<DescribeGatewayCapacityLimitResponse> describeGatewayCapacityLimit(DescribeGatewayCapacityLimitRequest request) {
-        try {
-            this.handler.validateRequestModel(request);
-            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("DescribeGatewayCapacityLimit").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
-            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(DescribeGatewayCapacityLimitResponse.create());
-            return this.handler.execute(params);
-        } catch (Exception e) {
-            CompletableFuture<DescribeGatewayCapacityLimitResponse> future = new CompletableFuture<>();
-            future.completeExceptionally(e);
-            return future;
-        }
-    }
-
+    /**
+     * @param request the request parameters of DescribeGatewayCategories  DescribeGatewayCategoriesRequest
+     * @return DescribeGatewayCategoriesResponse
+     */
     @Override
     public CompletableFuture<DescribeGatewayCategoriesResponse> describeGatewayCategories(DescribeGatewayCategoriesRequest request) {
         try {
@@ -795,6 +664,10 @@ public final class DefaultAsyncClient implements AsyncClient {
         }
     }
 
+    /**
+     * @param request the request parameters of DescribeGatewayClasses  DescribeGatewayClassesRequest
+     * @return DescribeGatewayClassesResponse
+     */
     @Override
     public CompletableFuture<DescribeGatewayClassesResponse> describeGatewayClasses(DescribeGatewayClassesRequest request) {
         try {
@@ -809,20 +682,10 @@ public final class DefaultAsyncClient implements AsyncClient {
         }
     }
 
-    @Override
-    public CompletableFuture<DescribeGatewayCredentialResponse> describeGatewayCredential(DescribeGatewayCredentialRequest request) {
-        try {
-            this.handler.validateRequestModel(request);
-            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("DescribeGatewayCredential").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
-            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(DescribeGatewayCredentialResponse.create());
-            return this.handler.execute(params);
-        } catch (Exception e) {
-            CompletableFuture<DescribeGatewayCredentialResponse> future = new CompletableFuture<>();
-            future.completeExceptionally(e);
-            return future;
-        }
-    }
-
+    /**
+     * @param request the request parameters of DescribeGatewayDNS  DescribeGatewayDNSRequest
+     * @return DescribeGatewayDNSResponse
+     */
     @Override
     public CompletableFuture<DescribeGatewayDNSResponse> describeGatewayDNS(DescribeGatewayDNSRequest request) {
         try {
@@ -837,6 +700,10 @@ public final class DefaultAsyncClient implements AsyncClient {
         }
     }
 
+    /**
+     * @param request the request parameters of DescribeGatewayFileShares  DescribeGatewayFileSharesRequest
+     * @return DescribeGatewayFileSharesResponse
+     */
     @Override
     public CompletableFuture<DescribeGatewayFileSharesResponse> describeGatewayFileShares(DescribeGatewayFileSharesRequest request) {
         try {
@@ -851,6 +718,10 @@ public final class DefaultAsyncClient implements AsyncClient {
         }
     }
 
+    /**
+     * @param request the request parameters of DescribeGatewayFileStatus  DescribeGatewayFileStatusRequest
+     * @return DescribeGatewayFileStatusResponse
+     */
     @Override
     public CompletableFuture<DescribeGatewayFileStatusResponse> describeGatewayFileStatus(DescribeGatewayFileStatusRequest request) {
         try {
@@ -865,6 +736,10 @@ public final class DefaultAsyncClient implements AsyncClient {
         }
     }
 
+    /**
+     * @param request the request parameters of DescribeGatewayImages  DescribeGatewayImagesRequest
+     * @return DescribeGatewayImagesResponse
+     */
     @Override
     public CompletableFuture<DescribeGatewayImagesResponse> describeGatewayImages(DescribeGatewayImagesRequest request) {
         try {
@@ -879,34 +754,10 @@ public final class DefaultAsyncClient implements AsyncClient {
         }
     }
 
-    @Override
-    public CompletableFuture<DescribeGatewayInfoResponse> describeGatewayInfo(DescribeGatewayInfoRequest request) {
-        try {
-            this.handler.validateRequestModel(request);
-            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("DescribeGatewayInfo").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
-            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(DescribeGatewayInfoResponse.create());
-            return this.handler.execute(params);
-        } catch (Exception e) {
-            CompletableFuture<DescribeGatewayInfoResponse> future = new CompletableFuture<>();
-            future.completeExceptionally(e);
-            return future;
-        }
-    }
-
-    @Override
-    public CompletableFuture<DescribeGatewayLDAPInfoResponse> describeGatewayLDAPInfo(DescribeGatewayLDAPInfoRequest request) {
-        try {
-            this.handler.validateRequestModel(request);
-            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("DescribeGatewayLDAPInfo").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
-            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(DescribeGatewayLDAPInfoResponse.create());
-            return this.handler.execute(params);
-        } catch (Exception e) {
-            CompletableFuture<DescribeGatewayLDAPInfoResponse> future = new CompletableFuture<>();
-            future.completeExceptionally(e);
-            return future;
-        }
-    }
-
+    /**
+     * @param request the request parameters of DescribeGatewayLocations  DescribeGatewayLocationsRequest
+     * @return DescribeGatewayLocationsResponse
+     */
     @Override
     public CompletableFuture<DescribeGatewayLocationsResponse> describeGatewayLocations(DescribeGatewayLocationsRequest request) {
         try {
@@ -921,6 +772,10 @@ public final class DefaultAsyncClient implements AsyncClient {
         }
     }
 
+    /**
+     * @param request the request parameters of DescribeGatewayLogging  DescribeGatewayLoggingRequest
+     * @return DescribeGatewayLoggingResponse
+     */
     @Override
     public CompletableFuture<DescribeGatewayLoggingResponse> describeGatewayLogging(DescribeGatewayLoggingRequest request) {
         try {
@@ -935,20 +790,10 @@ public final class DefaultAsyncClient implements AsyncClient {
         }
     }
 
-    @Override
-    public CompletableFuture<DescribeGatewayLogsResponse> describeGatewayLogs(DescribeGatewayLogsRequest request) {
-        try {
-            this.handler.validateRequestModel(request);
-            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("DescribeGatewayLogs").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
-            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(DescribeGatewayLogsResponse.create());
-            return this.handler.execute(params);
-        } catch (Exception e) {
-            CompletableFuture<DescribeGatewayLogsResponse> future = new CompletableFuture<>();
-            future.completeExceptionally(e);
-            return future;
-        }
-    }
-
+    /**
+     * @param request the request parameters of DescribeGatewayModificationClasses  DescribeGatewayModificationClassesRequest
+     * @return DescribeGatewayModificationClassesResponse
+     */
     @Override
     public CompletableFuture<DescribeGatewayModificationClassesResponse> describeGatewayModificationClasses(DescribeGatewayModificationClassesRequest request) {
         try {
@@ -963,6 +808,10 @@ public final class DefaultAsyncClient implements AsyncClient {
         }
     }
 
+    /**
+     * @param request the request parameters of DescribeGatewayNFSClients  DescribeGatewayNFSClientsRequest
+     * @return DescribeGatewayNFSClientsResponse
+     */
     @Override
     public CompletableFuture<DescribeGatewayNFSClientsResponse> describeGatewayNFSClients(DescribeGatewayNFSClientsRequest request) {
         try {
@@ -977,6 +826,52 @@ public final class DefaultAsyncClient implements AsyncClient {
         }
     }
 
+    /**
+     * @param request the request parameters of DescribeGatewaySMBClients  DescribeGatewaySMBClientsRequest
+     * @return DescribeGatewaySMBClientsResponse
+     */
+    @Override
+    public CompletableFuture<DescribeGatewaySMBClientsResponse> describeGatewaySMBClients(DescribeGatewaySMBClientsRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("DescribeGatewaySMBClients").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(DescribeGatewaySMBClientsResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<DescribeGatewaySMBClientsResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of DescribeGatewaySMBSecurityStrategy  DescribeGatewaySMBSecurityStrategyRequest
+     * @return DescribeGatewaySMBSecurityStrategyResponse
+     */
+    @Override
+    public CompletableFuture<DescribeGatewaySMBSecurityStrategyResponse> describeGatewaySMBSecurityStrategy(DescribeGatewaySMBSecurityStrategyRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("DescribeGatewaySMBSecurityStrategy").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(DescribeGatewaySMBSecurityStrategyResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<DescribeGatewaySMBSecurityStrategyResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>When you call this operation, note the following:</p>
+     * <ul>
+     * <li>If you have added an Active Directory (AD) server to your Cloud Storage Gateway, this operation returns the list of SMB users on the server.</li>
+     * </ul>
+     * 
+     * @param request the request parameters of DescribeGatewaySMBUsers  DescribeGatewaySMBUsersRequest
+     * @return DescribeGatewaySMBUsersResponse
+     */
     @Override
     public CompletableFuture<DescribeGatewaySMBUsersResponse> describeGatewaySMBUsers(DescribeGatewaySMBUsersRequest request) {
         try {
@@ -991,34 +886,10 @@ public final class DefaultAsyncClient implements AsyncClient {
         }
     }
 
-    @Override
-    public CompletableFuture<DescribeGatewayStatisticsResponse> describeGatewayStatistics(DescribeGatewayStatisticsRequest request) {
-        try {
-            this.handler.validateRequestModel(request);
-            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("DescribeGatewayStatistics").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
-            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(DescribeGatewayStatisticsResponse.create());
-            return this.handler.execute(params);
-        } catch (Exception e) {
-            CompletableFuture<DescribeGatewayStatisticsResponse> future = new CompletableFuture<>();
-            future.completeExceptionally(e);
-            return future;
-        }
-    }
-
-    @Override
-    public CompletableFuture<DescribeGatewayStockResponse> describeGatewayStock(DescribeGatewayStockRequest request) {
-        try {
-            this.handler.validateRequestModel(request);
-            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("DescribeGatewayStock").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
-            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(DescribeGatewayStockResponse.create());
-            return this.handler.execute(params);
-        } catch (Exception e) {
-            CompletableFuture<DescribeGatewayStockResponse> future = new CompletableFuture<>();
-            future.completeExceptionally(e);
-            return future;
-        }
-    }
-
+    /**
+     * @param request the request parameters of DescribeGatewayTypes  DescribeGatewayTypesRequest
+     * @return DescribeGatewayTypesResponse
+     */
     @Override
     public CompletableFuture<DescribeGatewayTypesResponse> describeGatewayTypes(DescribeGatewayTypesRequest request) {
         try {
@@ -1033,6 +904,10 @@ public final class DefaultAsyncClient implements AsyncClient {
         }
     }
 
+    /**
+     * @param request the request parameters of DescribeGateways  DescribeGatewaysRequest
+     * @return DescribeGatewaysResponse
+     */
     @Override
     public CompletableFuture<DescribeGatewaysResponse> describeGateways(DescribeGatewaysRequest request) {
         try {
@@ -1047,104 +922,10 @@ public final class DefaultAsyncClient implements AsyncClient {
         }
     }
 
-    @Override
-    public CompletableFuture<DescribeGatewaysForCmsResponse> describeGatewaysForCms(DescribeGatewaysForCmsRequest request) {
-        try {
-            this.handler.validateRequestModel(request);
-            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("DescribeGatewaysForCms").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
-            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(DescribeGatewaysForCmsResponse.create());
-            return this.handler.execute(params);
-        } catch (Exception e) {
-            CompletableFuture<DescribeGatewaysForCmsResponse> future = new CompletableFuture<>();
-            future.completeExceptionally(e);
-            return future;
-        }
-    }
-
-    @Override
-    public CompletableFuture<DescribeGatewaysTagsResponse> describeGatewaysTags(DescribeGatewaysTagsRequest request) {
-        try {
-            this.handler.validateRequestModel(request);
-            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("DescribeGatewaysTags").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
-            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(DescribeGatewaysTagsResponse.create());
-            return this.handler.execute(params);
-        } catch (Exception e) {
-            CompletableFuture<DescribeGatewaysTagsResponse> future = new CompletableFuture<>();
-            future.completeExceptionally(e);
-            return future;
-        }
-    }
-
-    @Override
-    public CompletableFuture<DescribeKmsKeyResponse> describeKmsKey(DescribeKmsKeyRequest request) {
-        try {
-            this.handler.validateRequestModel(request);
-            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("DescribeKmsKey").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
-            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(DescribeKmsKeyResponse.create());
-            return this.handler.execute(params);
-        } catch (Exception e) {
-            CompletableFuture<DescribeKmsKeyResponse> future = new CompletableFuture<>();
-            future.completeExceptionally(e);
-            return future;
-        }
-    }
-
-    @Override
-    public CompletableFuture<DescribeMqttConfigResponse> describeMqttConfig(DescribeMqttConfigRequest request) {
-        try {
-            this.handler.validateRequestModel(request);
-            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("DescribeMqttConfig").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
-            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(DescribeMqttConfigResponse.create());
-            return this.handler.execute(params);
-        } catch (Exception e) {
-            CompletableFuture<DescribeMqttConfigResponse> future = new CompletableFuture<>();
-            future.completeExceptionally(e);
-            return future;
-        }
-    }
-
-    @Override
-    public CompletableFuture<DescribeOssBucketInfoResponse> describeOssBucketInfo(DescribeOssBucketInfoRequest request) {
-        try {
-            this.handler.validateRequestModel(request);
-            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("DescribeOssBucketInfo").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
-            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(DescribeOssBucketInfoResponse.create());
-            return this.handler.execute(params);
-        } catch (Exception e) {
-            CompletableFuture<DescribeOssBucketInfoResponse> future = new CompletableFuture<>();
-            future.completeExceptionally(e);
-            return future;
-        }
-    }
-
-    @Override
-    public CompletableFuture<DescribeOssBucketsResponse> describeOssBuckets(DescribeOssBucketsRequest request) {
-        try {
-            this.handler.validateRequestModel(request);
-            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("DescribeOssBuckets").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
-            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(DescribeOssBucketsResponse.create());
-            return this.handler.execute(params);
-        } catch (Exception e) {
-            CompletableFuture<DescribeOssBucketsResponse> future = new CompletableFuture<>();
-            future.completeExceptionally(e);
-            return future;
-        }
-    }
-
-    @Override
-    public CompletableFuture<DescribePayAsYouGoPriceResponse> describePayAsYouGoPrice(DescribePayAsYouGoPriceRequest request) {
-        try {
-            this.handler.validateRequestModel(request);
-            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("DescribePayAsYouGoPrice").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
-            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(DescribePayAsYouGoPriceResponse.create());
-            return this.handler.execute(params);
-        } catch (Exception e) {
-            CompletableFuture<DescribePayAsYouGoPriceResponse> future = new CompletableFuture<>();
-            future.completeExceptionally(e);
-            return future;
-        }
-    }
-
+    /**
+     * @param request the request parameters of DescribeRegions  DescribeRegionsRequest
+     * @return DescribeRegionsResponse
+     */
     @Override
     public CompletableFuture<DescribeRegionsResponse> describeRegions(DescribeRegionsRequest request) {
         try {
@@ -1159,20 +940,10 @@ public final class DefaultAsyncClient implements AsyncClient {
         }
     }
 
-    @Override
-    public CompletableFuture<DescribeSharesBucketInfoForExpressSyncResponse> describeSharesBucketInfoForExpressSync(DescribeSharesBucketInfoForExpressSyncRequest request) {
-        try {
-            this.handler.validateRequestModel(request);
-            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("DescribeSharesBucketInfoForExpressSync").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
-            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(DescribeSharesBucketInfoForExpressSyncResponse.create());
-            return this.handler.execute(params);
-        } catch (Exception e) {
-            CompletableFuture<DescribeSharesBucketInfoForExpressSyncResponse> future = new CompletableFuture<>();
-            future.completeExceptionally(e);
-            return future;
-        }
-    }
-
+    /**
+     * @param request the request parameters of DescribeStorageBundle  DescribeStorageBundleRequest
+     * @return DescribeStorageBundleResponse
+     */
     @Override
     public CompletableFuture<DescribeStorageBundleResponse> describeStorageBundle(DescribeStorageBundleRequest request) {
         try {
@@ -1187,6 +958,10 @@ public final class DefaultAsyncClient implements AsyncClient {
         }
     }
 
+    /**
+     * @param request the request parameters of DescribeStorageBundles  DescribeStorageBundlesRequest
+     * @return DescribeStorageBundlesResponse
+     */
     @Override
     public CompletableFuture<DescribeStorageBundlesResponse> describeStorageBundles(DescribeStorageBundlesRequest request) {
         try {
@@ -1201,20 +976,10 @@ public final class DefaultAsyncClient implements AsyncClient {
         }
     }
 
-    @Override
-    public CompletableFuture<DescribeSubscriptionPriceResponse> describeSubscriptionPrice(DescribeSubscriptionPriceRequest request) {
-        try {
-            this.handler.validateRequestModel(request);
-            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("DescribeSubscriptionPrice").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
-            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(DescribeSubscriptionPriceResponse.create());
-            return this.handler.execute(params);
-        } catch (Exception e) {
-            CompletableFuture<DescribeSubscriptionPriceResponse> future = new CompletableFuture<>();
-            future.completeExceptionally(e);
-            return future;
-        }
-    }
-
+    /**
+     * @param request the request parameters of DescribeTasks  DescribeTasksRequest
+     * @return DescribeTasksResponse
+     */
     @Override
     public CompletableFuture<DescribeTasksResponse> describeTasks(DescribeTasksRequest request) {
         try {
@@ -1229,62 +994,19 @@ public final class DefaultAsyncClient implements AsyncClient {
         }
     }
 
-    @Override
-    public CompletableFuture<DescribeUserBusinessStatusResponse> describeUserBusinessStatus(DescribeUserBusinessStatusRequest request) {
-        try {
-            this.handler.validateRequestModel(request);
-            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("DescribeUserBusinessStatus").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
-            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(DescribeUserBusinessStatusResponse.create());
-            return this.handler.execute(params);
-        } catch (Exception e) {
-            CompletableFuture<DescribeUserBusinessStatusResponse> future = new CompletableFuture<>();
-            future.completeExceptionally(e);
-            return future;
-        }
-    }
-
-    @Override
-    public CompletableFuture<DescribeVSwitchesResponse> describeVSwitches(DescribeVSwitchesRequest request) {
-        try {
-            this.handler.validateRequestModel(request);
-            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("DescribeVSwitches").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
-            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(DescribeVSwitchesResponse.create());
-            return this.handler.execute(params);
-        } catch (Exception e) {
-            CompletableFuture<DescribeVSwitchesResponse> future = new CompletableFuture<>();
-            future.completeExceptionally(e);
-            return future;
-        }
-    }
-
-    @Override
-    public CompletableFuture<DescribeVpcsResponse> describeVpcs(DescribeVpcsRequest request) {
-        try {
-            this.handler.validateRequestModel(request);
-            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("DescribeVpcs").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
-            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(DescribeVpcsResponse.create());
-            return this.handler.execute(params);
-        } catch (Exception e) {
-            CompletableFuture<DescribeVpcsResponse> future = new CompletableFuture<>();
-            future.completeExceptionally(e);
-            return future;
-        }
-    }
-
-    @Override
-    public CompletableFuture<DescribeZonesResponse> describeZones(DescribeZonesRequest request) {
-        try {
-            this.handler.validateRequestModel(request);
-            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("DescribeZones").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
-            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(DescribeZonesResponse.create());
-            return this.handler.execute(params);
-        } catch (Exception e) {
-            CompletableFuture<DescribeZonesResponse> future = new CompletableFuture<>();
-            future.completeExceptionally(e);
-            return future;
-        }
-    }
-
+    /**
+     * <b>description</b> :
+     * <h3>Description</h3>
+     * <p>Before you call this operation, note the following:</p>
+     * <ul>
+     * <li>You can call this operation to temporarily disable the log monitoring feature for a gateway.</li>
+     * <li>Make sure that you have created a Cloud Storage Gateway and enabled the log monitoring feature for it. The status of the log monitoring feature must be Enabled.</li>
+     * <li>You can call the DescribeGatewayLogging operation to query the status of the log monitoring feature for a gateway.</li>
+     * </ul>
+     * 
+     * @param request the request parameters of DisableGatewayLogging  DisableGatewayLoggingRequest
+     * @return DisableGatewayLoggingResponse
+     */
     @Override
     public CompletableFuture<DisableGatewayLoggingResponse> disableGatewayLogging(DisableGatewayLoggingRequest request) {
         try {
@@ -1299,34 +1021,19 @@ public final class DefaultAsyncClient implements AsyncClient {
         }
     }
 
-    @Override
-    public CompletableFuture<DisableGatewayNFSVersionResponse> disableGatewayNFSVersion(DisableGatewayNFSVersionRequest request) {
-        try {
-            this.handler.validateRequestModel(request);
-            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("DisableGatewayNFSVersion").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
-            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(DisableGatewayNFSVersionResponse.create());
-            return this.handler.execute(params);
-        } catch (Exception e) {
-            CompletableFuture<DisableGatewayNFSVersionResponse> future = new CompletableFuture<>();
-            future.completeExceptionally(e);
-            return future;
-        }
-    }
-
-    @Override
-    public CompletableFuture<EnableGatewayIpv6Response> enableGatewayIpv6(EnableGatewayIpv6Request request) {
-        try {
-            this.handler.validateRequestModel(request);
-            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("EnableGatewayIpv6").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
-            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(EnableGatewayIpv6Response.create());
-            return this.handler.execute(params);
-        } catch (Exception e) {
-            CompletableFuture<EnableGatewayIpv6Response> future = new CompletableFuture<>();
-            future.completeExceptionally(e);
-            return future;
-        }
-    }
-
+    /**
+     * <b>description</b> :
+     * <h3>Description</h3>
+     * <p>Before you call this operation, note the following:</p>
+     * <ul>
+     * <li>You can call this operation to enable the log monitoring feature for a specified gateway.</li>
+     * <li>Make sure that a Cloud Storage Gateway is created and that the log monitoring feature for the gateway is in the Disabled state.</li>
+     * <li>You can call the DescribeGatewayLogging operation to query the status of gateway log monitoring.</li>
+     * </ul>
+     * 
+     * @param request the request parameters of EnableGatewayLogging  EnableGatewayLoggingRequest
+     * @return EnableGatewayLoggingResponse
+     */
     @Override
     public CompletableFuture<EnableGatewayLoggingResponse> enableGatewayLogging(EnableGatewayLoggingRequest request) {
         try {
@@ -1341,6 +1048,19 @@ public final class DefaultAsyncClient implements AsyncClient {
         }
     }
 
+    /**
+     * <b>description</b> :
+     * <p>Before you call this operation, note the following:
+     * &lt;props=&quot;china&quot;&gt;Before you call this operation, make sure that you are familiar with the billing and <a href="https://www.aliyun.com/price/product?spm=5176.144914.752642.btn2.1fea7d70I6QIr5%5C&aly_as=C81M1m5N#/hcs_sgw/detail">pricing</a> of Cloud Storage Gateway. &lt;props=&quot;intl&quot;&gt;Before you call this operation, make sure that you are familiar with the billing and pricing of Cloud Storage Gateway.</p>
+     * <ul>
+     * <li>Make sure that a cache disk is created. You can use the purchase URL returned by this operation to complete the payment and expand the cache disk.</li>
+     * <li>The maximum cache disk capacity is 4 TB for a Basic gateway, 8 TB for a Medium gateway, and 32 TB for an Enhanced or Performance gateway.</li>
+     * <li>Cloud Storage Gateway lets you scale out cache disks, but you cannot scale them in.</li>
+     * </ul>
+     * 
+     * @param request the request parameters of ExpandCacheDisk  ExpandCacheDiskRequest
+     * @return ExpandCacheDiskResponse
+     */
     @Override
     public CompletableFuture<ExpandCacheDiskResponse> expandCacheDisk(ExpandCacheDiskRequest request) {
         try {
@@ -1355,6 +1075,14 @@ public final class DefaultAsyncClient implements AsyncClient {
         }
     }
 
+    /**
+     * <b>description</b> :
+     * <p>Before you call this operation, take note of the following information:
+     * In the virtual environment where the on-premises gateway is installed, you must first increase the capacity of the cache disk that corresponds to the share.</p>
+     * 
+     * @param request the request parameters of ExpandGatewayFileShare  ExpandGatewayFileShareRequest
+     * @return ExpandGatewayFileShareResponse
+     */
     @Override
     public CompletableFuture<ExpandGatewayFileShareResponse> expandGatewayFileShare(ExpandGatewayFileShareRequest request) {
         try {
@@ -1369,6 +1097,14 @@ public final class DefaultAsyncClient implements AsyncClient {
         }
     }
 
+    /**
+     * <b>description</b> :
+     * <p>When you call this operation, note the following:
+     * If the gateway and the target OSS bucket are in different regions, you must call this operation to expand the public bandwidth for cross-region mounting.</p>
+     * 
+     * @param request the request parameters of ExpandGatewayNetworkBandwidth  ExpandGatewayNetworkBandwidthRequest
+     * @return ExpandGatewayNetworkBandwidthResponse
+     */
     @Override
     public CompletableFuture<ExpandGatewayNetworkBandwidthResponse> expandGatewayNetworkBandwidth(ExpandGatewayNetworkBandwidthRequest request) {
         try {
@@ -1383,62 +1119,28 @@ public final class DefaultAsyncClient implements AsyncClient {
         }
     }
 
+    /**
+     * @param request the request parameters of ListAlertEvents  ListAlertEventsRequest
+     * @return ListAlertEventsResponse
+     */
     @Override
-    public CompletableFuture<GenerateGatewayTokenResponse> generateGatewayToken(GenerateGatewayTokenRequest request) {
+    public CompletableFuture<ListAlertEventsResponse> listAlertEvents(ListAlertEventsRequest request) {
         try {
             this.handler.validateRequestModel(request);
-            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("GenerateGatewayToken").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
-            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(GenerateGatewayTokenResponse.create());
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("ListAlertEvents").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(ListAlertEventsResponse.create());
             return this.handler.execute(params);
         } catch (Exception e) {
-            CompletableFuture<GenerateGatewayTokenResponse> future = new CompletableFuture<>();
+            CompletableFuture<ListAlertEventsResponse> future = new CompletableFuture<>();
             future.completeExceptionally(e);
             return future;
         }
     }
 
-    @Override
-    public CompletableFuture<GenerateMqttTokenResponse> generateMqttToken(GenerateMqttTokenRequest request) {
-        try {
-            this.handler.validateRequestModel(request);
-            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("GenerateMqttToken").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
-            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(GenerateMqttTokenResponse.create());
-            return this.handler.execute(params);
-        } catch (Exception e) {
-            CompletableFuture<GenerateMqttTokenResponse> future = new CompletableFuture<>();
-            future.completeExceptionally(e);
-            return future;
-        }
-    }
-
-    @Override
-    public CompletableFuture<GenerateStsTokenResponse> generateStsToken(GenerateStsTokenRequest request) {
-        try {
-            this.handler.validateRequestModel(request);
-            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("GenerateStsToken").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
-            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(GenerateStsTokenResponse.create());
-            return this.handler.execute(params);
-        } catch (Exception e) {
-            CompletableFuture<GenerateStsTokenResponse> future = new CompletableFuture<>();
-            future.completeExceptionally(e);
-            return future;
-        }
-    }
-
-    @Override
-    public CompletableFuture<HandleGatewayAutoPlanResponse> handleGatewayAutoPlan(HandleGatewayAutoPlanRequest request) {
-        try {
-            this.handler.validateRequestModel(request);
-            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("HandleGatewayAutoPlan").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
-            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(HandleGatewayAutoPlanResponse.create());
-            return this.handler.execute(params);
-        } catch (Exception e) {
-            CompletableFuture<HandleGatewayAutoPlanResponse> future = new CompletableFuture<>();
-            future.completeExceptionally(e);
-            return future;
-        }
-    }
-
+    /**
+     * @param request the request parameters of ListTagResources  ListTagResourcesRequest
+     * @return ListTagResourcesResponse
+     */
     @Override
     public CompletableFuture<ListTagResourcesResponse> listTagResources(ListTagResourcesRequest request) {
         try {
@@ -1453,6 +1155,10 @@ public final class DefaultAsyncClient implements AsyncClient {
         }
     }
 
+    /**
+     * @param request the request parameters of ModifyGateway  ModifyGatewayRequest
+     * @return ModifyGatewayResponse
+     */
     @Override
     public CompletableFuture<ModifyGatewayResponse> modifyGateway(ModifyGatewayRequest request) {
         try {
@@ -1467,20 +1173,21 @@ public final class DefaultAsyncClient implements AsyncClient {
         }
     }
 
-    @Override
-    public CompletableFuture<ModifyGatewayBlockVolumeResponse> modifyGatewayBlockVolume(ModifyGatewayBlockVolumeRequest request) {
-        try {
-            this.handler.validateRequestModel(request);
-            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("ModifyGatewayBlockVolume").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
-            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(ModifyGatewayBlockVolumeResponse.create());
-            return this.handler.execute(params);
-        } catch (Exception e) {
-            CompletableFuture<ModifyGatewayBlockVolumeResponse> future = new CompletableFuture<>();
-            future.completeExceptionally(e);
-            return future;
-        }
-    }
-
+    /**
+     * <b>description</b> :
+     * <h3>Operation description</h3>
+     * <p>When you call this operation, note the following:
+     * &lt;props=&quot;china&quot;&gt;- Make sure that you fully understand the billing methods and <a href="https://www.aliyun.com/price/product?spm=5176.144914.752642.btn2.1fea7d70I6QIr5&aly_as=C81M1m5N#/hcs_sgw/detail">pricing</a> of Cloud Storage Gateway before you call this operation.
+     * &lt;props=&quot;intl&quot;&gt;- Make sure that you fully understand the billing methods of Cloud Storage Gateway before you call this operation.</p>
+     * <ul>
+     * <li>If your gateway uses the subscription billing method, you must use the purchase link returned in the response to complete the purchase and upgrade the gateway specifications.</li>
+     * <li>You can call the DescribeGatewayModificationClasses operation to query the specifications to which a specified online gateway can be upgraded.</li>
+     * <li>You can only upgrade an online gateway to a supported higher specification. You cannot downgrade an online gateway.</li>
+     * </ul>
+     * 
+     * @param request the request parameters of ModifyGatewayClass  ModifyGatewayClassRequest
+     * @return ModifyGatewayClassResponse
+     */
     @Override
     public CompletableFuture<ModifyGatewayClassResponse> modifyGatewayClass(ModifyGatewayClassRequest request) {
         try {
@@ -1495,20 +1202,10 @@ public final class DefaultAsyncClient implements AsyncClient {
         }
     }
 
-    @Override
-    public CompletableFuture<ModifyGatewayFileShareResponse> modifyGatewayFileShare(ModifyGatewayFileShareRequest request) {
-        try {
-            this.handler.validateRequestModel(request);
-            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("ModifyGatewayFileShare").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
-            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(ModifyGatewayFileShareResponse.create());
-            return this.handler.execute(params);
-        } catch (Exception e) {
-            CompletableFuture<ModifyGatewayFileShareResponse> future = new CompletableFuture<>();
-            future.completeExceptionally(e);
-            return future;
-        }
-    }
-
+    /**
+     * @param request the request parameters of ModifyGatewayFileShareWatermark  ModifyGatewayFileShareWatermarkRequest
+     * @return ModifyGatewayFileShareWatermarkResponse
+     */
     @Override
     public CompletableFuture<ModifyGatewayFileShareWatermarkResponse> modifyGatewayFileShareWatermark(ModifyGatewayFileShareWatermarkRequest request) {
         try {
@@ -1523,6 +1220,10 @@ public final class DefaultAsyncClient implements AsyncClient {
         }
     }
 
+    /**
+     * @param request the request parameters of ModifyStorageBundle  ModifyStorageBundleRequest
+     * @return ModifyStorageBundleResponse
+     */
     @Override
     public CompletableFuture<ModifyStorageBundleResponse> modifyStorageBundle(ModifyStorageBundleRequest request) {
         try {
@@ -1537,6 +1238,10 @@ public final class DefaultAsyncClient implements AsyncClient {
         }
     }
 
+    /**
+     * @param request the request parameters of OpenSgwService  OpenSgwServiceRequest
+     * @return OpenSgwServiceResponse
+     */
     @Override
     public CompletableFuture<OpenSgwServiceResponse> openSgwService(OpenSgwServiceRequest request) {
         try {
@@ -1551,34 +1256,10 @@ public final class DefaultAsyncClient implements AsyncClient {
         }
     }
 
-    @Override
-    public CompletableFuture<OperateGatewayResponse> operateGateway(OperateGatewayRequest request) {
-        try {
-            this.handler.validateRequestModel(request);
-            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("OperateGateway").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
-            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(OperateGatewayResponse.create());
-            return this.handler.execute(params);
-        } catch (Exception e) {
-            CompletableFuture<OperateGatewayResponse> future = new CompletableFuture<>();
-            future.completeExceptionally(e);
-            return future;
-        }
-    }
-
-    @Override
-    public CompletableFuture<ReleaseServiceResponse> releaseService(ReleaseServiceRequest request) {
-        try {
-            this.handler.validateRequestModel(request);
-            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("ReleaseService").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
-            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(ReleaseServiceResponse.create());
-            return this.handler.execute(params);
-        } catch (Exception e) {
-            CompletableFuture<ReleaseServiceResponse> future = new CompletableFuture<>();
-            future.completeExceptionally(e);
-            return future;
-        }
-    }
-
+    /**
+     * @param request the request parameters of RemoveSharesFromExpressSync  RemoveSharesFromExpressSyncRequest
+     * @return RemoveSharesFromExpressSyncResponse
+     */
     @Override
     public CompletableFuture<RemoveSharesFromExpressSyncResponse> removeSharesFromExpressSync(RemoveSharesFromExpressSyncRequest request) {
         try {
@@ -1593,90 +1274,16 @@ public final class DefaultAsyncClient implements AsyncClient {
         }
     }
 
-    @Override
-    public CompletableFuture<RemoveTagsFromGatewayResponse> removeTagsFromGateway(RemoveTagsFromGatewayRequest request) {
-        try {
-            this.handler.validateRequestModel(request);
-            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("RemoveTagsFromGateway").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
-            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(RemoveTagsFromGatewayResponse.create());
-            return this.handler.execute(params);
-        } catch (Exception e) {
-            CompletableFuture<RemoveTagsFromGatewayResponse> future = new CompletableFuture<>();
-            future.completeExceptionally(e);
-            return future;
-        }
-    }
-
-    @Override
-    public CompletableFuture<ReportBlockVolumesResponse> reportBlockVolumes(ReportBlockVolumesRequest request) {
-        try {
-            this.handler.validateRequestModel(request);
-            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("ReportBlockVolumes").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
-            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(ReportBlockVolumesResponse.create());
-            return this.handler.execute(params);
-        } catch (Exception e) {
-            CompletableFuture<ReportBlockVolumesResponse> future = new CompletableFuture<>();
-            future.completeExceptionally(e);
-            return future;
-        }
-    }
-
-    @Override
-    public CompletableFuture<ReportFileSharesResponse> reportFileShares(ReportFileSharesRequest request) {
-        try {
-            this.handler.validateRequestModel(request);
-            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("ReportFileShares").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
-            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(ReportFileSharesResponse.create());
-            return this.handler.execute(params);
-        } catch (Exception e) {
-            CompletableFuture<ReportFileSharesResponse> future = new CompletableFuture<>();
-            future.completeExceptionally(e);
-            return future;
-        }
-    }
-
-    @Override
-    public CompletableFuture<ReportGatewayInfoResponse> reportGatewayInfo(ReportGatewayInfoRequest request) {
-        try {
-            this.handler.validateRequestModel(request);
-            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("ReportGatewayInfo").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
-            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(ReportGatewayInfoResponse.create());
-            return this.handler.execute(params);
-        } catch (Exception e) {
-            CompletableFuture<ReportGatewayInfoResponse> future = new CompletableFuture<>();
-            future.completeExceptionally(e);
-            return future;
-        }
-    }
-
-    @Override
-    public CompletableFuture<ReportGatewayUsageResponse> reportGatewayUsage(ReportGatewayUsageRequest request) {
-        try {
-            this.handler.validateRequestModel(request);
-            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("ReportGatewayUsage").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
-            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(ReportGatewayUsageResponse.create());
-            return this.handler.execute(params);
-        } catch (Exception e) {
-            CompletableFuture<ReportGatewayUsageResponse> future = new CompletableFuture<>();
-            future.completeExceptionally(e);
-            return future;
-        }
-    }
-
-    @Override
-    public CompletableFuture<ResetGatewayPasswordResponse> resetGatewayPassword(ResetGatewayPasswordRequest request) {
-        try {
-            this.handler.validateRequestModel(request);
-            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("ResetGatewayPassword").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
-            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(ResetGatewayPasswordResponse.create());
-            return this.handler.execute(params);
-        } catch (Exception e) {
-            CompletableFuture<ResetGatewayPasswordResponse> future = new CompletableFuture<>();
-            future.completeExceptionally(e);
-            return future;
-        }
-    }
-
+    /**
+     * <b>description</b> :
+     * <h3>Operation description</h3>
+     * <blockquote>
+     * <p>Warning: Restarting a file share causes temporary service interruptions. Proceed with caution.</p>
+     * </blockquote>
+     * 
+     * @param request the request parameters of RestartFileShares  RestartFileSharesRequest
+     * @return RestartFileSharesResponse
+     */
     @Override
     public CompletableFuture<RestartFileSharesResponse> restartFileShares(RestartFileSharesRequest request) {
         try {
@@ -1691,6 +1298,18 @@ public final class DefaultAsyncClient implements AsyncClient {
         }
     }
 
+    /**
+     * <b>description</b> :
+     * <p>When you call this operation, note the following:</p>
+     * <ul>
+     * <li>If you want to add an AD server, ensure that the AD server information is valid and the gateway can access the AD server using its DNS. You can call the SetGatewayDNS operation to set the DNS for the Cloud Storage Gateway.</li>
+     * <li>If you add AD server information and information for another AD server already exists, the new information overwrites the existing information.</li>
+     * <li>To purge the AD server information, set the IsEnabled parameter to false.</li>
+     * </ul>
+     * 
+     * @param request the request parameters of SetGatewayADInfo  SetGatewayADInfoRequest
+     * @return SetGatewayADInfoResponse
+     */
     @Override
     public CompletableFuture<SetGatewayADInfoResponse> setGatewayADInfo(SetGatewayADInfoRequest request) {
         try {
@@ -1705,20 +1324,17 @@ public final class DefaultAsyncClient implements AsyncClient {
         }
     }
 
-    @Override
-    public CompletableFuture<SetGatewayAutoUpgradeConfigurationResponse> setGatewayAutoUpgradeConfiguration(SetGatewayAutoUpgradeConfigurationRequest request) {
-        try {
-            this.handler.validateRequestModel(request);
-            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("SetGatewayAutoUpgradeConfiguration").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
-            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(SetGatewayAutoUpgradeConfigurationResponse.create());
-            return this.handler.execute(params);
-        } catch (Exception e) {
-            CompletableFuture<SetGatewayAutoUpgradeConfigurationResponse> future = new CompletableFuture<>();
-            future.completeExceptionally(e);
-            return future;
-        }
-    }
-
+    /**
+     * <b>description</b> :
+     * <p>Before you call this operation, note the following:</p>
+     * <ul>
+     * <li>If the Cloud Storage Gateway has existing DNS server information, it is overwritten by the information that you specify.</li>
+     * <li>Ensure that the DNS server information that you specify is valid.</li>
+     * </ul>
+     * 
+     * @param request the request parameters of SetGatewayDNS  SetGatewayDNSRequest
+     * @return SetGatewayDNSResponse
+     */
     @Override
     public CompletableFuture<SetGatewayDNSResponse> setGatewayDNS(SetGatewayDNSRequest request) {
         try {
@@ -1733,62 +1349,38 @@ public final class DefaultAsyncClient implements AsyncClient {
         }
     }
 
+    /**
+     * @param request the request parameters of SetGatewaySMBSecurityStrategy  SetGatewaySMBSecurityStrategyRequest
+     * @return SetGatewaySMBSecurityStrategyResponse
+     */
     @Override
-    public CompletableFuture<SetGatewayLDAPInfoResponse> setGatewayLDAPInfo(SetGatewayLDAPInfoRequest request) {
+    public CompletableFuture<SetGatewaySMBSecurityStrategyResponse> setGatewaySMBSecurityStrategy(SetGatewaySMBSecurityStrategyRequest request) {
         try {
             this.handler.validateRequestModel(request);
-            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("SetGatewayLDAPInfo").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
-            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(SetGatewayLDAPInfoResponse.create());
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("SetGatewaySMBSecurityStrategy").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(SetGatewaySMBSecurityStrategyResponse.create());
             return this.handler.execute(params);
         } catch (Exception e) {
-            CompletableFuture<SetGatewayLDAPInfoResponse> future = new CompletableFuture<>();
+            CompletableFuture<SetGatewaySMBSecurityStrategyResponse> future = new CompletableFuture<>();
             future.completeExceptionally(e);
             return future;
         }
     }
 
-    @Override
-    public CompletableFuture<SwitchCSGClientsReverseSyncConfigurationResponse> switchCSGClientsReverseSyncConfiguration(SwitchCSGClientsReverseSyncConfigurationRequest request) {
-        try {
-            this.handler.validateRequestModel(request);
-            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("SwitchCSGClientsReverseSyncConfiguration").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
-            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(SwitchCSGClientsReverseSyncConfigurationResponse.create());
-            return this.handler.execute(params);
-        } catch (Exception e) {
-            CompletableFuture<SwitchCSGClientsReverseSyncConfigurationResponse> future = new CompletableFuture<>();
-            future.completeExceptionally(e);
-            return future;
-        }
-    }
-
-    @Override
-    public CompletableFuture<SwitchGatewayExpirationPolicyResponse> switchGatewayExpirationPolicy(SwitchGatewayExpirationPolicyRequest request) {
-        try {
-            this.handler.validateRequestModel(request);
-            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("SwitchGatewayExpirationPolicy").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
-            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(SwitchGatewayExpirationPolicyResponse.create());
-            return this.handler.execute(params);
-        } catch (Exception e) {
-            CompletableFuture<SwitchGatewayExpirationPolicyResponse> future = new CompletableFuture<>();
-            future.completeExceptionally(e);
-            return future;
-        }
-    }
-
-    @Override
-    public CompletableFuture<SwitchToSubscriptionResponse> switchToSubscription(SwitchToSubscriptionRequest request) {
-        try {
-            this.handler.validateRequestModel(request);
-            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("SwitchToSubscription").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
-            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(SwitchToSubscriptionResponse.create());
-            return this.handler.execute(params);
-        } catch (Exception e) {
-            CompletableFuture<SwitchToSubscriptionResponse> future = new CompletableFuture<>();
-            future.completeExceptionally(e);
-            return future;
-        }
-    }
-
+    /**
+     * <b>description</b> :
+     * <p>If you have a large number of instances, you can create multiple tags and add these tags to the instances. Then, you can query instances by tag.</p>
+     * <ul>
+     * <li>A tag consists of a key and a value. Each key must be unique in a region within an Alibaba Cloud account. Different keys can be mapped to the same value.</li>
+     * <li>If you specify a tag that does not exist, the tag is automatically created and added to the specified gateway.</li>
+     * <li>If the key of the tag that you want to add to a gateway is the same as the key of an existing tag that is added to the gateway, the tag that you want to add overwrites the existing tag.</li>
+     * <li>You can attach up to 20 tags to each gateway.</li>
+     * <li>You can attach tags to up to 50 gateways in an API request.</li>
+     * </ul>
+     * 
+     * @param request the request parameters of TagResources  TagResourcesRequest
+     * @return TagResourcesResponse
+     */
     @Override
     public CompletableFuture<TagResourcesResponse> tagResources(TagResourcesRequest request) {
         try {
@@ -1803,6 +1395,10 @@ public final class DefaultAsyncClient implements AsyncClient {
         }
     }
 
+    /**
+     * @param request the request parameters of TriggerGatewayRemoteSync  TriggerGatewayRemoteSyncRequest
+     * @return TriggerGatewayRemoteSyncResponse
+     */
     @Override
     public CompletableFuture<TriggerGatewayRemoteSyncResponse> triggerGatewayRemoteSync(TriggerGatewayRemoteSyncRequest request) {
         try {
@@ -1817,6 +1413,17 @@ public final class DefaultAsyncClient implements AsyncClient {
         }
     }
 
+    /**
+     * <b>description</b> :
+     * <p>When you call this operation, note the following:</p>
+     * <ul>
+     * <li>You can detach a maximum of 20 tags at a time.</li>
+     * <li>After a tag is detached from an instance, the tag is automatically deleted if it is not attached to any other instances.</li>
+     * </ul>
+     * 
+     * @param request the request parameters of UntagResources  UntagResourcesRequest
+     * @return UntagResourcesResponse
+     */
     @Override
     public CompletableFuture<UntagResourcesResponse> untagResources(UntagResourcesRequest request) {
         try {
@@ -1831,6 +1438,17 @@ public final class DefaultAsyncClient implements AsyncClient {
         }
     }
 
+    /**
+     * <b>description</b> :
+     * <p>Before you call this operation, note the following:</p>
+     * <ul>
+     * <li>You have created and deployed an iSCSI gateway and configured a block volume.</li>
+     * <li>This operation updates all exposed parameters of the block volume. If you do not want to update a specific parameter, you must specify its initial value in the request. Otherwise, the parameter is reset to its default value.</li>
+     * </ul>
+     * 
+     * @param request the request parameters of UpdateGatewayBlockVolume  UpdateGatewayBlockVolumeRequest
+     * @return UpdateGatewayBlockVolumeResponse
+     */
     @Override
     public CompletableFuture<UpdateGatewayBlockVolumeResponse> updateGatewayBlockVolume(UpdateGatewayBlockVolumeRequest request) {
         try {
@@ -1845,6 +1463,17 @@ public final class DefaultAsyncClient implements AsyncClient {
         }
     }
 
+    /**
+     * <b>description</b> :
+     * <p>Before you call this operation, note the following:</p>
+     * <ul>
+     * <li>You have created and deployed a file gateway, and configured a file share.</li>
+     * <li>This operation updates all exposed parameters of the specified file share. If you do not want to change the value of a specific parameter, set it to its current value. Otherwise, it is reset to its default value.</li>
+     * </ul>
+     * 
+     * @param request the request parameters of UpdateGatewayFileShare  UpdateGatewayFileShareRequest
+     * @return UpdateGatewayFileShareResponse
+     */
     @Override
     public CompletableFuture<UpdateGatewayFileShareResponse> updateGatewayFileShare(UpdateGatewayFileShareRequest request) {
         try {
@@ -1859,6 +1488,20 @@ public final class DefaultAsyncClient implements AsyncClient {
         }
     }
 
+    /**
+     * <b>description</b> :
+     * <h3><a href="#"></a>Usage notes</h3>
+     * <p>When you call this operation, take note of the following items:</p>
+     * <ul>
+     * <li>You can update a gateway that is only in the Running or Activated state.</li>
+     * <li>During the update process, the gateway cannot respond to other requests.
+     * **
+     * <strong>Warning</strong> Updating gateways will cause temporary business interruptions. Exercise caution when performing this operation.</li>
+     * </ul>
+     * 
+     * @param request the request parameters of UpgradeGateway  UpgradeGatewayRequest
+     * @return UpgradeGatewayResponse
+     */
     @Override
     public CompletableFuture<UpgradeGatewayResponse> upgradeGateway(UpgradeGatewayRequest request) {
         try {
@@ -1873,20 +1516,16 @@ public final class DefaultAsyncClient implements AsyncClient {
         }
     }
 
-    @Override
-    public CompletableFuture<UploadCSGClientLogResponse> uploadCSGClientLog(UploadCSGClientLogRequest request) {
-        try {
-            this.handler.validateRequestModel(request);
-            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("UploadCSGClientLog").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
-            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(UploadCSGClientLogResponse.create());
-            return this.handler.execute(params);
-        } catch (Exception e) {
-            CompletableFuture<UploadCSGClientLogResponse> future = new CompletableFuture<>();
-            future.completeExceptionally(e);
-            return future;
-        }
-    }
-
+    /**
+     * <b>description</b> :
+     * <p>When you call this operation, note the following items:</p>
+     * <ul>
+     * <li>You can call this operation only when the gateway is in the Running or Activated state.</li>
+     * </ul>
+     * 
+     * @param request the request parameters of UploadGatewayLog  UploadGatewayLogRequest
+     * @return UploadGatewayLogResponse
+     */
     @Override
     public CompletableFuture<UploadGatewayLogResponse> uploadGatewayLog(UploadGatewayLogRequest request) {
         try {
@@ -1896,34 +1535,6 @@ public final class DefaultAsyncClient implements AsyncClient {
             return this.handler.execute(params);
         } catch (Exception e) {
             CompletableFuture<UploadGatewayLogResponse> future = new CompletableFuture<>();
-            future.completeExceptionally(e);
-            return future;
-        }
-    }
-
-    @Override
-    public CompletableFuture<ValidateExpressSyncConfigResponse> validateExpressSyncConfig(ValidateExpressSyncConfigRequest request) {
-        try {
-            this.handler.validateRequestModel(request);
-            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("ValidateExpressSyncConfig").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
-            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(ValidateExpressSyncConfigResponse.create());
-            return this.handler.execute(params);
-        } catch (Exception e) {
-            CompletableFuture<ValidateExpressSyncConfigResponse> future = new CompletableFuture<>();
-            future.completeExceptionally(e);
-            return future;
-        }
-    }
-
-    @Override
-    public CompletableFuture<ValidateGatewayNameResponse> validateGatewayName(ValidateGatewayNameRequest request) {
-        try {
-            this.handler.validateRequestModel(request);
-            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("ValidateGatewayName").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
-            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(ValidateGatewayNameResponse.create());
-            return this.handler.execute(params);
-        } catch (Exception e) {
-            CompletableFuture<ValidateGatewayNameResponse> future = new CompletableFuture<>();
             future.completeExceptionally(e);
             return future;
         }

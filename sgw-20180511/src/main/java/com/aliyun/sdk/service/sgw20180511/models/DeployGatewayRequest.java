@@ -1,28 +1,33 @@
 // This file is auto-generated, don't edit it. Thanks.
 package com.aliyun.sdk.service.sgw20180511.models;
 
-import com.aliyun.core.annotation.*;
+import com.aliyun.sdk.gateway.pop.*;
+import darabonba.core.*;
+import darabonba.core.async.*;
+import darabonba.core.sync.*;
+import darabonba.core.client.*;
 import darabonba.core.RequestModel;
 import darabonba.core.TeaModel;
 import com.aliyun.sdk.gateway.pop.models.*;
 
 /**
+ * 
  * {@link DeployGatewayRequest} extends {@link RequestModel}
  *
  * <p>DeployGatewayRequest</p>
  */
 public class DeployGatewayRequest extends Request {
-    @Query
-    @NameInMap("GatewayClass")
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("GatewayClass")
     private String gatewayClass;
 
-    @Query
-    @NameInMap("GatewayId")
-    @Validation(required = true)
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("GatewayId")
+    @com.aliyun.core.annotation.Validation(required = true)
     private String gatewayId;
 
-    @Query
-    @NameInMap("SecurityToken")
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("SecurityToken")
     private String securityToken;
 
     private DeployGatewayRequest(Builder builder) {
@@ -40,7 +45,7 @@ public class DeployGatewayRequest extends Request {
         return builder().build();
     }
 
-    @Override
+@Override
     public Builder toBuilder() {
         return new Builder(this);
     }
@@ -83,7 +88,16 @@ public class DeployGatewayRequest extends Request {
         } 
 
         /**
-         * GatewayClass.
+         * <p>The gateway class. Valid values:</p>
+         * <ul>
+         * <li>Basic</li>
+         * <li>Standard</li>
+         * <li>Enhanced</li>
+         * <li>Advanced</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>Basic</p>
          */
         public Builder gatewayClass(String gatewayClass) {
             this.putQueryParameter("GatewayClass", gatewayClass);
@@ -92,7 +106,11 @@ public class DeployGatewayRequest extends Request {
         }
 
         /**
-         * GatewayId.
+         * <p>The ID of the gateway.</p>
+         * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>gw-0001xv7je3580031y***</p>
          */
         public Builder gatewayId(String gatewayId) {
             this.putQueryParameter("GatewayId", gatewayId);

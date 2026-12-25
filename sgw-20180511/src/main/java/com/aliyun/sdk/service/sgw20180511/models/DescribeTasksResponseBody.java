@@ -1,39 +1,44 @@
 // This file is auto-generated, don't edit it. Thanks.
 package com.aliyun.sdk.service.sgw20180511.models;
 
-import com.aliyun.core.annotation.*;
+import com.aliyun.sdk.gateway.pop.*;
+import darabonba.core.*;
+import darabonba.core.async.*;
+import darabonba.core.sync.*;
+import darabonba.core.client.*;
 import darabonba.core.RequestModel;
 import darabonba.core.TeaModel;
 import com.aliyun.sdk.gateway.pop.models.*;
 
 /**
+ * 
  * {@link DescribeTasksResponseBody} extends {@link TeaModel}
  *
  * <p>DescribeTasksResponseBody</p>
  */
 public class DescribeTasksResponseBody extends TeaModel {
-    @NameInMap("Code")
+    @com.aliyun.core.annotation.NameInMap("Code")
     private String code;
 
-    @NameInMap("Message")
+    @com.aliyun.core.annotation.NameInMap("Message")
     private String message;
 
-    @NameInMap("PageNumber")
+    @com.aliyun.core.annotation.NameInMap("PageNumber")
     private Integer pageNumber;
 
-    @NameInMap("PageSize")
+    @com.aliyun.core.annotation.NameInMap("PageSize")
     private Integer pageSize;
 
-    @NameInMap("RequestId")
+    @com.aliyun.core.annotation.NameInMap("RequestId")
     private String requestId;
 
-    @NameInMap("Success")
+    @com.aliyun.core.annotation.NameInMap("Success")
     private Boolean success;
 
-    @NameInMap("Tasks")
+    @com.aliyun.core.annotation.NameInMap("Tasks")
     private Tasks tasks;
 
-    @NameInMap("TotalCount")
+    @com.aliyun.core.annotation.NameInMap("TotalCount")
     private Integer totalCount;
 
     private DescribeTasksResponseBody(Builder builder) {
@@ -53,6 +58,10 @@ public class DescribeTasksResponseBody extends TeaModel {
 
     public static DescribeTasksResponseBody create() {
         return builder().build();
+    }
+
+    public Builder toBuilder() {
+        return new Builder(this);
     }
 
     /**
@@ -121,8 +130,25 @@ public class DescribeTasksResponseBody extends TeaModel {
         private Tasks tasks; 
         private Integer totalCount; 
 
+        private Builder() {
+        } 
+
+        private Builder(DescribeTasksResponseBody model) {
+            this.code = model.code;
+            this.message = model.message;
+            this.pageNumber = model.pageNumber;
+            this.pageSize = model.pageSize;
+            this.requestId = model.requestId;
+            this.success = model.success;
+            this.tasks = model.tasks;
+            this.totalCount = model.totalCount;
+        } 
+
         /**
-         * Code.
+         * <p>The HTTP status code. A status code of 200 indicates that the request is successful.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>200</p>
          */
         public Builder code(String code) {
             this.code = code;
@@ -130,7 +156,10 @@ public class DescribeTasksResponseBody extends TeaModel {
         }
 
         /**
-         * Message.
+         * <p>The description of the request result.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>successful</p>
          */
         public Builder message(String message) {
             this.message = message;
@@ -138,7 +167,10 @@ public class DescribeTasksResponseBody extends TeaModel {
         }
 
         /**
-         * PageNumber.
+         * <p>The page number of the returned tasks.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
          */
         public Builder pageNumber(Integer pageNumber) {
             this.pageNumber = pageNumber;
@@ -146,7 +178,10 @@ public class DescribeTasksResponseBody extends TeaModel {
         }
 
         /**
-         * PageSize.
+         * <p>The number of entries returned per page.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>10</p>
          */
         public Builder pageSize(Integer pageSize) {
             this.pageSize = pageSize;
@@ -154,7 +189,10 @@ public class DescribeTasksResponseBody extends TeaModel {
         }
 
         /**
-         * RequestId.
+         * <p>The request ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>8E9C6D43-4603-4F05-BE76-677A05EDFB7A</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -162,7 +200,10 @@ public class DescribeTasksResponseBody extends TeaModel {
         }
 
         /**
-         * Success.
+         * <p>Indicates whether the request is successful.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder success(Boolean success) {
             this.success = success;
@@ -178,7 +219,10 @@ public class DescribeTasksResponseBody extends TeaModel {
         }
 
         /**
-         * TotalCount.
+         * <p>The total number of tasks.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
          */
         public Builder totalCount(Integer totalCount) {
             this.totalCount = totalCount;
@@ -191,29 +235,35 @@ public class DescribeTasksResponseBody extends TeaModel {
 
     } 
 
+    /**
+     * 
+     * {@link DescribeTasksResponseBody} extends {@link TeaModel}
+     *
+     * <p>DescribeTasksResponseBody</p>
+     */
     public static class SimpleTask extends TeaModel {
-        @NameInMap("CreatedTime")
+        @com.aliyun.core.annotation.NameInMap("CreatedTime")
         private Long createdTime;
 
-        @NameInMap("MessageKey")
+        @com.aliyun.core.annotation.NameInMap("MessageKey")
         private String messageKey;
 
-        @NameInMap("Name")
+        @com.aliyun.core.annotation.NameInMap("Name")
         private String name;
 
-        @NameInMap("Progress")
+        @com.aliyun.core.annotation.NameInMap("Progress")
         private Integer progress;
 
-        @NameInMap("RelatedResourceId")
+        @com.aliyun.core.annotation.NameInMap("RelatedResourceId")
         private String relatedResourceId;
 
-        @NameInMap("StateCode")
+        @com.aliyun.core.annotation.NameInMap("StateCode")
         private String stateCode;
 
-        @NameInMap("TaskId")
+        @com.aliyun.core.annotation.NameInMap("TaskId")
         private String taskId;
 
-        @NameInMap("UpdatedTime")
+        @com.aliyun.core.annotation.NameInMap("UpdatedTime")
         private Long updatedTime;
 
         private SimpleTask(Builder builder) {
@@ -301,6 +351,20 @@ public class DescribeTasksResponseBody extends TeaModel {
             private String taskId; 
             private Long updatedTime; 
 
+            private Builder() {
+            } 
+
+            private Builder(SimpleTask model) {
+                this.createdTime = model.createdTime;
+                this.messageKey = model.messageKey;
+                this.name = model.name;
+                this.progress = model.progress;
+                this.relatedResourceId = model.relatedResourceId;
+                this.stateCode = model.stateCode;
+                this.taskId = model.taskId;
+                this.updatedTime = model.updatedTime;
+            } 
+
             /**
              * CreatedTime.
              */
@@ -372,9 +436,15 @@ public class DescribeTasksResponseBody extends TeaModel {
         } 
 
     }
+    /**
+     * 
+     * {@link DescribeTasksResponseBody} extends {@link TeaModel}
+     *
+     * <p>DescribeTasksResponseBody</p>
+     */
     public static class Tasks extends TeaModel {
-        @NameInMap("SimpleTask")
-        private java.util.List < SimpleTask> simpleTask;
+        @com.aliyun.core.annotation.NameInMap("SimpleTask")
+        private java.util.List<SimpleTask> simpleTask;
 
         private Tasks(Builder builder) {
             this.simpleTask = builder.simpleTask;
@@ -391,17 +461,24 @@ public class DescribeTasksResponseBody extends TeaModel {
         /**
          * @return simpleTask
          */
-        public java.util.List < SimpleTask> getSimpleTask() {
+        public java.util.List<SimpleTask> getSimpleTask() {
             return this.simpleTask;
         }
 
         public static final class Builder {
-            private java.util.List < SimpleTask> simpleTask; 
+            private java.util.List<SimpleTask> simpleTask; 
+
+            private Builder() {
+            } 
+
+            private Builder(Tasks model) {
+                this.simpleTask = model.simpleTask;
+            } 
 
             /**
              * SimpleTask.
              */
-            public Builder simpleTask(java.util.List < SimpleTask> simpleTask) {
+            public Builder simpleTask(java.util.List<SimpleTask> simpleTask) {
                 this.simpleTask = simpleTask;
                 return this;
             }

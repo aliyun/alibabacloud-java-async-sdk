@@ -1,30 +1,35 @@
 // This file is auto-generated, don't edit it. Thanks.
 package com.aliyun.sdk.service.sgw20180511.models;
 
-import com.aliyun.core.annotation.*;
+import com.aliyun.sdk.gateway.pop.*;
+import darabonba.core.*;
+import darabonba.core.async.*;
+import darabonba.core.sync.*;
+import darabonba.core.client.*;
 import darabonba.core.RequestModel;
 import darabonba.core.TeaModel;
 import com.aliyun.sdk.gateway.pop.models.*;
 
 /**
+ * 
  * {@link DescribeExpressSyncsResponseBody} extends {@link TeaModel}
  *
  * <p>DescribeExpressSyncsResponseBody</p>
  */
 public class DescribeExpressSyncsResponseBody extends TeaModel {
-    @NameInMap("Code")
+    @com.aliyun.core.annotation.NameInMap("Code")
     private String code;
 
-    @NameInMap("ExpressSyncs")
+    @com.aliyun.core.annotation.NameInMap("ExpressSyncs")
     private ExpressSyncs expressSyncs;
 
-    @NameInMap("Message")
+    @com.aliyun.core.annotation.NameInMap("Message")
     private String message;
 
-    @NameInMap("RequestId")
+    @com.aliyun.core.annotation.NameInMap("RequestId")
     private String requestId;
 
-    @NameInMap("Success")
+    @com.aliyun.core.annotation.NameInMap("Success")
     private Boolean success;
 
     private DescribeExpressSyncsResponseBody(Builder builder) {
@@ -41,6 +46,10 @@ public class DescribeExpressSyncsResponseBody extends TeaModel {
 
     public static DescribeExpressSyncsResponseBody create() {
         return builder().build();
+    }
+
+    public Builder toBuilder() {
+        return new Builder(this);
     }
 
     /**
@@ -85,8 +94,22 @@ public class DescribeExpressSyncsResponseBody extends TeaModel {
         private String requestId; 
         private Boolean success; 
 
+        private Builder() {
+        } 
+
+        private Builder(DescribeExpressSyncsResponseBody model) {
+            this.code = model.code;
+            this.expressSyncs = model.expressSyncs;
+            this.message = model.message;
+            this.requestId = model.requestId;
+            this.success = model.success;
+        } 
+
         /**
-         * Code.
+         * <p>The status code. A status code of 200 indicates that the request is successful.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>200</p>
          */
         public Builder code(String code) {
             this.code = code;
@@ -102,7 +125,10 @@ public class DescribeExpressSyncsResponseBody extends TeaModel {
         }
 
         /**
-         * Message.
+         * <p>The description of the request result.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>successful</p>
          */
         public Builder message(String message) {
             this.message = message;
@@ -110,7 +136,10 @@ public class DescribeExpressSyncsResponseBody extends TeaModel {
         }
 
         /**
-         * RequestId.
+         * <p>The request ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>50DE1383-D4A1-433C-98A6-459C1830A888</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -118,7 +147,14 @@ public class DescribeExpressSyncsResponseBody extends TeaModel {
         }
 
         /**
-         * Success.
+         * <p>The request result. Valid values:</p>
+         * <ul>
+         * <li>true: Yes.</li>
+         * <li>false: No.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder success(Boolean success) {
             this.success = success;
@@ -131,26 +167,32 @@ public class DescribeExpressSyncsResponseBody extends TeaModel {
 
     } 
 
+    /**
+     * 
+     * {@link DescribeExpressSyncsResponseBody} extends {@link TeaModel}
+     *
+     * <p>DescribeExpressSyncsResponseBody</p>
+     */
     public static class ExpressSync extends TeaModel {
-        @NameInMap("BucketName")
+        @com.aliyun.core.annotation.NameInMap("BucketName")
         private String bucketName;
 
-        @NameInMap("BucketPrefix")
+        @com.aliyun.core.annotation.NameInMap("BucketPrefix")
         private String bucketPrefix;
 
-        @NameInMap("BucketRegion")
+        @com.aliyun.core.annotation.NameInMap("BucketRegion")
         private String bucketRegion;
 
-        @NameInMap("Description")
+        @com.aliyun.core.annotation.NameInMap("Description")
         private String description;
 
-        @NameInMap("ExpressSyncId")
+        @com.aliyun.core.annotation.NameInMap("ExpressSyncId")
         private String expressSyncId;
 
-        @NameInMap("MnsTopic")
+        @com.aliyun.core.annotation.NameInMap("MnsTopic")
         private String mnsTopic;
 
-        @NameInMap("Name")
+        @com.aliyun.core.annotation.NameInMap("Name")
         private String name;
 
         private ExpressSync(Builder builder) {
@@ -229,6 +271,19 @@ public class DescribeExpressSyncsResponseBody extends TeaModel {
             private String mnsTopic; 
             private String name; 
 
+            private Builder() {
+            } 
+
+            private Builder(ExpressSync model) {
+                this.bucketName = model.bucketName;
+                this.bucketPrefix = model.bucketPrefix;
+                this.bucketRegion = model.bucketRegion;
+                this.description = model.description;
+                this.expressSyncId = model.expressSyncId;
+                this.mnsTopic = model.mnsTopic;
+                this.name = model.name;
+            } 
+
             /**
              * BucketName.
              */
@@ -292,9 +347,15 @@ public class DescribeExpressSyncsResponseBody extends TeaModel {
         } 
 
     }
+    /**
+     * 
+     * {@link DescribeExpressSyncsResponseBody} extends {@link TeaModel}
+     *
+     * <p>DescribeExpressSyncsResponseBody</p>
+     */
     public static class ExpressSyncs extends TeaModel {
-        @NameInMap("ExpressSync")
-        private java.util.List < ExpressSync> expressSync;
+        @com.aliyun.core.annotation.NameInMap("ExpressSync")
+        private java.util.List<ExpressSync> expressSync;
 
         private ExpressSyncs(Builder builder) {
             this.expressSync = builder.expressSync;
@@ -311,17 +372,24 @@ public class DescribeExpressSyncsResponseBody extends TeaModel {
         /**
          * @return expressSync
          */
-        public java.util.List < ExpressSync> getExpressSync() {
+        public java.util.List<ExpressSync> getExpressSync() {
             return this.expressSync;
         }
 
         public static final class Builder {
-            private java.util.List < ExpressSync> expressSync; 
+            private java.util.List<ExpressSync> expressSync; 
+
+            private Builder() {
+            } 
+
+            private Builder(ExpressSyncs model) {
+                this.expressSync = model.expressSync;
+            } 
 
             /**
              * ExpressSync.
              */
-            public Builder expressSync(java.util.List < ExpressSync> expressSync) {
+            public Builder expressSync(java.util.List<ExpressSync> expressSync) {
                 this.expressSync = expressSync;
                 return this;
             }

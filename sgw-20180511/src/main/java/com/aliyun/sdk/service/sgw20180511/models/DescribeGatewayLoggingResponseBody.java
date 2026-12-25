@@ -1,36 +1,41 @@
 // This file is auto-generated, don't edit it. Thanks.
 package com.aliyun.sdk.service.sgw20180511.models;
 
-import com.aliyun.core.annotation.*;
+import com.aliyun.sdk.gateway.pop.*;
+import darabonba.core.*;
+import darabonba.core.async.*;
+import darabonba.core.sync.*;
+import darabonba.core.client.*;
 import darabonba.core.RequestModel;
 import darabonba.core.TeaModel;
 import com.aliyun.sdk.gateway.pop.models.*;
 
 /**
+ * 
  * {@link DescribeGatewayLoggingResponseBody} extends {@link TeaModel}
  *
  * <p>DescribeGatewayLoggingResponseBody</p>
  */
 public class DescribeGatewayLoggingResponseBody extends TeaModel {
-    @NameInMap("Code")
+    @com.aliyun.core.annotation.NameInMap("Code")
     private String code;
 
-    @NameInMap("GatewayLoggingStatus")
+    @com.aliyun.core.annotation.NameInMap("GatewayLoggingStatus")
     private String gatewayLoggingStatus;
 
-    @NameInMap("Message")
+    @com.aliyun.core.annotation.NameInMap("Message")
     private String message;
 
-    @NameInMap("RequestId")
+    @com.aliyun.core.annotation.NameInMap("RequestId")
     private String requestId;
 
-    @NameInMap("SlsLogstore")
+    @com.aliyun.core.annotation.NameInMap("SlsLogstore")
     private String slsLogstore;
 
-    @NameInMap("SlsProject")
+    @com.aliyun.core.annotation.NameInMap("SlsProject")
     private String slsProject;
 
-    @NameInMap("Success")
+    @com.aliyun.core.annotation.NameInMap("Success")
     private Boolean success;
 
     private DescribeGatewayLoggingResponseBody(Builder builder) {
@@ -49,6 +54,10 @@ public class DescribeGatewayLoggingResponseBody extends TeaModel {
 
     public static DescribeGatewayLoggingResponseBody create() {
         return builder().build();
+    }
+
+    public Builder toBuilder() {
+        return new Builder(this);
     }
 
     /**
@@ -109,8 +118,24 @@ public class DescribeGatewayLoggingResponseBody extends TeaModel {
         private String slsProject; 
         private Boolean success; 
 
+        private Builder() {
+        } 
+
+        private Builder(DescribeGatewayLoggingResponseBody model) {
+            this.code = model.code;
+            this.gatewayLoggingStatus = model.gatewayLoggingStatus;
+            this.message = model.message;
+            this.requestId = model.requestId;
+            this.slsLogstore = model.slsLogstore;
+            this.slsProject = model.slsProject;
+            this.success = model.success;
+        } 
+
         /**
-         * Code.
+         * <p>The status code. The status code 200 indicates that the request was successful.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>200</p>
          */
         public Builder code(String code) {
             this.code = code;
@@ -118,7 +143,15 @@ public class DescribeGatewayLoggingResponseBody extends TeaModel {
         }
 
         /**
-         * GatewayLoggingStatus.
+         * <p>The logging status of the gateway. Valid values:</p>
+         * <ul>
+         * <li>None: Logging is not configured for the gateway.</li>
+         * <li>Enabled: Logging is enabled.</li>
+         * <li>Disabled: Logging is disabled.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>Enabled</p>
          */
         public Builder gatewayLoggingStatus(String gatewayLoggingStatus) {
             this.gatewayLoggingStatus = gatewayLoggingStatus;
@@ -126,7 +159,10 @@ public class DescribeGatewayLoggingResponseBody extends TeaModel {
         }
 
         /**
-         * Message.
+         * <p>The returned message.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>successful</p>
          */
         public Builder message(String message) {
             this.message = message;
@@ -134,7 +170,10 @@ public class DescribeGatewayLoggingResponseBody extends TeaModel {
         }
 
         /**
-         * RequestId.
+         * <p>The request ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>17D08346-BD08-4107-BFBC-01A6AAD5F5FB</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -142,7 +181,10 @@ public class DescribeGatewayLoggingResponseBody extends TeaModel {
         }
 
         /**
-         * SlsLogstore.
+         * <p>The Logstore name.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>alex***</p>
          */
         public Builder slsLogstore(String slsLogstore) {
             this.slsLogstore = slsLogstore;
@@ -150,7 +192,10 @@ public class DescribeGatewayLoggingResponseBody extends TeaModel {
         }
 
         /**
-         * SlsProject.
+         * <p>The project name.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>123***</p>
          */
         public Builder slsProject(String slsProject) {
             this.slsProject = slsProject;
@@ -158,7 +203,10 @@ public class DescribeGatewayLoggingResponseBody extends TeaModel {
         }
 
         /**
-         * Success.
+         * <p>Indicates whether the request was successful.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder success(Boolean success) {
             this.success = success;

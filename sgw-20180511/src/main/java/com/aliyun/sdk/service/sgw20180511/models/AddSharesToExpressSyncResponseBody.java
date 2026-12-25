@@ -1,45 +1,50 @@
 // This file is auto-generated, don't edit it. Thanks.
 package com.aliyun.sdk.service.sgw20180511.models;
 
-import com.aliyun.core.annotation.*;
+import com.aliyun.sdk.gateway.pop.*;
+import darabonba.core.*;
+import darabonba.core.async.*;
+import darabonba.core.sync.*;
+import darabonba.core.client.*;
 import darabonba.core.RequestModel;
 import darabonba.core.TeaModel;
 import com.aliyun.sdk.gateway.pop.models.*;
 
 /**
+ * 
  * {@link AddSharesToExpressSyncResponseBody} extends {@link TeaModel}
  *
  * <p>AddSharesToExpressSyncResponseBody</p>
  */
 public class AddSharesToExpressSyncResponseBody extends TeaModel {
-    @NameInMap("Code")
+    @com.aliyun.core.annotation.NameInMap("Code")
     private String code;
 
-    @NameInMap("Message")
+    @com.aliyun.core.annotation.NameInMap("Message")
     private String message;
 
-    @NameInMap("MnsFullSyncDelay")
+    @com.aliyun.core.annotation.NameInMap("MnsFullSyncDelay")
     private Long mnsFullSyncDelay;
 
-    @NameInMap("MnsInnerEndpoint")
+    @com.aliyun.core.annotation.NameInMap("MnsInnerEndpoint")
     private String mnsInnerEndpoint;
 
-    @NameInMap("MnsPublicEndpoint")
+    @com.aliyun.core.annotation.NameInMap("MnsPublicEndpoint")
     private String mnsPublicEndpoint;
 
-    @NameInMap("MnsQueues")
+    @com.aliyun.core.annotation.NameInMap("MnsQueues")
     private String mnsQueues;
 
-    @NameInMap("MnsTopic")
+    @com.aliyun.core.annotation.NameInMap("MnsTopic")
     private String mnsTopic;
 
-    @NameInMap("RequestId")
+    @com.aliyun.core.annotation.NameInMap("RequestId")
     private String requestId;
 
-    @NameInMap("Success")
+    @com.aliyun.core.annotation.NameInMap("Success")
     private Boolean success;
 
-    @NameInMap("TaskId")
+    @com.aliyun.core.annotation.NameInMap("TaskId")
     private String taskId;
 
     private AddSharesToExpressSyncResponseBody(Builder builder) {
@@ -61,6 +66,10 @@ public class AddSharesToExpressSyncResponseBody extends TeaModel {
 
     public static AddSharesToExpressSyncResponseBody create() {
         return builder().build();
+    }
+
+    public Builder toBuilder() {
+        return new Builder(this);
     }
 
     /**
@@ -145,8 +154,27 @@ public class AddSharesToExpressSyncResponseBody extends TeaModel {
         private Boolean success; 
         private String taskId; 
 
+        private Builder() {
+        } 
+
+        private Builder(AddSharesToExpressSyncResponseBody model) {
+            this.code = model.code;
+            this.message = model.message;
+            this.mnsFullSyncDelay = model.mnsFullSyncDelay;
+            this.mnsInnerEndpoint = model.mnsInnerEndpoint;
+            this.mnsPublicEndpoint = model.mnsPublicEndpoint;
+            this.mnsQueues = model.mnsQueues;
+            this.mnsTopic = model.mnsTopic;
+            this.requestId = model.requestId;
+            this.success = model.success;
+            this.taskId = model.taskId;
+        } 
+
         /**
-         * Code.
+         * <p>The status code. A status code of 200 indicates that the request is successful.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>200</p>
          */
         public Builder code(String code) {
             this.code = code;
@@ -154,7 +182,10 @@ public class AddSharesToExpressSyncResponseBody extends TeaModel {
         }
 
         /**
-         * Message.
+         * <p>The description of the request result.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>successful</p>
          */
         public Builder message(String message) {
             this.message = message;
@@ -162,7 +193,10 @@ public class AddSharesToExpressSyncResponseBody extends TeaModel {
         }
 
         /**
-         * MnsFullSyncDelay.
+         * <p>The latency of the first full synchronization, in seconds.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>719</p>
          */
         public Builder mnsFullSyncDelay(Long mnsFullSyncDelay) {
             this.mnsFullSyncDelay = mnsFullSyncDelay;
@@ -170,7 +204,10 @@ public class AddSharesToExpressSyncResponseBody extends TeaModel {
         }
 
         /**
-         * MnsInnerEndpoint.
+         * <p>The internal endpoint of Simple Message Queue (formerly MNS) used by the express synchronization group.</p>
+         * 
+         * <strong>example:</strong>
+         * <p><a href="http://123.mns.cn-hangzhou-internal.aliyuncs.com/">http://123.mns.cn-hangzhou-internal.aliyuncs.com/</a></p>
          */
         public Builder mnsInnerEndpoint(String mnsInnerEndpoint) {
             this.mnsInnerEndpoint = mnsInnerEndpoint;
@@ -178,7 +215,10 @@ public class AddSharesToExpressSyncResponseBody extends TeaModel {
         }
 
         /**
-         * MnsPublicEndpoint.
+         * <p>The public endpoint of Simple Message Queue (formerly MNS) used by the express synchronization group.</p>
+         * 
+         * <strong>example:</strong>
+         * <p><a href="http://123.mns.cn-hangzhou.aliyuncs.com/">http://123.mns.cn-hangzhou.aliyuncs.com/</a></p>
          */
         public Builder mnsPublicEndpoint(String mnsPublicEndpoint) {
             this.mnsPublicEndpoint = mnsPublicEndpoint;
@@ -186,7 +226,10 @@ public class AddSharesToExpressSyncResponseBody extends TeaModel {
         }
 
         /**
-         * MnsQueues.
+         * <p>The Simple Message Queue (formerly MNS) queues used by the express synchronization group.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>sgw-express-sync-queue-gw-0009e51kabuoty9***-341604</p>
          */
         public Builder mnsQueues(String mnsQueues) {
             this.mnsQueues = mnsQueues;
@@ -194,7 +237,10 @@ public class AddSharesToExpressSyncResponseBody extends TeaModel {
         }
 
         /**
-         * MnsTopic.
+         * <p>The Simple Message Queue (formerly MNS) topic used by the express synchronization group.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>sgw-express-sync-topic-sync-0009e51kabuou08***</p>
          */
         public Builder mnsTopic(String mnsTopic) {
             this.mnsTopic = mnsTopic;
@@ -202,7 +248,10 @@ public class AddSharesToExpressSyncResponseBody extends TeaModel {
         }
 
         /**
-         * RequestId.
+         * <p>The ID of the request.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1EDBC004-6B1C-4511-ACF5-0B4875BA3887</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -210,7 +259,10 @@ public class AddSharesToExpressSyncResponseBody extends TeaModel {
         }
 
         /**
-         * Success.
+         * <p>Indicates whether the request is successful.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder success(Boolean success) {
             this.success = success;
@@ -218,7 +270,10 @@ public class AddSharesToExpressSyncResponseBody extends TeaModel {
         }
 
         /**
-         * TaskId.
+         * <p>The ID of the task.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>t-0001xv7je357xr6ql***</p>
          */
         public Builder taskId(String taskId) {
             this.taskId = taskId;

@@ -1,42 +1,47 @@
 // This file is auto-generated, don't edit it. Thanks.
 package com.aliyun.sdk.service.sgw20180511.models;
 
-import com.aliyun.core.annotation.*;
+import com.aliyun.sdk.gateway.pop.*;
+import darabonba.core.*;
+import darabonba.core.async.*;
+import darabonba.core.sync.*;
+import darabonba.core.client.*;
 import darabonba.core.RequestModel;
 import darabonba.core.TeaModel;
 import com.aliyun.sdk.gateway.pop.models.*;
 
 /**
+ * 
  * {@link DescribeStorageBundleResponseBody} extends {@link TeaModel}
  *
  * <p>DescribeStorageBundleResponseBody</p>
  */
 public class DescribeStorageBundleResponseBody extends TeaModel {
-    @NameInMap("BackendBucketRegionId")
+    @com.aliyun.core.annotation.NameInMap("BackendBucketRegionId")
     private String backendBucketRegionId;
 
-    @NameInMap("Code")
+    @com.aliyun.core.annotation.NameInMap("Code")
     private String code;
 
-    @NameInMap("CreatedTime")
+    @com.aliyun.core.annotation.NameInMap("CreatedTime")
     private Long createdTime;
 
-    @NameInMap("Description")
+    @com.aliyun.core.annotation.NameInMap("Description")
     private String description;
 
-    @NameInMap("Message")
+    @com.aliyun.core.annotation.NameInMap("Message")
     private String message;
 
-    @NameInMap("Name")
+    @com.aliyun.core.annotation.NameInMap("Name")
     private String name;
 
-    @NameInMap("RequestId")
+    @com.aliyun.core.annotation.NameInMap("RequestId")
     private String requestId;
 
-    @NameInMap("StorageBundleId")
+    @com.aliyun.core.annotation.NameInMap("StorageBundleId")
     private String storageBundleId;
 
-    @NameInMap("Success")
+    @com.aliyun.core.annotation.NameInMap("Success")
     private Boolean success;
 
     private DescribeStorageBundleResponseBody(Builder builder) {
@@ -57,6 +62,10 @@ public class DescribeStorageBundleResponseBody extends TeaModel {
 
     public static DescribeStorageBundleResponseBody create() {
         return builder().build();
+    }
+
+    public Builder toBuilder() {
+        return new Builder(this);
     }
 
     /**
@@ -133,8 +142,26 @@ public class DescribeStorageBundleResponseBody extends TeaModel {
         private String storageBundleId; 
         private Boolean success; 
 
+        private Builder() {
+        } 
+
+        private Builder(DescribeStorageBundleResponseBody model) {
+            this.backendBucketRegionId = model.backendBucketRegionId;
+            this.code = model.code;
+            this.createdTime = model.createdTime;
+            this.description = model.description;
+            this.message = model.message;
+            this.name = model.name;
+            this.requestId = model.requestId;
+            this.storageBundleId = model.storageBundleId;
+            this.success = model.success;
+        } 
+
         /**
-         * BackendBucketRegionId.
+         * <p>The region where the gateway cluster is located.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>cn-shanghai</p>
          */
         public Builder backendBucketRegionId(String backendBucketRegionId) {
             this.backendBucketRegionId = backendBucketRegionId;
@@ -142,7 +169,10 @@ public class DescribeStorageBundleResponseBody extends TeaModel {
         }
 
         /**
-         * Code.
+         * <p>The status code. A status code of 200 indicates that the request is successful.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>200</p>
          */
         public Builder code(String code) {
             this.code = code;
@@ -150,7 +180,10 @@ public class DescribeStorageBundleResponseBody extends TeaModel {
         }
 
         /**
-         * CreatedTime.
+         * <p>The UNIX timestamp when the gateway cluster was created. Unit: seconds.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1657706998</p>
          */
         public Builder createdTime(Long createdTime) {
             this.createdTime = createdTime;
@@ -158,7 +191,10 @@ public class DescribeStorageBundleResponseBody extends TeaModel {
         }
 
         /**
-         * Description.
+         * <p>The description of the gateway cluster.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Test cluster</p>
          */
         public Builder description(String description) {
             this.description = description;
@@ -166,7 +202,10 @@ public class DescribeStorageBundleResponseBody extends TeaModel {
         }
 
         /**
-         * Message.
+         * <p>The message that is returned.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>successful</p>
          */
         public Builder message(String message) {
             this.message = message;
@@ -174,7 +213,10 @@ public class DescribeStorageBundleResponseBody extends TeaModel {
         }
 
         /**
-         * Name.
+         * <p>The name of the gateway cluster.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>sdfa***</p>
          */
         public Builder name(String name) {
             this.name = name;
@@ -182,7 +224,10 @@ public class DescribeStorageBundleResponseBody extends TeaModel {
         }
 
         /**
-         * RequestId.
+         * <p>The request ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>736C7733-FCED-4AFB-8407-C325F210CE03</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -190,7 +235,10 @@ public class DescribeStorageBundleResponseBody extends TeaModel {
         }
 
         /**
-         * StorageBundleId.
+         * <p>The ID of the gateway cluster.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>sb-000dt67z4ijqfocpy***</p>
          */
         public Builder storageBundleId(String storageBundleId) {
             this.storageBundleId = storageBundleId;
@@ -198,7 +246,10 @@ public class DescribeStorageBundleResponseBody extends TeaModel {
         }
 
         /**
-         * Success.
+         * <p>Indicates whether the request is successful.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder success(Boolean success) {
             this.success = success;

@@ -1,30 +1,35 @@
 // This file is auto-generated, don't edit it. Thanks.
 package com.aliyun.sdk.service.sgw20180511.models;
 
-import com.aliyun.core.annotation.*;
+import com.aliyun.sdk.gateway.pop.*;
+import darabonba.core.*;
+import darabonba.core.async.*;
+import darabonba.core.sync.*;
+import darabonba.core.client.*;
 import darabonba.core.RequestModel;
 import darabonba.core.TeaModel;
 import com.aliyun.sdk.gateway.pop.models.*;
 
 /**
+ * 
  * {@link DescribeGatewayFileSharesResponseBody} extends {@link TeaModel}
  *
  * <p>DescribeGatewayFileSharesResponseBody</p>
  */
 public class DescribeGatewayFileSharesResponseBody extends TeaModel {
-    @NameInMap("Code")
+    @com.aliyun.core.annotation.NameInMap("Code")
     private String code;
 
-    @NameInMap("FileShares")
+    @com.aliyun.core.annotation.NameInMap("FileShares")
     private FileShares fileShares;
 
-    @NameInMap("Message")
+    @com.aliyun.core.annotation.NameInMap("Message")
     private String message;
 
-    @NameInMap("RequestId")
+    @com.aliyun.core.annotation.NameInMap("RequestId")
     private String requestId;
 
-    @NameInMap("Success")
+    @com.aliyun.core.annotation.NameInMap("Success")
     private Boolean success;
 
     private DescribeGatewayFileSharesResponseBody(Builder builder) {
@@ -41,6 +46,10 @@ public class DescribeGatewayFileSharesResponseBody extends TeaModel {
 
     public static DescribeGatewayFileSharesResponseBody create() {
         return builder().build();
+    }
+
+    public Builder toBuilder() {
+        return new Builder(this);
     }
 
     /**
@@ -85,8 +94,22 @@ public class DescribeGatewayFileSharesResponseBody extends TeaModel {
         private String requestId; 
         private Boolean success; 
 
+        private Builder() {
+        } 
+
+        private Builder(DescribeGatewayFileSharesResponseBody model) {
+            this.code = model.code;
+            this.fileShares = model.fileShares;
+            this.message = model.message;
+            this.requestId = model.requestId;
+            this.success = model.success;
+        } 
+
         /**
-         * Code.
+         * <p>The status code. A status code of 200 indicates that the request is successful.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>200</p>
          */
         public Builder code(String code) {
             this.code = code;
@@ -102,7 +125,10 @@ public class DescribeGatewayFileSharesResponseBody extends TeaModel {
         }
 
         /**
-         * Message.
+         * <p>The description of the request result.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>successful</p>
          */
         public Builder message(String message) {
             this.message = message;
@@ -110,7 +136,10 @@ public class DescribeGatewayFileSharesResponseBody extends TeaModel {
         }
 
         /**
-         * RequestId.
+         * <p>The request ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>9A3C3C32-3F37-4658-9D38-945D0799CA0E</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -118,7 +147,14 @@ public class DescribeGatewayFileSharesResponseBody extends TeaModel {
         }
 
         /**
-         * Success.
+         * <p>The request result. Valid values:</p>
+         * <ul>
+         * <li>true: The request is successful.                                </li>
+         * <li>false: The request fails.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder success(Boolean success) {
             this.success = success;
@@ -131,215 +167,227 @@ public class DescribeGatewayFileSharesResponseBody extends TeaModel {
 
     } 
 
+    /**
+     * 
+     * {@link DescribeGatewayFileSharesResponseBody} extends {@link TeaModel}
+     *
+     * <p>DescribeGatewayFileSharesResponseBody</p>
+     */
     public static class FileShare extends TeaModel {
-        @NameInMap("AccessBasedEnumeration")
+        @com.aliyun.core.annotation.NameInMap("AccessBasedEnumeration")
         private Boolean accessBasedEnumeration;
 
-        @NameInMap("ActiveMessages")
+        @com.aliyun.core.annotation.NameInMap("ActiveMessages")
         private Long activeMessages;
 
-        @NameInMap("Address")
+        @com.aliyun.core.annotation.NameInMap("Address")
         private String address;
 
-        @NameInMap("BeLimit")
+        @com.aliyun.core.annotation.NameInMap("BeLimit")
         private Integer beLimit;
 
-        @NameInMap("Browsable")
+        @com.aliyun.core.annotation.NameInMap("BindIPAddr")
+        private String bindIPAddr;
+
+        @com.aliyun.core.annotation.NameInMap("Browsable")
         private Boolean browsable;
 
-        @NameInMap("BucketInfos")
+        @com.aliyun.core.annotation.NameInMap("BucketInfos")
         private String bucketInfos;
 
-        @NameInMap("BucketsStub")
+        @com.aliyun.core.annotation.NameInMap("BucketsStub")
         private Boolean bucketsStub;
 
-        @NameInMap("BypassCacheRead")
+        @com.aliyun.core.annotation.NameInMap("BypassCacheRead")
         private Boolean bypassCacheRead;
 
-        @NameInMap("CacheMode")
+        @com.aliyun.core.annotation.NameInMap("CacheMode")
         private String cacheMode;
 
-        @NameInMap("ClientSideCmk")
+        @com.aliyun.core.annotation.NameInMap("ClientSideCmk")
         private String clientSideCmk;
 
-        @NameInMap("ClientSideEncryption")
+        @com.aliyun.core.annotation.NameInMap("ClientSideEncryption")
         private Boolean clientSideEncryption;
 
-        @NameInMap("DirectIO")
+        @com.aliyun.core.annotation.NameInMap("DirectIO")
         private Boolean directIO;
 
-        @NameInMap("DiskId")
+        @com.aliyun.core.annotation.NameInMap("DiskId")
         private String diskId;
 
-        @NameInMap("DiskType")
+        @com.aliyun.core.annotation.NameInMap("DiskType")
         private String diskType;
 
-        @NameInMap("DownloadLimit")
+        @com.aliyun.core.annotation.NameInMap("DownloadLimit")
         private Integer downloadLimit;
 
-        @NameInMap("DownloadQueue")
+        @com.aliyun.core.annotation.NameInMap("DownloadQueue")
         private Long downloadQueue;
 
-        @NameInMap("DownloadRate")
+        @com.aliyun.core.annotation.NameInMap("DownloadRate")
         private Long downloadRate;
 
-        @NameInMap("Enabled")
+        @com.aliyun.core.annotation.NameInMap("Enabled")
         private Boolean enabled;
 
-        @NameInMap("ExpressSyncId")
+        @com.aliyun.core.annotation.NameInMap("ExpressSyncId")
         private String expressSyncId;
 
-        @NameInMap("FastReclaim")
+        @com.aliyun.core.annotation.NameInMap("FastReclaim")
         private Boolean fastReclaim;
 
-        @NameInMap("FeLimit")
+        @com.aliyun.core.annotation.NameInMap("FeLimit")
         private Integer feLimit;
 
-        @NameInMap("FileNumLimit")
+        @com.aliyun.core.annotation.NameInMap("FileNumLimit")
         private Long fileNumLimit;
 
-        @NameInMap("FsSizeLimit")
+        @com.aliyun.core.annotation.NameInMap("FsSizeLimit")
         private Long fsSizeLimit;
 
-        @NameInMap("HighWatermark")
+        @com.aliyun.core.annotation.NameInMap("HighWatermark")
         private Integer highWatermark;
 
-        @NameInMap("IgnoreDelete")
+        @com.aliyun.core.annotation.NameInMap("IgnoreDelete")
         private Boolean ignoreDelete;
 
-        @NameInMap("InPlace")
+        @com.aliyun.core.annotation.NameInMap("InPlace")
         private Boolean inPlace;
 
-        @NameInMap("InRate")
+        @com.aliyun.core.annotation.NameInMap("InRate")
         private Long inRate;
 
-        @NameInMap("IndexId")
+        @com.aliyun.core.annotation.NameInMap("IndexId")
         private String indexId;
 
-        @NameInMap("KmsRotatePeriod")
+        @com.aliyun.core.annotation.NameInMap("KmsRotatePeriod")
         private String kmsRotatePeriod;
 
-        @NameInMap("LagPeriod")
+        @com.aliyun.core.annotation.NameInMap("LagPeriod")
         private Long lagPeriod;
 
-        @NameInMap("LocalPath")
+        @com.aliyun.core.annotation.NameInMap("LocalPath")
         private String localPath;
 
-        @NameInMap("LowWatermark")
+        @com.aliyun.core.annotation.NameInMap("LowWatermark")
         private Integer lowWatermark;
 
-        @NameInMap("MnsHealth")
+        @com.aliyun.core.annotation.NameInMap("MnsHealth")
         private String mnsHealth;
 
-        @NameInMap("Name")
+        @com.aliyun.core.annotation.NameInMap("Name")
         private String name;
 
-        @NameInMap("NfsV4Optimization")
+        @com.aliyun.core.annotation.NameInMap("NfsV4Optimization")
         private Boolean nfsV4Optimization;
 
-        @NameInMap("NoPartition")
+        @com.aliyun.core.annotation.NameInMap("NoPartition")
         private Boolean noPartition;
 
-        @NameInMap("ObsoleteBuckets")
+        @com.aliyun.core.annotation.NameInMap("ObsoleteBuckets")
         private String obsoleteBuckets;
 
-        @NameInMap("OssBucketName")
+        @com.aliyun.core.annotation.NameInMap("OssBucketName")
         private String ossBucketName;
 
-        @NameInMap("OssBucketSsl")
+        @com.aliyun.core.annotation.NameInMap("OssBucketRegionId")
+        private String ossBucketRegionId;
+
+        @com.aliyun.core.annotation.NameInMap("OssBucketSsl")
         private Boolean ossBucketSsl;
 
-        @NameInMap("OssEndpoint")
+        @com.aliyun.core.annotation.NameInMap("OssEndpoint")
         private String ossEndpoint;
 
-        @NameInMap("OssHealth")
+        @com.aliyun.core.annotation.NameInMap("OssHealth")
         private String ossHealth;
 
-        @NameInMap("OssUsed")
+        @com.aliyun.core.annotation.NameInMap("OssUsed")
         private Long ossUsed;
 
-        @NameInMap("OutRate")
+        @com.aliyun.core.annotation.NameInMap("OutRate")
         private Long outRate;
 
-        @NameInMap("PartialSyncPaths")
+        @com.aliyun.core.annotation.NameInMap("PartialSyncPaths")
         private String partialSyncPaths;
 
-        @NameInMap("PathPrefix")
+        @com.aliyun.core.annotation.NameInMap("PathPrefix")
         private String pathPrefix;
 
-        @NameInMap("PollingInterval")
+        @com.aliyun.core.annotation.NameInMap("PollingInterval")
         private Integer pollingInterval;
 
-        @NameInMap("Protocol")
+        @com.aliyun.core.annotation.NameInMap("Protocol")
         private String protocol;
 
-        @NameInMap("RemainingMetaSpace")
+        @com.aliyun.core.annotation.NameInMap("RemainingMetaSpace")
         private Long remainingMetaSpace;
 
-        @NameInMap("RemoteSync")
+        @com.aliyun.core.annotation.NameInMap("RemoteSync")
         private Boolean remoteSync;
 
-        @NameInMap("RemoteSyncDownload")
+        @com.aliyun.core.annotation.NameInMap("RemoteSyncDownload")
         private Boolean remoteSyncDownload;
 
-        @NameInMap("RoClientList")
+        @com.aliyun.core.annotation.NameInMap("RoClientList")
         private String roClientList;
 
-        @NameInMap("RoUserList")
+        @com.aliyun.core.annotation.NameInMap("RoUserList")
         private String roUserList;
 
-        @NameInMap("RwClientList")
+        @com.aliyun.core.annotation.NameInMap("RwClientList")
         private String rwClientList;
 
-        @NameInMap("RwUserList")
+        @com.aliyun.core.annotation.NameInMap("RwUserList")
         private String rwUserList;
 
-        @NameInMap("ServerSideAlgorithm")
+        @com.aliyun.core.annotation.NameInMap("ServerSideAlgorithm")
         private String serverSideAlgorithm;
 
-        @NameInMap("ServerSideCmk")
+        @com.aliyun.core.annotation.NameInMap("ServerSideCmk")
         private String serverSideCmk;
 
-        @NameInMap("ServerSideEncryption")
+        @com.aliyun.core.annotation.NameInMap("ServerSideEncryption")
         private Boolean serverSideEncryption;
 
-        @NameInMap("Size")
+        @com.aliyun.core.annotation.NameInMap("Size")
         private Long size;
 
-        @NameInMap("Squash")
+        @com.aliyun.core.annotation.NameInMap("Squash")
         private String squash;
 
-        @NameInMap("State")
+        @com.aliyun.core.annotation.NameInMap("State")
         private String state;
 
-        @NameInMap("Status")
+        @com.aliyun.core.annotation.NameInMap("Status")
         private String status;
 
-        @NameInMap("SupportArchive")
+        @com.aliyun.core.annotation.NameInMap("SupportArchive")
         private Boolean supportArchive;
 
-        @NameInMap("SyncProgress")
+        @com.aliyun.core.annotation.NameInMap("SyncProgress")
         private Integer syncProgress;
 
-        @NameInMap("Throttling")
+        @com.aliyun.core.annotation.NameInMap("Throttling")
         private Boolean throttling;
 
-        @NameInMap("TotalDownload")
+        @com.aliyun.core.annotation.NameInMap("TotalDownload")
         private Long totalDownload;
 
-        @NameInMap("TotalUpload")
+        @com.aliyun.core.annotation.NameInMap("TotalUpload")
         private Long totalUpload;
 
-        @NameInMap("TransferAcceleration")
+        @com.aliyun.core.annotation.NameInMap("TransferAcceleration")
         private Boolean transferAcceleration;
 
-        @NameInMap("UploadQueue")
+        @com.aliyun.core.annotation.NameInMap("UploadQueue")
         private Long uploadQueue;
 
-        @NameInMap("Used")
+        @com.aliyun.core.annotation.NameInMap("Used")
         private Long used;
 
-        @NameInMap("WindowsAcl")
+        @com.aliyun.core.annotation.NameInMap("WindowsAcl")
         private Boolean windowsAcl;
 
         private FileShare(Builder builder) {
@@ -347,6 +395,7 @@ public class DescribeGatewayFileSharesResponseBody extends TeaModel {
             this.activeMessages = builder.activeMessages;
             this.address = builder.address;
             this.beLimit = builder.beLimit;
+            this.bindIPAddr = builder.bindIPAddr;
             this.browsable = builder.browsable;
             this.bucketInfos = builder.bucketInfos;
             this.bucketsStub = builder.bucketsStub;
@@ -381,6 +430,7 @@ public class DescribeGatewayFileSharesResponseBody extends TeaModel {
             this.noPartition = builder.noPartition;
             this.obsoleteBuckets = builder.obsoleteBuckets;
             this.ossBucketName = builder.ossBucketName;
+            this.ossBucketRegionId = builder.ossBucketRegionId;
             this.ossBucketSsl = builder.ossBucketSsl;
             this.ossEndpoint = builder.ossEndpoint;
             this.ossHealth = builder.ossHealth;
@@ -449,6 +499,13 @@ public class DescribeGatewayFileSharesResponseBody extends TeaModel {
          */
         public Integer getBeLimit() {
             return this.beLimit;
+        }
+
+        /**
+         * @return bindIPAddr
+         */
+        public String getBindIPAddr() {
+            return this.bindIPAddr;
         }
 
         /**
@@ -690,6 +747,13 @@ public class DescribeGatewayFileSharesResponseBody extends TeaModel {
         }
 
         /**
+         * @return ossBucketRegionId
+         */
+        public String getOssBucketRegionId() {
+            return this.ossBucketRegionId;
+        }
+
+        /**
          * @return ossBucketSsl
          */
         public Boolean getOssBucketSsl() {
@@ -918,6 +982,7 @@ public class DescribeGatewayFileSharesResponseBody extends TeaModel {
             private Long activeMessages; 
             private String address; 
             private Integer beLimit; 
+            private String bindIPAddr; 
             private Boolean browsable; 
             private String bucketInfos; 
             private Boolean bucketsStub; 
@@ -952,6 +1017,7 @@ public class DescribeGatewayFileSharesResponseBody extends TeaModel {
             private Boolean noPartition; 
             private String obsoleteBuckets; 
             private String ossBucketName; 
+            private String ossBucketRegionId; 
             private Boolean ossBucketSsl; 
             private String ossEndpoint; 
             private String ossHealth; 
@@ -985,6 +1051,84 @@ public class DescribeGatewayFileSharesResponseBody extends TeaModel {
             private Long used; 
             private Boolean windowsAcl; 
 
+            private Builder() {
+            } 
+
+            private Builder(FileShare model) {
+                this.accessBasedEnumeration = model.accessBasedEnumeration;
+                this.activeMessages = model.activeMessages;
+                this.address = model.address;
+                this.beLimit = model.beLimit;
+                this.bindIPAddr = model.bindIPAddr;
+                this.browsable = model.browsable;
+                this.bucketInfos = model.bucketInfos;
+                this.bucketsStub = model.bucketsStub;
+                this.bypassCacheRead = model.bypassCacheRead;
+                this.cacheMode = model.cacheMode;
+                this.clientSideCmk = model.clientSideCmk;
+                this.clientSideEncryption = model.clientSideEncryption;
+                this.directIO = model.directIO;
+                this.diskId = model.diskId;
+                this.diskType = model.diskType;
+                this.downloadLimit = model.downloadLimit;
+                this.downloadQueue = model.downloadQueue;
+                this.downloadRate = model.downloadRate;
+                this.enabled = model.enabled;
+                this.expressSyncId = model.expressSyncId;
+                this.fastReclaim = model.fastReclaim;
+                this.feLimit = model.feLimit;
+                this.fileNumLimit = model.fileNumLimit;
+                this.fsSizeLimit = model.fsSizeLimit;
+                this.highWatermark = model.highWatermark;
+                this.ignoreDelete = model.ignoreDelete;
+                this.inPlace = model.inPlace;
+                this.inRate = model.inRate;
+                this.indexId = model.indexId;
+                this.kmsRotatePeriod = model.kmsRotatePeriod;
+                this.lagPeriod = model.lagPeriod;
+                this.localPath = model.localPath;
+                this.lowWatermark = model.lowWatermark;
+                this.mnsHealth = model.mnsHealth;
+                this.name = model.name;
+                this.nfsV4Optimization = model.nfsV4Optimization;
+                this.noPartition = model.noPartition;
+                this.obsoleteBuckets = model.obsoleteBuckets;
+                this.ossBucketName = model.ossBucketName;
+                this.ossBucketRegionId = model.ossBucketRegionId;
+                this.ossBucketSsl = model.ossBucketSsl;
+                this.ossEndpoint = model.ossEndpoint;
+                this.ossHealth = model.ossHealth;
+                this.ossUsed = model.ossUsed;
+                this.outRate = model.outRate;
+                this.partialSyncPaths = model.partialSyncPaths;
+                this.pathPrefix = model.pathPrefix;
+                this.pollingInterval = model.pollingInterval;
+                this.protocol = model.protocol;
+                this.remainingMetaSpace = model.remainingMetaSpace;
+                this.remoteSync = model.remoteSync;
+                this.remoteSyncDownload = model.remoteSyncDownload;
+                this.roClientList = model.roClientList;
+                this.roUserList = model.roUserList;
+                this.rwClientList = model.rwClientList;
+                this.rwUserList = model.rwUserList;
+                this.serverSideAlgorithm = model.serverSideAlgorithm;
+                this.serverSideCmk = model.serverSideCmk;
+                this.serverSideEncryption = model.serverSideEncryption;
+                this.size = model.size;
+                this.squash = model.squash;
+                this.state = model.state;
+                this.status = model.status;
+                this.supportArchive = model.supportArchive;
+                this.syncProgress = model.syncProgress;
+                this.throttling = model.throttling;
+                this.totalDownload = model.totalDownload;
+                this.totalUpload = model.totalUpload;
+                this.transferAcceleration = model.transferAcceleration;
+                this.uploadQueue = model.uploadQueue;
+                this.used = model.used;
+                this.windowsAcl = model.windowsAcl;
+            } 
+
             /**
              * AccessBasedEnumeration.
              */
@@ -1014,6 +1158,14 @@ public class DescribeGatewayFileSharesResponseBody extends TeaModel {
              */
             public Builder beLimit(Integer beLimit) {
                 this.beLimit = beLimit;
+                return this;
+            }
+
+            /**
+             * BindIPAddr.
+             */
+            public Builder bindIPAddr(String bindIPAddr) {
+                this.bindIPAddr = bindIPAddr;
                 return this;
             }
 
@@ -1290,6 +1442,14 @@ public class DescribeGatewayFileSharesResponseBody extends TeaModel {
             }
 
             /**
+             * OssBucketRegionId.
+             */
+            public Builder ossBucketRegionId(String ossBucketRegionId) {
+                this.ossBucketRegionId = ossBucketRegionId;
+                return this;
+            }
+
+            /**
              * OssBucketSsl.
              */
             public Builder ossBucketSsl(Boolean ossBucketSsl) {
@@ -1338,7 +1498,7 @@ public class DescribeGatewayFileSharesResponseBody extends TeaModel {
             }
 
             /**
-             * OSS Prefix。
+             * PathPrefix.
              */
             public Builder pathPrefix(String pathPrefix) {
                 this.pathPrefix = pathPrefix;
@@ -1552,9 +1712,15 @@ public class DescribeGatewayFileSharesResponseBody extends TeaModel {
         } 
 
     }
+    /**
+     * 
+     * {@link DescribeGatewayFileSharesResponseBody} extends {@link TeaModel}
+     *
+     * <p>DescribeGatewayFileSharesResponseBody</p>
+     */
     public static class FileShares extends TeaModel {
-        @NameInMap("FileShare")
-        private java.util.List < FileShare> fileShare;
+        @com.aliyun.core.annotation.NameInMap("FileShare")
+        private java.util.List<FileShare> fileShare;
 
         private FileShares(Builder builder) {
             this.fileShare = builder.fileShare;
@@ -1571,17 +1737,24 @@ public class DescribeGatewayFileSharesResponseBody extends TeaModel {
         /**
          * @return fileShare
          */
-        public java.util.List < FileShare> getFileShare() {
+        public java.util.List<FileShare> getFileShare() {
             return this.fileShare;
         }
 
         public static final class Builder {
-            private java.util.List < FileShare> fileShare; 
+            private java.util.List<FileShare> fileShare; 
+
+            private Builder() {
+            } 
+
+            private Builder(FileShares model) {
+                this.fileShare = model.fileShare;
+            } 
 
             /**
              * FileShare.
              */
-            public Builder fileShare(java.util.List < FileShare> fileShare) {
+            public Builder fileShare(java.util.List<FileShare> fileShare) {
                 this.fileShare = fileShare;
                 return this;
             }

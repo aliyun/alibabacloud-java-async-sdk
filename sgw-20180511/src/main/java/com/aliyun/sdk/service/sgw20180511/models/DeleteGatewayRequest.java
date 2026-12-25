@@ -1,32 +1,37 @@
 // This file is auto-generated, don't edit it. Thanks.
 package com.aliyun.sdk.service.sgw20180511.models;
 
-import com.aliyun.core.annotation.*;
+import com.aliyun.sdk.gateway.pop.*;
+import darabonba.core.*;
+import darabonba.core.async.*;
+import darabonba.core.sync.*;
+import darabonba.core.client.*;
 import darabonba.core.RequestModel;
 import darabonba.core.TeaModel;
 import com.aliyun.sdk.gateway.pop.models.*;
 
 /**
+ * 
  * {@link DeleteGatewayRequest} extends {@link RequestModel}
  *
  * <p>DeleteGatewayRequest</p>
  */
 public class DeleteGatewayRequest extends Request {
-    @Query
-    @NameInMap("GatewayId")
-    @Validation(required = true)
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("GatewayId")
+    @com.aliyun.core.annotation.Validation(required = true)
     private String gatewayId;
 
-    @Query
-    @NameInMap("ReasonDetail")
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ReasonDetail")
     private String reasonDetail;
 
-    @Query
-    @NameInMap("ReasonType")
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ReasonType")
     private String reasonType;
 
-    @Query
-    @NameInMap("SecurityToken")
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("SecurityToken")
     private String securityToken;
 
     private DeleteGatewayRequest(Builder builder) {
@@ -45,7 +50,7 @@ public class DeleteGatewayRequest extends Request {
         return builder().build();
     }
 
-    @Override
+@Override
     public Builder toBuilder() {
         return new Builder(this);
     }
@@ -97,7 +102,11 @@ public class DeleteGatewayRequest extends Request {
         } 
 
         /**
-         * GatewayId.
+         * <p>The gateway ID.</p>
+         * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>gw-0001xv7je3580031****</p>
          */
         public Builder gatewayId(String gatewayId) {
             this.putQueryParameter("GatewayId", gatewayId);
@@ -106,7 +115,10 @@ public class DeleteGatewayRequest extends Request {
         }
 
         /**
-         * ReasonDetail.
+         * <p>The detailed reason for deleting the gateway.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Gateway testing completed, no longer needed</p>
          */
         public Builder reasonDetail(String reasonDetail) {
             this.putQueryParameter("ReasonDetail", reasonDetail);
@@ -115,7 +127,16 @@ public class DeleteGatewayRequest extends Request {
         }
 
         /**
-         * ReasonType.
+         * <p>The reason for deleting the gateway. Valid values:</p>
+         * <ul>
+         * <li>REASON1: The gateway costs are too high.</li>
+         * <li>REASON2: The gateway was used for testing and is no longer needed.</li>
+         * <li>REASON3: The features or performance of the gateway do not meet business requirements.</li>
+         * <li>REASON4: You want to request new features for the gateway.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>REASON2</p>
          */
         public Builder reasonType(String reasonType) {
             this.putQueryParameter("ReasonType", reasonType);
