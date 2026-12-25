@@ -22,6 +22,14 @@ public class UpdateKnowledgeSpaceRequest extends Request {
     private String description;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("EmbeddingDimension")
+    private Integer embeddingDimension;
+
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("EmbeddingModel")
+    private String embeddingModel;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("KnowledgeSpaceId")
     @com.aliyun.core.annotation.Validation(required = true)
     private String knowledgeSpaceId;
@@ -50,6 +58,8 @@ public class UpdateKnowledgeSpaceRequest extends Request {
     private UpdateKnowledgeSpaceRequest(Builder builder) {
         super(builder);
         this.description = builder.description;
+        this.embeddingDimension = builder.embeddingDimension;
+        this.embeddingModel = builder.embeddingModel;
         this.knowledgeSpaceId = builder.knowledgeSpaceId;
         this.LLMModel = builder.LLMModel;
         this.name = builder.name;
@@ -76,6 +86,20 @@ public class UpdateKnowledgeSpaceRequest extends Request {
      */
     public String getDescription() {
         return this.description;
+    }
+
+    /**
+     * @return embeddingDimension
+     */
+    public Integer getEmbeddingDimension() {
+        return this.embeddingDimension;
+    }
+
+    /**
+     * @return embeddingModel
+     */
+    public String getEmbeddingModel() {
+        return this.embeddingModel;
     }
 
     /**
@@ -122,6 +146,8 @@ public class UpdateKnowledgeSpaceRequest extends Request {
 
     public static final class Builder extends Request.Builder<UpdateKnowledgeSpaceRequest, Builder> {
         private String description; 
+        private Integer embeddingDimension; 
+        private String embeddingModel; 
         private String knowledgeSpaceId; 
         private String LLMModel; 
         private String name; 
@@ -136,6 +162,8 @@ public class UpdateKnowledgeSpaceRequest extends Request {
         private Builder(UpdateKnowledgeSpaceRequest request) {
             super(request);
             this.description = request.description;
+            this.embeddingDimension = request.embeddingDimension;
+            this.embeddingModel = request.embeddingModel;
             this.knowledgeSpaceId = request.knowledgeSpaceId;
             this.LLMModel = request.LLMModel;
             this.name = request.name;
@@ -153,6 +181,30 @@ public class UpdateKnowledgeSpaceRequest extends Request {
         public Builder description(String description) {
             this.putQueryParameter("Description", description);
             this.description = description;
+            return this;
+        }
+
+        /**
+         * <p>The new vector dimensions. If only the vector dimensions are modified, the current embedding model is retained.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1536</p>
+         */
+        public Builder embeddingDimension(Integer embeddingDimension) {
+            this.putQueryParameter("EmbeddingDimension", embeddingDimension);
+            this.embeddingDimension = embeddingDimension;
+            return this;
+        }
+
+        /**
+         * <p>The name of the new embedding model for the knowledge base. If omitted, the current model is retained. Changing this value triggers a rebuild of the affected vector indexes.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>qwen3.7-text-embedding</p>
+         */
+        public Builder embeddingModel(String embeddingModel) {
+            this.putQueryParameter("EmbeddingModel", embeddingModel);
+            this.embeddingModel = embeddingModel;
             return this;
         }
 
@@ -219,7 +271,10 @@ public class UpdateKnowledgeSpaceRequest extends Request {
         }
 
         /**
-         * <p>The default chunking strategy configuration for the knowledge space. Simple strategies and composite strategies matched by content type are supported.</p>
+         * <p>The default chunking strategy configuration for the knowledge base. If omitted, the existing chunking strategy is retained. Supports simple strategies and composite strategies matched by content type.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;DefaultStrategy&quot;:{&quot;Type&quot;:&quot;hybrid&quot;}}</p>
          */
         public Builder shardingStrategyConfig(ShardingStrategyConfig shardingStrategyConfig) {
             String shardingStrategyConfigShrink = shrink(shardingStrategyConfig, "ShardingStrategyConfig", "json");
@@ -369,7 +424,7 @@ public class UpdateKnowledgeSpaceRequest extends Request {
             } 
 
             /**
-             * <p>The parameters of the default chunking strategy. MaxTokens and MergePeers take effect only when Type is set to hybrid.</p>
+             * <p>The parameters for the default chunking strategy. MaxTokens and MergePeers can be specified only when Type is set to hybrid.</p>
              */
             public Builder parameters(Parameters parameters) {
                 this.parameters = parameters;
@@ -377,7 +432,7 @@ public class UpdateKnowledgeSpaceRequest extends Request {
             }
 
             /**
-             * <p>The type of the default chunking strategy. Valid values: hybrid and hierarchical.</p>
+             * <p>The type of the default chunking strategy. Required when DefaultStrategy is specified. Valid values: hybrid or hierarchical.</p>
              * 
              * <strong>example:</strong>
              * <p>hybrid</p>
@@ -434,7 +489,7 @@ public class UpdateKnowledgeSpaceRequest extends Request {
             } 
 
             /**
-             * <p>The content type. Currently, only table is supported.</p>
+             * <p>The content type. Required when Match is specified. Currently, only table is supported.</p>
              * 
              * <strong>example:</strong>
              * <p>table</p>
@@ -585,7 +640,7 @@ public class UpdateKnowledgeSpaceRequest extends Request {
             } 
 
             /**
-             * <p>The chunking strategy parameters for the override rule. MaxTokens takes effect only when Type is set to hybrid. MarkdownTables supports auto, on, or off.</p>
+             * <p>The chunking strategy parameters for the override rule. MaxTokens can be specified only when Type is set to hybrid. MarkdownTables supports auto, on, or off.</p>
              */
             public Builder parameters(StrategyParameters parameters) {
                 this.parameters = parameters;
@@ -593,7 +648,7 @@ public class UpdateKnowledgeSpaceRequest extends Request {
             }
 
             /**
-             * <p>The type of the chunking strategy used after a rule is matched. Valid values: hybrid and hierarchical.</p>
+             * <p>The type of the chunking strategy for the rule. Required when Strategy is specified. Valid values: hybrid or hierarchical.</p>
              * 
              * <strong>example:</strong>
              * <p>hierarchical</p>
@@ -663,7 +718,7 @@ public class UpdateKnowledgeSpaceRequest extends Request {
             } 
 
             /**
-             * <p>The match conditions of the rule. Currently, only exact match for table content by content type is supported.</p>
+             * <p>The match condition for the rule. Required when a rule is specified. Matches table content by exact match on content type.</p>
              */
             public Builder match(Match match) {
                 this.match = match;
@@ -671,7 +726,7 @@ public class UpdateKnowledgeSpaceRequest extends Request {
             }
 
             /**
-             * <p>The chunking strategy used after a successful match.</p>
+             * <p>The chunking strategy for the rule. Required when a rule is specified. This strategy is used after a successful match.</p>
              */
             public Builder strategy(Strategy strategy) {
                 this.strategy = strategy;
@@ -738,7 +793,7 @@ public class UpdateKnowledgeSpaceRequest extends Request {
             } 
 
             /**
-             * <p>The default chunking strategy. This strategy is used when no rules are matched.</p>
+             * <p>The default chunking strategy. Required when ShardingStrategyConfig is specified. This strategy is used when no rules are matched.</p>
              */
             public Builder defaultStrategy(DefaultStrategy defaultStrategy) {
                 this.defaultStrategy = defaultStrategy;
@@ -746,7 +801,7 @@ public class UpdateKnowledgeSpaceRequest extends Request {
             }
 
             /**
-             * <p>The list of override rules matched in sequence. Currently, a maximum of one exact match rule with ContentType set to table is supported.</p>
+             * <p>The list of optional override rules. Currently, a maximum of one rule is supported. Each rule must specify both Match and Strategy.</p>
              */
             public Builder rules(java.util.List<Rules> rules) {
                 this.rules = rules;
