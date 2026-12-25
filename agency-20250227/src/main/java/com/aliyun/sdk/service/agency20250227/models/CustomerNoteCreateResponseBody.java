@@ -176,7 +176,7 @@ public class CustomerNoteCreateResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The message returned for the request.</p>
+         * <p>The message returned in the response.</p>
          * 
          * <strong>example:</strong>
          * <p>Success</p>
@@ -187,7 +187,7 @@ public class CustomerNoteCreateResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The message. Same as Message.</p>
+         * <p>The message.</p>
          * 
          * <strong>example:</strong>
          * <p>Success</p>

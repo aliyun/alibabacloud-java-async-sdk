@@ -132,7 +132,7 @@ public class GetCustomerListResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The details of the RAM access denial.</p>
+         * <p>The details of the RAM permission denial.</p>
          * 
          * <strong>example:</strong>
          * <p>None</p>
@@ -506,7 +506,12 @@ public class GetCustomerListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The account association type. Valid values: 1 (cloud association) and 2 (MaaS association). For customers with both associations, two rows with the same UID may be returned.</p>
+             * <p>The account association type. Valid values:</p>
+             * <ul>
+             * <li>1: Cloud association.</li>
+             * <li>2: MaaS association.
+             * For customers with both associations, two rows with the same UID may be returned.</li>
+             * </ul>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -554,7 +559,7 @@ public class GetCustomerListResponseBody extends TeaModel {
              * <ul>
              * <li>1: Domestic channel.</li>
              * <li>2: Partner customer.</li>
-             * <li>3: Customer associated after public pool open report.</li>
+             * <li>3: Customer associated after public pool open reporting.</li>
              * <li>4: International customer.</li>
              * <li>5: Domestic direct sales.</li>
              * <li>6: Telesales.</li>
@@ -597,7 +602,7 @@ public class GetCustomerListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The accounts of the follow-up staff. Multiple accounts are separated by commas.</p>
+             * <p>The accounts of the staff members who follow up with the customer. Multiple accounts are separated by commas.</p>
              * 
              * <strong>example:</strong>
              * <p>12345678,87654321</p>
@@ -608,7 +613,7 @@ public class GetCustomerListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The global consumption tag, such as top customer, key customer, mid-tier customer, or other customer. This parameter is empty for non-cloud associations.</p>
+             * <p>The global consumption tag. Valid values: top customer, key customer, mid-tier customer, and other customer. This parameter is empty for non-cloud associations.</p>
              * 
              * <strong>example:</strong>
              * <p>头部客户</p>
@@ -634,7 +639,7 @@ public class GetCustomerListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The MaaS consumption tag, such as MaaS key customer or MaaS other customer. This parameter has a value only for MaaS associations.</p>
+             * <p>The MaaS consumption tag. Valid values: MaaS key customer and MaaS other customer. This parameter has a value only for MaaS associations.</p>
              * 
              * <strong>example:</strong>
              * <p>MaaS重点客户</p>
@@ -645,7 +650,11 @@ public class GetCustomerListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The pool type. Valid values: 1 (dynamic pool: occupies a job personnel pool quota. If the consumption reaches the target within 30 days after you associate the customer, the customer is transferred to the locked pool and the quota is released) and 2 (locked pool: has no quota limit. If the consumption fails to reach the target for 60 consecutive days, Automatic deactivation is triggered to dissociate the customer).</p>
+             * <p>The pool type. Valid values:</p>
+             * <ul>
+             * <li>1: Dynamic pool. Occupies a quota slot for the job. If the consumption target is met within 30 days after the partner and the customer associate, the customer is transferred to the locked pool and the quota slot is released.</li>
+             * <li>2: Locked pool. Has no quota limit. If the consumption target is not met for 60 consecutive days, the system will dissociate the customer through Automatic deactivation.</li>
+             * </ul>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -656,7 +665,14 @@ public class GetCustomerListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The payment notification status. Valid values: 0 (not pushed), 1 (pending), 2 (in effect), and 3 (voided). This parameter is empty for MaaS associations.</p>
+             * <p>The payment-on-behalf notification status. Valid values:</p>
+             * <ul>
+             * <li>0: Not pushed.</li>
+             * <li>1: Pending to take effect.</li>
+             * <li>2: In effect.</li>
+             * <li>3: Voided.
+             * This parameter is empty for MaaS associations.</li>
+             * </ul>
              * 
              * <strong>example:</strong>
              * <p>2</p>
@@ -689,7 +705,7 @@ public class GetCustomerListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The planned release reason. Valid values:</p>
+             * <p>The reason for the planned release. Valid values:</p>
              * <ul>
              * <li>2: No consumption for 60 days.</li>
              * <li>3: No consumption in the last 12 months.</li>
@@ -721,7 +737,7 @@ public class GetCustomerListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The real-name authentication name.</p>
+             * <p>The real name used for identity verification.</p>
              * 
              * <strong>example:</strong>
              * <p>John Doe</p>
@@ -738,7 +754,7 @@ public class GetCustomerListResponseBody extends TeaModel {
              * <li>2: Public pool without consumption.</li>
              * <li>3: Opportunity report.</li>
              * <li>4: Public pool with consumption.
-             * For MaaS associations, the valid values are:</li>
+             * For MaaS associations, valid values are:</li>
              * <li>1: Purely new.</li>
              * <li>2: Existing account customer.</li>
              * </ul>

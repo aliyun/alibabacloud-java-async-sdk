@@ -59,7 +59,7 @@ public class IntelligenceProcessRecordsRequest extends Request {
         } 
 
         /**
-         * <p>The ID of the lead group.</p>
+         * <p>The intelligence group ID.</p>
          * 
          * <strong>example:</strong>
          * <p>12331</p>

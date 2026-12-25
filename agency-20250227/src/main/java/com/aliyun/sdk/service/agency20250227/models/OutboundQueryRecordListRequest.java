@@ -336,7 +336,7 @@ public class OutboundQueryRecordListRequest extends Request {
         }
 
         /**
-         * <p>The page number. Pages start from 1.</p>
+         * <p>The page number, starting from 1.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -349,7 +349,7 @@ public class OutboundQueryRecordListRequest extends Request {
         }
 
         /**
-         * <p>The number of entries per page. Minimum value: 1. Maximum value: 100. Default value: 50.</p>
+         * <p>The number of entries per page. Valid values: 1 to 100. Default value: 50.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -374,7 +374,7 @@ public class OutboundQueryRecordListRequest extends Request {
         }
 
         /**
-         * <p>The field used for sorting. Valid value: callStartTime.</p>
+         * <p>The field by which to sort. Valid value: callStartTime.</p>
          * 
          * <strong>example:</strong>
          * <p>callStartTime</p>
@@ -386,7 +386,11 @@ public class OutboundQueryRecordListRequest extends Request {
         }
 
         /**
-         * <p>The sort order. Valid values: asc, desc.</p>
+         * <p>The sort order. Valid values:</p>
+         * <ul>
+         * <li>asc: Ascending order.</li>
+         * <li>desc: Descending order.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>desc</p>
@@ -398,7 +402,7 @@ public class OutboundQueryRecordListRequest extends Request {
         }
 
         /**
-         * <p>The UID of the partner whose records you want to view. This parameter takes effect only when called by a primary account and must be consistent with the partner to which the caller belongs. Otherwise, the query is performed based on the caller identity.</p>
+         * <p>The UID of the partner to view. This parameter takes effect only when called by a primary account and must match the partner to which the caller belongs. Otherwise, the query is performed based on the caller&quot;s own identity.</p>
          * 
          * <strong>example:</strong>
          * <p>1234567890123456</p>
@@ -410,7 +414,7 @@ public class OutboundQueryRecordListRequest extends Request {
         }
 
         /**
-         * <p>The UID of the RAM user whose records you want to view. This parameter takes effect only when called by a RAM user and must be consistent with the caller. Otherwise, the query is performed based on the caller identity.</p>
+         * <p>The UID of the RAM user to view. This parameter takes effect only when called by a RAM user and must match the caller&quot;s own UID. Otherwise, the query is performed based on the caller&quot;s own identity.</p>
          * 
          * <strong>example:</strong>
          * <p>1234567890123456</p>

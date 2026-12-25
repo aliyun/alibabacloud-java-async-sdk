@@ -132,7 +132,7 @@ public class IntelligenceProcessRecordsResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The detailed access denial information returned when the RAM user lacks permissions.</p>
+         * <p>The details of the access denial when RAM permissions are insufficient.</p>
          * 
          * <strong>example:</strong>
          * <p>None</p>
@@ -218,9 +218,6 @@ public class IntelligenceProcessRecordsResponseBody extends TeaModel {
      * <p>IntelligenceProcessRecordsResponseBody</p>
      */
     public static class Data extends TeaModel {
-        @com.aliyun.core.annotation.NameInMap("CallSummary")
-        private String callSummary;
-
         @com.aliyun.core.annotation.NameInMap("FeedbackInfo")
         private String feedbackInfo;
 
@@ -246,7 +243,6 @@ public class IntelligenceProcessRecordsResponseBody extends TeaModel {
         private Integer statusBefore;
 
         private Data(Builder builder) {
-            this.callSummary = builder.callSummary;
             this.feedbackInfo = builder.feedbackInfo;
             this.gmtCreate = builder.gmtCreate;
             this.noIntentionReason = builder.noIntentionReason;
@@ -263,13 +259,6 @@ public class IntelligenceProcessRecordsResponseBody extends TeaModel {
 
         public static Data create() {
             return builder().build();
-        }
-
-        /**
-         * @return callSummary
-         */
-        public String getCallSummary() {
-            return this.callSummary;
         }
 
         /**
@@ -329,7 +318,6 @@ public class IntelligenceProcessRecordsResponseBody extends TeaModel {
         }
 
         public static final class Builder {
-            private String callSummary; 
             private String feedbackInfo; 
             private String gmtCreate; 
             private String noIntentionReason; 
@@ -343,7 +331,6 @@ public class IntelligenceProcessRecordsResponseBody extends TeaModel {
             } 
 
             private Builder(Data model) {
-                this.callSummary = model.callSummary;
                 this.feedbackInfo = model.feedbackInfo;
                 this.gmtCreate = model.gmtCreate;
                 this.noIntentionReason = model.noIntentionReason;
@@ -353,17 +340,6 @@ public class IntelligenceProcessRecordsResponseBody extends TeaModel {
                 this.statusAfter = model.statusAfter;
                 this.statusBefore = model.statusBefore;
             } 
-
-            /**
-             * <p>The outbound call summary.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>{&quot;Conversation script&quot;:&quot;Opening greeting, stating partner identity, and ending with an apology&quot;,&quot;Customer interest&quot;:{&quot;Interest&quot;:&quot;None&quot;,&quot;Explicitly rejected&quot;:&quot;No&quot;},&quot;Cloud resource status&quot;:&quot;Not mentioned&quot;,&quot;Contact information&quot;:{&quot;Provided&quot;:&quot;No&quot;,&quot;Contact information&quot;:&quot;None&quot;},&quot;Next action&quot;:{&quot;Mentioned&quot;:&quot;No&quot;,&quot;Follow-up measures&quot;:&quot;None&quot;}}</p>
-             */
-            public Builder callSummary(String callSummary) {
-                this.callSummary = callSummary;
-                return this;
-            }
 
             /**
              * <p>The feedback information.</p>
@@ -388,7 +364,7 @@ public class IntelligenceProcessRecordsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The reason for no interest.</p>
+             * <p>The reason for no intention.</p>
              */
             public Builder noIntentionReason(String noIntentionReason) {
                 this.noIntentionReason = noIntentionReason;
@@ -398,7 +374,7 @@ public class IntelligenceProcessRecordsResponseBody extends TeaModel {
             /**
              * <p>The operator.</p>
              * <ul>
-             * <li>If the operation is performed by the Alibaba Cloud account, the value is the UID of the Alibaba Cloud account.</li>
+             * <li>If the operation is performed by the primary account, the value is the UID of the primary account.</li>
              * <li>If the operation is performed by an employee account, the value is the UID of the employee account.</li>
              * </ul>
              * 
@@ -413,7 +389,7 @@ public class IntelligenceProcessRecordsResponseBody extends TeaModel {
             /**
              * <p>The name of the operator.</p>
              * <ul>
-             * <li>If the operation is performed by the Alibaba Cloud account, the value is the logon name of the Alibaba Cloud account.</li>
+             * <li>If the operation is performed by the primary account, the value is the logon name of the primary account.</li>
              * <li>If the operation is performed by an employee account, the value is the logon name of the employee account.</li>
              * </ul>
              * 
@@ -428,8 +404,8 @@ public class IntelligenceProcessRecordsResponseBody extends TeaModel {
             /**
              * <p>The record type. Valid values:</p>
              * <ul>
-             * <li>create: Creation.</li>
-             * <li>update: Update.</li>
+             * <li>create: creation</li>
+             * <li>update: update</li>
              * </ul>
              * 
              * <strong>example:</strong>

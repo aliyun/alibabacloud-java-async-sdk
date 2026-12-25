@@ -132,7 +132,7 @@ public class OutboundQueryRecordListResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The detailed information about access denial returned when the RAM user does not have the required permissions in the POP API response.</p>
+         * <p>The detailed information about access denial returned in the POP API response when the RAM user lacks permissions.</p>
          * 
          * <strong>example:</strong>
          * <p>{}</p>
@@ -154,7 +154,7 @@ public class OutboundQueryRecordListResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The paginated result of outbound call records.</p>
+         * <p>The paginated results of outbound call records.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -162,7 +162,7 @@ public class OutboundQueryRecordListResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The HTTP status code used in the response of the POP API.</p>
+         * <p>The HTTP status code used in the POP API response.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -218,12 +218,6 @@ public class OutboundQueryRecordListResponseBody extends TeaModel {
      * <p>OutboundQueryRecordListResponseBody</p>
      */
     public static class DataData extends TeaModel {
-        @com.aliyun.core.annotation.NameInMap("AsrText")
-        private String asrText;
-
-        @com.aliyun.core.annotation.NameInMap("AsrTextShow")
-        private String asrTextShow;
-
         @com.aliyun.core.annotation.NameInMap("CallDuration")
         private Long callDuration;
 
@@ -263,24 +257,10 @@ public class OutboundQueryRecordListResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("GmtCreate")
         private String gmtCreate;
 
-        @com.aliyun.core.annotation.NameInMap("HasAsrText")
-        private Boolean hasAsrText;
-
-        @com.aliyun.core.annotation.NameInMap("HasRecording")
-        private Boolean hasRecording;
-
         @com.aliyun.core.annotation.NameInMap("LeadName")
         private String leadName;
 
-        @com.aliyun.core.annotation.NameInMap("RecordingUrl")
-        private String recordingUrl;
-
-        @com.aliyun.core.annotation.NameInMap("Summary")
-        private String summary;
-
         private DataData(Builder builder) {
-            this.asrText = builder.asrText;
-            this.asrTextShow = builder.asrTextShow;
             this.callDuration = builder.callDuration;
             this.callEndTime = builder.callEndTime;
             this.callStartTime = builder.callStartTime;
@@ -294,11 +274,7 @@ public class OutboundQueryRecordListResponseBody extends TeaModel {
             this.customerName = builder.customerName;
             this.customerUid = builder.customerUid;
             this.gmtCreate = builder.gmtCreate;
-            this.hasAsrText = builder.hasAsrText;
-            this.hasRecording = builder.hasRecording;
             this.leadName = builder.leadName;
-            this.recordingUrl = builder.recordingUrl;
-            this.summary = builder.summary;
         }
 
         public static Builder builder() {
@@ -307,20 +283,6 @@ public class OutboundQueryRecordListResponseBody extends TeaModel {
 
         public static DataData create() {
             return builder().build();
-        }
-
-        /**
-         * @return asrText
-         */
-        public String getAsrText() {
-            return this.asrText;
-        }
-
-        /**
-         * @return asrTextShow
-         */
-        public String getAsrTextShow() {
-            return this.asrTextShow;
         }
 
         /**
@@ -415,43 +377,13 @@ public class OutboundQueryRecordListResponseBody extends TeaModel {
         }
 
         /**
-         * @return hasAsrText
-         */
-        public Boolean getHasAsrText() {
-            return this.hasAsrText;
-        }
-
-        /**
-         * @return hasRecording
-         */
-        public Boolean getHasRecording() {
-            return this.hasRecording;
-        }
-
-        /**
          * @return leadName
          */
         public String getLeadName() {
             return this.leadName;
         }
 
-        /**
-         * @return recordingUrl
-         */
-        public String getRecordingUrl() {
-            return this.recordingUrl;
-        }
-
-        /**
-         * @return summary
-         */
-        public String getSummary() {
-            return this.summary;
-        }
-
         public static final class Builder {
-            private String asrText; 
-            private String asrTextShow; 
             private Long callDuration; 
             private String callEndTime; 
             private String callStartTime; 
@@ -465,18 +397,12 @@ public class OutboundQueryRecordListResponseBody extends TeaModel {
             private String customerName; 
             private String customerUid; 
             private String gmtCreate; 
-            private Boolean hasAsrText; 
-            private Boolean hasRecording; 
             private String leadName; 
-            private String recordingUrl; 
-            private String summary; 
 
             private Builder() {
             } 
 
             private Builder(DataData model) {
-                this.asrText = model.asrText;
-                this.asrTextShow = model.asrTextShow;
                 this.callDuration = model.callDuration;
                 this.callEndTime = model.callEndTime;
                 this.callStartTime = model.callStartTime;
@@ -490,34 +416,8 @@ public class OutboundQueryRecordListResponseBody extends TeaModel {
                 this.customerName = model.customerName;
                 this.customerUid = model.customerUid;
                 this.gmtCreate = model.gmtCreate;
-                this.hasAsrText = model.hasAsrText;
-                this.hasRecording = model.hasRecording;
                 this.leadName = model.leadName;
-                this.recordingUrl = model.recordingUrl;
-                this.summary = model.summary;
             } 
-
-            /**
-             * <p>The content of the ASR transcript.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>The customer expressed a purchase intention recently..</p>
-             */
-            public Builder asrText(String asrText) {
-                this.asrText = asrText;
-                return this;
-            }
-
-            /**
-             * <p>The display content of the ASR transcript. It is a JSON array string concatenated sentence by sentence according to the speaker, such as [&quot;Partner: xxx&quot;, &quot;Customer: yyy&quot;].</p>
-             * 
-             * <strong>example:</strong>
-             * <p>[&quot;Partner: Hello, is this Example Technology Co., Ltd.?&quot;, &quot;Customer: Yes, please go ahead.&quot;]</p>
-             */
-            public Builder asrTextShow(String asrTextShow) {
-                this.asrTextShow = asrTextShow;
-                return this;
-            }
 
             /**
              * <p>The duration of the call, in seconds.</p>
@@ -595,7 +495,7 @@ public class OutboundQueryRecordListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the contact. The name is masked by retaining the first character and replacing the remaining characters with asterisks (*).</p>
+             * <p>The name of the contact. The name is desensitized by retaining the first character and replacing the remaining characters with asterisks (*).</p>
              * 
              * <strong>example:</strong>
              * <p>Z*</p>
@@ -606,7 +506,7 @@ public class OutboundQueryRecordListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The contact phone number. The phone number is masked by retaining only the last four digits.</p>
+             * <p>The contact phone number. The number is desensitized by retaining only the last four digits.</p>
              * 
              * <strong>example:</strong>
              * <p>****8000</p>
@@ -628,7 +528,7 @@ public class OutboundQueryRecordListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the customer account. The name is masked by retaining only the last four characters.</p>
+             * <p>The name of the customer account. The name is desensitized by retaining only the last four characters.</p>
              * 
              * <strong>example:</strong>
              * <p>**** Co., Ltd</p>
@@ -650,7 +550,7 @@ public class OutboundQueryRecordListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The UID of the customer. The UID is masked by retaining only the last four digits.</p>
+             * <p>The UID of the customer. The UID is desensitized by retaining only the last four digits.</p>
              * 
              * <strong>example:</strong>
              * <p>****7890</p>
@@ -672,22 +572,6 @@ public class OutboundQueryRecordListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether an ASR transcript is available.</p>
-             */
-            public Builder hasAsrText(Boolean hasAsrText) {
-                this.hasAsrText = hasAsrText;
-                return this;
-            }
-
-            /**
-             * <p>Indicates whether a recording is available.</p>
-             */
-            public Builder hasRecording(Boolean hasRecording) {
-                this.hasRecording = hasRecording;
-                return this;
-            }
-
-            /**
              * <p>The name of the lead.</p>
              * 
              * <strong>example:</strong>
@@ -695,28 +579,6 @@ public class OutboundQueryRecordListResponseBody extends TeaModel {
              */
             public Builder leadName(String leadName) {
                 this.leadName = leadName;
-                return this;
-            }
-
-            /**
-             * <p>The signed URL for recording playback. The URL is valid for 2 hours.</p>
-             * 
-             * <strong>example:</strong>
-             * <p><a href="https://oss.example.com/record/cti-20261118-0001.wav?sign=xxx">https://oss.example.com/record/cti-20261118-0001.wav?sign=xxx</a></p>
-             */
-            public Builder recordingUrl(String recordingUrl) {
-                this.recordingUrl = recordingUrl;
-                return this;
-            }
-
-            /**
-             * <p>The summary of the call.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>The customer has an intention to purchase cloud servers and agreed to further communicate next week</p>
-             */
-            public Builder summary(String summary) {
-                this.summary = summary;
                 return this;
             }
 
@@ -1002,7 +864,7 @@ public class OutboundQueryRecordListResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The detailed information about access denial returned when the RAM user does not have the required permissions in the POP API response.</p>
+             * <p>The detailed information about access denial returned in the POP API response when the RAM user lacks permissions.</p>
              * 
              * <strong>example:</strong>
              * <p>{}</p>
@@ -1032,7 +894,7 @@ public class OutboundQueryRecordListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The HTTP status code used in the response of the POP API.</p>
+             * <p>The HTTP status code used in the POP API response.</p>
              * 
              * <strong>example:</strong>
              * <p>200</p>

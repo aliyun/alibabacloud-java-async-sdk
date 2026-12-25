@@ -398,7 +398,7 @@ public class GetCustomerListRequest extends Request {
          * <ul>
          * <li>1: Domestic channel.</li>
          * <li>2: Partner customer.</li>
-         * <li>3: Customer associated after public pool open report.</li>
+         * <li>3: Customer associated after public pool open reporting.</li>
          * <li>4: International customer.</li>
          * <li>5: Domestic direct sales.</li>
          * <li>6: Telesales.</li>
@@ -416,7 +416,7 @@ public class GetCustomerListRequest extends Request {
         }
 
         /**
-         * <p>The account ID of the customer.</p>
+         * <p>The account ID, which is the customer UID.</p>
          * 
          * <strong>example:</strong>
          * <p>123456</p>
@@ -444,7 +444,7 @@ public class GetCustomerListRequest extends Request {
         }
 
         /**
-         * <p>The global consumption tags. Multiple values are supported. Pass the Chinese tags. Valid values: 头部客户, 重点客户, 腰部客户, and 其他客户.</p>
+         * <p>The global consumption tags. Multiple values are supported. Pass the Chinese tags: 头部客户, 重点客户, 腰部客户, or 其他客户.</p>
          */
         public Builder globalConsumptionTag(java.util.List<String> globalConsumptionTag) {
             String globalConsumptionTagShrink = shrink(globalConsumptionTag, "GlobalConsumptionTag", "json");
@@ -470,7 +470,7 @@ public class GetCustomerListRequest extends Request {
         }
 
         /**
-         * <p>The MaaS consumption tags. Multiple values are supported. Pass the Chinese tags. Valid values: MaaS重点 and MaaS其他.</p>
+         * <p>The MaaS consumption tags. Multiple values are supported. Pass the Chinese tags: MaaS重点 or MaaS其他.</p>
          */
         public Builder maasConsumptionTag(java.util.List<String> maasConsumptionTag) {
             String maasConsumptionTagShrink = shrink(maasConsumptionTag, "MaasConsumptionTag", "json");
@@ -480,10 +480,10 @@ public class GetCustomerListRequest extends Request {
         }
 
         /**
-         * <p>The library to which you associate the MaaS customer. Valid values:</p>
+         * <p>The library to which the MaaS association belongs. Valid values:</p>
          * <ul>
          * <li>1: Dynamic library. Occupies a capacity slot for job personnel. If the consumption reaches the standard within 30 days after you associate the customer, the customer is transferred to the locked library and the capacity slot is released.</li>
-         * <li>2: Locked library. Has no capacity limit. If the consumption fails to reach the standard for 60 consecutive days, the customer is automatically dissociated.</li>
+         * <li>2: Locked library. Has no capacity limit. If the consumption fails to reach the standard for 60 consecutive days, the association is automatically dissociated.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -587,7 +587,7 @@ public class GetCustomerListRequest extends Request {
         }
 
         /**
-         * <p>The planned release reason. Valid values:</p>
+         * <p>The reason for the planned release. Valid values:</p>
          * <ul>
          * <li>2: No consumption for 60 days.</li>
          * <li>3: No consumption in the last 12 months.</li>
@@ -609,7 +609,7 @@ public class GetCustomerListRequest extends Request {
         }
 
         /**
-         * <p>The real-name authentication name.</p>
+         * <p>The real name used for identity verification.</p>
          * 
          * <strong>example:</strong>
          * <p>John Doe</p>
@@ -627,7 +627,7 @@ public class GetCustomerListRequest extends Request {
          * <li>2: Public pool without consumption.</li>
          * <li>3: Opportunity report.</li>
          * <li>4: Public pool with consumption.
-         * For MaaS associations, the valid values are:</li>
+         * For MaaS associations, valid values are:</li>
          * <li>1: Purely new.</li>
          * <li>2: Existing account customer.</li>
          * </ul>

@@ -229,7 +229,7 @@ public class GetIntlCommissionDetailFileListResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The push status of the file to OSS. Valid values: Initialized, Processing, Succeeded, Failed.</p>
+             * <p>The push status of the OSS file. Valid values: Initialized, Processing, Succeeded, and Failed.</p>
              * 
              * <strong>example:</strong>
              * <p>PROCESSING</p>

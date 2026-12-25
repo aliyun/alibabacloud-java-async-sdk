@@ -133,7 +133,7 @@ public class GetSubPartnerListResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The message returned.</p>
+         * <p>The returned message.</p>
          * 
          * <strong>example:</strong>
          * <p>Success</p>
@@ -155,7 +155,7 @@ public class GetSubPartnerListResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The number of secondary distributors returned per page. Maximum value: 100.</p>
+         * <p>The number of sub-partners returned on each page. Maximum value: 100.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -167,7 +167,7 @@ public class GetSubPartnerListResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID.</p>
+         * <p>The ID of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>9C14ADFE-DF0A-54D4-8BD5-45D0839246B4</p>
@@ -178,7 +178,7 @@ public class GetSubPartnerListResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The list of secondary distributors.</p>
+         * <p>The list of sub-partners.</p>
          */
         public Builder subPartnerList(java.util.List<SubPartnerList> subPartnerList) {
             this.subPartnerList = subPartnerList;
@@ -197,7 +197,7 @@ public class GetSubPartnerListResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of entries that match the query conditions.</p>
+         * <p>The total number of entries that meet the query conditions.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -396,10 +396,10 @@ public class GetSubPartnerListResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The detailed registered address.</p>
+             * <p>The detailed address where the sub-partner is registered.</p>
              * 
              * <strong>example:</strong>
-             * <p>xxx Street, No. xxx</p>
+             * <p>No. xxx, xxx Street</p>
              */
             public Builder address(String address) {
                 this.address = address;
@@ -407,7 +407,7 @@ public class GetSubPartnerListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The agreement status code.</p>
+             * <p>The code of the agreement status.</p>
              * 
              * <strong>example:</strong>
              * <p>ACTIVE_PERIOD</p>
@@ -421,7 +421,7 @@ public class GetSubPartnerListResponseBody extends TeaModel {
              * <p>The description of the agreement status.</p>
              * 
              * <strong>example:</strong>
-             * <p>Effective period</p>
+             * <p>Active period</p>
              */
             public Builder agreementStatusDesc(String agreementStatusDesc) {
                 this.agreementStatusDesc = agreementStatusDesc;
@@ -429,7 +429,7 @@ public class GetSubPartnerListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The city of the registered address.</p>
+             * <p>The city where the sub-partner is registered.</p>
              * 
              * <strong>example:</strong>
              * <p>Hangzhou</p>
@@ -440,10 +440,10 @@ public class GetSubPartnerListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the secondary distributor.</p>
+             * <p>The name of the sub-partner.</p>
              * 
              * <strong>example:</strong>
-             * <p>xxx Co., Ltd.</p>
+             * <p>xxx Co., Ltd</p>
              */
             public Builder companyName(String companyName) {
                 this.companyName = companyName;
@@ -462,7 +462,7 @@ public class GetSubPartnerListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The district or county of the registered address.</p>
+             * <p>The district where the sub-partner is registered.</p>
              * 
              * <strong>example:</strong>
              * <p>Xihu District</p>
@@ -473,7 +473,7 @@ public class GetSubPartnerListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the secondary distributor first joined.</p>
+             * <p>The time when the sub-partner was initially onboarded.</p>
              * 
              * <strong>example:</strong>
              * <p>2000-01-01</p>
@@ -484,10 +484,10 @@ public class GetSubPartnerListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the primary account of the secondary distributor.</p>
+             * <p>The name of the main account of the sub-partner.</p>
              * 
              * <strong>example:</strong>
-             * <p>Primary account of xxxxxx Co., Ltd.</p>
+             * <p>xxxxxx Co., Ltd. main account</p>
              */
             public Builder masterAccount(String masterAccount) {
                 this.masterAccount = masterAccount;
@@ -495,7 +495,7 @@ public class GetSubPartnerListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The UID of the primary account of the secondary distributor.</p>
+             * <p>The UID of the main account of the sub-partner.</p>
              * 
              * <strong>example:</strong>
              * <p>123456</p>
@@ -506,7 +506,7 @@ public class GetSubPartnerListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The PID of the secondary distributor.</p>
+             * <p>The PID of the sub-partner.</p>
              * 
              * <strong>example:</strong>
              * <p>P123456</p>
@@ -517,7 +517,7 @@ public class GetSubPartnerListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The province of the registered address.</p>
+             * <p>The province where the sub-partner is registered.</p>
              * 
              * <strong>example:</strong>
              * <p>Zhejiang Province</p>
