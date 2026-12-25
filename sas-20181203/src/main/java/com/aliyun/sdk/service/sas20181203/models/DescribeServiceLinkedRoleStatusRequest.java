@@ -18,11 +18,16 @@ import com.aliyun.sdk.gateway.pop.models.*;
  */
 public class DescribeServiceLinkedRoleStatusRequest extends Request {
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("ServiceLinkedRole")
     private String serviceLinkedRole;
 
     private DescribeServiceLinkedRoleStatusRequest(Builder builder) {
         super(builder);
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.serviceLinkedRole = builder.serviceLinkedRole;
     }
 
@@ -40,6 +45,13 @@ public class DescribeServiceLinkedRoleStatusRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return serviceLinkedRole
      */
     public String getServiceLinkedRole() {
@@ -47,6 +59,7 @@ public class DescribeServiceLinkedRoleStatusRequest extends Request {
     }
 
     public static final class Builder extends Request.Builder<DescribeServiceLinkedRoleStatusRequest, Builder> {
+        private Long resourceDirectoryAccountId; 
         private String serviceLinkedRole; 
 
         private Builder() {
@@ -55,14 +68,24 @@ public class DescribeServiceLinkedRoleStatusRequest extends Request {
 
         private Builder(DescribeServiceLinkedRoleStatusRequest request) {
             super(request);
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.serviceLinkedRole = request.serviceLinkedRole;
         } 
 
         /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+            return this;
+        }
+
+        /**
          * <p>The service-linked role. Default value: <strong>AliyunServiceRoleForSas</strong>. Valid values:</p>
          * <ul>
-         * <li><strong>AliyunServiceRoleForSas</strong>: the service-linked role of Security Center. Security Center assumes this role to access the resources of other cloud services within your account.</li>
-         * <li><strong>AliyunServiceRoleForSasCspm</strong>: the service-linked role of Security Center-CSPM. Security Center-CSPM assumes this role to access the resources of other cloud services within your account.</li>
+         * <li><strong>AliyunServiceRoleForSas</strong>: the service-linked role for Security Center. Security Center uses this role to access your resources in other Alibaba Cloud services.</li>
+         * <li><strong>AliyunServiceRoleForSasCspm</strong>: the service-linked role for Cloud Security Posture Management (CSPM). CSPM uses this role to access your resources in other Alibaba Cloud services.</li>
          * </ul>
          * 
          * <strong>example:</strong>

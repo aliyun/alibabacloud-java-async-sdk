@@ -26,6 +26,10 @@ public class GetAppNetworkRequest extends Request {
     private Long endTime;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("StartTime")
     private Long startTime;
 
@@ -33,6 +37,7 @@ public class GetAppNetworkRequest extends Request {
         super(builder);
         this.clusterId = builder.clusterId;
         this.endTime = builder.endTime;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.startTime = builder.startTime;
     }
 
@@ -64,6 +69,13 @@ public class GetAppNetworkRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return startTime
      */
     public Long getStartTime() {
@@ -73,6 +85,7 @@ public class GetAppNetworkRequest extends Request {
     public static final class Builder extends Request.Builder<GetAppNetworkRequest, Builder> {
         private String clusterId; 
         private Long endTime; 
+        private Long resourceDirectoryAccountId; 
         private Long startTime; 
 
         private Builder() {
@@ -83,6 +96,7 @@ public class GetAppNetworkRequest extends Request {
             super(request);
             this.clusterId = request.clusterId;
             this.endTime = request.endTime;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.startTime = request.startTime;
         } 
 
@@ -103,9 +117,9 @@ public class GetAppNetworkRequest extends Request {
         }
 
         /**
-         * <p>The timestamp of the end time. Unit: milliseconds.</p>
+         * <p>The end timestamp. Unit: milliseconds.</p>
          * <blockquote>
-         * <p>Both <strong>StartTime</strong> and <strong>EndTime</strong> are required. <strong>StartTime</strong> must be earlier than <strong>EndTime</strong>, and the interval between them cannot exceed 7 days. If either parameter is not provided or the requirements are not met, the API returns HTTP 400 with the error code -101.</p>
+         * <p>Both <strong>StartTime</strong> and <strong>EndTime</strong> are required, and <strong>StartTime</strong> must be earlier than <strong>EndTime</strong>. The interval between them cannot exceed 7 days. If either parameter is not provided or the requirements are not met, the API returns HTTP 400 with the error code -101.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -118,9 +132,18 @@ public class GetAppNetworkRequest extends Request {
         }
 
         /**
-         * <p>The timestamp of the start time. Unit: milliseconds.</p>
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+            return this;
+        }
+
+        /**
+         * <p>The start timestamp. Unit: milliseconds.</p>
          * <blockquote>
-         * <p>Both <strong>StartTime</strong> and <strong>EndTime</strong> are required. <strong>StartTime</strong> must be earlier than <strong>EndTime</strong>, and the interval between them cannot exceed 7 days. If either parameter is not provided or the requirements are not met, the API returns HTTP 400 with the error code -101.</p>
+         * <p>Both <strong>StartTime</strong> and <strong>EndTime</strong> are required, and <strong>StartTime</strong> must be earlier than <strong>EndTime</strong>. The interval between them cannot exceed 7 days. If either parameter is not provided or the requirements are not met, the API returns HTTP 400 with the error code -101.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>

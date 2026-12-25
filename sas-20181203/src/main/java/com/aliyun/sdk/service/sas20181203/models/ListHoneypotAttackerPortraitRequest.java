@@ -34,6 +34,10 @@ public class ListHoneypotAttackerPortraitRequest extends Request {
     private Integer pageSize;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("SrcIp")
     private String srcIp;
 
@@ -47,6 +51,7 @@ public class ListHoneypotAttackerPortraitRequest extends Request {
         this.endTimeStamp = builder.endTimeStamp;
         this.lang = builder.lang;
         this.pageSize = builder.pageSize;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.srcIp = builder.srcIp;
         this.startTimeStamp = builder.startTimeStamp;
     }
@@ -93,6 +98,13 @@ public class ListHoneypotAttackerPortraitRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return srcIp
      */
     public String getSrcIp() {
@@ -111,6 +123,7 @@ public class ListHoneypotAttackerPortraitRequest extends Request {
         private Long endTimeStamp; 
         private String lang; 
         private Integer pageSize; 
+        private Long resourceDirectoryAccountId; 
         private String srcIp; 
         private Long startTimeStamp; 
 
@@ -124,12 +137,13 @@ public class ListHoneypotAttackerPortraitRequest extends Request {
             this.endTimeStamp = request.endTimeStamp;
             this.lang = request.lang;
             this.pageSize = request.pageSize;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.srcIp = request.srcIp;
             this.startTimeStamp = request.startTimeStamp;
         } 
 
         /**
-         * <p>The page number. Default value: <strong>1</strong>. Pages start from page 1.</p>
+         * <p>Specifies the page number of the page on which to display the returned results. Default value: <strong>1</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -141,7 +155,7 @@ public class ListHoneypotAttackerPortraitRequest extends Request {
         }
 
         /**
-         * <p>The end of the time range to query. The value is a UNIX timestamp.</p>
+         * <p>The end time in timestamp format.</p>
          * 
          * <strong>example:</strong>
          * <p>1672285044000</p>
@@ -153,12 +167,10 @@ public class ListHoneypotAttackerPortraitRequest extends Request {
         }
 
         /**
-         * <p>The language of the content within the request and response. Default value: <strong>zh</strong>. Valid values:</p>
+         * <p>The language of the request and response. Default value: <strong>zh</strong>. Valid values:</p>
          * <ul>
-         * <li><p><strong>zh</strong>: Chinese</p>
-         * </li>
-         * <li><p><strong>en</strong>: English</p>
-         * </li>
+         * <li><strong>zh</strong>: Chinese</li>
+         * <li><strong>en</strong>: English</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -171,9 +183,9 @@ public class ListHoneypotAttackerPortraitRequest extends Request {
         }
 
         /**
-         * <p>The number of entries per page. Default value: 20. If you leave this parameter empty, 20 entries are returned on each page.</p>
+         * <p>Specifies the maximum number of entries to return on each page for paging in a paged query. Default value: 20. If this parameter is left empty, 20 entries are returned by default.</p>
          * <blockquote>
-         * <p>We recommend that you do not leave this parameter empty.</p>
+         * <p>Specify a value for this parameter.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -182,6 +194,21 @@ public class ListHoneypotAttackerPortraitRequest extends Request {
         public Builder pageSize(Integer pageSize) {
             this.putQueryParameter("PageSize", pageSize);
             this.pageSize = pageSize;
+            return this;
+        }
+
+        /**
+         * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 
@@ -198,7 +225,7 @@ public class ListHoneypotAttackerPortraitRequest extends Request {
         }
 
         /**
-         * <p>The beginning of the time range to query. The value is a UNIX timestamp.</p>
+         * <p>The start time in timestamp format.</p>
          * 
          * <strong>example:</strong>
          * <p>1672249044000</p>

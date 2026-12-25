@@ -30,6 +30,10 @@ public class GetOpaClusterLabelListRequest extends Request {
     private Integer pageSize;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("TagName")
     private String tagName;
 
@@ -38,6 +42,7 @@ public class GetOpaClusterLabelListRequest extends Request {
         this.clusterId = builder.clusterId;
         this.currentPage = builder.currentPage;
         this.pageSize = builder.pageSize;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.tagName = builder.tagName;
     }
 
@@ -76,6 +81,13 @@ public class GetOpaClusterLabelListRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return tagName
      */
     public String getTagName() {
@@ -86,6 +98,7 @@ public class GetOpaClusterLabelListRequest extends Request {
         private String clusterId; 
         private Integer currentPage; 
         private Integer pageSize; 
+        private Long resourceDirectoryAccountId; 
         private String tagName; 
 
         private Builder() {
@@ -97,13 +110,14 @@ public class GetOpaClusterLabelListRequest extends Request {
             this.clusterId = request.clusterId;
             this.currentPage = request.currentPage;
             this.pageSize = request.pageSize;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.tagName = request.tagName;
         } 
 
         /**
-         * <p>The ID of the cluster to which the container belongs.</p>
+         * <p>The ID of the container cluster to query.</p>
          * <blockquote>
-         * <p>You can call the <a href="https://help.aliyun.com/document_detail/182997.html">DescribeGroupedContainerInstances</a> operation to query the IDs of clusters.</p>
+         * <p>You can call the <a href="https://help.aliyun.com/document_detail/182997.html">DescribeGroupedContainerInstances</a> operation to obtain this parameter.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -116,7 +130,7 @@ public class GetOpaClusterLabelListRequest extends Request {
         }
 
         /**
-         * <p>The page number.</p>
+         * <p>The number of the current page when paging.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -128,9 +142,9 @@ public class GetOpaClusterLabelListRequest extends Request {
         }
 
         /**
-         * <p>The number of entries per page. Default value: 200. If you leave the PageSize parameter empty, 200 entries are returned by default. Maximum value: 200.</p>
+         * <p>The maximum number of entries to return on each page when paging. Default value: 200. Maximum value: 200. If this parameter is left empty, 200 entries are returned by default.</p>
          * <blockquote>
-         * <p>We recommend that you do not leave this parameter empty.</p>
+         * <p>Specify a value for the PageSize parameter.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -143,7 +157,16 @@ public class GetOpaClusterLabelListRequest extends Request {
         }
 
         /**
-         * <p>The name of the tag.</p>
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+            return this;
+        }
+
+        /**
+         * <p>The tag name.</p>
          * 
          * <strong>example:</strong>
          * <p>test</p>

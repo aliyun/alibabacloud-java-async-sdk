@@ -106,7 +106,7 @@ public class DescribeImageListByBuildRiskResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The HTTP status code.</p>
+         * <p>The status code.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -117,7 +117,7 @@ public class DescribeImageListByBuildRiskResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The returned data.</p>
+         * <p>The response data.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -125,7 +125,7 @@ public class DescribeImageListByBuildRiskResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The detailed information about the error code.</p>
+         * <p>The error message.</p>
          * 
          * <strong>example:</strong>
          * <p>successful</p>
@@ -136,7 +136,7 @@ public class DescribeImageListByBuildRiskResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID.</p>
+         * <p>The ID of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>52870893-48A7-5A9E-9E05-6253E5B6****</p>
@@ -147,7 +147,7 @@ public class DescribeImageListByBuildRiskResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the call was successful. Valid values:</p>
+         * <p>The status of the API call result. Valid values:</p>
          * <ul>
          * <li><strong>true</strong>: The call was successful.</li>
          * <li><strong>false</strong>: The call failed.</li>
@@ -370,7 +370,7 @@ public class DescribeImageListByBuildRiskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The timestamp of the most recent scan. Unit: milliseconds.</p>
+             * <p>The timestamp of the latest scan. Unit: milliseconds.</p>
              * 
              * <strong>example:</strong>
              * <p>1723710827999</p>
@@ -416,9 +416,9 @@ public class DescribeImageListByBuildRiskResponseBody extends TeaModel {
             /**
              * <p>The risk level. Valid values:</p>
              * <ul>
-             * <li><strong>high</strong></li>
-             * <li><strong>medium</strong></li>
-             * <li><strong>low</strong>.</li>
+             * <li><strong>high</strong>: high risk</li>
+             * <li><strong>medium</strong>: medium risk</li>
+             * <li><strong>low</strong>: low risk</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -432,9 +432,9 @@ public class DescribeImageListByBuildRiskResponseBody extends TeaModel {
             /**
              * <p>The status of the alert event to query. Valid values:</p>
              * <ul>
-             * <li><strong>0</strong>: Unhandled.</li>
-             * <li><strong>1</strong>: Ignored.</li>
-             * <li><strong>2</strong>: False positive.</li>
+             * <li><strong>0</strong>: unhandled</li>
+             * <li><strong>1</strong>: ignored</li>
+             * <li><strong>2</strong>: false positive</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -540,7 +540,7 @@ public class DescribeImageListByBuildRiskResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The page number of the current page in paging query. Default value: <strong>1</strong>.</p>
+             * <p>The page number Settings for the current page during a paged query with paging. Default value: <strong>1</strong>.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -551,9 +551,9 @@ public class DescribeImageListByBuildRiskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The maximum number of entries per page in paging query. Default value: 20. If you leave this parameter empty, 20 entries are returned.</p>
+             * <p>The maximum number of entries to return on each page during a paged query with paging. Default value: 20. If this parameter is left empty, 20 entries are returned by default.</p>
              * <blockquote>
-             * <p>Do not leave PageSize empty.</p>
+             * <p>Specify a value for this parameter.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -565,7 +565,7 @@ public class DescribeImageListByBuildRiskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The total number of entries returned.</p>
+             * <p>The total number of returned entries.</p>
              * 
              * <strong>example:</strong>
              * <p>109</p>

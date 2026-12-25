@@ -41,6 +41,10 @@ public class ListHoneypotProbeRequest extends Request {
     @com.aliyun.core.annotation.NameInMap("ProbeType")
     private String probeType;
 
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
     private ListHoneypotProbeRequest(Builder builder) {
         super(builder);
         this.currentPage = builder.currentPage;
@@ -49,6 +53,7 @@ public class ListHoneypotProbeRequest extends Request {
         this.pageSize = builder.pageSize;
         this.probeStatus = builder.probeStatus;
         this.probeType = builder.probeType;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
     }
 
     public static Builder builder() {
@@ -106,6 +111,13 @@ public class ListHoneypotProbeRequest extends Request {
         return this.probeType;
     }
 
+    /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
     public static final class Builder extends Request.Builder<ListHoneypotProbeRequest, Builder> {
         private Integer currentPage; 
         private String displayName; 
@@ -113,6 +125,7 @@ public class ListHoneypotProbeRequest extends Request {
         private Integer pageSize; 
         private String probeStatus; 
         private String probeType; 
+        private Long resourceDirectoryAccountId; 
 
         private Builder() {
             super();
@@ -126,6 +139,7 @@ public class ListHoneypotProbeRequest extends Request {
             this.pageSize = request.pageSize;
             this.probeStatus = request.probeStatus;
             this.probeType = request.probeType;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
         } 
 
         /**
@@ -220,6 +234,15 @@ public class ListHoneypotProbeRequest extends Request {
         public Builder probeType(String probeType) {
             this.putQueryParameter("ProbeType", probeType);
             this.probeType = probeType;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

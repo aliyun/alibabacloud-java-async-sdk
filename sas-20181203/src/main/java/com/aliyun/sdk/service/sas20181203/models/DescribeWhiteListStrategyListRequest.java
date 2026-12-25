@@ -22,6 +22,10 @@ public class DescribeWhiteListStrategyListRequest extends Request {
     private String lang;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("SourceIp")
     private String sourceIp;
 
@@ -32,6 +36,7 @@ public class DescribeWhiteListStrategyListRequest extends Request {
     private DescribeWhiteListStrategyListRequest(Builder builder) {
         super(builder);
         this.lang = builder.lang;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.sourceIp = builder.sourceIp;
         this.strategyIds = builder.strategyIds;
     }
@@ -57,6 +62,13 @@ public class DescribeWhiteListStrategyListRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return sourceIp
      */
     public String getSourceIp() {
@@ -72,6 +84,7 @@ public class DescribeWhiteListStrategyListRequest extends Request {
 
     public static final class Builder extends Request.Builder<DescribeWhiteListStrategyListRequest, Builder> {
         private String lang; 
+        private Long resourceDirectoryAccountId; 
         private String sourceIp; 
         private String strategyIds; 
 
@@ -82,12 +95,13 @@ public class DescribeWhiteListStrategyListRequest extends Request {
         private Builder(DescribeWhiteListStrategyListRequest request) {
             super(request);
             this.lang = request.lang;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.sourceIp = request.sourceIp;
             this.strategyIds = request.strategyIds;
         } 
 
         /**
-         * <p>The language of the content within the request and response. Default value: <strong>zh</strong>. Valid values:</p>
+         * <p>Specifies the language type for the request and response messages. Default value: <strong>zh</strong>. Valid values:</p>
          * <ul>
          * <li><strong>zh</strong>: Chinese</li>
          * <li><strong>en</strong>: English</li>
@@ -103,7 +117,16 @@ public class DescribeWhiteListStrategyListRequest extends Request {
         }
 
         /**
-         * <p>The source IP address of the request. You do not need to specify this parameter. It is automatically obtained by the system.</p>
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+            return this;
+        }
+
+        /**
+         * <p>The source IP address of the request. You do not need to specify this parameter. The system automatically obtains it.</p>
          * 
          * <strong>example:</strong>
          * <p>116.88.XX.XX</p>
@@ -115,7 +138,7 @@ public class DescribeWhiteListStrategyListRequest extends Request {
         }
 
         /**
-         * <p>The ID of the policy. Separate multiple IDs with commas (,).</p>
+         * <p>The policy IDs. Separate multiple policy IDs with commas (,).</p>
          * 
          * <strong>example:</strong>
          * <p>1,2</p>

@@ -68,6 +68,10 @@ public class ListObjectScanEventRequest extends Request {
     private Long parentEventId;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("RiskLevel")
     private String riskLevel;
 
@@ -101,6 +105,7 @@ public class ListObjectScanEventRequest extends Request {
         this.ossKey = builder.ossKey;
         this.pageSize = builder.pageSize;
         this.parentEventId = builder.parentEventId;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.riskLevel = builder.riskLevel;
         this.source = builder.source;
         this.status = builder.status;
@@ -206,6 +211,13 @@ public class ListObjectScanEventRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return riskLevel
      */
     public String getRiskLevel() {
@@ -253,6 +265,7 @@ public class ListObjectScanEventRequest extends Request {
         private String ossKey; 
         private Integer pageSize; 
         private Long parentEventId; 
+        private Long resourceDirectoryAccountId; 
         private String riskLevel; 
         private String source; 
         private Integer status; 
@@ -277,6 +290,7 @@ public class ListObjectScanEventRequest extends Request {
             this.ossKey = request.ossKey;
             this.pageSize = request.pageSize;
             this.parentEventId = request.parentEventId;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.riskLevel = request.riskLevel;
             this.source = request.source;
             this.status = request.status;
@@ -443,6 +457,15 @@ public class ListObjectScanEventRequest extends Request {
         public Builder parentEventId(Long parentEventId) {
             this.putQueryParameter("ParentEventId", parentEventId);
             this.parentEventId = parentEventId;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

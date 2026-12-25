@@ -25,10 +25,15 @@ public class GetOssScanConfigRequest extends Request {
     @com.aliyun.core.annotation.NameInMap("Id")
     private String id;
 
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
     private GetOssScanConfigRequest(Builder builder) {
         super(builder);
         this.bucketName = builder.bucketName;
         this.id = builder.id;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
     }
 
     public static Builder builder() {
@@ -58,9 +63,17 @@ public class GetOssScanConfigRequest extends Request {
         return this.id;
     }
 
+    /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
     public static final class Builder extends Request.Builder<GetOssScanConfigRequest, Builder> {
         private String bucketName; 
         private String id; 
+        private Long resourceDirectoryAccountId; 
 
         private Builder() {
             super();
@@ -70,6 +83,7 @@ public class GetOssScanConfigRequest extends Request {
             super(request);
             this.bucketName = request.bucketName;
             this.id = request.id;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
         } 
 
         /**
@@ -93,6 +107,15 @@ public class GetOssScanConfigRequest extends Request {
         public Builder id(String id) {
             this.putQueryParameter("Id", id);
             this.id = id;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

@@ -125,7 +125,7 @@ public class DescribeImageEventOperationConditionResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The returned message.</p>
+         * <p>The message returned by the request.</p>
          * 
          * <strong>example:</strong>
          * <p>successful</p>
@@ -147,10 +147,10 @@ public class DescribeImageEventOperationConditionResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the call is successful. Valid values:</p>
+         * <p>Indicates whether the request is successful. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: The call is successful.</li>
-         * <li><strong>false</strong>: The call fails.</li>
+         * <li><strong>true</strong>: The request is successful.</li>
+         * <li><strong>false</strong>: The request fails.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -259,7 +259,7 @@ public class DescribeImageEventOperationConditionResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The match type.</p>
+             * <p>The match types.</p>
              */
             public Builder supportedMisType(java.util.List<String> supportedMisType) {
                 this.supportedMisType = supportedMisType;
@@ -466,7 +466,7 @@ public class DescribeImageEventOperationConditionResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The rule scope.</p>
+             * <p>The rule scopes.</p>
              */
             public Builder scenarios(java.util.List<String> scenarios) {
                 this.scenarios = scenarios;

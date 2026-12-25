@@ -75,8 +75,8 @@ public class DescribeHcExportInfoRequest extends Request {
         /**
          * <p>The ID of the export task.</p>
          * <blockquote>
-         * <p>To obtain the task ID (<strong>Id</strong>), call the <a href="https://help.aliyun.com/document_detail/425092.html">ExportWarning</a> operation.
-         * This parameter is required. If you do not specify this parameter, the API returns HTTP 400 and the error code -101.</p>
+         * <p>The <strong>ExportWarning</strong> operation is deprecated. Call the <a href="~~ExportRecord~~">ExportRecord</a> operation, set <strong>ExportType</strong> to <strong>exportHcWarning</strong> (system baseline risk list) to initiate the export, and use the returned <strong>Id</strong> as the value for this parameter.
+         * This parameter is required. If it is not provided, the API returns HTTP 400 with the error code -101.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -89,7 +89,13 @@ public class DescribeHcExportInfoRequest extends Request {
         }
 
         /**
-         * ResourceDirectoryAccountId.
+         * <p>The ID of the member accounts of the resource folder (Alibaba Cloud account).</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
          */
         public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
             this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);

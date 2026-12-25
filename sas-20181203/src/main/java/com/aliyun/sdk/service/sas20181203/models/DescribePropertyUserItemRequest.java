@@ -30,6 +30,10 @@ public class DescribePropertyUserItemRequest extends Request {
     private Integer pageSize;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("User")
     private String user;
 
@@ -38,6 +42,7 @@ public class DescribePropertyUserItemRequest extends Request {
         this.currentPage = builder.currentPage;
         this.forceFlush = builder.forceFlush;
         this.pageSize = builder.pageSize;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.user = builder.user;
     }
 
@@ -76,6 +81,13 @@ public class DescribePropertyUserItemRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return user
      */
     public String getUser() {
@@ -86,6 +98,7 @@ public class DescribePropertyUserItemRequest extends Request {
         private Integer currentPage; 
         private Boolean forceFlush; 
         private Integer pageSize; 
+        private Long resourceDirectoryAccountId; 
         private String user; 
 
         private Builder() {
@@ -97,14 +110,12 @@ public class DescribePropertyUserItemRequest extends Request {
             this.currentPage = request.currentPage;
             this.forceFlush = request.forceFlush;
             this.pageSize = request.pageSize;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.user = request.user;
         } 
 
         /**
-         * <p>The page number of the current page returned for a paging query.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>1</p>
+         * CurrentPage.
          */
         public Builder currentPage(Integer currentPage) {
             this.putQueryParameter("CurrentPage", currentPage);
@@ -113,14 +124,7 @@ public class DescribePropertyUserItemRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to forcibly refresh the data to be queried. Valid values:</p>
-         * <ul>
-         * <li><strong>true</strong>: Forces a refresh.</li>
-         * <li><strong>false</strong>: Does not force a refresh.</li>
-         * </ul>
-         * 
-         * <strong>example:</strong>
-         * <p>true</p>
+         * ForceFlush.
          */
         public Builder forceFlush(Boolean forceFlush) {
             this.putQueryParameter("ForceFlush", forceFlush);
@@ -129,10 +133,7 @@ public class DescribePropertyUserItemRequest extends Request {
         }
 
         /**
-         * <p>The maximum number of entries returned per page for a paging query.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>2</p>
+         * PageSize.
          */
         public Builder pageSize(Integer pageSize) {
             this.putQueryParameter("PageSize", pageSize);
@@ -141,10 +142,16 @@ public class DescribePropertyUserItemRequest extends Request {
         }
 
         /**
-         * <p>The account information of Asset Fingerprints.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>adm</p>
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+            return this;
+        }
+
+        /**
+         * User.
          */
         public Builder user(String user) {
             this.putQueryParameter("User", user);

@@ -39,6 +39,10 @@ public class ListContainerDefenseRuleRequest extends Request {
     private Integer pageSize;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("RuleType")
     private Integer ruleType;
 
@@ -49,6 +53,7 @@ public class ListContainerDefenseRuleRequest extends Request {
         this.isDefaultRule = builder.isDefaultRule;
         this.lang = builder.lang;
         this.pageSize = builder.pageSize;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.ruleType = builder.ruleType;
     }
 
@@ -101,6 +106,13 @@ public class ListContainerDefenseRuleRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return ruleType
      */
     public Integer getRuleType() {
@@ -113,6 +125,7 @@ public class ListContainerDefenseRuleRequest extends Request {
         private Integer isDefaultRule; 
         private String lang; 
         private Integer pageSize; 
+        private Long resourceDirectoryAccountId; 
         private Integer ruleType; 
 
         private Builder() {
@@ -126,6 +139,7 @@ public class ListContainerDefenseRuleRequest extends Request {
             this.isDefaultRule = request.isDefaultRule;
             this.lang = request.lang;
             this.pageSize = request.pageSize;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.ruleType = request.ruleType;
         } 
 
@@ -139,7 +153,7 @@ public class ListContainerDefenseRuleRequest extends Request {
         }
 
         /**
-         * <p>The page number of the page to return. Default value: <strong>1</strong>.</p>
+         * <p>Specifies the page number of the returned results. Default value: <strong>1</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -151,7 +165,7 @@ public class ListContainerDefenseRuleRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether the rule is a default system rule. &gt;Notice: This parameter is deprecated.</p>
+         * <p>Specifies whether the rule is a default system rule. <notice><strong>[Deprecated]</strong></notice></p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -165,8 +179,8 @@ public class ListContainerDefenseRuleRequest extends Request {
         /**
          * <p>The language of the request and response. Default value: <strong>zh</strong>. Valid values:</p>
          * <ul>
-         * <li><strong>zh</strong>: Chinese</li>
-         * <li><strong>en</strong>: English</li>
+         * <li><strong>zh</strong>: Chinese.</li>
+         * <li><strong>en</strong>: English.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -179,7 +193,10 @@ public class ListContainerDefenseRuleRequest extends Request {
         }
 
         /**
-         * <p>The maximum number of entries to return per page in a paged query. Default value: 20. If this parameter is left empty, 20 entries are returned during paging. We recommend that you do not leave this parameter empty.</p>
+         * <p>Specifies the maximum number of entries to return on each page during a paged query. The default number of entries per page is 20. If the PageSize parameter is left empty, 20 entries are returned by default for paging.</p>
+         * <blockquote>
+         * <p>Specify a value for PageSize.</p>
+         * </blockquote>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -191,10 +208,25 @@ public class ListContainerDefenseRuleRequest extends Request {
         }
 
         /**
+         * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+         * <blockquote>
+         * <p>Invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to retrieve this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+            return this;
+        }
+
+        /**
          * <p>The rule type. Valid values:</p>
          * <ul>
-         * <li>1: system rule</li>
-         * <li>2: user rule</li>
+         * <li>1: System rule.</li>
+         * <li>2: User rule.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -266,9 +298,9 @@ public class ListContainerDefenseRuleRequest extends Request {
             } 
 
             /**
-             * <p>The condition type. The following types are supported:</p>
+             * <p>The condition type. Valid values:</p>
              * <ul>
-             * <li><strong>ruleName</strong>: rule name</li>
+             * <li><strong>ruleName</strong>: The rule name.</li>
              * </ul>
              * 
              * <strong>example:</strong>

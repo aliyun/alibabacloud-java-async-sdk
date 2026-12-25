@@ -42,6 +42,10 @@ public class ListBaselineCheckWhiteRecordRequest extends Request {
     private java.util.List<Long> recordIds;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("Source")
     private String source;
 
@@ -53,6 +57,7 @@ public class ListBaselineCheckWhiteRecordRequest extends Request {
         this.lang = builder.lang;
         this.pageSize = builder.pageSize;
         this.recordIds = builder.recordIds;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.source = builder.source;
     }
 
@@ -112,6 +117,13 @@ public class ListBaselineCheckWhiteRecordRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return source
      */
     public String getSource() {
@@ -125,6 +137,7 @@ public class ListBaselineCheckWhiteRecordRequest extends Request {
         private String lang; 
         private Integer pageSize; 
         private java.util.List<Long> recordIds; 
+        private Long resourceDirectoryAccountId; 
         private String source; 
 
         private Builder() {
@@ -139,6 +152,7 @@ public class ListBaselineCheckWhiteRecordRequest extends Request {
             this.lang = request.lang;
             this.pageSize = request.pageSize;
             this.recordIds = request.recordIds;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.source = request.source;
         } 
 
@@ -153,7 +167,7 @@ public class ListBaselineCheckWhiteRecordRequest extends Request {
         }
 
         /**
-         * <p>The check item name for fuzzy match.</p>
+         * <p>The keyword for fuzzy matching the check item name.</p>
          * 
          * <strong>example:</strong>
          * <p>redis</p>
@@ -165,7 +179,7 @@ public class ListBaselineCheckWhiteRecordRequest extends Request {
         }
 
         /**
-         * <p>The page number of the current page when using paging. The value starts from 1. Default value: 1.</p>
+         * <p>The page number of the current page returned for a paged query. Pages start from 1. Default value: 1.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -177,10 +191,10 @@ public class ListBaselineCheckWhiteRecordRequest extends Request {
         }
 
         /**
-         * <p>The language type for requests and responses. Default value: <strong>zh</strong>. Valid values:</p>
+         * <p>The language of the request and response. Default value: <strong>zh</strong>. Valid values:</p>
          * <ul>
          * <li><strong>zh</strong>: Chinese</li>
-         * <li><strong>en</strong>: English.</li>
+         * <li><strong>en</strong>: English</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -193,7 +207,7 @@ public class ListBaselineCheckWhiteRecordRequest extends Request {
         }
 
         /**
-         * <p>The number of entries per page when using paging.</p>
+         * <p>The number of entries to return on each page for a paged query.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -215,10 +229,19 @@ public class ListBaselineCheckWhiteRecordRequest extends Request {
         }
 
         /**
-         * <p>The data source. If this parameter is left empty, host data is queried by default. Valid values:</p>
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+            return this;
+        }
+
+        /**
+         * <p>The data source. If this parameter is left empty, servers are queried by default. Valid values:</p>
          * <ul>
-         * <li><strong>default</strong>: host</li>
-         * <li><strong>agentless</strong>: agentless.</li>
+         * <li><strong>default</strong>: server</li>
+         * <li><strong>agentless</strong>: agentless</li>
          * </ul>
          * 
          * <strong>example:</strong>

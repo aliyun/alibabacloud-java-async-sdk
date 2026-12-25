@@ -36,6 +36,10 @@ public class ListUniBackupRecordRequest extends Request {
     private Integer pageSize;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("State")
     private String state;
 
@@ -45,6 +49,7 @@ public class ListUniBackupRecordRequest extends Request {
         this.currentPage = builder.currentPage;
         this.machineRemark = builder.machineRemark;
         this.pageSize = builder.pageSize;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.state = builder.state;
     }
 
@@ -90,6 +95,13 @@ public class ListUniBackupRecordRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return state
      */
     public String getState() {
@@ -101,6 +113,7 @@ public class ListUniBackupRecordRequest extends Request {
         private Integer currentPage; 
         private String machineRemark; 
         private Integer pageSize; 
+        private Long resourceDirectoryAccountId; 
         private String state; 
 
         private Builder() {
@@ -113,6 +126,7 @@ public class ListUniBackupRecordRequest extends Request {
             this.currentPage = request.currentPage;
             this.machineRemark = request.machineRemark;
             this.pageSize = request.pageSize;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.state = request.state;
         } 
 
@@ -130,7 +144,7 @@ public class ListUniBackupRecordRequest extends Request {
         }
 
         /**
-         * <p>The Settings of the paging page number for the paged query. Default value: <strong>1</strong>.</p>
+         * <p>The Settings for the page number of the current page during paging in a paged query. Default value: <strong>1</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -142,7 +156,7 @@ public class ListUniBackupRecordRequest extends Request {
         }
 
         /**
-         * <p>The identification information of the server protected by the anti-ransomware policy that you want to query. You can enter the IP address or instance ID of the server.</p>
+         * <p>The identification information of the server protected by the anti-ransomware policy to query. You can enter the IP address or instance ID of the server.</p>
          * 
          * <strong>example:</strong>
          * <p>1.1.XX.XX</p>
@@ -154,7 +168,7 @@ public class ListUniBackupRecordRequest extends Request {
         }
 
         /**
-         * <p>The maximum number of entries to return on each page for the paged query. This paging parameter defines the page size.</p>
+         * <p>The maximum number of entries to return per page during paging in a paged query.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -162,6 +176,15 @@ public class ListUniBackupRecordRequest extends Request {
         public Builder pageSize(Integer pageSize) {
             this.putQueryParameter("PageSize", pageSize);
             this.pageSize = pageSize;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

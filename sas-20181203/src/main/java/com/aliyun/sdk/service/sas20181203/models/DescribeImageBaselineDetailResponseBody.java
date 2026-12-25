@@ -235,7 +235,7 @@ public class DescribeImageBaselineDetailResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The hardening suggestions for the baseline check risk items.</p>
+             * <p>The hardening suggestions for the baseline check risk item.</p>
              * 
              * <strong>example:</strong>
              * <p>Delete the leaked AccessKey information</p>
@@ -260,7 +260,7 @@ public class DescribeImageBaselineDetailResponseBody extends TeaModel {
              * <p>The alias of the baseline sub-item.</p>
              * 
              * <strong>example:</strong>
-             * <p>AccessKey leak</p>
+             * <p>AccessKey leakage</p>
              */
             public Builder baselineItemAlias(String baselineItemAlias) {
                 this.baselineItemAlias = baselineItemAlias;
@@ -282,7 +282,7 @@ public class DescribeImageBaselineDetailResponseBody extends TeaModel {
              * <p>The alias of the baseline main item name.</p>
              * 
              * <strong>example:</strong>
-             * <p>AccessKey leak</p>
+             * <p>AccessKey leakage</p>
              */
             public Builder baselineNameAlias(String baselineNameAlias) {
                 this.baselineNameAlias = baselineNameAlias;
@@ -293,7 +293,7 @@ public class DescribeImageBaselineDetailResponseBody extends TeaModel {
              * <p>The description of the baseline risk item.</p>
              * 
              * <strong>example:</strong>
-             * <p>An AccessKey leak may result in the unauthorized use of the AccessKey</p>
+             * <p>AccessKey leakage may lead to the risk of AccessKey misuse</p>
              */
             public Builder description(String description) {
                 this.description = description;

@@ -43,6 +43,10 @@ public class DescribeImageBaselineItemListRequest extends Request {
     private Integer pageSize;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("ScanRange")
     private java.util.List<String> scanRange;
 
@@ -62,6 +66,7 @@ public class DescribeImageBaselineItemListRequest extends Request {
         this.imageUuid = builder.imageUuid;
         this.lang = builder.lang;
         this.pageSize = builder.pageSize;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.scanRange = builder.scanRange;
         this.status = builder.status;
         this.uuids = builder.uuids;
@@ -123,6 +128,13 @@ public class DescribeImageBaselineItemListRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return scanRange
      */
     public java.util.List<String> getScanRange() {
@@ -150,6 +162,7 @@ public class DescribeImageBaselineItemListRequest extends Request {
         private String imageUuid; 
         private String lang; 
         private Integer pageSize; 
+        private Long resourceDirectoryAccountId; 
         private java.util.List<String> scanRange; 
         private String status; 
         private java.util.List<String> uuids; 
@@ -166,6 +179,7 @@ public class DescribeImageBaselineItemListRequest extends Request {
             this.imageUuid = request.imageUuid;
             this.lang = request.lang;
             this.pageSize = request.pageSize;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.scanRange = request.scanRange;
             this.status = request.status;
             this.uuids = request.uuids;
@@ -245,6 +259,15 @@ public class DescribeImageBaselineItemListRequest extends Request {
         public Builder pageSize(Integer pageSize) {
             this.putQueryParameter("PageSize", pageSize);
             this.pageSize = pageSize;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

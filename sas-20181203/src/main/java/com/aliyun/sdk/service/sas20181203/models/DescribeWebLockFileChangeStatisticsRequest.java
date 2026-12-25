@@ -25,10 +25,15 @@ public class DescribeWebLockFileChangeStatisticsRequest extends Request {
     @com.aliyun.core.annotation.NameInMap("PageSize")
     private Integer pageSize;
 
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
     private DescribeWebLockFileChangeStatisticsRequest(Builder builder) {
         super(builder);
         this.currentPage = builder.currentPage;
         this.pageSize = builder.pageSize;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
     }
 
     public static Builder builder() {
@@ -58,9 +63,17 @@ public class DescribeWebLockFileChangeStatisticsRequest extends Request {
         return this.pageSize;
     }
 
+    /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
     public static final class Builder extends Request.Builder<DescribeWebLockFileChangeStatisticsRequest, Builder> {
         private Integer currentPage; 
         private Integer pageSize; 
+        private Long resourceDirectoryAccountId; 
 
         private Builder() {
             super();
@@ -70,10 +83,11 @@ public class DescribeWebLockFileChangeStatisticsRequest extends Request {
             super(request);
             this.currentPage = request.currentPage;
             this.pageSize = request.pageSize;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
         } 
 
         /**
-         * <p>The page number of the current page in a paged query.</p>
+         * <p>The page number of the current page for a paging query.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -85,7 +99,7 @@ public class DescribeWebLockFileChangeStatisticsRequest extends Request {
         }
 
         /**
-         * <p>The maximum number of entries per page in a paged query. Default value: 20. If you leave this parameter empty, 20 entries are returned per page.</p>
+         * <p>Specifies the maximum number of entries to return per page for a paging query. Default value: 20. If this parameter is left empty, 20 entries are returned.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -93,6 +107,15 @@ public class DescribeWebLockFileChangeStatisticsRequest extends Request {
         public Builder pageSize(Integer pageSize) {
             this.putQueryParameter("PageSize", pageSize);
             this.pageSize = pageSize;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

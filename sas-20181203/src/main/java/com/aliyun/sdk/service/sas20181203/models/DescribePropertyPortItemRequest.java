@@ -33,12 +33,17 @@ public class DescribePropertyPortItemRequest extends Request {
     @com.aliyun.core.annotation.NameInMap("Port")
     private String port;
 
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
     private DescribePropertyPortItemRequest(Builder builder) {
         super(builder);
         this.currentPage = builder.currentPage;
         this.forceFlush = builder.forceFlush;
         this.pageSize = builder.pageSize;
         this.port = builder.port;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
     }
 
     public static Builder builder() {
@@ -82,11 +87,19 @@ public class DescribePropertyPortItemRequest extends Request {
         return this.port;
     }
 
+    /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
     public static final class Builder extends Request.Builder<DescribePropertyPortItemRequest, Builder> {
         private Integer currentPage; 
         private Boolean forceFlush; 
         private Integer pageSize; 
         private String port; 
+        private Long resourceDirectoryAccountId; 
 
         private Builder() {
             super();
@@ -98,13 +111,11 @@ public class DescribePropertyPortItemRequest extends Request {
             this.forceFlush = request.forceFlush;
             this.pageSize = request.pageSize;
             this.port = request.port;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
         } 
 
         /**
-         * <p>The page number of the current page to display in a paged query.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>1</p>
+         * CurrentPage.
          */
         public Builder currentPage(Integer currentPage) {
             this.putQueryParameter("CurrentPage", currentPage);
@@ -113,10 +124,7 @@ public class DescribePropertyPortItemRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to forcibly refresh the data to be queried.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>true</p>
+         * ForceFlush.
          */
         public Builder forceFlush(Boolean forceFlush) {
             this.putQueryParameter("ForceFlush", forceFlush);
@@ -125,10 +133,7 @@ public class DescribePropertyPortItemRequest extends Request {
         }
 
         /**
-         * <p>The maximum number of entries to display on each page in a paged query.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>5</p>
+         * PageSize.
          */
         public Builder pageSize(Integer pageSize) {
             this.putQueryParameter("PageSize", pageSize);
@@ -137,14 +142,20 @@ public class DescribePropertyPortItemRequest extends Request {
         }
 
         /**
-         * <p>The port number.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>22</p>
+         * Port.
          */
         public Builder port(String port) {
             this.putQueryParameter("Port", port);
             this.port = port;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

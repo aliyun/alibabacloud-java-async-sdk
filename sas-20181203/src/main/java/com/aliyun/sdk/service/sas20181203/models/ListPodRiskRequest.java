@@ -41,6 +41,10 @@ public class ListPodRiskRequest extends Request {
     @com.aliyun.core.annotation.NameInMap("PodName")
     private String podName;
 
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
     private ListPodRiskRequest(Builder builder) {
         super(builder);
         this.appName = builder.appName;
@@ -49,6 +53,7 @@ public class ListPodRiskRequest extends Request {
         this.namespace = builder.namespace;
         this.pageSize = builder.pageSize;
         this.podName = builder.podName;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
     }
 
     public static Builder builder() {
@@ -106,6 +111,13 @@ public class ListPodRiskRequest extends Request {
         return this.podName;
     }
 
+    /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
     public static final class Builder extends Request.Builder<ListPodRiskRequest, Builder> {
         private String appName; 
         private String clusterId; 
@@ -113,6 +125,7 @@ public class ListPodRiskRequest extends Request {
         private String namespace; 
         private Long pageSize; 
         private String podName; 
+        private Long resourceDirectoryAccountId; 
 
         private Builder() {
             super();
@@ -126,10 +139,11 @@ public class ListPodRiskRequest extends Request {
             this.namespace = request.namespace;
             this.pageSize = request.pageSize;
             this.podName = request.podName;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
         } 
 
         /**
-         * <p>The application name.</p>
+         * <p>The name of the application.</p>
          * 
          * <strong>example:</strong>
          * <p>nginx1</p>
@@ -156,7 +170,7 @@ public class ListPodRiskRequest extends Request {
         }
 
         /**
-         * <p>The page number of the current page when paging is used.</p>
+         * <p>The page number of the current page in a paging query.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -168,7 +182,7 @@ public class ListPodRiskRequest extends Request {
         }
 
         /**
-         * <p>The Kubernetes cluster namespace.</p>
+         * <p>The namespace of the Kubernetes cluster.</p>
          * 
          * <strong>example:</strong>
          * <p>taas</p>
@@ -180,7 +194,7 @@ public class ListPodRiskRequest extends Request {
         }
 
         /**
-         * <p>The number of entries per page when paging is used. Default value: 20.</p>
+         * <p>The number of entries per page in a paging query. Default value: 20.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -192,7 +206,7 @@ public class ListPodRiskRequest extends Request {
         }
 
         /**
-         * <p>The pod name.</p>
+         * <p>The name of the pod.</p>
          * 
          * <strong>example:</strong>
          * <p>abcd-84898334227-p****</p>
@@ -200,6 +214,15 @@ public class ListPodRiskRequest extends Request {
         public Builder podName(String podName) {
             this.putQueryParameter("PodName", podName);
             this.podName = podName;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

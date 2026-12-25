@@ -33,12 +33,17 @@ public class GetOpaClusterImageListRequest extends Request {
     @com.aliyun.core.annotation.NameInMap("PageSize")
     private Integer pageSize;
 
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
     private GetOpaClusterImageListRequest(Builder builder) {
         super(builder);
         this.clusterId = builder.clusterId;
         this.currentPage = builder.currentPage;
         this.imageName = builder.imageName;
         this.pageSize = builder.pageSize;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
     }
 
     public static Builder builder() {
@@ -82,11 +87,19 @@ public class GetOpaClusterImageListRequest extends Request {
         return this.pageSize;
     }
 
+    /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
     public static final class Builder extends Request.Builder<GetOpaClusterImageListRequest, Builder> {
         private String clusterId; 
         private Integer currentPage; 
         private String imageName; 
         private Integer pageSize; 
+        private Long resourceDirectoryAccountId; 
 
         private Builder() {
             super();
@@ -98,12 +111,13 @@ public class GetOpaClusterImageListRequest extends Request {
             this.currentPage = request.currentPage;
             this.imageName = request.imageName;
             this.pageSize = request.pageSize;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
         } 
 
         /**
-         * <p>The ID of the cluster to which the container belongs.</p>
+         * <p>The ID of the container cluster to query.</p>
          * <blockquote>
-         * <p> You can call the <a href="~~DescribeGroupedContainerInstances~~">DescribeGroupedContainerInstances</a> operation to query the IDs of clusters.</p>
+         * <p>You can call the <a href="~~DescribeGroupedContainerInstances~~">DescribeGroupedContainerInstances</a> operation to obtain this parameter.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -116,7 +130,7 @@ public class GetOpaClusterImageListRequest extends Request {
         }
 
         /**
-         * <p>The page number. Default value: <strong>1</strong>.</p>
+         * <p>The page number of the current page during paging for a paged query. Default value: <strong>1</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -128,7 +142,7 @@ public class GetOpaClusterImageListRequest extends Request {
         }
 
         /**
-         * <p>The name of the image.</p>
+         * <p>The image name.</p>
          * 
          * <strong>example:</strong>
          * <p>testImage</p>
@@ -140,7 +154,7 @@ public class GetOpaClusterImageListRequest extends Request {
         }
 
         /**
-         * <p>The number of entries per page. Default value: <strong>20</strong>.</p>
+         * <p>The maximum number of entries to return on each page during paging for a paged query. Default value: <strong>20</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -148,6 +162,21 @@ public class GetOpaClusterImageListRequest extends Request {
         public Builder pageSize(Integer pageSize) {
             this.putQueryParameter("PageSize", pageSize);
             this.pageSize = pageSize;
+            return this;
+        }
+
+        /**
+         * <p>The ID of the member accounts of the resource folder (Alibaba Cloud account).</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

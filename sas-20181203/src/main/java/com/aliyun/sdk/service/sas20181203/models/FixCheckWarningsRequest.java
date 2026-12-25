@@ -27,6 +27,10 @@ public class FixCheckWarningsRequest extends Request {
     private String lang;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("RetentionDays")
     private Integer retentionDays;
 
@@ -50,6 +54,7 @@ public class FixCheckWarningsRequest extends Request {
         super(builder);
         this.checkParams = builder.checkParams;
         this.lang = builder.lang;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.retentionDays = builder.retentionDays;
         this.riskId = builder.riskId;
         this.snapshotName = builder.snapshotName;
@@ -82,6 +87,13 @@ public class FixCheckWarningsRequest extends Request {
      */
     public String getLang() {
         return this.lang;
+    }
+
+    /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     /**
@@ -122,6 +134,7 @@ public class FixCheckWarningsRequest extends Request {
     public static final class Builder extends Request.Builder<FixCheckWarningsRequest, Builder> {
         private String checkParams; 
         private String lang; 
+        private Long resourceDirectoryAccountId; 
         private Integer retentionDays; 
         private Long riskId; 
         private String snapshotName; 
@@ -136,6 +149,7 @@ public class FixCheckWarningsRequest extends Request {
             super(request);
             this.checkParams = request.checkParams;
             this.lang = request.lang;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.retentionDays = request.retentionDays;
             this.riskId = request.riskId;
             this.snapshotName = request.snapshotName;
@@ -144,13 +158,17 @@ public class FixCheckWarningsRequest extends Request {
         } 
 
         /**
-         * <p>The parameters of the baseline check items to be fixed. Parameter description:</p>
+         * <p>The parameters of the baseline check items to be fixed. The parameters are described as follows:</p>
          * <ul>
          * <li><strong>checkId</strong>: The ID of the check item.</li>
-         * <li><strong>rules</strong>: The fix rules. This parameter is an array.<ul>
+         * <li><strong>rules</strong>: The fix rules. Format: array.<ul>
          * <li><strong>value</strong>: Specifies whether the fix method is selected. Valid values: <strong>0</strong> (not selected) and <strong>1</strong> (selected).</li>
          * <li><strong>ruleId</strong>: The ID of the fix method.</li>
-         * <li><strong>paramList</strong>: The list of fix methods. This parameter is an array.<br>      • <strong>paramName</strong>: The name of the fix method.<br>      • <strong>value</strong>: The specific value of the fix method.</li>
+         * <li><strong>paramList</strong>: The list of fix methods. Format: array.  <ul>
+         * <li><strong>paramName</strong>: The name of the fix method.  </li>
+         * <li><strong>value</strong>: The specific value of the fix method.</li>
+         * </ul>
+         * </li>
          * </ul>
          * </li>
          * </ul>
@@ -168,8 +186,8 @@ public class FixCheckWarningsRequest extends Request {
         /**
          * <p>The language of the request and response. Valid values:</p>
          * <ul>
-         * <li><strong>zh</strong>: Chinese.</li>
-         * <li><strong>en</strong>: English.</li>
+         * <li><strong>zh</strong>: Chinese</li>
+         * <li><strong>en</strong>: English</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -178,6 +196,15 @@ public class FixCheckWarningsRequest extends Request {
         public Builder lang(String lang) {
             this.putQueryParameter("Lang", lang);
             this.lang = lang;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

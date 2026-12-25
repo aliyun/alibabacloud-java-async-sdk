@@ -38,6 +38,10 @@ public class DescribeImageListByBuildRiskRequest extends Request {
     private Integer pageSize;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("RiskKey")
     private String riskKey;
 
@@ -56,6 +60,7 @@ public class DescribeImageListByBuildRiskRequest extends Request {
         this.currentPage = builder.currentPage;
         this.lang = builder.lang;
         this.pageSize = builder.pageSize;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.riskKey = builder.riskKey;
         this.riskLevel = builder.riskLevel;
         this.status = builder.status;
@@ -110,6 +115,13 @@ public class DescribeImageListByBuildRiskRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return riskKey
      */
     public String getRiskKey() {
@@ -136,6 +148,7 @@ public class DescribeImageListByBuildRiskRequest extends Request {
         private Integer currentPage; 
         private String lang; 
         private Integer pageSize; 
+        private Long resourceDirectoryAccountId; 
         private String riskKey; 
         private String riskLevel; 
         private Integer status; 
@@ -151,13 +164,14 @@ public class DescribeImageListByBuildRiskRequest extends Request {
             this.currentPage = request.currentPage;
             this.lang = request.lang;
             this.pageSize = request.pageSize;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.riskKey = request.riskKey;
             this.riskLevel = request.riskLevel;
             this.status = request.status;
         } 
 
         /**
-         * <p>The value of the condition parameter.</p>
+         * <p>The attribute value of the condition parameter.</p>
          * 
          * <strong>example:</strong>
          * <p>sas</p>
@@ -169,10 +183,10 @@ public class DescribeImageListByBuildRiskRequest extends Request {
         }
 
         /**
-         * <p>The name of the condition parameter. Valid values:</p>
+         * <p>The attribute name of the condition parameter. Valid values:</p>
          * <ul>
-         * <li><strong>RepoNamespace</strong>: namespace.</li>
-         * <li><strong>RepoName</strong>: repository name.</li>
+         * <li><strong>RepoNamespace</strong>: namespace</li>
+         * <li><strong>RepoName</strong>: repository name</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -185,7 +199,7 @@ public class DescribeImageListByBuildRiskRequest extends Request {
         }
 
         /**
-         * <p>The page number of the current page in paging query. Default value: <strong>1</strong>.</p>
+         * <p>The page number Settings for the current page during a paged query with paging. Default value: <strong>1</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -197,10 +211,10 @@ public class DescribeImageListByBuildRiskRequest extends Request {
         }
 
         /**
-         * <p>The language of the content within the request and response. Valid values:</p>
+         * <p>The language of the request and response. Valid values:</p>
          * <ul>
          * <li><strong>zh</strong>: Chinese</li>
-         * <li><strong>en</strong>: English.</li>
+         * <li><strong>en</strong>: English</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -213,9 +227,9 @@ public class DescribeImageListByBuildRiskRequest extends Request {
         }
 
         /**
-         * <p>The maximum number of entries per page in paging query. Default value: 20. If you leave this parameter empty, 20 entries are returned.</p>
+         * <p>The maximum number of entries to return on each page during a paged query with paging. Default value: 20. If this parameter is left empty, 20 entries are returned by default.</p>
          * <blockquote>
-         * <p>Do not leave PageSize empty.</p>
+         * <p>Specify a value for this parameter.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -228,7 +242,22 @@ public class DescribeImageListByBuildRiskRequest extends Request {
         }
 
         /**
-         * <p>The key of the build risk rule. You can call the <a href="~~~~">DescribeImageBuildRiskList</a> operation to obtain the RiskKey.</p>
+         * <p>The ID of the resource folder member accounts (Alibaba Cloud account).</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+            return this;
+        }
+
+        /**
+         * <p>The key of the build risk rule. You can call the <a href="~~~~">DescribeImageBuildRiskList</a> operation to obtain the risk key.</p>
          * 
          * <strong>example:</strong>
          * <p>no_user</p>
@@ -242,9 +271,9 @@ public class DescribeImageListByBuildRiskRequest extends Request {
         /**
          * <p>The risk level. Valid values:</p>
          * <ul>
-         * <li><strong>high</strong></li>
-         * <li><strong>medium</strong></li>
-         * <li><strong>low</strong>.</li>
+         * <li><strong>high</strong>: high risk</li>
+         * <li><strong>medium</strong>: medium risk</li>
+         * <li><strong>low</strong>: low risk</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -259,9 +288,9 @@ public class DescribeImageListByBuildRiskRequest extends Request {
         /**
          * <p>The status of the alert event to query. Valid values:</p>
          * <ul>
-         * <li><strong>0</strong>: Unhandled.</li>
-         * <li><strong>1</strong>: Ignored.</li>
-         * <li><strong>2</strong>: False positive.</li>
+         * <li><strong>0</strong>: unhandled</li>
+         * <li><strong>1</strong>: ignored</li>
+         * <li><strong>2</strong>: false positive</li>
          * </ul>
          * 
          * <strong>example:</strong>

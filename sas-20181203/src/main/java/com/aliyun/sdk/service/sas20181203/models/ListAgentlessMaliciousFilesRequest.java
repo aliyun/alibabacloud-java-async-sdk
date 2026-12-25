@@ -60,6 +60,10 @@ public class ListAgentlessMaliciousFilesRequest extends Request {
     private String remark;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("ScanRange")
     private java.util.List<String> scanRange;
 
@@ -79,6 +83,7 @@ public class ListAgentlessMaliciousFilesRequest extends Request {
         this.maliciousType = builder.maliciousType;
         this.pageSize = builder.pageSize;
         this.remark = builder.remark;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.scanRange = builder.scanRange;
         this.uuid = builder.uuid;
     }
@@ -167,6 +172,13 @@ public class ListAgentlessMaliciousFilesRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return scanRange
      */
     public java.util.List<String> getScanRange() {
@@ -191,6 +203,7 @@ public class ListAgentlessMaliciousFilesRequest extends Request {
         private String maliciousType; 
         private String pageSize; 
         private String remark; 
+        private Long resourceDirectoryAccountId; 
         private java.util.List<String> scanRange; 
         private String uuid; 
 
@@ -210,6 +223,7 @@ public class ListAgentlessMaliciousFilesRequest extends Request {
             this.maliciousType = request.maliciousType;
             this.pageSize = request.pageSize;
             this.remark = request.remark;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.scanRange = request.scanRange;
             this.uuid = request.uuid;
         } 
@@ -361,6 +375,15 @@ public class ListAgentlessMaliciousFilesRequest extends Request {
         public Builder remark(String remark) {
             this.putQueryParameter("Remark", remark);
             this.remark = remark;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

@@ -33,12 +33,17 @@ public class ListSasContainerWebDefenseRuleRequest extends Request {
     @com.aliyun.core.annotation.NameInMap("PageSize")
     private Integer pageSize;
 
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
     private ListSasContainerWebDefenseRuleRequest(Builder builder) {
         super(builder);
         this.criteria = builder.criteria;
         this.currentPage = builder.currentPage;
         this.logicalExp = builder.logicalExp;
         this.pageSize = builder.pageSize;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
     }
 
     public static Builder builder() {
@@ -82,11 +87,19 @@ public class ListSasContainerWebDefenseRuleRequest extends Request {
         return this.pageSize;
     }
 
+    /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
     public static final class Builder extends Request.Builder<ListSasContainerWebDefenseRuleRequest, Builder> {
         private String criteria; 
         private Integer currentPage; 
         private String logicalExp; 
         private Integer pageSize; 
+        private Long resourceDirectoryAccountId; 
 
         private Builder() {
             super();
@@ -98,16 +111,17 @@ public class ListSasContainerWebDefenseRuleRequest extends Request {
             this.currentPage = request.currentPage;
             this.logicalExp = request.logicalExp;
             this.pageSize = request.pageSize;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
         } 
 
         /**
-         * <p>The conditions for searching assets. This parameter is in JSON format and contains the following fields:</p>
+         * <p>Sets the conditions for searching assets. This parameter is in JSON format and contains the following fields:</p>
          * <ul>
-         * <li><strong>name</strong>: The search item.</li>
-         * <li><strong>value</strong>: The value of the search item.</li>
-         * <li><strong>logicalExp</strong>: The logical relationship among multiple search item values. Valid values:<ul>
-         * <li><strong>OR</strong>: The search item values are evaluated by using the OR operator.</li>
-         * <li><strong>AND</strong>: The search item values are evaluated by using the AND operator.</li>
+         * <li><strong>name</strong>: The search field.</li>
+         * <li><strong>value</strong>: The value of the search field.</li>
+         * <li><strong>logicalExp</strong>: The logical relationship between multiple values of the search field. Valid values:<ul>
+         * <li><strong>OR</strong>: The values have an <strong>OR</strong> relationship.</li>
+         * <li><strong>AND</strong>: The values have an <strong>AND</strong> relationship.</li>
          * </ul>
          * </li>
          * </ul>
@@ -122,7 +136,7 @@ public class ListSasContainerWebDefenseRuleRequest extends Request {
         }
 
         /**
-         * <p>The page number of the current page in a paged query. Minimum value: 1. Default value: 1.</p>
+         * <p>The page number of the current page during paging in a paged query. Pages start from 1. Default value: 1.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -134,10 +148,10 @@ public class ListSasContainerWebDefenseRuleRequest extends Request {
         }
 
         /**
-         * <p>The logical relationship among multiple search conditions. Valid values:</p>
+         * <p>Sets the logical relationship between multiple search conditions. Valid values:</p>
          * <ul>
-         * <li><strong>OR</strong>: The search conditions are evaluated by using the OR operator.</li>
-         * <li><strong>AND</strong>: The search conditions are evaluated by using the AND operator.</li>
+         * <li><strong>OR</strong>: The search conditions have an <strong>OR</strong> relationship.</li>
+         * <li><strong>AND</strong>: The search conditions have an <strong>AND</strong> relationship.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -150,7 +164,7 @@ public class ListSasContainerWebDefenseRuleRequest extends Request {
         }
 
         /**
-         * <p>The number of entries per page in a paged query. Default value: <strong>20</strong>, which indicates that 20 entries are displayed per page.</p>
+         * <p>Settings for paging in a paged query. The number of assets displayed on each page. Default value: <strong>20</strong>, which indicates that 20 assets are displayed on each page.</p>
          * 
          * <strong>example:</strong>
          * <p>50</p>
@@ -158,6 +172,15 @@ public class ListSasContainerWebDefenseRuleRequest extends Request {
         public Builder pageSize(Integer pageSize) {
             this.putQueryParameter("PageSize", pageSize);
             this.pageSize = pageSize;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

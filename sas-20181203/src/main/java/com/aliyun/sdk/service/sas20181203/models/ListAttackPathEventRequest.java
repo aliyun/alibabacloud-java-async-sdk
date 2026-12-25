@@ -47,6 +47,10 @@ public class ListAttackPathEventRequest extends Request {
     private String pathType;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("RiskLevelList")
     private java.util.List<String> riskLevelList;
 
@@ -63,6 +67,7 @@ public class ListAttackPathEventRequest extends Request {
         this.pageSize = builder.pageSize;
         this.pathNameDesc = builder.pathNameDesc;
         this.pathType = builder.pathType;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.riskLevelList = builder.riskLevelList;
         this.startTime = builder.startTime;
     }
@@ -130,6 +135,13 @@ public class ListAttackPathEventRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return riskLevelList
      */
     public java.util.List<String> getRiskLevelList() {
@@ -151,6 +163,7 @@ public class ListAttackPathEventRequest extends Request {
         private Integer pageSize; 
         private String pathNameDesc; 
         private String pathType; 
+        private Long resourceDirectoryAccountId; 
         private java.util.List<String> riskLevelList; 
         private Long startTime; 
 
@@ -167,6 +180,7 @@ public class ListAttackPathEventRequest extends Request {
             this.pageSize = request.pageSize;
             this.pathNameDesc = request.pathNameDesc;
             this.pathType = request.pathType;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.riskLevelList = request.riskLevelList;
             this.startTime = request.startTime;
         } 
@@ -259,6 +273,15 @@ public class ListAttackPathEventRequest extends Request {
         public Builder pathType(String pathType) {
             this.putQueryParameter("PathType", pathType);
             this.pathType = pathType;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

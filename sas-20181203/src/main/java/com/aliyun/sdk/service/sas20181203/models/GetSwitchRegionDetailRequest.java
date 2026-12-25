@@ -22,12 +22,17 @@ public class GetSwitchRegionDetailRequest extends Request {
     private String lang;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("Type")
     private String type;
 
     private GetSwitchRegionDetailRequest(Builder builder) {
         super(builder);
         this.lang = builder.lang;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.type = builder.type;
     }
 
@@ -52,6 +57,13 @@ public class GetSwitchRegionDetailRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return type
      */
     public String getType() {
@@ -60,6 +72,7 @@ public class GetSwitchRegionDetailRequest extends Request {
 
     public static final class Builder extends Request.Builder<GetSwitchRegionDetailRequest, Builder> {
         private String lang; 
+        private Long resourceDirectoryAccountId; 
         private String type; 
 
         private Builder() {
@@ -69,14 +82,15 @@ public class GetSwitchRegionDetailRequest extends Request {
         private Builder(GetSwitchRegionDetailRequest request) {
             super(request);
             this.lang = request.lang;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.type = request.type;
         } 
 
         /**
-         * <p>The language type for the request and response messages. Default value: <strong>zh</strong>. Valid values:</p>
+         * <p>Specifies the language for requests and responses. Default value: <strong>zh</strong>. Valid values:</p>
          * <ul>
-         * <li><strong>zh</strong>: Chinese</li>
-         * <li><strong>en</strong>: English</li>
+         * <li><strong>zh</strong>: Chinese.</li>
+         * <li><strong>en</strong>: English.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -89,10 +103,19 @@ public class GetSwitchRegionDetailRequest extends Request {
         }
 
         /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+            return this;
+        }
+
+        /**
          * <p>The service switchover type. Valid values:</p>
          * <ul>
-         * <li><strong>sg_switch</strong>: The server connection is migrated from China to Singapore.</li>
-         * <li><strong>sls_meta_version_switch_stage_1</strong>: The log analysis delivery field upgrade switchover.</li>
+         * <li><strong>sg_switch</strong>: Migrates server connections from China to Singapore.</li>
+         * <li><strong>sls_meta_version_switch_stage_1</strong>: Upgrades and switches the delivery fields for log analysis.</li>
          * </ul>
          * 
          * <strong>example:</strong>

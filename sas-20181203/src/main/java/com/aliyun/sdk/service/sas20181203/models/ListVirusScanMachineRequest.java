@@ -32,6 +32,10 @@ public class ListVirusScanMachineRequest extends Request {
     private String remark;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("Uuid")
     private String uuid;
 
@@ -40,6 +44,7 @@ public class ListVirusScanMachineRequest extends Request {
         this.currentPage = builder.currentPage;
         this.pageSize = builder.pageSize;
         this.remark = builder.remark;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.uuid = builder.uuid;
     }
 
@@ -78,6 +83,13 @@ public class ListVirusScanMachineRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return uuid
      */
     public String getUuid() {
@@ -88,6 +100,7 @@ public class ListVirusScanMachineRequest extends Request {
         private Integer currentPage; 
         private Integer pageSize; 
         private String remark; 
+        private Long resourceDirectoryAccountId; 
         private String uuid; 
 
         private Builder() {
@@ -99,11 +112,12 @@ public class ListVirusScanMachineRequest extends Request {
             this.currentPage = request.currentPage;
             this.pageSize = request.pageSize;
             this.remark = request.remark;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.uuid = request.uuid;
         } 
 
         /**
-         * <p>The page number of the current page in a paging query.</p>
+         * <p>The current page number for a paging query.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -116,7 +130,7 @@ public class ListVirusScanMachineRequest extends Request {
         }
 
         /**
-         * <p>The number of entries to return on each page in a paging query.</p>
+         * <p>The number of entries per page for a paging query.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -129,7 +143,7 @@ public class ListVirusScanMachineRequest extends Request {
         }
 
         /**
-         * <p>The asset information to query. You can set this parameter to an asset name or IP address.</p>
+         * <p>The asset information to query, such as the asset name or IP address.</p>
          * 
          * <strong>example:</strong>
          * <p>192.168.1****</p>
@@ -137,6 +151,15 @@ public class ListVirusScanMachineRequest extends Request {
         public Builder remark(String remark) {
             this.putQueryParameter("Remark", remark);
             this.remark = remark;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

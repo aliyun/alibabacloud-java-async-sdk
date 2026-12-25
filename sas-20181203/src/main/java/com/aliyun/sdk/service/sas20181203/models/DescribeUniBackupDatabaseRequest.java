@@ -38,6 +38,10 @@ public class DescribeUniBackupDatabaseRequest extends Request {
     private String queryType;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("UniRegionId")
     private String uniRegionId;
 
@@ -48,6 +52,7 @@ public class DescribeUniBackupDatabaseRequest extends Request {
         this.instanceName = builder.instanceName;
         this.pageSize = builder.pageSize;
         this.queryType = builder.queryType;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.uniRegionId = builder.uniRegionId;
     }
 
@@ -100,6 +105,13 @@ public class DescribeUniBackupDatabaseRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return uniRegionId
      */
     public String getUniRegionId() {
@@ -112,6 +124,7 @@ public class DescribeUniBackupDatabaseRequest extends Request {
         private String instanceName; 
         private Integer pageSize; 
         private String queryType; 
+        private Long resourceDirectoryAccountId; 
         private String uniRegionId; 
 
         private Builder() {
@@ -125,11 +138,12 @@ public class DescribeUniBackupDatabaseRequest extends Request {
             this.instanceName = request.instanceName;
             this.pageSize = request.pageSize;
             this.queryType = request.queryType;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.uniRegionId = request.uniRegionId;
         } 
 
         /**
-         * <p>The page number of the page to return. Default value: <strong>1</strong>, which indicates the first page.</p>
+         * <p>The page number of the page to return. Default value: <strong>1</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -141,11 +155,11 @@ public class DescribeUniBackupDatabaseRequest extends Request {
         }
 
         /**
-         * <p>The type of the database. Valid values:</p>
+         * <p>The database type. Valid values:</p>
          * <ul>
          * <li><strong>MYSQL</strong></li>
          * <li><strong>MSSQL</strong></li>
-         * <li><strong>Oracle</strong>.</li>
+         * <li><strong>Oracle</strong></li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -170,9 +184,9 @@ public class DescribeUniBackupDatabaseRequest extends Request {
         }
 
         /**
-         * <p>The maximum number of entries per page in a paging query. Default value: 20. If you leave this parameter empty, 20 entries are returned per page by default.</p>
+         * <p>The maximum number of entries to return per page in a paging query. Default value: 20. If this parameter is left empty, 20 entries are returned by default.</p>
          * <blockquote>
-         * <p>Do not leave PageSize empty.</p>
+         * <p>Specify a value for this parameter.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -185,10 +199,10 @@ public class DescribeUniBackupDatabaseRequest extends Request {
         }
 
         /**
-         * <p>The query type for the database. Valid values:</p>
+         * <p>The database query type. Valid values:</p>
          * <ul>
-         * <li><strong>create</strong>: create</li>
-         * <li><strong>restore</strong>: restore.</li>
+         * <li><strong>create</strong>: creation</li>
+         * <li><strong>restore</strong>: restoration</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -197,6 +211,15 @@ public class DescribeUniBackupDatabaseRequest extends Request {
         public Builder queryType(String queryType) {
             this.putQueryParameter("QueryType", queryType);
             this.queryType = queryType;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

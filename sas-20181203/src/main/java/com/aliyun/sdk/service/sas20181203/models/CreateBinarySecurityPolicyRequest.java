@@ -184,7 +184,7 @@ public class CreateBinarySecurityPolicyRequest extends Request {
         }
 
         /**
-         * <p>The policy content in JSON format. Valid keys:</p>
+         * <p>The content of the policy. The value is in JSON format. Valid keys:</p>
          * <ul>
          * <li><strong>policyMode</strong>: the policy type. Default value: requireAttestor.</li>
          * <li><strong>requiredAttestors</strong>: the required attestors.</li>
@@ -201,7 +201,7 @@ public class CreateBinarySecurityPolicyRequest extends Request {
         }
 
         /**
-         * <p>The remark.</p>
+         * <p>The remarks.</p>
          * <blockquote>
          * <p>Note: This parameter is actually required. If it is not provided, the API returns InvalidParam (HTTP 400) with the error message The parameter Remark should not be empty.</p>
          * </blockquote>
@@ -216,7 +216,13 @@ public class CreateBinarySecurityPolicyRequest extends Request {
         }
 
         /**
-         * ResourceDirectoryAccountId.
+         * <p>The ID of the member account in the resource folder (Alibaba Cloud account).</p>
+         * <blockquote>
+         * <p>You can call the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
          */
         public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
             this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
@@ -246,10 +252,10 @@ public class CreateBinarySecurityPolicyRequest extends Request {
         }
 
         /**
-         * <p>The policy status. Valid values:</p>
+         * <p>The status of the policy. Valid values:</p>
          * <ul>
-         * <li><strong>enabled</strong>: Enables the policy.</li>
-         * <li><strong>disabled</strong>: Disables the policy.</li>
+         * <li><strong>enabled</strong>: enables the policy.</li>
+         * <li><strong>disabled</strong>: disables the policy.</li>
          * </ul>
          * 
          * <strong>example:</strong>

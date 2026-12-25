@@ -88,7 +88,7 @@ public class DescribePropertyProcItemResponseBody extends TeaModel {
         }
 
         /**
-         * <p>An array that consists of the processes returned.</p>
+         * <p>The process information.</p>
          */
         public Builder propertyItems(java.util.List<PropertyItems> propertyItems) {
             this.propertyItems = propertyItems;
@@ -191,7 +191,7 @@ public class DescribePropertyProcItemResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The number of entries returned on the current page.</p>
+             * <p>The number of entries returned on the current page for a paging query.</p>
              * 
              * <strong>example:</strong>
              * <p>5</p>
@@ -202,7 +202,7 @@ public class DescribePropertyProcItemResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The page number of the returned page.</p>
+             * <p>The current page number for a paging query.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -213,7 +213,7 @@ public class DescribePropertyProcItemResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of entries returned per page.</p>
+             * <p>The maximum number of entries to return per page for a paging query.</p>
              * 
              * <strong>example:</strong>
              * <p>5</p>
@@ -224,7 +224,7 @@ public class DescribePropertyProcItemResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The total number of entries returned.</p>
+             * <p>The total number of entries.</p>
              * 
              * <strong>example:</strong>
              * <p>372</p>
@@ -294,7 +294,7 @@ public class DescribePropertyProcItemResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The number of servers on which the process runs.</p>
+             * <p>The number of servers that run the process.</p>
              * 
              * <strong>example:</strong>
              * <p>8888</p>
@@ -305,7 +305,7 @@ public class DescribePropertyProcItemResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the process.</p>
+             * <p>The process name.</p>
              * 
              * <strong>example:</strong>
              * <p>.ss</p>

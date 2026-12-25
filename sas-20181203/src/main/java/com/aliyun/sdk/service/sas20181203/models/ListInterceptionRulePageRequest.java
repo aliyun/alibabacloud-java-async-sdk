@@ -40,6 +40,10 @@ public class ListInterceptionRulePageRequest extends Request {
     @com.aliyun.core.annotation.Validation(required = true)
     private Integer pageSize;
 
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
     private ListInterceptionRulePageRequest(Builder builder) {
         super(builder);
         this.clusterId = builder.clusterId;
@@ -47,6 +51,7 @@ public class ListInterceptionRulePageRequest extends Request {
         this.criteriaType = builder.criteriaType;
         this.currentPage = builder.currentPage;
         this.pageSize = builder.pageSize;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
     }
 
     public static Builder builder() {
@@ -97,12 +102,20 @@ public class ListInterceptionRulePageRequest extends Request {
         return this.pageSize;
     }
 
+    /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
     public static final class Builder extends Request.Builder<ListInterceptionRulePageRequest, Builder> {
         private String clusterId; 
         private String criteria; 
         private String criteriaType; 
         private Integer currentPage; 
         private Integer pageSize; 
+        private Long resourceDirectoryAccountId; 
 
         private Builder() {
             super();
@@ -115,11 +128,12 @@ public class ListInterceptionRulePageRequest extends Request {
             this.criteriaType = request.criteriaType;
             this.currentPage = request.currentPage;
             this.pageSize = request.pageSize;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
         } 
 
         /**
          * <p>The ID of the container cluster to query.</p>
-         * <p>This parameter must be the ID of an ACK cluster that has the container firewall feature enabled. Call DescribeClusterInfoList with Type set to interceptionSwitch, or call ListClusterInterceptionConfig to query available clusters.</p>
+         * <p>This parameter must be the ID of an ACK cluster that has the container firewall feature enabled. You can call the DescribeClusterInfoList operation with Type set to interceptionSwitch, or call the ListClusterInterceptionConfig operation to query available clusters.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -132,7 +146,7 @@ public class ListInterceptionRulePageRequest extends Request {
         }
 
         /**
-         * <p>The query condition.</p>
+         * <p>The search criteria.</p>
          * 
          * <strong>example:</strong>
          * <p>80</p>
@@ -165,7 +179,7 @@ public class ListInterceptionRulePageRequest extends Request {
         }
 
         /**
-         * <p>The page number of the current page when using paging.</p>
+         * <p>The number of the current page for paging in a paged query.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -178,7 +192,7 @@ public class ListInterceptionRulePageRequest extends Request {
         }
 
         /**
-         * <p>The number of entries per page when using paging.</p>
+         * <p>The number of entries to return on each page for paging in a paged query.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -187,6 +201,15 @@ public class ListInterceptionRulePageRequest extends Request {
         public Builder pageSize(Integer pageSize) {
             this.putQueryParameter("PageSize", pageSize);
             this.pageSize = pageSize;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

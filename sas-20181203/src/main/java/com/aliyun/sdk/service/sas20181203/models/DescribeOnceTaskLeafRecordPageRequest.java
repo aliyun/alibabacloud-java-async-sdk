@@ -37,6 +37,10 @@ public class DescribeOnceTaskLeafRecordPageRequest extends Request {
     private Boolean relateInfo;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("Source")
     private String source;
 
@@ -63,6 +67,7 @@ public class DescribeOnceTaskLeafRecordPageRequest extends Request {
         this.endTime = builder.endTime;
         this.pageSize = builder.pageSize;
         this.relateInfo = builder.relateInfo;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.source = builder.source;
         this.startTime = builder.startTime;
         this.statusList = builder.statusList;
@@ -112,6 +117,13 @@ public class DescribeOnceTaskLeafRecordPageRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return source
      */
     public String getSource() {
@@ -151,6 +163,7 @@ public class DescribeOnceTaskLeafRecordPageRequest extends Request {
         private Long endTime; 
         private Integer pageSize; 
         private Boolean relateInfo; 
+        private Long resourceDirectoryAccountId; 
         private String source; 
         private Long startTime; 
         private java.util.List<String> statusList; 
@@ -167,6 +180,7 @@ public class DescribeOnceTaskLeafRecordPageRequest extends Request {
             this.endTime = request.endTime;
             this.pageSize = request.pageSize;
             this.relateInfo = request.relateInfo;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.source = request.source;
             this.startTime = request.startTime;
             this.statusList = request.statusList;
@@ -175,7 +189,7 @@ public class DescribeOnceTaskLeafRecordPageRequest extends Request {
         } 
 
         /**
-         * <p>The page number of the current page in a paged query.</p>
+         * <p>The number of the current page when paging in a paged query.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -200,7 +214,7 @@ public class DescribeOnceTaskLeafRecordPageRequest extends Request {
         }
 
         /**
-         * <p>The maximum number of entries per page in a paged query. Default value: 20.</p>
+         * <p>Specifies the maximum number of entries to return on each page when paging in a paged query. Default value: 20.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -226,7 +240,16 @@ public class DescribeOnceTaskLeafRecordPageRequest extends Request {
         }
 
         /**
-         * <p>The request source.</p>
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+            return this;
+        }
+
+        /**
+         * <p>The source of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>console_batch</p>
@@ -250,7 +273,7 @@ public class DescribeOnceTaskLeafRecordPageRequest extends Request {
         }
 
         /**
-         * <p>The status list.</p>
+         * <p>The list of statuses.</p>
          */
         public Builder statusList(java.util.List<String> statusList) {
             this.putQueryParameter("StatusList", statusList);
@@ -259,7 +282,7 @@ public class DescribeOnceTaskLeafRecordPageRequest extends Request {
         }
 
         /**
-         * <p>The ID of the task to retrieve.</p>
+         * <p>The ID of the task to query.</p>
          * 
          * <strong>example:</strong>
          * <p>1471d8ebb96795b41ede090b9758****</p>
@@ -273,8 +296,8 @@ public class DescribeOnceTaskLeafRecordPageRequest extends Request {
         /**
          * <p>The task type. Valid values:</p>
          * <ul>
-         * <li><strong>IMAGE_SCAN</strong>: image scanning.</li>
-         * <li><strong>IMAGE_REGISTRY_PULL</strong>: image asset synchronization.</li>
+         * <li><strong>IMAGE_SCAN</strong>: Image scanning.</li>
+         * <li><strong>IMAGE_REGISTRY_PULL</strong>: Image asset synchronization.</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 

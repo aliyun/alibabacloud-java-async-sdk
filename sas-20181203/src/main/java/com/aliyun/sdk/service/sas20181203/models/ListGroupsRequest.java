@@ -34,6 +34,10 @@ public class ListGroupsRequest extends Request {
     private Integer pageSize;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("UseNextToken")
     private Boolean useNextToken;
 
@@ -43,6 +47,7 @@ public class ListGroupsRequest extends Request {
         this.lang = builder.lang;
         this.nextToken = builder.nextToken;
         this.pageSize = builder.pageSize;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.useNextToken = builder.useNextToken;
     }
 
@@ -88,6 +93,13 @@ public class ListGroupsRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return useNextToken
      */
     public Boolean getUseNextToken() {
@@ -99,6 +111,7 @@ public class ListGroupsRequest extends Request {
         private String lang; 
         private String nextToken; 
         private Integer pageSize; 
+        private Long resourceDirectoryAccountId; 
         private Boolean useNextToken; 
 
         private Builder() {
@@ -111,6 +124,7 @@ public class ListGroupsRequest extends Request {
             this.lang = request.lang;
             this.nextToken = request.nextToken;
             this.pageSize = request.pageSize;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.useNextToken = request.useNextToken;
         } 
 
@@ -143,7 +157,7 @@ public class ListGroupsRequest extends Request {
         }
 
         /**
-         * <p>The pagination token for the next query. If this parameter is empty, no subsequent queries are available. If a value is returned, it is used as the token to start the next query.</p>
+         * <p>The token for the next query. If NextToken is empty, no more results are available. If NextToken is returned, the value is the token for the next query.</p>
          * 
          * <strong>example:</strong>
          * <p>1426C575705AE8545E8360A6EFA3B***</p>
@@ -155,7 +169,7 @@ public class ListGroupsRequest extends Request {
         }
 
         /**
-         * <p>The maximum number of entries to return on each page for paging in a paged query. Default value: 20. Maximum value: 2000.</p>
+         * <p>The maximum number of entries to return on each page during paging for a paged query. Default value: 20. Maximum value: 2000.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -163,6 +177,15 @@ public class ListGroupsRequest extends Request {
         public Builder pageSize(Integer pageSize) {
             this.putQueryParameter("PageSize", pageSize);
             this.pageSize = pageSize;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

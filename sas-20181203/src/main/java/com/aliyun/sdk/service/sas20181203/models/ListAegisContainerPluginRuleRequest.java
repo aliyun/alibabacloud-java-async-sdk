@@ -36,6 +36,10 @@ public class ListAegisContainerPluginRuleRequest extends Request {
     private Integer pageSize;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("RuleType")
     private Integer ruleType;
 
@@ -45,6 +49,7 @@ public class ListAegisContainerPluginRuleRequest extends Request {
         this.currentPage = builder.currentPage;
         this.lang = builder.lang;
         this.pageSize = builder.pageSize;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.ruleType = builder.ruleType;
     }
 
@@ -90,6 +95,13 @@ public class ListAegisContainerPluginRuleRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return ruleType
      */
     public Integer getRuleType() {
@@ -101,6 +113,7 @@ public class ListAegisContainerPluginRuleRequest extends Request {
         private Integer currentPage; 
         private String lang; 
         private Integer pageSize; 
+        private Long resourceDirectoryAccountId; 
         private Integer ruleType; 
 
         private Builder() {
@@ -113,6 +126,7 @@ public class ListAegisContainerPluginRuleRequest extends Request {
             this.currentPage = request.currentPage;
             this.lang = request.lang;
             this.pageSize = request.pageSize;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.ruleType = request.ruleType;
         } 
 
@@ -125,11 +139,11 @@ public class ListAegisContainerPluginRuleRequest extends Request {
          *   }
          * ]
          * </code></pre>
-         * <p><strong>- name</strong>: the name of the condition. Valid values:</p>
+         * <p><strong>- name</strong>: The condition name. Supported conditions:</p>
          * <ul>
-         * <li><strong>ruleName</strong>: the name of the rule</li>
+         * <li><strong>ruleName</strong>: The rule name.</li>
          * </ul>
-         * <p><strong>- value</strong>: the value of the condition</p>
+         * <p><strong>- value</strong>: The condition value.</p>
          * 
          * <strong>example:</strong>
          * <p>[{&quot;name&quot;: &quot;name&quot;, &quot;value&quot;: &quot;test-1818&quot;}]</p>
@@ -154,7 +168,7 @@ public class ListAegisContainerPluginRuleRequest extends Request {
         }
 
         /**
-         * <p>Specifies the language of the request and response. Default value: <strong>zh</strong>. Valid values:</p>
+         * <p>Specifies the language type for requests and responses. Default value: <strong>zh</strong>. Valid values:</p>
          * <ul>
          * <li><strong>zh</strong>: Chinese</li>
          * <li><strong>en</strong>: English</li>
@@ -183,10 +197,19 @@ public class ListAegisContainerPluginRuleRequest extends Request {
         }
 
         /**
-         * <p>The type of the rule. Valid values:</p>
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+            return this;
+        }
+
+        /**
+         * <p>The rule type. Valid values:</p>
          * <ul>
-         * <li><strong>0</strong>: custom rule</li>
-         * <li><strong>1</strong>: built-in rule</li>
+         * <li><strong>0</strong>: custom</li>
+         * <li><strong>1</strong>: built-in</li>
          * </ul>
          * 
          * <strong>example:</strong>

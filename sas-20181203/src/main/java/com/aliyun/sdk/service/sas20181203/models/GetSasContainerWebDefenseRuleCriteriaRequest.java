@@ -18,11 +18,16 @@ import com.aliyun.sdk.gateway.pop.models.*;
  */
 public class GetSasContainerWebDefenseRuleCriteriaRequest extends Request {
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("Value")
     private String value;
 
     private GetSasContainerWebDefenseRuleCriteriaRequest(Builder builder) {
         super(builder);
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.value = builder.value;
     }
 
@@ -40,6 +45,13 @@ public class GetSasContainerWebDefenseRuleCriteriaRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return value
      */
     public String getValue() {
@@ -47,6 +59,7 @@ public class GetSasContainerWebDefenseRuleCriteriaRequest extends Request {
     }
 
     public static final class Builder extends Request.Builder<GetSasContainerWebDefenseRuleCriteriaRequest, Builder> {
+        private Long resourceDirectoryAccountId; 
         private String value; 
 
         private Builder() {
@@ -55,11 +68,21 @@ public class GetSasContainerWebDefenseRuleCriteriaRequest extends Request {
 
         private Builder(GetSasContainerWebDefenseRuleCriteriaRequest request) {
             super(request);
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.value = request.value;
         } 
 
         /**
-         * <p>The value of the query criterion. Fuzzy match is supported.</p>
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+            return this;
+        }
+
+        /**
+         * <p>Specifies the value of the query condition. Fuzzy matching is supported.</p>
          * 
          * <strong>example:</strong>
          * <p>525</p>

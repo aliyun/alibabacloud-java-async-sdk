@@ -141,7 +141,7 @@ public class CreateUnknownThreatDetectStrategyRequest extends Request {
         }
 
         /**
-         * <p>The number of days to learn after the model is initially created.</p>
+         * <p>The number of days to continue learning after the model is initially created.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -165,7 +165,7 @@ public class CreateUnknownThreatDetectStrategyRequest extends Request {
         }
 
         /**
-         * <p>The policy name.</p>
+         * <p>The Policy Name.</p>
          * 
          * <strong>example:</strong>
          * <p>strategy****</p>
@@ -177,7 +177,13 @@ public class CreateUnknownThreatDetectStrategyRequest extends Request {
         }
 
         /**
-         * ResourceDirectoryAccountId.
+         * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
          */
         public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
             this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);

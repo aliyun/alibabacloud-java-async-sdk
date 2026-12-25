@@ -26,10 +26,15 @@ public class GetHoneypotPresetRequest extends Request {
     @com.aliyun.core.annotation.NameInMap("Lang")
     private String lang;
 
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
     private GetHoneypotPresetRequest(Builder builder) {
         super(builder);
         this.honeypotPresetId = builder.honeypotPresetId;
         this.lang = builder.lang;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
     }
 
     public static Builder builder() {
@@ -59,9 +64,17 @@ public class GetHoneypotPresetRequest extends Request {
         return this.lang;
     }
 
+    /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
     public static final class Builder extends Request.Builder<GetHoneypotPresetRequest, Builder> {
         private String honeypotPresetId; 
         private String lang; 
+        private Long resourceDirectoryAccountId; 
 
         private Builder() {
             super();
@@ -71,13 +84,12 @@ public class GetHoneypotPresetRequest extends Request {
             super(request);
             this.honeypotPresetId = request.honeypotPresetId;
             this.lang = request.lang;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
         } 
 
         /**
-         * <p>The unique ID of the honeypot template.</p>
-         * <blockquote>
-         * <p>You can call the <a href="~~ListHoneypotPreset~~">ListHoneypotPreset</a> operation to query the value of this parameter.</p>
-         * </blockquote>
+         * <p>The unique ID of the honeypot template.
+         * You can call the <a href="~~ListHoneypotPreset~~">ListHoneypotPreset</a> operation to obtain this parameter.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -90,7 +102,7 @@ public class GetHoneypotPresetRequest extends Request {
         }
 
         /**
-         * <p>Specifies the language of the request and response. Default value: <strong>zh</strong>. Valid values:</p>
+         * <p>The language of the request and response messages. Default value: <strong>zh</strong>. Valid values:</p>
          * <ul>
          * <li><strong>zh</strong>: Chinese</li>
          * <li><strong>en</strong>: English</li>
@@ -102,6 +114,15 @@ public class GetHoneypotPresetRequest extends Request {
         public Builder lang(String lang) {
             this.putQueryParameter("Lang", lang);
             this.lang = lang;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

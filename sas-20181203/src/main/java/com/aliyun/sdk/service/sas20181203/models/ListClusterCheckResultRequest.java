@@ -40,6 +40,10 @@ public class ListClusterCheckResultRequest extends Request {
     private Integer pageSize;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("RiskLevels")
     private java.util.List<String> riskLevels;
 
@@ -58,6 +62,7 @@ public class ListClusterCheckResultRequest extends Request {
         this.currentPage = builder.currentPage;
         this.lang = builder.lang;
         this.pageSize = builder.pageSize;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.riskLevels = builder.riskLevels;
         this.sortType = builder.sortType;
         this.statuses = builder.statuses;
@@ -112,6 +117,13 @@ public class ListClusterCheckResultRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return riskLevels
      */
     public java.util.List<String> getRiskLevels() {
@@ -138,6 +150,7 @@ public class ListClusterCheckResultRequest extends Request {
         private Integer currentPage; 
         private String lang; 
         private Integer pageSize; 
+        private Long resourceDirectoryAccountId; 
         private java.util.List<String> riskLevels; 
         private String sortType; 
         private java.util.List<String> statuses; 
@@ -153,6 +166,7 @@ public class ListClusterCheckResultRequest extends Request {
             this.currentPage = request.currentPage;
             this.lang = request.lang;
             this.pageSize = request.pageSize;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.riskLevels = request.riskLevels;
             this.sortType = request.sortType;
             this.statuses = request.statuses;
@@ -184,7 +198,7 @@ public class ListClusterCheckResultRequest extends Request {
         }
 
         /**
-         * <p>Specifies the page number of the current page during paging in a paged query. Default value: <strong>1</strong>.</p>
+         * <p>Specifies the current page number for paging in a paged query. Default value: <strong>1</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -213,7 +227,7 @@ public class ListClusterCheckResultRequest extends Request {
         }
 
         /**
-         * <p>The Settings for paging specify the number of records to return on each page in a paged query. Default value: <strong>20</strong>, which indicates that 20 records are displayed on each page.</p>
+         * <p>The Settings for paging. Specifies the record count to return on each page in a paged query. Default value: <strong>20</strong>, which indicates that 20 records are displayed on each page.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -221,6 +235,18 @@ public class ListClusterCheckResultRequest extends Request {
         public Builder pageSize(Integer pageSize) {
             this.putQueryParameter("PageSize", pageSize);
             this.pageSize = pageSize;
+            return this;
+        }
+
+        /**
+         * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account). You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

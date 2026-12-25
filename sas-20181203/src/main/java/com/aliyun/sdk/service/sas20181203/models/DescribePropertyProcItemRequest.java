@@ -33,12 +33,17 @@ public class DescribePropertyProcItemRequest extends Request {
     @com.aliyun.core.annotation.NameInMap("PageSize")
     private Integer pageSize;
 
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
     private DescribePropertyProcItemRequest(Builder builder) {
         super(builder);
         this.currentPage = builder.currentPage;
         this.forceFlush = builder.forceFlush;
         this.name = builder.name;
         this.pageSize = builder.pageSize;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
     }
 
     public static Builder builder() {
@@ -82,11 +87,19 @@ public class DescribePropertyProcItemRequest extends Request {
         return this.pageSize;
     }
 
+    /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
     public static final class Builder extends Request.Builder<DescribePropertyProcItemRequest, Builder> {
         private Integer currentPage; 
         private Boolean forceFlush; 
         private String name; 
         private Integer pageSize; 
+        private Long resourceDirectoryAccountId; 
 
         private Builder() {
             super();
@@ -98,10 +111,11 @@ public class DescribePropertyProcItemRequest extends Request {
             this.forceFlush = request.forceFlush;
             this.name = request.name;
             this.pageSize = request.pageSize;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
         } 
 
         /**
-         * <p>The number of the page to return.</p>
+         * <p>The current page number for a paging query.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -113,7 +127,7 @@ public class DescribePropertyProcItemRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to forcefully refresh the data that you want to query.</p>
+         * <p>Specifies whether to forcibly refresh the data to be queried.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -125,7 +139,7 @@ public class DescribePropertyProcItemRequest extends Request {
         }
 
         /**
-         * <p>The name of the process.</p>
+         * <p>The process name.</p>
          * 
          * <strong>example:</strong>
          * <p>test</p>
@@ -137,7 +151,7 @@ public class DescribePropertyProcItemRequest extends Request {
         }
 
         /**
-         * <p>The number of entries to return on each page.</p>
+         * <p>The maximum number of entries to return per page for a paging query.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -145,6 +159,15 @@ public class DescribePropertyProcItemRequest extends Request {
         public Builder pageSize(Integer pageSize) {
             this.putQueryParameter("PageSize", pageSize);
             this.pageSize = pageSize;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

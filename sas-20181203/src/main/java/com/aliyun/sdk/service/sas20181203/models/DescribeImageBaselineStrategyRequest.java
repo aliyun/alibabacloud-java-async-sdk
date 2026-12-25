@@ -22,6 +22,10 @@ public class DescribeImageBaselineStrategyRequest extends Request {
     private String lang;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("Source")
     private String source;
 
@@ -32,6 +36,7 @@ public class DescribeImageBaselineStrategyRequest extends Request {
     private DescribeImageBaselineStrategyRequest(Builder builder) {
         super(builder);
         this.lang = builder.lang;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.source = builder.source;
         this.strategyId = builder.strategyId;
     }
@@ -57,6 +62,13 @@ public class DescribeImageBaselineStrategyRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return source
      */
     public String getSource() {
@@ -72,6 +84,7 @@ public class DescribeImageBaselineStrategyRequest extends Request {
 
     public static final class Builder extends Request.Builder<DescribeImageBaselineStrategyRequest, Builder> {
         private String lang; 
+        private Long resourceDirectoryAccountId; 
         private String source; 
         private Long strategyId; 
 
@@ -82,12 +95,13 @@ public class DescribeImageBaselineStrategyRequest extends Request {
         private Builder(DescribeImageBaselineStrategyRequest request) {
             super(request);
             this.lang = request.lang;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.source = request.source;
             this.strategyId = request.strategyId;
         } 
 
         /**
-         * <p>The language of the request and response. Valid values:</p>
+         * <p>The language of the request and response.</p>
          * <ul>
          * <li><strong>zh</strong>: Chinese</li>
          * <li><strong>en</strong>: English</li>
@@ -103,10 +117,25 @@ public class DescribeImageBaselineStrategyRequest extends Request {
         }
 
         /**
+         * <p>The ID of the member accounts in the resource folder, which is an Alibaba Cloud account.</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to query the value of this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+            return this;
+        }
+
+        /**
          * <p>The data source. If this parameter is left empty, the image baseline policy is queried by default. Valid values:</p>
          * <ul>
-         * <li><strong>default</strong>: Image</li>
-         * <li><strong>agentless</strong>: Agentless</li>
+         * <li><strong>default</strong>: image</li>
+         * <li><strong>agentless</strong>: agentless</li>
          * </ul>
          * 
          * <strong>example:</strong>

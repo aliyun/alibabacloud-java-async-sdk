@@ -18,11 +18,16 @@ import com.aliyun.sdk.gateway.pop.models.*;
  */
 public class GetStrategyTemplateDetailRequest extends Request {
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("StrategyId")
     private Long strategyId;
 
     private GetStrategyTemplateDetailRequest(Builder builder) {
         super(builder);
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.strategyId = builder.strategyId;
     }
 
@@ -40,6 +45,13 @@ public class GetStrategyTemplateDetailRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return strategyId
      */
     public Long getStrategyId() {
@@ -47,6 +59,7 @@ public class GetStrategyTemplateDetailRequest extends Request {
     }
 
     public static final class Builder extends Request.Builder<GetStrategyTemplateDetailRequest, Builder> {
+        private Long resourceDirectoryAccountId; 
         private Long strategyId; 
 
         private Builder() {
@@ -55,13 +68,23 @@ public class GetStrategyTemplateDetailRequest extends Request {
 
         private Builder(GetStrategyTemplateDetailRequest request) {
             super(request);
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.strategyId = request.strategyId;
         } 
 
         /**
-         * <p>The rule template ID.</p>
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+            return this;
+        }
+
+        /**
+         * <p>The ID of the rule template.</p>
          * <blockquote>
-         * <p>Call the <a href="~~GetOpaStrategyTemplateSummary~~">GetOpaStrategyTemplateSummary</a> operation to obtain this parameter.</p>
+         * <p>You can call the <a href="~~GetOpaStrategyTemplateSummary~~">GetOpaStrategyTemplateSummary</a> operation to obtain this parameter.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>

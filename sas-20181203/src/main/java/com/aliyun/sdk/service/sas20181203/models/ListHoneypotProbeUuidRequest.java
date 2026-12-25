@@ -29,11 +29,16 @@ public class ListHoneypotProbeUuidRequest extends Request {
     @com.aliyun.core.annotation.NameInMap("ProbeType")
     private String probeType;
 
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
     private ListHoneypotProbeUuidRequest(Builder builder) {
         super(builder);
         this.controlNodeId = builder.controlNodeId;
         this.lang = builder.lang;
         this.probeType = builder.probeType;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
     }
 
     public static Builder builder() {
@@ -70,10 +75,18 @@ public class ListHoneypotProbeUuidRequest extends Request {
         return this.probeType;
     }
 
+    /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
     public static final class Builder extends Request.Builder<ListHoneypotProbeUuidRequest, Builder> {
         private String controlNodeId; 
         private String lang; 
         private String probeType; 
+        private Long resourceDirectoryAccountId; 
 
         private Builder() {
             super();
@@ -84,12 +97,13 @@ public class ListHoneypotProbeUuidRequest extends Request {
             this.controlNodeId = request.controlNodeId;
             this.lang = request.lang;
             this.probeType = request.probeType;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
         } 
 
         /**
          * <p>The ID of the management node.</p>
          * <blockquote>
-         * <p>You can call the <a href="~~ListHoneypotNode~~">ListHoneypotNode</a> operation to retrieve this value.</p>
+         * <p>You can call the <a href="~~ListHoneypotNode~~">ListHoneypotNode</a> operation to obtain this value.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -104,8 +118,8 @@ public class ListHoneypotProbeUuidRequest extends Request {
         /**
          * <p>The language of the request and response. Default value: <strong>zh</strong>. Valid values:</p>
          * <ul>
-         * <li><strong>zh</strong>: Chinese.</li>
-         * <li><strong>en</strong>: English.</li>
+         * <li><strong>zh</strong>: Chinese</li>
+         * <li><strong>en</strong>: English</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -120,11 +134,12 @@ public class ListHoneypotProbeUuidRequest extends Request {
         /**
          * <p>The probe type. Valid values:</p>
          * <ul>
-         * <li><p><strong>host_probe</strong>: host probe.</p>
+         * <li><p><strong>host_probe</strong>: host probe</p>
          * </li>
-         * <li><p><strong>vpc_black_hole_probe</strong>: VPC blackhole probe.</p>
+         * <li><p><strong>vpc_black_hole_probe</strong>: VPC blackhole probe</p>
          * </li>
          * </ul>
+         * <p>This parameter is required. If you do not specify this parameter, the service returns InvalidParam (HTTP 400).</p>
          * 
          * <strong>example:</strong>
          * <p>host_probe</p>
@@ -132,6 +147,15 @@ public class ListHoneypotProbeUuidRequest extends Request {
         public Builder probeType(String probeType) {
             this.putQueryParameter("ProbeType", probeType);
             this.probeType = probeType;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

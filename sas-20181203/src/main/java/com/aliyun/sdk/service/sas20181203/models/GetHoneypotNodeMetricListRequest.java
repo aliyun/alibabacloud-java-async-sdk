@@ -46,6 +46,10 @@ public class GetHoneypotNodeMetricListRequest extends Request {
     private String period;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("StartTime")
     private String startTime;
 
@@ -58,6 +62,7 @@ public class GetHoneypotNodeMetricListRequest extends Request {
         this.namespace = builder.namespace;
         this.nodeId = builder.nodeId;
         this.period = builder.period;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.startTime = builder.startTime;
     }
 
@@ -124,6 +129,13 @@ public class GetHoneypotNodeMetricListRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return startTime
      */
     public String getStartTime() {
@@ -138,6 +150,7 @@ public class GetHoneypotNodeMetricListRequest extends Request {
         private String namespace; 
         private String nodeId; 
         private String period; 
+        private Long resourceDirectoryAccountId; 
         private String startTime; 
 
         private Builder() {
@@ -153,6 +166,7 @@ public class GetHoneypotNodeMetricListRequest extends Request {
             this.namespace = request.namespace;
             this.nodeId = request.nodeId;
             this.period = request.period;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.startTime = request.startTime;
         } 
 
@@ -173,9 +187,9 @@ public class GetHoneypotNodeMetricListRequest extends Request {
         }
 
         /**
-         * <p>The expression used to perform real-time calculations on the queried results.</p>
+         * <p>The expression used to perform real-time computation on the queried results.</p>
          * <blockquote>
-         * <p>Currently, only groupby (similar to the GROUP BY clause in databases) is supported.</p>
+         * <p>Currently, only groupby (similar to the GROUP BY statement in databases) is supported.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -188,7 +202,7 @@ public class GetHoneypotNodeMetricListRequest extends Request {
         }
 
         /**
-         * <p>The number of records to return on each page for paged queries.</p>
+         * <p>The number of records to return on each page for paging in a paged query.</p>
          * <blockquote>
          * <p>The maximum value of Length for a single request is 1440.</p>
          * </blockquote>
@@ -215,7 +229,7 @@ public class GetHoneypotNodeMetricListRequest extends Request {
         }
 
         /**
-         * <p>The data namespace of the cloud service. Naming convention: acs_ServiceName.</p>
+         * <p>The data namespace of the cloud service. Naming format: acs_<service_name>.</p>
          * 
          * <strong>example:</strong>
          * <p>acs_ecs_dashboard</p>
@@ -228,6 +242,9 @@ public class GetHoneypotNodeMetricListRequest extends Request {
 
         /**
          * <p>The ID of the management node.</p>
+         * <blockquote>
+         * <p>Call the <a href="~~ListHoneypotNode~~">ListHoneypotNode</a> operation to query the honeypot node list, and use the returned <strong>NodeId</strong> as the value of this parameter.</p>
+         * </blockquote>
          * <p>This parameter is required. If you do not specify this parameter, the API returns an IllegalParam error (HTTP 400).</p>
          * 
          * <strong>example:</strong>
@@ -248,6 +265,21 @@ public class GetHoneypotNodeMetricListRequest extends Request {
         public Builder period(String period) {
             this.putQueryParameter("Period", period);
             this.period = period;
+            return this;
+        }
+
+        /**
+         * <p>The ID of the member account in the resource folder (Alibaba Cloud account).</p>
+         * <blockquote>
+         * <p>You can call the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

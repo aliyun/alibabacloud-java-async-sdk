@@ -46,6 +46,10 @@ public class ListAgentlessAssetRequest extends Request {
     private String platform;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("ScanRegionId")
     private String scanRegionId;
 
@@ -62,6 +66,7 @@ public class ListAgentlessAssetRequest extends Request {
         this.instanceName = builder.instanceName;
         this.pageSize = builder.pageSize;
         this.platform = builder.platform;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.scanRegionId = builder.scanRegionId;
         this.targetType = builder.targetType;
     }
@@ -129,6 +134,13 @@ public class ListAgentlessAssetRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return scanRegionId
      */
     public String getScanRegionId() {
@@ -150,6 +162,7 @@ public class ListAgentlessAssetRequest extends Request {
         private String instanceName; 
         private Integer pageSize; 
         private String platform; 
+        private Long resourceDirectoryAccountId; 
         private String scanRegionId; 
         private Integer targetType; 
 
@@ -166,12 +179,13 @@ public class ListAgentlessAssetRequest extends Request {
             this.instanceName = request.instanceName;
             this.pageSize = request.pageSize;
             this.platform = request.platform;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.scanRegionId = request.scanRegionId;
             this.targetType = request.targetType;
         } 
 
         /**
-         * <p>The page number of the current page during paging in a paged query.</p>
+         * <p>The page number of the current page during paging for a paged query.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -234,7 +248,7 @@ public class ListAgentlessAssetRequest extends Request {
         }
 
         /**
-         * <p>The maximum number of entries to return on each page during paging in a paged query.</p>
+         * <p>The maximum number of entries to return per page during paging for a paged query.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -258,6 +272,15 @@ public class ListAgentlessAssetRequest extends Request {
         }
 
         /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+            return this;
+        }
+
+        /**
          * <p>The region ID.</p>
          * 
          * <strong>example:</strong>
@@ -270,13 +293,14 @@ public class ListAgentlessAssetRequest extends Request {
         }
 
         /**
-         * <p>The object type of the detection. Valid values:</p>
+         * <p>The object type. Valid values:</p>
          * <ul>
          * <li><p><strong>3</strong>: user snapshot</p>
          * </li>
          * <li><p><strong>4</strong>: custom image</p>
          * </li>
          * </ul>
+         * <p>This parameter is required. If this parameter is not specified, the service returns InvalidTargetTypeParam (HTTP 400).</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>

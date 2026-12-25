@@ -614,7 +614,7 @@ public class GetFileProtectClientEventResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The action of the interception rule.</p>
+             * <p>The action of the blocking rule.</p>
              * 
              * <strong>example:</strong>
              * <p>block</p>

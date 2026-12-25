@@ -30,11 +30,16 @@ public class ListClusterPluginInfoRequest extends Request {
     @com.aliyun.core.annotation.NameInMap("PluginName")
     private String pluginName;
 
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
     private ListClusterPluginInfoRequest(Builder builder) {
         super(builder);
         this.clusterIds = builder.clusterIds;
         this.lang = builder.lang;
         this.pluginName = builder.pluginName;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
     }
 
     public static Builder builder() {
@@ -71,10 +76,18 @@ public class ListClusterPluginInfoRequest extends Request {
         return this.pluginName;
     }
 
+    /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
     public static final class Builder extends Request.Builder<ListClusterPluginInfoRequest, Builder> {
         private java.util.List<String> clusterIds; 
         private String lang; 
         private String pluginName; 
+        private Long resourceDirectoryAccountId; 
 
         private Builder() {
             super();
@@ -85,10 +98,11 @@ public class ListClusterPluginInfoRequest extends Request {
             this.clusterIds = request.clusterIds;
             this.lang = request.lang;
             this.pluginName = request.pluginName;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
         } 
 
         /**
-         * <p>The cluster IDs.</p>
+         * <p>The list of cluster IDs.</p>
          * <p>This parameter is required.</p>
          */
         public Builder clusterIds(java.util.List<String> clusterIds) {
@@ -100,8 +114,8 @@ public class ListClusterPluginInfoRequest extends Request {
         /**
          * <p>The language of the request and response. Default value: <strong>zh</strong>. Valid values:</p>
          * <ul>
-         * <li><strong>zh</strong>: Chinese.</li>
-         * <li><strong>en</strong>: English.</li>
+         * <li><strong>zh</strong>: Chinese</li>
+         * <li><strong>en</strong>: English</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -122,6 +136,21 @@ public class ListClusterPluginInfoRequest extends Request {
         public Builder pluginName(String pluginName) {
             this.putQueryParameter("PluginName", pluginName);
             this.pluginName = pluginName;
+            return this;
+        }
+
+        /**
+         * <p>The ID of the resource folder member accounts (Alibaba Cloud account).</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

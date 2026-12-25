@@ -18,6 +18,10 @@ import com.aliyun.sdk.gateway.pop.models.*;
  */
 public class GetLastOnceTaskInfoRequest extends Request {
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("Source")
     private String source;
 
@@ -33,6 +37,7 @@ public class GetLastOnceTaskInfoRequest extends Request {
 
     private GetLastOnceTaskInfoRequest(Builder builder) {
         super(builder);
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.source = builder.source;
         this.taskName = builder.taskName;
         this.taskType = builder.taskType;
@@ -49,6 +54,13 @@ public class GetLastOnceTaskInfoRequest extends Request {
 @Override
     public Builder toBuilder() {
         return new Builder(this);
+    }
+
+    /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     /**
@@ -73,6 +85,7 @@ public class GetLastOnceTaskInfoRequest extends Request {
     }
 
     public static final class Builder extends Request.Builder<GetLastOnceTaskInfoRequest, Builder> {
+        private Long resourceDirectoryAccountId; 
         private String source; 
         private String taskName; 
         private String taskType; 
@@ -83,13 +96,23 @@ public class GetLastOnceTaskInfoRequest extends Request {
 
         private Builder(GetLastOnceTaskInfoRequest request) {
             super(request);
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.source = request.source;
             this.taskName = request.taskName;
             this.taskType = request.taskType;
         } 
 
         /**
-         * <p>The source from which the task was added.</p>
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+            return this;
+        }
+
+        /**
+         * <p>The source from which the task is added.</p>
          * 
          * <strong>example:</strong>
          * <p>console_batch</p>
@@ -101,18 +124,18 @@ public class GetLastOnceTaskInfoRequest extends Request {
         }
 
         /**
-         * <p>The task name. Valid values:</p>
+         * <p>The node name. Valid values:</p>
          * <ul>
-         * <li><strong>CLIENT_PROBLEM_CHECK</strong>: client problem troubleshooting task</li>
-         * <li><strong>CLIENT_DEV_OPS</strong>: cloud O&amp;M task</li>
-         * <li><strong>ASSET_SECURITY_CHECK</strong>: asset collection task</li>
-         * <li><strong>ASSETS_COLLECTION</strong>: Asset Fingerprints collection task</li>
-         * <li><strong>IMAGE_SCAN</strong>: container image scan task</li>
-         * <li><strong>AI_SECURITY_CHECK</strong>: AI asset synchronization task</li>
-         * <li><strong>IDC_PROBE_SCAN</strong>: IDC probe scan task</li>
-         * <li><strong>ATTACK_SURFACE_SCAN</strong>: attack surface boundary asset scan task</li>
-         * <li><strong>ASSET_EXPOSURE_SCAN</strong>: asset exposure scan task</li>
-         * <li><strong>VUL_CHECK_TASK</strong>: vulnerability scanning task</li>
+         * <li><strong>CLIENT_PROBLEM_CHECK</strong>: client troubleshooting node</li>
+         * <li><strong>CLIENT_DEV_OPS</strong>: cloud O&amp;M node</li>
+         * <li><strong>ASSET_SECURITY_CHECK</strong>: asset collection node</li>
+         * <li><strong>ASSETS_COLLECTION</strong>: Asset Fingerprints collection node</li>
+         * <li><strong>IMAGE_SCAN</strong>: container image scan node</li>
+         * <li><strong>AI_SECURITY_CHECK</strong>: AI asset synchronization node</li>
+         * <li><strong>IDC_PROBE_SCAN</strong>: IDC probe scan node</li>
+         * <li><strong>ATTACK_SURFACE_SCAN</strong>: attack surface border asset scan node</li>
+         * <li><strong>ASSET_EXPOSURE_SCAN</strong>: asset exposure scan node</li>
+         * <li><strong>VUL_CHECK_TASK</strong>: vulnerability scanning node</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 
@@ -126,18 +149,18 @@ public class GetLastOnceTaskInfoRequest extends Request {
         }
 
         /**
-         * <p>The task type. Valid values:</p>
+         * <p>The node type. Valid values:</p>
          * <ul>
-         * <li><strong>CLIENT_PROBLEM_CHECK</strong>: client problem troubleshooting task</li>
-         * <li><strong>CLIENT_DEV_OPS</strong>: cloud O&amp;M task</li>
-         * <li><strong>ASSET_SECURITY_CHECK</strong>: asset collection task</li>
-         * <li><strong>ASSETS_COLLECTION</strong>: Asset Fingerprints collection task</li>
-         * <li><strong>IMAGE_SCAN</strong>: container image scan task</li>
-         * <li><strong>AI_SECURITY_CHECK</strong>: AI asset synchronization task</li>
-         * <li><strong>IDC_PROBE_SCAN</strong>: IDC probe scan task</li>
-         * <li><strong>ATTACK_SURFACE_SCAN</strong>: attack surface boundary asset scan task</li>
-         * <li><strong>ASSET_EXPOSURE_SCAN</strong>: asset exposure scan task</li>
-         * <li><strong>VUL_CHECK_TASK</strong>: vulnerability scanning task</li>
+         * <li><strong>CLIENT_PROBLEM_CHECK</strong>: client troubleshooting node</li>
+         * <li><strong>CLIENT_DEV_OPS</strong>: cloud O&amp;M node</li>
+         * <li><strong>ASSET_SECURITY_CHECK</strong>: asset collection node</li>
+         * <li><strong>ASSETS_COLLECTION</strong>: Asset Fingerprints collection node</li>
+         * <li><strong>IMAGE_SCAN</strong>: container image scan node</li>
+         * <li><strong>AI_SECURITY_CHECK</strong>: AI asset synchronization node</li>
+         * <li><strong>IDC_PROBE_SCAN</strong>: IDC probe scan node</li>
+         * <li><strong>ATTACK_SURFACE_SCAN</strong>: attack surface border asset scan node</li>
+         * <li><strong>ASSET_EXPOSURE_SCAN</strong>: asset exposure scan node</li>
+         * <li><strong>VUL_CHECK_TASK</strong>: vulnerability scanning node</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 

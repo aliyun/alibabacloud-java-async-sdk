@@ -27,10 +27,15 @@ public class ModifyHybridProxyClusterRequest extends Request {
     @com.aliyun.core.annotation.Validation(required = true)
     private String remark;
 
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
     private ModifyHybridProxyClusterRequest(Builder builder) {
         super(builder);
         this.clusterName = builder.clusterName;
         this.remark = builder.remark;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
     }
 
     public static Builder builder() {
@@ -60,9 +65,17 @@ public class ModifyHybridProxyClusterRequest extends Request {
         return this.remark;
     }
 
+    /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
     public static final class Builder extends Request.Builder<ModifyHybridProxyClusterRequest, Builder> {
         private String clusterName; 
         private String remark; 
+        private Long resourceDirectoryAccountId; 
 
         private Builder() {
             super();
@@ -72,6 +85,7 @@ public class ModifyHybridProxyClusterRequest extends Request {
             super(request);
             this.clusterName = request.clusterName;
             this.remark = request.remark;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
         } 
 
         /**
@@ -88,7 +102,7 @@ public class ModifyHybridProxyClusterRequest extends Request {
         }
 
         /**
-         * <p>The remarks of the proxy cluster.</p>
+         * <p>The remark of the proxy cluster.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -97,6 +111,21 @@ public class ModifyHybridProxyClusterRequest extends Request {
         public Builder remark(String remark) {
             this.putQueryParameter("Remark", remark);
             this.remark = remark;
+            return this;
+        }
+
+        /**
+         * <p>The ID of the member accounts in the resource folder, which is an Alibaba Cloud account.</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

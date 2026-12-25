@@ -18,11 +18,16 @@ import com.aliyun.sdk.gateway.pop.models.*;
  */
 public class GetDockerhubImageRiskRankInfoRequest extends Request {
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("Types")
     private java.util.List<String> types;
 
     private GetDockerhubImageRiskRankInfoRequest(Builder builder) {
         super(builder);
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.types = builder.types;
     }
 
@@ -40,6 +45,13 @@ public class GetDockerhubImageRiskRankInfoRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return types
      */
     public java.util.List<String> getTypes() {
@@ -47,6 +59,7 @@ public class GetDockerhubImageRiskRankInfoRequest extends Request {
     }
 
     public static final class Builder extends Request.Builder<GetDockerhubImageRiskRankInfoRequest, Builder> {
+        private Long resourceDirectoryAccountId; 
         private java.util.List<String> types; 
 
         private Builder() {
@@ -55,13 +68,23 @@ public class GetDockerhubImageRiskRankInfoRequest extends Request {
 
         private Builder(GetDockerhubImageRiskRankInfoRequest request) {
             super(request);
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.types = request.types;
         } 
 
         /**
-         * <p>The image dimension types to be aggregated.</p>
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+            return this;
+        }
+
+        /**
+         * <p>The types of image dimensions for which to collect statistics.</p>
          * <blockquote>
-         * <p>This parameter is required. You must specify at least one valid value. If no value is specified or all specified values are invalid, the API returns HTTP 400 with the error code -101.</p>
+         * <p>This parameter is required. You must specify at least one valid value. If no value is specified or all specified values are invalid, the API returns HTTP 400 and the error code -101.</p>
          * </blockquote>
          */
         public Builder types(java.util.List<String> types) {

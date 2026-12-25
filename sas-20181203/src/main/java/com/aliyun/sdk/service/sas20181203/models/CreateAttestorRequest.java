@@ -195,7 +195,7 @@ public class CreateAttestorRequest extends Request {
         /**
          * <p>The name of the attester.</p>
          * <blockquote>
-         * <p>Note: This parameter is required. If you do not specify this parameter, the API returns an InvalidParam fault (HTTP 400) with the error message &quot;The parameter Name should not be empty&quot;.</p>
+         * <p>Note: This parameter is actually required. If it is not provided, the API returns InvalidParam (HTTP 400) with the error message The parameter Name should not be empty.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -209,7 +209,7 @@ public class CreateAttestorRequest extends Request {
 
         /**
          * <p>The remark.</p>
-         * <p>This parameter is required. If you do not specify this parameter, the service returns an InvalidParam fault (HTTP 400) with the error message &quot;The parameter Remark should not be empty&quot;.</p>
+         * <p>This parameter is required. If it is not provided, the service returns InvalidParam (HTTP 400) with the error message The parameter Remark should not be empty.</p>
          * 
          * <strong>example:</strong>
          * <p>attestor</p>
@@ -221,7 +221,13 @@ public class CreateAttestorRequest extends Request {
         }
 
         /**
-         * ResourceDirectoryAccountId.
+         * <p>The ID of the member accounts (Alibaba Cloud accounts) in the resource folder.</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain the value of this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
          */
         public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
             this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);

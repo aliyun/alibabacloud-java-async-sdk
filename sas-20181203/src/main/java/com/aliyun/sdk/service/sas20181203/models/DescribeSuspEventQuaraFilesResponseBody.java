@@ -130,7 +130,7 @@ public class DescribeSuspEventQuaraFilesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The page number of the returned file list.</p>
+         * <p>The current page number of the returned file list.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -141,7 +141,7 @@ public class DescribeSuspEventQuaraFilesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The maximum number of quarantined files returned on each page.</p>
+         * <p>The maximum number of quarantined files returned per page.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -453,7 +453,7 @@ public class DescribeSuspEventQuaraFilesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the server where the quarantined file is located.</p>
+             * <p>The name of the server where the quarantined file resides.</p>
              * 
              * <strong>example:</strong>
              * <p>iZwz98dkiw3vbrtqrt5v****</p>
@@ -464,7 +464,7 @@ public class DescribeSuspEventQuaraFilesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The public IP address of the server where the quarantined file is located.</p>
+             * <p>The public IP address of the server where the quarantined file resides.</p>
              * 
              * <strong>example:</strong>
              * <p>47.XX.XX.131</p>
@@ -475,7 +475,7 @@ public class DescribeSuspEventQuaraFilesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The private IP address of the server where the quarantined file is located.</p>
+             * <p>The private IP address of the server where the quarantined file resides.</p>
              * 
              * <strong>example:</strong>
              * <p>192.168.XX.XX</p>
@@ -486,7 +486,7 @@ public class DescribeSuspEventQuaraFilesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The public IP address of the server where the quarantined file is located.</p>
+             * <p>The public IP address of the server where the quarantined file resides.</p>
              * 
              * <strong>example:</strong>
              * <p>47.XX.XX.131</p>

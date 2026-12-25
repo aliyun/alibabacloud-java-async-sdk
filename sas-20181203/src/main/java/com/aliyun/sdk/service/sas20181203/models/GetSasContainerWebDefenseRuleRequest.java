@@ -18,11 +18,16 @@ import com.aliyun.sdk.gateway.pop.models.*;
  */
 public class GetSasContainerWebDefenseRuleRequest extends Request {
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("RuleId")
     private Long ruleId;
 
     private GetSasContainerWebDefenseRuleRequest(Builder builder) {
         super(builder);
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.ruleId = builder.ruleId;
     }
 
@@ -40,6 +45,13 @@ public class GetSasContainerWebDefenseRuleRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return ruleId
      */
     public Long getRuleId() {
@@ -47,6 +59,7 @@ public class GetSasContainerWebDefenseRuleRequest extends Request {
     }
 
     public static final class Builder extends Request.Builder<GetSasContainerWebDefenseRuleRequest, Builder> {
+        private Long resourceDirectoryAccountId; 
         private Long ruleId; 
 
         private Builder() {
@@ -55,14 +68,24 @@ public class GetSasContainerWebDefenseRuleRequest extends Request {
 
         private Builder(GetSasContainerWebDefenseRuleRequest request) {
             super(request);
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.ruleId = request.ruleId;
         } 
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+            return this;
+        }
 
         /**
          * <p>The rule ID.</p>
          * <blockquote>
          * <p>You can call the <a href="~~ListSasContainerWebDefenseRule~~">ListSasContainerWebDefenseRule</a> operation to obtain this parameter.
-         * This parameter is required. If you do not specify this parameter, the API returns an HTTP 400 error with the error code -101.</p>
+         * This parameter is required. If it is not provided, the API returns HTTP 400 with the error code -101.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>

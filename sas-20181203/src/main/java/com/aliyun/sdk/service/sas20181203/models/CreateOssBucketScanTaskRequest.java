@@ -237,7 +237,7 @@ public class CreateOssBucketScanTaskRequest extends Request {
         }
 
         /**
-         * <p>The maximum number of files to decompress. Minimum value: 1. Maximum value: 1000. If the number of files exceeds the maximum value, the decompression operation stops, but the detection of the decompressed files is not affected.</p>
+         * <p>The maximum number of files to decompress. Valid values: 1 to 1000. If the number of files exceeds the maximum value, the decompression stops, but the scan for the decompressed files is not affected.</p>
          * 
          * <strong>example:</strong>
          * <p>100</p>
@@ -249,7 +249,7 @@ public class CreateOssBucketScanTaskRequest extends Request {
         }
 
         /**
-         * <p>The maximum number of decompression layers for nested compressed files. Minimum value: 1. Maximum value: 5. If the number of layers exceeds the maximum value, the decompression operation stops, but the detection of the decompressed files is not affected.</p>
+         * <p>The maximum number of decompression layers for nested compressed files. Valid values: 1 to 5. If the number of layers exceeds the maximum value, the decompression stops, but the scan for the decompressed files is not affected.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -270,7 +270,7 @@ public class CreateOssBucketScanTaskRequest extends Request {
         }
 
         /**
-         * <p>The list of file name extensions to exclude from detection.</p>
+         * <p>The list of file extensions to exclude from the scan.</p>
          */
         public Builder excludeKeySuffixList(java.util.List<String> excludeKeySuffixList) {
             this.putQueryParameter("ExcludeKeySuffixList", excludeKeySuffixList);
@@ -288,7 +288,7 @@ public class CreateOssBucketScanTaskRequest extends Request {
         }
 
         /**
-         * <p>The list of file name extensions.</p>
+         * <p>The list of file extensions.</p>
          */
         public Builder keySuffixList(java.util.List<String> keySuffixList) {
             this.putQueryParameter("KeySuffixList", keySuffixList);
@@ -297,7 +297,7 @@ public class CreateOssBucketScanTaskRequest extends Request {
         }
 
         /**
-         * <p>The start time used to filter files whose last modification time is later than the specified timestamp. Unit: milliseconds.</p>
+         * <p>The start timestamp for the last modification time. The scan targets files that were last modified after the specified timestamp. Unit: milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1724301769834</p>
@@ -309,7 +309,13 @@ public class CreateOssBucketScanTaskRequest extends Request {
         }
 
         /**
-         * ResourceDirectoryAccountId.
+         * <p>The ID of the member accounts in the Resource folder (Alibaba Cloud account).</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain the value of this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
          */
         public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
             this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
@@ -318,11 +324,11 @@ public class CreateOssBucketScanTaskRequest extends Request {
         }
 
         /**
-         * <p>The detection mode. Valid values:</p>
+         * <p>The scan mode. Valid values:</p>
          * <ul>
-         * <li><p><strong>1</strong>: full file detection</p>
+         * <li><p><strong>1</strong>: full file scan.</p>
          * </li>
-         * <li><p><strong>2</strong>: incremental file detection</p>
+         * <li><p><strong>2</strong>: incremental file scan.</p>
          * </li>
          * </ul>
          * <p>This parameter is required.</p>

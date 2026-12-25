@@ -34,6 +34,10 @@ public class GrantSwitchAgreementRequest extends Request {
     private String lang;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("Type")
     private String type;
 
@@ -43,6 +47,7 @@ public class GrantSwitchAgreementRequest extends Request {
         this.isConfirmed = builder.isConfirmed;
         this.isImmediate = builder.isImmediate;
         this.lang = builder.lang;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.type = builder.type;
     }
 
@@ -88,6 +93,13 @@ public class GrantSwitchAgreementRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return type
      */
     public String getType() {
@@ -99,6 +111,7 @@ public class GrantSwitchAgreementRequest extends Request {
         private Boolean isConfirmed; 
         private Boolean isImmediate; 
         private String lang; 
+        private Long resourceDirectoryAccountId; 
         private String type; 
 
         private Builder() {
@@ -111,16 +124,15 @@ public class GrantSwitchAgreementRequest extends Request {
             this.isConfirmed = request.isConfirmed;
             this.isImmediate = request.isImmediate;
             this.lang = request.lang;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.type = request.type;
         } 
 
         /**
-         * <p>Specifies whether you agree to the data migration from the Hong Kong (China) region to the Singapore data center. Valid values:</p>
+         * <p>Specifies whether to agree to the data migration from the Hong Kong (China) region to the Singapore data center. Valid values:</p>
          * <ul>
-         * <li><p><strong>true</strong>: Agree.</p>
-         * </li>
-         * <li><p><strong>false</strong>: Disagree.</p>
-         * </li>
+         * <li><strong>true</strong>: Agree.</li>
+         * <li><strong>false</strong>: Disagree.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -133,10 +145,10 @@ public class GrantSwitchAgreementRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether the user confirms that the data migration from the Hong Kong (China) region to the Singapore data center has been completed.</p>
+         * <p>Specifies whether the user has confirmed the data migration from the Hong Kong (China) region to the Singapore data center. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: Confirmed. The user has confirmed that the data migration from the Hong Kong (China) region to the Singapore data center has been completed, and the notification pop-up window no longer needs to be displayed.</li>
-         * <li><strong>false</strong>: Not confirmed. The user has not confirmed that the data migration from the Hong Kong (China) region to the Singapore data center has been completed, and the notification pop-up window still needs to be displayed.</li>
+         * <li><strong>true</strong>: Confirmed. The user has confirmed the data migration from the Hong Kong (China) region to the Singapore data center, and no notification pop-up is displayed subsequently.</li>
+         * <li><strong>false</strong>: Not confirmed. The user has not confirmed the data migration from the Hong Kong (China) region to the Singapore data center, and the notification pop-up is still displayed subsequently.</li>
          * </ul>
          */
         public Builder isConfirmed(Boolean isConfirmed) {
@@ -146,12 +158,10 @@ public class GrantSwitchAgreementRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to schedule data migration of data from the Hong Kong (China) region to the Singapore data center within 24 hours. Valid values:</p>
+         * <p>Specifies whether to schedule the data migration from the Hong Kong (China) region to the Singapore data center within 24 hours. Valid values:</p>
          * <ul>
-         * <li><p><strong>true</strong>: Schedule the switch within 24 hours.</p>
-         * </li>
-         * <li><p><strong>false</strong>: Do not schedule. For users who have cloud services in the Hong Kong (China) region, data migration will be automatically completed on March 5, 2026. For users who do not have cloud services in the Hong Kong (China) region, data migration will be automatically completed on November 17, 2025.</p>
-         * </li>
+         * <li><strong>true</strong>: Schedules the switchover within 24 hours.</li>
+         * <li><strong>false</strong>: Does not schedule the switchover. For users who have cloud services in the Hong Kong (China) region, data migration is automatically completed on March 5, 2026. For users who do not have cloud services in the Hong Kong (China) region, data migration is automatically completed on November 17, 2025.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -164,9 +174,9 @@ public class GrantSwitchAgreementRequest extends Request {
         }
 
         /**
-         * <p>The language type for the request and response messages. Default value: <strong>zh</strong>. Valid values:</p>
+         * <p>The language of the request and response. Default value: <strong>zh</strong>. Valid values:</p>
          * <ul>
-         * <li><strong>zh</strong>: Chinese</li>
+         * <li><strong>zh</strong>: Chinese.</li>
          * <li><strong>en</strong>: English.</li>
          * </ul>
          * 
@@ -180,9 +190,18 @@ public class GrantSwitchAgreementRequest extends Request {
         }
 
         /**
-         * <p>The switch type. Valid values:</p>
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+            return this;
+        }
+
+        /**
+         * <p>The switchover type. Valid values:</p>
          * <ul>
-         * <li><strong>sg_switch</strong>: data migration from the Hong Kong (China) region to the Singapore data center.</li>
+         * <li><strong>sg_switch</strong>: Performs data migration from the Hong Kong (China) region to the Singapore data center.</li>
          * </ul>
          * 
          * <strong>example:</strong>

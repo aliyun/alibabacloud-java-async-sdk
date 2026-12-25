@@ -173,7 +173,7 @@ public class CreateMaliciousFileWhitelistConfigRequest extends Request {
         /**
          * <p>The alert name. Valid values:</p>
          * <ul>
-         * <li>ALL: All alerts.</li>
+         * <li>ALL: all alerts.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -210,9 +210,9 @@ public class CreateMaliciousFileWhitelistConfigRequest extends Request {
         }
 
         /**
-         * <p>The operator used for rule evaluation. Valid values:</p>
+         * <p>The rule evaluation operator. Valid values:</p>
          * <ul>
-         * <li>strEqual: String equality.</li>
+         * <li>strEqual: string equality.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -237,7 +237,13 @@ public class CreateMaliciousFileWhitelistConfigRequest extends Request {
         }
 
         /**
-         * ResourceDirectoryAccountId.
+         * <p>The ID of the member account in the resource directory (Alibaba Cloud account).</p>
+         * <blockquote>
+         * <p>You can call the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
          */
         public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
             this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
@@ -248,7 +254,7 @@ public class CreateMaliciousFileWhitelistConfigRequest extends Request {
         /**
          * <p>The business source. Valid values:</p>
          * <ul>
-         * <li>agentless: Agentless detection.</li>
+         * <li>agentless: agentless detection.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -261,10 +267,10 @@ public class CreateMaliciousFileWhitelistConfigRequest extends Request {
         }
 
         /**
-         * <p>The target type to which the rule applies. Valid values:</p>
+         * <p>The target type for the rule to take effect. Valid values:</p>
          * <ul>
-         * <li>ALL: All assets.</li>
-         * <li>SELECTION_KEY: Assets selected by using the asset selection component.</li>
+         * <li>ALL: all assets.</li>
+         * <li>SELECTION_KEY: assets selected by using the asset selection component.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -279,8 +285,8 @@ public class CreateMaliciousFileWhitelistConfigRequest extends Request {
         /**
          * <p>The target scope. Valid values:</p>
          * <ul>
-         * <li>ALL: All assets.</li>
-         * <li>Other values: The key of the asset scope selected by using the asset selection component.</li>
+         * <li>ALL: all assets.</li>
+         * <li>Other values: the key of the asset scope selected by using the asset selection component.</li>
          * </ul>
          * 
          * <strong>example:</strong>

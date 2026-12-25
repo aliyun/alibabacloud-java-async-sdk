@@ -39,6 +39,10 @@ public class ListMaliciousFileWhitelistConfigsRequest extends Request {
     private Integer pageSize;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("Source")
     private String source;
 
@@ -49,6 +53,7 @@ public class ListMaliciousFileWhitelistConfigsRequest extends Request {
         this.idList = builder.idList;
         this.lang = builder.lang;
         this.pageSize = builder.pageSize;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.source = builder.source;
     }
 
@@ -101,6 +106,13 @@ public class ListMaliciousFileWhitelistConfigsRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return source
      */
     public String getSource() {
@@ -113,6 +125,7 @@ public class ListMaliciousFileWhitelistConfigsRequest extends Request {
         private Long idList; 
         private String lang; 
         private Integer pageSize; 
+        private Long resourceDirectoryAccountId; 
         private String source; 
 
         private Builder() {
@@ -126,11 +139,12 @@ public class ListMaliciousFileWhitelistConfigsRequest extends Request {
             this.idList = request.idList;
             this.lang = request.lang;
             this.pageSize = request.pageSize;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.source = request.source;
         } 
 
         /**
-         * <p>The page number of the current page to return. Minimum value: 1. Default value: 1.</p>
+         * <p>The page number of the returned page. Pages start from 1. Default value: 1.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -142,9 +156,9 @@ public class ListMaliciousFileWhitelistConfigsRequest extends Request {
         }
 
         /**
-         * <p>The alerting name. Valid values:</p>
+         * <p>The alert name. Valid values:</p>
          * <ul>
-         * <li>ALL: all Alarm Metric values.</li>
+         * <li>ALL: all alert types</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -157,9 +171,9 @@ public class ListMaliciousFileWhitelistConfigsRequest extends Request {
         }
 
         /**
-         * <p>The event ID.</p>
+         * <p>The event IDs.</p>
          * <blockquote>
-         * <p>Notice: This field is deprecated..</p>
+         * <p>Notice: <strong>[Deprecated]</strong></notice></p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -175,7 +189,7 @@ public class ListMaliciousFileWhitelistConfigsRequest extends Request {
          * <p>The language of the request and response. Default value: <strong>zh</strong>. Valid values:</p>
          * <ul>
          * <li><strong>zh</strong>: Chinese</li>
-         * <li><strong>en</strong>: English.</li>
+         * <li><strong>en</strong>: English</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -188,7 +202,7 @@ public class ListMaliciousFileWhitelistConfigsRequest extends Request {
         }
 
         /**
-         * <p>The maximum number of entries to return per page in a paging query. Default value: 20.</p>
+         * <p>The maximum number of entries to return on each page in a paging query. Default value: 20.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -196,6 +210,15 @@ public class ListMaliciousFileWhitelistConfigsRequest extends Request {
         public Builder pageSize(Integer pageSize) {
             this.putQueryParameter("PageSize", pageSize);
             this.pageSize = pageSize;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

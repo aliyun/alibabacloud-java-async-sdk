@@ -45,6 +45,10 @@ public class ListHoneypotPresetRequest extends Request {
     @com.aliyun.core.annotation.NameInMap("PresetName")
     private String presetName;
 
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
     private ListHoneypotPresetRequest(Builder builder) {
         super(builder);
         this.currentPage = builder.currentPage;
@@ -54,6 +58,7 @@ public class ListHoneypotPresetRequest extends Request {
         this.nodeName = builder.nodeName;
         this.pageSize = builder.pageSize;
         this.presetName = builder.presetName;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
     }
 
     public static Builder builder() {
@@ -118,6 +123,13 @@ public class ListHoneypotPresetRequest extends Request {
         return this.presetName;
     }
 
+    /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
     public static final class Builder extends Request.Builder<ListHoneypotPresetRequest, Builder> {
         private Integer currentPage; 
         private String honeypotImageName; 
@@ -126,6 +138,7 @@ public class ListHoneypotPresetRequest extends Request {
         private String nodeName; 
         private Integer pageSize; 
         private String presetName; 
+        private Long resourceDirectoryAccountId; 
 
         private Builder() {
             super();
@@ -140,6 +153,7 @@ public class ListHoneypotPresetRequest extends Request {
             this.nodeName = request.nodeName;
             this.pageSize = request.pageSize;
             this.presetName = request.presetName;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
         } 
 
         /**
@@ -230,6 +244,15 @@ public class ListHoneypotPresetRequest extends Request {
         public Builder presetName(String presetName) {
             this.putQueryParameter("PresetName", presetName);
             this.presetName = presetName;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

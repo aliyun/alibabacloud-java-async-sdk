@@ -18,12 +18,17 @@ import com.aliyun.sdk.gateway.pop.models.*;
  */
 public class GetInterceptionTargetDetailRequest extends Request {
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("TargetId")
     @com.aliyun.core.annotation.Validation(required = true)
     private Long targetId;
 
     private GetInterceptionTargetDetailRequest(Builder builder) {
         super(builder);
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.targetId = builder.targetId;
     }
 
@@ -41,6 +46,13 @@ public class GetInterceptionTargetDetailRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return targetId
      */
     public Long getTargetId() {
@@ -48,6 +60,7 @@ public class GetInterceptionTargetDetailRequest extends Request {
     }
 
     public static final class Builder extends Request.Builder<GetInterceptionTargetDetailRequest, Builder> {
+        private Long resourceDirectoryAccountId; 
         private Long targetId; 
 
         private Builder() {
@@ -56,8 +69,18 @@ public class GetInterceptionTargetDetailRequest extends Request {
 
         private Builder(GetInterceptionTargetDetailRequest request) {
             super(request);
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.targetId = request.targetId;
         } 
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+            return this;
+        }
 
         /**
          * <p>The ID of the network object.</p>

@@ -25,10 +25,15 @@ public class GetClusterSuspEventStatisticsRequest extends Request {
     @com.aliyun.core.annotation.NameInMap("From")
     private String from;
 
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
     private GetClusterSuspEventStatisticsRequest(Builder builder) {
         super(builder);
         this.clusterId = builder.clusterId;
         this.from = builder.from;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
     }
 
     public static Builder builder() {
@@ -58,9 +63,17 @@ public class GetClusterSuspEventStatisticsRequest extends Request {
         return this.from;
     }
 
+    /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
     public static final class Builder extends Request.Builder<GetClusterSuspEventStatisticsRequest, Builder> {
         private String clusterId; 
         private String from; 
+        private Long resourceDirectoryAccountId; 
 
         private Builder() {
             super();
@@ -70,10 +83,11 @@ public class GetClusterSuspEventStatisticsRequest extends Request {
             super(request);
             this.clusterId = request.clusterId;
             this.from = request.from;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
         } 
 
         /**
-         * <p>The ID of the container cluster that you want to query.</p>
+         * <p>The ID of the container cluster to query.</p>
          * <blockquote>
          * <p>You can call the <a href="~~DescribeGroupedContainerInstances~~">DescribeGroupedContainerInstances</a> operation to obtain this parameter.</p>
          * </blockquote>
@@ -88,7 +102,7 @@ public class GetClusterSuspEventStatisticsRequest extends Request {
         }
 
         /**
-         * <p>The source of the request. Set this parameter to sas.</p>
+         * <p>The identifier of the request source. The value is fixed to sas.</p>
          * 
          * <strong>example:</strong>
          * <p>sas</p>
@@ -96,6 +110,15 @@ public class GetClusterSuspEventStatisticsRequest extends Request {
         public Builder from(String from) {
             this.putQueryParameter("From", from);
             this.from = from;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

@@ -34,12 +34,17 @@ public class DescribeUniRecoverableListRequest extends Request {
     @com.aliyun.core.annotation.Validation(required = true)
     private Long policyId;
 
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
     private DescribeUniRecoverableListRequest(Builder builder) {
         super(builder);
         this.currentPage = builder.currentPage;
         this.database = builder.database;
         this.pageSize = builder.pageSize;
         this.policyId = builder.policyId;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
     }
 
     public static Builder builder() {
@@ -83,11 +88,19 @@ public class DescribeUniRecoverableListRequest extends Request {
         return this.policyId;
     }
 
+    /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
     public static final class Builder extends Request.Builder<DescribeUniRecoverableListRequest, Builder> {
         private Integer currentPage; 
         private String database; 
         private Integer pageSize; 
         private Long policyId; 
+        private Long resourceDirectoryAccountId; 
 
         private Builder() {
             super();
@@ -99,6 +112,7 @@ public class DescribeUniRecoverableListRequest extends Request {
             this.database = request.database;
             this.pageSize = request.pageSize;
             this.policyId = request.policyId;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
         } 
 
         /**
@@ -126,7 +140,7 @@ public class DescribeUniRecoverableListRequest extends Request {
         }
 
         /**
-         * <p>The maximum number of entries to return per page in a paged query. The default value for paging is 20. If this parameter is left empty, 20 entries are returned.</p>
+         * <p>The maximum number of entries to return per page in a paged query. Default value: 20. If this parameter is left empty, 20 entries are returned during paging.</p>
          * <blockquote>
          * <p>Specify a value for PageSize.</p>
          * </blockquote>
@@ -143,7 +157,7 @@ public class DescribeUniRecoverableListRequest extends Request {
         /**
          * <p>The ID of the anti-ransomware backup policy for the database.</p>
          * <blockquote>
-         * <p>You can call the <a href="~~DescribeUniBackupPolicies~~">DescribeUniBackupPolicies</a> operation to obtain this parameter.</p>
+         * <p>You can call the <a href="~~DescribeUniBackupPolicies~~">DescribeUniBackupPolicies</a> operation to query the value of this parameter.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -153,6 +167,15 @@ public class DescribeUniRecoverableListRequest extends Request {
         public Builder policyId(Long policyId) {
             this.putQueryParameter("PolicyId", policyId);
             this.policyId = policyId;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

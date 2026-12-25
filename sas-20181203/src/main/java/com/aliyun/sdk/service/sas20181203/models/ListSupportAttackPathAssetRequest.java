@@ -30,6 +30,10 @@ public class ListSupportAttackPathAssetRequest extends Request {
     private String pathType;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("SupportType")
     @com.aliyun.core.annotation.Validation(required = true)
     private String supportType;
@@ -39,6 +43,7 @@ public class ListSupportAttackPathAssetRequest extends Request {
         this.nodeType = builder.nodeType;
         this.pathName = builder.pathName;
         this.pathType = builder.pathType;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.supportType = builder.supportType;
     }
 
@@ -77,6 +82,13 @@ public class ListSupportAttackPathAssetRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return supportType
      */
     public String getSupportType() {
@@ -87,6 +99,7 @@ public class ListSupportAttackPathAssetRequest extends Request {
         private String nodeType; 
         private String pathName; 
         private String pathType; 
+        private Long resourceDirectoryAccountId; 
         private String supportType; 
 
         private Builder() {
@@ -98,6 +111,7 @@ public class ListSupportAttackPathAssetRequest extends Request {
             this.nodeType = request.nodeType;
             this.pathName = request.pathName;
             this.pathType = request.pathType;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.supportType = request.supportType;
         } 
 
@@ -144,6 +158,15 @@ public class ListSupportAttackPathAssetRequest extends Request {
         public Builder pathType(String pathType) {
             this.putQueryParameter("PathType", pathType);
             this.pathType = pathType;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

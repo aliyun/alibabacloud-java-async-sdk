@@ -35,6 +35,10 @@ public class ListFileProtectRuleRequest extends Request {
     private String platform;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("RuleAction")
     private String ruleAction;
 
@@ -48,6 +52,7 @@ public class ListFileProtectRuleRequest extends Request {
         this.currentPage = builder.currentPage;
         this.pageSize = builder.pageSize;
         this.platform = builder.platform;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.ruleAction = builder.ruleAction;
         this.ruleName = builder.ruleName;
     }
@@ -94,6 +99,13 @@ public class ListFileProtectRuleRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return ruleAction
      */
     public String getRuleAction() {
@@ -112,6 +124,7 @@ public class ListFileProtectRuleRequest extends Request {
         private Integer currentPage; 
         private Integer pageSize; 
         private String platform; 
+        private Long resourceDirectoryAccountId; 
         private String ruleAction; 
         private String ruleName; 
 
@@ -125,6 +138,7 @@ public class ListFileProtectRuleRequest extends Request {
             this.currentPage = request.currentPage;
             this.pageSize = request.pageSize;
             this.platform = request.platform;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.ruleAction = request.ruleAction;
             this.ruleName = request.ruleName;
         } 
@@ -164,7 +178,7 @@ public class ListFileProtectRuleRequest extends Request {
         }
 
         /**
-         * <p>The maximum number of entries per page in a paging query.</p>
+         * <p>Specifies the maximum number of entries to return per page in a paging query.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -192,11 +206,20 @@ public class ListFileProtectRuleRequest extends Request {
         }
 
         /**
-         * <p>The action of the rule on the client. Valid values:</p>
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+            return this;
+        }
+
+        /**
+         * <p>The action that the rule takes on the client. Valid values:</p>
          * <ul>
-         * <li><p>pass: allow</p>
+         * <li><p>pass: Allow.</p>
          * </li>
-         * <li><p>alert: alert</p>
+         * <li><p>alert: Alert.</p>
          * </li>
          * </ul>
          * 

@@ -38,6 +38,10 @@ public class ListInterceptionTargetPageRequest extends Request {
     private Integer pageSize;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("TagList")
     private java.util.List<String> tagList;
 
@@ -56,6 +60,7 @@ public class ListInterceptionTargetPageRequest extends Request {
         this.imageList = builder.imageList;
         this.namespace = builder.namespace;
         this.pageSize = builder.pageSize;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.tagList = builder.tagList;
         this.targetName = builder.targetName;
         this.targetType = builder.targetType;
@@ -110,6 +115,13 @@ public class ListInterceptionTargetPageRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return tagList
      */
     public java.util.List<String> getTagList() {
@@ -136,6 +148,7 @@ public class ListInterceptionTargetPageRequest extends Request {
         private java.util.List<String> imageList; 
         private String namespace; 
         private Integer pageSize; 
+        private Long resourceDirectoryAccountId; 
         private java.util.List<String> tagList; 
         private String targetName; 
         private String targetType; 
@@ -151,6 +164,7 @@ public class ListInterceptionTargetPageRequest extends Request {
             this.imageList = request.imageList;
             this.namespace = request.namespace;
             this.pageSize = request.pageSize;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.tagList = request.tagList;
             this.targetName = request.targetName;
             this.targetType = request.targetType;
@@ -169,7 +183,7 @@ public class ListInterceptionTargetPageRequest extends Request {
         }
 
         /**
-         * <p>The number of the page to return. Default value: <strong>1</strong>.</p>
+         * <p>Specifies the page number from which to display the query results. Default value: <strong>1</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -181,7 +195,7 @@ public class ListInterceptionTargetPageRequest extends Request {
         }
 
         /**
-         * <p>The list of images included in the network object.</p>
+         * <p>The list of images contained in the network object.</p>
          */
         public Builder imageList(java.util.List<String> imageList) {
             this.putQueryParameter("ImageList", imageList);
@@ -190,7 +204,7 @@ public class ListInterceptionTargetPageRequest extends Request {
         }
 
         /**
-         * <p>The namespace to which the network object belongs.</p>
+         * <p>The namespace of the network object.</p>
          * 
          * <strong>example:</strong>
          * <p>default</p>
@@ -202,7 +216,7 @@ public class ListInterceptionTargetPageRequest extends Request {
         }
 
         /**
-         * <p>The maximum number of entries to return per page in a paging query. Default value: 20. If this parameter is left empty, 20 entries are returned by default.</p>
+         * <p>Specifies the maximum number of entries to return on each page in a paging query. Default value: 20. If this parameter is left empty, 20 entries are returned by default.</p>
          * <blockquote>
          * <p>Do not leave this parameter empty.</p>
          * </blockquote>
@@ -217,7 +231,16 @@ public class ListInterceptionTargetPageRequest extends Request {
         }
 
         /**
-         * <p>The list of tags included in the network object.</p>
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+            return this;
+        }
+
+        /**
+         * <p>The list of tags contained in the network object.</p>
          */
         public Builder tagList(java.util.List<String> tagList) {
             this.putQueryParameter("TagList", tagList);

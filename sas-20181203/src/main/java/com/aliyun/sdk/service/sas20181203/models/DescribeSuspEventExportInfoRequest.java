@@ -21,9 +21,14 @@ public class DescribeSuspEventExportInfoRequest extends Request {
     @com.aliyun.core.annotation.NameInMap("ExportId")
     private Integer exportId;
 
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
     private DescribeSuspEventExportInfoRequest(Builder builder) {
         super(builder);
         this.exportId = builder.exportId;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
     }
 
     public static Builder builder() {
@@ -46,8 +51,16 @@ public class DescribeSuspEventExportInfoRequest extends Request {
         return this.exportId;
     }
 
+    /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
     public static final class Builder extends Request.Builder<DescribeSuspEventExportInfoRequest, Builder> {
         private Integer exportId; 
+        private Long resourceDirectoryAccountId; 
 
         private Builder() {
             super();
@@ -56,6 +69,7 @@ public class DescribeSuspEventExportInfoRequest extends Request {
         private Builder(DescribeSuspEventExportInfoRequest request) {
             super(request);
             this.exportId = request.exportId;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
         } 
 
         /**
@@ -71,6 +85,15 @@ public class DescribeSuspEventExportInfoRequest extends Request {
         public Builder exportId(Integer exportId) {
             this.putQueryParameter("ExportId", exportId);
             this.exportId = exportId;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

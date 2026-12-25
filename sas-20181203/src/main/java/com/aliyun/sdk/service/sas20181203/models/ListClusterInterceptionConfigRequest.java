@@ -41,6 +41,10 @@ public class ListClusterInterceptionConfigRequest extends Request {
     @com.aliyun.core.annotation.NameInMap("PageSize")
     private Integer pageSize;
 
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
     private ListClusterInterceptionConfigRequest(Builder builder) {
         super(builder);
         this.clusterCNNFStatus = builder.clusterCNNFStatus;
@@ -49,6 +53,7 @@ public class ListClusterInterceptionConfigRequest extends Request {
         this.currentPage = builder.currentPage;
         this.excludeClusterTypes = builder.excludeClusterTypes;
         this.pageSize = builder.pageSize;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
     }
 
     public static Builder builder() {
@@ -106,6 +111,13 @@ public class ListClusterInterceptionConfigRequest extends Request {
         return this.pageSize;
     }
 
+    /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
     public static final class Builder extends Request.Builder<ListClusterInterceptionConfigRequest, Builder> {
         private Integer clusterCNNFStatus; 
         private String clusterId; 
@@ -113,6 +125,7 @@ public class ListClusterInterceptionConfigRequest extends Request {
         private Integer currentPage; 
         private java.util.List<String> excludeClusterTypes; 
         private Integer pageSize; 
+        private Long resourceDirectoryAccountId; 
 
         private Builder() {
             super();
@@ -126,15 +139,16 @@ public class ListClusterInterceptionConfigRequest extends Request {
             this.currentPage = request.currentPage;
             this.excludeClusterTypes = request.excludeClusterTypes;
             this.pageSize = request.pageSize;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
         } 
 
         /**
-         * <p>The container firewall status of the cluster. Valid values:</p>
+         * <p>The status of the container firewall for the cluster. Valid values:</p>
          * <ul>
          * <li><strong>-1</strong>: unknown</li>
          * <li><strong>0</strong>: abnormal</li>
          * <li><strong>1</strong>: normal</li>
-         * <li><strong>2</strong>: normal pending confirmation</li>
+         * <li><strong>2</strong>: normal and pending confirmation</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -149,7 +163,7 @@ public class ListClusterInterceptionConfigRequest extends Request {
         /**
          * <p>The ID of the container cluster.</p>
          * <blockquote>
-         * <p>You can call the <a href="~~DescribeContainerInstances~~">DescribeContainerInstances</a> operation to obtain this parameter.</p>
+         * <p>You can call the <a href="~~DescribeContainerInstances~~">DescribeContainerInstances</a> operation to query the value of this parameter.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -162,7 +176,7 @@ public class ListClusterInterceptionConfigRequest extends Request {
         }
 
         /**
-         * <p>The cluster name.</p>
+         * <p>The name of the cluster.</p>
          * 
          * <strong>example:</strong>
          * <p>sas</p>
@@ -174,7 +188,7 @@ public class ListClusterInterceptionConfigRequest extends Request {
         }
 
         /**
-         * <p>The page number of the page to return. Default value: 1, which indicates the first page.</p>
+         * <p>The number of the page to return. Default value: 1.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -186,7 +200,7 @@ public class ListClusterInterceptionConfigRequest extends Request {
         }
 
         /**
-         * <p>The list of excluded cluster types.</p>
+         * <p>The cluster types to exclude.</p>
          */
         public Builder excludeClusterTypes(java.util.List<String> excludeClusterTypes) {
             this.putQueryParameter("ExcludeClusterTypes", excludeClusterTypes);
@@ -195,7 +209,7 @@ public class ListClusterInterceptionConfigRequest extends Request {
         }
 
         /**
-         * <p>The maximum number of entries per page in a paging query. Default value: 20.</p>
+         * <p>The maximum number of entries to return per page during paging in a paged query. Default value: 20.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -203,6 +217,15 @@ public class ListClusterInterceptionConfigRequest extends Request {
         public Builder pageSize(Integer pageSize) {
             this.putQueryParameter("PageSize", pageSize);
             this.pageSize = pageSize;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

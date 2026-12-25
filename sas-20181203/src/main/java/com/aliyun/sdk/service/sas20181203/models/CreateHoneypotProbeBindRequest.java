@@ -129,7 +129,7 @@ public class CreateHoneypotProbeBindRequest extends Request {
         } 
 
         /**
-         * <p>The list of port bindings.</p>
+         * <p>The list of bound ports.</p>
          */
         public Builder bindPortList(java.util.List<BindPortList> bindPortList) {
             this.putQueryParameter("BindPortList", bindPortList);
@@ -138,9 +138,9 @@ public class CreateHoneypotProbeBindRequest extends Request {
         }
 
         /**
-         * <p>The ID of the honeypot.</p>
+         * <p>The honeypot ID.</p>
          * <blockquote>
-         * <p>You can call the <a href="~~ListHoneypot~~">ListHoneypot</a> operation to obtain the value of this parameter.
+         * <p>You can call the <a href="~~ListHoneypot~~">ListHoneypot</a> operation to obtain this value.
          * This parameter is required. If you do not specify this parameter, the API returns InternalError(400).</p>
          * </blockquote>
          * 
@@ -156,8 +156,8 @@ public class CreateHoneypotProbeBindRequest extends Request {
         /**
          * <p>The language of the request and response. Default value: <strong>zh</strong>. Valid values:</p>
          * <ul>
-         * <li><strong>zh</strong>: Chinese.</li>
-         * <li><strong>en</strong>: English.</li>
+         * <li><strong>zh</strong>: Chinese</li>
+         * <li><strong>en</strong>: English</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -170,9 +170,9 @@ public class CreateHoneypotProbeBindRequest extends Request {
         }
 
         /**
-         * <p>The ID of the probe.</p>
+         * <p>The probe ID.</p>
          * <blockquote>
-         * <p>You can call the <a href="~~ListHoneypotProbe~~">ListHoneypotProbe</a> operation to obtain the value of this parameter.
+         * <p>You can call the <a href="~~ListHoneypotProbe~~">ListHoneypotProbe</a> operation to obtain this parameter.
          * This parameter is required. If you do not specify this parameter, the API returns InvalidParam(400).</p>
          * </blockquote>
          * 
@@ -186,7 +186,13 @@ public class CreateHoneypotProbeBindRequest extends Request {
         }
 
         /**
-         * ResourceDirectoryAccountId.
+         * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
          */
         public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
             this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);

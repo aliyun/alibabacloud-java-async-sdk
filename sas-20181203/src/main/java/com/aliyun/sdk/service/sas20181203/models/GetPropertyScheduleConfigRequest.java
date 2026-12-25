@@ -18,6 +18,10 @@ import com.aliyun.sdk.gateway.pop.models.*;
  */
 public class GetPropertyScheduleConfigRequest extends Request {
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("Type")
     private String type;
 
@@ -27,6 +31,7 @@ public class GetPropertyScheduleConfigRequest extends Request {
 
     private GetPropertyScheduleConfigRequest(Builder builder) {
         super(builder);
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.type = builder.type;
         this.uuid = builder.uuid;
     }
@@ -45,6 +50,13 @@ public class GetPropertyScheduleConfigRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return type
      */
     public String getType() {
@@ -59,6 +71,7 @@ public class GetPropertyScheduleConfigRequest extends Request {
     }
 
     public static final class Builder extends Request.Builder<GetPropertyScheduleConfigRequest, Builder> {
+        private Long resourceDirectoryAccountId; 
         private String type; 
         private String uuid; 
 
@@ -68,22 +81,32 @@ public class GetPropertyScheduleConfigRequest extends Request {
 
         private Builder(GetPropertyScheduleConfigRequest request) {
             super(request);
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.type = request.type;
             this.uuid = request.uuid;
         } 
 
         /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+            return this;
+        }
+
+        /**
          * <p>The type of Asset Fingerprints for which the automatic collection frequency is configured. Valid values:</p>
          * <ul>
-         * <li><strong>scheduler_port_period</strong>: listening port</li>
-         * <li><strong>scheduler_process_period</strong>: running process</li>
-         * <li><strong>scheduler_account_period</strong>: account asset</li>
-         * <li><strong>scheduler_software_period</strong>: software asset</li>
-         * <li><strong>scheduler_cron_period</strong>: scheduled node</li>
+         * <li><strong>scheduler_port_period</strong>: listening ports</li>
+         * <li><strong>scheduler_process_period</strong>: running processes</li>
+         * <li><strong>scheduler_account_period</strong>: account assets</li>
+         * <li><strong>scheduler_software_period</strong>: software assets</li>
+         * <li><strong>scheduler_cron_period</strong>: scheduled nodes</li>
          * <li><strong>scheduler_sca_period</strong>: middleware</li>
-         * <li><strong>scheduler_autorun_period</strong>: startup item</li>
-         * <li><strong>scheduler_lkm_period</strong>: kernel module</li>
-         * <li><strong>scheduler_sca_proxy_period</strong>: website</li>
+         * <li><strong>scheduler_autorun_period</strong>: startup items</li>
+         * <li><strong>scheduler_lkm_period</strong>: kernel modules</li>
+         * <li><strong>scheduler_sca_proxy_period</strong>: web sites</li>
          * </ul>
          * 
          * <strong>example:</strong>

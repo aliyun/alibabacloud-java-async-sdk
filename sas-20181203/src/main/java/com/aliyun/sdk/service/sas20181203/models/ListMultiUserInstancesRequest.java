@@ -26,10 +26,15 @@ public class ListMultiUserInstancesRequest extends Request {
     @com.aliyun.core.annotation.NameInMap("NextToken")
     private String nextToken;
 
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
     private ListMultiUserInstancesRequest(Builder builder) {
         super(builder);
         this.maxResults = builder.maxResults;
         this.nextToken = builder.nextToken;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
     }
 
     public static Builder builder() {
@@ -59,9 +64,17 @@ public class ListMultiUserInstancesRequest extends Request {
         return this.nextToken;
     }
 
+    /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
     public static final class Builder extends Request.Builder<ListMultiUserInstancesRequest, Builder> {
         private Integer maxResults; 
         private String nextToken; 
+        private Long resourceDirectoryAccountId; 
 
         private Builder() {
             super();
@@ -71,10 +84,11 @@ public class ListMultiUserInstancesRequest extends Request {
             super(request);
             this.maxResults = request.maxResults;
             this.nextToken = request.nextToken;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
         } 
 
         /**
-         * <p>The number of rows per page for paging. The maximum value is 100. Valid values: 10 to 100. Default value: 10.</p>
+         * <p>The number of entries to return per page. Maximum value: 100. Valid values: 10 to 100. Default value: 10.</p>
          * 
          * <strong>example:</strong>
          * <p>50</p>
@@ -86,7 +100,7 @@ public class ListMultiUserInstancesRequest extends Request {
         }
 
         /**
-         * <p>Used for paging. Leave this parameter empty for the first request. For subsequent requests, specify the NextToken value returned in the previous response.</p>
+         * <p>The token for paged queries. Leave this parameter empty for the first request. For subsequent requests, specify the NextToken value returned in the previous response.</p>
          * 
          * <strong>example:</strong>
          * <p>CAESGgoSChAKDGNvbXBsZXRlVGltZRABCgQiAggAGAAiQAoJAB4SwmEAAAAACjMDLgAAADFTNzMyZDMwMzAzMDM0NzY3YTZjNjI3NjZmNmU3MjcxNjk3NDY5MzY3MjY4****</p>
@@ -94,6 +108,15 @@ public class ListMultiUserInstancesRequest extends Request {
         public Builder nextToken(String nextToken) {
             this.putQueryParameter("NextToken", nextToken);
             this.nextToken = nextToken;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

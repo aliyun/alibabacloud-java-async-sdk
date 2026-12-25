@@ -80,7 +80,7 @@ public class ListAttackPathWhitelistResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The list of attack path whitelists.</p>
+         * <p>The attack path whitelists.</p>
          */
         public Builder attackPathWhitelistList(java.util.List<AttackPathWhitelistList> attackPathWhitelistList) {
             this.attackPathWhitelistList = attackPathWhitelistList;
@@ -252,7 +252,7 @@ public class ListAttackPathWhitelistResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the path.</p>
+             * <p>The path name.</p>
              * 
              * <strong>example:</strong>
              * <p>ecs_get_credential_by_create_login_profile</p>
@@ -263,7 +263,7 @@ public class ListAttackPathWhitelistResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the path.</p>
+             * <p>The path type.</p>
              * 
              * <strong>example:</strong>
              * <p>role_escalation</p>
@@ -285,7 +285,7 @@ public class ListAttackPathWhitelistResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the whitelist.</p>
+             * <p>The whitelist name.</p>
              * 
              * <strong>example:</strong>
              * <p>test</p>
@@ -296,7 +296,7 @@ public class ListAttackPathWhitelistResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the whitelist.</p>
+             * <p>The whitelist type.</p>
              * 
              * <strong>example:</strong>
              * <p>PART_ASSET</p>
@@ -403,7 +403,7 @@ public class ListAttackPathWhitelistResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The current page number during paging in a paged query.</p>
+             * <p>The page number of the current page during paging in a paged query.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -414,7 +414,7 @@ public class ListAttackPathWhitelistResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of entries per page.</p>
+             * <p>The number of entries returned per page.</p>
              * 
              * <strong>example:</strong>
              * <p>20</p>

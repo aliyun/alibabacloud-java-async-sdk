@@ -88,6 +88,9 @@ public class DescribeClusterVulStatisticsRequest extends Request {
 
         /**
          * <p>The ID of the container cluster.</p>
+         * <blockquote>
+         * <p>Note: This parameter is actually required. If it is not provided, the API returns error code -101 (HTTP 400) with the error message &quot;illegal parameter, param is clusterId&quot;.</p>
+         * </blockquote>
          * 
          * <strong>example:</strong>
          * <p>c471f0f61b9c04f8380556e922cf1****</p>

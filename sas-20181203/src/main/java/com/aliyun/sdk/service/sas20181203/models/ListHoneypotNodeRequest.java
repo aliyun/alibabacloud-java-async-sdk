@@ -33,12 +33,17 @@ public class ListHoneypotNodeRequest extends Request {
     @com.aliyun.core.annotation.NameInMap("PageSize")
     private Integer pageSize;
 
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
     private ListHoneypotNodeRequest(Builder builder) {
         super(builder);
         this.currentPage = builder.currentPage;
         this.nodeId = builder.nodeId;
         this.nodeName = builder.nodeName;
         this.pageSize = builder.pageSize;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
     }
 
     public static Builder builder() {
@@ -82,11 +87,19 @@ public class ListHoneypotNodeRequest extends Request {
         return this.pageSize;
     }
 
+    /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
     public static final class Builder extends Request.Builder<ListHoneypotNodeRequest, Builder> {
         private Integer currentPage; 
         private String nodeId; 
         private String nodeName; 
         private Integer pageSize; 
+        private Long resourceDirectoryAccountId; 
 
         private Builder() {
             super();
@@ -98,10 +111,11 @@ public class ListHoneypotNodeRequest extends Request {
             this.nodeId = request.nodeId;
             this.nodeName = request.nodeName;
             this.pageSize = request.pageSize;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
         } 
 
         /**
-         * <p>The page number for the paging query.</p>
+         * <p>The page number for paging.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -113,7 +127,7 @@ public class ListHoneypotNodeRequest extends Request {
         }
 
         /**
-         * <p>The ID of the node.</p>
+         * <p>The node ID.</p>
          * 
          * <strong>example:</strong>
          * <p>7d110ca6-05ee-4149-8042-13ad1a41fd****</p>
@@ -137,7 +151,7 @@ public class ListHoneypotNodeRequest extends Request {
         }
 
         /**
-         * <p>The maximum number of entries to return per page in a paging query.</p>
+         * <p>The maximum number of entries per page for paging.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -145,6 +159,18 @@ public class ListHoneypotNodeRequest extends Request {
         public Builder pageSize(Integer pageSize) {
             this.putQueryParameter("PageSize", pageSize);
             this.pageSize = pageSize;
+            return this;
+        }
+
+        /**
+         * <p>The ID of the member account in the resource folder (Alibaba Cloud account). You can call the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

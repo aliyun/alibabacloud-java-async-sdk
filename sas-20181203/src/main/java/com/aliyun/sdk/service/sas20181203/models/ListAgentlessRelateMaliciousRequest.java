@@ -36,6 +36,10 @@ public class ListAgentlessRelateMaliciousRequest extends Request {
     private String pageSize;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("Scenario")
     private String scenario;
 
@@ -45,6 +49,7 @@ public class ListAgentlessRelateMaliciousRequest extends Request {
         this.eventId = builder.eventId;
         this.lang = builder.lang;
         this.pageSize = builder.pageSize;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.scenario = builder.scenario;
     }
 
@@ -90,6 +95,13 @@ public class ListAgentlessRelateMaliciousRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return scenario
      */
     public String getScenario() {
@@ -101,6 +113,7 @@ public class ListAgentlessRelateMaliciousRequest extends Request {
         private Long eventId; 
         private String lang; 
         private String pageSize; 
+        private Long resourceDirectoryAccountId; 
         private String scenario; 
 
         private Builder() {
@@ -113,6 +126,7 @@ public class ListAgentlessRelateMaliciousRequest extends Request {
             this.eventId = request.eventId;
             this.lang = request.lang;
             this.pageSize = request.pageSize;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.scenario = request.scenario;
         } 
 
@@ -131,6 +145,10 @@ public class ListAgentlessRelateMaliciousRequest extends Request {
 
         /**
          * <p>The event ID.</p>
+         * <blockquote>
+         * <p>Note: This parameter is actually required. If it is not provided, the API returns HTTP 400, Code -101, and Message: aliUid or eventId is null.
+         * You can call the <a href="~~ListAgentlessMaliciousFiles~~">ListAgentlessMaliciousFiles</a> operation to obtain this parameter from the List[].Id field in the response.</p>
+         * </blockquote>
          * 
          * <strong>example:</strong>
          * <p>80****</p>
@@ -158,7 +176,7 @@ public class ListAgentlessRelateMaliciousRequest extends Request {
         }
 
         /**
-         * <p>The maximum number of entries per page in a paging query.</p>
+         * <p>The maximum number of entries to return per page in a paging query.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -171,10 +189,19 @@ public class ListAgentlessRelateMaliciousRequest extends Request {
         }
 
         /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+            return this;
+        }
+
+        /**
          * <p>The scenario for batch processing. Valid values:</p>
          * <ul>
-         * <li>same_file_md5: same file MD5.</li>
-         * <li>default (default value): same alerting type.</li>
+         * <li>same_file_md5: Same file MD5.</li>
+         * <li>default: Same alerting type. This is the default value.</li>
          * </ul>
          * 
          * <strong>example:</strong>

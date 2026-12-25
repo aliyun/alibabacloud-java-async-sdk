@@ -26,6 +26,10 @@ public class GetValidDeductInstancesRequest extends Request {
     private String modules;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("Status")
     private Integer status;
 
@@ -33,6 +37,7 @@ public class GetValidDeductInstancesRequest extends Request {
         super(builder);
         this.instanceId = builder.instanceId;
         this.modules = builder.modules;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.status = builder.status;
     }
 
@@ -64,6 +69,13 @@ public class GetValidDeductInstancesRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return status
      */
     public Integer getStatus() {
@@ -73,6 +85,7 @@ public class GetValidDeductInstancesRequest extends Request {
     public static final class Builder extends Request.Builder<GetValidDeductInstancesRequest, Builder> {
         private String instanceId; 
         private String modules; 
+        private Long resourceDirectoryAccountId; 
         private Integer status; 
 
         private Builder() {
@@ -83,11 +96,12 @@ public class GetValidDeductInstancesRequest extends Request {
             super(request);
             this.instanceId = request.instanceId;
             this.modules = request.modules;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.status = request.status;
         } 
 
         /**
-         * <p>Instance ID of the resource plan instance. You can call <a href="">QueryResourcePackageInstances</a> to query instance ID.</p>
+         * <p>Instance ID of the resource plan instance. You can call the <a href="https://www.alibabacloud.com/help/en/user-center/developer-reference/api-bssopenapi-2017-12-14-queryresourcepackageinstances">QueryResourcePackageInstances</a> operation to query instance ID.</p>
          * 
          * <strong>example:</strong>
          * <p>sas_cspm_dp_cn-***80001</p>
@@ -99,11 +113,11 @@ public class GetValidDeductInstancesRequest extends Request {
         }
 
         /**
-         * <p>The code of the resource plan. Valid values:</p>
+         * <p>The code of the resource plan name. Valid values:</p>
          * <ul>
-         * <li>Vulnerability resource plan: <strong>sas_vul_dp_cn</strong></li>
-         * <li>CSPM resource plan: <strong>sas_cspm_dp_cn</strong></li>
-         * <li>Anti-virus Edition resource plan: <strong>sas_viruspackage_dp_cn</strong></li>
+         * <li><strong>sas_vul_dp_cn</strong>: vulnerability resource plan</li>
+         * <li><strong>sas_cspm_dp_cn</strong>: CSPM resource plan</li>
+         * <li><strong>sas_viruspackage_dp_cn</strong>: Anti-virus Edition resource plan</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -116,10 +130,19 @@ public class GetValidDeductInstancesRequest extends Request {
         }
 
         /**
-         * <p>The status of the resource plan. Default value: valid. This parameter does not support modification.</p>
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+            return this;
+        }
+
+        /**
+         * <p>The status of the resource plan. Default value: valid. This parameter cannot be modified.</p>
          * 
          * <strong>example:</strong>
-         * <p>Available</p>
+         * <p>1</p>
          */
         public Builder status(Integer status) {
             this.putQueryParameter("Status", status);

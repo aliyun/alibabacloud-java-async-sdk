@@ -83,9 +83,9 @@ public class DeleteAutoTagRulesRequest extends Request {
         }
 
         /**
-         * <p>The IDs of the rules. Separate multiple IDs with commas (,).</p>
+         * <p>The rule IDs. Separate multiple IDs with commas (,).</p>
          * <blockquote>
-         * <p>Call the <a href="~~ListAutoTagRules~~">ListAutoTagRules</a> operation to obtain this parameter.</p>
+         * <p>You can call the <a href="~~ListAutoTagRules~~">ListAutoTagRules</a> operation to obtain the value of this parameter.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 

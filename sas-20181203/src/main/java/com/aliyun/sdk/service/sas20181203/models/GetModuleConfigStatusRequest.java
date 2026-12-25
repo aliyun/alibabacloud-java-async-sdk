@@ -22,9 +22,14 @@ public class GetModuleConfigStatusRequest extends Request {
     @com.aliyun.core.annotation.Validation(required = true)
     private java.util.List<String> moduleNames;
 
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
     private GetModuleConfigStatusRequest(Builder builder) {
         super(builder);
         this.moduleNames = builder.moduleNames;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
     }
 
     public static Builder builder() {
@@ -47,8 +52,16 @@ public class GetModuleConfigStatusRequest extends Request {
         return this.moduleNames;
     }
 
+    /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
     public static final class Builder extends Request.Builder<GetModuleConfigStatusRequest, Builder> {
         private java.util.List<String> moduleNames; 
+        private Long resourceDirectoryAccountId; 
 
         private Builder() {
             super();
@@ -57,6 +70,7 @@ public class GetModuleConfigStatusRequest extends Request {
         private Builder(GetModuleConfigStatusRequest request) {
             super(request);
             this.moduleNames = request.moduleNames;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
         } 
 
         /**
@@ -67,6 +81,15 @@ public class GetModuleConfigStatusRequest extends Request {
             String moduleNamesShrink = shrink(moduleNames, "ModuleNames", "json");
             this.putQueryParameter("ModuleNames", moduleNamesShrink);
             this.moduleNames = moduleNames;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

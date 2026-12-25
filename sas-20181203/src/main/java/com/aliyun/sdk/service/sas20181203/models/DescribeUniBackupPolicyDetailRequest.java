@@ -22,9 +22,14 @@ public class DescribeUniBackupPolicyDetailRequest extends Request {
     @com.aliyun.core.annotation.Validation(required = true)
     private String policyId;
 
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
     private DescribeUniBackupPolicyDetailRequest(Builder builder) {
         super(builder);
         this.policyId = builder.policyId;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
     }
 
     public static Builder builder() {
@@ -47,8 +52,16 @@ public class DescribeUniBackupPolicyDetailRequest extends Request {
         return this.policyId;
     }
 
+    /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
     public static final class Builder extends Request.Builder<DescribeUniBackupPolicyDetailRequest, Builder> {
         private String policyId; 
+        private Long resourceDirectoryAccountId; 
 
         private Builder() {
             super();
@@ -57,6 +70,7 @@ public class DescribeUniBackupPolicyDetailRequest extends Request {
         private Builder(DescribeUniBackupPolicyDetailRequest request) {
             super(request);
             this.policyId = request.policyId;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
         } 
 
         /**
@@ -73,6 +87,15 @@ public class DescribeUniBackupPolicyDetailRequest extends Request {
         public Builder policyId(String policyId) {
             this.putQueryParameter("PolicyId", policyId);
             this.policyId = policyId;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

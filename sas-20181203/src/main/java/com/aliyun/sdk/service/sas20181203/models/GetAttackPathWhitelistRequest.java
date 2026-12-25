@@ -22,9 +22,14 @@ public class GetAttackPathWhitelistRequest extends Request {
     @com.aliyun.core.annotation.Validation(required = true)
     private String attackPathWhitelistId;
 
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
     private GetAttackPathWhitelistRequest(Builder builder) {
         super(builder);
         this.attackPathWhitelistId = builder.attackPathWhitelistId;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
     }
 
     public static Builder builder() {
@@ -47,8 +52,16 @@ public class GetAttackPathWhitelistRequest extends Request {
         return this.attackPathWhitelistId;
     }
 
+    /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
     public static final class Builder extends Request.Builder<GetAttackPathWhitelistRequest, Builder> {
         private String attackPathWhitelistId; 
+        private Long resourceDirectoryAccountId; 
 
         private Builder() {
             super();
@@ -57,6 +70,7 @@ public class GetAttackPathWhitelistRequest extends Request {
         private Builder(GetAttackPathWhitelistRequest request) {
             super(request);
             this.attackPathWhitelistId = request.attackPathWhitelistId;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
         } 
 
         /**
@@ -72,6 +86,21 @@ public class GetAttackPathWhitelistRequest extends Request {
         public Builder attackPathWhitelistId(String attackPathWhitelistId) {
             this.putQueryParameter("AttackPathWhitelistId", attackPathWhitelistId);
             this.attackPathWhitelistId = attackPathWhitelistId;
+            return this;
+        }
+
+        /**
+         * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+         * <blockquote>
+         * <p>To obtain this parameter, invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

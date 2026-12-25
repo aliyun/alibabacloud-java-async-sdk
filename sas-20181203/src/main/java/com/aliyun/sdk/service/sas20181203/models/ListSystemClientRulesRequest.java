@@ -40,6 +40,10 @@ public class ListSystemClientRulesRequest extends Request {
     private Integer pageSize;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("RuleName")
     private String ruleName;
 
@@ -58,6 +62,7 @@ public class ListSystemClientRulesRequest extends Request {
         this.isContainer = builder.isContainer;
         this.lang = builder.lang;
         this.pageSize = builder.pageSize;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.ruleName = builder.ruleName;
         this.ruleTypes = builder.ruleTypes;
         this.systemType = builder.systemType;
@@ -112,6 +117,13 @@ public class ListSystemClientRulesRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return ruleName
      */
     public String getRuleName() {
@@ -138,6 +150,7 @@ public class ListSystemClientRulesRequest extends Request {
         private Integer isContainer; 
         private String lang; 
         private Integer pageSize; 
+        private Long resourceDirectoryAccountId; 
         private String ruleName; 
         private java.util.List<Integer> ruleTypes; 
         private Integer systemType; 
@@ -153,13 +166,14 @@ public class ListSystemClientRulesRequest extends Request {
             this.isContainer = request.isContainer;
             this.lang = request.lang;
             this.pageSize = request.pageSize;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.ruleName = request.ruleName;
             this.ruleTypes = request.ruleTypes;
             this.systemType = request.systemType;
         } 
 
         /**
-         * <p>The IDs of the aggregation types for rules.</p>
+         * <p>The rule aggregation ID.</p>
          */
         public Builder aggregationIds(java.util.List<Integer> aggregationIds) {
             this.putQueryParameter("AggregationIds", aggregationIds);
@@ -168,7 +182,7 @@ public class ListSystemClientRulesRequest extends Request {
         }
 
         /**
-         * <p>The number of the page to return.</p>
+         * <p>The page number of the current page in a paging query.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -183,10 +197,8 @@ public class ListSystemClientRulesRequest extends Request {
         /**
          * <p>Specifies whether to query only container images. Valid values:</p>
          * <ul>
-         * <li><p><strong>0</strong>: no</p>
-         * </li>
-         * <li><p><strong>1</strong>: yes</p>
-         * </li>
+         * <li><strong>0</strong>: No.</li>
+         * <li><strong>1</strong>: Yes.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -199,12 +211,10 @@ public class ListSystemClientRulesRequest extends Request {
         }
 
         /**
-         * <p>The language of the content within the request and response. Default value: <strong>zh</strong>. Valid values:</p>
+         * <p>Specifies the language type for requests and responses. Default value: <strong>zh</strong>. Valid values:</p>
          * <ul>
-         * <li><p><strong>zh</strong>: Chinese</p>
-         * </li>
-         * <li><p><strong>en</strong>: English</p>
-         * </li>
+         * <li><strong>zh</strong>: Chinese.</li>
+         * <li><strong>en</strong>: English.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -217,7 +227,7 @@ public class ListSystemClientRulesRequest extends Request {
         }
 
         /**
-         * <p>The number of entries to return on each page.</p>
+         * <p>The maximum number of entries per page in a paging query.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -230,10 +240,19 @@ public class ListSystemClientRulesRequest extends Request {
         }
 
         /**
-         * <p>The name of the system defense rule.</p>
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+            return this;
+        }
+
+        /**
+         * <p>The name of the system rule.</p>
          * 
          * <strong>example:</strong>
-         * <p>规则****</p>
+         * <p>Rule****</p>
          */
         public Builder ruleName(String ruleName) {
             this.putQueryParameter("RuleName", ruleName);
@@ -242,7 +261,7 @@ public class ListSystemClientRulesRequest extends Request {
         }
 
         /**
-         * <p>The types of the system defense rules.</p>
+         * <p>The type of the system rule.</p>
          */
         public Builder ruleTypes(java.util.List<Integer> ruleTypes) {
             this.putQueryParameter("RuleTypes", ruleTypes);
@@ -251,14 +270,11 @@ public class ListSystemClientRulesRequest extends Request {
         }
 
         /**
-         * <p>The type of the OS. Valid values:</p>
+         * <p>The type of the operating system. Valid values:</p>
          * <ul>
-         * <li><p><strong>2</strong>: Windows</p>
-         * </li>
-         * <li><p><strong>1</strong>: Linux</p>
-         * </li>
-         * <li><p><strong>0</strong>: all types</p>
-         * </li>
+         * <li><strong>2</strong>: Windows.</li>
+         * <li><strong>1</strong>: Linux.</li>
+         * <li><strong>0</strong>: All.</li>
          * </ul>
          * 
          * <strong>example:</strong>

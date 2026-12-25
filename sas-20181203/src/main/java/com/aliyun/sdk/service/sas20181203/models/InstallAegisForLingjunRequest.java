@@ -18,11 +18,16 @@ import com.aliyun.sdk.gateway.pop.models.*;
  */
 public class InstallAegisForLingjunRequest extends Request {
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("Uuids")
     private java.util.List<String> uuids;
 
     private InstallAegisForLingjunRequest(Builder builder) {
         super(builder);
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.uuids = builder.uuids;
     }
 
@@ -40,6 +45,13 @@ public class InstallAegisForLingjunRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return uuids
      */
     public java.util.List<String> getUuids() {
@@ -47,6 +59,7 @@ public class InstallAegisForLingjunRequest extends Request {
     }
 
     public static final class Builder extends Request.Builder<InstallAegisForLingjunRequest, Builder> {
+        private Long resourceDirectoryAccountId; 
         private java.util.List<String> uuids; 
 
         private Builder() {
@@ -55,11 +68,21 @@ public class InstallAegisForLingjunRequest extends Request {
 
         private Builder(InstallAegisForLingjunRequest request) {
             super(request);
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.uuids = request.uuids;
         } 
 
         /**
-         * <p>The list of unique UUIDs for Lingjun bare metal servers.</p>
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+            return this;
+        }
+
+        /**
+         * <p>The list of UUIDs that uniquely identify the Lingjun bare metal instances.</p>
          */
         public Builder uuids(java.util.List<String> uuids) {
             String uuidsShrink = shrink(uuids, "Uuids", "json");

@@ -18,6 +18,10 @@ import com.aliyun.sdk.gateway.pop.models.*;
  */
 public class DescribeSecurityEventOperationStatusRequest extends Request {
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("ResourceOwnerId")
     private Long resourceOwnerId;
 
@@ -37,6 +41,7 @@ public class DescribeSecurityEventOperationStatusRequest extends Request {
 
     private DescribeSecurityEventOperationStatusRequest(Builder builder) {
         super(builder);
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.resourceOwnerId = builder.resourceOwnerId;
         this.securityEventIds = builder.securityEventIds;
         this.sourceIp = builder.sourceIp;
@@ -54,6 +59,13 @@ public class DescribeSecurityEventOperationStatusRequest extends Request {
 @Override
     public Builder toBuilder() {
         return new Builder(this);
+    }
+
+    /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     /**
@@ -85,6 +97,7 @@ public class DescribeSecurityEventOperationStatusRequest extends Request {
     }
 
     public static final class Builder extends Request.Builder<DescribeSecurityEventOperationStatusRequest, Builder> {
+        private Long resourceDirectoryAccountId; 
         private Long resourceOwnerId; 
         private java.util.List<String> securityEventIds; 
         private String sourceIp; 
@@ -96,11 +109,21 @@ public class DescribeSecurityEventOperationStatusRequest extends Request {
 
         private Builder(DescribeSecurityEventOperationStatusRequest request) {
             super(request);
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.resourceOwnerId = request.resourceOwnerId;
             this.securityEventIds = request.securityEventIds;
             this.sourceIp = request.sourceIp;
             this.taskId = request.taskId;
         } 
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+            return this;
+        }
 
         /**
          * ResourceOwnerId.
@@ -112,9 +135,9 @@ public class DescribeSecurityEventOperationStatusRequest extends Request {
         }
 
         /**
-         * <p>The IDs of the alert events.</p>
+         * <p>The list of security alert event IDs.</p>
          * <blockquote>
-         * <p> You must specify at least one of the TaskId and SecurityEventIds parameters.</p>
+         * <p>Both TaskId and SecurityEventIds.N are required. If you specify only one of them, the service returns an HTTP 400 error (MissingTaskId or MissingSecurityEventIds).</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -128,7 +151,7 @@ public class DescribeSecurityEventOperationStatusRequest extends Request {
         }
 
         /**
-         * <p>The source IP address of the request.</p>
+         * <p>The IP address of the access source.</p>
          * 
          * <strong>example:</strong>
          * <p>192.168.XX.XX</p>
@@ -140,9 +163,9 @@ public class DescribeSecurityEventOperationStatusRequest extends Request {
         }
 
         /**
-         * <p>The ID of the task that handles the alert events.</p>
+         * <p>The ID of the task that handles the security alert event. You can obtain the value by calling the <a href="~~HandleSecurityEvents~~">HandleSecurityEvents</a> operation. The TaskId returned in the response is the value of this parameter.</p>
          * <blockquote>
-         * <p> You must specify at least one of the TaskId and SecurityEventIds parameters.</p>
+         * <p>Both TaskId and SecurityEventIds are required. If you specify only one of them, the service returns an HTTP 400 error (MissingTaskId or MissingSecurityEventIds).</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 

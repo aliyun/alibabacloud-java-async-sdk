@@ -22,6 +22,10 @@ public class DescribeUuidVulNumClassifyStatisticRequest extends Request {
     private Boolean imageVul;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("Uuids")
     @com.aliyun.core.annotation.Validation(required = true, maxLength = 10240)
     private String uuids;
@@ -29,6 +33,7 @@ public class DescribeUuidVulNumClassifyStatisticRequest extends Request {
     private DescribeUuidVulNumClassifyStatisticRequest(Builder builder) {
         super(builder);
         this.imageVul = builder.imageVul;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.uuids = builder.uuids;
     }
 
@@ -53,6 +58,13 @@ public class DescribeUuidVulNumClassifyStatisticRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return uuids
      */
     public String getUuids() {
@@ -61,6 +73,7 @@ public class DescribeUuidVulNumClassifyStatisticRequest extends Request {
 
     public static final class Builder extends Request.Builder<DescribeUuidVulNumClassifyStatisticRequest, Builder> {
         private Boolean imageVul; 
+        private Long resourceDirectoryAccountId; 
         private String uuids; 
 
         private Builder() {
@@ -70,11 +83,17 @@ public class DescribeUuidVulNumClassifyStatisticRequest extends Request {
         private Builder(DescribeUuidVulNumClassifyStatisticRequest request) {
             super(request);
             this.imageVul = request.imageVul;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.uuids = request.uuids;
         } 
 
         /**
-         * <p>Specifies whether to query the statistics on image vulnerabilities. Valid values: true: The Uuids parameter specifies image IDs. false: The Uuids parameter specifies server UUIDs. Default value: false.</p>
+         * <p>Specifies whether to query the statistics of image vulnerabilities. Valid values:</p>
+         * <ul>
+         * <li>true: The Uuids parameter specifies image IDs.</li>
+         * <li>false: The Uuids parameter specifies server UUIDs.
+         * Default value: false.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -86,7 +105,16 @@ public class DescribeUuidVulNumClassifyStatisticRequest extends Request {
         }
 
         /**
-         * <p>The unique identifier of the asset. If ImageVul is set to false, specify the UUID of the server. If ImageVul is set to true, specify the image ID. Separate multiple values with commas (,).</p>
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+            return this;
+        }
+
+        /**
+         * <p>The unique identifier of the asset. If ImageVul is false, specify the server UUID. If ImageVul is true, specify the image ID. Separate multiple values with commas (,).</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

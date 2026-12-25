@@ -25,10 +25,15 @@ public class DescribeMatchedMaliciousNamesRequest extends Request {
     @com.aliyun.core.annotation.NameInMap("Levels")
     private String levels;
 
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
     private DescribeMatchedMaliciousNamesRequest(Builder builder) {
         super(builder);
         this.lang = builder.lang;
         this.levels = builder.levels;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
     }
 
     public static Builder builder() {
@@ -58,9 +63,17 @@ public class DescribeMatchedMaliciousNamesRequest extends Request {
         return this.levels;
     }
 
+    /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
     public static final class Builder extends Request.Builder<DescribeMatchedMaliciousNamesRequest, Builder> {
         private String lang; 
         private String levels; 
+        private Long resourceDirectoryAccountId; 
 
         private Builder() {
             super();
@@ -70,12 +83,13 @@ public class DescribeMatchedMaliciousNamesRequest extends Request {
             super(request);
             this.lang = request.lang;
             this.levels = request.levels;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
         } 
 
         /**
-         * <p>The language type for the request and response messages. Default value: <strong>zh</strong>. Valid values:</p>
+         * <p>The language of the request and response. Default value: <strong>zh</strong>. Valid values:</p>
          * <ul>
-         * <li><strong>zh</strong>: Chinese</li>
+         * <li><strong>zh</strong>: Chinese.</li>
          * <li><strong>en</strong>: English.</li>
          * </ul>
          * 
@@ -89,11 +103,11 @@ public class DescribeMatchedMaliciousNamesRequest extends Request {
         }
 
         /**
-         * <p>The risk levels of the malicious samples in images to query. You can specify multiple values. Separate multiple values with commas (,). Valid values:</p>
+         * <p>The severity levels of the malicious image samples to query. You can specify multiple values separated by commas (,). Valid values:</p>
          * <ul>
-         * <li><strong>serious</strong>: urgent</li>
-         * <li><strong>suspicious</strong>: suspicious</li>
-         * <li><strong>remind</strong>: reminder.</li>
+         * <li><strong>serious</strong>: Urgent.</li>
+         * <li><strong>suspicious</strong>: Suspicious.</li>
+         * <li><strong>remind</strong>: Reminder.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -102,6 +116,21 @@ public class DescribeMatchedMaliciousNamesRequest extends Request {
         public Builder levels(String levels) {
             this.putQueryParameter("Levels", levels);
             this.levels = levels;
+            return this;
+        }
+
+        /**
+         * <p>The ID of the member accounts in the resource folder. The member accounts are Alibaba Cloud accounts.</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain the value of this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

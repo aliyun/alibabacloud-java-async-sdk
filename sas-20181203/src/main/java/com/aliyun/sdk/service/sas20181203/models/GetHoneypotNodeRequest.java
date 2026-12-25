@@ -26,10 +26,15 @@ public class GetHoneypotNodeRequest extends Request {
     @com.aliyun.core.annotation.Validation(required = true)
     private String nodeId;
 
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
     private GetHoneypotNodeRequest(Builder builder) {
         super(builder);
         this.lang = builder.lang;
         this.nodeId = builder.nodeId;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
     }
 
     public static Builder builder() {
@@ -59,9 +64,17 @@ public class GetHoneypotNodeRequest extends Request {
         return this.nodeId;
     }
 
+    /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
     public static final class Builder extends Request.Builder<GetHoneypotNodeRequest, Builder> {
         private String lang; 
         private String nodeId; 
+        private Long resourceDirectoryAccountId; 
 
         private Builder() {
             super();
@@ -71,6 +84,7 @@ public class GetHoneypotNodeRequest extends Request {
             super(request);
             this.lang = request.lang;
             this.nodeId = request.nodeId;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
         } 
 
         /**
@@ -99,6 +113,15 @@ public class GetHoneypotNodeRequest extends Request {
         public Builder nodeId(String nodeId) {
             this.putQueryParameter("NodeId", nodeId);
             this.nodeId = nodeId;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

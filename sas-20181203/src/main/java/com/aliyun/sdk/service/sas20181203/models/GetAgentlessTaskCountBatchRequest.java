@@ -18,6 +18,10 @@ import com.aliyun.sdk.gateway.pop.models.*;
  */
 public class GetAgentlessTaskCountBatchRequest extends Request {
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("TargetType")
     private Integer targetType;
 
@@ -28,6 +32,7 @@ public class GetAgentlessTaskCountBatchRequest extends Request {
 
     private GetAgentlessTaskCountBatchRequest(Builder builder) {
         super(builder);
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.targetType = builder.targetType;
         this.uuidList = builder.uuidList;
     }
@@ -46,6 +51,13 @@ public class GetAgentlessTaskCountBatchRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return targetType
      */
     public Integer getTargetType() {
@@ -60,6 +72,7 @@ public class GetAgentlessTaskCountBatchRequest extends Request {
     }
 
     public static final class Builder extends Request.Builder<GetAgentlessTaskCountBatchRequest, Builder> {
+        private Long resourceDirectoryAccountId; 
         private Integer targetType; 
         private java.util.List<String> uuidList; 
 
@@ -69,9 +82,19 @@ public class GetAgentlessTaskCountBatchRequest extends Request {
 
         private Builder(GetAgentlessTaskCountBatchRequest request) {
             super(request);
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.targetType = request.targetType;
             this.uuidList = request.uuidList;
         } 
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+            return this;
+        }
 
         /**
          * <p>The object type for detection. Valid values:</p>

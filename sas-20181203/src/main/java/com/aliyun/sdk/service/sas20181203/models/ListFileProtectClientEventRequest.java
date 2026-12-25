@@ -63,6 +63,10 @@ public class ListFileProtectClientEventRequest extends Request {
     private String procPath;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("RuleName")
     private String ruleName;
 
@@ -91,6 +95,7 @@ public class ListFileProtectClientEventRequest extends Request {
         this.operation = builder.operation;
         this.pageSize = builder.pageSize;
         this.procPath = builder.procPath;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.ruleName = builder.ruleName;
         this.startTime = builder.startTime;
         this.status = builder.status;
@@ -188,6 +193,13 @@ public class ListFileProtectClientEventRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return ruleName
      */
     public String getRuleName() {
@@ -227,6 +239,7 @@ public class ListFileProtectClientEventRequest extends Request {
         private String operation; 
         private Integer pageSize; 
         private String procPath; 
+        private Long resourceDirectoryAccountId; 
         private String ruleName; 
         private Long startTime; 
         private String status; 
@@ -249,6 +262,7 @@ public class ListFileProtectClientEventRequest extends Request {
             this.operation = request.operation;
             this.pageSize = request.pageSize;
             this.procPath = request.procPath;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.ruleName = request.ruleName;
             this.startTime = request.startTime;
             this.status = request.status;
@@ -388,6 +402,15 @@ public class ListFileProtectClientEventRequest extends Request {
         public Builder procPath(String procPath) {
             this.putQueryParameter("ProcPath", procPath);
             this.procPath = procPath;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

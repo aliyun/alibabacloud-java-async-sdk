@@ -46,6 +46,10 @@ public class DescribeImageRepoListRequest extends Request {
     private String repoNamespace;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("Selected")
     private Integer selected;
 
@@ -68,6 +72,7 @@ public class DescribeImageRepoListRequest extends Request {
         this.pageSize = builder.pageSize;
         this.repoName = builder.repoName;
         this.repoNamespace = builder.repoNamespace;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.selected = builder.selected;
         this.targetType = builder.targetType;
         this.type = builder.type;
@@ -136,6 +141,13 @@ public class DescribeImageRepoListRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return selected
      */
     public Integer getSelected() {
@@ -164,6 +176,7 @@ public class DescribeImageRepoListRequest extends Request {
         private Integer pageSize; 
         private String repoName; 
         private String repoNamespace; 
+        private Long resourceDirectoryAccountId; 
         private Integer selected; 
         private String targetType; 
         private String type; 
@@ -181,13 +194,14 @@ public class DescribeImageRepoListRequest extends Request {
             this.pageSize = request.pageSize;
             this.repoName = request.repoName;
             this.repoNamespace = request.repoNamespace;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.selected = request.selected;
             this.targetType = request.targetType;
             this.type = request.type;
         } 
 
         /**
-         * <p>Specifies the number of the page to return. Default value: <strong>1</strong>, which indicates the first page.</p>
+         * <p>Specifies the page number of the returned results. Default value: <strong>1</strong>, which indicates the first page.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -249,9 +263,9 @@ public class DescribeImageRepoListRequest extends Request {
         }
 
         /**
-         * <p>Specifies the maximum number of entries to return on each page in a paging query. Default value: 20. If this parameter is left empty, 20 entries are returned by default.</p>
+         * <p>Specifies the maximum number of entries to return on each page during paging in a paged query. Default value: 20. If this parameter is left empty, 20 entries are returned by default.</p>
          * <blockquote>
-         * <p>Do not leave this parameter empty.</p>
+         * <p>Do not leave PageSize empty.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -288,10 +302,19 @@ public class DescribeImageRepoListRequest extends Request {
         }
 
         /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+            return this;
+        }
+
+        /**
          * <p>Specifies whether the item is selected. Valid values:</p>
          * <ul>
-         * <li><strong>0</strong>: no.</li>
-         * <li><strong>1</strong>: yes.</li>
+         * <li><strong>0</strong>: not selected.</li>
+         * <li><strong>1</strong>: selected.</li>
          * </ul>
          * 
          * <strong>example:</strong>

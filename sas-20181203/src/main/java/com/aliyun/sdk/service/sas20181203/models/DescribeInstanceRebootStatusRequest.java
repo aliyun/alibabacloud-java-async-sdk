@@ -18,12 +18,17 @@ import com.aliyun.sdk.gateway.pop.models.*;
  */
 public class DescribeInstanceRebootStatusRequest extends Request {
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("Uuids")
     @com.aliyun.core.annotation.Validation(required = true)
     private String uuids;
 
     private DescribeInstanceRebootStatusRequest(Builder builder) {
         super(builder);
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.uuids = builder.uuids;
     }
 
@@ -41,6 +46,13 @@ public class DescribeInstanceRebootStatusRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return uuids
      */
     public String getUuids() {
@@ -48,6 +60,7 @@ public class DescribeInstanceRebootStatusRequest extends Request {
     }
 
     public static final class Builder extends Request.Builder<DescribeInstanceRebootStatusRequest, Builder> {
+        private Long resourceDirectoryAccountId; 
         private String uuids; 
 
         private Builder() {
@@ -56,11 +69,27 @@ public class DescribeInstanceRebootStatusRequest extends Request {
 
         private Builder(DescribeInstanceRebootStatusRequest request) {
             super(request);
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.uuids = request.uuids;
         } 
 
         /**
-         * <p>The UUIDs of the servers to query for restart status. Separate multiple UUIDs with commas (,).</p>
+         * <p>The ID of the resource folder member accounts (Alibaba Cloud account).</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+            return this;
+        }
+
+        /**
+         * <p>The UUIDs of the servers whose reboot status you want to query. Separate multiple UUIDs with commas (,).</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

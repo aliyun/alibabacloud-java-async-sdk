@@ -178,7 +178,7 @@ public class CreateRestoreJobRequest extends Request {
         } 
 
         /**
-         * <p>The directories included in the restored files. These directories are specified when the anti-ransomware protection policy is created and indicate the directories to be protected.</p>
+         * <p>The directories included in the recovered files. These directories are specified when the anti-ransomware protection policy is created and are the directories to be protected.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -191,7 +191,13 @@ public class CreateRestoreJobRequest extends Request {
         }
 
         /**
-         * ResourceDirectoryAccountId.
+         * <p>The ID of the member account in the resource directory (Alibaba Cloud account).</p>
+         * <blockquote>
+         * <p>You can call the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
          */
         public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
             this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
@@ -248,10 +254,10 @@ public class CreateRestoreJobRequest extends Request {
         }
 
         /**
-         * <p>The data source type. Valid values:</p>
+         * <p>The type of the data source. Valid values:</p>
          * <ul>
-         * <li><strong>ECS_FILE</strong>: Backup snapshots of ECS files.</li>
-         * <li><strong>File</strong>: Backup snapshots of on-premises servers.</li>
+         * <li><strong>ECS_FILE</strong>: backup snapshots of ECS files</li>
+         * <li><strong>File</strong>: backup snapshots of local servers</li>
          * </ul>
          * 
          * <strong>example:</strong>

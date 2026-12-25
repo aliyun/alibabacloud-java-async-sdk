@@ -21,9 +21,14 @@ public class GetFileProtectRuleRequest extends Request {
     @com.aliyun.core.annotation.NameInMap("Id")
     private Long id;
 
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
     private GetFileProtectRuleRequest(Builder builder) {
         super(builder);
         this.id = builder.id;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
     }
 
     public static Builder builder() {
@@ -46,8 +51,16 @@ public class GetFileProtectRuleRequest extends Request {
         return this.id;
     }
 
+    /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
     public static final class Builder extends Request.Builder<GetFileProtectRuleRequest, Builder> {
         private Long id; 
+        private Long resourceDirectoryAccountId; 
 
         private Builder() {
             super();
@@ -56,10 +69,11 @@ public class GetFileProtectRuleRequest extends Request {
         private Builder(GetFileProtectRuleRequest request) {
             super(request);
             this.id = request.id;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
         } 
 
         /**
-         * <p>The ID of the rule.</p>
+         * <p>The rule ID.</p>
          * 
          * <strong>example:</strong>
          * <p>245</p>
@@ -67,6 +81,15 @@ public class GetFileProtectRuleRequest extends Request {
         public Builder id(Long id) {
             this.putQueryParameter("Id", id);
             this.id = id;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

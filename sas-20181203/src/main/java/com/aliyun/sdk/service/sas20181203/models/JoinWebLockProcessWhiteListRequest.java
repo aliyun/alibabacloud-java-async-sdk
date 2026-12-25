@@ -22,12 +22,17 @@ public class JoinWebLockProcessWhiteListRequest extends Request {
     private java.util.List<String> processPaths;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("Uuids")
     private String uuids;
 
     private JoinWebLockProcessWhiteListRequest(Builder builder) {
         super(builder);
         this.processPaths = builder.processPaths;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.uuids = builder.uuids;
     }
 
@@ -52,6 +57,13 @@ public class JoinWebLockProcessWhiteListRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return uuids
      */
     public String getUuids() {
@@ -60,6 +72,7 @@ public class JoinWebLockProcessWhiteListRequest extends Request {
 
     public static final class Builder extends Request.Builder<JoinWebLockProcessWhiteListRequest, Builder> {
         private java.util.List<String> processPaths; 
+        private Long resourceDirectoryAccountId; 
         private String uuids; 
 
         private Builder() {
@@ -69,6 +82,7 @@ public class JoinWebLockProcessWhiteListRequest extends Request {
         private Builder(JoinWebLockProcessWhiteListRequest request) {
             super(request);
             this.processPaths = request.processPaths;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.uuids = request.uuids;
         } 
 
@@ -80,6 +94,15 @@ public class JoinWebLockProcessWhiteListRequest extends Request {
         public Builder processPaths(java.util.List<String> processPaths) {
             this.putQueryParameter("ProcessPaths", processPaths);
             this.processPaths = processPaths;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

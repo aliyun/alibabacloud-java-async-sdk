@@ -38,6 +38,10 @@ public class DescribeWebLockFileEventsRequest extends Request {
     private String remark;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("TsBegin")
     private Long tsBegin;
 
@@ -52,6 +56,7 @@ public class DescribeWebLockFileEventsRequest extends Request {
         this.pageSize = builder.pageSize;
         this.processName = builder.processName;
         this.remark = builder.remark;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.tsBegin = builder.tsBegin;
         this.tsEnd = builder.tsEnd;
     }
@@ -105,6 +110,13 @@ public class DescribeWebLockFileEventsRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return tsBegin
      */
     public Long getTsBegin() {
@@ -124,6 +136,7 @@ public class DescribeWebLockFileEventsRequest extends Request {
         private Integer pageSize; 
         private String processName; 
         private String remark; 
+        private Long resourceDirectoryAccountId; 
         private Long tsBegin; 
         private Long tsEnd; 
 
@@ -138,6 +151,7 @@ public class DescribeWebLockFileEventsRequest extends Request {
             this.pageSize = request.pageSize;
             this.processName = request.processName;
             this.remark = request.remark;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.tsBegin = request.tsBegin;
             this.tsEnd = request.tsEnd;
         } 
@@ -206,6 +220,15 @@ public class DescribeWebLockFileEventsRequest extends Request {
         public Builder remark(String remark) {
             this.putQueryParameter("Remark", remark);
             this.remark = remark;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

@@ -34,6 +34,10 @@ public class ListHoneypotAttackerSourceRequest extends Request {
     private Integer pageSize;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("RiskLevelList")
     private java.util.List<String> riskLevelList;
 
@@ -51,6 +55,7 @@ public class ListHoneypotAttackerSourceRequest extends Request {
         this.endTimeStamp = builder.endTimeStamp;
         this.lang = builder.lang;
         this.pageSize = builder.pageSize;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.riskLevelList = builder.riskLevelList;
         this.srcIp = builder.srcIp;
         this.startTimeStamp = builder.startTimeStamp;
@@ -98,6 +103,13 @@ public class ListHoneypotAttackerSourceRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return riskLevelList
      */
     public java.util.List<String> getRiskLevelList() {
@@ -123,6 +135,7 @@ public class ListHoneypotAttackerSourceRequest extends Request {
         private Long endTimeStamp; 
         private String lang; 
         private Integer pageSize; 
+        private Long resourceDirectoryAccountId; 
         private java.util.List<String> riskLevelList; 
         private String srcIp; 
         private Long startTimeStamp; 
@@ -137,13 +150,14 @@ public class ListHoneypotAttackerSourceRequest extends Request {
             this.endTimeStamp = request.endTimeStamp;
             this.lang = request.lang;
             this.pageSize = request.pageSize;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.riskLevelList = request.riskLevelList;
             this.srcIp = request.srcIp;
             this.startTimeStamp = request.startTimeStamp;
         } 
 
         /**
-         * <p>The page number of the current page in a paging query.</p>
+         * <p>The page number of the current page for paging in a paged query.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -155,7 +169,7 @@ public class ListHoneypotAttackerSourceRequest extends Request {
         }
 
         /**
-         * <p>The end time. The value is a UNIX timestamp.</p>
+         * <p>The end time in timestamp format.</p>
          * 
          * <strong>example:</strong>
          * <p>1676945366221</p>
@@ -183,7 +197,7 @@ public class ListHoneypotAttackerSourceRequest extends Request {
         }
 
         /**
-         * <p>The maximum number of entries to return on each page in a paging query.</p>
+         * <p>The maximum number of entries to return on each page for paging in a paged query.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -191,6 +205,21 @@ public class ListHoneypotAttackerSourceRequest extends Request {
         public Builder pageSize(Integer pageSize) {
             this.putQueryParameter("PageSize", pageSize);
             this.pageSize = pageSize;
+            return this;
+        }
+
+        /**
+         * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to query this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 
@@ -216,7 +245,7 @@ public class ListHoneypotAttackerSourceRequest extends Request {
         }
 
         /**
-         * <p>The start time. The value is a UNIX timestamp.</p>
+         * <p>The start time in timestamp format.</p>
          * 
          * <strong>example:</strong>
          * <p>1674007632124</p>

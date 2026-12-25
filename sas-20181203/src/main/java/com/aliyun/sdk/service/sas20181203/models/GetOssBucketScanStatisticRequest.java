@@ -22,12 +22,17 @@ public class GetOssBucketScanStatisticRequest extends Request {
     private java.util.List<String> bucketNameList;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("Source")
     private String source;
 
     private GetOssBucketScanStatisticRequest(Builder builder) {
         super(builder);
         this.bucketNameList = builder.bucketNameList;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.source = builder.source;
     }
 
@@ -52,6 +57,13 @@ public class GetOssBucketScanStatisticRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return source
      */
     public String getSource() {
@@ -60,6 +72,7 @@ public class GetOssBucketScanStatisticRequest extends Request {
 
     public static final class Builder extends Request.Builder<GetOssBucketScanStatisticRequest, Builder> {
         private java.util.List<String> bucketNameList; 
+        private Long resourceDirectoryAccountId; 
         private String source; 
 
         private Builder() {
@@ -69,6 +82,7 @@ public class GetOssBucketScanStatisticRequest extends Request {
         private Builder(GetOssBucketScanStatisticRequest request) {
             super(request);
             this.bucketNameList = request.bucketNameList;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.source = request.source;
         } 
 
@@ -78,6 +92,15 @@ public class GetOssBucketScanStatisticRequest extends Request {
         public Builder bucketNameList(java.util.List<String> bucketNameList) {
             this.putQueryParameter("BucketNameList", bucketNameList);
             this.bucketNameList = bucketNameList;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

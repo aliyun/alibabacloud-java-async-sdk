@@ -22,9 +22,14 @@ public class GetClusterScannerYamlRequest extends Request {
     @com.aliyun.core.annotation.Validation(required = true)
     private String clusterId;
 
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
     private GetClusterScannerYamlRequest(Builder builder) {
         super(builder);
         this.clusterId = builder.clusterId;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
     }
 
     public static Builder builder() {
@@ -47,8 +52,16 @@ public class GetClusterScannerYamlRequest extends Request {
         return this.clusterId;
     }
 
+    /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
     public static final class Builder extends Request.Builder<GetClusterScannerYamlRequest, Builder> {
         private String clusterId; 
+        private Long resourceDirectoryAccountId; 
 
         private Builder() {
             super();
@@ -57,10 +70,11 @@ public class GetClusterScannerYamlRequest extends Request {
         private Builder(GetClusterScannerYamlRequest request) {
             super(request);
             this.clusterId = request.clusterId;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
         } 
 
         /**
-         * <p>The ID of the container cluster to query.</p>
+         * <p>The ID of the container cluster.</p>
          * <blockquote>
          * <p>You can call the <a href="~~DescribeGroupedContainerInstances~~">DescribeGroupedContainerInstances</a> operation to obtain this parameter.</p>
          * </blockquote>
@@ -72,6 +86,15 @@ public class GetClusterScannerYamlRequest extends Request {
         public Builder clusterId(String clusterId) {
             this.putQueryParameter("ClusterId", clusterId);
             this.clusterId = clusterId;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

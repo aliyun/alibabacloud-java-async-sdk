@@ -22,6 +22,10 @@ public class DescribeUserBaselineAuthorizationRequest extends Request {
     private String lang;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("ResourceOwnerId")
     private Long resourceOwnerId;
 
@@ -32,6 +36,7 @@ public class DescribeUserBaselineAuthorizationRequest extends Request {
     private DescribeUserBaselineAuthorizationRequest(Builder builder) {
         super(builder);
         this.lang = builder.lang;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.resourceOwnerId = builder.resourceOwnerId;
         this.sourceIp = builder.sourceIp;
     }
@@ -57,6 +62,13 @@ public class DescribeUserBaselineAuthorizationRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return resourceOwnerId
      */
     public Long getResourceOwnerId() {
@@ -72,6 +84,7 @@ public class DescribeUserBaselineAuthorizationRequest extends Request {
 
     public static final class Builder extends Request.Builder<DescribeUserBaselineAuthorizationRequest, Builder> {
         private String lang; 
+        private Long resourceDirectoryAccountId; 
         private Long resourceOwnerId; 
         private String sourceIp; 
 
@@ -82,23 +95,26 @@ public class DescribeUserBaselineAuthorizationRequest extends Request {
         private Builder(DescribeUserBaselineAuthorizationRequest request) {
             super(request);
             this.lang = request.lang;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.resourceOwnerId = request.resourceOwnerId;
             this.sourceIp = request.sourceIp;
         } 
 
         /**
-         * <p>The language type for requests and responses. Valid values:</p>
-         * <ul>
-         * <li><strong>zh</strong>: Chinese.</li>
-         * <li><strong>en</strong>: English.</li>
-         * </ul>
-         * 
-         * <strong>example:</strong>
-         * <p>zh</p>
+         * Lang.
          */
         public Builder lang(String lang) {
             this.putQueryParameter("Lang", lang);
             this.lang = lang;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 
@@ -112,10 +128,7 @@ public class DescribeUserBaselineAuthorizationRequest extends Request {
         }
 
         /**
-         * <p>The IP address of the access source.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>1.2.3.4</p>
+         * SourceIp.
          */
         public Builder sourceIp(String sourceIp) {
             this.putQueryParameter("SourceIp", sourceIp);

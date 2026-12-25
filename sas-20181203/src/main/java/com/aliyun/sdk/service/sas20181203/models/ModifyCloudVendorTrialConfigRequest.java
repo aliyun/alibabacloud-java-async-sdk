@@ -31,6 +31,10 @@ public class ModifyCloudVendorTrialConfigRequest extends Request {
     private Boolean deleteTrail;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("Vendor")
     @com.aliyun.core.annotation.Validation(required = true)
     private String vendor;
@@ -40,6 +44,7 @@ public class ModifyCloudVendorTrialConfigRequest extends Request {
         this.authId = builder.authId;
         this.authInfo = builder.authInfo;
         this.deleteTrail = builder.deleteTrail;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.vendor = builder.vendor;
     }
 
@@ -78,6 +83,13 @@ public class ModifyCloudVendorTrialConfigRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return vendor
      */
     public String getVendor() {
@@ -88,6 +100,7 @@ public class ModifyCloudVendorTrialConfigRequest extends Request {
         private Long authId; 
         private String authInfo; 
         private Boolean deleteTrail; 
+        private Long resourceDirectoryAccountId; 
         private String vendor; 
 
         private Builder() {
@@ -99,13 +112,14 @@ public class ModifyCloudVendorTrialConfigRequest extends Request {
             this.authId = request.authId;
             this.authInfo = request.authInfo;
             this.deleteTrail = request.deleteTrail;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.vendor = request.vendor;
         } 
 
         /**
-         * <p>The ID of the audit log configuration to be modified.</p>
+         * <p>The ID of the ActionTrail configuration to be modified.</p>
          * <blockquote>
-         * <p>The ID can be queried via <a href="~~DescribeCloudVendorAccountAKList~~">DescribeCloudVendorAccountAKList</a>.</p>
+         * <p>You can query the ID by calling <a href="~~DescribeCloudVendorAccountAKList~~">DescribeCloudVendorAccountAKList</a>.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -119,10 +133,10 @@ public class ModifyCloudVendorTrialConfigRequest extends Request {
         }
 
         /**
-         * <p>Enter the multi-cloud configuration information:</p>
+         * <p>The multi-cloud configuration information. Specify the following parameters based on the vendor:</p>
          * <ul>
-         * <li>AWS: parameters sqsQueueName, sqsRegion</li>
-         * <li>Tencent: parameters kafkaUserName, kafkaBootstrapServers, kafkaTopic</li>
+         * <li>AWS: sqsQueueName and sqsRegion</li>
+         * <li>Tencent: kafkaUserName, kafkaBootstrapServers, and kafkaTopic</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -135,10 +149,10 @@ public class ModifyCloudVendorTrialConfigRequest extends Request {
         }
 
         /**
-         * <p>Whether to delete this audit log configuration:</p>
+         * <p>Specifies whether to delete the ActionTrail configuration. Valid values:</p>
          * <ul>
-         * <li>true: Delete</li>
-         * <li>false: Do not delete</li>
+         * <li>true: Deletes the configuration.</li>
+         * <li>false: Does not delete the configuration.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -151,7 +165,22 @@ public class ModifyCloudVendorTrialConfigRequest extends Request {
         }
 
         /**
-         * <p>Cloud asset vendor. Values:</p>
+         * <p>The ID of the member account in the resource directory (Alibaba Cloud account).</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+            return this;
+        }
+
+        /**
+         * <p>The cloud asset vendor. Valid values:</p>
          * <ul>
          * <li><strong>Tencent</strong>: Tencent Cloud</li>
          * <li><strong>AWS</strong>: AWS</li>

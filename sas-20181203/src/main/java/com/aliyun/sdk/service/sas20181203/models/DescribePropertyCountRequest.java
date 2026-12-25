@@ -18,6 +18,10 @@ import com.aliyun.sdk.gateway.pop.models.*;
  */
 public class DescribePropertyCountRequest extends Request {
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("Type")
     private String type;
 
@@ -27,6 +31,7 @@ public class DescribePropertyCountRequest extends Request {
 
     private DescribePropertyCountRequest(Builder builder) {
         super(builder);
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.type = builder.type;
         this.uuidList = builder.uuidList;
     }
@@ -45,6 +50,13 @@ public class DescribePropertyCountRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return type
      */
     public String getType() {
@@ -59,6 +71,7 @@ public class DescribePropertyCountRequest extends Request {
     }
 
     public static final class Builder extends Request.Builder<DescribePropertyCountRequest, Builder> {
+        private Long resourceDirectoryAccountId; 
         private String type; 
         private String uuidList; 
 
@@ -68,24 +81,34 @@ public class DescribePropertyCountRequest extends Request {
 
         private Builder(DescribePropertyCountRequest request) {
             super(request);
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.type = request.type;
             this.uuidList = request.uuidList;
         } 
 
         /**
-         * <p>The type of the asset fingerprints. Separate multiple types with commas (,). Valid values:</p>
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+            return this;
+        }
+
+        /**
+         * <p>The fingerprint type. Separate multiple values with commas. Valid values:</p>
          * <ul>
-         * <li><strong>port</strong>: port</li>
-         * <li><strong>process</strong>: process</li>
-         * <li><strong>software</strong>: software</li>
-         * <li><strong>user</strong>: account</li>
-         * <li><strong>cron</strong>: scheduled task</li>
-         * <li><strong>sca</strong>: middleware</li>
-         * <li><strong>web</strong>: website</li>
-         * <li><strong>database</strong>: database</li>
-         * <li><strong>lkm</strong>: kernel module</li>
-         * <li><strong>autorun</strong>: startup item</li>
-         * <li><strong>web_server</strong>: web service</li>
+         * <li><strong>port</strong>: Port.</li>
+         * <li><strong>process</strong>: Process.</li>
+         * <li><strong>software</strong>: Software.</li>
+         * <li><strong>user</strong>: Account.</li>
+         * <li><strong>cron</strong>: Scheduled task.</li>
+         * <li><strong>sca</strong>: Middleware.</li>
+         * <li><strong>web</strong>: Website.</li>
+         * <li><strong>database</strong>: Database.</li>
+         * <li><strong>lkm</strong>: Kernel module.</li>
+         * <li><strong>autorun</strong>: Startup item.</li>
+         * <li><strong>web_server</strong>: Web service.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -98,7 +121,7 @@ public class DescribePropertyCountRequest extends Request {
         }
 
         /**
-         * <p>The UUIDs of the assets. Separate multiple UUIDs with commas (,).</p>
+         * <p>The UUIDs of the assets to query. Separate multiple UUIDs with commas.</p>
          * 
          * <strong>example:</strong>
          * <p>9658314a-7609-4426-afc4-2c924072****,

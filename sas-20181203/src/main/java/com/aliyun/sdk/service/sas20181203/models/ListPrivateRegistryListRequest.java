@@ -21,9 +21,14 @@ public class ListPrivateRegistryListRequest extends Request {
     @com.aliyun.core.annotation.NameInMap("RegistryType")
     private String registryType;
 
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
     private ListPrivateRegistryListRequest(Builder builder) {
         super(builder);
         this.registryType = builder.registryType;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
     }
 
     public static Builder builder() {
@@ -46,8 +51,16 @@ public class ListPrivateRegistryListRequest extends Request {
         return this.registryType;
     }
 
+    /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
     public static final class Builder extends Request.Builder<ListPrivateRegistryListRequest, Builder> {
         private String registryType; 
+        private Long resourceDirectoryAccountId; 
 
         private Builder() {
             super();
@@ -56,6 +69,7 @@ public class ListPrivateRegistryListRequest extends Request {
         private Builder(ListPrivateRegistryListRequest request) {
             super(request);
             this.registryType = request.registryType;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
         } 
 
         /**
@@ -77,6 +91,15 @@ public class ListPrivateRegistryListRequest extends Request {
         public Builder registryType(String registryType) {
             this.putQueryParameter("RegistryType", registryType);
             this.registryType = registryType;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

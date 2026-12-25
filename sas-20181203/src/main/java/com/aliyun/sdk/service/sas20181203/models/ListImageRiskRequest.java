@@ -41,6 +41,10 @@ public class ListImageRiskRequest extends Request {
     @com.aliyun.core.annotation.NameInMap("PageSize")
     private Integer pageSize;
 
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
     private ListImageRiskRequest(Builder builder) {
         super(builder);
         this.appName = builder.appName;
@@ -49,6 +53,7 @@ public class ListImageRiskRequest extends Request {
         this.imageName = builder.imageName;
         this.namespace = builder.namespace;
         this.pageSize = builder.pageSize;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
     }
 
     public static Builder builder() {
@@ -106,6 +111,13 @@ public class ListImageRiskRequest extends Request {
         return this.pageSize;
     }
 
+    /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
     public static final class Builder extends Request.Builder<ListImageRiskRequest, Builder> {
         private String appName; 
         private String clusterId; 
@@ -113,6 +125,7 @@ public class ListImageRiskRequest extends Request {
         private String imageName; 
         private String namespace; 
         private Integer pageSize; 
+        private Long resourceDirectoryAccountId; 
 
         private Builder() {
             super();
@@ -126,10 +139,11 @@ public class ListImageRiskRequest extends Request {
             this.imageName = request.imageName;
             this.namespace = request.namespace;
             this.pageSize = request.pageSize;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
         } 
 
         /**
-         * <p>The application name.</p>
+         * <p>The name of the application.</p>
          * 
          * <strong>example:</strong>
          * <p>e****</p>
@@ -141,10 +155,7 @@ public class ListImageRiskRequest extends Request {
         }
 
         /**
-         * <p>The ID of the container cluster to query.</p>
-         * <blockquote>
-         * <p>You can call the <a href="~~DescribeGroupedContainerInstances~~">DescribeGroupedContainerInstances</a> operation to obtain this parameter.</p>
-         * </blockquote>
+         * <p>The ID of the container cluster to query. You can call the <a href="~~DescribeGroupedContainerInstances~~">DescribeGroupedContainerInstances</a> operation to obtain the value of this parameter.</p>
          * 
          * <strong>example:</strong>
          * <p>c80f79959fd724a888e1187779b13****</p>
@@ -168,7 +179,7 @@ public class ListImageRiskRequest extends Request {
         }
 
         /**
-         * <p>The image name.</p>
+         * <p>The name of the image.</p>
          * 
          * <strong>example:</strong>
          * <p>container-<em><strong>:</strong></em>*</p>
@@ -180,7 +191,7 @@ public class ListImageRiskRequest extends Request {
         }
 
         /**
-         * <p>The image namespace.</p>
+         * <p>The namespace of the image.</p>
          * 
          * <strong>example:</strong>
          * <p>kube-sy****</p>
@@ -192,7 +203,7 @@ public class ListImageRiskRequest extends Request {
         }
 
         /**
-         * <p>The maximum number of entries per page in a paging query. Default value: 20.</p>
+         * <p>The maximum number of entries to return on each page in a paging query. Default value: 20.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -200,6 +211,15 @@ public class ListImageRiskRequest extends Request {
         public Builder pageSize(Integer pageSize) {
             this.putQueryParameter("PageSize", pageSize);
             this.pageSize = pageSize;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

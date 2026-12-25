@@ -30,6 +30,10 @@ public class DescribeSyncAssetTaskLogDetailRequest extends Request {
     private Integer pageSize;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("RootTaskId")
     private String rootTaskId;
 
@@ -46,6 +50,7 @@ public class DescribeSyncAssetTaskLogDetailRequest extends Request {
         this.currentPage = builder.currentPage;
         this.endTime = builder.endTime;
         this.pageSize = builder.pageSize;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.rootTaskId = builder.rootTaskId;
         this.startTime = builder.startTime;
         this.taskName = builder.taskName;
@@ -86,6 +91,13 @@ public class DescribeSyncAssetTaskLogDetailRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return rootTaskId
      */
     public String getRootTaskId() {
@@ -110,6 +122,7 @@ public class DescribeSyncAssetTaskLogDetailRequest extends Request {
         private Integer currentPage; 
         private Long endTime; 
         private Integer pageSize; 
+        private Long resourceDirectoryAccountId; 
         private String rootTaskId; 
         private Long startTime; 
         private String taskName; 
@@ -123,6 +136,7 @@ public class DescribeSyncAssetTaskLogDetailRequest extends Request {
             this.currentPage = request.currentPage;
             this.endTime = request.endTime;
             this.pageSize = request.pageSize;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.rootTaskId = request.rootTaskId;
             this.startTime = request.startTime;
             this.taskName = request.taskName;
@@ -161,6 +175,15 @@ public class DescribeSyncAssetTaskLogDetailRequest extends Request {
         public Builder pageSize(Integer pageSize) {
             this.putQueryParameter("PageSize", pageSize);
             this.pageSize = pageSize;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

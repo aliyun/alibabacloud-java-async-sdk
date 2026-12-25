@@ -26,6 +26,10 @@ public class DescribeInstanceAntiBruteForceRulesRequest extends Request {
     private Integer pageSize;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("ResourceOwnerId")
     private Long resourceOwnerId;
 
@@ -41,6 +45,7 @@ public class DescribeInstanceAntiBruteForceRulesRequest extends Request {
         super(builder);
         this.currentPage = builder.currentPage;
         this.pageSize = builder.pageSize;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.resourceOwnerId = builder.resourceOwnerId;
         this.sourceIp = builder.sourceIp;
         this.uuidList = builder.uuidList;
@@ -74,6 +79,13 @@ public class DescribeInstanceAntiBruteForceRulesRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return resourceOwnerId
      */
     public Long getResourceOwnerId() {
@@ -97,6 +109,7 @@ public class DescribeInstanceAntiBruteForceRulesRequest extends Request {
     public static final class Builder extends Request.Builder<DescribeInstanceAntiBruteForceRulesRequest, Builder> {
         private Integer currentPage; 
         private Integer pageSize; 
+        private Long resourceDirectoryAccountId; 
         private Long resourceOwnerId; 
         private String sourceIp; 
         private java.util.List<String> uuidList; 
@@ -109,13 +122,14 @@ public class DescribeInstanceAntiBruteForceRulesRequest extends Request {
             super(request);
             this.currentPage = request.currentPage;
             this.pageSize = request.pageSize;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.resourceOwnerId = request.resourceOwnerId;
             this.sourceIp = request.sourceIp;
             this.uuidList = request.uuidList;
         } 
 
         /**
-         * <p>The page number of the page to return. Default value: <strong>1</strong>, which indicates that the first page is returned.</p>
+         * <p>The page number of the returned page. Default value: <strong>1</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -127,7 +141,7 @@ public class DescribeInstanceAntiBruteForceRulesRequest extends Request {
         }
 
         /**
-         * <p>The number of assets to display per page in a paging query. Default value: <strong>10000</strong>, which indicates that up to 10,000 entries of asset information are returned per page.</p>
+         * <p>The Settings for the number of Asset entries to return on each page during a paged query. Default value: <strong>10000</strong>, which means 10,000 pieces of Asset information are displayed per page during paging.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -135,6 +149,15 @@ public class DescribeInstanceAntiBruteForceRulesRequest extends Request {
         public Builder pageSize(Integer pageSize) {
             this.putQueryParameter("PageSize", pageSize);
             this.pageSize = pageSize;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 
@@ -148,7 +171,7 @@ public class DescribeInstanceAntiBruteForceRulesRequest extends Request {
         }
 
         /**
-         * <p>The IP address of the access source.</p>
+         * <p>The source IP address.</p>
          * 
          * <strong>example:</strong>
          * <p>115.238.XX.XX</p>
@@ -162,7 +185,7 @@ public class DescribeInstanceAntiBruteForceRulesRequest extends Request {
         /**
          * <p>The list of server UUIDs to query.</p>
          * <blockquote>
-         * <p>You can call the <a href="~~DescribeCloudCenterInstances~~">DescribeCloudCenterInstances</a> operation to obtain the UUIDs of servers.</p>
+         * <p>You can call the <a href="~~DescribeCloudCenterInstances~~">DescribeCloudCenterInstances</a> operation to obtain server UUIDs.</p>
          * </blockquote>
          */
         public Builder uuidList(java.util.List<String> uuidList) {

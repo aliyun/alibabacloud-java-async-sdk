@@ -26,6 +26,10 @@ public class DescribeWebLockConfigListRequest extends Request {
     private String lang;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("SourceIp")
     private String sourceIp;
 
@@ -38,6 +42,7 @@ public class DescribeWebLockConfigListRequest extends Request {
         super(builder);
         this.id = builder.id;
         this.lang = builder.lang;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.sourceIp = builder.sourceIp;
         this.uuid = builder.uuid;
     }
@@ -70,6 +75,13 @@ public class DescribeWebLockConfigListRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return sourceIp
      */
     public String getSourceIp() {
@@ -86,6 +98,7 @@ public class DescribeWebLockConfigListRequest extends Request {
     public static final class Builder extends Request.Builder<DescribeWebLockConfigListRequest, Builder> {
         private Long id; 
         private String lang; 
+        private Long resourceDirectoryAccountId; 
         private String sourceIp; 
         private String uuid; 
 
@@ -97,12 +110,13 @@ public class DescribeWebLockConfigListRequest extends Request {
             super(request);
             this.id = request.id;
             this.lang = request.lang;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.sourceIp = request.sourceIp;
             this.uuid = request.uuid;
         } 
 
         /**
-         * <p>The configuration ID of the protected directory.</p>
+         * <p>The ID of the protected directory configuration.</p>
          * 
          * <strong>example:</strong>
          * <p>1404656</p>
@@ -114,7 +128,7 @@ public class DescribeWebLockConfigListRequest extends Request {
         }
 
         /**
-         * <p>The language of the content within the request and response. Valid values:</p>
+         * <p>The language of the request and response. Valid values:</p>
          * <ul>
          * <li><strong>zh</strong>: Chinese</li>
          * <li><strong>en</strong>: English</li>
@@ -130,10 +144,19 @@ public class DescribeWebLockConfigListRequest extends Request {
         }
 
         /**
-         * <p>The source IP address of the request.</p>
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+            return this;
+        }
+
+        /**
+         * <p>The IP address of the access source.</p>
          * 
          * <strong>example:</strong>
-         * <p>1.2.3.4</p>
+         * <p>123.24.XX.XX</p>
          */
         public Builder sourceIp(String sourceIp) {
             this.putQueryParameter("SourceIp", sourceIp);
@@ -142,9 +165,9 @@ public class DescribeWebLockConfigListRequest extends Request {
         }
 
         /**
-         * <p>The UUID of the server.</p>
+         * <p>The UUID of the server whose protection settings you want to query.</p>
          * <blockquote>
-         * <p> You can call the <a href="~~DescribeCloudCenterInstances~~">DescribeCloudCenterInstances</a> operation to query the UUID.</p>
+         * <p>You can call the <a href="~~DescribeCloudCenterInstances~~">DescribeCloudCenterInstances</a> operation to obtain this parameter.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 

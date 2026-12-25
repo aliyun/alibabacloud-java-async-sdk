@@ -22,9 +22,14 @@ public class GetImageScanNumInPeriodRequest extends Request {
     @com.aliyun.core.annotation.Validation(required = true)
     private String pastDay;
 
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
     private GetImageScanNumInPeriodRequest(Builder builder) {
         super(builder);
         this.pastDay = builder.pastDay;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
     }
 
     public static Builder builder() {
@@ -47,8 +52,16 @@ public class GetImageScanNumInPeriodRequest extends Request {
         return this.pastDay;
     }
 
+    /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
     public static final class Builder extends Request.Builder<GetImageScanNumInPeriodRequest, Builder> {
         private String pastDay; 
+        private Long resourceDirectoryAccountId; 
 
         private Builder() {
             super();
@@ -57,6 +70,7 @@ public class GetImageScanNumInPeriodRequest extends Request {
         private Builder(GetImageScanNumInPeriodRequest request) {
             super(request);
             this.pastDay = request.pastDay;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
         } 
 
         /**
@@ -69,6 +83,15 @@ public class GetImageScanNumInPeriodRequest extends Request {
         public Builder pastDay(String pastDay) {
             this.putQueryParameter("PastDay", pastDay);
             this.pastDay = pastDay;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

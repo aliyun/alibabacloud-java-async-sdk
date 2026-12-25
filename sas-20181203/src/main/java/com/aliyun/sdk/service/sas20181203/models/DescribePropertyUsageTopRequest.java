@@ -18,12 +18,17 @@ import com.aliyun.sdk.gateway.pop.models.*;
  */
 public class DescribePropertyUsageTopRequest extends Request {
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("Type")
     @com.aliyun.core.annotation.Validation(required = true)
     private String type;
 
     private DescribePropertyUsageTopRequest(Builder builder) {
         super(builder);
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.type = builder.type;
     }
 
@@ -41,6 +46,13 @@ public class DescribePropertyUsageTopRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return type
      */
     public String getType() {
@@ -48,6 +60,7 @@ public class DescribePropertyUsageTopRequest extends Request {
     }
 
     public static final class Builder extends Request.Builder<DescribePropertyUsageTopRequest, Builder> {
+        private Long resourceDirectoryAccountId; 
         private String type; 
 
         private Builder() {
@@ -56,8 +69,18 @@ public class DescribePropertyUsageTopRequest extends Request {
 
         private Builder(DescribePropertyUsageTopRequest request) {
             super(request);
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.type = request.type;
         } 
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+            return this;
+        }
 
         /**
          * <p>The Asset Fingerprints type. Valid values:</p>
@@ -66,7 +89,7 @@ public class DescribePropertyUsageTopRequest extends Request {
          * <li><strong>process</strong>: process</li>
          * <li><strong>software</strong>: software</li>
          * <li><strong>user</strong>: account</li>
-         * <li><strong>sca</strong>: middleware.</li>
+         * <li><strong>sca</strong>: middleware</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 

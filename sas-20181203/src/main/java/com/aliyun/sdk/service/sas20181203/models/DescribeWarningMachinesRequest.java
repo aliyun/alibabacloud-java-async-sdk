@@ -54,6 +54,10 @@ public class DescribeWarningMachinesRequest extends Request {
     private Integer pageSize;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("RiskId")
     @com.aliyun.core.annotation.Validation(required = true)
     private Long riskId;
@@ -85,6 +89,7 @@ public class DescribeWarningMachinesRequest extends Request {
         this.lang = builder.lang;
         this.machineName = builder.machineName;
         this.pageSize = builder.pageSize;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.riskId = builder.riskId;
         this.sourceIp = builder.sourceIp;
         this.strategyId = builder.strategyId;
@@ -169,6 +174,13 @@ public class DescribeWarningMachinesRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return riskId
      */
     public Long getRiskId() {
@@ -213,6 +225,7 @@ public class DescribeWarningMachinesRequest extends Request {
         private String lang; 
         private String machineName; 
         private Integer pageSize; 
+        private Long resourceDirectoryAccountId; 
         private Long riskId; 
         private String sourceIp; 
         private Long strategyId; 
@@ -234,6 +247,7 @@ public class DescribeWarningMachinesRequest extends Request {
             this.lang = request.lang;
             this.machineName = request.machineName;
             this.pageSize = request.pageSize;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.riskId = request.riskId;
             this.sourceIp = request.sourceIp;
             this.strategyId = request.strategyId;
@@ -369,6 +383,15 @@ public class DescribeWarningMachinesRequest extends Request {
         public Builder pageSize(Integer pageSize) {
             this.putQueryParameter("PageSize", pageSize);
             this.pageSize = pageSize;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

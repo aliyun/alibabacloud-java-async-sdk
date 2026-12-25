@@ -157,10 +157,7 @@ public class AddInstallCodeRequest extends Request {
         } 
 
         /**
-         * <p>The expiration date of the installation verification code. The value is a 13-digit timestamp.</p>
-         * <blockquote>
-         * <p>The installation verification code can only be used within its validity period. An expired installation verification code cannot be used.</p>
-         * </blockquote>
+         * <p>The expiration time of the installation verification code. The value is a 13-digit timestamp. The installation verification code can be used only within the validity period. Expired installation verification codes cannot be used.</p>
          * 
          * <strong>example:</strong>
          * <p>1680257463853</p>
@@ -172,10 +169,7 @@ public class AddInstallCodeRequest extends Request {
         }
 
         /**
-         * <p>The ID of the group to which the asset is to be bound.</p>
-         * <blockquote>
-         * <p>You can call the <a href="~~DescribeAllGroups~~">DescribeAllGroups</a> operation to query the value of this parameter.</p>
-         * </blockquote>
+         * <p>The ID of the group to which the asset is to be bound. You can call the <a href="~~DescribeAllGroups~~">DescribeAllGroups</a> operation to query the group ID.</p>
          * 
          * <strong>example:</strong>
          * <p>8076980</p>
@@ -189,9 +183,9 @@ public class AddInstallCodeRequest extends Request {
         /**
          * <p>Specifies whether to create an image. Default value: <strong>false</strong>. Valid values:</p>
          * <ul>
-         * <li><p><strong>false</strong>: No</p>
+         * <li><p><strong>false</strong>: no</p>
          * </li>
-         * <li><p><strong>true</strong>: Yes</p>
+         * <li><p><strong>true</strong>: yes</p>
          * </li>
          * </ul>
          * 
@@ -247,7 +241,10 @@ public class AddInstallCodeRequest extends Request {
         }
 
         /**
-         * ResourceDirectoryAccountId.
+         * <p>The ID of the member accounts in the resource folder. The member account is an Alibaba Cloud account. You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to query the parameter.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
          */
         public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
             this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
@@ -256,10 +253,7 @@ public class AddInstallCodeRequest extends Request {
         }
 
         /**
-         * <p>The name of the service provider of the asset. Default value: <strong>ALIYUN</strong>.</p>
-         * <blockquote>
-         * <p>You can call the <a href="~~DescribeVendorList~~">DescribeVendorList</a> operation to query the value of this parameter.</p>
-         * </blockquote>
+         * <p>The name of the service provider for the asset. Default value: <strong>ALIYUN</strong>. You can call the <a href="~~DescribeVendorList~~">DescribeVendorList</a> operation to query the provider name.</p>
          * 
          * <strong>example:</strong>
          * <p>ALIYUN</p>

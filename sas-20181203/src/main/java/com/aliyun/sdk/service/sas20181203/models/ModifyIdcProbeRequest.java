@@ -42,6 +42,10 @@ public class ModifyIdcProbeRequest extends Request {
     private String periodUnit;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("Status")
     private Integer status;
 
@@ -62,6 +66,7 @@ public class ModifyIdcProbeRequest extends Request {
         this.ipSegments = builder.ipSegments;
         this.linuxPort = builder.linuxPort;
         this.periodUnit = builder.periodUnit;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.status = builder.status;
         this.uuids = builder.uuids;
         this.winPort = builder.winPort;
@@ -123,6 +128,13 @@ public class ModifyIdcProbeRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return status
      */
     public Integer getStatus() {
@@ -150,6 +162,7 @@ public class ModifyIdcProbeRequest extends Request {
         private String ipSegments; 
         private String linuxPort; 
         private String periodUnit; 
+        private Long resourceDirectoryAccountId; 
         private Integer status; 
         private String uuids; 
         private String winPort; 
@@ -166,13 +179,14 @@ public class ModifyIdcProbeRequest extends Request {
             this.ipSegments = request.ipSegments;
             this.linuxPort = request.linuxPort;
             this.periodUnit = request.periodUnit;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.status = request.status;
             this.uuids = request.uuids;
             this.winPort = request.winPort;
         } 
 
         /**
-         * <p>The name of the data center.</p>
+         * <p>The name of the IDC data center.</p>
          * 
          * <strong>example:</strong>
          * <p>test</p>
@@ -184,7 +198,7 @@ public class ModifyIdcProbeRequest extends Request {
         }
 
         /**
-         * <p>The region ID of the data center.</p>
+         * <p>The region.</p>
          * 
          * <strong>example:</strong>
          * <p>Hangzhou</p>
@@ -208,7 +222,7 @@ public class ModifyIdcProbeRequest extends Request {
         }
 
         /**
-         * <p>The settings of the CIDR block.</p>
+         * <p>The CIDR block settings.</p>
          * 
          * <strong>example:</strong>
          * <p>192.168.XX.XX/24</p>
@@ -234,10 +248,8 @@ public class ModifyIdcProbeRequest extends Request {
         /**
          * <p>The unit of the scan interval. Valid values:</p>
          * <ul>
-         * <li><p><strong>day</strong></p>
-         * </li>
-         * <li><p><strong>hour</strong></p>
-         * </li>
+         * <li><strong>day</strong>: days.</li>
+         * <li><strong>hour</strong>: hours.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -250,12 +262,19 @@ public class ModifyIdcProbeRequest extends Request {
         }
 
         /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+            return this;
+        }
+
+        /**
          * <p>The usage status. Valid values:</p>
          * <ul>
-         * <li><p><strong>0</strong>: enabled.</p>
-         * </li>
-         * <li><p><strong>1</strong>: disabled.</p>
-         * </li>
+         * <li><strong>0</strong>: enabled.</li>
+         * <li><strong>1</strong>: disabled.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -268,9 +287,9 @@ public class ModifyIdcProbeRequest extends Request {
         }
 
         /**
-         * <p>The UUID of the server. Separate multiple UUIDs with commas (,).</p>
+         * <p>The UUIDs of the servers. Separate multiple UUIDs with commas.</p>
          * <blockquote>
-         * <p>You can call the <a href="~~DescribeCloudCenterInstances~~">DescribeCloudCenterInstances</a> operation to query the UUID.</p>
+         * <p>Call the <a href="~~DescribeCloudCenterInstances~~">DescribeCloudCenterInstances</a> operation to obtain this parameter.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 

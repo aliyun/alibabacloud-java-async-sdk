@@ -22,9 +22,14 @@ public class ModifyGroupPropertyRequest extends Request {
     @com.aliyun.core.annotation.Validation(required = true)
     private String data;
 
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
     private ModifyGroupPropertyRequest(Builder builder) {
         super(builder);
         this.data = builder.data;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
     }
 
     public static Builder builder() {
@@ -47,8 +52,16 @@ public class ModifyGroupPropertyRequest extends Request {
         return this.data;
     }
 
+    /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
     public static final class Builder extends Request.Builder<ModifyGroupPropertyRequest, Builder> {
         private String data; 
+        private Long resourceDirectoryAccountId; 
 
         private Builder() {
             super();
@@ -57,18 +70,19 @@ public class ModifyGroupPropertyRequest extends Request {
         private Builder(ModifyGroupPropertyRequest request) {
             super(request);
             this.data = request.data;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
         } 
 
         /**
-         * <p>The new property information of the server group after modification. The following parameters are described:</p>
+         * <p>Specifies the new attributes of the server group after modification. The following section describes the parameters:</p>
          * <ul>
-         * <li><strong>groupFlag</strong>: The type of the server group. Valid values: <strong>0</strong> (default group) | <strong>1</strong> (other group).</li>
+         * <li><strong>groupFlag</strong>: The type of the server group. Valid values: <strong>0</strong> (default group) | <strong>1</strong> (other groups).</li>
          * <li><strong>groupId</strong>: The ID of the server group.</li>
-         * <li><strong>groupIndex</strong>: The sorting number of the server group. Sorted in ascending order.</li>
+         * <li><strong>groupIndex</strong>: The sort index of the group, in ascending order.</li>
          * <li><strong>groupName</strong>: The name of the server group. Set this parameter to the new name of the server group. The new name must be different from the original name.</li>
          * </ul>
          * <blockquote>
-         * <p>Call the <a href="~~DescribeAllGroups~~">DescribeAllGroups</a> operation to obtain the values of groupFlag and groupId. The values of groupFlag and groupId cannot be modified. Only the value of groupName can be modified.</p>
+         * <p>You can call the <a href="~~DescribeAllGroups~~">DescribeAllGroups</a> operation to obtain the values of groupFlag and groupId. The values of groupFlag and groupId cannot be modified. Only the value of groupName can be modified.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -78,6 +92,15 @@ public class ModifyGroupPropertyRequest extends Request {
         public Builder data(String data) {
             this.putQueryParameter("Data", data);
             this.data = data;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

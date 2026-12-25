@@ -26,6 +26,10 @@ public class GetAegisContainerPluginRuleRequest extends Request {
     private String lang;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("RuleType")
     private Integer ruleType;
 
@@ -33,6 +37,7 @@ public class GetAegisContainerPluginRuleRequest extends Request {
         super(builder);
         this.id = builder.id;
         this.lang = builder.lang;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.ruleType = builder.ruleType;
     }
 
@@ -64,6 +69,13 @@ public class GetAegisContainerPluginRuleRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return ruleType
      */
     public Integer getRuleType() {
@@ -73,6 +85,7 @@ public class GetAegisContainerPluginRuleRequest extends Request {
     public static final class Builder extends Request.Builder<GetAegisContainerPluginRuleRequest, Builder> {
         private String id; 
         private String lang; 
+        private Long resourceDirectoryAccountId; 
         private Integer ruleType; 
 
         private Builder() {
@@ -83,6 +96,7 @@ public class GetAegisContainerPluginRuleRequest extends Request {
             super(request);
             this.id = request.id;
             this.lang = request.lang;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.ruleType = request.ruleType;
         } 
 
@@ -111,6 +125,15 @@ public class GetAegisContainerPluginRuleRequest extends Request {
         public Builder lang(String lang) {
             this.putQueryParameter("Lang", lang);
             this.lang = lang;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

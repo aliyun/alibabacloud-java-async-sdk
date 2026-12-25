@@ -35,12 +35,17 @@ public class ListTargetByBatchRequest extends Request {
     @com.aliyun.core.annotation.Validation(required = true)
     private Integer pageSize;
 
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
     private ListTargetByBatchRequest(Builder builder) {
         super(builder);
         this.batchId = builder.batchId;
         this.currentPage = builder.currentPage;
         this.operationBase = builder.operationBase;
         this.pageSize = builder.pageSize;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
     }
 
     public static Builder builder() {
@@ -84,11 +89,19 @@ public class ListTargetByBatchRequest extends Request {
         return this.pageSize;
     }
 
+    /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
     public static final class Builder extends Request.Builder<ListTargetByBatchRequest, Builder> {
         private Long batchId; 
         private Integer currentPage; 
         private Integer operationBase; 
         private Integer pageSize; 
+        private Long resourceDirectoryAccountId; 
 
         private Builder() {
             super();
@@ -100,10 +113,11 @@ public class ListTargetByBatchRequest extends Request {
             this.currentPage = request.currentPage;
             this.operationBase = request.operationBase;
             this.pageSize = request.pageSize;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
         } 
 
         /**
-         * <p>The publish batch ID.</p>
+         * <p>The ID of the release batch. This parameter is required. If this parameter is not specified, the service returns a 503 ServiceUnavailable error.</p>
          * 
          * <strong>example:</strong>
          * <p>1371</p>
@@ -115,7 +129,7 @@ public class ListTargetByBatchRequest extends Request {
         }
 
         /**
-         * <p>The page number of the current page to display in a paged query.</p>
+         * <p>The page number of the current page in a paging query.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -130,9 +144,9 @@ public class ListTargetByBatchRequest extends Request {
         /**
          * <p>The asset selection dimension. Valid values:</p>
          * <ul>
-         * <li><strong>0</strong>: machine instance</li>
-         * <li><strong>1</strong>: machine group</li>
-         * <li><strong>2</strong>: VPC-connected instance ID</li>
+         * <li><strong>0</strong>: Machine instance.</li>
+         * <li><strong>1</strong>: Machine group.</li>
+         * <li><strong>2</strong>: VPC-connected instance ID.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -145,7 +159,7 @@ public class ListTargetByBatchRequest extends Request {
         }
 
         /**
-         * <p>The maximum number of entries to display per page in a paged query.</p>
+         * <p>The maximum number of entries to return on each page in a paging query.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -154,6 +168,15 @@ public class ListTargetByBatchRequest extends Request {
         public Builder pageSize(Integer pageSize) {
             this.putQueryParameter("PageSize", pageSize);
             this.pageSize = pageSize;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

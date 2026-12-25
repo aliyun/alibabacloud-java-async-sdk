@@ -34,6 +34,10 @@ public class GetFileDetectReportRequest extends Request {
     private String lang;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("SourceType")
     private String sourceType;
 
@@ -43,6 +47,7 @@ public class GetFileDetectReportRequest extends Request {
         this.field = builder.field;
         this.fileHash = builder.fileHash;
         this.lang = builder.lang;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.sourceType = builder.sourceType;
     }
 
@@ -88,6 +93,13 @@ public class GetFileDetectReportRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return sourceType
      */
     public String getSourceType() {
@@ -99,6 +111,7 @@ public class GetFileDetectReportRequest extends Request {
         private String field; 
         private String fileHash; 
         private String lang; 
+        private Long resourceDirectoryAccountId; 
         private String sourceType; 
 
         private Builder() {
@@ -111,6 +124,7 @@ public class GetFileDetectReportRequest extends Request {
             this.field = request.field;
             this.fileHash = request.fileHash;
             this.lang = request.lang;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.sourceType = request.sourceType;
         } 
 
@@ -177,6 +191,15 @@ public class GetFileDetectReportRequest extends Request {
         public Builder lang(String lang) {
             this.putQueryParameter("Lang", lang);
             this.lang = lang;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

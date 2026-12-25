@@ -29,11 +29,16 @@ public class DescribeTotalStatisticsRequest extends Request {
     @com.aliyun.core.annotation.NameInMap("Remark")
     private String remark;
 
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
     private DescribeTotalStatisticsRequest(Builder builder) {
         super(builder);
         this.from = builder.from;
         this.groupId = builder.groupId;
         this.remark = builder.remark;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
     }
 
     public static Builder builder() {
@@ -70,10 +75,18 @@ public class DescribeTotalStatisticsRequest extends Request {
         return this.remark;
     }
 
+    /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
     public static final class Builder extends Request.Builder<DescribeTotalStatisticsRequest, Builder> {
         private String from; 
         private Long groupId; 
         private String remark; 
+        private Long resourceDirectoryAccountId; 
 
         private Builder() {
             super();
@@ -84,6 +97,7 @@ public class DescribeTotalStatisticsRequest extends Request {
             this.from = request.from;
             this.groupId = request.groupId;
             this.remark = request.remark;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
         } 
 
         /**
@@ -126,6 +140,15 @@ public class DescribeTotalStatisticsRequest extends Request {
         public Builder remark(String remark) {
             this.putQueryParameter("Remark", remark);
             this.remark = remark;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

@@ -18,6 +18,10 @@ import com.aliyun.sdk.gateway.pop.models.*;
  */
 public class DescribeMachineCanRebootRequest extends Request {
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("Type")
     private String type;
 
@@ -27,6 +31,7 @@ public class DescribeMachineCanRebootRequest extends Request {
 
     private DescribeMachineCanRebootRequest(Builder builder) {
         super(builder);
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.type = builder.type;
         this.uuid = builder.uuid;
     }
@@ -45,6 +50,13 @@ public class DescribeMachineCanRebootRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return type
      */
     public String getType() {
@@ -59,6 +71,7 @@ public class DescribeMachineCanRebootRequest extends Request {
     }
 
     public static final class Builder extends Request.Builder<DescribeMachineCanRebootRequest, Builder> {
+        private Long resourceDirectoryAccountId; 
         private String type; 
         private String uuid; 
 
@@ -68,16 +81,33 @@ public class DescribeMachineCanRebootRequest extends Request {
 
         private Builder(DescribeMachineCanRebootRequest request) {
             super(request);
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.type = request.type;
             this.uuid = request.uuid;
         } 
 
         /**
-         * <p>The type of vulnerability that requires a restart to fix. Valid values:</p>
+         * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+            return this;
+        }
+
+        /**
+         * <p>The type of vulnerability that requires a restart to take effect. Valid values:</p>
          * <ul>
-         * <li>cve: Linux software vulnerability</li>
-         * <li>sys: Windows system vulnerability.</li>
+         * <li>cve: Linux system vulnerability</li>
+         * <li>sys: Windows system vulnerability</li>
          * </ul>
+         * <p>This parameter is required. If you do not specify this parameter, the service returns an HTTP 400 fault with the error message &quot;illegal parameter, param is type&quot;.</p>
          * 
          * <strong>example:</strong>
          * <p>sys</p>
@@ -89,7 +119,8 @@ public class DescribeMachineCanRebootRequest extends Request {
         }
 
         /**
-         * <p>The UUID of the server to restart.</p>
+         * <p>The UUID of the machine to be restarted.</p>
+         * <p>This parameter is required. If you do not specify this parameter, the service returns an HTTP 400 fault with the error message &quot;illegal parameter, param is uuid&quot;.</p>
          * 
          * <strong>example:</strong>
          * <p>5b268326-273e-44fc-a0e3-9482435c****</p>

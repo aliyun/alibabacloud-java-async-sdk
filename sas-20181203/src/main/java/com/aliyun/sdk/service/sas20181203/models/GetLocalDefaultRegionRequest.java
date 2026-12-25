@@ -18,11 +18,16 @@ import com.aliyun.sdk.gateway.pop.models.*;
  */
 public class GetLocalDefaultRegionRequest extends Request {
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("Vendor")
     private String vendor;
 
     private GetLocalDefaultRegionRequest(Builder builder) {
         super(builder);
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.vendor = builder.vendor;
     }
 
@@ -40,6 +45,13 @@ public class GetLocalDefaultRegionRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return vendor
      */
     public String getVendor() {
@@ -47,6 +59,7 @@ public class GetLocalDefaultRegionRequest extends Request {
     }
 
     public static final class Builder extends Request.Builder<GetLocalDefaultRegionRequest, Builder> {
+        private Long resourceDirectoryAccountId; 
         private String vendor; 
 
         private Builder() {
@@ -55,8 +68,18 @@ public class GetLocalDefaultRegionRequest extends Request {
 
         private Builder(GetLocalDefaultRegionRequest request) {
             super(request);
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.vendor = request.vendor;
         } 
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+            return this;
+        }
 
         /**
          * <p>The cloud asset vendor. Valid values:</p>

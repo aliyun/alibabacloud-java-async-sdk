@@ -36,6 +36,10 @@ public class ListUnknownThreatDetectStrategyRequest extends Request {
     private String pageSize;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("StudyMode")
     private String studyMode;
 
@@ -45,6 +49,7 @@ public class ListUnknownThreatDetectStrategyRequest extends Request {
         this.id = builder.id;
         this.name = builder.name;
         this.pageSize = builder.pageSize;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.studyMode = builder.studyMode;
     }
 
@@ -90,6 +95,13 @@ public class ListUnknownThreatDetectStrategyRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return studyMode
      */
     public String getStudyMode() {
@@ -101,6 +113,7 @@ public class ListUnknownThreatDetectStrategyRequest extends Request {
         private String id; 
         private String name; 
         private String pageSize; 
+        private Long resourceDirectoryAccountId; 
         private String studyMode; 
 
         private Builder() {
@@ -113,6 +126,7 @@ public class ListUnknownThreatDetectStrategyRequest extends Request {
             this.id = request.id;
             this.name = request.name;
             this.pageSize = request.pageSize;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.studyMode = request.studyMode;
         } 
 
@@ -163,6 +177,15 @@ public class ListUnknownThreatDetectStrategyRequest extends Request {
         public Builder pageSize(String pageSize) {
             this.putQueryParameter("PageSize", pageSize);
             this.pageSize = pageSize;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

@@ -18,11 +18,16 @@ import com.aliyun.sdk.gateway.pop.models.*;
  */
 public class GetSasContainerWebDefenseRuleApplicationRequest extends Request {
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("RuleId")
     private Long ruleId;
 
     private GetSasContainerWebDefenseRuleApplicationRequest(Builder builder) {
         super(builder);
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.ruleId = builder.ruleId;
     }
 
@@ -40,6 +45,13 @@ public class GetSasContainerWebDefenseRuleApplicationRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return ruleId
      */
     public Long getRuleId() {
@@ -47,6 +59,7 @@ public class GetSasContainerWebDefenseRuleApplicationRequest extends Request {
     }
 
     public static final class Builder extends Request.Builder<GetSasContainerWebDefenseRuleApplicationRequest, Builder> {
+        private Long resourceDirectoryAccountId; 
         private Long ruleId; 
 
         private Builder() {
@@ -55,8 +68,18 @@ public class GetSasContainerWebDefenseRuleApplicationRequest extends Request {
 
         private Builder(GetSasContainerWebDefenseRuleApplicationRequest request) {
             super(request);
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.ruleId = request.ruleId;
         } 
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+            return this;
+        }
 
         /**
          * <p>The rule ID.</p>

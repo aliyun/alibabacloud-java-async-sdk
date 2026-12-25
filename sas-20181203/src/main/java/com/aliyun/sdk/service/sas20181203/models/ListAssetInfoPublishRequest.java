@@ -22,6 +22,10 @@ public class ListAssetInfoPublishRequest extends Request {
     private String name;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("UuidList")
     @com.aliyun.core.annotation.Validation(required = true)
     private java.util.List<String> uuidList;
@@ -29,6 +33,7 @@ public class ListAssetInfoPublishRequest extends Request {
     private ListAssetInfoPublishRequest(Builder builder) {
         super(builder);
         this.name = builder.name;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.uuidList = builder.uuidList;
     }
 
@@ -53,6 +58,13 @@ public class ListAssetInfoPublishRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return uuidList
      */
     public java.util.List<String> getUuidList() {
@@ -61,6 +73,7 @@ public class ListAssetInfoPublishRequest extends Request {
 
     public static final class Builder extends Request.Builder<ListAssetInfoPublishRequest, Builder> {
         private String name; 
+        private Long resourceDirectoryAccountId; 
         private java.util.List<String> uuidList; 
 
         private Builder() {
@@ -70,11 +83,12 @@ public class ListAssetInfoPublishRequest extends Request {
         private Builder(ListAssetInfoPublishRequest request) {
             super(request);
             this.name = request.name;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.uuidList = request.uuidList;
         } 
 
         /**
-         * <p>An extension field. This parameter is currently not used.</p>
+         * <p>The extended field. This field is currently unused.</p>
          * 
          * <strong>example:</strong>
          * <p>test</p>
@@ -86,7 +100,16 @@ public class ListAssetInfoPublishRequest extends Request {
         }
 
         /**
-         * <p>The list of server UUIDs to query.</p>
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+            return this;
+        }
+
+        /**
+         * <p>The UUIDs of the servers to query.</p>
          * <p>This parameter is required.</p>
          */
         public Builder uuidList(java.util.List<String> uuidList) {

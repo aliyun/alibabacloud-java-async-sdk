@@ -26,6 +26,10 @@ public class ExecStrategyRequest extends Request {
     private String lang;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("StrategyId")
     private Integer strategyId;
 
@@ -33,6 +37,7 @@ public class ExecStrategyRequest extends Request {
         super(builder);
         this.execAction = builder.execAction;
         this.lang = builder.lang;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.strategyId = builder.strategyId;
     }
 
@@ -64,6 +69,13 @@ public class ExecStrategyRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return strategyId
      */
     public Integer getStrategyId() {
@@ -73,6 +85,7 @@ public class ExecStrategyRequest extends Request {
     public static final class Builder extends Request.Builder<ExecStrategyRequest, Builder> {
         private String execAction; 
         private String lang; 
+        private Long resourceDirectoryAccountId; 
         private Integer strategyId; 
 
         private Builder() {
@@ -83,14 +96,15 @@ public class ExecStrategyRequest extends Request {
             super(request);
             this.execAction = request.execAction;
             this.lang = request.lang;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.strategyId = request.strategyId;
         } 
 
         /**
          * <p>Specifies the action for this execution. Default value: <strong>exec</strong>. Valid values:</p>
          * <ul>
-         * <li><strong>exec</strong>: Execute.</li>
-         * <li><strong>terminate</strong>: Stop.</li>
+         * <li><strong>exec</strong>: execute</li>
+         * <li><strong>terminate</strong>: stop</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -119,9 +133,18 @@ public class ExecStrategyRequest extends Request {
         }
 
         /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+            return this;
+        }
+
+        /**
          * <p>The ID of the baseline check policy.</p>
          * <blockquote>
-         * <p>You can call the <a href="~~DescribeStrategy~~">DescribeStrategy</a> operation to obtain the policy ID.</p>
+         * <p>You can call the <a href="~~DescribeStrategy~~">DescribeStrategy</a> operation to query the ID.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>

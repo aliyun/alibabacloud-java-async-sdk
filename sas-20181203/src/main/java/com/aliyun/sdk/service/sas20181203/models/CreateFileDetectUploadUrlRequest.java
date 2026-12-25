@@ -126,7 +126,13 @@ public class CreateFileDetectUploadUrlRequest extends Request {
         }
 
         /**
-         * ResourceDirectoryAccountId.
+         * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
          */
         public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
             this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
@@ -221,7 +227,7 @@ public class CreateFileDetectUploadUrlRequest extends Request {
             }
 
             /**
-             * <p>The file hash value.</p>
+             * <p>The file hash.</p>
              * 
              * <strong>example:</strong>
              * <p>30319dd5cee8f894766e479cac170da0</p>

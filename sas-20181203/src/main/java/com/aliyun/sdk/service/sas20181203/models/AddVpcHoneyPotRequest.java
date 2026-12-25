@@ -74,7 +74,13 @@ public class AddVpcHoneyPotRequest extends Request {
         } 
 
         /**
-         * ResourceDirectoryAccountId.
+         * <p>The ID of the member accounts in the resource folder, which is an Alibaba Cloud account.</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
          */
         public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
             this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
@@ -83,7 +89,7 @@ public class AddVpcHoneyPotRequest extends Request {
         }
 
         /**
-         * <p>The ID of the VPC where the cloud honeypot is created.</p>
+         * <p>The ID of the VPC where you want to create the cloud honeypot.</p>
          * <blockquote>
          * <p>You can call the <a href="~~DescribeVpcList~~">DescribeVpcList</a> operation to obtain the VPC ID from the InstanceId response parameter.</p>
          * </blockquote>

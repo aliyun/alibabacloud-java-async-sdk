@@ -22,9 +22,14 @@ public class DingTalkOnlineTestRequest extends Request {
     @com.aliyun.core.annotation.Validation(required = true)
     private Long id;
 
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
     private DingTalkOnlineTestRequest(Builder builder) {
         super(builder);
         this.id = builder.id;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
     }
 
     public static Builder builder() {
@@ -47,8 +52,16 @@ public class DingTalkOnlineTestRequest extends Request {
         return this.id;
     }
 
+    /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
     public static final class Builder extends Request.Builder<DingTalkOnlineTestRequest, Builder> {
         private Long id; 
+        private Long resourceDirectoryAccountId; 
 
         private Builder() {
             super();
@@ -57,12 +70,13 @@ public class DingTalkOnlineTestRequest extends Request {
         private Builder(DingTalkOnlineTestRequest request) {
             super(request);
             this.id = request.id;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
         } 
 
         /**
          * <p>The ID of the DingTalk notification configuration.</p>
          * <blockquote>
-         * <p>You can call the <a href="~~DescribeDingTalk~~">DescribeDingTalk</a> operation to obtain the ID.</p>
+         * <p>You can call the <a href="~~DescribeDingTalk~~">DescribeDingTalk</a> operation to obtain the ID of the DingTalk notification configuration.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -72,6 +86,21 @@ public class DingTalkOnlineTestRequest extends Request {
         public Builder id(Long id) {
             this.putQueryParameter("Id", id);
             this.id = id;
+            return this;
+        }
+
+        /**
+         * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

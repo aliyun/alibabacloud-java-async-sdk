@@ -73,9 +73,9 @@ public class CreateRdDefaultSyncListRequest extends Request {
         } 
 
         /**
-         * <p>The IDs of the folders in the resource directory.</p>
+         * <p>The list of folder IDs in the resource directory.</p>
          * <blockquote>
-         * <p>You can call the <a href="~~GetRdTree~~">GetRdTree</a> operation to obtain the folder IDs. Separate multiple folder IDs with commas (,). If you do not specify this parameter, the existing configuration list is cleared.</p>
+         * <p>You can call <a href="~~GetRdTree~~">GetRdTree</a> to obtain folder IDs. Separate multiple folder IDs with commas (,). If you do not specify this parameter, the existing configuration list is cleared.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -88,7 +88,13 @@ public class CreateRdDefaultSyncListRequest extends Request {
         }
 
         /**
-         * ResourceDirectoryAccountId.
+         * <p>The ID of the member accounts (Alibaba Cloud account) in the resource folder.</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
          */
         public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
             this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);

@@ -18,11 +18,16 @@ import com.aliyun.sdk.gateway.pop.models.*;
  */
 public class ListAegisForLingjunStatusRequest extends Request {
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("Uuids")
     private java.util.List<String> uuids;
 
     private ListAegisForLingjunStatusRequest(Builder builder) {
         super(builder);
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.uuids = builder.uuids;
     }
 
@@ -40,6 +45,13 @@ public class ListAegisForLingjunStatusRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return uuids
      */
     public java.util.List<String> getUuids() {
@@ -47,6 +59,7 @@ public class ListAegisForLingjunStatusRequest extends Request {
     }
 
     public static final class Builder extends Request.Builder<ListAegisForLingjunStatusRequest, Builder> {
+        private Long resourceDirectoryAccountId; 
         private java.util.List<String> uuids; 
 
         private Builder() {
@@ -55,11 +68,22 @@ public class ListAegisForLingjunStatusRequest extends Request {
 
         private Builder(ListAegisForLingjunStatusRequest request) {
             super(request);
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.uuids = request.uuids;
         } 
 
         /**
-         * <p>List of unique UUIDs for Lingjun bare metal.</p>
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+            return this;
+        }
+
+        /**
+         * <p>The list of UUIDs that uniquely identify Lingjun bare metal instances.</p>
+         * <p>This parameter is required. If this parameter is not provided, the service returns an HTTP 400 fault with the error message &quot;illegal parameter, param is uuids&quot;.</p>
          */
         public Builder uuids(java.util.List<String> uuids) {
             String uuidsShrink = shrink(uuids, "Uuids", "json");

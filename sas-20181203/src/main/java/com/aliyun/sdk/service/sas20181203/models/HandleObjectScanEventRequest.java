@@ -38,6 +38,10 @@ public class HandleObjectScanEventRequest extends Request {
     private String remark;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("RuleConditionList")
     private java.util.List<RuleConditionList> ruleConditionList;
 
@@ -52,6 +56,7 @@ public class HandleObjectScanEventRequest extends Request {
         this.eventIdList = builder.eventIdList;
         this.lang = builder.lang;
         this.remark = builder.remark;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.ruleConditionList = builder.ruleConditionList;
         this.status = builder.status;
     }
@@ -105,6 +110,13 @@ public class HandleObjectScanEventRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return ruleConditionList
      */
     public java.util.List<RuleConditionList> getRuleConditionList() {
@@ -124,6 +136,7 @@ public class HandleObjectScanEventRequest extends Request {
         private java.util.List<Long> eventIdList; 
         private String lang; 
         private String remark; 
+        private Long resourceDirectoryAccountId; 
         private java.util.List<RuleConditionList> ruleConditionList; 
         private Integer status; 
 
@@ -138,15 +151,16 @@ public class HandleObjectScanEventRequest extends Request {
             this.eventIdList = request.eventIdList;
             this.lang = request.lang;
             this.remark = request.remark;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.ruleConditionList = request.ruleConditionList;
             this.status = request.status;
         } 
 
         /**
-         * <p>The type for batch handling of similar alerts. Valid values:</p>
+         * <p>The batch processing type for similar alerts. Valid values:</p>
          * <ul>
-         * <li><strong>sha256</strong>: by file content.</li>
-         * <li><strong>eventName</strong>: by alert name.</li>
+         * <li><strong>sha256</strong>: By file content.</li>
+         * <li><strong>eventName</strong>: By alert name.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -159,7 +173,7 @@ public class HandleObjectScanEventRequest extends Request {
         }
 
         /**
-         * <p>The event ID. You must specify at least one of EventId and EventIdList to identify the target scan events to handle.</p>
+         * <p>The event ID. You must specify at least one of the EventId and EventIdList parameters to identify the target scan event to process.</p>
          * 
          * <strong>example:</strong>
          * <p>81****</p>
@@ -171,7 +185,7 @@ public class HandleObjectScanEventRequest extends Request {
         }
 
         /**
-         * <p>The list of event IDs. You must specify at least one of EventId and EventIdList to identify the target scan events to handle.</p>
+         * <p>The list of event IDs. You must specify at least one of the EventId and EventIdList parameters to identify the target scan event to process.</p>
          */
         public Builder eventIdList(java.util.List<Long> eventIdList) {
             this.putQueryParameter("EventIdList", eventIdList);
@@ -180,7 +194,7 @@ public class HandleObjectScanEventRequest extends Request {
         }
 
         /**
-         * <p>The language of the content within the request and response. Default value: <strong>zh</strong>. Valid values:</p>
+         * <p>The language of the request and response. Default value: <strong>zh</strong>. Valid values:</p>
          * <ul>
          * <li><strong>zh</strong>: Chinese.</li>
          * <li><strong>en</strong>: English.</li>
@@ -196,7 +210,7 @@ public class HandleObjectScanEventRequest extends Request {
         }
 
         /**
-         * <p>The remarks.</p>
+         * <p>The remark.</p>
          * 
          * <strong>example:</strong>
          * <p>test</p>
@@ -208,7 +222,16 @@ public class HandleObjectScanEventRequest extends Request {
         }
 
         /**
-         * <p>The list of whitelisting rules. This parameter takes effect only when the alert is whitelisted.</p>
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+            return this;
+        }
+
+        /**
+         * <p>The list of whitelist rules. This parameter is valid only when the alert is whitelisted.</p>
          */
         public Builder ruleConditionList(java.util.List<RuleConditionList> ruleConditionList) {
             this.putQueryParameter("RuleConditionList", ruleConditionList);
@@ -219,8 +242,8 @@ public class HandleObjectScanEventRequest extends Request {
         /**
          * <p>The target status. Valid values:</p>
          * <ul>
-         * <li><strong>0</strong>: Unhandled.</li>
-         * <li><strong>1</strong>: Manually handled.</li>
+         * <li><strong>0</strong>: Unprocessed.</li>
+         * <li><strong>1</strong>: Manually processed.</li>
          * <li><strong>2</strong>: Whitelisted.</li>
          * <li><strong>3</strong>: Ignored.</li>
          * <li><strong>4</strong>: Access denied.</li>
@@ -308,12 +331,12 @@ public class HandleObjectScanEventRequest extends Request {
             } 
 
             /**
-             * <p>The whitelisting field. Valid values:</p>
+             * <p>The whitelist field. Valid values:</p>
              * <ul>
-             * <li><strong>ossKey</strong>: file path.</li>
-             * <li><strong>bucketName</strong>: bucket name.</li>
-             * <li><strong>md5</strong>: file MD5.</li>
-             * <li><strong>sha256</strong>: file SHA-256.</li>
+             * <li><strong>ossKey</strong>: File path.</li>
+             * <li><strong>bucketName</strong>: Bucket name.</li>
+             * <li><strong>md5</strong>: File MD5.</li>
+             * <li><strong>sha256</strong>: File SHA-256.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -327,11 +350,11 @@ public class HandleObjectScanEventRequest extends Request {
             /**
              * <p>The operator. Valid values:</p>
              * <ul>
-             * <li><strong>contains</strong>: contains.</li>
-             * <li><strong>not_contains</strong>: does not contain.</li>
-             * <li><strong>str_equal</strong>: equals.</li>
-             * <li><strong>str_not_equal</strong>: does not equal.</li>
-             * <li><strong>regex</strong>: regular expression.</li>
+             * <li><strong>contains</strong>: Contains.</li>
+             * <li><strong>not_contains</strong>: Does not contain.</li>
+             * <li><strong>str_equal</strong>: Equals.</li>
+             * <li><strong>str_not_equal</strong>: Does not equal.</li>
+             * <li><strong>regex</strong>: Regular expression.</li>
              * </ul>
              * 
              * <strong>example:</strong>

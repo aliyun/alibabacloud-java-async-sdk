@@ -25,10 +25,15 @@ public class HandleMaliciousFilesRequest extends Request {
     @com.aliyun.core.annotation.NameInMap("Operation")
     private String operation;
 
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
     private HandleMaliciousFilesRequest(Builder builder) {
         super(builder);
         this.fileIdList = builder.fileIdList;
         this.operation = builder.operation;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
     }
 
     public static Builder builder() {
@@ -58,9 +63,17 @@ public class HandleMaliciousFilesRequest extends Request {
         return this.operation;
     }
 
+    /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
     public static final class Builder extends Request.Builder<HandleMaliciousFilesRequest, Builder> {
         private java.util.List<Long> fileIdList; 
         private String operation; 
+        private Long resourceDirectoryAccountId; 
 
         private Builder() {
             super();
@@ -70,6 +83,7 @@ public class HandleMaliciousFilesRequest extends Request {
             super(request);
             this.fileIdList = request.fileIdList;
             this.operation = request.operation;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
         } 
 
         /**
@@ -87,8 +101,8 @@ public class HandleMaliciousFilesRequest extends Request {
         /**
          * <p>The type of the operation. Valid values:</p>
          * <ul>
-         * <li>addWhitelist: Adds the security alerts to the whitelist.</li>
-         * <li>offWhitelist: Removes the security alerts from the whitelist.</li>
+         * <li>addWhitelist: Adds the alerts to the whitelist.</li>
+         * <li>offWhitelist: Removes the alerts from the whitelist.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -97,6 +111,15 @@ public class HandleMaliciousFilesRequest extends Request {
         public Builder operation(String operation) {
             this.putQueryParameter("Operation", operation);
             this.operation = operation;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

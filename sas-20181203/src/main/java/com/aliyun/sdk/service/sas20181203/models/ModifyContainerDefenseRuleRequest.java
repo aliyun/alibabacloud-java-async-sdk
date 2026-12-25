@@ -22,6 +22,10 @@ public class ModifyContainerDefenseRuleRequest extends Request {
     private String description;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("RuleAction")
     private Integer ruleAction;
 
@@ -52,6 +56,7 @@ public class ModifyContainerDefenseRuleRequest extends Request {
     private ModifyContainerDefenseRuleRequest(Builder builder) {
         super(builder);
         this.description = builder.description;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.ruleAction = builder.ruleAction;
         this.ruleId = builder.ruleId;
         this.ruleName = builder.ruleName;
@@ -79,6 +84,13 @@ public class ModifyContainerDefenseRuleRequest extends Request {
      */
     public String getDescription() {
         return this.description;
+    }
+
+    /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     /**
@@ -132,6 +144,7 @@ public class ModifyContainerDefenseRuleRequest extends Request {
 
     public static final class Builder extends Request.Builder<ModifyContainerDefenseRuleRequest, Builder> {
         private String description; 
+        private Long resourceDirectoryAccountId; 
         private Integer ruleAction; 
         private Long ruleId; 
         private String ruleName; 
@@ -147,6 +160,7 @@ public class ModifyContainerDefenseRuleRequest extends Request {
         private Builder(ModifyContainerDefenseRuleRequest request) {
             super(request);
             this.description = request.description;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.ruleAction = request.ruleAction;
             this.ruleId = request.ruleId;
             this.ruleName = request.ruleName;
@@ -165,6 +179,15 @@ public class ModifyContainerDefenseRuleRequest extends Request {
         public Builder description(String description) {
             this.putQueryParameter("Description", description);
             this.description = description;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

@@ -23,6 +23,10 @@ public class InstallBackupClientRequest extends Request {
     private String policyVersion;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("Uuid")
     private String uuid;
 
@@ -33,6 +37,7 @@ public class InstallBackupClientRequest extends Request {
     private InstallBackupClientRequest(Builder builder) {
         super(builder);
         this.policyVersion = builder.policyVersion;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.uuid = builder.uuid;
         this.uuidList = builder.uuidList;
     }
@@ -58,6 +63,13 @@ public class InstallBackupClientRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return uuid
      */
     public String getUuid() {
@@ -73,6 +85,7 @@ public class InstallBackupClientRequest extends Request {
 
     public static final class Builder extends Request.Builder<InstallBackupClientRequest, Builder> {
         private String policyVersion; 
+        private Long resourceDirectoryAccountId; 
         private String uuid; 
         private java.util.List<String> uuidList; 
 
@@ -83,6 +96,7 @@ public class InstallBackupClientRequest extends Request {
         private Builder(InstallBackupClientRequest request) {
             super(request);
             this.policyVersion = request.policyVersion;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.uuid = request.uuid;
             this.uuidList = request.uuidList;
         } 
@@ -90,8 +104,8 @@ public class InstallBackupClientRequest extends Request {
         /**
          * <p>The version of the mitigation policies. Valid values:</p>
          * <ul>
-         * <li><strong>1.0.0</strong>: The version of the mitigation policies is 1.0.0.</li>
-         * <li><strong>2.0.0</strong>: The version of the mitigation policies is 2.0.0.</li>
+         * <li><strong>1.0.0</strong>: Version 1.0.0.</li>
+         * <li><strong>2.0.0</strong>: Version 2.0.0.</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 
@@ -105,7 +119,16 @@ public class InstallBackupClientRequest extends Request {
         }
 
         /**
-         * <p>The UUID of the server on which you want to install the anti-ransomware client.</p>
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+            return this;
+        }
+
+        /**
+         * <p>The UUID of the server on which to install the anti-ransomware client.</p>
          * <blockquote>
          * <blockquote>
          * <p>You can call the <a href="~~DescribeCloudCenterInstances~~">DescribeCloudCenterInstances</a> operation to obtain this value. UuidList and Uuid cannot both be empty.</p>
@@ -122,9 +145,9 @@ public class InstallBackupClientRequest extends Request {
         }
 
         /**
-         * <p>The list of UUIDs of the servers that you want to protect.</p>
+         * <p>The UUIDs of the servers to be protected.</p>
          * <blockquote>
-         * <p>Call the <a href="~~DescribeCloudCenterInstances~~">DescribeCloudCenterInstances</a> operation to obtain this parameter.</p>
+         * <p>You can call the <a href="~~DescribeCloudCenterInstances~~">DescribeCloudCenterInstances</a> operation to obtain this parameter.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>

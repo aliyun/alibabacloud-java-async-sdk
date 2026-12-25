@@ -35,6 +35,10 @@ public class InstallCloudMonitorRequest extends Request {
     private java.util.List<String> instanceIdList;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("UuidList")
     private java.util.List<String> uuidList;
 
@@ -44,6 +48,7 @@ public class InstallCloudMonitorRequest extends Request {
         this.agentSecretKey = builder.agentSecretKey;
         this.argusVersion = builder.argusVersion;
         this.instanceIdList = builder.instanceIdList;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.uuidList = builder.uuidList;
     }
 
@@ -89,6 +94,13 @@ public class InstallCloudMonitorRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return uuidList
      */
     public java.util.List<String> getUuidList() {
@@ -100,6 +112,7 @@ public class InstallCloudMonitorRequest extends Request {
         private String agentSecretKey; 
         private String argusVersion; 
         private java.util.List<String> instanceIdList; 
+        private Long resourceDirectoryAccountId; 
         private java.util.List<String> uuidList; 
 
         private Builder() {
@@ -112,6 +125,7 @@ public class InstallCloudMonitorRequest extends Request {
             this.agentSecretKey = request.agentSecretKey;
             this.argusVersion = request.argusVersion;
             this.instanceIdList = request.instanceIdList;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.uuidList = request.uuidList;
         } 
 
@@ -164,6 +178,15 @@ public class InstallCloudMonitorRequest extends Request {
         public Builder instanceIdList(java.util.List<String> instanceIdList) {
             this.putQueryParameter("InstanceIdList", instanceIdList);
             this.instanceIdList = instanceIdList;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

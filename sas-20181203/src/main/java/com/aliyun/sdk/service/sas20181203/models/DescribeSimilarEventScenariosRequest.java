@@ -18,6 +18,10 @@ import com.aliyun.sdk.gateway.pop.models.*;
  */
 public class DescribeSimilarEventScenariosRequest extends Request {
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("ResourceOwnerId")
     private Long resourceOwnerId;
 
@@ -32,6 +36,7 @@ public class DescribeSimilarEventScenariosRequest extends Request {
 
     private DescribeSimilarEventScenariosRequest(Builder builder) {
         super(builder);
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.resourceOwnerId = builder.resourceOwnerId;
         this.securityEventId = builder.securityEventId;
         this.sourceIp = builder.sourceIp;
@@ -48,6 +53,13 @@ public class DescribeSimilarEventScenariosRequest extends Request {
 @Override
     public Builder toBuilder() {
         return new Builder(this);
+    }
+
+    /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     /**
@@ -72,6 +84,7 @@ public class DescribeSimilarEventScenariosRequest extends Request {
     }
 
     public static final class Builder extends Request.Builder<DescribeSimilarEventScenariosRequest, Builder> {
+        private Long resourceDirectoryAccountId; 
         private Long resourceOwnerId; 
         private Long securityEventId; 
         private String sourceIp; 
@@ -82,10 +95,20 @@ public class DescribeSimilarEventScenariosRequest extends Request {
 
         private Builder(DescribeSimilarEventScenariosRequest request) {
             super(request);
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.resourceOwnerId = request.resourceOwnerId;
             this.securityEventId = request.securityEventId;
             this.sourceIp = request.sourceIp;
         } 
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+            return this;
+        }
 
         /**
          * ResourceOwnerId.

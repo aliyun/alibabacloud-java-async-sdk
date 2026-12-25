@@ -22,12 +22,17 @@ public class GetSensitiveDefineRuleConfigRequest extends Request {
     private String lang;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("Source")
     private String source;
 
     private GetSensitiveDefineRuleConfigRequest(Builder builder) {
         super(builder);
         this.lang = builder.lang;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.source = builder.source;
     }
 
@@ -52,6 +57,13 @@ public class GetSensitiveDefineRuleConfigRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return source
      */
     public String getSource() {
@@ -60,6 +72,7 @@ public class GetSensitiveDefineRuleConfigRequest extends Request {
 
     public static final class Builder extends Request.Builder<GetSensitiveDefineRuleConfigRequest, Builder> {
         private String lang; 
+        private Long resourceDirectoryAccountId; 
         private String source; 
 
         private Builder() {
@@ -69,6 +82,7 @@ public class GetSensitiveDefineRuleConfigRequest extends Request {
         private Builder(GetSensitiveDefineRuleConfigRequest request) {
             super(request);
             this.lang = request.lang;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.source = request.source;
         } 
 
@@ -85,6 +99,15 @@ public class GetSensitiveDefineRuleConfigRequest extends Request {
         public Builder lang(String lang) {
             this.putQueryParameter("Lang", lang);
             this.lang = lang;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

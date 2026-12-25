@@ -39,6 +39,10 @@ public class ListFileProtectClientRuleRequest extends Request {
     private String platform;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("RuleAction")
     private String ruleAction;
 
@@ -53,6 +57,7 @@ public class ListFileProtectClientRuleRequest extends Request {
         this.fileName = builder.fileName;
         this.pageSize = builder.pageSize;
         this.platform = builder.platform;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.ruleAction = builder.ruleAction;
         this.ruleName = builder.ruleName;
     }
@@ -106,6 +111,13 @@ public class ListFileProtectClientRuleRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return ruleAction
      */
     public String getRuleAction() {
@@ -125,6 +137,7 @@ public class ListFileProtectClientRuleRequest extends Request {
         private String fileName; 
         private Integer pageSize; 
         private String platform; 
+        private Long resourceDirectoryAccountId; 
         private String ruleAction; 
         private String ruleName; 
 
@@ -139,6 +152,7 @@ public class ListFileProtectClientRuleRequest extends Request {
             this.fileName = request.fileName;
             this.pageSize = request.pageSize;
             this.platform = request.platform;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.ruleAction = request.ruleAction;
             this.ruleName = request.ruleName;
         } 
@@ -214,6 +228,15 @@ public class ListFileProtectClientRuleRequest extends Request {
         public Builder platform(String platform) {
             this.putQueryParameter("Platform", platform);
             this.platform = platform;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

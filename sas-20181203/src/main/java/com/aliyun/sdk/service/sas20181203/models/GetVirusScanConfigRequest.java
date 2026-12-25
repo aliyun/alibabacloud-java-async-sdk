@@ -18,11 +18,16 @@ import com.aliyun.sdk.gateway.pop.models.*;
  */
 public class GetVirusScanConfigRequest extends Request {
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("TaskType")
     private String taskType;
 
     private GetVirusScanConfigRequest(Builder builder) {
         super(builder);
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.taskType = builder.taskType;
     }
 
@@ -40,6 +45,13 @@ public class GetVirusScanConfigRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return taskType
      */
     public String getTaskType() {
@@ -47,6 +59,7 @@ public class GetVirusScanConfigRequest extends Request {
     }
 
     public static final class Builder extends Request.Builder<GetVirusScanConfigRequest, Builder> {
+        private Long resourceDirectoryAccountId; 
         private String taskType; 
 
         private Builder() {
@@ -55,13 +68,23 @@ public class GetVirusScanConfigRequest extends Request {
 
         private Builder(GetVirusScanConfigRequest request) {
             super(request);
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.taskType = request.taskType;
         } 
 
         /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+            return this;
+        }
+
+        /**
          * <p>The task type. Valid values:</p>
          * <ul>
-         * <li><strong>VIRUS_VUL_SCHEDULE_SCAN</strong>: virus scan.</li>
+         * <li><strong>VIRUS_VUL_SCHEDULE_SCAN</strong>: Virus scan.</li>
          * </ul>
          * 
          * <strong>example:</strong>

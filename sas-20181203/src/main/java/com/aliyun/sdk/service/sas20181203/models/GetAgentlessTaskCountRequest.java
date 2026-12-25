@@ -18,6 +18,10 @@ import com.aliyun.sdk.gateway.pop.models.*;
  */
 public class GetAgentlessTaskCountRequest extends Request {
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("Target")
     private String target;
 
@@ -27,6 +31,7 @@ public class GetAgentlessTaskCountRequest extends Request {
 
     private GetAgentlessTaskCountRequest(Builder builder) {
         super(builder);
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.target = builder.target;
         this.targetType = builder.targetType;
     }
@@ -45,6 +50,13 @@ public class GetAgentlessTaskCountRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return target
      */
     public String getTarget() {
@@ -59,6 +71,7 @@ public class GetAgentlessTaskCountRequest extends Request {
     }
 
     public static final class Builder extends Request.Builder<GetAgentlessTaskCountRequest, Builder> {
+        private Long resourceDirectoryAccountId; 
         private String target; 
         private Integer targetType; 
 
@@ -68,12 +81,22 @@ public class GetAgentlessTaskCountRequest extends Request {
 
         private Builder(GetAgentlessTaskCountRequest request) {
             super(request);
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.target = request.target;
             this.targetType = request.targetType;
         } 
 
         /**
-         * <p>The instance ID of the asset.</p>
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+            return this;
+        }
+
+        /**
+         * <p>The target instance.</p>
          * 
          * <strong>example:</strong>
          * <p>s-m5edddcwq7d57d******</p>
@@ -85,10 +108,10 @@ public class GetAgentlessTaskCountRequest extends Request {
         }
 
         /**
-         * <p>Specifies the type of the object being inspected. Valid values:</p>
+         * <p>The detection target. Valid values:</p>
          * <ul>
-         * <li><strong>3</strong>: User Snapshot.</li>
-         * <li><strong>4</strong>: User Image.</li>
+         * <li><strong>3</strong>: User snapshot detection.</li>
+         * <li><strong>4</strong>: Custom image detection.</li>
          * </ul>
          * 
          * <strong>example:</strong>

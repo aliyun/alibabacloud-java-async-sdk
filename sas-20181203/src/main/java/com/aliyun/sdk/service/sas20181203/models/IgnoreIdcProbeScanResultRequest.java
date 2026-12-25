@@ -23,6 +23,10 @@ public class IgnoreIdcProbeScanResultRequest extends Request {
     private Integer ignoreAction;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("ScanResultIds")
     @com.aliyun.core.annotation.Validation(required = true)
     private String scanResultIds;
@@ -30,6 +34,7 @@ public class IgnoreIdcProbeScanResultRequest extends Request {
     private IgnoreIdcProbeScanResultRequest(Builder builder) {
         super(builder);
         this.ignoreAction = builder.ignoreAction;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.scanResultIds = builder.scanResultIds;
     }
 
@@ -54,6 +59,13 @@ public class IgnoreIdcProbeScanResultRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return scanResultIds
      */
     public String getScanResultIds() {
@@ -62,6 +74,7 @@ public class IgnoreIdcProbeScanResultRequest extends Request {
 
     public static final class Builder extends Request.Builder<IgnoreIdcProbeScanResultRequest, Builder> {
         private Integer ignoreAction; 
+        private Long resourceDirectoryAccountId; 
         private String scanResultIds; 
 
         private Builder() {
@@ -71,14 +84,15 @@ public class IgnoreIdcProbeScanResultRequest extends Request {
         private Builder(IgnoreIdcProbeScanResultRequest request) {
             super(request);
             this.ignoreAction = request.ignoreAction;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.scanResultIds = request.scanResultIds;
         } 
 
         /**
-         * <p>The action to perform. Valid values:</p>
+         * <p>Specifies the operation to perform. Valid values:</p>
          * <ul>
-         * <li><strong>1</strong>: whitelist</li>
-         * <li><strong>2</strong>: ignore.</li>
+         * <li><strong>1</strong>: Whitelist.</li>
+         * <li><strong>2</strong>: Ignore.</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 
@@ -92,7 +106,16 @@ public class IgnoreIdcProbeScanResultRequest extends Request {
         }
 
         /**
-         * <p>The IDs of scan results. Separate multiple IDs with commas (,).</p>
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+            return this;
+        }
+
+        /**
+         * <p>The IDs of the scan results. Separate multiple IDs with commas (,).</p>
          * <blockquote>
          * <p>Call the <a href="~~DescribeIdcProbeScanResultList~~">DescribeIdcProbeScanResultList</a> operation to obtain this parameter.</p>
          * </blockquote>

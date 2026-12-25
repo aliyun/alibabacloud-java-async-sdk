@@ -30,6 +30,10 @@ public class GenerateDynamicDictRequest extends Request {
     private String names;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("SourceIp")
     private String sourceIp;
 
@@ -38,6 +42,7 @@ public class GenerateDynamicDictRequest extends Request {
         this.argKeywords = builder.argKeywords;
         this.domains = builder.domains;
         this.names = builder.names;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.sourceIp = builder.sourceIp;
     }
 
@@ -76,6 +81,13 @@ public class GenerateDynamicDictRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return sourceIp
      */
     public String getSourceIp() {
@@ -86,6 +98,7 @@ public class GenerateDynamicDictRequest extends Request {
         private String argKeywords; 
         private String domains; 
         private String names; 
+        private Long resourceDirectoryAccountId; 
         private String sourceIp; 
 
         private Builder() {
@@ -97,6 +110,7 @@ public class GenerateDynamicDictRequest extends Request {
             this.argKeywords = request.argKeywords;
             this.domains = request.domains;
             this.names = request.names;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.sourceIp = request.sourceIp;
         } 
 
@@ -133,6 +147,15 @@ public class GenerateDynamicDictRequest extends Request {
         public Builder names(String names) {
             this.putQueryParameter("Names", names);
             this.names = names;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

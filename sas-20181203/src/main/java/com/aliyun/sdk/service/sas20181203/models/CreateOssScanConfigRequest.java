@@ -323,7 +323,7 @@ public class CreateOssScanConfigRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to add new OSS buckets to this policy by default. Valid values:</p>
+         * <p>Specifies whether to add OSS buckets to this policy by default. Valid values:</p>
          * <ul>
          * <li><strong>true</strong>: yes.</li>
          * <li><strong>false</strong>: no.</li>
@@ -360,7 +360,7 @@ public class CreateOssScanConfigRequest extends Request {
         }
 
         /**
-         * <p>The maximum number of files to decompress. Minimum value: 1. Maximum value: 1000. If the number of files exceeds this value, decompression stops, but the scan of already decompressed files is not affected.</p>
+         * <p>The maximum number of files to decompress. Minimum value: 1. Maximum value: 1000. If the number of files exceeds the maximum value, the decompression operation stops immediately. The scanning of already decompressed files is not affected.</p>
          * 
          * <strong>example:</strong>
          * <p>100</p>
@@ -372,7 +372,7 @@ public class CreateOssScanConfigRequest extends Request {
         }
 
         /**
-         * <p>The maximum number of decompression layers for nested archives. Minimum value: 1. Maximum value: 5. If the nesting depth exceeds this value, decompression stops, but the scan of already decompressed files is not affected.</p>
+         * <p>The maximum number of decompression layers for nested compressed files. Minimum value: 1. Maximum value: 5. If the number of layers exceeds the maximum value, the decompression operation stops immediately. The scanning of already decompressed files is not affected.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -395,8 +395,8 @@ public class CreateOssScanConfigRequest extends Request {
         /**
          * <p>Specifies whether to perform a dry run. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: performs a dry run without executing the actual operation.</li>
-         * <li><strong>false</strong>: executes the actual operation.
+         * <li><strong>true</strong>: performs a dry run only. The request is checked but no actual operation is performed.</li>
+         * <li><strong>false</strong>: performs the actual operation.
          * Default value: false.</li>
          * </ul>
          */
@@ -409,8 +409,8 @@ public class CreateOssScanConfigRequest extends Request {
         /**
          * <p>Specifies whether to enable the policy. Valid values:</p>
          * <ul>
-         * <li><strong>1</strong>: enabled.</li>
-         * <li><strong>0</strong>: disabled.</li>
+         * <li><strong>1</strong>: Enabled.</li>
+         * <li><strong>0</strong>: Disabled.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -423,7 +423,7 @@ public class CreateOssScanConfigRequest extends Request {
         }
 
         /**
-         * <p>The end time of the scan, in the HH:mm:ss format.</p>
+         * <p>The end time of the scan. The time is in the HH:mm:ss format.</p>
          * 
          * <strong>example:</strong>
          * <p>01:01:00</p>
@@ -444,7 +444,7 @@ public class CreateOssScanConfigRequest extends Request {
         }
 
         /**
-         * <p>The list of file name extensions to scan.</p>
+         * <p>The list of file name extensions to be scanned.</p>
          */
         public Builder keySuffixList(java.util.List<String> keySuffixList) {
             this.putQueryParameter("KeySuffixList", keySuffixList);
@@ -453,7 +453,7 @@ public class CreateOssScanConfigRequest extends Request {
         }
 
         /**
-         * <p>The timestamp after which the files to be scanned were last modified. Unit: milliseconds.</p>
+         * <p>The start timestamp for the last modification time of the files to be scanned. Only files modified after the specified timestamp are scanned. Unit: milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1724301769834</p>
@@ -489,7 +489,13 @@ public class CreateOssScanConfigRequest extends Request {
         }
 
         /**
-         * ResourceDirectoryAccountId.
+         * <p>The ID of the member accounts (Alibaba Cloud account) in the resource directory.</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
          */
         public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
             this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
@@ -498,7 +504,7 @@ public class CreateOssScanConfigRequest extends Request {
         }
 
         /**
-         * <p>The days of the week when the scan is performed, represented by numbers.</p>
+         * <p>The scan days of the week. The numbers represent the days of the week.</p>
          */
         public Builder scanDayList(java.util.List<Integer> scanDayList) {
             this.putQueryParameter("ScanDayList", scanDayList);
@@ -507,7 +513,7 @@ public class CreateOssScanConfigRequest extends Request {
         }
 
         /**
-         * <p>The source service. Valid values:</p>
+         * <p>The business source. Valid values:</p>
          * <ul>
          * <li><strong>OSS</strong>: OSS.</li>
          * <li><strong>NAS</strong>: NAS.</li>
@@ -523,7 +529,7 @@ public class CreateOssScanConfigRequest extends Request {
         }
 
         /**
-         * <p>The start time of the scan, in the HH:mm:ss format.</p>
+         * <p>The start time of the scan. The time is in the HH:mm:ss format.</p>
          * 
          * <strong>example:</strong>
          * <p>00:00:00</p>

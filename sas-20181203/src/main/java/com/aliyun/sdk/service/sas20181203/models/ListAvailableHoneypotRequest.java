@@ -21,9 +21,14 @@ public class ListAvailableHoneypotRequest extends Request {
     @com.aliyun.core.annotation.NameInMap("NodeId")
     private String nodeId;
 
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
     private ListAvailableHoneypotRequest(Builder builder) {
         super(builder);
         this.nodeId = builder.nodeId;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
     }
 
     public static Builder builder() {
@@ -46,8 +51,16 @@ public class ListAvailableHoneypotRequest extends Request {
         return this.nodeId;
     }
 
+    /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
     public static final class Builder extends Request.Builder<ListAvailableHoneypotRequest, Builder> {
         private String nodeId; 
+        private Long resourceDirectoryAccountId; 
 
         private Builder() {
             super();
@@ -56,6 +69,7 @@ public class ListAvailableHoneypotRequest extends Request {
         private Builder(ListAvailableHoneypotRequest request) {
             super(request);
             this.nodeId = request.nodeId;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
         } 
 
         /**
@@ -67,6 +81,15 @@ public class ListAvailableHoneypotRequest extends Request {
         public Builder nodeId(String nodeId) {
             this.putQueryParameter("NodeId", nodeId);
             this.nodeId = nodeId;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

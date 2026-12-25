@@ -42,6 +42,10 @@ public class ListUninstallAegisMachinesRequest extends Request {
     private String remark;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("SourceIp")
     private String sourceIp;
 
@@ -57,6 +61,7 @@ public class ListUninstallAegisMachinesRequest extends Request {
         this.regionIdStr = builder.regionIdStr;
         this.regionNo = builder.regionNo;
         this.remark = builder.remark;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.sourceIp = builder.sourceIp;
         this.vendor = builder.vendor;
     }
@@ -117,6 +122,13 @@ public class ListUninstallAegisMachinesRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return sourceIp
      */
     public String getSourceIp() {
@@ -137,6 +149,7 @@ public class ListUninstallAegisMachinesRequest extends Request {
         private String regionIdStr; 
         private String regionNo; 
         private String remark; 
+        private Long resourceDirectoryAccountId; 
         private String sourceIp; 
         private Integer vendor; 
 
@@ -152,12 +165,13 @@ public class ListUninstallAegisMachinesRequest extends Request {
             this.regionIdStr = request.regionIdStr;
             this.regionNo = request.regionNo;
             this.remark = request.remark;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.sourceIp = request.sourceIp;
             this.vendor = request.vendor;
         } 
 
         /**
-         * <p>The page number of the first page to display in the query results. Default value: <strong>1</strong>, which indicates that the query results are displayed from page 1.</p>
+         * <p>The number of the page to return. Default value: <strong>1</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>4</p>
@@ -171,7 +185,7 @@ public class ListUninstallAegisMachinesRequest extends Request {
         /**
          * <p>The operating system.</p>
          * <blockquote>
-         * <p>You can call the <a href="~~DescribeCriteria~~">DescribeCriteria</a> operation to obtain supported operating systems from the <strong>Values</strong> of the item whose <strong>Name</strong> is <strong>osType</strong>.</p>
+         * <p>You can call the <a href="~~DescribeCriteria~~">DescribeCriteria</a> operation and set <strong>Name</strong> to <strong>osType</strong> to query the supported operating systems from the <strong>Values</strong> field.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -184,7 +198,7 @@ public class ListUninstallAegisMachinesRequest extends Request {
         }
 
         /**
-         * <p>The number of entries per page in a paged query. Default value: <strong>5</strong>, which indicates that 5 entries are displayed per page.</p>
+         * <p>The Settings for paging in a paged query specify the number of backup files to return on each page. Default value: <strong>5</strong>, which indicates that 5 backup files are displayed on each page.</p>
          * 
          * <strong>example:</strong>
          * <p>5</p>
@@ -198,7 +212,7 @@ public class ListUninstallAegisMachinesRequest extends Request {
         /**
          * <p>The region where the server resides.</p>
          * <blockquote>
-         * <p>You can call the <a href="~~DescribeCriteria~~">DescribeCriteria</a> operation to obtain supported regions from the <strong>Values</strong> of the item whose <strong>Name</strong> is <strong>regionId</strong>.</p>
+         * <p>You can call the <a href="~~DescribeCriteria~~">DescribeCriteria</a> operation and set <strong>Name</strong> to <strong>regionId</strong> to query the supported regions from the <strong>Values</strong> field.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -213,7 +227,7 @@ public class ListUninstallAegisMachinesRequest extends Request {
         /**
          * <p>The region where the server resides.</p>
          * <blockquote>
-         * <p>You can call the <a href="~~DescribeCriteria~~">DescribeCriteria</a> operation to obtain supported regions from the <strong>Values</strong> of the item whose <strong>Name</strong> is <strong>regionId</strong>.</p>
+         * <p>You can call the <a href="~~DescribeCriteria~~">DescribeCriteria</a> operation and set <strong>Name</strong> to <strong>regionId</strong> to query the supported regions from the <strong>Values</strong> field.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -238,7 +252,16 @@ public class ListUninstallAegisMachinesRequest extends Request {
         }
 
         /**
-         * <p>The IP address of the access source.</p>
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+            return this;
+        }
+
+        /**
+         * <p>The source IP address.</p>
          * 
          * <strong>example:</strong>
          * <p>180.113.XX.XX</p>
@@ -253,10 +276,10 @@ public class ListUninstallAegisMachinesRequest extends Request {
          * <p>The server vendor. Valid values:</p>
          * <ul>
          * <li><strong>0</strong>: Alibaba Cloud asset</li>
-         * <li><strong>1</strong>: non-cloud asset</li>
+         * <li><strong>1</strong>: non-Alibaba Cloud asset</li>
          * <li><strong>2</strong>: IDC asset</li>
-         * <li><strong>3</strong>, <strong>4</strong>, <strong>5</strong>, <strong>7</strong>: third-party cloud asset</li>
-         * <li><strong>8</strong>: lightweight asset.</li>
+         * <li><strong>3</strong>, <strong>4</strong>, <strong>5</strong>, and <strong>7</strong>: asset from another cloud provider</li>
+         * <li><strong>8</strong>: lightweight asset</li>
          * </ul>
          * 
          * <strong>example:</strong>

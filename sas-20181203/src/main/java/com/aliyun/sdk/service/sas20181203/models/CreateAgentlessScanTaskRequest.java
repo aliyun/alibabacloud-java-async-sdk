@@ -251,7 +251,7 @@ public class CreateAgentlessScanTaskRequest extends Request {
         }
 
         /**
-         * <p>The source of the API call. This parameter is used to collect statistics on the number of scan tasks and the amount of scanned data by source. If this parameter is not specified, it is left empty.</p>
+         * <p>The source of the API call, which is used to collect statistics on the number of scan tasks and the amount of scanned data by source. If this parameter is not specified, it is left empty.</p>
          * 
          * <strong>example:</strong>
          * <p>image-console</p>
@@ -277,8 +277,8 @@ public class CreateAgentlessScanTaskRequest extends Request {
         /**
          * <p>Specifies whether to enable the cost-saving mode. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: Enable.</li>
-         * <li><strong>false</strong>: Disable.</li>
+         * <li><strong>true</strong>: Enables the cost-saving mode.</li>
+         * <li><strong>false</strong>: Disables the cost-saving mode.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -291,7 +291,13 @@ public class CreateAgentlessScanTaskRequest extends Request {
         }
 
         /**
-         * ResourceDirectoryAccountId.
+         * <p>The ID of the member accounts (Alibaba Cloud account) in the resource folder.</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
          */
         public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
             this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
@@ -300,7 +306,7 @@ public class CreateAgentlessScanTaskRequest extends Request {
         }
 
         /**
-         * <p>The region ID of the resource to be detected, such as cn-hangzhou.</p>
+         * <p>The region ID of the resource to be scanned, such as cn-hangzhou.</p>
          * 
          * <strong>example:</strong>
          * <p>cn-hangzhou</p>
@@ -312,10 +318,10 @@ public class CreateAgentlessScanTaskRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to detect data cloud disks. Valid values:</p>
+         * <p>Specifies whether to scan data cloud disks. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: Yes.</li>
-         * <li><strong>false</strong>: No.</li>
+         * <li><strong>true</strong>: Scans data cloud disks.</li>
+         * <li><strong>false</strong>: Does not scan data cloud disks.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -356,7 +362,7 @@ public class CreateAgentlessScanTaskRequest extends Request {
         }
 
         /**
-         * <p>The UUIDs of the assets to be detected.</p>
+         * <p>Specifies the UUIDs of the assets to be scanned.</p>
          * <blockquote>
          * <p>You can call the <a href="~~DescribeCloudCenterInstances~~">DescribeCloudCenterInstances</a> operation to obtain the UUID of the server.</p>
          * </blockquote>
@@ -510,7 +516,7 @@ public class CreateAgentlessScanTaskRequest extends Request {
             }
 
             /**
-             * <p>The list of vulnerability identifiers to be remediated in this task. You must specify at least one vulnerability identifier. The identifiers cannot be empty or duplicate.</p>
+             * <p>The list of vulnerability identifiers to be remediated in this task. You must specify at least one vulnerability identifier, and the identifiers cannot be empty or duplicate.</p>
              */
             public Builder vulnerabilityIds(java.util.List<String> vulnerabilityIds) {
                 this.vulnerabilityIds = vulnerabilityIds;

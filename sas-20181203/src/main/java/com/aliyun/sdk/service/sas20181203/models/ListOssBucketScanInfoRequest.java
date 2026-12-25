@@ -48,6 +48,10 @@ public class ListOssBucketScanInfoRequest extends Request {
     private Integer pageSize;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("Source")
     private String source;
 
@@ -64,6 +68,7 @@ public class ListOssBucketScanInfoRequest extends Request {
         this.hasRisk = builder.hasRisk;
         this.lang = builder.lang;
         this.pageSize = builder.pageSize;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.source = builder.source;
         this.status = builder.status;
     }
@@ -131,6 +136,13 @@ public class ListOssBucketScanInfoRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return source
      */
     public String getSource() {
@@ -152,6 +164,7 @@ public class ListOssBucketScanInfoRequest extends Request {
         private Integer hasRisk; 
         private String lang; 
         private Integer pageSize; 
+        private Long resourceDirectoryAccountId; 
         private String source; 
         private Integer status; 
 
@@ -168,6 +181,7 @@ public class ListOssBucketScanInfoRequest extends Request {
             this.hasRisk = request.hasRisk;
             this.lang = request.lang;
             this.pageSize = request.pageSize;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.source = request.source;
             this.status = request.status;
         } 
@@ -185,7 +199,7 @@ public class ListOssBucketScanInfoRequest extends Request {
         }
 
         /**
-         * <p>The page number of the current page in a paged query.</p>
+         * <p>The page number of the current page in a paging query.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -198,7 +212,7 @@ public class ListOssBucketScanInfoRequest extends Request {
         }
 
         /**
-         * <p>The bucket name for fuzzy match.</p>
+         * <p>The bucket name for fuzzy matching.</p>
          * 
          * <strong>example:</strong>
          * <p>test</p>
@@ -210,7 +224,7 @@ public class ListOssBucketScanInfoRequest extends Request {
         }
 
         /**
-         * <p>The NAS file system name for fuzzy match.</p>
+         * <p>The NAS file system name for fuzzy matching.</p>
          * 
          * <strong>example:</strong>
          * <p>test</p>
@@ -225,7 +239,7 @@ public class ListOssBucketScanInfoRequest extends Request {
          * <p>Specifies whether risky files are detected. Valid values:</p>
          * <ul>
          * <li><strong>0</strong>: No risks detected.</li>
-         * <li><strong>1</strong>: Risky files exist.</li>
+         * <li><strong>1</strong>: Risky files detected.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -238,7 +252,7 @@ public class ListOssBucketScanInfoRequest extends Request {
         }
 
         /**
-         * <p>The language type of the request and response. Default value: <strong>zh</strong>. Valid values:</p>
+         * <p>The language of the request and response. Default value: <strong>zh</strong>. Valid values:</p>
          * <ul>
          * <li><strong>zh</strong>: Chinese</li>
          * <li><strong>en</strong>: English</li>
@@ -254,7 +268,7 @@ public class ListOssBucketScanInfoRequest extends Request {
         }
 
         /**
-         * <p>The maximum number of entries to return on each page in a paged query.</p>
+         * <p>The maximum number of entries to return per page in a paging query.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -263,6 +277,15 @@ public class ListOssBucketScanInfoRequest extends Request {
         public Builder pageSize(Integer pageSize) {
             this.putQueryParameter("PageSize", pageSize);
             this.pageSize = pageSize;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

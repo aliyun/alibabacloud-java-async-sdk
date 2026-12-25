@@ -25,10 +25,15 @@ public class GetInterceptionSummaryRequest extends Request {
     @com.aliyun.core.annotation.NameInMap("ExcludeClusterTypes")
     private java.util.List<String> excludeClusterTypes;
 
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
     private GetInterceptionSummaryRequest(Builder builder) {
         super(builder);
         this.clusterId = builder.clusterId;
         this.excludeClusterTypes = builder.excludeClusterTypes;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
     }
 
     public static Builder builder() {
@@ -58,9 +63,17 @@ public class GetInterceptionSummaryRequest extends Request {
         return this.excludeClusterTypes;
     }
 
+    /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
     public static final class Builder extends Request.Builder<GetInterceptionSummaryRequest, Builder> {
         private String clusterId; 
         private java.util.List<String> excludeClusterTypes; 
+        private Long resourceDirectoryAccountId; 
 
         private Builder() {
             super();
@@ -70,10 +83,11 @@ public class GetInterceptionSummaryRequest extends Request {
             super(request);
             this.clusterId = request.clusterId;
             this.excludeClusterTypes = request.excludeClusterTypes;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
         } 
 
         /**
-         * <p>The ID of the cluster to query. This parameter takes effect only on the InterceptionCountInDays response parameter.</p>
+         * <p>Specifies the ID of the cluster to query. This parameter takes effect only on the InterceptionCountInDays response parameter.</p>
          * <blockquote>
          * <p>You can call the <a href="~~DescribeGroupedContainerInstances~~">DescribeGroupedContainerInstances</a> operation to obtain this parameter.</p>
          * </blockquote>
@@ -88,11 +102,20 @@ public class GetInterceptionSummaryRequest extends Request {
         }
 
         /**
-         * <p>The list of cluster types to exclude.</p>
+         * <p>The list of excluded cluster types.</p>
          */
         public Builder excludeClusterTypes(java.util.List<String> excludeClusterTypes) {
             this.putQueryParameter("ExcludeClusterTypes", excludeClusterTypes);
             this.excludeClusterTypes = excludeClusterTypes;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

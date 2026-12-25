@@ -22,6 +22,10 @@ public class DescribeSecurityEventOperationsRequest extends Request {
     private String lang;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("ResourceOwnerId")
     private Long resourceOwnerId;
 
@@ -37,6 +41,7 @@ public class DescribeSecurityEventOperationsRequest extends Request {
     private DescribeSecurityEventOperationsRequest(Builder builder) {
         super(builder);
         this.lang = builder.lang;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.resourceOwnerId = builder.resourceOwnerId;
         this.securityEventId = builder.securityEventId;
         this.sourceIp = builder.sourceIp;
@@ -63,6 +68,13 @@ public class DescribeSecurityEventOperationsRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return resourceOwnerId
      */
     public Long getResourceOwnerId() {
@@ -85,6 +97,7 @@ public class DescribeSecurityEventOperationsRequest extends Request {
 
     public static final class Builder extends Request.Builder<DescribeSecurityEventOperationsRequest, Builder> {
         private String lang; 
+        private Long resourceDirectoryAccountId; 
         private Long resourceOwnerId; 
         private Long securityEventId; 
         private String sourceIp; 
@@ -96,13 +109,14 @@ public class DescribeSecurityEventOperationsRequest extends Request {
         private Builder(DescribeSecurityEventOperationsRequest request) {
             super(request);
             this.lang = request.lang;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.resourceOwnerId = request.resourceOwnerId;
             this.securityEventId = request.securityEventId;
             this.sourceIp = request.sourceIp;
         } 
 
         /**
-         * <p>The language of the content within the request and response. Default value: <strong>zh</strong>. Valid values:</p>
+         * <p>Specifies the language of the request and response. Default value: <strong>zh</strong>. Valid values:</p>
          * <ul>
          * <li><strong>zh</strong>: Chinese</li>
          * <li><strong>en</strong>: English</li>
@@ -118,6 +132,15 @@ public class DescribeSecurityEventOperationsRequest extends Request {
         }
 
         /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+            return this;
+        }
+
+        /**
          * ResourceOwnerId.
          */
         public Builder resourceOwnerId(Long resourceOwnerId) {
@@ -127,7 +150,7 @@ public class DescribeSecurityEventOperationsRequest extends Request {
         }
 
         /**
-         * <p>The ID of the alert event that you want to handle.</p>
+         * <p>The ID of the security alert event to be handled.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -140,7 +163,7 @@ public class DescribeSecurityEventOperationsRequest extends Request {
         }
 
         /**
-         * <p>The source IP address of the request.</p>
+         * <p>The source IP address.</p>
          * 
          * <strong>example:</strong>
          * <p>192.168.XX.XX</p>

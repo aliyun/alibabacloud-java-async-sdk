@@ -26,6 +26,10 @@ public class ModifyClearLogstoreStorageRequest extends Request {
     private String lang;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("UserLogStore")
     private String userLogStore;
 
@@ -37,6 +41,7 @@ public class ModifyClearLogstoreStorageRequest extends Request {
         super(builder);
         this.from = builder.from;
         this.lang = builder.lang;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.userLogStore = builder.userLogStore;
         this.userProject = builder.userProject;
     }
@@ -69,6 +74,13 @@ public class ModifyClearLogstoreStorageRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return userLogStore
      */
     public String getUserLogStore() {
@@ -85,6 +97,7 @@ public class ModifyClearLogstoreStorageRequest extends Request {
     public static final class Builder extends Request.Builder<ModifyClearLogstoreStorageRequest, Builder> {
         private String from; 
         private String lang; 
+        private Long resourceDirectoryAccountId; 
         private String userLogStore; 
         private String userProject; 
 
@@ -96,12 +109,13 @@ public class ModifyClearLogstoreStorageRequest extends Request {
             super(request);
             this.from = request.from;
             this.lang = request.lang;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.userLogStore = request.userLogStore;
             this.userProject = request.userProject;
         } 
 
         /**
-         * <p>The identifier of the request source. Set the value to <strong>sas</strong>.</p>
+         * <p>The request source identifier. Set the value to <strong>sas</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>sas</p>
@@ -113,7 +127,7 @@ public class ModifyClearLogstoreStorageRequest extends Request {
         }
 
         /**
-         * <p>Specifies the language of the request and response. Default value: <strong>zh</strong>. Valid values:</p>
+         * <p>Specifies the language for the request and response. Default value: <strong>zh</strong>. Valid values:</p>
          * <ul>
          * <li><strong>zh</strong>: Chinese</li>
          * <li><strong>en</strong>: English</li>
@@ -125,6 +139,15 @@ public class ModifyClearLogstoreStorageRequest extends Request {
         public Builder lang(String lang) {
             this.putQueryParameter("Lang", lang);
             this.lang = lang;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

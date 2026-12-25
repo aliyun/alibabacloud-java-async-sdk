@@ -96,7 +96,7 @@ public class ListAutoTagRulesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the request, which is used to locate and troubleshoot issues.</p>
+         * <p>The ID of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>1383B0DB-D5D6-4B0C-9E6B-75939C8E67FE</p>
@@ -344,7 +344,7 @@ public class ListAutoTagRulesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the tag. Valid values:</p>
+             * <p>The tag type. Valid values:</p>
              * <ul>
              * <li><strong>group</strong>: Group.</li>
              * <li><strong>tag</strong>: Tag.</li>
@@ -444,7 +444,7 @@ public class ListAutoTagRulesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The number of entries returned on the current page during paging.</p>
+             * <p>The number of entries returned on the current page during paging in a paged query.</p>
              * 
              * <strong>example:</strong>
              * <p>2</p>
@@ -455,7 +455,7 @@ public class ListAutoTagRulesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The current page number during paging.</p>
+             * <p>The page number of the current page during paging in a paged query.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -466,7 +466,7 @@ public class ListAutoTagRulesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The maximum number of entries returned per page during paging.</p>
+             * <p>The maximum number of entries returned per page during paging in a paged query.</p>
              * 
              * <strong>example:</strong>
              * <p>20</p>

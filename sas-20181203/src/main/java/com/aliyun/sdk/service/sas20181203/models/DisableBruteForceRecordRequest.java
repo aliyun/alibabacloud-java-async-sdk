@@ -35,6 +35,10 @@ public class DisableBruteForceRecordRequest extends Request {
     private String port;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("ResourceOwnerId")
     private Long resourceOwnerId;
 
@@ -49,6 +53,7 @@ public class DisableBruteForceRecordRequest extends Request {
         this.bound = builder.bound;
         this.id = builder.id;
         this.port = builder.port;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.resourceOwnerId = builder.resourceOwnerId;
         this.uuid = builder.uuid;
     }
@@ -95,6 +100,13 @@ public class DisableBruteForceRecordRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return resourceOwnerId
      */
     public Long getResourceOwnerId() {
@@ -113,6 +125,7 @@ public class DisableBruteForceRecordRequest extends Request {
         private String bound; 
         private Long id; 
         private String port; 
+        private Long resourceDirectoryAccountId; 
         private Long resourceOwnerId; 
         private String uuid; 
 
@@ -126,12 +139,13 @@ public class DisableBruteForceRecordRequest extends Request {
             this.bound = request.bound;
             this.id = request.id;
             this.port = request.port;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.resourceOwnerId = request.resourceOwnerId;
             this.uuid = request.uuid;
         } 
 
         /**
-         * <p>The IP address that you want to specify in the policy.</p>
+         * <p>The IP address blocked against brute-force attacks.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -144,7 +158,7 @@ public class DisableBruteForceRecordRequest extends Request {
         }
 
         /**
-         * <p>The traffic direction that you want to specify in the policy. Valid values:</p>
+         * <p>The direction of the IP address blocked by the brute-force attacks blocking policy of the server. Valid values:</p>
          * <ul>
          * <li><strong>in</strong>: inbound</li>
          * <li><strong>out</strong>: outbound</li>
@@ -160,9 +174,9 @@ public class DisableBruteForceRecordRequest extends Request {
         }
 
         /**
-         * <p>The ID of the IP address blocking policy.</p>
+         * <p>The ID of the IP blocking record against brute-force attacks.</p>
          * <blockquote>
-         * <p>You can call the <a href="~~DescribeBruteForceRecords~~">DescribeBruteForceRecords</a> operation to query the policy ID.</p>
+         * <p>You can invoke the <a href="~~DescribeBruteForceRecords~~">DescribeBruteForceRecords</a> operation to obtain this parameter.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -180,6 +194,15 @@ public class DisableBruteForceRecordRequest extends Request {
         public Builder port(String port) {
             this.putQueryParameter("Port", port);
             this.port = port;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

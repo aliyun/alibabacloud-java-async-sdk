@@ -36,6 +36,10 @@ public class ListSystemAggregationRulesRequest extends Request {
     private Integer pageSize;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("RuleName")
     private String ruleName;
 
@@ -53,6 +57,7 @@ public class ListSystemAggregationRulesRequest extends Request {
         this.currentPage = builder.currentPage;
         this.lang = builder.lang;
         this.pageSize = builder.pageSize;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.ruleName = builder.ruleName;
         this.ruleTypes = builder.ruleTypes;
         this.systemType = builder.systemType;
@@ -100,6 +105,13 @@ public class ListSystemAggregationRulesRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return ruleName
      */
     public String getRuleName() {
@@ -125,6 +137,7 @@ public class ListSystemAggregationRulesRequest extends Request {
         private Integer currentPage; 
         private String lang; 
         private Integer pageSize; 
+        private Long resourceDirectoryAccountId; 
         private String ruleName; 
         private java.util.List<Integer> ruleTypes; 
         private Integer systemType; 
@@ -139,6 +152,7 @@ public class ListSystemAggregationRulesRequest extends Request {
             this.currentPage = request.currentPage;
             this.lang = request.lang;
             this.pageSize = request.pageSize;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.ruleName = request.ruleName;
             this.ruleTypes = request.ruleTypes;
             this.systemType = request.systemType;
@@ -154,7 +168,7 @@ public class ListSystemAggregationRulesRequest extends Request {
         }
 
         /**
-         * <p>The page number of the current page for a paged query. This parameter is used for paging.</p>
+         * <p>The page number of the current page for a paging query.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -167,10 +181,10 @@ public class ListSystemAggregationRulesRequest extends Request {
         }
 
         /**
-         * <p>Specifies the language type for requests and responses. Default value: <strong>zh</strong>. Valid values:</p>
+         * <p>Specifies the language type for the request and response messages. Default value: <strong>zh</strong>. Valid values:</p>
          * <ul>
-         * <li><strong>zh</strong>: Chinese</li>
-         * <li><strong>en</strong>: English</li>
+         * <li><strong>zh</strong>: Chinese.</li>
+         * <li><strong>en</strong>: English.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -183,7 +197,7 @@ public class ListSystemAggregationRulesRequest extends Request {
         }
 
         /**
-         * <p>The maximum number of entries to return on each page for a paged query. This parameter is used for paging.</p>
+         * <p>The maximum number of entries returned per page for a paging query.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -196,7 +210,16 @@ public class ListSystemAggregationRulesRequest extends Request {
         }
 
         /**
-         * <p>The name of the rule.</p>
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+            return this;
+        }
+
+        /**
+         * <p>The rule name.</p>
          * 
          * <strong>example:</strong>
          * <p>Rule****</p>

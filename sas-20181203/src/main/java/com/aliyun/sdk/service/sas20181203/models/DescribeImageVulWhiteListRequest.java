@@ -34,6 +34,10 @@ public class DescribeImageVulWhiteListRequest extends Request {
     private Integer pageSize;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("Source")
     private String source;
 
@@ -43,6 +47,7 @@ public class DescribeImageVulWhiteListRequest extends Request {
         this.currentPage = builder.currentPage;
         this.lang = builder.lang;
         this.pageSize = builder.pageSize;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.source = builder.source;
     }
 
@@ -88,6 +93,13 @@ public class DescribeImageVulWhiteListRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return source
      */
     public String getSource() {
@@ -99,6 +111,7 @@ public class DescribeImageVulWhiteListRequest extends Request {
         private Integer currentPage; 
         private String lang; 
         private Integer pageSize; 
+        private Long resourceDirectoryAccountId; 
         private String source; 
 
         private Builder() {
@@ -111,6 +124,7 @@ public class DescribeImageVulWhiteListRequest extends Request {
             this.currentPage = request.currentPage;
             this.lang = request.lang;
             this.pageSize = request.pageSize;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.source = request.source;
         } 
 
@@ -127,7 +141,7 @@ public class DescribeImageVulWhiteListRequest extends Request {
         }
 
         /**
-         * <p>The page number of the current page in a paged query. Paging is used to display results.</p>
+         * <p>The page number of the current page returned when paging in a paged query.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -139,9 +153,9 @@ public class DescribeImageVulWhiteListRequest extends Request {
         }
 
         /**
-         * <p>The language type for the request and response. Default value: <strong>zh</strong>. Valid values:</p>
+         * <p>Specifies the language of the request and response. Default value: <strong>zh</strong>. Valid values:</p>
          * <ul>
-         * <li><strong>zh</strong>: Chinese</li>
+         * <li><strong>zh</strong>: Chinese.</li>
          * <li><strong>en</strong>: English.</li>
          * </ul>
          * 
@@ -155,7 +169,7 @@ public class DescribeImageVulWhiteListRequest extends Request {
         }
 
         /**
-         * <p>The maximum number of entries per page in a paged query. Paging is used to display results. Default value: 20.</p>
+         * <p>The maximum number of entries to return on each page when paging in a paged query. Default value: 20.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -167,10 +181,25 @@ public class DescribeImageVulWhiteListRequest extends Request {
         }
 
         /**
+         * <p>The ID of the member accounts in the resource folder. The member accounts are Alibaba Cloud accounts.</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+            return this;
+        }
+
+        /**
          * <p>The source of the whitelist. Valid values:</p>
          * <ul>
-         * <li><strong>image</strong>: image</li>
-         * <li><strong>agentless</strong>: agentless.</li>
+         * <li><strong>image</strong>: Image.</li>
+         * <li><strong>agentless</strong>: Agentless.</li>
          * </ul>
          * 
          * <strong>example:</strong>

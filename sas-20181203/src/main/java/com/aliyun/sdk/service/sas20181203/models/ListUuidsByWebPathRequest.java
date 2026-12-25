@@ -28,6 +28,10 @@ public class ListUuidsByWebPathRequest extends Request {
     private Integer pageSize;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("Type")
     private String type;
 
@@ -39,6 +43,7 @@ public class ListUuidsByWebPathRequest extends Request {
         super(builder);
         this.currentPage = builder.currentPage;
         this.pageSize = builder.pageSize;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.type = builder.type;
         this.webPath = builder.webPath;
     }
@@ -71,6 +76,13 @@ public class ListUuidsByWebPathRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return type
      */
     public String getType() {
@@ -87,6 +99,7 @@ public class ListUuidsByWebPathRequest extends Request {
     public static final class Builder extends Request.Builder<ListUuidsByWebPathRequest, Builder> {
         private Integer currentPage; 
         private Integer pageSize; 
+        private Long resourceDirectoryAccountId; 
         private String type; 
         private String webPath; 
 
@@ -98,12 +111,13 @@ public class ListUuidsByWebPathRequest extends Request {
             super(request);
             this.currentPage = request.currentPage;
             this.pageSize = request.pageSize;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.type = request.type;
             this.webPath = request.webPath;
         } 
 
         /**
-         * <p>The page number of the current page to display in a paging query.</p>
+         * <p>The page number of the current page in a paging query.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -116,7 +130,7 @@ public class ListUuidsByWebPathRequest extends Request {
         }
 
         /**
-         * <p>The maximum number of entries to display on each page in a paging query.</p>
+         * <p>The maximum number of entries to return on each page in a paging query.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -129,10 +143,19 @@ public class ListUuidsByWebPathRequest extends Request {
         }
 
         /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+            return this;
+        }
+
+        /**
          * <p>The type of the web path. Valid values:</p>
          * <ul>
-         * <li><strong>def</strong>: automatically identified by the system</li>
-         * <li><strong>customize</strong>: manually added.</li>
+         * <li><strong>def</strong>: Automatically identified by the system.</li>
+         * <li><strong>customize</strong>: Manually added.</li>
          * </ul>
          * 
          * <strong>example:</strong>

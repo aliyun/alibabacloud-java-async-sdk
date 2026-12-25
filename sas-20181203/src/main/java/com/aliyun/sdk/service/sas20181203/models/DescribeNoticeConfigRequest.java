@@ -22,12 +22,17 @@ public class DescribeNoticeConfigRequest extends Request {
     private String bizType;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("SourceIp")
     private String sourceIp;
 
     private DescribeNoticeConfigRequest(Builder builder) {
         super(builder);
         this.bizType = builder.bizType;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.sourceIp = builder.sourceIp;
     }
 
@@ -52,6 +57,13 @@ public class DescribeNoticeConfigRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return sourceIp
      */
     public String getSourceIp() {
@@ -60,6 +72,7 @@ public class DescribeNoticeConfigRequest extends Request {
 
     public static final class Builder extends Request.Builder<DescribeNoticeConfigRequest, Builder> {
         private String bizType; 
+        private Long resourceDirectoryAccountId; 
         private String sourceIp; 
 
         private Builder() {
@@ -69,14 +82,15 @@ public class DescribeNoticeConfigRequest extends Request {
         private Builder(DescribeNoticeConfigRequest request) {
             super(request);
             this.bizType = request.bizType;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.sourceIp = request.sourceIp;
         } 
 
         /**
-         * <p>Notification configuration type, with values:</p>
+         * <p>The notification configuration type. Valid values:</p>
          * <ul>
-         * <li><strong>Default (not provided)</strong>: SMS/Email/Site Message </li>
-         * <li><strong>cms</strong>: Cloud Monitor Push</li>
+         * <li><strong>Default (not specified)</strong>: text message, email, and internal message.</li>
+         * <li><strong>cms</strong>: CloudMonitor push notifications.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -89,7 +103,22 @@ public class DescribeNoticeConfigRequest extends Request {
         }
 
         /**
-         * <p>The source IP address of the request.</p>
+         * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+            return this;
+        }
+
+        /**
+         * <p>The source IP address.</p>
          * 
          * <strong>example:</strong>
          * <p>60.191.XX.XX</p>

@@ -30,6 +30,10 @@ public class DescribeVpcHoneyPotListRequest extends Request {
     private Integer pageSize;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("VpcId")
     private String vpcId;
 
@@ -46,6 +50,7 @@ public class DescribeVpcHoneyPotListRequest extends Request {
         this.currentPage = builder.currentPage;
         this.honeyPotExistence = builder.honeyPotExistence;
         this.pageSize = builder.pageSize;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.vpcId = builder.vpcId;
         this.vpcName = builder.vpcName;
         this.vpcRegionId = builder.vpcRegionId;
@@ -86,6 +91,13 @@ public class DescribeVpcHoneyPotListRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return vpcId
      */
     public String getVpcId() {
@@ -110,6 +122,7 @@ public class DescribeVpcHoneyPotListRequest extends Request {
         private Integer currentPage; 
         private Boolean honeyPotExistence; 
         private Integer pageSize; 
+        private Long resourceDirectoryAccountId; 
         private String vpcId; 
         private String vpcName; 
         private String vpcRegionId; 
@@ -123,6 +136,7 @@ public class DescribeVpcHoneyPotListRequest extends Request {
             this.currentPage = request.currentPage;
             this.honeyPotExistence = request.honeyPotExistence;
             this.pageSize = request.pageSize;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.vpcId = request.vpcId;
             this.vpcName = request.vpcName;
             this.vpcRegionId = request.vpcRegionId;
@@ -168,6 +182,15 @@ public class DescribeVpcHoneyPotListRequest extends Request {
         public Builder pageSize(Integer pageSize) {
             this.putQueryParameter("PageSize", pageSize);
             this.pageSize = pageSize;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

@@ -106,7 +106,7 @@ public class DescribeImageBuildRiskByKeyResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The status code of the API call.</p>
+         * <p>The status code.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -125,7 +125,7 @@ public class DescribeImageBuildRiskByKeyResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The detailed information about the error code.</p>
+         * <p>The error message.</p>
          * 
          * <strong>example:</strong>
          * <p>successful</p>
@@ -147,10 +147,10 @@ public class DescribeImageBuildRiskByKeyResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the call was successful. Valid values:</p>
+         * <p>Indicates whether the API call is successful. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: The call was successful.</li>
-         * <li><strong>false</strong>: The call failed.</li>
+         * <li><strong>true</strong>: The API call is successful.</li>
+         * <li><strong>false</strong>: The API call fails.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -335,7 +335,7 @@ public class DescribeImageBuildRiskByKeyResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The description of the build risk remediation suggestion.</p>
+             * <p>The description of the remediation suggestion for the build risk.</p>
              * 
              * <strong>example:</strong>
              * <p>the root user has excessive permissions</p>
@@ -379,7 +379,7 @@ public class DescribeImageBuildRiskByKeyResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The category key of the build risk rule.</p>
+             * <p>The key of the build risk rule category.</p>
              * 
              * <strong>example:</strong>
              * <p>other</p>
@@ -390,7 +390,7 @@ public class DescribeImageBuildRiskByKeyResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The category name of the build risk rule.</p>
+             * <p>The name of the build risk rule category.</p>
              * 
              * <strong>example:</strong>
              * <p>other</p>
@@ -425,9 +425,9 @@ public class DescribeImageBuildRiskByKeyResponseBody extends TeaModel {
             /**
              * <p>The risk level. Valid values:</p>
              * <ul>
-             * <li><strong>high</strong>: high.</li>
-             * <li><strong>medium</strong>: medium.</li>
-             * <li><strong>low</strong>: low.</li>
+             * <li><strong>high</strong>: High.</li>
+             * <li><strong>medium</strong>: Medium.</li>
+             * <li><strong>low</strong>: Low.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -511,7 +511,7 @@ public class DescribeImageBuildRiskByKeyResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The page number of the current page in a paged query. Default value: <strong>1</strong>.</p>
+             * <p>The page number of the current page in a paging query. Default value: <strong>1</strong>.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -522,9 +522,9 @@ public class DescribeImageBuildRiskByKeyResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The maximum number of entries per page in a paging query. Default value: 20. If you leave this parameter empty, 20 entries are returned per page.</p>
+             * <p>The maximum number of entries to return per page in a paging query. Default value: 20. If you do not specify this parameter, 20 entries are returned by default.</p>
              * <blockquote>
-             * <p>Do not leave PageSize empty.</p>
+             * <p>Specify a value for this parameter.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -536,7 +536,7 @@ public class DescribeImageBuildRiskByKeyResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The total number of entries returned.</p>
+             * <p>The total number of returned entries.</p>
              * 
              * <strong>example:</strong>
              * <p>109</p>
@@ -614,7 +614,7 @@ public class DescribeImageBuildRiskByKeyResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The paging query parameters.</p>
+             * <p>The parameters for the paging query.</p>
              */
             public Builder pageInfo(PageInfo pageInfo) {
                 this.pageInfo = pageInfo;

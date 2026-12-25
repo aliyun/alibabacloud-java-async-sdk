@@ -22,9 +22,14 @@ public class DescribeWarningExportInfoRequest extends Request {
     @com.aliyun.core.annotation.Validation(required = true)
     private Long exportId;
 
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
     private DescribeWarningExportInfoRequest(Builder builder) {
         super(builder);
         this.exportId = builder.exportId;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
     }
 
     public static Builder builder() {
@@ -47,8 +52,16 @@ public class DescribeWarningExportInfoRequest extends Request {
         return this.exportId;
     }
 
+    /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
     public static final class Builder extends Request.Builder<DescribeWarningExportInfoRequest, Builder> {
         private Long exportId; 
+        private Long resourceDirectoryAccountId; 
 
         private Builder() {
             super();
@@ -57,12 +70,13 @@ public class DescribeWarningExportInfoRequest extends Request {
         private Builder(DescribeWarningExportInfoRequest request) {
             super(request);
             this.exportId = request.exportId;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
         } 
 
         /**
          * <p>The ID of the export task.</p>
          * <blockquote>
-         * <p> You can can call the <a href="~~ExportWarning~~">ExportWarning</a> operation to query the IDs of export tasks.</p>
+         * <p>The <strong>ExportWarning</strong> operation is deprecated. Call the <a href="~~ExportRecord~~">ExportRecord</a> operation, set <strong>ExportType</strong> to <strong>exportHcWarning</strong> (system baseline risk list) to initiate the export, and use the returned <strong>Id</strong> as the value for this parameter.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -72,6 +86,15 @@ public class DescribeWarningExportInfoRequest extends Request {
         public Builder exportId(Long exportId) {
             this.putQueryParameter("ExportId", exportId);
             this.exportId = exportId;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

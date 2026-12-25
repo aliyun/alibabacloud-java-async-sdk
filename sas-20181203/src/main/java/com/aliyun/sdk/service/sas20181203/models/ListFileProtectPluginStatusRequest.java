@@ -27,6 +27,10 @@ public class ListFileProtectPluginStatusRequest extends Request {
     private Long pageSize;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("SwitchId")
     private String switchId;
 
@@ -34,6 +38,7 @@ public class ListFileProtectPluginStatusRequest extends Request {
         super(builder);
         this.currentPage = builder.currentPage;
         this.pageSize = builder.pageSize;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.switchId = builder.switchId;
     }
 
@@ -65,6 +70,13 @@ public class ListFileProtectPluginStatusRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return switchId
      */
     public String getSwitchId() {
@@ -74,6 +86,7 @@ public class ListFileProtectPluginStatusRequest extends Request {
     public static final class Builder extends Request.Builder<ListFileProtectPluginStatusRequest, Builder> {
         private Long currentPage; 
         private Long pageSize; 
+        private Long resourceDirectoryAccountId; 
         private String switchId; 
 
         private Builder() {
@@ -84,11 +97,12 @@ public class ListFileProtectPluginStatusRequest extends Request {
             super(request);
             this.currentPage = request.currentPage;
             this.pageSize = request.pageSize;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.switchId = request.switchId;
         } 
 
         /**
-         * <p>The page number.</p>
+         * <p>The page number of the current page.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -100,7 +114,7 @@ public class ListFileProtectPluginStatusRequest extends Request {
         }
 
         /**
-         * <p>The number of entries per page.</p>
+         * <p>The maximum number of entries to return on each page in a paging query.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -112,7 +126,16 @@ public class ListFileProtectPluginStatusRequest extends Request {
         }
 
         /**
-         * <p>The ID of the core file monitoring rule.</p>
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+            return this;
+        }
+
+        /**
+         * <p>The ID of the switch associated with the rule.</p>
          * 
          * <strong>example:</strong>
          * <p>FILE_PROTECT_RULE_SWITCH_TYPE_1693474122927</p>

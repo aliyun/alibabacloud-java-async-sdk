@@ -26,6 +26,10 @@ public class GetAttackEventDashboardRequest extends Request {
     private String lang;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("StartTime")
     private Long startTime;
 
@@ -33,6 +37,7 @@ public class GetAttackEventDashboardRequest extends Request {
         super(builder);
         this.endTime = builder.endTime;
         this.lang = builder.lang;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.startTime = builder.startTime;
     }
 
@@ -64,6 +69,13 @@ public class GetAttackEventDashboardRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return startTime
      */
     public Long getStartTime() {
@@ -73,6 +85,7 @@ public class GetAttackEventDashboardRequest extends Request {
     public static final class Builder extends Request.Builder<GetAttackEventDashboardRequest, Builder> {
         private Long endTime; 
         private String lang; 
+        private Long resourceDirectoryAccountId; 
         private Long startTime; 
 
         private Builder() {
@@ -83,6 +96,7 @@ public class GetAttackEventDashboardRequest extends Request {
             super(request);
             this.endTime = request.endTime;
             this.lang = request.lang;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.startTime = request.startTime;
         } 
 
@@ -111,6 +125,21 @@ public class GetAttackEventDashboardRequest extends Request {
         public Builder lang(String lang) {
             this.putQueryParameter("Lang", lang);
             this.lang = lang;
+            return this;
+        }
+
+        /**
+         * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

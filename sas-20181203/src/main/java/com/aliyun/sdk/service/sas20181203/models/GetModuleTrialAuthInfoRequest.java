@@ -25,10 +25,15 @@ public class GetModuleTrialAuthInfoRequest extends Request {
     @com.aliyun.core.annotation.NameInMap("ModuleCode")
     private String moduleCode;
 
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
     private GetModuleTrialAuthInfoRequest(Builder builder) {
         super(builder);
         this.lang = builder.lang;
         this.moduleCode = builder.moduleCode;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
     }
 
     public static Builder builder() {
@@ -58,9 +63,17 @@ public class GetModuleTrialAuthInfoRequest extends Request {
         return this.moduleCode;
     }
 
+    /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
     public static final class Builder extends Request.Builder<GetModuleTrialAuthInfoRequest, Builder> {
         private String lang; 
         private String moduleCode; 
+        private Long resourceDirectoryAccountId; 
 
         private Builder() {
             super();
@@ -70,13 +83,14 @@ public class GetModuleTrialAuthInfoRequest extends Request {
             super(request);
             this.lang = request.lang;
             this.moduleCode = request.moduleCode;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
         } 
 
         /**
-         * <p>The language of the content within the request and response. Default value: <strong>zh</strong>. Valid values:</p>
+         * <p>The language of the request and response. Default value: <strong>zh</strong>. Valid values:</p>
          * <ul>
-         * <li><strong>zh</strong>: Chinese</li>
-         * <li><strong>en</strong>: English</li>
+         * <li><strong>zh</strong>: Chinese.</li>
+         * <li><strong>en</strong>: English.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -89,10 +103,10 @@ public class GetModuleTrialAuthInfoRequest extends Request {
         }
 
         /**
-         * <p>The code of the feature. Valid values:</p>
+         * <p>The module code. Valid values:</p>
          * <ul>
-         * <li><strong>vulFix</strong>: vulnerability fixing.</li>
-         * <li><strong>cloudSiem</strong>: threat analysis and response.</li>
+         * <li><strong>vulFix</strong>: Vulnerability fixing.</li>
+         * <li><strong>cloudSiem</strong>: Threat detection and response.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -101,6 +115,15 @@ public class GetModuleTrialAuthInfoRequest extends Request {
         public Builder moduleCode(String moduleCode) {
             this.putQueryParameter("ModuleCode", moduleCode);
             this.moduleCode = moduleCode;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

@@ -21,9 +21,14 @@ public class ListVulGlobalConfigRequest extends Request {
     @com.aliyun.core.annotation.NameInMap("ConfigKey")
     private String configKey;
 
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
     private ListVulGlobalConfigRequest(Builder builder) {
         super(builder);
         this.configKey = builder.configKey;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
     }
 
     public static Builder builder() {
@@ -46,8 +51,16 @@ public class ListVulGlobalConfigRequest extends Request {
         return this.configKey;
     }
 
+    /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
     public static final class Builder extends Request.Builder<ListVulGlobalConfigRequest, Builder> {
         private String configKey; 
+        private Long resourceDirectoryAccountId; 
 
         private Builder() {
             super();
@@ -56,12 +69,13 @@ public class ListVulGlobalConfigRequest extends Request {
         private Builder(ListVulGlobalConfigRequest request) {
             super(request);
             this.configKey = request.configKey;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
         } 
 
         /**
          * <p>The key of the configuration item. Valid values:</p>
          * <ul>
-         * <li><strong>vul_scan_ip_list</strong>: the collection of vulnerability scanning IP addresses.</li>
+         * <li><strong>vul_scan_ip_list</strong>: the IP address collection for vulnerability scanning.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -70,6 +84,15 @@ public class ListVulGlobalConfigRequest extends Request {
         public Builder configKey(String configKey) {
             this.putQueryParameter("ConfigKey", configKey);
             this.configKey = configKey;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

@@ -101,7 +101,8 @@ public class DeleteAttestorRequest extends Request {
         } 
 
         /**
-         * <p>The name of the attester. This parameter is required. If you do not specify this parameter, the service returns InvalidParam (HTTP 400), and the fault message is &quot;The parameter Name should not be empty.&quot;</p>
+         * <p>The name of the attester.</p>
+         * <p>This parameter is required. If it is not provided, the service returns InvalidParam (HTTP 400) with the error message The parameter Name should not be empty.</p>
          * 
          * <strong>example:</strong>
          * <p>attestor</p>
@@ -113,7 +114,13 @@ public class DeleteAttestorRequest extends Request {
         }
 
         /**
-         * ResourceDirectoryAccountId.
+         * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
          */
         public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
             this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);

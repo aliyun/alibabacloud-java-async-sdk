@@ -38,6 +38,10 @@ public class IgnoreCheckItemsRequest extends Request {
     private String reason;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("Source")
     private String source;
 
@@ -57,6 +61,7 @@ public class IgnoreCheckItemsRequest extends Request {
         this.containerItems = builder.containerItems;
         this.lang = builder.lang;
         this.reason = builder.reason;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.source = builder.source;
         this.type = builder.type;
         this.uuidList = builder.uuidList;
@@ -111,6 +116,13 @@ public class IgnoreCheckItemsRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return source
      */
     public String getSource() {
@@ -137,6 +149,7 @@ public class IgnoreCheckItemsRequest extends Request {
         private java.util.List<ContainerItems> containerItems; 
         private String lang; 
         private String reason; 
+        private Long resourceDirectoryAccountId; 
         private String source; 
         private Integer type; 
         private java.util.List<String> uuidList; 
@@ -152,6 +165,7 @@ public class IgnoreCheckItemsRequest extends Request {
             this.containerItems = request.containerItems;
             this.lang = request.lang;
             this.reason = request.reason;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.source = request.source;
             this.type = request.type;
             this.uuidList = request.uuidList;
@@ -209,6 +223,15 @@ public class IgnoreCheckItemsRequest extends Request {
         public Builder reason(String reason) {
             this.putQueryParameter("Reason", reason);
             this.reason = reason;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

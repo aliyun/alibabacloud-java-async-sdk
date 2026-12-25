@@ -29,11 +29,16 @@ public class DescribeUniBackupPoliciesRequest extends Request {
     @com.aliyun.core.annotation.NameInMap("PolicyName")
     private String policyName;
 
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
     private DescribeUniBackupPoliciesRequest(Builder builder) {
         super(builder);
         this.currentPage = builder.currentPage;
         this.pageSize = builder.pageSize;
         this.policyName = builder.policyName;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
     }
 
     public static Builder builder() {
@@ -70,10 +75,18 @@ public class DescribeUniBackupPoliciesRequest extends Request {
         return this.policyName;
     }
 
+    /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
     public static final class Builder extends Request.Builder<DescribeUniBackupPoliciesRequest, Builder> {
         private Integer currentPage; 
         private Integer pageSize; 
         private String policyName; 
+        private Long resourceDirectoryAccountId; 
 
         private Builder() {
             super();
@@ -84,10 +97,11 @@ public class DescribeUniBackupPoliciesRequest extends Request {
             this.currentPage = request.currentPage;
             this.pageSize = request.pageSize;
             this.policyName = request.policyName;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
         } 
 
         /**
-         * <p>The page number of the page to return. Default value: <strong>1</strong>, which indicates that the first page is returned.</p>
+         * <p>The number of the page to return. Default value: <strong>1</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -99,9 +113,9 @@ public class DescribeUniBackupPoliciesRequest extends Request {
         }
 
         /**
-         * <p>The maximum number of entries per page in a paging query. Default value: 20. If you leave this parameter empty, 20 entries are returned per page.</p>
+         * <p>The maximum number of entries to return on each page during paging. In a paged query, the default value is 20. If this parameter is left empty, 20 entries are returned by default.</p>
          * <blockquote>
-         * <p>Set PageSize to a non-empty value.</p>
+         * <p>Specify a value for this parameter.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -114,7 +128,7 @@ public class DescribeUniBackupPoliciesRequest extends Request {
         }
 
         /**
-         * <p>The name of the anti-ransomware backup policy for databases.</p>
+         * <p>The name of the database anti-ransomware backup policy.</p>
          * 
          * <strong>example:</strong>
          * <p>auto_oracle_Hpm</p>
@@ -122,6 +136,21 @@ public class DescribeUniBackupPoliciesRequest extends Request {
         public Builder policyName(String policyName) {
             this.putQueryParameter("PolicyName", policyName);
             this.policyName = policyName;
+            return this;
+        }
+
+        /**
+         * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

@@ -22,9 +22,14 @@ public class DescribeImageLatestScanTaskRequest extends Request {
     @com.aliyun.core.annotation.Validation(required = true)
     private String digest;
 
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
     private DescribeImageLatestScanTaskRequest(Builder builder) {
         super(builder);
         this.digest = builder.digest;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
     }
 
     public static Builder builder() {
@@ -47,8 +52,16 @@ public class DescribeImageLatestScanTaskRequest extends Request {
         return this.digest;
     }
 
+    /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
     public static final class Builder extends Request.Builder<DescribeImageLatestScanTaskRequest, Builder> {
         private String digest; 
+        private Long resourceDirectoryAccountId; 
 
         private Builder() {
             super();
@@ -57,6 +70,7 @@ public class DescribeImageLatestScanTaskRequest extends Request {
         private Builder(DescribeImageLatestScanTaskRequest request) {
             super(request);
             this.digest = request.digest;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
         } 
 
         /**
@@ -69,6 +83,15 @@ public class DescribeImageLatestScanTaskRequest extends Request {
         public Builder digest(String digest) {
             this.putQueryParameter("Digest", digest);
             this.digest = digest;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

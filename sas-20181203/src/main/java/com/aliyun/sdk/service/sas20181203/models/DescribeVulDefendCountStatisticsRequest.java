@@ -18,11 +18,16 @@ import com.aliyun.sdk.gateway.pop.models.*;
  */
 public class DescribeVulDefendCountStatisticsRequest extends Request {
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("VulType")
     private String vulType;
 
     private DescribeVulDefendCountStatisticsRequest(Builder builder) {
         super(builder);
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.vulType = builder.vulType;
     }
 
@@ -40,6 +45,13 @@ public class DescribeVulDefendCountStatisticsRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return vulType
      */
     public String getVulType() {
@@ -47,6 +59,7 @@ public class DescribeVulDefendCountStatisticsRequest extends Request {
     }
 
     public static final class Builder extends Request.Builder<DescribeVulDefendCountStatisticsRequest, Builder> {
+        private Long resourceDirectoryAccountId; 
         private String vulType; 
 
         private Builder() {
@@ -55,8 +68,18 @@ public class DescribeVulDefendCountStatisticsRequest extends Request {
 
         private Builder(DescribeVulDefendCountStatisticsRequest request) {
             super(request);
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.vulType = request.vulType;
         } 
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+            return this;
+        }
 
         /**
          * <p>The type of vulnerability to query. Valid values:</p>

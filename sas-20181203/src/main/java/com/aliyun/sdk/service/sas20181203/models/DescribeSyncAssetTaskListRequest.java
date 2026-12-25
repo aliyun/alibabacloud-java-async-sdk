@@ -30,6 +30,10 @@ public class DescribeSyncAssetTaskListRequest extends Request {
     private Integer pageSize;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("StartTime")
     private Long startTime;
 
@@ -42,6 +46,7 @@ public class DescribeSyncAssetTaskListRequest extends Request {
         this.currentPage = builder.currentPage;
         this.endTime = builder.endTime;
         this.pageSize = builder.pageSize;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.startTime = builder.startTime;
         this.taskName = builder.taskName;
     }
@@ -81,6 +86,13 @@ public class DescribeSyncAssetTaskListRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return startTime
      */
     public Long getStartTime() {
@@ -98,6 +110,7 @@ public class DescribeSyncAssetTaskListRequest extends Request {
         private Integer currentPage; 
         private Long endTime; 
         private Integer pageSize; 
+        private Long resourceDirectoryAccountId; 
         private Long startTime; 
         private String taskName; 
 
@@ -110,12 +123,13 @@ public class DescribeSyncAssetTaskListRequest extends Request {
             this.currentPage = request.currentPage;
             this.endTime = request.endTime;
             this.pageSize = request.pageSize;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.startTime = request.startTime;
             this.taskName = request.taskName;
         } 
 
         /**
-         * <p>The page number of the page to return. Default value: 1, which indicates that the first page is returned.</p>
+         * <p>Specifies the page number of the page to return. Default value: 1.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -127,7 +141,7 @@ public class DescribeSyncAssetTaskListRequest extends Request {
         }
 
         /**
-         * <p>The end timestamp of the IDC scan task to query. Unit: milliseconds.</p>
+         * <p>The end timestamp of the IDC scan task to query, in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1662430077000</p>
@@ -139,10 +153,7 @@ public class DescribeSyncAssetTaskListRequest extends Request {
         }
 
         /**
-         * <p>The maximum number of entries per page in a paged query. Default value: 20. If the PageSize parameter is left empty, 20 entries are returned by default.</p>
-         * <blockquote>
-         * <p>Do not leave PageSize empty.</p>
-         * </blockquote>
+         * <p>Specifies the maximum number of entries to return on each page in a paged query. The default number of entries per page for paging is 20. If the PageSize parameter is left empty, 20 entries are returned by default. Specify a value for this parameter.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -154,7 +165,16 @@ public class DescribeSyncAssetTaskListRequest extends Request {
         }
 
         /**
-         * <p>The start timestamp of the IDC scan task to query. Unit: milliseconds.</p>
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+            return this;
+        }
+
+        /**
+         * <p>The start timestamp of the IDC scan task to query, in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1652063828796</p>
@@ -166,7 +186,7 @@ public class DescribeSyncAssetTaskListRequest extends Request {
         }
 
         /**
-         * <p>The task name.</p>
+         * <p>The name of the task.</p>
          * 
          * <strong>example:</strong>
          * <p>IDC_PROBE_SCAN***</p>

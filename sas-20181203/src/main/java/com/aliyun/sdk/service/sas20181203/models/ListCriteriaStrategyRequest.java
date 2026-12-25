@@ -34,6 +34,10 @@ public class ListCriteriaStrategyRequest extends Request {
     private String namespace;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("StrategyName")
     private String strategyName;
 
@@ -43,6 +47,7 @@ public class ListCriteriaStrategyRequest extends Request {
         this.imageName = builder.imageName;
         this.label = builder.label;
         this.namespace = builder.namespace;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.strategyName = builder.strategyName;
     }
 
@@ -88,6 +93,13 @@ public class ListCriteriaStrategyRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return strategyName
      */
     public String getStrategyName() {
@@ -99,6 +111,7 @@ public class ListCriteriaStrategyRequest extends Request {
         private String imageName; 
         private String label; 
         private String namespace; 
+        private Long resourceDirectoryAccountId; 
         private String strategyName; 
 
         private Builder() {
@@ -111,14 +124,16 @@ public class ListCriteriaStrategyRequest extends Request {
             this.imageName = request.imageName;
             this.label = request.label;
             this.namespace = request.namespace;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.strategyName = request.strategyName;
         } 
 
         /**
          * <p>The cluster ID.</p>
          * <blockquote>
-         * <p> You can call the <a href="~~DescribeGroupedContainerInstances~~">DescribeGroupedContainerInstances</a> operation to query the IDs of clusters.</p>
+         * <p>You can call the <a href="~~DescribeGroupedContainerInstances~~">DescribeGroupedContainerInstances</a> operation to query this value.</p>
          * </blockquote>
+         * <p>You must specify at least one of the following parameters: ClusterId, StrategyName, Namespace, ImageName, and Label. If none of these parameters are specified, the service returns HTTP 400 with the error code -101 and the error message &quot;Param Not Null or Empty&quot;.</p>
          * 
          * <strong>example:</strong>
          * <p>c4af4fdf38a98496a9b63c2be5dae****</p>
@@ -132,7 +147,7 @@ public class ListCriteriaStrategyRequest extends Request {
         /**
          * <p>The name of the image.</p>
          * <blockquote>
-         * <p> You can call the <a href="~~GetOpaClusterImageList~~">GetOpaClusterImageList</a> operation to query the names of images.</p>
+         * <p>You can call the <a href="~~GetOpaClusterImageList~~">GetOpaClusterImageList</a> operation to query this value.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -145,9 +160,9 @@ public class ListCriteriaStrategyRequest extends Request {
         }
 
         /**
-         * <p>The tag that is added to the container.</p>
+         * <p>The container label.</p>
          * <blockquote>
-         * <p> You can call the <a href="~~GetOpaClusterLabelList~~">GetOpaClusterLabelList</a> operation to query the tags that are added to containers.</p>
+         * <p>You can call the <a href="~~GetOpaClusterLabelList~~">GetOpaClusterLabelList</a> operation to query this value.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -162,7 +177,7 @@ public class ListCriteriaStrategyRequest extends Request {
         /**
          * <p>The namespace of the cluster.</p>
          * <blockquote>
-         * <p> You can call the <a href="~~GetOpaClusterNamespaceList~~">GetOpaClusterNamespaceList</a> operation to query the namespaces of clusters.</p>
+         * <p>You can call the <a href="~~GetOpaClusterNamespaceList~~">GetOpaClusterNamespaceList</a> operation to query this value.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -175,7 +190,22 @@ public class ListCriteriaStrategyRequest extends Request {
         }
 
         /**
-         * <p>The name of the rule.</p>
+         * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+            return this;
+        }
+
+        /**
+         * <p>The name of the container proactive defense rule.</p>
          * 
          * <strong>example:</strong>
          * <p>test</p>

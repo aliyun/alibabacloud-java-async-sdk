@@ -53,6 +53,10 @@ public class ListHoneypotEventsRequest extends Request {
     @com.aliyun.core.annotation.NameInMap("RequestId")
     private String requestId;
 
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
     @com.aliyun.core.annotation.Body
     @com.aliyun.core.annotation.NameInMap("RiskLevelList")
     private java.util.List<String> riskLevelList;
@@ -72,6 +76,7 @@ public class ListHoneypotEventsRequest extends Request {
         this.pageSize = builder.pageSize;
         this.portraitId = builder.portraitId;
         this.requestId = builder.requestId;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.riskLevelList = builder.riskLevelList;
         this.srcIp = builder.srcIp;
     }
@@ -153,6 +158,13 @@ public class ListHoneypotEventsRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return riskLevelList
      */
     public java.util.List<String> getRiskLevelList() {
@@ -176,6 +188,7 @@ public class ListHoneypotEventsRequest extends Request {
         private Integer pageSize; 
         private String portraitId; 
         private String requestId; 
+        private Long resourceDirectoryAccountId; 
         private java.util.List<String> riskLevelList; 
         private String srcIp; 
 
@@ -194,6 +207,7 @@ public class ListHoneypotEventsRequest extends Request {
             this.pageSize = request.pageSize;
             this.portraitId = request.portraitId;
             this.requestId = request.requestId;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.riskLevelList = request.riskLevelList;
             this.srcIp = request.srcIp;
         } 
@@ -306,6 +320,15 @@ public class ListHoneypotEventsRequest extends Request {
         public Builder requestId(String requestId) {
             this.putBodyParameter("RequestId", requestId);
             this.requestId = requestId;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

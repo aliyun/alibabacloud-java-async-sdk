@@ -124,10 +124,10 @@ public class VerifyCheckResultRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to forcibly execute the specified check item. Default value: false.</p>
+         * <p>Specifies whether to forcibly execute the specified check items. Default value: false.</p>
          * <ul>
-         * <li>true: Forcibly executes the specified check item. Forcible execution means that the check item is initiated directly without being subject to frequency or quantity limits, which may result in repeated executions of the same check within a short period of time.</li>
-         * <li>false (default): Does not forcibly execute the specified check item. This ensures that the same check item is executed only once within a short period of time.</li>
+         * <li>true: Forcibly executes the specified check items. Forcible execution bypasses frequency and quantity limits and directly initiates the check items, which may cause repeated executions within a short period.</li>
+         * <li>false (default): Does not forcibly execute the specified check items. This ensures that the same check item is executed only once within a short period.</li>
          * </ul>
          */
         public Builder force(Boolean force) {
@@ -137,7 +137,7 @@ public class VerifyCheckResultRequest extends Request {
         }
 
         /**
-         * <p>The list of instance IDs for the assets of the check items.</p>
+         * <p>The list of instance IDs of the assets for the check items.</p>
          */
         public Builder instanceIds(java.util.List<String> instanceIds) {
             this.putQueryParameter("InstanceIds", instanceIds);
@@ -146,7 +146,13 @@ public class VerifyCheckResultRequest extends Request {
         }
 
         /**
-         * ResourceDirectoryAccountId.
+         * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
          */
         public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
             this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);

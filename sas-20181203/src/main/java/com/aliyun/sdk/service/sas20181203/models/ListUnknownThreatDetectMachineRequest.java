@@ -34,6 +34,10 @@ public class ListUnknownThreatDetectMachineRequest extends Request {
     private String remark;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("Status")
     private String status;
 
@@ -59,6 +63,7 @@ public class ListUnknownThreatDetectMachineRequest extends Request {
         this.eventStatus = builder.eventStatus;
         this.pageSize = builder.pageSize;
         this.remark = builder.remark;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.status = builder.status;
         this.studyMode = builder.studyMode;
         this.studyTimeEnd = builder.studyTimeEnd;
@@ -108,6 +113,13 @@ public class ListUnknownThreatDetectMachineRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return status
      */
     public String getStatus() {
@@ -147,6 +159,7 @@ public class ListUnknownThreatDetectMachineRequest extends Request {
         private Integer eventStatus; 
         private Integer pageSize; 
         private String remark; 
+        private Long resourceDirectoryAccountId; 
         private String status; 
         private String studyMode; 
         private Long studyTimeEnd; 
@@ -163,6 +176,7 @@ public class ListUnknownThreatDetectMachineRequest extends Request {
             this.eventStatus = request.eventStatus;
             this.pageSize = request.pageSize;
             this.remark = request.remark;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.status = request.status;
             this.studyMode = request.studyMode;
             this.studyTimeEnd = request.studyTimeEnd;
@@ -225,6 +239,15 @@ public class ListUnknownThreatDetectMachineRequest extends Request {
         public Builder remark(String remark) {
             this.putQueryParameter("Remark", remark);
             this.remark = remark;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

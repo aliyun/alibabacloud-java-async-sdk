@@ -22,9 +22,14 @@ public class GetAgentlessTaskUsedSizeEstimateRequest extends Request {
     @com.aliyun.core.annotation.Validation(required = true)
     private String assetSelectionType;
 
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
     private GetAgentlessTaskUsedSizeEstimateRequest(Builder builder) {
         super(builder);
         this.assetSelectionType = builder.assetSelectionType;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
     }
 
     public static Builder builder() {
@@ -47,8 +52,16 @@ public class GetAgentlessTaskUsedSizeEstimateRequest extends Request {
         return this.assetSelectionType;
     }
 
+    /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
     public static final class Builder extends Request.Builder<GetAgentlessTaskUsedSizeEstimateRequest, Builder> {
         private String assetSelectionType; 
+        private Long resourceDirectoryAccountId; 
 
         private Builder() {
             super();
@@ -57,6 +70,7 @@ public class GetAgentlessTaskUsedSizeEstimateRequest extends Request {
         private Builder(GetAgentlessTaskUsedSizeEstimateRequest request) {
             super(request);
             this.assetSelectionType = request.assetSelectionType;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
         } 
 
         /**
@@ -69,6 +83,21 @@ public class GetAgentlessTaskUsedSizeEstimateRequest extends Request {
         public Builder assetSelectionType(String assetSelectionType) {
             this.putQueryParameter("AssetSelectionType", assetSelectionType);
             this.assetSelectionType = assetSelectionType;
+            return this;
+        }
+
+        /**
+         * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+         * <blockquote>
+         * <p>Invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

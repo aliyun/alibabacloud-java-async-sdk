@@ -605,7 +605,7 @@ public class ListInterceptionHistoryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The action type. Valid values:</p>
+             * <p>The processing type. Valid values:</p>
              * <ul>
              * <li><strong>0</strong>: Monitor</li>
              * <li><strong>1</strong>: Block</li>
@@ -622,7 +622,7 @@ public class ListInterceptionHistoryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The timestamp of the last occurrence on the current day.</p>
+             * <p>The timestamp of the latest occurrence on the current day.</p>
              * 
              * <strong>example:</strong>
              * <p>1639731078000</p>
@@ -677,7 +677,7 @@ public class ListInterceptionHistoryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The actual action type that is triggered. Valid values:</p>
+             * <p>The actual processing type that is matched. Valid values:</p>
              * <ul>
              * <li><strong>0</strong>: Monitor</li>
              * <li><strong>1</strong>: Block</li>
@@ -924,7 +924,7 @@ public class ListInterceptionHistoryResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The number of entries returned on the current page in a paging query.</p>
+             * <p>The number of entries returned on the current page during paging in a paged query.</p>
              * 
              * <strong>example:</strong>
              * <p>10</p>
@@ -935,7 +935,7 @@ public class ListInterceptionHistoryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The page number of the current page in a paging query.</p>
+             * <p>The page number of the current page during paging in a paged query.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -946,7 +946,7 @@ public class ListInterceptionHistoryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The maximum number of entries to return on each page in a paging query.</p>
+             * <p>The maximum number of entries to return per page during paging in a paged query.</p>
              * 
              * <strong>example:</strong>
              * <p>20</p>

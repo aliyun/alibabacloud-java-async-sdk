@@ -21,9 +21,14 @@ public class GetMaliciousFileWhitelistConfigRequest extends Request {
     @com.aliyun.core.annotation.NameInMap("ConfigId")
     private Long configId;
 
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
     private GetMaliciousFileWhitelistConfigRequest(Builder builder) {
         super(builder);
         this.configId = builder.configId;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
     }
 
     public static Builder builder() {
@@ -46,8 +51,16 @@ public class GetMaliciousFileWhitelistConfigRequest extends Request {
         return this.configId;
     }
 
+    /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
     public static final class Builder extends Request.Builder<GetMaliciousFileWhitelistConfigRequest, Builder> {
         private Long configId; 
+        private Long resourceDirectoryAccountId; 
 
         private Builder() {
             super();
@@ -56,10 +69,14 @@ public class GetMaliciousFileWhitelistConfigRequest extends Request {
         private Builder(GetMaliciousFileWhitelistConfigRequest request) {
             super(request);
             this.configId = request.configId;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
         } 
 
         /**
-         * <p>The ID of the whitelist rule.</p>
+         * <p>The ID of the whitelist rule for sensitive file alerts in agentless detection.</p>
+         * <blockquote>
+         * <p>Note: This parameter is actually required. If it is not provided, the API returns InvalidParam (HTTP 400) with the error message The parameter configId should not be null.</p>
+         * </blockquote>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -67,6 +84,15 @@ public class GetMaliciousFileWhitelistConfigRequest extends Request {
         public Builder configId(Long configId) {
             this.putQueryParameter("ConfigId", configId);
             this.configId = configId;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

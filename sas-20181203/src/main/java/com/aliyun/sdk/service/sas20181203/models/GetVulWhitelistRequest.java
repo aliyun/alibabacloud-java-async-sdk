@@ -18,11 +18,16 @@ import com.aliyun.sdk.gateway.pop.models.*;
  */
 public class GetVulWhitelistRequest extends Request {
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("VulWhitelistId")
     private Long vulWhitelistId;
 
     private GetVulWhitelistRequest(Builder builder) {
         super(builder);
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.vulWhitelistId = builder.vulWhitelistId;
     }
 
@@ -40,6 +45,13 @@ public class GetVulWhitelistRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return vulWhitelistId
      */
     public Long getVulWhitelistId() {
@@ -47,6 +59,7 @@ public class GetVulWhitelistRequest extends Request {
     }
 
     public static final class Builder extends Request.Builder<GetVulWhitelistRequest, Builder> {
+        private Long resourceDirectoryAccountId; 
         private Long vulWhitelistId; 
 
         private Builder() {
@@ -55,8 +68,18 @@ public class GetVulWhitelistRequest extends Request {
 
         private Builder(GetVulWhitelistRequest request) {
             super(request);
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.vulWhitelistId = request.vulWhitelistId;
         } 
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+            return this;
+        }
 
         /**
          * <p>The ID of the vulnerability whitelist.</p>

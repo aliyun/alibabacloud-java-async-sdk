@@ -26,6 +26,10 @@ public class GetHoneypotEventTrendRequest extends Request {
     private String lang;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("RiskLevelList")
     private java.util.List<String> riskLevelList;
 
@@ -42,6 +46,7 @@ public class GetHoneypotEventTrendRequest extends Request {
         super(builder);
         this.endTimeStamp = builder.endTimeStamp;
         this.lang = builder.lang;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.riskLevelList = builder.riskLevelList;
         this.srcIp = builder.srcIp;
         this.startTimeStamp = builder.startTimeStamp;
@@ -75,6 +80,13 @@ public class GetHoneypotEventTrendRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return riskLevelList
      */
     public java.util.List<String> getRiskLevelList() {
@@ -98,6 +110,7 @@ public class GetHoneypotEventTrendRequest extends Request {
     public static final class Builder extends Request.Builder<GetHoneypotEventTrendRequest, Builder> {
         private Long endTimeStamp; 
         private String lang; 
+        private Long resourceDirectoryAccountId; 
         private java.util.List<String> riskLevelList; 
         private String srcIp; 
         private Long startTimeStamp; 
@@ -110,6 +123,7 @@ public class GetHoneypotEventTrendRequest extends Request {
             super(request);
             this.endTimeStamp = request.endTimeStamp;
             this.lang = request.lang;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.riskLevelList = request.riskLevelList;
             this.srcIp = request.srcIp;
             this.startTimeStamp = request.startTimeStamp;
@@ -140,6 +154,15 @@ public class GetHoneypotEventTrendRequest extends Request {
         public Builder lang(String lang) {
             this.putQueryParameter("Lang", lang);
             this.lang = lang;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

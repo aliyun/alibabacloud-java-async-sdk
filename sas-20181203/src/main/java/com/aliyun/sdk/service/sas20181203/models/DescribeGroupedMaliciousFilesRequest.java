@@ -285,7 +285,7 @@ public class DescribeGroupedMaliciousFilesRequest extends Request {
         } 
 
         /**
-         * <p>The cluster ID of the server for which you want to query exception events.</p>
+         * <p>The ID of the cluster to which the server whose abnormal events you want to query belongs.</p>
          * 
          * <strong>example:</strong>
          * <p>c556c8133b5ad4378b7fc533ddbda****</p>
@@ -297,7 +297,7 @@ public class DescribeGroupedMaliciousFilesRequest extends Request {
         }
 
         /**
-         * <p>The number of the page to return. Pages start from page <strong>1</strong>. Default value: <strong>1</strong>.</p>
+         * <p>The page number of the page to return. Pages start from page <strong>1</strong>. Default value: <strong>1</strong>.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -325,7 +325,7 @@ public class DescribeGroupedMaliciousFilesRequest extends Request {
         }
 
         /**
-         * <p>The image digest.</p>
+         * <p>The digest of the image.</p>
          * 
          * <strong>example:</strong>
          * <p>6a5e103187b31a94592a47a5858617f7****</p>
@@ -337,7 +337,7 @@ public class DescribeGroupedMaliciousFilesRequest extends Request {
         }
 
         /**
-         * <p>The image layer.</p>
+         * <p>The layer of the image.</p>
          * 
          * <strong>example:</strong>
          * <p>27213ad375b53628dd152a5ca****</p>
@@ -349,7 +349,7 @@ public class DescribeGroupedMaliciousFilesRequest extends Request {
         }
 
         /**
-         * <p>The image tag.</p>
+         * <p>The tag of the image.</p>
          * 
          * <strong>example:</strong>
          * <p>0.2</p>
@@ -377,7 +377,7 @@ public class DescribeGroupedMaliciousFilesRequest extends Request {
         }
 
         /**
-         * <p>The severity levels of the malicious image samples to query. You can specify multiple values separated by commas (,). Valid values:</p>
+         * <p>The severity levels of the malicious samples in images to query. You can specify multiple values separated by commas (,). Valid values:</p>
          * <ul>
          * <li><strong>serious</strong>: Urgent</li>
          * <li><strong>suspicious</strong>: Suspicious</li>
@@ -394,7 +394,7 @@ public class DescribeGroupedMaliciousFilesRequest extends Request {
         }
 
         /**
-         * <p>The MD5 hash value of the malicious file.</p>
+         * <p>The MD5 hash of the malicious file.</p>
          * 
          * <strong>example:</strong>
          * <p>d836968041f7683b5459****</p>
@@ -406,7 +406,7 @@ public class DescribeGroupedMaliciousFilesRequest extends Request {
         }
 
         /**
-         * <p>The maximum number of entries to return on each page in a paging query. Default value: <strong>20</strong>.</p>
+         * <p>The maximum number of entries to return on each page during paging in a paged query. Default value: <strong>20</strong>.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -434,7 +434,7 @@ public class DescribeGroupedMaliciousFilesRequest extends Request {
         }
 
         /**
-         * <p>The instance ID of the container image.</p>
+         * <p>The ID of the Container Registry instance.</p>
          * <blockquote>
          * <p>You can call the <a href="https://help.aliyun.com/document_detail/145293.html">ListRepository</a> operation of Container Registry to obtain the instance ID from the <strong>InstanceId</strong> response parameter.</p>
          * </blockquote>
@@ -464,7 +464,7 @@ public class DescribeGroupedMaliciousFilesRequest extends Request {
         }
 
         /**
-         * <p>The namespace of the image repository.</p>
+         * <p>The name of the namespace to which the image repository belongs.</p>
          * <blockquote>
          * <p>Fuzzy search is supported.</p>
          * </blockquote>
@@ -514,7 +514,7 @@ public class DescribeGroupedMaliciousFilesRequest extends Request {
         }
 
         /**
-         * <p>The scan ranges.</p>
+         * <p>The scan scopes.</p>
          */
         public Builder scanRange(java.util.List<String> scanRange) {
             this.putQueryParameter("ScanRange", scanRange);

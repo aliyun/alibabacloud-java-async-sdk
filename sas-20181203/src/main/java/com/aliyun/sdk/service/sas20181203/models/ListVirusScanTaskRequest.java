@@ -46,6 +46,10 @@ public class ListVirusScanTaskRequest extends Request {
     private Integer pageSize;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("RootTask")
     private Boolean rootTask;
 
@@ -82,6 +86,7 @@ public class ListVirusScanTaskRequest extends Request {
         this.lang = builder.lang;
         this.machineName = builder.machineName;
         this.pageSize = builder.pageSize;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.rootTask = builder.rootTask;
         this.rootTaskId = builder.rootTaskId;
         this.scanType = builder.scanType;
@@ -154,6 +159,13 @@ public class ListVirusScanTaskRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return rootTask
      */
     public Boolean getRootTask() {
@@ -210,6 +222,7 @@ public class ListVirusScanTaskRequest extends Request {
         private String lang; 
         private String machineName; 
         private Integer pageSize; 
+        private Long resourceDirectoryAccountId; 
         private Boolean rootTask; 
         private String rootTaskId; 
         private String scanType; 
@@ -231,6 +244,7 @@ public class ListVirusScanTaskRequest extends Request {
             this.lang = request.lang;
             this.machineName = request.machineName;
             this.pageSize = request.pageSize;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.rootTask = request.rootTask;
             this.rootTaskId = request.rootTaskId;
             this.scanType = request.scanType;
@@ -241,7 +255,7 @@ public class ListVirusScanTaskRequest extends Request {
         } 
 
         /**
-         * <p>The page number of the page to return. Default value: <strong>1</strong>.</p>
+         * <p>Specifies the number of the page to return. Default value: <strong>1</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -253,7 +267,7 @@ public class ListVirusScanTaskRequest extends Request {
         }
 
         /**
-         * <p>The end time of the queried task. The value is a UNIX timestamp in milliseconds.</p>
+         * <p>The end time of the task to query. The value is a timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1680919232999</p>
@@ -277,7 +291,7 @@ public class ListVirusScanTaskRequest extends Request {
         }
 
         /**
-         * <p>The private IP address.</p>
+         * <p>The internal IP address.</p>
          * 
          * <strong>example:</strong>
          * <p>172.26.XX.XX</p>
@@ -289,7 +303,8 @@ public class ListVirusScanTaskRequest extends Request {
         }
 
         /**
-         * <p>The language of the request and response. Default value: <strong>zh</strong>. Valid values:</p>
+         * <p>Specifies the language of the request and response. Default value: <strong>zh</strong>.
+         * Valid values:</p>
          * <ul>
          * <li><strong>zh</strong>: Chinese</li>
          * <li><strong>en</strong>: English</li>
@@ -317,7 +332,7 @@ public class ListVirusScanTaskRequest extends Request {
         }
 
         /**
-         * <p>The paging Settings for the number of nodes per page in a paged query. Default value: <strong>20</strong>, which indicates 20 nodes per page.</p>
+         * <p>The Settings for paging in a paged query. Specifies the number of nodes to return on each page. Default value: <strong>20</strong>, which indicates that each page contains 20 nodes.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -329,7 +344,16 @@ public class ListVirusScanTaskRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether the queried task is the main virus scan task.</p>
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+            return this;
+        }
+
+        /**
+         * <p>Specifies whether the task to query is the main virus scan task.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -343,7 +367,7 @@ public class ListVirusScanTaskRequest extends Request {
         /**
          * <p>The ID of the root task.</p>
          * <blockquote>
-         * <p>You can call the <a href="~~GetVirusScanLatestTaskStatistic~~">GetVirusScanLatestTaskStatistic</a> operation to obtain the value of this parameter.</p>
+         * <p>You can call the <a href="~~GetVirusScanLatestTaskStatistic~~">GetVirusScanLatestTaskStatistic</a> operation to obtain this parameter.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -356,9 +380,10 @@ public class ListVirusScanTaskRequest extends Request {
         }
 
         /**
-         * <p>The scan type of the virus scan task to query. Valid values:</p>
+         * <p>Specifies the scan type of the virus scan task to query.
+         * Valid values:</p>
          * <ul>
-         * <li><strong>system</strong>: automatic scan</li>
+         * <li><strong>system</strong>: automatic system scan</li>
          * <li><strong>user</strong>: custom scan</li>
          * </ul>
          * 
@@ -372,7 +397,7 @@ public class ListVirusScanTaskRequest extends Request {
         }
 
         /**
-         * <p>The start time of the queried task. The value is a UNIX timestamp in milliseconds.</p>
+         * <p>The start time of the task to query. The value is a timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1680919232000</p>
@@ -384,7 +409,8 @@ public class ListVirusScanTaskRequest extends Request {
         }
 
         /**
-         * <p>The execution status of the virus scan task. Valid values:</p>
+         * <p>The execution status of the virus scan task.
+         * Valid values:</p>
          * <ul>
          * <li><strong>1</strong>: scanning</li>
          * <li><strong>2</strong>: completed</li>
@@ -402,7 +428,7 @@ public class ListVirusScanTaskRequest extends Request {
         }
 
         /**
-         * <p>The list of statuses used to filter the query results.</p>
+         * <p>The list of statuses used for filtering.</p>
          */
         public Builder statusList(java.util.List<Integer> statusList) {
             this.putQueryParameter("StatusList", statusList);
@@ -411,9 +437,9 @@ public class ListVirusScanTaskRequest extends Request {
         }
 
         /**
-         * <p>The ID of the virus scan task to query.</p>
+         * <p>Specifies the ID of the virus scan task to query.</p>
          * <blockquote>
-         * <p>You can call the <a href="~~ListVirusScanTask~~">ListVirusScanTask</a> operation to obtain the value of this parameter.</p>
+         * <p>You can call the <a href="~~ListVirusScanTask~~">ListVirusScanTask</a> operation to obtain this parameter.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>

@@ -23,6 +23,10 @@ public class ModifyDingTalkStatusRequest extends Request {
     private String ids;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("Status")
     @com.aliyun.core.annotation.Validation(required = true)
     private Integer status;
@@ -30,6 +34,7 @@ public class ModifyDingTalkStatusRequest extends Request {
     private ModifyDingTalkStatusRequest(Builder builder) {
         super(builder);
         this.ids = builder.ids;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.status = builder.status;
     }
 
@@ -54,6 +59,13 @@ public class ModifyDingTalkStatusRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return status
      */
     public Integer getStatus() {
@@ -62,6 +74,7 @@ public class ModifyDingTalkStatusRequest extends Request {
 
     public static final class Builder extends Request.Builder<ModifyDingTalkStatusRequest, Builder> {
         private String ids; 
+        private Long resourceDirectoryAccountId; 
         private Integer status; 
 
         private Builder() {
@@ -71,6 +84,7 @@ public class ModifyDingTalkStatusRequest extends Request {
         private Builder(ModifyDingTalkStatusRequest request) {
             super(request);
             this.ids = request.ids;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.status = request.status;
         } 
 
@@ -87,6 +101,15 @@ public class ModifyDingTalkStatusRequest extends Request {
         public Builder ids(String ids) {
             this.putQueryParameter("Ids", ids);
             this.ids = ids;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

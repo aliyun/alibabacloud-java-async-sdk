@@ -22,9 +22,14 @@ public class ListImageRegistryExtraRequest extends Request {
     @com.aliyun.core.annotation.Validation(required = true)
     private Long registryId;
 
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
     private ListImageRegistryExtraRequest(Builder builder) {
         super(builder);
         this.registryId = builder.registryId;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
     }
 
     public static Builder builder() {
@@ -47,8 +52,16 @@ public class ListImageRegistryExtraRequest extends Request {
         return this.registryId;
     }
 
+    /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
     public static final class Builder extends Request.Builder<ListImageRegistryExtraRequest, Builder> {
         private Long registryId; 
+        private Long resourceDirectoryAccountId; 
 
         private Builder() {
             super();
@@ -57,6 +70,7 @@ public class ListImageRegistryExtraRequest extends Request {
         private Builder(ListImageRegistryExtraRequest request) {
             super(request);
             this.registryId = request.registryId;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
         } 
 
         /**
@@ -72,6 +86,15 @@ public class ListImageRegistryExtraRequest extends Request {
         public Builder registryId(Long registryId) {
             this.putQueryParameter("RegistryId", registryId);
             this.registryId = registryId;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

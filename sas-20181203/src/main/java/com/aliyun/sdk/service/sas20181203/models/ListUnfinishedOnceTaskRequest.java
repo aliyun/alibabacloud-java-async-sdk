@@ -18,6 +18,10 @@ import com.aliyun.sdk.gateway.pop.models.*;
  */
 public class ListUnfinishedOnceTaskRequest extends Request {
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("Target")
     private String target;
 
@@ -28,6 +32,7 @@ public class ListUnfinishedOnceTaskRequest extends Request {
 
     private ListUnfinishedOnceTaskRequest(Builder builder) {
         super(builder);
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.target = builder.target;
         this.taskType = builder.taskType;
     }
@@ -46,6 +51,13 @@ public class ListUnfinishedOnceTaskRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return target
      */
     public String getTarget() {
@@ -60,6 +72,7 @@ public class ListUnfinishedOnceTaskRequest extends Request {
     }
 
     public static final class Builder extends Request.Builder<ListUnfinishedOnceTaskRequest, Builder> {
+        private Long resourceDirectoryAccountId; 
         private String target; 
         private String taskType; 
 
@@ -69,17 +82,26 @@ public class ListUnfinishedOnceTaskRequest extends Request {
 
         private Builder(ListUnfinishedOnceTaskRequest request) {
             super(request);
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.target = request.target;
             this.taskType = request.taskType;
         } 
 
         /**
-         * <p>The value of the target object.</p>
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+            return this;
+        }
+
+        /**
+         * <p>The value of the target object. This parameter is required for all task types. If this parameter is not provided, the service returns HTTP 400 with the error code -101 (ILLEGAL_PARAM). The semantic meaning of the value depends on the task type:</p>
          * <ul>
-         * <li>If TaskType is set to IMAGE_SCAN, you must provide the image digest.</li>
-         * <li>If TaskType is set to ASSETS_COLLECTION, you must provide the machine UUID.</li>
+         * <li>If TaskType is IMAGE_SCAN, provide the image digest.</li>
+         * <li>If TaskType is ASSETS_COLLECTION, provide the machine UUID.</li>
          * </ul>
-         * <p>If this parameter is not provided in the preceding scenarios, the service returns an HTTP 400 error with the error code -101.</p>
          * 
          * <strong>example:</strong>
          * <p>4fe8e1cd-3c37-4851-b9de-124da32c****</p>
@@ -93,8 +115,8 @@ public class ListUnfinishedOnceTaskRequest extends Request {
         /**
          * <p>The task type. Valid values:</p>
          * <ul>
-         * <li><strong>ASSETS_COLLECTION</strong>: Asset collection task.</li>
-         * <li><strong>IMAGE_SCAN</strong>: Image scan task.</li>
+         * <li><strong>ASSETS_COLLECTION</strong>: asset collection task</li>
+         * <li><strong>IMAGE_SCAN</strong>: image scan task</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 

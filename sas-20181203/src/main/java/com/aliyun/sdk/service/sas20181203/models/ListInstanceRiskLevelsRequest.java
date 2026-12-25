@@ -21,9 +21,14 @@ public class ListInstanceRiskLevelsRequest extends Request {
     @com.aliyun.core.annotation.NameInMap("InstanceList")
     private java.util.List<InstanceList> instanceList;
 
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
     private ListInstanceRiskLevelsRequest(Builder builder) {
         super(builder);
         this.instanceList = builder.instanceList;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
     }
 
     public static Builder builder() {
@@ -46,8 +51,16 @@ public class ListInstanceRiskLevelsRequest extends Request {
         return this.instanceList;
     }
 
+    /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
     public static final class Builder extends Request.Builder<ListInstanceRiskLevelsRequest, Builder> {
         private java.util.List<InstanceList> instanceList; 
+        private Long resourceDirectoryAccountId; 
 
         private Builder() {
             super();
@@ -56,14 +69,24 @@ public class ListInstanceRiskLevelsRequest extends Request {
         private Builder(ListInstanceRiskLevelsRequest request) {
             super(request);
             this.instanceList = request.instanceList;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
         } 
 
         /**
-         * <p>The instances.</p>
+         * <p>The instance list.</p>
          */
         public Builder instanceList(java.util.List<InstanceList> instanceList) {
             this.putQueryParameter("InstanceList", instanceList);
             this.instanceList = instanceList;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 
@@ -127,7 +150,7 @@ public class ListInstanceRiskLevelsRequest extends Request {
             } 
 
             /**
-             * <p>The ID of the instance.</p>
+             * <p>The instance ID.</p>
              * 
              * <strong>example:</strong>
              * <p>i-m5efigezp50l2cmb****</p>
@@ -138,7 +161,7 @@ public class ListInstanceRiskLevelsRequest extends Request {
             }
 
             /**
-             * <p>The serial number of the instance.</p>
+             * <p>The UUID of the instance. You can call the <a href="https://help.aliyun.com/document_detail/141932.html">DescribeCloudCenterInstances</a> operation to obtain the UUID of the server.</p>
              * 
              * <strong>example:</strong>
              * <p>f2d6e901-1004-4ca8-9dae-53ec04a9****</p>

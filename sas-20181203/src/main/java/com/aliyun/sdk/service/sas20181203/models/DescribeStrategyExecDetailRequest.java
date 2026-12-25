@@ -26,6 +26,10 @@ public class DescribeStrategyExecDetailRequest extends Request {
     private Integer pageSize;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("SourceIp")
     private String sourceIp;
 
@@ -38,6 +42,7 @@ public class DescribeStrategyExecDetailRequest extends Request {
         super(builder);
         this.currentPage = builder.currentPage;
         this.pageSize = builder.pageSize;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.sourceIp = builder.sourceIp;
         this.strategyId = builder.strategyId;
     }
@@ -70,6 +75,13 @@ public class DescribeStrategyExecDetailRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return sourceIp
      */
     public String getSourceIp() {
@@ -86,6 +98,7 @@ public class DescribeStrategyExecDetailRequest extends Request {
     public static final class Builder extends Request.Builder<DescribeStrategyExecDetailRequest, Builder> {
         private Integer currentPage; 
         private Integer pageSize; 
+        private Long resourceDirectoryAccountId; 
         private String sourceIp; 
         private Integer strategyId; 
 
@@ -97,12 +110,13 @@ public class DescribeStrategyExecDetailRequest extends Request {
             super(request);
             this.currentPage = request.currentPage;
             this.pageSize = request.pageSize;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.sourceIp = request.sourceIp;
             this.strategyId = request.strategyId;
         } 
 
         /**
-         * <p>The number of the page to return. Default value: <strong>1</strong>.</p>
+         * <p>The number of the page to return. Default value: <strong>1</strong>, which indicates that the first page is returned.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -114,10 +128,7 @@ public class DescribeStrategyExecDetailRequest extends Request {
         }
 
         /**
-         * <p>The number of entries to return on each page. Default value: 10. If you leave this parameter empty, 10 entries are returned on each page.</p>
-         * <blockquote>
-         * <p> We recommend that you do not leave this parameter empty.</p>
-         * </blockquote>
+         * <p>Specifies the number of baseline check results to return on each page when you configure the Settings for a paged query. Default value: <strong>10</strong>, which indicates that 10 baseline check results are returned on each page.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -129,7 +140,16 @@ public class DescribeStrategyExecDetailRequest extends Request {
         }
 
         /**
-         * <p>The source IP address of the request.</p>
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+            return this;
+        }
+
+        /**
+         * <p>The source IP address.</p>
          * 
          * <strong>example:</strong>
          * <p>1.2.XX.XX</p>
@@ -143,7 +163,7 @@ public class DescribeStrategyExecDetailRequest extends Request {
         /**
          * <p>The ID of the baseline check policy.</p>
          * <blockquote>
-         * <p> You can call the <a href="~~DescribeStrategy~~">DescribeStrategy</a> operation to query the IDs of baseline check policies.</p>
+         * <p>Call the <a href="~~DescribeStrategy~~">DescribeStrategy</a> operation to query this parameter.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 

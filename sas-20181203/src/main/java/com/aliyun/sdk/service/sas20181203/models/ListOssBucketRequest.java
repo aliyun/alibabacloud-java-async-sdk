@@ -26,6 +26,10 @@ public class ListOssBucketRequest extends Request {
     private String lang;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("Source")
     private String source;
 
@@ -33,6 +37,7 @@ public class ListOssBucketRequest extends Request {
         super(builder);
         this.bucketName = builder.bucketName;
         this.lang = builder.lang;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.source = builder.source;
     }
 
@@ -64,6 +69,13 @@ public class ListOssBucketRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return source
      */
     public String getSource() {
@@ -73,6 +85,7 @@ public class ListOssBucketRequest extends Request {
     public static final class Builder extends Request.Builder<ListOssBucketRequest, Builder> {
         private String bucketName; 
         private String lang; 
+        private Long resourceDirectoryAccountId; 
         private String source; 
 
         private Builder() {
@@ -83,11 +96,12 @@ public class ListOssBucketRequest extends Request {
             super(request);
             this.bucketName = request.bucketName;
             this.lang = request.lang;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.source = request.source;
         } 
 
         /**
-         * <p>The bucket name.</p>
+         * <p>The name of the bucket.</p>
          * 
          * <strong>example:</strong>
          * <p>iboxpublic****</p>
@@ -99,10 +113,10 @@ public class ListOssBucketRequest extends Request {
         }
 
         /**
-         * <p>The language type for requests and responses. Default value: <strong>zh</strong>. Valid values:</p>
+         * <p>Specifies the language type for requests and response messages. Default value: <strong>zh</strong>. Valid values:</p>
          * <ul>
-         * <li><strong>zh</strong>: Chinese</li>
-         * <li><strong>en</strong>: English</li>
+         * <li><strong>zh</strong>: Chinese.</li>
+         * <li><strong>en</strong>: English.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -115,10 +129,19 @@ public class ListOssBucketRequest extends Request {
         }
 
         /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+            return this;
+        }
+
+        /**
          * <p>The business source. Valid values:</p>
          * <ul>
-         * <li><strong>OSS</strong>: OSS</li>
-         * <li><strong>NAS</strong>: NAS</li>
+         * <li><strong>OSS</strong>: OSS.</li>
+         * <li><strong>NAS</strong>: NAS.</li>
          * </ul>
          * 
          * <strong>example:</strong>

@@ -38,6 +38,10 @@ public class ListAttackPathWhitelistRequest extends Request {
     private String pathType;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("WhitelistName")
     private String whitelistName;
 
@@ -48,6 +52,7 @@ public class ListAttackPathWhitelistRequest extends Request {
         this.pageSize = builder.pageSize;
         this.pathNameDesc = builder.pathNameDesc;
         this.pathType = builder.pathType;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.whitelistName = builder.whitelistName;
     }
 
@@ -100,6 +105,13 @@ public class ListAttackPathWhitelistRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return whitelistName
      */
     public String getWhitelistName() {
@@ -112,6 +124,7 @@ public class ListAttackPathWhitelistRequest extends Request {
         private Integer pageSize; 
         private String pathNameDesc; 
         private String pathType; 
+        private Long resourceDirectoryAccountId; 
         private String whitelistName; 
 
         private Builder() {
@@ -125,11 +138,12 @@ public class ListAttackPathWhitelistRequest extends Request {
             this.pageSize = request.pageSize;
             this.pathNameDesc = request.pathNameDesc;
             this.pathType = request.pathType;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.whitelistName = request.whitelistName;
         } 
 
         /**
-         * <p>The page number Settings for the current page during paging in a paged query. Default value: <strong>1</strong>.</p>
+         * <p>The Settings of the page number for the current page during paging in a paged query. Default value: <strong>1</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -157,7 +171,7 @@ public class ListAttackPathWhitelistRequest extends Request {
         }
 
         /**
-         * <p>The maximum number of entries per page during paging in a paged query. Default value: 20.</p>
+         * <p>The maximum number of entries displayed per page during paging in a paged query. Default value: 20.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -169,7 +183,7 @@ public class ListAttackPathWhitelistRequest extends Request {
         }
 
         /**
-         * <p>The description of the path name. You can call <a href="~~ListAvailableAttackPath~~">ListAvailableAttackPath</a> to query path name descriptions.</p>
+         * <p>The path name description. You can call <a href="~~ListAvailableAttackPath~~">ListAvailableAttackPath</a> to query the path name description.</p>
          * 
          * <strong>example:</strong>
          * <p>ECS Instance Can Obtain Long-term Access Credential by Enabling Console Logon for RAM User</p>
@@ -181,7 +195,7 @@ public class ListAttackPathWhitelistRequest extends Request {
         }
 
         /**
-         * <p>The path type. You can call <a href="~~ListAvailableAttackPath~~">ListAvailableAttackPath</a> to query path types.</p>
+         * <p>The path type. You can call <a href="~~ListAvailableAttackPath~~">ListAvailableAttackPath</a> to query the path type.</p>
          * 
          * <strong>example:</strong>
          * <p>role_escalation</p>
@@ -193,7 +207,19 @@ public class ListAttackPathWhitelistRequest extends Request {
         }
 
         /**
-         * <p>The name of the whitelist.</p>
+         * <p>The member accounts ID in the resource folder (Alibaba Cloud account). You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+            return this;
+        }
+
+        /**
+         * <p>The whitelist name.</p>
          * 
          * <strong>example:</strong>
          * <p>test</p>

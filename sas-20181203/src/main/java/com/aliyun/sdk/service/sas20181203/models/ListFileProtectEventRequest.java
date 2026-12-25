@@ -55,6 +55,10 @@ public class ListFileProtectEventRequest extends Request {
     private String pageSize;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("RuleName")
     private String ruleName;
 
@@ -81,6 +85,7 @@ public class ListFileProtectEventRequest extends Request {
         this.intranetIp = builder.intranetIp;
         this.operation = builder.operation;
         this.pageSize = builder.pageSize;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.ruleName = builder.ruleName;
         this.startTime = builder.startTime;
         this.status = builder.status;
@@ -164,6 +169,13 @@ public class ListFileProtectEventRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return ruleName
      */
     public String getRuleName() {
@@ -201,6 +213,7 @@ public class ListFileProtectEventRequest extends Request {
         private String intranetIp; 
         private String operation; 
         private String pageSize; 
+        private Long resourceDirectoryAccountId; 
         private String ruleName; 
         private Long startTime; 
         private String status; 
@@ -221,6 +234,7 @@ public class ListFileProtectEventRequest extends Request {
             this.intranetIp = request.intranetIp;
             this.operation = request.operation;
             this.pageSize = request.pageSize;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.ruleName = request.ruleName;
             this.startTime = request.startTime;
             this.status = request.status;
@@ -237,7 +251,7 @@ public class ListFileProtectEventRequest extends Request {
         }
 
         /**
-         * <p>The number of the page to return in a paged query.</p>
+         * <p>The page number of the current page in a paged query.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -249,7 +263,7 @@ public class ListFileProtectEventRequest extends Request {
         }
 
         /**
-         * <p>The timestamp of the end time.</p>
+         * <p>The end timestamp.</p>
          * 
          * <strong>example:</strong>
          * <p>1683257937775</p>
@@ -311,11 +325,11 @@ public class ListFileProtectEventRequest extends Request {
         /**
          * <p>The type of operation performed on the file. Valid values:</p>
          * <ul>
-         * <li><strong>DELETE</strong>: Delete the file.</li>
-         * <li><strong>WRITE</strong>: Write to the file.</li>
-         * <li><strong>READ</strong>: Read the file.</li>
-         * <li><strong>RENAME</strong>: Rename the file.</li>
-         * <li><strong>CHOWN</strong>: Change the file owner and associated group.</li>
+         * <li><strong>DELETE</strong>: Deletes a file.</li>
+         * <li><strong>WRITE</strong>: Writes to a file.</li>
+         * <li><strong>READ</strong>: Reads a file.</li>
+         * <li><strong>RENAME</strong>: Renames a file.</li>
+         * <li><strong>CHOWN</strong>: Changes the owner and group of a file.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -340,6 +354,15 @@ public class ListFileProtectEventRequest extends Request {
         }
 
         /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+            return this;
+        }
+
+        /**
          * <p>The rule name.</p>
          * 
          * <strong>example:</strong>
@@ -352,7 +375,7 @@ public class ListFileProtectEventRequest extends Request {
         }
 
         /**
-         * <p>The timestamp of the start time.</p>
+         * <p>The start timestamp.</p>
          * 
          * <strong>example:</strong>
          * <p>1656038740435</p>

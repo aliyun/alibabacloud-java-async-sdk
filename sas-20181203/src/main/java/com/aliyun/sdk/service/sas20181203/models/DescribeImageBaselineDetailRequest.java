@@ -29,11 +29,16 @@ public class DescribeImageBaselineDetailRequest extends Request {
     @com.aliyun.core.annotation.NameInMap("Lang")
     private String lang;
 
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
     private DescribeImageBaselineDetailRequest(Builder builder) {
         super(builder);
         this.baselineItemKey = builder.baselineItemKey;
         this.imageUuid = builder.imageUuid;
         this.lang = builder.lang;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
     }
 
     public static Builder builder() {
@@ -70,10 +75,18 @@ public class DescribeImageBaselineDetailRequest extends Request {
         return this.lang;
     }
 
+    /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
     public static final class Builder extends Request.Builder<DescribeImageBaselineDetailRequest, Builder> {
         private String baselineItemKey; 
         private String imageUuid; 
         private String lang; 
+        private Long resourceDirectoryAccountId; 
 
         private Builder() {
             super();
@@ -84,17 +97,18 @@ public class DescribeImageBaselineDetailRequest extends Request {
             this.baselineItemKey = request.baselineItemKey;
             this.imageUuid = request.imageUuid;
             this.lang = request.lang;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
         } 
 
         /**
          * <p>The key of the baseline sub-item.</p>
          * <blockquote>
          * <p>You can call the <a href="~~DescribeImageBaselineItemList~~">DescribeImageBaselineItemList</a> operation to obtain this parameter from the BaselineItemInfos[].BaselineItemKey field in the response.
-         * This parameter is required. If it is not provided, the API returns HTTP 400 and the error code -101.</p>
+         * This parameter is required. If it is not provided, the API returns HTTP 400 with the error code -101.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
-         * <p>Values include but are not limited to: ak_leak, duplicate_uid, duplicate_pwd_hash, and non_pwd_user</p>
+         * <p>Valid values include but are not limited to: ak_leak, duplicate_uid, duplicate_pwd_hash, and non_pwd_user</p>
          */
         public Builder baselineItemKey(String baselineItemKey) {
             this.putQueryParameter("BaselineItemKey", baselineItemKey);
@@ -103,7 +117,7 @@ public class DescribeImageBaselineDetailRequest extends Request {
         }
 
         /**
-         * <p>The UUID of the image.</p>
+         * <p>The image UUID.</p>
          * 
          * <strong>example:</strong>
          * <p>06293273b67d19516cfcc712194f****</p>
@@ -115,7 +129,7 @@ public class DescribeImageBaselineDetailRequest extends Request {
         }
 
         /**
-         * <p>The language of the request and response. Default value: <strong>zh</strong>. Valid values:</p>
+         * <p>Specifies the language of the request and response. Default value: <strong>zh</strong>. Valid values:</p>
          * <ul>
          * <li><strong>zh</strong>: Chinese</li>
          * <li><strong>en</strong>: English</li>
@@ -127,6 +141,15 @@ public class DescribeImageBaselineDetailRequest extends Request {
         public Builder lang(String lang) {
             this.putQueryParameter("Lang", lang);
             this.lang = lang;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

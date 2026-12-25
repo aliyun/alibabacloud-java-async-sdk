@@ -46,6 +46,10 @@ public class DescribeNsasSuspEventTypeRequest extends Request {
     private String remark;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("SourceIp")
     private String sourceIp;
 
@@ -66,6 +70,7 @@ public class DescribeNsasSuspEventTypeRequest extends Request {
         this.multiAccountActionType = builder.multiAccountActionType;
         this.name = builder.name;
         this.remark = builder.remark;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.sourceIp = builder.sourceIp;
         this.supportOperateCodeList = builder.supportOperateCodeList;
         this.uuids = builder.uuids;
@@ -134,6 +139,13 @@ public class DescribeNsasSuspEventTypeRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return sourceIp
      */
     public String getSourceIp() {
@@ -162,6 +174,7 @@ public class DescribeNsasSuspEventTypeRequest extends Request {
         private Integer multiAccountActionType; 
         private String name; 
         private String remark; 
+        private Long resourceDirectoryAccountId; 
         private String sourceIp; 
         private java.util.List<String> supportOperateCodeList; 
         private String uuids; 
@@ -179,6 +192,7 @@ public class DescribeNsasSuspEventTypeRequest extends Request {
             this.multiAccountActionType = request.multiAccountActionType;
             this.name = request.name;
             this.remark = request.remark;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.sourceIp = request.sourceIp;
             this.supportOperateCodeList = request.supportOperateCodeList;
             this.uuids = request.uuids;
@@ -276,6 +290,15 @@ public class DescribeNsasSuspEventTypeRequest extends Request {
         public Builder remark(String remark) {
             this.putQueryParameter("Remark", remark);
             this.remark = remark;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

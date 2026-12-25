@@ -21,9 +21,14 @@ public class ModifyAssetCleanConfigRequest extends Request {
     @com.aliyun.core.annotation.NameInMap("AssetCleanConfigs")
     private java.util.List<AssetCleanConfigs> assetCleanConfigs;
 
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
     private ModifyAssetCleanConfigRequest(Builder builder) {
         super(builder);
         this.assetCleanConfigs = builder.assetCleanConfigs;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
     }
 
     public static Builder builder() {
@@ -46,8 +51,16 @@ public class ModifyAssetCleanConfigRequest extends Request {
         return this.assetCleanConfigs;
     }
 
+    /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
     public static final class Builder extends Request.Builder<ModifyAssetCleanConfigRequest, Builder> {
         private java.util.List<AssetCleanConfigs> assetCleanConfigs; 
+        private Long resourceDirectoryAccountId; 
 
         private Builder() {
             super();
@@ -56,6 +69,7 @@ public class ModifyAssetCleanConfigRequest extends Request {
         private Builder(ModifyAssetCleanConfigRequest request) {
             super(request);
             this.assetCleanConfigs = request.assetCleanConfigs;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
         } 
 
         /**
@@ -64,6 +78,21 @@ public class ModifyAssetCleanConfigRequest extends Request {
         public Builder assetCleanConfigs(java.util.List<AssetCleanConfigs> assetCleanConfigs) {
             this.putQueryParameter("AssetCleanConfigs", assetCleanConfigs);
             this.assetCleanConfigs = assetCleanConfigs;
+            return this;
+        }
+
+        /**
+         * <p>The ID of the resource folder member accounts (Alibaba Cloud account).</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to retrieve this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 
@@ -140,7 +169,7 @@ public class ModifyAssetCleanConfigRequest extends Request {
             } 
 
             /**
-             * <p>The number of offline days after which non-Alibaba Cloud hosts are automatically cleaned up. Valid values: integers from 1 to 30.</p>
+             * <p>The number of offline days after which servers outside Alibaba Cloud are automatically cleaned up. Valid values: integers from 1 to 30.</p>
              * 
              * <strong>example:</strong>
              * <p>7</p>
@@ -151,10 +180,10 @@ public class ModifyAssetCleanConfigRequest extends Request {
             }
 
             /**
-             * <p>Specifies whether to enable automatic cleanup of offline non-Alibaba Cloud hosts. Valid values:</p>
+             * <p>Specifies whether to enable automatic cleanup of offline servers outside Alibaba Cloud. Valid values:</p>
              * <ul>
-             * <li><strong>0</strong>: Disabled.</li>
-             * <li><strong>1</strong>: Enabled.</li>
+             * <li><strong>0</strong>: no</li>
+             * <li><strong>1</strong>: yes</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -166,10 +195,8 @@ public class ModifyAssetCleanConfigRequest extends Request {
             }
 
             /**
-             * <p>The type of host to clean up. Valid values:</p>
-             * <ul>
-             * <li><strong>1</strong>: non-Alibaba Cloud host.</li>
-             * </ul>
+             * <p>The type of server to clean up. Valid values:</p>
+             * <p>· <strong>1</strong>: servers outside Alibaba Cloud</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>

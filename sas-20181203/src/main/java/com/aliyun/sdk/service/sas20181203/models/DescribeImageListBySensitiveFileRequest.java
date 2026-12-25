@@ -46,6 +46,10 @@ public class DescribeImageListBySensitiveFileRequest extends Request {
     private String repoNamespace;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("RiskLevel")
     private String riskLevel;
 
@@ -70,6 +74,7 @@ public class DescribeImageListBySensitiveFileRequest extends Request {
         this.repoInstanceId = builder.repoInstanceId;
         this.repoName = builder.repoName;
         this.repoNamespace = builder.repoNamespace;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.riskLevel = builder.riskLevel;
         this.scanRange = builder.scanRange;
         this.sensitiveFileKey = builder.sensitiveFileKey;
@@ -139,6 +144,13 @@ public class DescribeImageListBySensitiveFileRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return riskLevel
      */
     public String getRiskLevel() {
@@ -174,6 +186,7 @@ public class DescribeImageListBySensitiveFileRequest extends Request {
         private String repoInstanceId; 
         private String repoName; 
         private String repoNamespace; 
+        private Long resourceDirectoryAccountId; 
         private String riskLevel; 
         private java.util.List<String> scanRange; 
         private String sensitiveFileKey; 
@@ -192,6 +205,7 @@ public class DescribeImageListBySensitiveFileRequest extends Request {
             this.repoInstanceId = request.repoInstanceId;
             this.repoName = request.repoName;
             this.repoNamespace = request.repoNamespace;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.riskLevel = request.riskLevel;
             this.scanRange = request.scanRange;
             this.sensitiveFileKey = request.sensitiveFileKey;
@@ -199,7 +213,7 @@ public class DescribeImageListBySensitiveFileRequest extends Request {
         } 
 
         /**
-         * <p>The page number of the returned page. Pages start from 1. Default value: 1.</p>
+         * <p>The page number of the current page. Pages start from 1. Default value: 1.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -226,10 +240,10 @@ public class DescribeImageListBySensitiveFileRequest extends Request {
         }
 
         /**
-         * <p>The language of the request and response. Default value: <strong>zh</strong>. Valid values:</p>
+         * <p>The language type of the request and response. Default value: <strong>zh</strong>. Valid values:</p>
          * <ul>
-         * <li><strong>zh</strong>: Chinese.</li>
-         * <li><strong>en</strong>: English.</li>
+         * <li><strong>zh</strong>: Chinese</li>
+         * <li><strong>en</strong>: English</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -242,7 +256,7 @@ public class DescribeImageListBySensitiveFileRequest extends Request {
         }
 
         /**
-         * <p>The maximum number of entries to return on each page during paging in a paged query. Default value: 20.</p>
+         * <p>During a paging query, the maximum number of entries to return on each page. Default value: 20.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -299,11 +313,20 @@ public class DescribeImageListBySensitiveFileRequest extends Request {
         }
 
         /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+            return this;
+        }
+
+        /**
          * <p>The risk level of the file. Separate multiple risk levels with commas (,). Valid values:</p>
          * <ul>
-         * <li><strong>high</strong>: High.</li>
-         * <li><strong>medium</strong>: Medium.</li>
-         * <li><strong>low</strong>: Low.</li>
+         * <li><strong>high</strong>: high</li>
+         * <li><strong>medium</strong>: medium</li>
+         * <li><strong>low</strong>: low</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -318,8 +341,8 @@ public class DescribeImageListBySensitiveFileRequest extends Request {
         /**
          * <p>The scan scope. Valid values:</p>
          * <ul>
-         * <li><strong>image</strong>: Images.</li>
-         * <li><strong>container</strong>: Containers.</li>
+         * <li><strong>image</strong>: image</li>
+         * <li><strong>container</strong>: container</li>
          * </ul>
          */
         public Builder scanRange(java.util.List<String> scanRange) {
@@ -330,7 +353,7 @@ public class DescribeImageListBySensitiveFileRequest extends Request {
         }
 
         /**
-         * <p>The alert type for sensitive files. Valid values:</p>
+         * <p>The alerting type of the sensitive file. Valid values:</p>
          * <ul>
          * <li><strong>npm_token</strong>: NPM access token</li>
          * <li><strong>ftp_cfg</strong>: FTP configuration</li>
@@ -349,7 +372,7 @@ public class DescribeImageListBySensitiveFileRequest extends Request {
          * <li><strong>esmtp_cfg</strong>: ESMTP mail server configuration</li>
          * <li><strong>docker_registry_cfg</strong>: Docker image repository configuration</li>
          * <li><strong>pem</strong>: PEM</li>
-         * <li><strong>common_cred</strong>: Common credential</li>
+         * <li><strong>common_cred</strong>: common credential</li>
          * <li><strong>sftp_cfg</strong>: SFTP connection configuration</li>
          * <li><strong>grafana_token</strong>: Grafana token</li>
          * <li><strong>slack_token</strong>: Slack token</li>
@@ -363,22 +386,22 @@ public class DescribeImageListBySensitiveFileRequest extends Request {
          * <li><strong>openssh_private_key</strong>: OpenSSH private key</li>
          * <li><strong>square_oauth</strong>: Square OAuth credential</li>
          * <li><strong>typeform_token</strong>: Typeform token</li>
-         * <li><strong>common_database_cfg</strong>: Common database connection configuration</li>
+         * <li><strong>common_database_cfg</strong>: common database connection configuration</li>
          * <li><strong>wordpress_database_cfg</strong>: WordPress database configuration</li>
          * <li><strong>googlecloud_api_key</strong>: Google Cloud API key</li>
          * <li><strong>vscode_sftp</strong>: VSCode SFTP configuration</li>
          * <li><strong>apache_htpasswd</strong>: Apache htpasswd</li>
          * <li><strong>planetscale_token</strong>: PlanetScale token</li>
          * <li><strong>contentful_preview_token</strong>: Contentful preview token</li>
-         * <li><strong>php_database_cfg</strong>: PHP application database password</li>
+         * <li><strong>php_database_cfg</strong>: PHP application program database password</li>
          * <li><strong>atom_remote_sync</strong>: Atom remote synchronization configuration</li>
          * <li><strong>aws_session_token</strong>: AWS session token</li>
          * <li><strong>atom_sftp_cfg</strong>: Atom SFTP configuration</li>
          * <li><strong>asana_client_private_key</strong>: Asana project management platform client key</li>
-         * <li><strong>tencentcloud_ak</strong>: SecretId of other cloud providers</li>
+         * <li><strong>tencentcloud_ak</strong>: SecretId of another cloud provider</li>
          * <li><strong>rsa_private_key</strong>: RSA private key</li>
          * <li><strong>github_personal_token</strong>: GitHub personal access token</li>
-         * <li><strong>pgp</strong>: PGP encrypt file</li>
+         * <li><strong>pgp</strong>: PGP ciphertext file</li>
          * <li><strong>stripe_skpk</strong>: Stripe secret key</li>
          * <li><strong>square_token</strong>: Square access token</li>
          * <li><strong>rails_carrierwave</strong>: Rails Carrierwave file upload credential</li>
@@ -394,7 +417,7 @@ public class DescribeImageListBySensitiveFileRequest extends Request {
          * <li><strong>microsoft_sdf</strong>: Microsoft SQL CE database</li>
          * <li><strong>kubernetes_dashboard_cred</strong>: Kubernetes Dashboard user credential</li>
          * <li><strong>atlassian_token</strong>: Atlassian token</li>
-         * <li><strong>rdp</strong>: Remote Desktop Protocol (RDP) connection</li>
+         * <li><strong>rdp</strong>: remote desktop connection RDP</li>
          * <li><strong>mailgun_key</strong>: Mailgun webhook signing key</li>
          * <li><strong>mailchimp_api_key</strong>: Mailchimp API key</li>
          * <li><strong>netrc_cfg</strong>: .netrc configuration file</li>
@@ -420,10 +443,10 @@ public class DescribeImageListBySensitiveFileRequest extends Request {
          * <li><strong>hashicorp_vault_token</strong>: HashiCorp Vault token</li>
          * <li><strong>pgp_private_key</strong>: PGP private key</li>
          * <li><strong>sshpasswd</strong>: SSH password</li>
-         * <li><strong>huaweicloud_ak</strong>: Secret Access Key of other cloud providers</li>
+         * <li><strong>huaweicloud_ak</strong>: secret access key of another cloud provider</li>
          * <li><strong>aws_s3cmd</strong>: AWS S3cmd configuration</li>
          * <li><strong>php_config</strong>: PHP configuration</li>
-         * <li><strong>common_private_key</strong>: Common private key type</li>
+         * <li><strong>common_private_key</strong>: common private key type</li>
          * <li><strong>microsoft_mdf</strong>: Microsoft SQL database</li>
          * <li><strong>mediawiki_cfg</strong>: MediaWiki configuration</li>
          * <li><strong>jenkins_cred</strong>: Jenkins credential</li>
@@ -442,9 +465,9 @@ public class DescribeImageListBySensitiveFileRequest extends Request {
          * <li><strong>rails_app_token</strong>: Rails app token</li>
          * <li><strong>git_cred</strong>: Git user credential</li>
          * <li><strong>newrelic_api_key</strong>: New Relic user API key</li>
-         * <li><strong>github_hub</strong>: Hub configuration that stores GitHub tokens</li>
+         * <li><strong>github_hub</strong>: hub configuration that stores GitHub tokens</li>
          * <li><strong>rubygem</strong>: RubyGems token<blockquote>
-         * <p>This parameter is required. If you do not specify this parameter, the API returns an HTTP 400 error with the error code -101.</p>
+         * <p>This parameter is required. If it is not specified, the API returns HTTP 400 and the fault code -101.</p>
          * </blockquote>
          * </li>
          * </ul>
@@ -461,9 +484,9 @@ public class DescribeImageListBySensitiveFileRequest extends Request {
         /**
          * <p>The status of the sensitive file. Valid values:</p>
          * <ul>
-         * <li><strong>0</strong>: Unhandled.</li>
-         * <li><strong>1</strong>: Ignored.</li>
-         * <li><strong>2</strong>: False positive.</li>
+         * <li><strong>0</strong>: unhandled</li>
+         * <li><strong>1</strong>: ignored</li>
+         * <li><strong>2</strong>: false positive</li>
          * </ul>
          * 
          * <strong>example:</strong>

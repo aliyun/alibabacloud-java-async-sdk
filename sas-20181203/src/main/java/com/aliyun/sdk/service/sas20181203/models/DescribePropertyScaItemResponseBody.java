@@ -88,7 +88,7 @@ public class DescribePropertyScaItemResponseBody extends TeaModel {
         }
 
         /**
-         * <p>An array that consists of the information about middleware fingerprints.</p>
+         * <p>The middleware Asset Fingerprints entries.</p>
          */
         public Builder propertyItems(java.util.List<PropertyItems> propertyItems) {
             this.propertyItems = propertyItems;
@@ -96,7 +96,7 @@ public class DescribePropertyScaItemResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the request, which is used to locate and troubleshoot issues.</p>
+         * <p>The ID of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>3F4236AB-7070-538D-85EB-98EBFE6C****</p>
@@ -191,7 +191,7 @@ public class DescribePropertyScaItemResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The number of entries returned on the current page.</p>
+             * <p>The number of middleware Asset Fingerprints entries returned on the current page.</p>
              * 
              * <strong>example:</strong>
              * <p>20</p>
@@ -202,7 +202,7 @@ public class DescribePropertyScaItemResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The page number of the returned page.</p>
+             * <p>The current page number during paging in a paged query.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -213,7 +213,7 @@ public class DescribePropertyScaItemResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of entries returned per page.</p>
+             * <p>The number of middleware Asset Fingerprints entries returned on each page during paging in a paged query.</p>
              * 
              * <strong>example:</strong>
              * <p>20</p>
@@ -224,7 +224,7 @@ public class DescribePropertyScaItemResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The total number of entries returned.</p>
+             * <p>The total number of middleware Asset Fingerprints entries returned.</p>
              * 
              * <strong>example:</strong>
              * <p>27</p>
@@ -320,7 +320,7 @@ public class DescribePropertyScaItemResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The type of the middleware, database, or web service. Valid values:</p>
+             * <p>The type of the middleware, database, or web service. Valid values:  </p>
              * <ul>
              * <li><strong>system_service</strong>: system service</li>
              * <li><strong>software_library</strong>: software library</li>
@@ -340,7 +340,7 @@ public class DescribePropertyScaItemResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of servers on which the middleware is run.</p>
+             * <p>The number of servers associated with the middleware.</p>
              * 
              * <strong>example:</strong>
              * <p>23</p>

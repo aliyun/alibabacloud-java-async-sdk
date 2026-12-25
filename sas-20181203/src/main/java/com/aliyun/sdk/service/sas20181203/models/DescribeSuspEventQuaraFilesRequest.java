@@ -43,6 +43,10 @@ public class DescribeSuspEventQuaraFilesRequest extends Request {
     private String quaraTag;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("SourceIp")
     private String sourceIp;
 
@@ -58,6 +62,7 @@ public class DescribeSuspEventQuaraFilesRequest extends Request {
         this.groupingId = builder.groupingId;
         this.pageSize = builder.pageSize;
         this.quaraTag = builder.quaraTag;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.sourceIp = builder.sourceIp;
         this.status = builder.status;
     }
@@ -118,6 +123,13 @@ public class DescribeSuspEventQuaraFilesRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return sourceIp
      */
     public String getSourceIp() {
@@ -138,6 +150,7 @@ public class DescribeSuspEventQuaraFilesRequest extends Request {
         private Long groupingId; 
         private String pageSize; 
         private String quaraTag; 
+        private Long resourceDirectoryAccountId; 
         private String sourceIp; 
         private String status; 
 
@@ -153,6 +166,7 @@ public class DescribeSuspEventQuaraFilesRequest extends Request {
             this.groupingId = request.groupingId;
             this.pageSize = request.pageSize;
             this.quaraTag = request.quaraTag;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.sourceIp = request.sourceIp;
             this.status = request.status;
         } 
@@ -206,7 +220,7 @@ public class DescribeSuspEventQuaraFilesRequest extends Request {
         }
 
         /**
-         * <p>The maximum number of entries to return on each page during paging in a paged query.</p>
+         * <p>The maximum number of entries to return on each page during paging.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -230,7 +244,16 @@ public class DescribeSuspEventQuaraFilesRequest extends Request {
         }
 
         /**
-         * <p>The source IP address.</p>
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+            return this;
+        }
+
+        /**
+         * <p>The IP address of the access source.</p>
          * 
          * <strong>example:</strong>
          * <p>59.82.XX.XX</p>
@@ -242,7 +265,7 @@ public class DescribeSuspEventQuaraFilesRequest extends Request {
         }
 
         /**
-         * <p>The status of the quarantined files that you want to query. Valid values:  </p>
+         * <p>The status of the quarantined files to query. Valid values:  </p>
          * <ul>
          * <li><strong>quaraFailed</strong>: Quarantine failed.</li>
          * <li><strong>quaraDone</strong>: Quarantine succeeded.</li>

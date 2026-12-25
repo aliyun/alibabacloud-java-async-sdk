@@ -36,6 +36,10 @@ public class ModifyBinarySecurityPolicyRequest extends Request {
     private String remark;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("ResourceOwnerId")
     private Long resourceOwnerId;
 
@@ -53,6 +57,7 @@ public class ModifyBinarySecurityPolicyRequest extends Request {
         this.name = builder.name;
         this.policy = builder.policy;
         this.remark = builder.remark;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.resourceOwnerId = builder.resourceOwnerId;
         this.sourceIp = builder.sourceIp;
         this.status = builder.status;
@@ -100,6 +105,13 @@ public class ModifyBinarySecurityPolicyRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return resourceOwnerId
      */
     public Long getResourceOwnerId() {
@@ -125,6 +137,7 @@ public class ModifyBinarySecurityPolicyRequest extends Request {
         private String name; 
         private String policy; 
         private String remark; 
+        private Long resourceDirectoryAccountId; 
         private Long resourceOwnerId; 
         private String sourceIp; 
         private String status; 
@@ -139,6 +152,7 @@ public class ModifyBinarySecurityPolicyRequest extends Request {
             this.name = request.name;
             this.policy = request.policy;
             this.remark = request.remark;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.resourceOwnerId = request.resourceOwnerId;
             this.sourceIp = request.sourceIp;
             this.status = request.status;
@@ -158,7 +172,7 @@ public class ModifyBinarySecurityPolicyRequest extends Request {
         }
 
         /**
-         * <p>The policy name.</p>
+         * <p>The policy name. This parameter is required. If it is not specified, the service returns an InvalidParam error (HTTP 400).</p>
          * 
          * <strong>example:</strong>
          * <p>test-policy-04-11</p>
@@ -172,8 +186,8 @@ public class ModifyBinarySecurityPolicyRequest extends Request {
         /**
          * <p>The policy content in JSON format. Valid keys:</p>
          * <ul>
-         * <li><strong>policyMode</strong>: The policy type. Default value: requireAttestor.</li>
-         * <li><strong>requiredAttestors</strong>: The required attestors.</li>
+         * <li><strong>policyMode</strong>: the policy type. Default value: requireAttestor.</li>
+         * <li><strong>requiredAttestors</strong>: the required attestors.</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 
@@ -187,7 +201,7 @@ public class ModifyBinarySecurityPolicyRequest extends Request {
         }
 
         /**
-         * <p>The remarks.</p>
+         * <p>The remark. This parameter is required. If it is not specified, the service returns an InvalidParam error (HTTP 400).</p>
          * 
          * <strong>example:</strong>
          * <p>Remark</p>
@@ -195,6 +209,15 @@ public class ModifyBinarySecurityPolicyRequest extends Request {
         public Builder remark(String remark) {
             this.putQueryParameter("Remark", remark);
             this.remark = remark;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 
@@ -208,7 +231,7 @@ public class ModifyBinarySecurityPolicyRequest extends Request {
         }
 
         /**
-         * <p>The IP address of the access source.</p>
+         * <p>The source IP address.</p>
          * 
          * <strong>example:</strong>
          * <p>115.213.XX.XX</p>
@@ -222,9 +245,10 @@ public class ModifyBinarySecurityPolicyRequest extends Request {
         /**
          * <p>Settings to enable or disable the policy. Valid values:</p>
          * <ul>
-         * <li><strong>enabled</strong>: Enables the mitigation policies.</li>
-         * <li><strong>disabled</strong>: Disables the mitigation policies.</li>
+         * <li><strong>enabled</strong>: enables the mitigation policies.</li>
+         * <li><strong>disabled</strong>: disables the mitigation policies.</li>
          * </ul>
+         * <p>This parameter is required. If it is not specified, the service returns an InvalidParam error (HTTP 400).</p>
          * 
          * <strong>example:</strong>
          * <p>enabled</p>

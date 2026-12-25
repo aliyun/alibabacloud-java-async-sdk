@@ -50,6 +50,10 @@ public class ListUnknownThreatDetectEventRequest extends Request {
     private String remark;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("Status")
     private Integer status;
 
@@ -67,6 +71,7 @@ public class ListUnknownThreatDetectEventRequest extends Request {
         this.parentProcessPath = builder.parentProcessPath;
         this.processPath = builder.processPath;
         this.remark = builder.remark;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.status = builder.status;
         this.uuid = builder.uuid;
     }
@@ -141,6 +146,13 @@ public class ListUnknownThreatDetectEventRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return status
      */
     public Integer getStatus() {
@@ -163,6 +175,7 @@ public class ListUnknownThreatDetectEventRequest extends Request {
         private String parentProcessPath; 
         private String processPath; 
         private String remark; 
+        private Long resourceDirectoryAccountId; 
         private Integer status; 
         private String uuid; 
 
@@ -180,6 +193,7 @@ public class ListUnknownThreatDetectEventRequest extends Request {
             this.parentProcessPath = request.parentProcessPath;
             this.processPath = request.processPath;
             this.remark = request.remark;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.status = request.status;
             this.uuid = request.uuid;
         } 
@@ -285,6 +299,15 @@ public class ListUnknownThreatDetectEventRequest extends Request {
         public Builder remark(String remark) {
             this.putQueryParameter("Remark", remark);
             this.remark = remark;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

@@ -46,6 +46,10 @@ public class ListInterceptionHistoryRequest extends Request {
     private Integer pageSize;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("StartTime")
     private Long startTime;
 
@@ -58,6 +62,7 @@ public class ListInterceptionHistoryRequest extends Request {
         this.interceptionTypes = builder.interceptionTypes;
         this.lang = builder.lang;
         this.pageSize = builder.pageSize;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.startTime = builder.startTime;
     }
 
@@ -124,6 +129,13 @@ public class ListInterceptionHistoryRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return startTime
      */
     public Long getStartTime() {
@@ -138,6 +150,7 @@ public class ListInterceptionHistoryRequest extends Request {
         private java.util.List<Integer> interceptionTypes; 
         private String lang; 
         private Integer pageSize; 
+        private Long resourceDirectoryAccountId; 
         private Long startTime; 
 
         private Builder() {
@@ -153,6 +166,7 @@ public class ListInterceptionHistoryRequest extends Request {
             this.interceptionTypes = request.interceptionTypes;
             this.lang = request.lang;
             this.pageSize = request.pageSize;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.startTime = request.startTime;
         } 
 
@@ -169,7 +183,7 @@ public class ListInterceptionHistoryRequest extends Request {
         }
 
         /**
-         * <p>The page number of the current page in a paging query.</p>
+         * <p>The page number of the current page during paging in a paged query.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -181,7 +195,7 @@ public class ListInterceptionHistoryRequest extends Request {
         }
 
         /**
-         * <p>The end timestamp of the query.</p>
+         * <p>The end timestamp for the query.</p>
          * 
          * <strong>example:</strong>
          * <p>1635575219000</p>
@@ -230,7 +244,7 @@ public class ListInterceptionHistoryRequest extends Request {
         }
 
         /**
-         * <p>The maximum number of entries to return on each page in a paging query.</p>
+         * <p>The maximum number of entries to return per page during paging in a paged query.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -242,7 +256,22 @@ public class ListInterceptionHistoryRequest extends Request {
         }
 
         /**
-         * <p>The start timestamp of the query.</p>
+         * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+            return this;
+        }
+
+        /**
+         * <p>The start timestamp for the query.</p>
          * 
          * <strong>example:</strong>
          * <p>1651290987000</p>

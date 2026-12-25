@@ -32,6 +32,10 @@ public class DescribeRestoreJobsRequest extends Request {
     private Integer pageSize;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("Status")
     private String status;
 
@@ -40,6 +44,7 @@ public class DescribeRestoreJobsRequest extends Request {
         this.currentPage = builder.currentPage;
         this.machineRemark = builder.machineRemark;
         this.pageSize = builder.pageSize;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.status = builder.status;
     }
 
@@ -78,6 +83,13 @@ public class DescribeRestoreJobsRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return status
      */
     public String getStatus() {
@@ -88,6 +100,7 @@ public class DescribeRestoreJobsRequest extends Request {
         private Integer currentPage; 
         private String machineRemark; 
         private Integer pageSize; 
+        private Long resourceDirectoryAccountId; 
         private String status; 
 
         private Builder() {
@@ -99,11 +112,12 @@ public class DescribeRestoreJobsRequest extends Request {
             this.currentPage = request.currentPage;
             this.machineRemark = request.machineRemark;
             this.pageSize = request.pageSize;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.status = request.status;
         } 
 
         /**
-         * <p>The number of the page to return. Default value: <strong>1</strong>.</p>
+         * <p>The page number of the page to return. Default value: <strong>1</strong>.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -116,7 +130,7 @@ public class DescribeRestoreJobsRequest extends Request {
         }
 
         /**
-         * <p>The unique identifier of the server on which the restoration task is run. For example, you can use the IP address or the name of the server.</p>
+         * <p>The identifier of the server on which the anti-ransomware restoration task is executed, such as the IP address or name of the server.</p>
          * 
          * <strong>example:</strong>
          * <p>1.1.XX.XX</p>
@@ -128,7 +142,7 @@ public class DescribeRestoreJobsRequest extends Request {
         }
 
         /**
-         * <p>The number of entries to return on each page. Default value: <strong>10</strong>.</p>
+         * <p>The number of restoration tasks displayed on each page. Default value: <strong>10</strong>, which indicates that 10 restoration tasks are displayed per page.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -141,18 +155,27 @@ public class DescribeRestoreJobsRequest extends Request {
         }
 
         /**
-         * <p>The status of the restoration task. Valid values:</p>
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+            return this;
+        }
+
+        /**
+         * <p>The restoration status. Valid values:</p>
          * <ul>
-         * <li><strong>RUNNING</strong>: The task is running.</li>
-         * <li><strong>COMPLETE</strong>: The task is complete.</li>
-         * <li><strong>FAILED</strong>: The task fails.</li>
-         * <li><strong>CANCELING</strong>: The task is being canceled.</li>
-         * <li><strong>CANCELED</strong>: The task is canceled.</li>
-         * <li><strong>PARTIAL_COMPLETE</strong>: The task is partially successful.</li>
-         * <li><strong>CREATED</strong>: The task is created but is not run.</li>
-         * <li><strong>EXPIRED</strong>: The task is not updated.</li>
-         * <li><strong>QUEUED</strong>: The task is waiting to be run.</li>
-         * <li><strong>CLIENT_DELETED</strong>: The task fails because the anti-ransomware agent is uninstalled.</li>
+         * <li><strong>RUNNING</strong>: The restoration task is running.</li>
+         * <li><strong>COMPLETE</strong>: The restoration task is completed.</li>
+         * <li><strong>FAILED</strong>: The restoration task failed.</li>
+         * <li><strong>CANCELING</strong>: The restoration task is being canceled.</li>
+         * <li><strong>CANCELED</strong>: The restoration task is canceled.</li>
+         * <li><strong>PARTIAL_COMPLETE</strong>: The restoration task is partially completed.</li>
+         * <li><strong>CREATED</strong>: The restoration task is created but has not started.</li>
+         * <li><strong>EXPIRED</strong>: The restoration task is not updated.</li>
+         * <li><strong>QUEUED</strong>: The restoration task is queued.</li>
+         * <li><strong>CLIENT_DELETED</strong>: The anti-ransomware client is deleted, and the task failed.</li>
          * </ul>
          * 
          * <strong>example:</strong>

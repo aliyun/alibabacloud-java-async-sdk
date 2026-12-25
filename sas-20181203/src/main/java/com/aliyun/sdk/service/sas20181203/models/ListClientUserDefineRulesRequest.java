@@ -32,6 +32,10 @@ public class ListClientUserDefineRulesRequest extends Request {
     private Integer pageSize;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("RuleCategory")
     private String ruleCategory;
 
@@ -44,6 +48,7 @@ public class ListClientUserDefineRulesRequest extends Request {
         this.currentPage = builder.currentPage;
         this.name = builder.name;
         this.pageSize = builder.pageSize;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.ruleCategory = builder.ruleCategory;
         this.type = builder.type;
     }
@@ -83,6 +88,13 @@ public class ListClientUserDefineRulesRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return ruleCategory
      */
     public String getRuleCategory() {
@@ -100,6 +112,7 @@ public class ListClientUserDefineRulesRequest extends Request {
         private Integer currentPage; 
         private String name; 
         private Integer pageSize; 
+        private Long resourceDirectoryAccountId; 
         private String ruleCategory; 
         private java.util.List<Integer> type; 
 
@@ -112,6 +125,7 @@ public class ListClientUserDefineRulesRequest extends Request {
             this.currentPage = request.currentPage;
             this.name = request.name;
             this.pageSize = request.pageSize;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.ruleCategory = request.ruleCategory;
             this.type = request.type;
         } 
@@ -151,6 +165,15 @@ public class ListClientUserDefineRulesRequest extends Request {
         public Builder pageSize(Integer pageSize) {
             this.putQueryParameter("PageSize", pageSize);
             this.pageSize = pageSize;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

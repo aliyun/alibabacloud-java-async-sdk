@@ -34,6 +34,10 @@ public class DescribeImageSensitiveFileByKeyRequest extends Request {
     private Integer pageSize;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("ScanRange")
     private java.util.List<String> scanRange;
 
@@ -47,6 +51,7 @@ public class DescribeImageSensitiveFileByKeyRequest extends Request {
         this.imageUuid = builder.imageUuid;
         this.lang = builder.lang;
         this.pageSize = builder.pageSize;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.scanRange = builder.scanRange;
         this.sensitiveFileKey = builder.sensitiveFileKey;
     }
@@ -93,6 +98,13 @@ public class DescribeImageSensitiveFileByKeyRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return scanRange
      */
     public java.util.List<String> getScanRange() {
@@ -111,6 +123,7 @@ public class DescribeImageSensitiveFileByKeyRequest extends Request {
         private String imageUuid; 
         private String lang; 
         private Integer pageSize; 
+        private Long resourceDirectoryAccountId; 
         private java.util.List<String> scanRange; 
         private String sensitiveFileKey; 
 
@@ -124,6 +137,7 @@ public class DescribeImageSensitiveFileByKeyRequest extends Request {
             this.imageUuid = request.imageUuid;
             this.lang = request.lang;
             this.pageSize = request.pageSize;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.scanRange = request.scanRange;
             this.sensitiveFileKey = request.sensitiveFileKey;
         } 
@@ -182,6 +196,15 @@ public class DescribeImageSensitiveFileByKeyRequest extends Request {
         public Builder pageSize(Integer pageSize) {
             this.putQueryParameter("PageSize", pageSize);
             this.pageSize = pageSize;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

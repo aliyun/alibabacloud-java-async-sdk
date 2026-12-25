@@ -23,6 +23,10 @@ public class GetFileDetectResultRequest extends Request {
     private java.util.List<String> hashKeyList;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("SourceIp")
     private String sourceIp;
 
@@ -34,6 +38,7 @@ public class GetFileDetectResultRequest extends Request {
     private GetFileDetectResultRequest(Builder builder) {
         super(builder);
         this.hashKeyList = builder.hashKeyList;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.sourceIp = builder.sourceIp;
         this.type = builder.type;
     }
@@ -59,6 +64,13 @@ public class GetFileDetectResultRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return sourceIp
      */
     public String getSourceIp() {
@@ -74,6 +86,7 @@ public class GetFileDetectResultRequest extends Request {
 
     public static final class Builder extends Request.Builder<GetFileDetectResultRequest, Builder> {
         private java.util.List<String> hashKeyList; 
+        private Long resourceDirectoryAccountId; 
         private String sourceIp; 
         private Integer type; 
 
@@ -84,17 +97,27 @@ public class GetFileDetectResultRequest extends Request {
         private Builder(GetFileDetectResultRequest request) {
             super(request);
             this.hashKeyList = request.hashKeyList;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.sourceIp = request.sourceIp;
             this.type = request.type;
         } 
 
         /**
-         * <p>The list of file identifiers. A maximum of 200 elements can be specified.</p>
+         * <p>The list of file identifiers. You can specify up to 200 elements.</p>
          * <p>This parameter is required.</p>
          */
         public Builder hashKeyList(java.util.List<String> hashKeyList) {
             this.putQueryParameter("HashKeyList", hashKeyList);
             this.hashKeyList = hashKeyList;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 
@@ -111,9 +134,9 @@ public class GetFileDetectResultRequest extends Request {
         }
 
         /**
-         * <p>The type of file to detect. Valid values:</p>
+         * <p>The type of file to be detected. Valid values:</p>
          * <ul>
-         * <li><strong>0</strong>: malicious file detection</li>
+         * <li><strong>0</strong>: Malicious file detection.</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 

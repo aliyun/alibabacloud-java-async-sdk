@@ -29,11 +29,16 @@ public class ModifyContainerScanConfigRequest extends Request {
     @com.aliyun.core.annotation.NameInMap("Lang")
     private String lang;
 
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
     private ModifyContainerScanConfigRequest(Builder builder) {
         super(builder);
         this.appNames = builder.appNames;
         this.clusterId = builder.clusterId;
         this.lang = builder.lang;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
     }
 
     public static Builder builder() {
@@ -70,10 +75,18 @@ public class ModifyContainerScanConfigRequest extends Request {
         return this.lang;
     }
 
+    /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
     public static final class Builder extends Request.Builder<ModifyContainerScanConfigRequest, Builder> {
         private String appNames; 
         private String clusterId; 
         private String lang; 
+        private Long resourceDirectoryAccountId; 
 
         private Builder() {
             super();
@@ -84,10 +97,14 @@ public class ModifyContainerScanConfigRequest extends Request {
             this.appNames = request.appNames;
             this.clusterId = request.clusterId;
             this.lang = request.lang;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
         } 
 
         /**
-         * <p>The name of the container application.</p>
+         * <p>The names of the container applications.</p>
+         * <blockquote>
+         * <p>Note: This parameter is actually required. If it is not provided, the operation returns error code -101 (HTTP 400) and the error message &quot;illegal parameter, param is appNames&quot;.</p>
+         * </blockquote>
          * 
          * <strong>example:</strong>
          * <p>[&quot;logtail-ds&quot;,&quot;alicloud-monitor-controller&quot;,&quot;storage-snapshot-manager&quot;]</p>
@@ -101,7 +118,8 @@ public class ModifyContainerScanConfigRequest extends Request {
         /**
          * <p>The ID of the container cluster.</p>
          * <blockquote>
-         * <p>You can call the <a href="~~DescribeGroupedContainerInstances~~">DescribeGroupedContainerInstances</a> operation to obtain this parameter.</p>
+         * <p>You can call the <a href="~~DescribeGroupedContainerInstances~~">DescribeGroupedContainerInstances</a> operation to query the value of this parameter.
+         * Note: This parameter is actually required. If it is not provided, the operation returns error code -101 (HTTP 400) and the error message &quot;illegal parameter, param is clusterId&quot;.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -114,10 +132,10 @@ public class ModifyContainerScanConfigRequest extends Request {
         }
 
         /**
-         * <p>The language of the content within the request and response. Default value: <strong>zh</strong>. Valid values:</p>
+         * <p>Sets the language of the request and response. Default value: <strong>zh</strong>. Valid values:</p>
          * <ul>
          * <li><strong>zh</strong>: Chinese</li>
-         * <li><strong>en</strong>: English.</li>
+         * <li><strong>en</strong>: English</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -126,6 +144,15 @@ public class ModifyContainerScanConfigRequest extends Request {
         public Builder lang(String lang) {
             this.putQueryParameter("Lang", lang);
             this.lang = lang;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

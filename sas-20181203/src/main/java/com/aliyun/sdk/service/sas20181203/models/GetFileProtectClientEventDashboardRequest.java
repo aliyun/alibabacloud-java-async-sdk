@@ -30,6 +30,10 @@ public class GetFileProtectClientEventDashboardRequest extends Request {
     private String pageSize;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("StartTime")
     private Long startTime;
 
@@ -38,6 +42,7 @@ public class GetFileProtectClientEventDashboardRequest extends Request {
         this.currentPage = builder.currentPage;
         this.endTime = builder.endTime;
         this.pageSize = builder.pageSize;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.startTime = builder.startTime;
     }
 
@@ -76,6 +81,13 @@ public class GetFileProtectClientEventDashboardRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return startTime
      */
     public Long getStartTime() {
@@ -86,6 +98,7 @@ public class GetFileProtectClientEventDashboardRequest extends Request {
         private String currentPage; 
         private Long endTime; 
         private String pageSize; 
+        private Long resourceDirectoryAccountId; 
         private Long startTime; 
 
         private Builder() {
@@ -97,6 +110,7 @@ public class GetFileProtectClientEventDashboardRequest extends Request {
             this.currentPage = request.currentPage;
             this.endTime = request.endTime;
             this.pageSize = request.pageSize;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.startTime = request.startTime;
         } 
 
@@ -133,6 +147,15 @@ public class GetFileProtectClientEventDashboardRequest extends Request {
         public Builder pageSize(String pageSize) {
             this.putQueryParameter("PageSize", pageSize);
             this.pageSize = pageSize;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

@@ -32,6 +32,10 @@ public class ListCompressFileDetectResultRequest extends Request {
     private Integer pageSize;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("SourceIp")
     private String sourceIp;
 
@@ -40,6 +44,7 @@ public class ListCompressFileDetectResultRequest extends Request {
         this.currentPage = builder.currentPage;
         this.hashKey = builder.hashKey;
         this.pageSize = builder.pageSize;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.sourceIp = builder.sourceIp;
     }
 
@@ -78,6 +83,13 @@ public class ListCompressFileDetectResultRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return sourceIp
      */
     public String getSourceIp() {
@@ -88,6 +100,7 @@ public class ListCompressFileDetectResultRequest extends Request {
         private Integer currentPage; 
         private String hashKey; 
         private Integer pageSize; 
+        private Long resourceDirectoryAccountId; 
         private String sourceIp; 
 
         private Builder() {
@@ -99,11 +112,12 @@ public class ListCompressFileDetectResultRequest extends Request {
             this.currentPage = request.currentPage;
             this.hashKey = request.hashKey;
             this.pageSize = request.pageSize;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.sourceIp = request.sourceIp;
         } 
 
         /**
-         * <p>The page number of the current page in a paging query. Default value: 1.</p>
+         * <p>The page number of the current page returned for a paging query. Default value: 1.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -116,7 +130,7 @@ public class ListCompressFileDetectResultRequest extends Request {
         }
 
         /**
-         * <p>The unique identifier of the file. This parameter is required in practice. If this parameter is not specified, the API returns ServerError (500). The value must be the MD5 or SHA-256 hash of the file.</p>
+         * <p>The unique identifier of the file. This parameter is actually required. If it is not provided, the API returns a ServerError (500) error. The value must be the MD5 or SHA-256 hash of the file.</p>
          * 
          * <strong>example:</strong>
          * <p>0a212417e65c26ff133cfff28f6c****</p>
@@ -128,7 +142,7 @@ public class ListCompressFileDetectResultRequest extends Request {
         }
 
         /**
-         * <p>The maximum number of entries per page in a paging query. Default value: 20.</p>
+         * <p>The maximum number of entries returned per page for a paging query. Default value: 20.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -137,6 +151,15 @@ public class ListCompressFileDetectResultRequest extends Request {
         public Builder pageSize(Integer pageSize) {
             this.putQueryParameter("PageSize", pageSize);
             this.pageSize = pageSize;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

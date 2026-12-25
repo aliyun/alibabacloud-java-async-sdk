@@ -34,6 +34,10 @@ public class DescribeImageBuildRiskByKeyRequest extends Request {
     private Integer pageSize;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("RiskKey")
     private String riskKey;
 
@@ -47,6 +51,7 @@ public class DescribeImageBuildRiskByKeyRequest extends Request {
         this.imageUuid = builder.imageUuid;
         this.lang = builder.lang;
         this.pageSize = builder.pageSize;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.riskKey = builder.riskKey;
         this.status = builder.status;
     }
@@ -93,6 +98,13 @@ public class DescribeImageBuildRiskByKeyRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return riskKey
      */
     public String getRiskKey() {
@@ -111,6 +123,7 @@ public class DescribeImageBuildRiskByKeyRequest extends Request {
         private String imageUuid; 
         private String lang; 
         private Integer pageSize; 
+        private Long resourceDirectoryAccountId; 
         private String riskKey; 
         private Integer status; 
 
@@ -124,12 +137,13 @@ public class DescribeImageBuildRiskByKeyRequest extends Request {
             this.imageUuid = request.imageUuid;
             this.lang = request.lang;
             this.pageSize = request.pageSize;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.riskKey = request.riskKey;
             this.status = request.status;
         } 
 
         /**
-         * <p>The page number of the current page in a paged query. Default value: <strong>1</strong>.</p>
+         * <p>The page number of the current page in a paging query. Default value: <strong>1</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -153,9 +167,9 @@ public class DescribeImageBuildRiskByKeyRequest extends Request {
         }
 
         /**
-         * <p>The language of the content in the request and response. Valid values:</p>
+         * <p>The language of the request and response. Valid values:</p>
          * <ul>
-         * <li><strong>zh</strong>: Chinese</li>
+         * <li><strong>zh</strong>: Chinese.</li>
          * <li><strong>en</strong>: English.</li>
          * </ul>
          * 
@@ -169,9 +183,9 @@ public class DescribeImageBuildRiskByKeyRequest extends Request {
         }
 
         /**
-         * <p>The maximum number of entries per page in a paging query. Default value: 20. If you leave this parameter empty, 20 entries are returned per page.</p>
+         * <p>The maximum number of entries to return per page in a paging query. Default value: 20. If you do not specify this parameter, 20 entries are returned by default.</p>
          * <blockquote>
-         * <p>Do not leave PageSize empty.</p>
+         * <p>Specify a value for this parameter.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -184,9 +198,24 @@ public class DescribeImageBuildRiskByKeyRequest extends Request {
         }
 
         /**
+         * <p>The ID of the member account in the resource folder (Alibaba Cloud account).</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+            return this;
+        }
+
+        /**
          * <p>The key of the build risk rule.</p>
          * <blockquote>
-         * <p>You can call the <a href="~~DescribeImageBuildRiskList~~">DescribeImageBuildRiskList</a> operation to obtain this parameter.</p>
+         * <p>You can obtain this parameter by calling the <a href="~~DescribeImageBuildRiskList~~">DescribeImageBuildRiskList</a> operation.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -199,11 +228,11 @@ public class DescribeImageBuildRiskByKeyRequest extends Request {
         }
 
         /**
-         * <p>The status of the alert event to query. Valid values:</p>
+         * <p>The status of the alert events to query. Valid values:</p>
          * <ul>
-         * <li><strong>0</strong>: unhandled.</li>
-         * <li><strong>1</strong>: ignored.</li>
-         * <li><strong>2</strong>: false positive.</li>
+         * <li><strong>0</strong>: Unhandled.</li>
+         * <li><strong>1</strong>: Ignored.</li>
+         * <li><strong>2</strong>: False positive.</li>
          * </ul>
          * 
          * <strong>example:</strong>

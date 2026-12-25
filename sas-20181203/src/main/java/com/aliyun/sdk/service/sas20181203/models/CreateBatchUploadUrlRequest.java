@@ -99,7 +99,13 @@ public class CreateBatchUploadUrlRequest extends Request {
         }
 
         /**
-         * ResourceDirectoryAccountId.
+         * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+         * <blockquote>
+         * <p>Invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to retrieve this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
          */
         public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
             this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
@@ -110,7 +116,7 @@ public class CreateBatchUploadUrlRequest extends Request {
         /**
          * <p>The file type. Valid values:</p>
          * <ul>
-         * <li><strong>0</strong>: Unknown file type.</li>
+         * <li><strong>0</strong>: unknown file type</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 

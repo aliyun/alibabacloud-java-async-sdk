@@ -262,7 +262,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Security Center supports adding IDC probes only on IDC servers where the agent is installed.</p>
+     * <p>Security Center supports adding IDC probes only to IDC servers on which the Security Center agent is installed.</p>
      * 
      * @param request the request parameters of AddIdcProbe  AddIdcProbeRequest
      * @return AddIdcProbeResponse
@@ -355,7 +355,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>When you call this operation, the service connects to and verifies the target image repository. Make sure that the image repository address is accessible and that the username and password are valid.</p>
+     * <p>When this operation is called, the service actively connects to and verifies the target image repository. Make sure that the image repository address is accessible and the username and password are valid.</p>
      * 
      * @param request the request parameters of AddPrivateRegistry  AddPrivateRegistryRequest
      * @return AddPrivateRegistryResponse
@@ -394,7 +394,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Before calling this operation, call GetCurrentVersionPublish to check the account qualification. You can call this operation only if the returned BigCustomer value is true, which indicates that the account is qualified as a key customer.</p>
+     * <p>Before you call this operation, call GetCurrentVersionPublish to check the account qualifications. You can call this operation only if the returned value of BigCustomer is true, which indicates that the account has the key account qualification.</p>
      * 
      * @param request the request parameters of AddPublishBatch  AddPublishBatchRequest
      * @return AddPublishBatchResponse
@@ -415,7 +415,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Before calling this operation, make sure that the container file defense module is enabled for the current account. You can verify this by checking the IsNewContainerVersion field returned by the DescribeVersionConfig operation. If the module is not enabled, this operation returns error code -107.</p>
+     * <p>Before you call this operation, make sure that the container file defense module is enabled for your account. You can verify this by checking the IsNewContainerVersion field returned by the DescribeVersionConfig operation. If the module is not enabled, this operation returns error code -107.</p>
      * 
      * @param request the request parameters of AddSasContainerWebDefenseRule  AddSasContainerWebDefenseRuleRequest
      * @return AddSasContainerWebDefenseRuleResponse
@@ -820,7 +820,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Checks the remaining free fix quota for trial users without actually triggering vulnerability fixes.</p>
+     * <p>Validates the remaining free fix quota for trial users without actually triggering vulnerability fixes.</p>
      * 
      * @param request the request parameters of CheckTrialFixCount  CheckTrialFixCountRequest
      * @return CheckTrialFixCountResponse
@@ -1132,7 +1132,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Before you call this operation, make sure that your Security Center edition supports container runtime scanning. Call the <a href="~~DescribeVersionConfig~~">DescribeVersionConfig</a> operation and check whether the IsNewContainerVersion response parameter is set to true. A value of true indicates that you are authorized to perform container runtime scanning. If the value is false, upgrade your Security Center edition before you call this operation.</p>
+     * <p>Before you call this operation, make sure that your current Security Center edition supports container runtime scanning. Call the <a href="~~DescribeVersionConfig~~">DescribeVersionConfig</a> operation and check whether the IsNewContainerVersion response parameter is set to true. A value of true indicates that you are authorized to perform container runtime scanning. If the value is false, upgrade your Security Center edition before you call this operation.</p>
      * 
      * @param request the request parameters of CreateContainerScanTaskByAppName  CreateContainerScanTaskByAppNameRequest
      * @return CreateContainerScanTaskByAppNameResponse
@@ -1171,7 +1171,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Before calling this operation, call DescribeCustomizedDictUploadInfo to obtain the dictionary file upload information, including the host, key, and temporary access credentials. Upload the weak password dictionary file to the specified Object Storage Service (OSS) address, and then call this operation to import the file. After the dictionary is imported, you can query it by calling DescribeCustomizedDict or delete it by calling DeleteCustomizedDict.</p>
+     * <p>Before calling this operation, call DescribeCustomizedDictUploadInfo to obtain the dictionary file upload information (Host, Key, and temporary access credentials), upload the weak password dictionary file to the corresponding OSS address, and then call this operation to import the file. After the dictionary is imported, you can call DescribeCustomizedDict to query the dictionary or call DeleteCustomizedDict to delete it.</p>
      * 
      * @param request the request parameters of CreateCustomizedDict  CreateCustomizedDictRequest
      * @return CreateCustomizedDictResponse
@@ -1273,19 +1273,19 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Pushes a file to the cloud for detection.</p>
+     * <p>This operation pushes a file to the cloud for detection.</p>
      * <h3>File upload methods</h3>
-     * <p>Two file upload methods are supported: pre-upload and download URL.
-     * If you use the pre-upload method, confirm that the file is uploaded before you invoke this operation. For more information about how to upload a file, see the <a href="~~CreateFileDetectUploadUrl~~">CreateFileDetectUploadUrl</a> operation.
-     * If you use the download URL method, pass in a download URL that supports public network access by using the DownloadUrl parameter.</p>
+     * <p>File upload methods support pre-upload and download URLs.
+     * If you use the pre-upload method, confirm that the file is successfully uploaded before you invoke this operation. For more information about the file upload method, refer to the CreateFileDetectUploadUrl operation.
+     * If you use the download URL method, pass a download URL that supports public network access by using the DownloadUrl parameter.</p>
      * <h3>Unique file identifier</h3>
-     * <p>All file detection operations include the HashKey parameter, which specifies the unique identifier of the file to be detected and is used to query detection results.
-     * Calculate the HashKey before you call this operation. Only the MD5 or SHA-256 hash of the complete file content is supported.
-     * To calculate the MD5 or SHA-256 hash of the file content, perform the following steps:</p>
+     * <p>All file detection-related operations include the HashKey parameter, which indicates the unique identifier of the file to be detected and is used to query the detection result.
+     * Calculate the HashKey before you call the operation. Only the MD5 or SHA-256 hash of the complete file content is supported.
+     * You can calculate the MD5 or SHA-256 hash of the file content by performing the following steps:</p>
      * <ol>
-     * <li>Use the MD5 or SHA-256 algorithm to encrypt the data and generate a 128-bit or 256-bit hash value. Available libraries include Java MessageDigest and Python hashlib.</li>
-     * <li>Encode the generated hash value as a hexadecimal string. Available libraries include Java Codec and the Python hex function. Make sure the final string is a combination of digits and lowercase letters. The MD5 hash is 32 characters long, and the SHA-256 hash is 64 characters long.
-     * The push and query operations for a single detection must use the same HashKey. Otherwise, the detection cannot be correctly pushed and the results cannot be queried.</li>
+     * <li>Use the MD5 or SHA-256 algorithm to encrypt the data and generate a 128-bit or 256-bit hash value. Available tool libraries include the MessageDigest tool in Java and the hashlib library in Python.</li>
+     * <li>Encode the generated hash value into a hexadecimal string. Available tool libraries include the Codec tool in Java and the hex function in Python. Make sure that the final generated string is a combination of digits and lowercase English letters. An MD5 hash is 32 characters long, and a SHA-256 hash is 64 characters long.
+     * Note: The push and query operations for a single detection task must use the same HashKey. Otherwise, the detection cannot be pushed and the result cannot be queried correctly.</li>
      * </ol>
      * 
      * @param request the request parameters of CreateFileDetect  CreateFileDetectRequest
@@ -1343,13 +1343,13 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Retrieves file upload parameters. If the value of FileExist in the response parameters is true, the file to be checked already exists in the cloud and does not need to be uploaded. You can directly push the file for checking. If the value of FileExist is false, you must use the parameters returned by this operation to upload the file to the specified storage location by using form upload.
+     * <p>Retrieves file upload parameters through this operation. If the value of FileExist in the response parameters is true, the file to be checked already exists in the cloud. You do not need to upload the file again and can directly push it for checking. If the value of FileExist is false, you must use the parameters returned by this operation to upload the file to the specified storage location by using form upload.
      * The form upload service is provided by Object Storage Service (OSS). For more information, see <a href="https://help.aliyun.com/document_detail/84788.html">Form upload</a>.
-     * All file check-related operations include the HashKey parameter, which indicates the unique identifier of the file. Only the MD5 or SHA-256 hash value of the complete file content is supported. Calculate this value before you call the operation. Note that the push and query operations for a single file check must use the same HashKey. Otherwise, the check cannot be pushed and the results cannot be queried correctly.
-     * You can calculate the MD5 or SHA-256 hash value of the file content by performing the following steps:</p>
+     * All file checking-related operations include the HashKey parameter, which indicates the unique identifier of the file. Only the MD5 or SHA-256 hash of the complete file content is supported. Calculate this value before you call the operation. Note that the push and query operations for a single file check must use the same HashKey. Otherwise, the check and query results cannot be correctly pushed and queried.
+     * You can calculate the MD5 or SHA-256 hash of the file content by performing the following steps:</p>
      * <ol>
      * <li>Use the MD5 or SHA-256 algorithm to encrypt the data and generate a 128-bit or 256-bit hash value. Available tool libraries include the MessageDigest tool in Java and the hashlib library in Python.</li>
-     * <li>Encode the generated hash value into a hexadecimal string. Available tool libraries include the Codec tool in Java and the hex function in Python. Make sure that the final string is a combination of digits and lowercase letters. The MD5 string contains 32 characters, and the SHA-256 string contains 64 characters.</li>
+     * <li>Encode the generated hash value into a hexadecimal string. Available tool libraries include the Codec tool in Java and the hex function in Python. Make sure that the final string is a combination of digits and lowercase English letters. The MD5 string contains 32 characters, and the SHA-256 string contains 64 characters.</li>
      * </ol>
      * 
      * @param request the request parameters of CreateFileDetectUploadUrl  CreateFileDetectUploadUrlRequest
@@ -1508,7 +1508,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Before you call this operation to create a probe service, you must prepare the honeypot infrastructure. Purchase a probe authorization quota, and then call the CreateHoneypotNode operation to create a honeypot management node, the CreateHoneypotProbe operation to create a honeypot probe, and the CreateHoneypot operation to create a honeypot instance in sequence. You can call this operation only after the preceding resources are created.</p>
+     * <p>Before you call this operation to create a probe service, you must prepare the honeypot infrastructure. Purchase the probe authorization quota, and then call the CreateHoneypotNode operation to create a honeypot management node, the CreateHoneypotProbe operation to create a honeypot probe, and the CreateHoneypot operation to create a honeypot instance in sequence. You can call this operation only after the preceding resources are created.</p>
      * 
      * @param request the request parameters of CreateHoneypotProbeBind  CreateHoneypotProbeBindRequest
      * @return CreateHoneypotProbeBindResponse
@@ -1655,8 +1655,8 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>You must use the management account of a resource directory or the delegated administrator account of Security Center to call this operation.
-     * Before you use this operation for the first time, call EnableServiceAccessResourceDirectory to enable the multi-account management feature.</p>
+     * <p>You must call this operation by using the management account of a resource directory or the delegated administrator account of Security Center.
+     * Before you use this operation for the first time, call the EnableServiceAccessResourceDirectory operation to enable the multi-account management feature.</p>
      * 
      * @param request the request parameters of CreateMonitorAccount  CreateMonitorAccountRequest
      * @return CreateMonitorAccountResponse
@@ -1770,13 +1770,13 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Before calling this operation to create a malicious file detection task for an Object Storage Service (OSS) bucket, complete the following prerequisites in sequence:</p>
+     * <p>Before you call this operation to create a malicious file scan task for an Object Storage Service (OSS) bucket, you must complete the following prerequisites in sequence:</p>
      * <ol>
-     * <li>The malicious file detection feature for OSS is enabled for your Security Center instance.</li>
+     * <li>The malicious file scan feature for OSS is enabled for your Security Center instance.</li>
      * <li>The service-linked role AliyunServiceRoleForSas is created.</li>
      * <li>The OSS bucket to be scanned is created.</li>
      * <li>The RefreshOssBucketScanInfo operation is called to synchronize the OSS bucket information to Security Center.
-     * After completing these steps, you can call this operation to create a detection task.</li>
+     * After you complete the preceding steps, you can call this operation to create a scan task.</li>
      * </ol>
      * 
      * @param request the request parameters of CreateOssBucketScanTask  CreateOssBucketScanTaskRequest
@@ -1798,7 +1798,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Before calling this operation, call the <a href="~~PublicPreCheckImageScanTask~~">PublicPreCheckImageScanTask</a> operation to query the number of container images covered by the container image security scan and the number of consumed authorizations. Ensure that you have sufficient authorizations to prevent the image scan node from being interrupted due to insufficient authorizations.</p>
+     * <p>Before calling this operation, call the <a href="~~PublicPreCheckImageScanTask~~">PublicPreCheckImageScanTask</a> operation to query the number of container images to overwrite in container image security scans and the number of consumed authorizations. This ensures that you have sufficient authorizations for container image security scans and prevents a break in the image scan node due to insufficient authorizations.</p>
      * 
      * @param request the request parameters of CreateOssScanConfig  CreateOssScanConfigRequest
      * @return CreateOssScanConfigResponse
@@ -1819,7 +1819,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>You must use the management account of a resource directory or the delegated administrator account of Security Center to call this operation. Before you call this operation, you must enable the multi-account management feature by calling the <a href="~~EnableServiceAccessResourceDirectory~~">EnableServiceAccessResourceDirectory</a> operation.</p>
+     * <p>Use the management account of a resource directory or the delegated administrator account of Security Center to call this operation. Before calling this operation, enable the multi-account management feature by calling <a href="~~EnableServiceAccessResourceDirectory~~">EnableServiceAccessResourceDirectory</a>.</p>
      * 
      * @param request the request parameters of CreateRdDefaultSyncList  CreateRdDefaultSyncListRequest
      * @return CreateRdDefaultSyncListResponse
@@ -1840,7 +1840,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Before you call this operation, make sure that the backup client is installed on the target server by calling InstallBackupClient and at least one backup is completed. You can call DescribeBackupClients to query the online status of the backup client. You can call DescribeSnapshots to query the generated snapshots and obtain parameters such as SnapshotId, SnapshotHash, and VaultId.</p>
+     * <p>Before calling this operation, ensure that a backup client is installed on the target server by using InstallBackupClient and that at least one backup is completed. You can call DescribeBackupClients to query the online status of the backup client. You can call DescribeSnapshots to query generated snapshots and obtain parameters such as SnapshotId, SnapshotHash, and VaultId.</p>
      * 
      * @param request the request parameters of CreateRestoreJob  CreateRestoreJobRequest
      * @return CreateRestoreJobResponse
@@ -1861,7 +1861,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Enables the Security Center trial. Before you call this operation, call GetCanTrySas to check the trial eligibility and use the returned TryVersion and TryType values. You can enable the trial only when both CanTry and TryType are not 0.</p>
+     * <p>Enables the Security Center trial. Before you call this operation, call GetCanTrySas to query the trial eligibility and use the returned TryVersion and TryType values. You can enable the trial only when both CanTry and TryType are not 0.</p>
      * 
      * @param request the request parameters of CreateSasTrial  CreateSasTrialRequest
      * @return CreateSasTrialResponse
@@ -2915,7 +2915,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Call this operation by using the management account of the resource directory or the delegated administrator account of Security Center.</p>
+     * <p>To call this operation, you must use the management account of the resource directory or the delegated administrator account of Security Center. Before you use this operation for the first time, you must enable the multi-account management feature by calling EnableServiceAccessResourceDirectory. The account to be deleted must already exist in the resource directory. You can call ListAccountsInResourceDirectory to query member accounts.</p>
      * 
      * @param request the request parameters of DeleteMonitorAccount  DeleteMonitorAccountRequest
      * @return DeleteMonitorAccountResponse
@@ -4760,7 +4760,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Only users who have purchased Container Registry Enterprise instances can invoke this API operation.</p>
+     * <p>Only users who have purchased a Container Registry Enterprise instance can invoke this operation.</p>
      * 
      * @param request the request parameters of DescribeContainerStatistics  DescribeContainerStatisticsRequest
      * @return DescribeContainerStatisticsResponse
@@ -7164,7 +7164,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Only Security Center Enterprise or Ultimate Edition users can call this operation.</p>
+     * <p>Only users of Security Center Enterprise Edition or Ultimate Edition can call this API operation.</p>
      * 
      * @param request the request parameters of DescribePropertyUsageTop  DescribePropertyUsageTopRequest
      * @return DescribePropertyUsageTopResponse
@@ -7311,9 +7311,9 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>If the data on your servers is encrypted by ransomware, you can create a restoration task to restore the data on your servers by using backup data in Security Center.</p>
+     * <p>If your server data is compromised by ransomware, Security Center executes restoration tasks to restore the data on the server by using backup data.</p>
      * <blockquote>
-     * <p> After you enable an anti-ransomware policy, the data on your servers is backed up based on the policy. For more information about anti-ransomware policies, see <a href="https://help.aliyun.com/document_detail/164781.html">Manage protection policies</a>.</p>
+     * <p>When you enable an anti-ransomware protection policy, the anti-ransomware feature backs up your server data. For more information about anti-ransomware mitigation policies, see <a href="https://help.aliyun.com/document_detail/164781.html">Manage mitigation policies</a>.</p>
      * </blockquote>
      * 
      * @param request the request parameters of DescribeRestoreJobs  DescribeRestoreJobsRequest
@@ -9282,7 +9282,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>The application whitelist feature is in public preview. You cannot apply for a trial of the feature. If you applied for a trial of the feature or the feature is in use, you can call this operation.</p>
+     * <p>The application whitelist feature is in public preview and no longer accepts new applications. Users who have already applied for or are currently using this feature can call this operation as usual.</p>
      * 
      * @param request the request parameters of DescribeWhiteListProcess  DescribeWhiteListProcessRequest
      * @return DescribeWhiteListProcessResponse
@@ -9303,7 +9303,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>The application whitelist feature is in public preview. You cannot apply for a trial of the feature. If you applied for a trial of the feature or the feature is in use, you can call this operation.</p>
+     * <p>The application whitelist feature was in public preview and is no longer accepting new applications. Users who have already applied for or are currently using this feature can continue to call this API operation.</p>
      * 
      * @param request the request parameters of DescribeWhiteListStrategyList  DescribeWhiteListStrategyListRequest
      * @return DescribeWhiteListStrategyListResponse
@@ -9366,7 +9366,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>被测试的钉钉通知配置需已通过 CreateOrUpdateDingTalk 设置通知范围（ConfigList），否则本接口返回 400 错误。</p>
+     * <p>The DingTalk notification configuration to be tested must have its notification scope (ConfigList) configured by using CreateOrUpdateDingTalk. Otherwise, this operation returns a 400 error.</p>
      * 
      * @param request the request parameters of DingTalkOnlineTest  DingTalkOnlineTestRequest
      * @return DingTalkOnlineTestResponse
@@ -9387,7 +9387,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>暴力破解拦截记录由系统在检测到暴力破解攻击时自动生成，无法通过 API 创建；可通过 DescribeBruteForceRecords 查询当前账号已有的记录。CreateCustomBlockRecord 创建的是自定义拦截记录，与暴力破解拦截记录不是同一类数据，不能互相替代。</p>
+     * <p>Brute-force attack IP blocking records are automatically generated by the system when brute-force attacks are detected and cannot be created by using API operations. You can call the DescribeBruteForceRecords operation to query the existing records of the current account. The CreateCustomBlockRecord operation creates custom blocking records, which are a different type of data from brute-force attack blocking records and cannot be used as a substitute.</p>
      * 
      * @param request the request parameters of DisableBruteForceRecord  DisableBruteForceRecordRequest
      * @return DisableBruteForceRecordResponse
@@ -9767,7 +9767,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>If ClusterId is provided, the system reuses the discovered multi-cloud cluster identity of the current tenant. If ClusterId is not provided, the system generates installation information based on the original access method for self-managed clusters.</p>
+     * <p>If ClusterId is provided, the identity of the multi-cloud cluster discovered by the current tenant is reused. If ClusterId is not provided, the installation information is generated based on the original onboarding method for self-managed clusters.</p>
      * 
      * @param request the request parameters of GenerateK8sAccessInfo  GenerateK8sAccessInfoRequest
      * @return GenerateK8sAccessInfoResponse
@@ -9860,7 +9860,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Only users of the Ultimate edition of Security Center can call this operation.</p>
+     * <p>This operation is available only to users of the Ultimate edition of Security Center.</p>
      * 
      * @param request the request parameters of GetAegisContainerPluginRule  GetAegisContainerPluginRuleRequest
      * @return GetAegisContainerPluginRuleResponse
@@ -10958,17 +10958,17 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>You can retrieve detection results only for files that have been submitted for detection. Detection results are retained for 5 hours and can be queried repeatedly within this period. To submit files for detection, refer to <a href="~~CreateFileDetect~~">CreateFileDetect</a>.</p>
-     * <h3>File unique identifier</h3>
-     * <p>All file detection-related operations include the HashKey parameter, which represents the unique identifier of the file being detected and is used to query detection results. Only the MD5 or SHA-256 hash of the complete file content is supported.</p>
+     * <p>You can obtain detection results only for files that have been submitted for detection. The detection results are retained for 5 hours and can be queried repeatedly within this period. For more information about the API operation used to submit files for detection, see <a href="~~CreateFileDetect~~">CreateFileDetect</a>.</p>
+     * <h3>Unique file identifier</h3>
+     * <p>All API operations related to file detection include the HashKey parameter, which represents the unique identifier of the file being detected and is used to query the detection results. Only the MD5 or SHA-256 hash of the complete file content is supported.</p>
      * <h3>Query detection results</h3>
-     * <p>You can filter file properties by using the FileLabel field in the Ext extension field. For example, you can combine the encrypted and Zip properties to filter encrypted archives. Supported file labels for compressed file types: Zip, RAR, 7-Zip, XAR, ZLib, GZip, and tar. You can use the Highlight field in the Ext extension field to locate malicious code segments in web shell files. The Highlight field is a list type. Each element in the list corresponds to a code range, and the numbers represent the offset in characters from the beginning of the file.
-     * Before querying file detection results, complete the following steps in order:</p>
+     * <p>You can filter file attributes by using the FileLabel field in the Ext extension field. For example, you can filter encrypted compressed packages by combining the encrypted and Zip attributes. Supported file tags for compressed file types include Zip, RAR, 7-Zip, XAR, ZLib, GZip, and tar. You can locate malicious code segments in web shell files by using the Highlight field in the Ext extension field. The Highlight field is of the list type. Each element in the list corresponds to a code range, and the number indicates the character offset relative to the file header.
+     * Before querying file detection results, complete the following steps in sequence:</p>
      * <ol>
-     * <li>Call <a href="~~CreateFileDetectUploadUrl~~">CreateFileDetectUploadUrl</a> to obtain OSS upload parameters.</li>
+     * <li>Call <a href="~~CreateFileDetectUploadUrl~~">CreateFileDetectUploadUrl</a> to obtain the OSS upload parameters.</li>
      * <li>Use the returned signature information to upload the file to OSS by using a form. For more information about the upload method, see <a href="https://www.alibabacloud.com/help/zh/oss/developer-reference/postobject">OSS PostObject form upload documentation</a>.</li>
      * <li>Call <a href="~~CreateFileDetect~~">CreateFileDetect</a> to submit a file detection task.</li>
-     * <li>Call <a href="~~GetFileDetectResult~~">GetFileDetectResult</a> to query the detection result.</li>
+     * <li>Call <a href="~~GetFileDetectResult~~">GetFileDetectResult</a> to query the detection results.</li>
      * </ol>
      * 
      * @param request the request parameters of GetFileDetectResult  GetFileDetectResultRequest
@@ -12696,7 +12696,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Queries the list of assets for agentless detection.</p>
+     * <p>Queries the list of assets for agentless scanning.</p>
      * 
      * @param request the request parameters of ListAgentlessAsset  ListAgentlessAssetRequest
      * @return ListAgentlessAssetResponse
@@ -13533,18 +13533,18 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Only files that have been submitted for detection and identified as compressed archives can be queried through this operation. Detection results are retained for 5 hours and can be queried repeatedly within that period. To submit a file for detection, refer to <a href="~~CreateFileDetect~~">CreateFileDetect</a>. To retrieve the detection result of the compressed archive file itself, refer to <a href="~~GetFileDetectResult~~">GetFileDetectResult</a>.
-     * All file detection operations include the HashKey parameter, which represents the unique identifier of a file.
+     * <p>Only files that have been submitted for detection and identified as compressed archives can use this operation to obtain the list of file detection results. The detection results are retained for 5 hours and can be queried repeatedly within this period. To submit a file for detection, refer to the CreateFileDetect operation. To obtain the detection results of the compressed archive itself, refer to the GetFileDetectResult operation.
+     * All file detection-related operations include the HashKey parameter, which represents the unique identifier of the file.
      * In the malicious file detection scenario (Type is 0), only the MD5 or SHA-256 hash of the complete file content is supported. Calculate this value before calling the operation.
      * In the Skill compressed archive detection scenario (Type is 6), obtain the value from the response of the CreateFileDetect operation.
-     * Note that the submission and query operations for a single detection must use the same HashKey. Otherwise, the detection cannot be correctly submitted or the results cannot be correctly queried.</p>
+     * Note that the submission and query operations for a single detection task must use the same HashKey. Otherwise, the detection cannot be submitted and the results cannot be queried correctly.</p>
      * <h3>Compressed archive detection workflow</h3>
-     * <p>To retrieve the detection results of files within a compressed archive, complete the following four steps in order:</p>
+     * <p>To obtain the file detection results in a compressed archive, complete the following four steps in sequence:</p>
      * <ol>
-     * <li>Call the <a href="~~CreateFileDetectUploadUrl~~">CreateFileDetectUploadUrl</a> operation to obtain a file upload URL.</li>
+     * <li>Call the <a href="~~CreateFileDetectUploadUrl~~">CreateFileDetectUploadUrl</a> operation to obtain the file upload URL.</li>
      * <li>Upload the file to be detected to OSS.</li>
      * <li>Call the <a href="~~CreateFileDetect~~">CreateFileDetect</a> operation to submit the file for detection, and set the Decompress parameter to true.</li>
-     * <li>Call this operation (ListCompressFileDetectResult) to query the detection results of files within the compressed archive.</li>
+     * <li>Call this operation (ListCompressFileDetectResult) to query the detection results of the files in the compressed archive.</li>
      * </ol>
      * 
      * @param request the request parameters of ListCompressFileDetectResult  ListCompressFileDetectResultRequest
@@ -14336,7 +14336,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>You can search for assets by conditions such as the instance ID, instance name, VPC ID, region, and public IP address. You can also configure logical relationships between different search conditions to find assets that meet multiple conditions.</p>
+     * <p>You can search for assets by instance ID, instance name, VPC ID, region, or public IP address. You can also configure logical relationships between search conditions to find assets that match multiple criteria.</p>
      * 
      * @param request the request parameters of ListMultiUserInstances  ListMultiUserInstancesRequest
      * @return ListMultiUserInstancesResponse
@@ -15144,8 +15144,8 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Before you call this operation, you must enable the multi-account management feature by calling EnableServiceAccessResourceDirectory. Make sure that the accounts specified in AccountIds exist in the resource directory. You can call ListAccountsInResourceDirectory to query the IDs of member accounts.
-     * Only the management account or a delegated administrator account of the resource directory can call EnableServiceAccessResourceDirectory. Otherwise, the ManageOnly error is returned. The accounts specified in AccountIds must be added to the monitored account list of the resource directory. Otherwise, the AccountIdNotInResourceDirectory error is returned.</p>
+     * <p>Before you call this operation, you must call EnableServiceAccessResourceDirectory to enable the multi-account management feature. Make sure that the accounts specified in AccountIds exist in the resource directory. You can call ListAccountsInResourceDirectory to query the IDs of member accounts.
+     * Only the management account or delegated administrator account of a resource directory can call EnableServiceAccessResourceDirectory. Otherwise, the ManageOnly error is returned. The accounts specified in AccountIds must be added to the monitored account list of the resource directory. Otherwise, the AccountIdNotInResourceDirectory error is returned.</p>
      * 
      * @param request the request parameters of MarkMonitorAccounts  MarkMonitorAccountsRequest
      * @return MarkMonitorAccountsResponse
@@ -15390,7 +15390,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Logs cannot be recovered after they are cleared. Perform log export and store the logs locally before you call this operation to clear the logs and release storage capacity.</p>
+     * <p>Logs cannot be recovered after they are cleared. Perform log export and store the logs locally before calling this operation to clear the logs and release storage capacity.</p>
      * 
      * @param request the request parameters of ModifyClearLogstoreStorage  ModifyClearLogstoreStorageRequest
      * @return ModifyClearLogstoreStorageResponse

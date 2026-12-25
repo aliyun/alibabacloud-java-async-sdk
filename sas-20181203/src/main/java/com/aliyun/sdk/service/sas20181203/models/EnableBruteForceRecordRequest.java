@@ -35,6 +35,10 @@ public class EnableBruteForceRecordRequest extends Request {
     private String port;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("ResourceOwnerId")
     private Long resourceOwnerId;
 
@@ -49,6 +53,7 @@ public class EnableBruteForceRecordRequest extends Request {
         this.bound = builder.bound;
         this.id = builder.id;
         this.port = builder.port;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.resourceOwnerId = builder.resourceOwnerId;
         this.uuid = builder.uuid;
     }
@@ -95,6 +100,13 @@ public class EnableBruteForceRecordRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return resourceOwnerId
      */
     public Long getResourceOwnerId() {
@@ -113,6 +125,7 @@ public class EnableBruteForceRecordRequest extends Request {
         private String bound; 
         private Long id; 
         private String port; 
+        private Long resourceDirectoryAccountId; 
         private Long resourceOwnerId; 
         private String uuid; 
 
@@ -126,6 +139,7 @@ public class EnableBruteForceRecordRequest extends Request {
             this.bound = request.bound;
             this.id = request.id;
             this.port = request.port;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.resourceOwnerId = request.resourceOwnerId;
             this.uuid = request.uuid;
         } 
@@ -183,6 +197,15 @@ public class EnableBruteForceRecordRequest extends Request {
         public Builder port(String port) {
             this.putQueryParameter("Port", port);
             this.port = port;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

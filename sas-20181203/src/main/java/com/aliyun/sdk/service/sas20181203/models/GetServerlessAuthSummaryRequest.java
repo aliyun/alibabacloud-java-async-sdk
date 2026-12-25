@@ -26,6 +26,10 @@ public class GetServerlessAuthSummaryRequest extends Request {
     private String machineType;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("VendorType")
     private String vendorType;
 
@@ -33,6 +37,7 @@ public class GetServerlessAuthSummaryRequest extends Request {
         super(builder);
         this.appRegionId = builder.appRegionId;
         this.machineType = builder.machineType;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.vendorType = builder.vendorType;
     }
 
@@ -64,6 +69,13 @@ public class GetServerlessAuthSummaryRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return vendorType
      */
     public String getVendorType() {
@@ -73,6 +85,7 @@ public class GetServerlessAuthSummaryRequest extends Request {
     public static final class Builder extends Request.Builder<GetServerlessAuthSummaryRequest, Builder> {
         private String appRegionId; 
         private String machineType; 
+        private Long resourceDirectoryAccountId; 
         private String vendorType; 
 
         private Builder() {
@@ -83,6 +96,7 @@ public class GetServerlessAuthSummaryRequest extends Request {
             super(request);
             this.appRegionId = request.appRegionId;
             this.machineType = request.machineType;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.vendorType = request.vendorType;
         } 
 
@@ -111,6 +125,15 @@ public class GetServerlessAuthSummaryRequest extends Request {
         public Builder machineType(String machineType) {
             this.putQueryParameter("MachineType", machineType);
             this.machineType = machineType;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

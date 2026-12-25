@@ -30,6 +30,10 @@ public class ModifyAccessKeyLeakDealRequest extends Request {
     private String remark;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("Type")
     @com.aliyun.core.annotation.Validation(required = true)
     private String type;
@@ -39,6 +43,7 @@ public class ModifyAccessKeyLeakDealRequest extends Request {
         this.id = builder.id;
         this.idList = builder.idList;
         this.remark = builder.remark;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.type = builder.type;
     }
 
@@ -77,6 +82,13 @@ public class ModifyAccessKeyLeakDealRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return type
      */
     public String getType() {
@@ -87,6 +99,7 @@ public class ModifyAccessKeyLeakDealRequest extends Request {
         private Long id; 
         private java.util.List<Long> idList; 
         private String remark; 
+        private Long resourceDirectoryAccountId; 
         private String type; 
 
         private Builder() {
@@ -98,6 +111,7 @@ public class ModifyAccessKeyLeakDealRequest extends Request {
             this.id = request.id;
             this.idList = request.idList;
             this.remark = request.remark;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.type = request.type;
         } 
 
@@ -134,6 +148,15 @@ public class ModifyAccessKeyLeakDealRequest extends Request {
         public Builder remark(String remark) {
             this.putQueryParameter("Remark", remark);
             this.remark = remark;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

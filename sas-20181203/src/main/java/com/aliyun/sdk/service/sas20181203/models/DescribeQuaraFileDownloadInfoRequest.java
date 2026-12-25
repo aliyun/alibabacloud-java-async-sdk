@@ -25,10 +25,15 @@ public class DescribeQuaraFileDownloadInfoRequest extends Request {
     @com.aliyun.core.annotation.NameInMap("QuaraFileId")
     private Integer quaraFileId;
 
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
     private DescribeQuaraFileDownloadInfoRequest(Builder builder) {
         super(builder);
         this.from = builder.from;
         this.quaraFileId = builder.quaraFileId;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
     }
 
     public static Builder builder() {
@@ -58,9 +63,17 @@ public class DescribeQuaraFileDownloadInfoRequest extends Request {
         return this.quaraFileId;
     }
 
+    /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
     public static final class Builder extends Request.Builder<DescribeQuaraFileDownloadInfoRequest, Builder> {
         private String from; 
         private Integer quaraFileId; 
+        private Long resourceDirectoryAccountId; 
 
         private Builder() {
             super();
@@ -70,6 +83,7 @@ public class DescribeQuaraFileDownloadInfoRequest extends Request {
             super(request);
             this.from = request.from;
             this.quaraFileId = request.quaraFileId;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
         } 
 
         /**
@@ -93,6 +107,15 @@ public class DescribeQuaraFileDownloadInfoRequest extends Request {
         public Builder quaraFileId(Integer quaraFileId) {
             this.putQueryParameter("QuaraFileId", quaraFileId);
             this.quaraFileId = quaraFileId;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

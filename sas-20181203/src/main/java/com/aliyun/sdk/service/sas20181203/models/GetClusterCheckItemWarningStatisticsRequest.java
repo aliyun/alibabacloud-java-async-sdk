@@ -22,12 +22,17 @@ public class GetClusterCheckItemWarningStatisticsRequest extends Request {
     private String clusterId;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("Uuid")
     private String uuid;
 
     private GetClusterCheckItemWarningStatisticsRequest(Builder builder) {
         super(builder);
         this.clusterId = builder.clusterId;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.uuid = builder.uuid;
     }
 
@@ -52,6 +57,13 @@ public class GetClusterCheckItemWarningStatisticsRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return uuid
      */
     public String getUuid() {
@@ -60,6 +72,7 @@ public class GetClusterCheckItemWarningStatisticsRequest extends Request {
 
     public static final class Builder extends Request.Builder<GetClusterCheckItemWarningStatisticsRequest, Builder> {
         private String clusterId; 
+        private Long resourceDirectoryAccountId; 
         private String uuid; 
 
         private Builder() {
@@ -69,14 +82,12 @@ public class GetClusterCheckItemWarningStatisticsRequest extends Request {
         private Builder(GetClusterCheckItemWarningStatisticsRequest request) {
             super(request);
             this.clusterId = request.clusterId;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.uuid = request.uuid;
         } 
 
         /**
-         * <p>The ID of the container cluster that you want to query.</p>
-         * <blockquote>
-         * <p>Call the <a href="https://help.aliyun.com/document_detail/182997.html">DescribeGroupedContainerInstances</a> operation to obtain this parameter.</p>
-         * </blockquote>
+         * <p>The ID of the container cluster to query. You can call the <a href="https://help.aliyun.com/document_detail/182997.html">DescribeGroupedContainerInstances</a> operation to obtain this parameter.</p>
          * 
          * <strong>example:</strong>
          * <p>cd49575861a3044d49c954e4b3911****</p>
@@ -88,10 +99,19 @@ public class GetClusterCheckItemWarningStatisticsRequest extends Request {
         }
 
         /**
-         * <p>The UUID of the server.</p>
-         * <blockquote>
-         * <p>Call the <a href="~~DescribeCloudCenterInstances~~">DescribeCloudCenterInstances</a> operation to obtain this parameter.</p>
-         * </blockquote>
+         * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account). You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+            return this;
+        }
+
+        /**
+         * <p>The UUID of the server. You can call the <a href="~~DescribeCloudCenterInstances~~">DescribeCloudCenterInstances</a> operation to obtain this parameter.</p>
          * 
          * <strong>example:</strong>
          * <p>ae1527a9-2308-46ab-b10a-48ae7ff7****</p>

@@ -217,7 +217,7 @@ public class ListClusterCheckResultResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The regulation ID of the check item.</p>
+             * <p>The requirement ID of the check item.</p>
              * 
              * <strong>example:</strong>
              * <p>2</p>
@@ -228,7 +228,7 @@ public class ListClusterCheckResultResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The display name of the regulation for the check item.</p>
+             * <p>The display name of the requirement for the check item.</p>
              * 
              * <strong>example:</strong>
              * <p>Alibaba cloud OSS best security practices</p>
@@ -531,7 +531,7 @@ public class ListClusterCheckResultResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The standard, regulation, and section information associated with the check result.</p>
+             * <p>The standards, requirements, and sections associated with the check result.</p>
              */
             public Builder checkPolicies(java.util.List<CheckPolicies> checkPolicies) {
                 this.checkPolicies = checkPolicies;
@@ -552,7 +552,7 @@ public class ListClusterCheckResultResponseBody extends TeaModel {
             /**
              * <p>The source type of the Threat Detection Service check item. Valid values:</p>
              * <ul>
-             * <li><strong>CUSTOM</strong>: Custom.</li>
+             * <li><strong>CUSTOM</strong>: User-defined.</li>
              * <li><strong>SYSTEM</strong>: Predefined by the Threat Detection Service platform.</li>
              * </ul>
              * 
@@ -615,7 +615,7 @@ public class ListClusterCheckResultResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The timestamp of the last check. Unit: milliseconds.</p>
+             * <p>The timestamp of the latest check. Unit: milliseconds.</p>
              * 
              * <strong>example:</strong>
              * <p>1657793398000</p>
@@ -671,10 +671,10 @@ public class ListClusterCheckResultResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Specifies whether the check item requires enabling data delivery for ActionTrail for more than 30 days to build a behavior baseline. Valid values:</p>
+             * <p>Specifies whether the check item requires ActionTrail data delivery to be enabled for more than 30 days to build a behavior baseline. Valid values:</p>
              * <ul>
-             * <li><strong>1</strong>: Yes.</li>
-             * <li><strong>0</strong>: No.</li>
+             * <li><strong>1</strong>: Required.</li>
+             * <li><strong>0</strong>: Not required.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -687,11 +687,11 @@ public class ListClusterCheckResultResponseBody extends TeaModel {
 
             /**
              * <p>The vendor of the asset. Valid values:</p>
-             * <p>0: Alibaba Cloud
-             * 3: Third-party cloud
-             * 4: Third-party cloud
-             * 5: Third-party cloud
-             * 7: Third-party cloud</p>
+             * <p>0: Alibaba Cloud.
+             * 3: Other cloud provider.
+             * 4: Other cloud provider.
+             * 5: Other cloud provider.
+             * 7: Other cloud provider.</p>
              * 
              * <strong>example:</strong>
              * <p>0</p>
@@ -787,7 +787,7 @@ public class ListClusterCheckResultResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The number of data entries returned on the current page during paging in a paged query.</p>
+             * <p>The number of data entries returned on the current page for paging in a paged query.</p>
              * 
              * <strong>example:</strong>
              * <p>20</p>
@@ -798,7 +798,7 @@ public class ListClusterCheckResultResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The page number of the current page during paging in a paged query.</p>
+             * <p>The page number of the current page for paging in a paged query.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -809,7 +809,7 @@ public class ListClusterCheckResultResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of alerting events to return on each page during paging in a paged query. Default value: <strong>20</strong>, which indicates that 20 alerting events are displayed on each page.</p>
+             * <p>The number of alerting events to return on each page for paging in a paged query. Default value: <strong>20</strong>, which indicates that 20 alerting events are displayed on each page.</p>
              * 
              * <strong>example:</strong>
              * <p>20</p>

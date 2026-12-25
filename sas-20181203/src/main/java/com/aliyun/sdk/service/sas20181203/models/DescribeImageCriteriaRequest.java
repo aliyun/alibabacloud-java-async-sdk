@@ -22,12 +22,17 @@ public class DescribeImageCriteriaRequest extends Request {
     private String criteriaScene;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("Value")
     private String value;
 
     private DescribeImageCriteriaRequest(Builder builder) {
         super(builder);
         this.criteriaScene = builder.criteriaScene;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.value = builder.value;
     }
 
@@ -52,6 +57,13 @@ public class DescribeImageCriteriaRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return value
      */
     public String getValue() {
@@ -60,6 +72,7 @@ public class DescribeImageCriteriaRequest extends Request {
 
     public static final class Builder extends Request.Builder<DescribeImageCriteriaRequest, Builder> {
         private String criteriaScene; 
+        private Long resourceDirectoryAccountId; 
         private String value; 
 
         private Builder() {
@@ -69,6 +82,7 @@ public class DescribeImageCriteriaRequest extends Request {
         private Builder(DescribeImageCriteriaRequest request) {
             super(request);
             this.criteriaScene = request.criteriaScene;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.value = request.value;
         } 
 
@@ -81,6 +95,15 @@ public class DescribeImageCriteriaRequest extends Request {
         public Builder criteriaScene(String criteriaScene) {
             this.putQueryParameter("CriteriaScene", criteriaScene);
             this.criteriaScene = criteriaScene;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

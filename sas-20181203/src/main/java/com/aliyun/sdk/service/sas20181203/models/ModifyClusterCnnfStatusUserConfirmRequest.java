@@ -22,12 +22,17 @@ public class ModifyClusterCnnfStatusUserConfirmRequest extends Request {
     private java.util.List<String> clusterIds;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("UserConfirm")
     private Boolean userConfirm;
 
     private ModifyClusterCnnfStatusUserConfirmRequest(Builder builder) {
         super(builder);
         this.clusterIds = builder.clusterIds;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.userConfirm = builder.userConfirm;
     }
 
@@ -52,6 +57,13 @@ public class ModifyClusterCnnfStatusUserConfirmRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return userConfirm
      */
     public Boolean getUserConfirm() {
@@ -60,6 +72,7 @@ public class ModifyClusterCnnfStatusUserConfirmRequest extends Request {
 
     public static final class Builder extends Request.Builder<ModifyClusterCnnfStatusUserConfirmRequest, Builder> {
         private java.util.List<String> clusterIds; 
+        private Long resourceDirectoryAccountId; 
         private Boolean userConfirm; 
 
         private Builder() {
@@ -69,11 +82,12 @@ public class ModifyClusterCnnfStatusUserConfirmRequest extends Request {
         private Builder(ModifyClusterCnnfStatusUserConfirmRequest request) {
             super(request);
             this.clusterIds = request.clusterIds;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.userConfirm = request.userConfirm;
         } 
 
         /**
-         * <p>The cluster IDs.</p>
+         * <p>The list of cluster IDs.</p>
          */
         public Builder clusterIds(java.util.List<String> clusterIds) {
             this.putQueryParameter("ClusterIds", clusterIds);
@@ -82,10 +96,21 @@ public class ModifyClusterCnnfStatusUserConfirmRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to fix the blocking status of the cluster. Valid values:</p>
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+            return this;
+        }
+
+        /**
+         * <p>Specifies whether to fix the cluster interception status. Valid values:</p>
          * <ul>
-         * <li>true: yes</li>
-         * <li>false: no</li>
+         * <li><p>true: Fix the cluster interception status.</p>
+         * </li>
+         * <li><p>false: Do not fix the cluster interception status.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>

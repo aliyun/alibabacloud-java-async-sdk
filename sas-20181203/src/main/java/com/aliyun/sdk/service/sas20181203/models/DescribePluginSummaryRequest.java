@@ -25,10 +25,15 @@ public class DescribePluginSummaryRequest extends Request {
     @com.aliyun.core.annotation.NameInMap("PluginName")
     private String pluginName;
 
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
     private DescribePluginSummaryRequest(Builder builder) {
         super(builder);
         this.lang = builder.lang;
         this.pluginName = builder.pluginName;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
     }
 
     public static Builder builder() {
@@ -58,9 +63,17 @@ public class DescribePluginSummaryRequest extends Request {
         return this.pluginName;
     }
 
+    /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
     public static final class Builder extends Request.Builder<DescribePluginSummaryRequest, Builder> {
         private String lang; 
         private String pluginName; 
+        private Long resourceDirectoryAccountId; 
 
         private Builder() {
             super();
@@ -70,6 +83,7 @@ public class DescribePluginSummaryRequest extends Request {
             super(request);
             this.lang = request.lang;
             this.pluginName = request.pluginName;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
         } 
 
         /**
@@ -112,6 +126,15 @@ public class DescribePluginSummaryRequest extends Request {
         public Builder pluginName(String pluginName) {
             this.putQueryParameter("PluginName", pluginName);
             this.pluginName = pluginName;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

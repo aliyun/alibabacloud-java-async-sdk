@@ -33,12 +33,17 @@ public class GetOpaClusterNamespaceListRequest extends Request {
     @com.aliyun.core.annotation.NameInMap("PageSize")
     private Integer pageSize;
 
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
     private GetOpaClusterNamespaceListRequest(Builder builder) {
         super(builder);
         this.clusterId = builder.clusterId;
         this.currentPage = builder.currentPage;
         this.nameSpaceName = builder.nameSpaceName;
         this.pageSize = builder.pageSize;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
     }
 
     public static Builder builder() {
@@ -82,11 +87,19 @@ public class GetOpaClusterNamespaceListRequest extends Request {
         return this.pageSize;
     }
 
+    /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
     public static final class Builder extends Request.Builder<GetOpaClusterNamespaceListRequest, Builder> {
         private String clusterId; 
         private Integer currentPage; 
         private String nameSpaceName; 
         private Integer pageSize; 
+        private Long resourceDirectoryAccountId; 
 
         private Builder() {
             super();
@@ -98,13 +111,11 @@ public class GetOpaClusterNamespaceListRequest extends Request {
             this.currentPage = request.currentPage;
             this.nameSpaceName = request.nameSpaceName;
             this.pageSize = request.pageSize;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
         } 
 
         /**
-         * <p>The ID of the cluster that you want to query.</p>
-         * <blockquote>
-         * <p>You can call the <a href="~~DescribeGroupedContainerInstances~~">DescribeGroupedContainerInstances</a> operation to query the IDs of clusters.</p>
-         * </blockquote>
+         * <p>The ID of the cluster to query. You can call the <a href="~~DescribeGroupedContainerInstances~~">DescribeGroupedContainerInstances</a> operation to obtain this value.</p>
          * 
          * <strong>example:</strong>
          * <p>ca0faf43e33904ecbb6c695df7906****</p>
@@ -116,7 +127,7 @@ public class GetOpaClusterNamespaceListRequest extends Request {
         }
 
         /**
-         * <p>The page number.</p>
+         * <p>The number of the current page in a paging query.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -128,7 +139,7 @@ public class GetOpaClusterNamespaceListRequest extends Request {
         }
 
         /**
-         * <p>The name of the namespace.</p>
+         * <p>The namespace name.</p>
          * 
          * <strong>example:</strong>
          * <p>sit</p>
@@ -140,7 +151,7 @@ public class GetOpaClusterNamespaceListRequest extends Request {
         }
 
         /**
-         * <p>The number of entries per page. Default value: <strong>20</strong>.</p>
+         * <p>The maximum number of entries to return per page in a paging query. Default value: <strong>20</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -148,6 +159,15 @@ public class GetOpaClusterNamespaceListRequest extends Request {
         public Builder pageSize(Integer pageSize) {
             this.putQueryParameter("PageSize", pageSize);
             this.pageSize = pageSize;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

@@ -32,6 +32,10 @@ public class ListPublishBatchRequest extends Request {
     private Integer pageSize;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("UpgradeVersion")
     @com.aliyun.core.annotation.Validation(required = true)
     private String upgradeVersion;
@@ -41,6 +45,7 @@ public class ListPublishBatchRequest extends Request {
         this.batchName = builder.batchName;
         this.currentPage = builder.currentPage;
         this.pageSize = builder.pageSize;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.upgradeVersion = builder.upgradeVersion;
     }
 
@@ -79,6 +84,13 @@ public class ListPublishBatchRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return upgradeVersion
      */
     public String getUpgradeVersion() {
@@ -89,6 +101,7 @@ public class ListPublishBatchRequest extends Request {
         private String batchName; 
         private Integer currentPage; 
         private Integer pageSize; 
+        private Long resourceDirectoryAccountId; 
         private String upgradeVersion; 
 
         private Builder() {
@@ -100,6 +113,7 @@ public class ListPublishBatchRequest extends Request {
             this.batchName = request.batchName;
             this.currentPage = request.currentPage;
             this.pageSize = request.pageSize;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.upgradeVersion = request.upgradeVersion;
         } 
 
@@ -129,7 +143,7 @@ public class ListPublishBatchRequest extends Request {
         }
 
         /**
-         * <p>The maximum number of entries to return per page in a paging query.</p>
+         * <p>The maximum number of entries to return on each page in a paging query.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -138,6 +152,15 @@ public class ListPublishBatchRequest extends Request {
         public Builder pageSize(Integer pageSize) {
             this.putQueryParameter("PageSize", pageSize);
             this.pageSize = pageSize;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

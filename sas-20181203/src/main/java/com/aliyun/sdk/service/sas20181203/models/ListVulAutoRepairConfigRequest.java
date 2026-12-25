@@ -35,6 +35,10 @@ public class ListVulAutoRepairConfigRequest extends Request {
     private Integer pageSize;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("Type")
     private String type;
 
@@ -44,6 +48,7 @@ public class ListVulAutoRepairConfigRequest extends Request {
         this.currentPage = builder.currentPage;
         this.lang = builder.lang;
         this.pageSize = builder.pageSize;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.type = builder.type;
     }
 
@@ -89,6 +94,13 @@ public class ListVulAutoRepairConfigRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return type
      */
     public String getType() {
@@ -100,6 +112,7 @@ public class ListVulAutoRepairConfigRequest extends Request {
         private Integer currentPage; 
         private String lang; 
         private Integer pageSize; 
+        private Long resourceDirectoryAccountId; 
         private String type; 
 
         private Builder() {
@@ -112,6 +125,7 @@ public class ListVulAutoRepairConfigRequest extends Request {
             this.currentPage = request.currentPage;
             this.lang = request.lang;
             this.pageSize = request.pageSize;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.type = request.type;
         } 
 
@@ -128,7 +142,7 @@ public class ListVulAutoRepairConfigRequest extends Request {
         }
 
         /**
-         * <p>The page number of the page to return. Default value: <strong>1</strong>, which indicates that the first page is returned.</p>
+         * <p>The page number of the returned page. Default value: <strong>1</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -142,7 +156,7 @@ public class ListVulAutoRepairConfigRequest extends Request {
         /**
          * <p>The language of the request and response. Default value: <strong>zh</strong>. Valid values:</p>
          * <ul>
-         * <li><strong>zh</strong>: Chinese</li>
+         * <li><strong>zh</strong>: Chinese.</li>
          * <li><strong>en</strong>: English.</li>
          * </ul>
          * 
@@ -156,7 +170,7 @@ public class ListVulAutoRepairConfigRequest extends Request {
         }
 
         /**
-         * <p>The number of entries per page in a paged query. Default value: <strong>10</strong>, which indicates that 10 auto-fix vulnerability configurations are displayed per page.</p>
+         * <p>The settings for the number of automatically fixable vulnerability configurations to return on each page in a paged query. Default value: <strong>10</strong>, which indicates that 10 automatically fixable vulnerability configurations are displayed on each page.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -168,9 +182,18 @@ public class ListVulAutoRepairConfigRequest extends Request {
         }
 
         /**
-         * <p>The type of the vulnerability. Valid values:</p>
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+            return this;
+        }
+
+        /**
+         * <p>The vulnerability type. Valid values:</p>
          * <ul>
-         * <li><strong>cve</strong>: Linux software vulnerability</li>
+         * <li><strong>cve</strong>: Linux software vulnerability.</li>
          * <li><strong>sys</strong>: Windows system vulnerability.</li>
          * </ul>
          * 

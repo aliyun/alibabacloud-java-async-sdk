@@ -38,6 +38,10 @@ public class ModifyAttestorRequest extends Request {
     private String remark;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("ResourceOwnerId")
     private Long resourceOwnerId;
 
@@ -52,6 +56,7 @@ public class ModifyAttestorRequest extends Request {
         this.keyVersionId = builder.keyVersionId;
         this.name = builder.name;
         this.remark = builder.remark;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.resourceOwnerId = builder.resourceOwnerId;
         this.sourceIp = builder.sourceIp;
     }
@@ -105,6 +110,13 @@ public class ModifyAttestorRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return resourceOwnerId
      */
     public Long getResourceOwnerId() {
@@ -124,6 +136,7 @@ public class ModifyAttestorRequest extends Request {
         private String keyVersionId; 
         private String name; 
         private String remark; 
+        private Long resourceDirectoryAccountId; 
         private Long resourceOwnerId; 
         private String sourceIp; 
 
@@ -138,6 +151,7 @@ public class ModifyAttestorRequest extends Request {
             this.keyVersionId = request.keyVersionId;
             this.name = request.name;
             this.remark = request.remark;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.resourceOwnerId = request.resourceOwnerId;
             this.sourceIp = request.sourceIp;
         } 
@@ -155,7 +169,7 @@ public class ModifyAttestorRequest extends Request {
         }
 
         /**
-         * <p>The region ID of the Key Management Service (KMS) key.</p>
+         * <p>The region ID of the KMS key.</p>
          * 
          * <strong>example:</strong>
          * <p>cn-hangzhou</p>
@@ -167,7 +181,7 @@ public class ModifyAttestorRequest extends Request {
         }
 
         /**
-         * <p>The version ID of the KMS key.</p>
+         * <p>The ID of the KMS key version.</p>
          * 
          * <strong>example:</strong>
          * <p>key-****</p>
@@ -179,7 +193,10 @@ public class ModifyAttestorRequest extends Request {
         }
 
         /**
-         * <p>The name of the witness.</p>
+         * <p>The name of the attester.</p>
+         * <blockquote>
+         * <p>Note: This parameter is required. If it is not provided, the API returns an InvalidParam error (HTTP 400) with the error message &quot;The parameter Name should not be empty&quot;.</p>
+         * </blockquote>
          * 
          * <strong>example:</strong>
          * <p>attestor-auto-ad5316</p>
@@ -191,7 +208,7 @@ public class ModifyAttestorRequest extends Request {
         }
 
         /**
-         * <p>The description.</p>
+         * <p>The remark.</p>
          * 
          * <strong>example:</strong>
          * <p>remark</p>
@@ -199,6 +216,15 @@ public class ModifyAttestorRequest extends Request {
         public Builder remark(String remark) {
             this.putQueryParameter("Remark", remark);
             this.remark = remark;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 
@@ -212,7 +238,7 @@ public class ModifyAttestorRequest extends Request {
         }
 
         /**
-         * <p>The source IP address of the request.</p>
+         * <p>The source IP address.</p>
          * 
          * <strong>example:</strong>
          * <p>1.2.XX.XX</p>

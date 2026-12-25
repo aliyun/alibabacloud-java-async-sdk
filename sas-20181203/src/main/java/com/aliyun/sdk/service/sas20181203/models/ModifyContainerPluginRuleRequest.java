@@ -26,6 +26,10 @@ public class ModifyContainerPluginRuleRequest extends Request {
     private Integer mode;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("RuleId")
     @com.aliyun.core.annotation.Validation(required = true)
     private Integer ruleId;
@@ -50,6 +54,7 @@ public class ModifyContainerPluginRuleRequest extends Request {
         super(builder);
         this.lang = builder.lang;
         this.mode = builder.mode;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.ruleId = builder.ruleId;
         this.ruleName = builder.ruleName;
         this.ruleType = builder.ruleType;
@@ -82,6 +87,13 @@ public class ModifyContainerPluginRuleRequest extends Request {
      */
     public Integer getMode() {
         return this.mode;
+    }
+
+    /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     /**
@@ -122,6 +134,7 @@ public class ModifyContainerPluginRuleRequest extends Request {
     public static final class Builder extends Request.Builder<ModifyContainerPluginRuleRequest, Builder> {
         private String lang; 
         private Integer mode; 
+        private Long resourceDirectoryAccountId; 
         private Integer ruleId; 
         private String ruleName; 
         private Integer ruleType; 
@@ -136,6 +149,7 @@ public class ModifyContainerPluginRuleRequest extends Request {
             super(request);
             this.lang = request.lang;
             this.mode = request.mode;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.ruleId = request.ruleId;
             this.ruleName = request.ruleName;
             this.ruleType = request.ruleType;
@@ -144,10 +158,10 @@ public class ModifyContainerPluginRuleRequest extends Request {
         } 
 
         /**
-         * <p>The language type for requests and responses. Default value: <strong>zh</strong>. Valid values:</p>
+         * <p>The language type of the request and response messages. Default value: <strong>zh</strong>. Valid values:</p>
          * <ul>
          * <li><strong>zh</strong>: Chinese</li>
-         * <li><strong>en</strong>: English.</li>
+         * <li><strong>en</strong>: English</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -162,8 +176,8 @@ public class ModifyContainerPluginRuleRequest extends Request {
         /**
          * <p>The action mode of the rule. Valid values:</p>
          * <ul>
-         * <li><strong>1</strong>: Alert.</li>
-         * <li><strong>2</strong>: Block.</li>
+         * <li><strong>1</strong>: alert</li>
+         * <li><strong>2</strong>: block</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -176,9 +190,18 @@ public class ModifyContainerPluginRuleRequest extends Request {
         }
 
         /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+            return this;
+        }
+
+        /**
          * <p>The rule ID.</p>
          * <blockquote>
-         * <p>You can call the <a href="https://help.aliyun.com/document_detail/2623606.html">ListSasContainerWebDefenseRule</a> operation to obtain this parameter.</p>
+         * <p>You can call the <a href="https://help.aliyun.com/document_detail/2623606.html">ListSasContainerWebDefenseRule</a> operation to query the value of this parameter.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -206,8 +229,8 @@ public class ModifyContainerPluginRuleRequest extends Request {
         /**
          * <p>The rule type. Valid values:</p>
          * <ul>
-         * <li><strong>0</strong>: User-defined.</li>
-         * <li><strong>1</strong>: System built-in.</li>
+         * <li><strong>0</strong>: custom</li>
+         * <li><strong>1</strong>: built-in</li>
          * </ul>
          * 
          * <strong>example:</strong>

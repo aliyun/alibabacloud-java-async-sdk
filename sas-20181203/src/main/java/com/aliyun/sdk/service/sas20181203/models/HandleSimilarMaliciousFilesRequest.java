@@ -32,6 +32,10 @@ public class HandleSimilarMaliciousFilesRequest extends Request {
     private String operation;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("ScanRange")
     private String scanRange;
 
@@ -44,6 +48,7 @@ public class HandleSimilarMaliciousFilesRequest extends Request {
         this.eventId = builder.eventId;
         this.lang = builder.lang;
         this.operation = builder.operation;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.scanRange = builder.scanRange;
         this.scenario = builder.scenario;
     }
@@ -83,6 +88,13 @@ public class HandleSimilarMaliciousFilesRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return scanRange
      */
     public String getScanRange() {
@@ -100,6 +112,7 @@ public class HandleSimilarMaliciousFilesRequest extends Request {
         private Long eventId; 
         private String lang; 
         private String operation; 
+        private Long resourceDirectoryAccountId; 
         private String scanRange; 
         private String scenario; 
 
@@ -112,6 +125,7 @@ public class HandleSimilarMaliciousFilesRequest extends Request {
             this.eventId = request.eventId;
             this.lang = request.lang;
             this.operation = request.operation;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.scanRange = request.scanRange;
             this.scenario = request.scenario;
         } 
@@ -130,7 +144,7 @@ public class HandleSimilarMaliciousFilesRequest extends Request {
         }
 
         /**
-         * <p>The language of the request and response. Valid values:</p>
+         * <p>The language of the request and response messages. Valid values:</p>
          * <ul>
          * <li><strong>zh</strong>: Chinese.</li>
          * <li><strong>en</strong>: English.</li>
@@ -148,10 +162,10 @@ public class HandleSimilarMaliciousFilesRequest extends Request {
         /**
          * <p>The handling action. Valid values:</p>
          * <ul>
-         * <li>addWhitelist: Adds the alert to the whitelist.</li>
-         * <li>offWhitelist: Removes the alert from the whitelist.</li>
-         * <li>offline_handled: Marks the alert as handled offline.</li>
-         * <li>mark_mis_info: Submits the alert as a false positive.</li>
+         * <li>addWhitelist: Adds to the whitelist.</li>
+         * <li>offWhitelist: Removes from the whitelist.</li>
+         * <li>offline_handled: Handled offline.</li>
+         * <li>mark_mis_info: Submits as a false positive.</li>
          * <li>ignore: Ignores the alert.</li>
          * </ul>
          * <p>This parameter is required.</p>
@@ -166,7 +180,16 @@ public class HandleSimilarMaliciousFilesRequest extends Request {
         }
 
         /**
-         * <p>The file source. Valid values:</p>
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+            return this;
+        }
+
+        /**
+         * <p>The source of the file. Valid values:</p>
          * <ul>
          * <li>agentless: Host detection.</li>
          * <li>ecs_snapshot: User snapshot detection.</li>
@@ -185,8 +208,8 @@ public class HandleSimilarMaliciousFilesRequest extends Request {
         /**
          * <p>The scenario for batch processing. Valid values:</p>
          * <ul>
-         * <li>same_file_md5: The same file MD5.</li>
-         * <li>default: The same alerting type. This is the default value.</li>
+         * <li>same_file_md5: Same file MD5.</li>
+         * <li>default: Same alerting type. This is the default value.</li>
          * </ul>
          * 
          * <strong>example:</strong>

@@ -18,12 +18,17 @@ import com.aliyun.sdk.gateway.pop.models.*;
  */
 public class DescribeScanTaskProgressRequest extends Request {
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("TaskId")
     @com.aliyun.core.annotation.Validation(required = true)
     private Long taskId;
 
     private DescribeScanTaskProgressRequest(Builder builder) {
         super(builder);
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.taskId = builder.taskId;
     }
 
@@ -41,6 +46,13 @@ public class DescribeScanTaskProgressRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return taskId
      */
     public Long getTaskId() {
@@ -48,6 +60,7 @@ public class DescribeScanTaskProgressRequest extends Request {
     }
 
     public static final class Builder extends Request.Builder<DescribeScanTaskProgressRequest, Builder> {
+        private Long resourceDirectoryAccountId; 
         private Long taskId; 
 
         private Builder() {
@@ -56,13 +69,23 @@ public class DescribeScanTaskProgressRequest extends Request {
 
         private Builder(DescribeScanTaskProgressRequest request) {
             super(request);
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.taskId = request.taskId;
         } 
 
         /**
-         * <p>The ID of the virus scan task that you want to query.</p>
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+            return this;
+        }
+
+        /**
+         * <p>The ID of the virus scan task to query.</p>
          * <blockquote>
-         * <p>You can call the <a href="~~StartVirusScanTask~~">StartVirusScanTask</a> operation to obtain this parameter.</p>
+         * <p>You can call the <a href="~~StartVirusScanTask~~">StartVirusScanTask</a> operation to retrieve this parameter.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 

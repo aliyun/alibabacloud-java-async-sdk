@@ -18,6 +18,10 @@ import com.aliyun.sdk.gateway.pop.models.*;
  */
 public class DescribeInstanceVulStatisticsRequest extends Request {
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("Types")
     private String types;
 
@@ -28,6 +32,7 @@ public class DescribeInstanceVulStatisticsRequest extends Request {
 
     private DescribeInstanceVulStatisticsRequest(Builder builder) {
         super(builder);
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.types = builder.types;
         this.uuid = builder.uuid;
     }
@@ -46,6 +51,13 @@ public class DescribeInstanceVulStatisticsRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return types
      */
     public String getTypes() {
@@ -60,6 +72,7 @@ public class DescribeInstanceVulStatisticsRequest extends Request {
     }
 
     public static final class Builder extends Request.Builder<DescribeInstanceVulStatisticsRequest, Builder> {
+        private Long resourceDirectoryAccountId; 
         private String types; 
         private String uuid; 
 
@@ -69,12 +82,22 @@ public class DescribeInstanceVulStatisticsRequest extends Request {
 
         private Builder(DescribeInstanceVulStatisticsRequest request) {
             super(request);
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.types = request.types;
             this.uuid = request.uuid;
         } 
 
         /**
-         * <p>The vulnerability types for serverless assets. Valid values:</p>
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+            return this;
+        }
+
+        /**
+         * <p>The vulnerability types of serverless assets. Valid values:</p>
          * <ul>
          * <li><p><strong>sca</strong>: middleware vulnerabilities</p>
          * </li>
@@ -82,7 +105,7 @@ public class DescribeInstanceVulStatisticsRequest extends Request {
          * </li>
          * </ul>
          * <blockquote>
-         * <p>Serverless assets currently support only application vulnerability scanning.</p>
+         * <p>Serverless assets support only application vulnerability scanning.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -95,7 +118,7 @@ public class DescribeInstanceVulStatisticsRequest extends Request {
         }
 
         /**
-         * <p>The UUID of the asset instance to query.</p>
+         * <p>The UUID of the asset instance that you want to query.</p>
          * <blockquote>
          * <p>You can call the <a href="~~DescribeCloudCenterInstances~~">DescribeCloudCenterInstances</a> operation to obtain this parameter.</p>
          * </blockquote>

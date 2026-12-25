@@ -27,10 +27,15 @@ public class ModifyHybridProxyPolicyRequest extends Request {
     @com.aliyun.core.annotation.Validation(required = true)
     private String policyInfo;
 
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
     private ModifyHybridProxyPolicyRequest(Builder builder) {
         super(builder);
         this.clusterName = builder.clusterName;
         this.policyInfo = builder.policyInfo;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
     }
 
     public static Builder builder() {
@@ -60,9 +65,17 @@ public class ModifyHybridProxyPolicyRequest extends Request {
         return this.policyInfo;
     }
 
+    /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
     public static final class Builder extends Request.Builder<ModifyHybridProxyPolicyRequest, Builder> {
         private String clusterName; 
         private String policyInfo; 
+        private Long resourceDirectoryAccountId; 
 
         private Builder() {
             super();
@@ -72,6 +85,7 @@ public class ModifyHybridProxyPolicyRequest extends Request {
             super(request);
             this.clusterName = request.clusterName;
             this.policyInfo = request.policyInfo;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
         } 
 
         /**
@@ -88,7 +102,7 @@ public class ModifyHybridProxyPolicyRequest extends Request {
         }
 
         /**
-         * <p>The policy of the proxy cluster.</p>
+         * <p>Specifies the policy information of the proxy cluster. The value must be a JSON string.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -120,6 +134,21 @@ public class ModifyHybridProxyPolicyRequest extends Request {
         public Builder policyInfo(String policyInfo) {
             this.putQueryParameter("PolicyInfo", policyInfo);
             this.policyInfo = policyInfo;
+            return this;
+        }
+
+        /**
+         * <p>The ID of the member accounts in the resource folder. The ID is an Alibaba Cloud account ID.</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain the value of this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

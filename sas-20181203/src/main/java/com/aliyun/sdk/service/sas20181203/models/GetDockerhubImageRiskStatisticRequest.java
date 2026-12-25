@@ -18,11 +18,16 @@ import com.aliyun.sdk.gateway.pop.models.*;
  */
 public class GetDockerhubImageRiskStatisticRequest extends Request {
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("Types")
     private java.util.List<String> types;
 
     private GetDockerhubImageRiskStatisticRequest(Builder builder) {
         super(builder);
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.types = builder.types;
     }
 
@@ -40,6 +45,13 @@ public class GetDockerhubImageRiskStatisticRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return types
      */
     public java.util.List<String> getTypes() {
@@ -47,6 +59,7 @@ public class GetDockerhubImageRiskStatisticRequest extends Request {
     }
 
     public static final class Builder extends Request.Builder<GetDockerhubImageRiskStatisticRequest, Builder> {
+        private Long resourceDirectoryAccountId; 
         private java.util.List<String> types; 
 
         private Builder() {
@@ -55,11 +68,24 @@ public class GetDockerhubImageRiskStatisticRequest extends Request {
 
         private Builder(GetDockerhubImageRiskStatisticRequest request) {
             super(request);
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.types = request.types;
         } 
 
         /**
-         * <p>The image risk types to query. This parameter is required. You must specify at least one valid value. If this parameter is not specified or all specified values are invalid, the API returns HTTP 400 and the error code -101.</p>
+         * <p>The ID of member accounts in the resource folder (Alibaba Cloud account). You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+            return this;
+        }
+
+        /**
+         * <p>The image risk types to query. This parameter is required. Specify at least one valid value. If this parameter is not specified or all specified values are invalid, the API returns HTTP 400 and error code -101.</p>
          */
         public Builder types(java.util.List<String> types) {
             this.putQueryParameter("Types", types);

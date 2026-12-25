@@ -22,9 +22,14 @@ public class MarkMonitorAccountsRequest extends Request {
     @com.aliyun.core.annotation.Validation(required = true)
     private String accountIds;
 
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
     private MarkMonitorAccountsRequest(Builder builder) {
         super(builder);
         this.accountIds = builder.accountIds;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
     }
 
     public static Builder builder() {
@@ -47,8 +52,16 @@ public class MarkMonitorAccountsRequest extends Request {
         return this.accountIds;
     }
 
+    /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
     public static final class Builder extends Request.Builder<MarkMonitorAccountsRequest, Builder> {
         private String accountIds; 
+        private Long resourceDirectoryAccountId; 
 
         private Builder() {
             super();
@@ -57,6 +70,7 @@ public class MarkMonitorAccountsRequest extends Request {
         private Builder(MarkMonitorAccountsRequest request) {
             super(request);
             this.accountIds = request.accountIds;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
         } 
 
         /**
@@ -69,6 +83,21 @@ public class MarkMonitorAccountsRequest extends Request {
         public Builder accountIds(String accountIds) {
             this.putQueryParameter("AccountIds", accountIds);
             this.accountIds = accountIds;
+            return this;
+        }
+
+        /**
+         * <p>The ID of the member accounts (Alibaba Cloud account) in the resource folder.</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

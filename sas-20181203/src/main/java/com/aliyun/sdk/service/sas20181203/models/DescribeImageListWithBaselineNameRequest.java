@@ -83,6 +83,10 @@ public class DescribeImageListWithBaselineNameRequest extends Request {
     private String repoNamespace;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("ScanRange")
     private java.util.List<String> scanRange;
 
@@ -104,6 +108,7 @@ public class DescribeImageListWithBaselineNameRequest extends Request {
         this.repoInstanceId = builder.repoInstanceId;
         this.repoName = builder.repoName;
         this.repoNamespace = builder.repoNamespace;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.scanRange = builder.scanRange;
     }
 
@@ -233,6 +238,13 @@ public class DescribeImageListWithBaselineNameRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return scanRange
      */
     public java.util.List<String> getScanRange() {
@@ -256,6 +268,7 @@ public class DescribeImageListWithBaselineNameRequest extends Request {
         private String repoInstanceId; 
         private String repoName; 
         private String repoNamespace; 
+        private Long resourceDirectoryAccountId; 
         private java.util.List<String> scanRange; 
 
         private Builder() {
@@ -280,6 +293,7 @@ public class DescribeImageListWithBaselineNameRequest extends Request {
             this.repoInstanceId = request.repoInstanceId;
             this.repoName = request.repoName;
             this.repoNamespace = request.repoNamespace;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.scanRange = request.scanRange;
         } 
 
@@ -351,7 +365,7 @@ public class DescribeImageListWithBaselineNameRequest extends Request {
          * <p>The query type for the baseline. Valid values:</p>
          * <ul>
          * <li><strong>BaselineNameAlias</strong>: baseline name</li>
-         * <li><strong>BaselineClassAlias</strong>: baseline classification</li>
+         * <li><strong>BaselineClassAlias</strong>: baseline category</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -428,7 +442,7 @@ public class DescribeImageListWithBaselineNameRequest extends Request {
         }
 
         /**
-         * <p>The Settings for the number of image baseline check result details to return on each page in a paged query. Default value: <strong>10</strong>, which indicates that 10 image baseline check result details are displayed on each page during paging.</p>
+         * <p>The Settings for the number of image baseline check result details to return on each page in a paged query. Default value: <strong>10</strong>, which indicates that 10 image baseline check result details are displayed on each page for paging.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -488,7 +502,16 @@ public class DescribeImageListWithBaselineNameRequest extends Request {
         }
 
         /**
-         * <p>The collection of scan ranges.</p>
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+            return this;
+        }
+
+        /**
+         * <p>The scan scopes.</p>
          */
         public Builder scanRange(java.util.List<String> scanRange) {
             this.putQueryParameter("ScanRange", scanRange);

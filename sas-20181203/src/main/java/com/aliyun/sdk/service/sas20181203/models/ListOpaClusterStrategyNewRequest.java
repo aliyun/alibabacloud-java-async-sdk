@@ -34,6 +34,10 @@ public class ListOpaClusterStrategyNewRequest extends Request {
     private Integer pageSize;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("StrategyName")
     private java.util.List<String> strategyName;
 
@@ -43,6 +47,7 @@ public class ListOpaClusterStrategyNewRequest extends Request {
         this.imageName = builder.imageName;
         this.label = builder.label;
         this.pageSize = builder.pageSize;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.strategyName = builder.strategyName;
     }
 
@@ -88,6 +93,13 @@ public class ListOpaClusterStrategyNewRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return strategyName
      */
     public java.util.List<String> getStrategyName() {
@@ -99,6 +111,7 @@ public class ListOpaClusterStrategyNewRequest extends Request {
         private java.util.List<String> imageName; 
         private java.util.List<String> label; 
         private Integer pageSize; 
+        private Long resourceDirectoryAccountId; 
         private java.util.List<String> strategyName; 
 
         private Builder() {
@@ -111,11 +124,12 @@ public class ListOpaClusterStrategyNewRequest extends Request {
             this.imageName = request.imageName;
             this.label = request.label;
             this.pageSize = request.pageSize;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.strategyName = request.strategyName;
         } 
 
         /**
-         * <p>The page number of the current page in a paged query.</p>
+         * <p>The page number during paging in a paged query.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -145,7 +159,7 @@ public class ListOpaClusterStrategyNewRequest extends Request {
         }
 
         /**
-         * <p>The number of entries per page in a paged query.</p>
+         * <p>The number of entries to display on the current page during paging in a paged query.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -157,7 +171,22 @@ public class ListOpaClusterStrategyNewRequest extends Request {
         }
 
         /**
-         * <p>The policy name.</p>
+         * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+            return this;
+        }
+
+        /**
+         * <p>The Policy Name.</p>
          */
         public Builder strategyName(java.util.List<String> strategyName) {
             this.putQueryParameter("StrategyName", strategyName);

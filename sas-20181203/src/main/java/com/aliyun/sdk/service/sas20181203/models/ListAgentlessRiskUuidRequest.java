@@ -50,6 +50,10 @@ public class ListAgentlessRiskUuidRequest extends Request {
     private Integer pageSize;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("Risk")
     private Boolean risk;
 
@@ -71,6 +75,7 @@ public class ListAgentlessRiskUuidRequest extends Request {
         this.lang = builder.lang;
         this.machineName = builder.machineName;
         this.pageSize = builder.pageSize;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.risk = builder.risk;
         this.targetName = builder.targetName;
         this.targetType = builder.targetType;
@@ -146,6 +151,13 @@ public class ListAgentlessRiskUuidRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return risk
      */
     public Boolean getRisk() {
@@ -175,6 +187,7 @@ public class ListAgentlessRiskUuidRequest extends Request {
         private String lang; 
         private String machineName; 
         private Integer pageSize; 
+        private Long resourceDirectoryAccountId; 
         private Boolean risk; 
         private String targetName; 
         private Integer targetType; 
@@ -193,13 +206,14 @@ public class ListAgentlessRiskUuidRequest extends Request {
             this.lang = request.lang;
             this.machineName = request.machineName;
             this.pageSize = request.pageSize;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.risk = request.risk;
             this.targetName = request.targetName;
             this.targetType = request.targetType;
         } 
 
         /**
-         * <p>The page number of the current page for paging in a paged query.</p>
+         * <p>The page number of the current page for paging.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -261,8 +275,8 @@ public class ListAgentlessRiskUuidRequest extends Request {
         /**
          * <p>The language of the report. Valid values:</p>
          * <ul>
-         * <li><code>zh</code>: Chinese.</li>
-         * <li><code>en</code>: English.</li>
+         * <li><code>zh</code>: Chinese</li>
+         * <li><code>en</code>: English</li>
          * </ul>
          * <p>If this parameter is not specified or is left empty, a Chinese report is returned by default.</p>
          * 
@@ -276,7 +290,7 @@ public class ListAgentlessRiskUuidRequest extends Request {
         }
 
         /**
-         * <p>The name of the instance.</p>
+         * <p>The instance name.</p>
          * 
          * <strong>example:</strong>
          * <p>oracle-win-001****</p>
@@ -288,7 +302,7 @@ public class ListAgentlessRiskUuidRequest extends Request {
         }
 
         /**
-         * <p>The maximum number of entries to return on each page for paging in a paged query.</p>
+         * <p>The maximum number of entries to return on each page for paging.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -296,6 +310,15 @@ public class ListAgentlessRiskUuidRequest extends Request {
         public Builder pageSize(Integer pageSize) {
             this.putQueryParameter("PageSize", pageSize);
             this.pageSize = pageSize;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

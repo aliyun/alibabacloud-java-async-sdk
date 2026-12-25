@@ -38,6 +38,10 @@ public class DescribeWhiteListEffectiveAssetsRequest extends Request {
     private String remark;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("SourceIp")
     private String sourceIp;
 
@@ -52,6 +56,7 @@ public class DescribeWhiteListEffectiveAssetsRequest extends Request {
         this.needStatistics = builder.needStatistics;
         this.pageSize = builder.pageSize;
         this.remark = builder.remark;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.sourceIp = builder.sourceIp;
         this.strategyId = builder.strategyId;
     }
@@ -105,6 +110,13 @@ public class DescribeWhiteListEffectiveAssetsRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return sourceIp
      */
     public String getSourceIp() {
@@ -124,6 +136,7 @@ public class DescribeWhiteListEffectiveAssetsRequest extends Request {
         private Integer needStatistics; 
         private Integer pageSize; 
         private String remark; 
+        private Long resourceDirectoryAccountId; 
         private String sourceIp; 
         private Long strategyId; 
 
@@ -138,6 +151,7 @@ public class DescribeWhiteListEffectiveAssetsRequest extends Request {
             this.needStatistics = request.needStatistics;
             this.pageSize = request.pageSize;
             this.remark = request.remark;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.sourceIp = request.sourceIp;
             this.strategyId = request.strategyId;
         } 
@@ -210,6 +224,15 @@ public class DescribeWhiteListEffectiveAssetsRequest extends Request {
         public Builder remark(String remark) {
             this.putQueryParameter("Remark", remark);
             this.remark = remark;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

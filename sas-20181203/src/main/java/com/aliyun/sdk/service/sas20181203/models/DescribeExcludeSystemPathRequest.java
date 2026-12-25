@@ -89,7 +89,7 @@ public class DescribeExcludeSystemPathRequest extends Request {
         } 
 
         /**
-         * <p>The page number of the page to return. Default value: 1, which indicates that the first page is returned.</p>
+         * <p>Specifies the number of the page to return. Default value: 1.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -102,7 +102,7 @@ public class DescribeExcludeSystemPathRequest extends Request {
         }
 
         /**
-         * <p>The maximum number of entries to return on each page when paging is used for a paged query.</p>
+         * <p>Specifies the maximum number of entries to return on each page during paging for a paged query.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -115,7 +115,10 @@ public class DescribeExcludeSystemPathRequest extends Request {
         }
 
         /**
-         * ResourceDirectoryAccountId.
+         * <p>The ID of the member accounts in the resource folder, which is an Alibaba Cloud account. You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
          */
         public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
             this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);

@@ -116,7 +116,7 @@ public class CheckTrialFixCountRequest extends Request {
         } 
 
         /**
-         * <p>The information about the vulnerability to be handled. This parameter is in JSON format and contains the following fields:</p>
+         * <p>The information about the vulnerability to be handled. This parameter is in JSON format and includes the following fields:</p>
          * <ul>
          * <li><strong>name</strong>: The name of the vulnerability.</li>
          * <li><strong>uuid</strong>: The UUID of the server where the vulnerability exists.</li>
@@ -141,7 +141,13 @@ public class CheckTrialFixCountRequest extends Request {
         }
 
         /**
-         * ResourceDirectoryAccountId.
+         * <p>The ID of the member accounts in the resource folder. The ID is an Alibaba Cloud account ID.</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
          */
         public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
             this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
@@ -177,7 +183,7 @@ public class CheckTrialFixCountRequest extends Request {
         }
 
         /**
-         * <p>The list of vulnerability names.</p>
+         * <p>The collection of vulnerability names.</p>
          */
         public Builder vulNames(java.util.List<String> vulNames) {
             this.putQueryParameter("VulNames", vulNames);

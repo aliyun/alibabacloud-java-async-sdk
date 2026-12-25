@@ -18,12 +18,17 @@ import com.aliyun.sdk.gateway.pop.models.*;
  */
 public class FinishGuidTaskRequest extends Request {
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("TaskTypeName")
     @com.aliyun.core.annotation.Validation(required = true)
     private String taskTypeName;
 
     private FinishGuidTaskRequest(Builder builder) {
         super(builder);
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.taskTypeName = builder.taskTypeName;
     }
 
@@ -41,6 +46,13 @@ public class FinishGuidTaskRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return taskTypeName
      */
     public String getTaskTypeName() {
@@ -48,6 +60,7 @@ public class FinishGuidTaskRequest extends Request {
     }
 
     public static final class Builder extends Request.Builder<FinishGuidTaskRequest, Builder> {
+        private Long resourceDirectoryAccountId; 
         private String taskTypeName; 
 
         private Builder() {
@@ -56,8 +69,18 @@ public class FinishGuidTaskRequest extends Request {
 
         private Builder(FinishGuidTaskRequest request) {
             super(request);
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.taskTypeName = request.taskTypeName;
         } 
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+            return this;
+        }
 
         /**
          * <p>The name of the task type.</p>
