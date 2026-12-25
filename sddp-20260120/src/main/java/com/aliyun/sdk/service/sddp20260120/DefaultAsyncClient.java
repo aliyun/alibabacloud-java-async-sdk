@@ -175,6 +175,51 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
+     * <h3>Submit a detection task</h3>
+     * <p>Call DetectOssObject in the region where the bucket is located. Pass BucketRegionId, BucketName, ObjectKey, and TemplateId, and omit ResultId. Save the returned ResultId for subsequent queries. Omitting ResultId each time submits a new task.
+     * The following example uses template 10 to detect a CSV file. Replace the template ID and object information in the example with actual values.</p>
+     * <pre><code class="language-text">BucketRegionId=cn-zhangjiakou
+     * BucketName=example-bucket
+     * ObjectKey=examples/devices.csv
+     * TemplateId=10
+     * </code></pre>
+     * <h3>Query detection results</h3>
+     * <p>Use the account that submitted the task to call DetectOssObject again in the same region. Keep BucketRegionId, BucketName, and ObjectKey unchanged, and pass the ResultId returned during submission. You can omit TemplateId at this time.
+     * The following is an example of query parameters. Replace ResultId with the value returned during submission.</p>
+     * <pre><code class="language-text">BucketRegionId=cn-zhangjiakou
+     * BucketName=example-bucket
+     * ObjectKey=examples/devices.csv
+     * ResultId=832bce4f-2bb5-40cb-9777-b4502ac955af
+     * </code></pre>
+     * <ul>
+     * <li>PROCESSING indicates that detection is in progress. Use the same ResultId to query again later.</li>
+     * <li>SUCCESS indicates that detection is complete. Read Result.IsSensitive to determine whether sensitive data is matched.</li>
+     * <li>FAILED indicates that detection failed. Troubleshoot the issue based on ErrorMessage.
+     * The task status cache is retained for 24 hours. Query it promptly. If scan_not_found is returned, verify the account, region, bucket, object name, and ResultId. You must resubmit the task after the task record expires.</li>
+     * </ul>
+     * <h3>Interpret matched results</h3>
+     * <p>For example, if one rule in a file is matched 100 times and the API returns 10 samples, RuleCount is 1, Count for the rule is 100, and SensitiveCount is 10.
+     * Data in SensitiveData may contain the original sensitive text. Restrict access permissions and avoid writing samples directly to logs.</p>
+     * 
+     * @param request the request parameters of DetectOssObject  DetectOssObjectRequest
+     * @return DetectOssObjectResponse
+     */
+    @Override
+    public CompletableFuture<DetectOssObjectResponse> detectOssObject(DetectOssObjectRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("DetectOssObject").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(DetectOssObjectResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<DetectOssObjectResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * <b>description</b> :
      * <p>Queries the permission statistics of database accounts in the current region by product scope. Plaintext accounts correspond to FullAccessCount. Restricted access and decryption-prohibited accounts are counted in RestrictedAccessCount and NoneAccessCount, respectively. The number of accounts without configured permissions can be obtained by subtracting the number of the preceding three types of accounts from TotalCount. This operation does not accept filter conditions such as instances, databases, tables, or columns.
      * Parameter examples are for format illustration only. Replace them with the region, resource identity, and configuration values obtained from the current account when you invoke this operation.
      * Use the service registration endpoint of the region where the target asset resides and configure the Settings for the common parameter RegionId, such as cn-zhangjiakou. The product encoding and instance identity must be consistent with those of the target asset.</p>
