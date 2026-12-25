@@ -162,7 +162,7 @@ public class DescribeDdosEventRequest extends Request {
         } 
 
         /**
-         * <p>The end time of the DDoS attack events to query. The time is a UNIX timestamp in seconds.</p>
+         * <p>The end time of the DDoS attack events to query. The value is a UNIX timestamp. Unit: seconds.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -175,10 +175,7 @@ public class DescribeDdosEventRequest extends Request {
         }
 
         /**
-         * <p>The ID of the Anti-DDoS Origin instance to query.</p>
-         * <blockquote>
-         * <p>You can call the <a href="https://help.aliyun.com/document_detail/118698.html">DescribeInstanceList</a> operation to query the IDs of all Anti-DDoS Origin instances.</p>
-         * </blockquote>
+         * <p>The ID of the Anti-DDoS Origin instance to query. Anti-DDoS Origin Enterprise instances (in the ddosbgp-cn-* format) and Anti-DDoS Origin 2.0 instances are supported. The ID of a pay-as-you-go Anti-DDoS Origin 2.0 instance is in the ddosorigin_cn-* format for the Chinese site or the ddosorigin_ntl-* format for the international site. The ID of a subscription Anti-DDoS Origin 2.0 instance is in the ddos_originpre_public_cn-* or ddos_originpre_public_intl-* format. The instance must belong to the current account. You can call the DescribeInstanceList operation to query the instance ID. This parameter is required.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -203,7 +200,7 @@ public class DescribeDdosEventRequest extends Request {
         }
 
         /**
-         * <p>The Settings for the page number of the current page during paging in a paged query.</p>
+         * <p>The page number of the current page.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -216,7 +213,7 @@ public class DescribeDdosEventRequest extends Request {
         }
 
         /**
-         * <p>The Settings for the number of DDoS attack events to return on each page during paging in a paged query.</p>
+         * <p>The number of DDoS attack events to return on each page.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -257,7 +254,7 @@ public class DescribeDdosEventRequest extends Request {
         }
 
         /**
-         * <p>The start time of the DDoS attack events to query. The time is a UNIX timestamp in seconds.</p>
+         * <p>The start time of the DDoS attack events to query. The value is a UNIX timestamp. Unit: seconds.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

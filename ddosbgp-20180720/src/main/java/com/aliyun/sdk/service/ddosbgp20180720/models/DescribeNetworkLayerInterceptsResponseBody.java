@@ -104,7 +104,7 @@ public class DescribeNetworkLayerInterceptsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The interception record details.</p>
+         * <p>The details of the interception records.</p>
          */
         public Builder interceptionRecords(java.util.List<InterceptionRecords> interceptionRecords) {
             this.interceptionRecords = interceptionRecords;
@@ -123,7 +123,7 @@ public class DescribeNetworkLayerInterceptsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of interception log entries that match the current filter conditions.</p>
+         * <p>The total number of interception logs that meet the current filter conditions.</p>
          * 
          * <strong>example:</strong>
          * <p>17</p>
@@ -342,7 +342,7 @@ public class DescribeNetworkLayerInterceptsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of interceptions within the specified time range.</p>
+             * <p>The number of interceptions between the start time and the end time.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -353,9 +353,9 @@ public class DescribeNetworkLayerInterceptsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The interception end time.</p>
+             * <p>The end time of the interception.</p>
              * <blockquote>
-             * <p>The value is a Unix/POSIX timestamp. Unit: seconds.</p>
+             * <p>The value is a UNIX timestamp in seconds.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -378,9 +378,9 @@ public class DescribeNetworkLayerInterceptsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The interception start time.</p>
+             * <p>The start time of the interception.</p>
              * <blockquote>
-             * <p>The value is a Unix/POSIX timestamp. Unit: seconds.</p>
+             * <p>The value is a UNIX timestamp in seconds.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -403,7 +403,7 @@ public class DescribeNetworkLayerInterceptsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The network protocol number. This is a standard network protocol number.</p>
+             * <p>The standard network protocol number.</p>
              * 
              * <strong>example:</strong>
              * <p>6</p>

@@ -118,9 +118,9 @@ public class TagResourcesRequest extends Request {
         } 
 
         /**
-         * <p>The ID of the region in which the instance resides.</p>
+         * <p>The region ID of the Anti-DDoS Origin instance.</p>
          * <blockquote>
-         * <p>You can call the <a href="https://help.aliyun.com/document_detail/118703.html">DescribeRegions</a> operation to query the most recent region list.</p>
+         * <p>You can call the <a href="https://help.aliyun.com/document_detail/118703.html">DescribeRegions</a> operation to query all region IDs supported by Anti-DDoS Origin.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -134,8 +134,8 @@ public class TagResourcesRequest extends Request {
         }
 
         /**
-         * <p>The ID of the resource group to which the instance belongs in Resource Management.</p>
-         * <p>If you do not specify this parameter, the instance belongs to the default resource group.</p>
+         * <p>The ID of the resource group to which the Anti-DDoS Origin instance belongs in Resource Management.</p>
+         * <p>If you do not specify this parameter, the default resource group is used.</p>
          * 
          * <strong>example:</strong>
          * <p>rg-acfm2pz25js****</p>
@@ -147,11 +147,11 @@ public class TagResourcesRequest extends Request {
         }
 
         /**
-         * <p>The IDs of the instances to which you want to add tags. You can specify up to 51 IDs.</p>
+         * <p>The IDs of the Anti-DDoS Origin instances to which you want to attach tags. You can specify up to 51 instance IDs.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>ddosbgp-cn-v0h1fmwb****</p>
+         * <p>[&quot;ddosbgp-cn-v0h1fmwb****&quot;]</p>
          */
         public Builder resourceId(java.util.List<String> resourceId) {
             this.putQueryParameter("ResourceId", resourceId);
@@ -160,7 +160,7 @@ public class TagResourcesRequest extends Request {
         }
 
         /**
-         * <p>The type of the resource to which you want to add tags. Set the value to <strong>INSTANCE</strong>, which indicates instances.</p>
+         * <p>The type of the resource to which you want to attach tags. Set the value to <strong>INSTANCE</strong>, which specifies an instance.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -173,7 +173,7 @@ public class TagResourcesRequest extends Request {
         }
 
         /**
-         * <p>The tags to add. You can specify up to 21 tags.</p>
+         * <p>The tags (key-value pairs) that you want to attach. This parameter is required. You must specify at least one Tag.Key and Tag.Value pair. You can specify up to 21 tag pairs.</p>
          */
         public Builder tag(java.util.List<Tag> tag) {
             this.putQueryParameter("Tag", tag);
@@ -241,9 +241,9 @@ public class TagResourcesRequest extends Request {
             } 
 
             /**
-             * <p>The key of the tag to add.</p>
+             * <p>The key of the tag that you want to attach.</p>
              * <blockquote>
-             * <p>If the specified key does not exist, a key is created.</p>
+             * <p>If the specified tag key does not exist, the tag key is created.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -255,7 +255,7 @@ public class TagResourcesRequest extends Request {
             }
 
             /**
-             * <p>The value of the tag to add.</p>
+             * <p>The value of the tag that you want to attach.</p>
              * <blockquote>
              * <p>If the specified tag value does not exist, the tag value is created.</p>
              * </blockquote>

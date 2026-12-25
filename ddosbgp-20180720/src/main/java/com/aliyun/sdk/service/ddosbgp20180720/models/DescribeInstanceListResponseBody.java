@@ -155,7 +155,7 @@ public class DescribeInstanceListResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The events on which automatic binding is based.</p>
+             * <p>The events based on which automatic association is triggered.</p>
              */
             public Builder events(java.util.List<String> events) {
                 this.events = events;
@@ -176,6 +176,9 @@ public class DescribeInstanceListResponseBody extends TeaModel {
      * <p>DescribeInstanceListResponseBody</p>
      */
     public static class InstanceList extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("AgenticSpec")
+        private Integer agenticSpec;
+
         @com.aliyun.core.annotation.NameInMap("AutoProtectCondition")
         private AutoProtectCondition autoProtectCondition;
 
@@ -225,6 +228,7 @@ public class DescribeInstanceListResponseBody extends TeaModel {
         private String status;
 
         private InstanceList(Builder builder) {
+            this.agenticSpec = builder.agenticSpec;
             this.autoProtectCondition = builder.autoProtectCondition;
             this.autoRenewal = builder.autoRenewal;
             this.blackholdingCount = builder.blackholdingCount;
@@ -249,6 +253,13 @@ public class DescribeInstanceListResponseBody extends TeaModel {
 
         public static InstanceList create() {
             return builder().build();
+        }
+
+        /**
+         * @return agenticSpec
+         */
+        public Integer getAgenticSpec() {
+            return this.agenticSpec;
         }
 
         /**
@@ -364,6 +375,7 @@ public class DescribeInstanceListResponseBody extends TeaModel {
         }
 
         public static final class Builder {
+            private Integer agenticSpec; 
             private AutoProtectCondition autoProtectCondition; 
             private Boolean autoRenewal; 
             private String blackholdingCount; 
@@ -385,6 +397,7 @@ public class DescribeInstanceListResponseBody extends TeaModel {
             } 
 
             private Builder(InstanceList model) {
+                this.agenticSpec = model.agenticSpec;
                 this.autoProtectCondition = model.autoProtectCondition;
                 this.autoRenewal = model.autoRenewal;
                 this.blackholdingCount = model.blackholdingCount;
@@ -404,7 +417,18 @@ public class DescribeInstanceListResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The automatic binding condition.</p>
+             * <p>Specifies whether the instance is an Agentic instance.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>2</p>
+             */
+            public Builder agenticSpec(Integer agenticSpec) {
+                this.agenticSpec = agenticSpec;
+                return this;
+            }
+
+            /**
+             * <p>The conditions for automatic association.</p>
              */
             public Builder autoProtectCondition(AutoProtectCondition autoProtectCondition) {
                 this.autoProtectCondition = autoProtectCondition;
@@ -412,10 +436,10 @@ public class DescribeInstanceListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether auto-renewal is enabled for the instance. Valid values:</p>
+             * <p>Specifies whether auto-renewal is enabled for the instance. Valid values:</p>
              * <ul>
-             * <li><strong>true</strong>: Enabled.</li>
-             * <li><strong>false</strong>: Disabled.</li>
+             * <li><strong>true</strong>: enabled.</li>
+             * <li><strong>false</strong>: disabled.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -427,9 +451,9 @@ public class DescribeInstanceListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of IP addresses that are in blackhole filtering status among the assets that are assigned public IP addresses protected by the instance.</p>
+             * <p>The number of assets that are assigned public IP addresses and protected by the instance that are in the blackhole filtering status.</p>
              * <blockquote>
-             * <p>You can invoke <a href="https://help.aliyun.com/document_detail/118692.html">DeleteBlackhole</a> to deactivate blackhole filtering for a single protected IP address.</p>
+             * <p>You can invoke the <a href="https://help.aliyun.com/document_detail/118692.html">DeleteBlackhole</a> operation to deactivate the blackhole filtering status for a single protected IP address.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -441,10 +465,10 @@ public class DescribeInstanceListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The commodity type of the instance.</p>
+             * <p>The commodity type of the instance. Valid values:</p>
              * <ul>
-             * <li><strong>ddos_ddosorigin_public_cn</strong>: Anti-DDoS Origin 2.0 (Pay-as-you-go) China site.</li>
-             * <li><strong>ddos_ddosorigin_public_intl</strong>: Anti-DDoS Origin 2.0 (Pay-as-you-go) International site.</li>
+             * <li><strong>ddos_ddosorigin_public_cn</strong>: Anti-DDoS Origin 2.0 (Pay-as-you-go) on the Alibaba Cloud China site.</li>
+             * <li><strong>ddos_ddosorigin_public_intl</strong>: Anti-DDoS Origin 2.0 (Pay-as-you-go) on the Alibaba Cloud International site.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -456,12 +480,12 @@ public class DescribeInstanceListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The asset overwrite type of the instance.</p>
+             * <p>The Asset overwrite type of the instance. Valid values:</p>
              * <ul>
-             * <li><strong>1</strong>: Supports assets that are assigned public IP addresses in multiple regions globally.</li>
-             * <li><strong>2</strong>: Supports assets that are assigned public IP addresses in multiple regions in the Chinese mainland.</li>
-             * <li><strong>3</strong>: Supports assets that are assigned public IP addresses in multiple regions outside the Chinese mainland.</li>
-             * <li><strong>4</strong>: Supports assets that are assigned public IP addresses in a single region globally.</li>
+             * <li><strong>1</strong>: assets that are assigned public IP addresses across multiple regions worldwide.</li>
+             * <li><strong>2</strong>: assets that are assigned public IP addresses across multiple regions in the Chinese mainland.</li>
+             * <li><strong>3</strong>: assets that are assigned public IP addresses across multiple regions outside the Chinese mainland.</li>
+             * <li><strong>4</strong>: assets that are assigned public IP addresses in a single region worldwide.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -475,8 +499,8 @@ public class DescribeInstanceListResponseBody extends TeaModel {
             /**
              * <p>The overdue payment status. Valid values:</p>
              * <ul>
-             * <li><strong>0</strong>: No overdue payment.</li>
-             * <li><strong>1</strong>: Overdue payment.</li>
+             * <li><strong>0</strong>: no overdue payments.</li>
+             * <li><strong>1</strong>: overdue payment.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -488,7 +512,7 @@ public class DescribeInstanceListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The expiration time of the instance. The value is a UNIX timestamp. Unit: milliseconds.</p>
+             * <p>The expiration time of the instance. The value is a UNIX timestamp in milliseconds.</p>
              * 
              * <strong>example:</strong>
              * <p>1640275200000</p>
@@ -499,7 +523,7 @@ public class DescribeInstanceListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The purchase time of the instance. The value is a UNIX timestamp. Unit: milliseconds.</p>
+             * <p>The purchase time of the instance. The value is a UNIX timestamp in milliseconds.</p>
              * 
              * <strong>example:</strong>
              * <p>1592886047000</p>
@@ -521,10 +545,10 @@ public class DescribeInstanceListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The mitigation plan type of the instance. Valid values:</p>
+             * <p>The protection plan type of the instance. Valid values:</p>
              * <ul>
-             * <li><strong>0</strong>: Professional.</li>
-             * <li><strong>1</strong>: Enterprise.</li>
+             * <li><strong>0</strong>: Professional Edition.</li>
+             * <li><strong>1</strong>: Enterprise Edition.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -538,8 +562,8 @@ public class DescribeInstanceListResponseBody extends TeaModel {
             /**
              * <p>The protocol type of the IP assets protected by the instance. Valid values:</p>
              * <ul>
-             * <li><strong>IPv4</strong>: IPv4 protocol.</li>
-             * <li><strong>IPv6</strong>: IPv6 protocol.</li>
+             * <li><strong>IPv4</strong>: IPv4.</li>
+             * <li><strong>IPv6</strong>: IPv6.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -551,10 +575,10 @@ public class DescribeInstanceListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The full logs property.</p>
+             * <p>The properties of full logs.</p>
              * 
              * <strong>example:</strong>
-             * <p>{\&quot;mitigationAnalysis\&quot;:\&quot;on\&quot;,\&quot;mitigationAnalysisCapacity\&quot;:1,\&quot;ttl\&quot;:180}</p>
+             * <p>{&quot;mitigationAnalysis&quot;:&quot;on&quot;,&quot;mitigationAnalysisCapacity&quot;:1,&quot;ttl&quot;:180}</p>
              */
             public Builder logExt(String logExt) {
                 this.logExt = logExt;
@@ -562,11 +586,11 @@ public class DescribeInstanceListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the cloud service associated with the instance. This parameter is not returned by default. It is returned only when the Anti-DDoS Origin instance is created by another cloud service, with the corresponding cloud service code.</p>
+             * <p>The type of the cloud service associated with the instance. By default, this parameter is not returned. This parameter is returned only when the Anti-DDoS Origin instance is created by using another cloud service. In this case, the code of the cloud service is returned.</p>
              * <p>Valid values:</p>
              * <ul>
-             * <li><strong>gamebox</strong>: The Anti-DDoS Origin instance is created by Game Security Box.</li>
-             * <li><strong>eip</strong>: The Anti-DDoS Origin instance is created by an EIP with Anti-DDoS (Enhanced) enabled.</li>
+             * <li><strong>gamebox</strong>: The Anti-DDoS Origin instance is created by using the Game Security Box service.</li>
+             * <li><strong>eip</strong>: The Anti-DDoS Origin instance is created by using an Elastic IP Address (EIP) with Anti-DDoS (Enhanced) enabled.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -589,7 +613,7 @@ public class DescribeInstanceListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The resource group ID.</p>
+             * <p>The ID of the resource group.</p>
              * 
              * <strong>example:</strong>
              * <p>rg-aek3ccjxxxxx</p>
@@ -602,9 +626,9 @@ public class DescribeInstanceListResponseBody extends TeaModel {
             /**
              * <p>The status of the instance. Valid values:</p>
              * <ul>
-             * <li><strong>1</strong>: Normal.</li>
-             * <li><strong>2</strong>: Expired.</li>
-             * <li><strong>3</strong>: Released.</li>
+             * <li><strong>1</strong>: normal.</li>
+             * <li><strong>2</strong>: expired.</li>
+             * <li><strong>3</strong>: released.</li>
              * </ul>
              * 
              * <strong>example:</strong>

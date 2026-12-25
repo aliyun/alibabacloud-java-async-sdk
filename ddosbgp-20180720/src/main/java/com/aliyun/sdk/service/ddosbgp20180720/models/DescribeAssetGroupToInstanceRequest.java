@@ -30,6 +30,14 @@ public class DescribeAssetGroupToInstanceRequest extends Request {
     private String name;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("PageNo")
+    private Integer pageNo;
+
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("PageSize")
+    private Integer pageSize;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("Region")
     private String region;
 
@@ -46,6 +54,8 @@ public class DescribeAssetGroupToInstanceRequest extends Request {
         this.instanceId = builder.instanceId;
         this.memberUid = builder.memberUid;
         this.name = builder.name;
+        this.pageNo = builder.pageNo;
+        this.pageSize = builder.pageSize;
         this.region = builder.region;
         this.regionId = builder.regionId;
         this.type = builder.type;
@@ -86,6 +96,20 @@ public class DescribeAssetGroupToInstanceRequest extends Request {
     }
 
     /**
+     * @return pageNo
+     */
+    public Integer getPageNo() {
+        return this.pageNo;
+    }
+
+    /**
+     * @return pageSize
+     */
+    public Integer getPageSize() {
+        return this.pageSize;
+    }
+
+    /**
      * @return region
      */
     public String getRegion() {
@@ -110,6 +134,8 @@ public class DescribeAssetGroupToInstanceRequest extends Request {
         private String instanceId; 
         private String memberUid; 
         private String name; 
+        private Integer pageNo; 
+        private Integer pageSize; 
         private String region; 
         private String regionId; 
         private String type; 
@@ -123,15 +149,17 @@ public class DescribeAssetGroupToInstanceRequest extends Request {
             this.instanceId = request.instanceId;
             this.memberUid = request.memberUid;
             this.name = request.name;
+            this.pageNo = request.pageNo;
+            this.pageSize = request.pageSize;
             this.region = request.region;
             this.regionId = request.regionId;
             this.type = request.type;
         } 
 
         /**
-         * <p>The ID of the instance to query.</p>
+         * <p>The ID of the Anti-DDoS Origin instance to query.</p>
          * <blockquote>
-         * <p>You can call the <a href="https://help.aliyun.com/document_detail/118698.html">DescribeInstanceList</a> operation to query the IDs of all Anti-DDoS Origin instances of paid editions.</p>
+         * <p>You can call <a href="https://help.aliyun.com/document_detail/118698.html">DescribeInstanceList</a> to query the IDs of all Anti-DDoS Origin instances.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -144,7 +172,7 @@ public class DescribeAssetGroupToInstanceRequest extends Request {
         }
 
         /**
-         * <p>The UID of the member to which the asset belongs.</p>
+         * <p>The UID of the member accounts to which the asset group belongs.</p>
          * 
          * <strong>example:</strong>
          * <p>170858869679****</p>
@@ -156,7 +184,7 @@ public class DescribeAssetGroupToInstanceRequest extends Request {
         }
 
         /**
-         * <p>The ID of the asset. If the asset is a Web Application Firewall (WAF) instance, specify the ID of the WAF instance.</p>
+         * <p>The name of the asset group. For WAF, this refers to the WAF instance ID.</p>
          * 
          * <strong>example:</strong>
          * <p>waf_v2_public_cn-lbj382l****</p>
@@ -168,7 +196,31 @@ public class DescribeAssetGroupToInstanceRequest extends Request {
         }
 
         /**
-         * <p>The region ID of the asset.</p>
+         * <p>The page number.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
+         */
+        public Builder pageNo(Integer pageNo) {
+            this.putQueryParameter("PageNo", pageNo);
+            this.pageNo = pageNo;
+            return this;
+        }
+
+        /**
+         * <p>The number of records per page.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>10</p>
+         */
+        public Builder pageSize(Integer pageSize) {
+            this.putQueryParameter("PageSize", pageSize);
+            this.pageSize = pageSize;
+            return this;
+        }
+
+        /**
+         * <p>The region ID of the asset instance.</p>
          * 
          * <strong>example:</strong>
          * <p>cn-hangzhou</p>
@@ -180,9 +232,9 @@ public class DescribeAssetGroupToInstanceRequest extends Request {
         }
 
         /**
-         * <p>The ID of the region in which the instance resides.</p>
+         * <p>The region ID of the Anti-DDoS Origin instance.</p>
          * <blockquote>
-         * <p>You can call the <a href="https://help.aliyun.com/document_detail/118703.html">DescribeRegions</a> operation to query the most recent region list.</p>
+         * <p>You can call <a href="https://help.aliyun.com/document_detail/118703.html">DescribeRegions</a> to query all region IDs supported by Anti-DDoS Origin.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -195,12 +247,10 @@ public class DescribeAssetGroupToInstanceRequest extends Request {
         }
 
         /**
-         * <p>The type of the asset. Valid values:</p>
+         * <p>The type of the asset group. Valid values:</p>
          * <ul>
-         * <li><p><strong>waf</strong>: WAF instance</p>
-         * </li>
-         * <li><p><strong>ga</strong>: Global Accelerator (GA) instance</p>
-         * </li>
+         * <li><strong>waf</strong>: WAF assets</li>
+         * <li><strong>ga</strong>: GA assets</li>
          * </ul>
          * 
          * <strong>example:</strong>

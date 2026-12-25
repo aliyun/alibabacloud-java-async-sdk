@@ -105,7 +105,7 @@ public class MoveResourceGroupRequest extends Request {
         } 
 
         /**
-         * <p>The ID of the resource group to which you want to move the cloud resource instance.</p>
+         * <p>The ID of the resource group to which you want to move the cloud resource instance. You can call the ListResourceGroups operation of Resource Management to query the resource groups under the current account and obtain the resource group ID. Anti-DDoS Origin does not provide an operation to query resource groups.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -118,7 +118,7 @@ public class MoveResourceGroupRequest extends Request {
         }
 
         /**
-         * <p>The ID of the cloud resource instance whose resource group you want to modify.</p>
+         * <p>The ID of the cloud resource instance whose resource group you want to change.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -131,7 +131,7 @@ public class MoveResourceGroupRequest extends Request {
         }
 
         /**
-         * <p>The region to which the resource belongs.</p>
+         * <p>The region where the resource resides.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -144,7 +144,7 @@ public class MoveResourceGroupRequest extends Request {
         }
 
         /**
-         * <p>The type of the cloud resource whose resource group you want to modify. Valid values: <strong>instance</strong>.</p>
+         * <p>The type of the cloud resource whose resource group you want to change. Valid values: <strong>instance</strong>.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

@@ -22,6 +22,14 @@ public class DescribeAssetGroupRequest extends Request {
     private String name;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("PageNo")
+    private Integer pageNo;
+
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("PageSize")
+    private Integer pageSize;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("Region")
     @com.aliyun.core.annotation.Validation(required = true)
     private String region;
@@ -38,6 +46,8 @@ public class DescribeAssetGroupRequest extends Request {
     private DescribeAssetGroupRequest(Builder builder) {
         super(builder);
         this.name = builder.name;
+        this.pageNo = builder.pageNo;
+        this.pageSize = builder.pageSize;
         this.region = builder.region;
         this.regionId = builder.regionId;
         this.type = builder.type;
@@ -64,6 +74,20 @@ public class DescribeAssetGroupRequest extends Request {
     }
 
     /**
+     * @return pageNo
+     */
+    public Integer getPageNo() {
+        return this.pageNo;
+    }
+
+    /**
+     * @return pageSize
+     */
+    public Integer getPageSize() {
+        return this.pageSize;
+    }
+
+    /**
      * @return region
      */
     public String getRegion() {
@@ -86,6 +110,8 @@ public class DescribeAssetGroupRequest extends Request {
 
     public static final class Builder extends Request.Builder<DescribeAssetGroupRequest, Builder> {
         private String name; 
+        private Integer pageNo; 
+        private Integer pageSize; 
         private String region; 
         private String regionId; 
         private String type; 
@@ -97,13 +123,15 @@ public class DescribeAssetGroupRequest extends Request {
         private Builder(DescribeAssetGroupRequest request) {
             super(request);
             this.name = request.name;
+            this.pageNo = request.pageNo;
+            this.pageSize = request.pageSize;
             this.region = request.region;
             this.regionId = request.regionId;
             this.type = request.type;
         } 
 
         /**
-         * <p>The ID of the asset. If the asset is a Web Application Firewall (WAF) instance, specify the ID of the WAF instance.</p>
+         * <p>The name of the asset group. For WAF, this parameter specifies the WAF instance ID.</p>
          * 
          * <strong>example:</strong>
          * <p>waf_v2_public_cn-lbj382l****</p>
@@ -115,7 +143,31 @@ public class DescribeAssetGroupRequest extends Request {
         }
 
         /**
-         * <p>The region ID of the asset.</p>
+         * <p>The page number.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
+         */
+        public Builder pageNo(Integer pageNo) {
+            this.putQueryParameter("PageNo", pageNo);
+            this.pageNo = pageNo;
+            return this;
+        }
+
+        /**
+         * <p>The number of entries to return on each page.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>10</p>
+         */
+        public Builder pageSize(Integer pageSize) {
+            this.putQueryParameter("PageSize", pageSize);
+            this.pageSize = pageSize;
+            return this;
+        }
+
+        /**
+         * <p>The region ID of the asset instance.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -128,9 +180,9 @@ public class DescribeAssetGroupRequest extends Request {
         }
 
         /**
-         * <p>The ID of the region in which the instance resides.</p>
+         * <p>The region ID of the Anti-DDoS Origin instance.</p>
          * <blockquote>
-         * <p>You can call the <a href="https://help.aliyun.com/document_detail/118703.html">DescribeRegions</a> operation to query the most recent region list.</p>
+         * <p>You can call <a href="https://help.aliyun.com/document_detail/118703.html">DescribeRegions</a> to query all region IDs supported by Anti-DDoS Origin.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -143,12 +195,10 @@ public class DescribeAssetGroupRequest extends Request {
         }
 
         /**
-         * <p>The type of the asset. Valid values:</p>
+         * <p>The type of the asset group. Valid values:</p>
          * <ul>
-         * <li><p><strong>waf</strong>: WAF instance</p>
-         * </li>
-         * <li><p><strong>ga</strong>: Global Accelerator (GA) instance</p>
-         * </li>
+         * <li><strong>waf</strong>: WAF assets.</li>
+         * <li><strong>ga</strong>: Global Accelerator (GA) assets.</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 
