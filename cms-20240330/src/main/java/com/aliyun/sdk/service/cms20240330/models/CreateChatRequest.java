@@ -171,7 +171,7 @@ public class CreateChatRequest extends Request {
         }
 
         /**
-         * <p>The ID of the session thread.</p>
+         * <p>The ID of the conversation thread.</p>
          * 
          * <strong>example:</strong>
          * <p>thread_id01</p>

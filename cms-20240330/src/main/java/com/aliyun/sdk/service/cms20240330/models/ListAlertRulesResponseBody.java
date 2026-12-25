@@ -132,7 +132,7 @@ public class ListAlertRulesResponseBody extends TeaModel {
         } 
 
         /**
-         * data.
+         * <p>The list of alert rules that meet the query conditions.</p>
          */
         public Builder data(java.util.List<Data> data) {
             this.data = data;
@@ -140,7 +140,10 @@ public class ListAlertRulesResponseBody extends TeaModel {
         }
 
         /**
-         * maxResults.
+         * <p>The maximum number of results to return.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>10</p>
          */
         public Builder maxResults(Integer maxResults) {
             this.maxResults = maxResults;
@@ -148,7 +151,10 @@ public class ListAlertRulesResponseBody extends TeaModel {
         }
 
         /**
-         * nextToken.
+         * <p>The pagination token.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2-ba4d-4b9f-aa24-dcb067a30f1c</p>
          */
         public Builder nextToken(String nextToken) {
             this.nextToken = nextToken;
@@ -156,7 +162,10 @@ public class ListAlertRulesResponseBody extends TeaModel {
         }
 
         /**
-         * pageNumber.
+         * <p>The page number. Default value: 1.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
          */
         public Builder pageNumber(Integer pageNumber) {
             this.pageNumber = pageNumber;
@@ -164,7 +173,10 @@ public class ListAlertRulesResponseBody extends TeaModel {
         }
 
         /**
-         * pageSize.
+         * <p>The number of entries per page.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>10</p>
          */
         public Builder pageSize(Integer pageSize) {
             this.pageSize = pageSize;
@@ -172,7 +184,7 @@ public class ListAlertRulesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Id of the request</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>A7488E71-8287-5C58-8CB6-7C6758750D9A</p>
@@ -183,7 +195,10 @@ public class ListAlertRulesResponseBody extends TeaModel {
         }
 
         /**
-         * totalCount.
+         * <p>The total number of alert rules that meet the conditions.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>81</p>
          */
         public Builder totalCount(Integer totalCount) {
             this.totalCount = totalCount;
@@ -535,7 +550,10 @@ public class ListAlertRulesResponseBody extends TeaModel {
             } 
 
             /**
-             * alertRuleId.
+             * <p>The unique ID of the alert rule.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>b3af7daa-7545-4975-a077-81d7f65f299f</p>
              */
             public Builder alertRuleId(String alertRuleId) {
                 this.alertRuleId = alertRuleId;
@@ -543,7 +561,10 @@ public class ListAlertRulesResponseBody extends TeaModel {
             }
 
             /**
-             * annotations.
+             * <p>The annotations.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>{&quot;message&quot;:&quot;Node instance {{ $tags.instanceId }}, current memory usage is  {{ printf &quot;%.2f&quot; $value }}%.&quot;}</p>
              */
             public Builder annotations(java.util.Map<String, String> annotations) {
                 this.annotations = annotations;
@@ -551,7 +572,10 @@ public class ListAlertRulesResponseBody extends TeaModel {
             }
 
             /**
-             * bizSource.
+             * <p>The business source, which indicates the monitoring type and serves as the business source identifier of the rule.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>log_audit</p>
              */
             public Builder bizSource(String bizSource) {
                 this.bizSource = bizSource;
@@ -559,7 +583,7 @@ public class ListAlertRulesResponseBody extends TeaModel {
             }
 
             /**
-             * condition.
+             * <p>The alert condition.</p>
              */
             public Builder condition(AlertRuleCondition condition) {
                 this.condition = condition;
@@ -567,7 +591,10 @@ public class ListAlertRulesResponseBody extends TeaModel {
             }
 
             /**
-             * createdBy.
+             * <p>A read-only property that indicates the caller that created the rule if it was not manually created by a user, such as rules from automatic creation in the integration center.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>integrationCenter</p>
              */
             public Builder createdBy(String createdBy) {
                 this.createdBy = createdBy;
@@ -575,7 +602,7 @@ public class ListAlertRulesResponseBody extends TeaModel {
             }
 
             /**
-             * datasource.
+             * <p>The datasource config.</p>
              */
             public Builder datasource(AlertRuleDataSource datasource) {
                 this.datasource = datasource;
@@ -583,7 +610,10 @@ public class ListAlertRulesResponseBody extends TeaModel {
             }
 
             /**
-             * datasourceType.
+             * <p>The data source type of the alert rule, which is the same as datasource.type. Examples: CMS_BASIC_DS (CloudMonitor basic monitoring data source) and PROMETHEUS_DS (Prometheus data source).</p>
+             * 
+             * <strong>example:</strong>
+             * <p>CMS_BASIC_DS</p>
              */
             public Builder datasourceType(String datasourceType) {
                 this.datasourceType = datasourceType;
@@ -591,7 +621,10 @@ public class ListAlertRulesResponseBody extends TeaModel {
             }
 
             /**
-             * displayName.
+             * <p>The display name.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Cluster Pod CrashLooping exception occurred</p>
              */
             public Builder displayName(String displayName) {
                 this.displayName = displayName;
@@ -599,7 +632,10 @@ public class ListAlertRulesResponseBody extends TeaModel {
             }
 
             /**
-             * enabled.
+             * <p>Specifies whether the alert rule is enabled.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>true</p>
              */
             public Builder enabled(Boolean enabled) {
                 this.enabled = enabled;
@@ -607,7 +643,10 @@ public class ListAlertRulesResponseBody extends TeaModel {
             }
 
             /**
-             * gmtCreate.
+             * <p>The creation time.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1751608363000</p>
              */
             public Builder gmtCreate(Long gmtCreate) {
                 this.gmtCreate = gmtCreate;
@@ -615,7 +654,10 @@ public class ListAlertRulesResponseBody extends TeaModel {
             }
 
             /**
-             * gmtModified.
+             * <p>The modification time.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1751608363000</p>
              */
             public Builder gmtModified(Long gmtModified) {
                 this.gmtModified = gmtModified;
@@ -623,7 +665,10 @@ public class ListAlertRulesResponseBody extends TeaModel {
             }
 
             /**
-             * interval.
+             * <p>The alert check interval. Unit: seconds.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>60</p>
              */
             public Builder interval(Long interval) {
                 this.interval = interval;
@@ -631,7 +676,10 @@ public class ListAlertRulesResponseBody extends TeaModel {
             }
 
             /**
-             * labels.
+             * <p>The labels of the alert rule, which are active for filtered query of rules or alert events generated by this rule.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>{&quot;team&quot;:&quot;system&quot;}</p>
              */
             public Builder labels(java.util.Map<String, String> labels) {
                 this.labels = labels;
@@ -639,7 +687,10 @@ public class ListAlertRulesResponseBody extends TeaModel {
             }
 
             /**
-             * level.
+             * <p>The alert level.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>INFO</p>
              */
             public Builder level(String level) {
                 this.level = level;
@@ -647,7 +698,10 @@ public class ListAlertRulesResponseBody extends TeaModel {
             }
 
             /**
-             * message.
+             * <p>The notification message content of the alert rule.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>The number of zombie child processes for process {{$tags.comm}} [Username: {{$tags.user}}, PID: {{$tags.pid}}] running on instance {{$tags.instanceId}} is greater than 128. Current value: {{ printf &quot;%.0f&quot; $value }}</p>
              */
             public Builder message(String message) {
                 this.message = message;
@@ -655,7 +709,7 @@ public class ListAlertRulesResponseBody extends TeaModel {
             }
 
             /**
-             * observeResourceGlobalScope.
+             * <p>Specifies whether the alert rule applies to all resources of the specified type in the account and region. A value of true indicates a global scope, and a value of false indicates a non-global scope. This field does not indicate whether the rule is enabled. The enabled status is represented by the enabled field.</p>
              */
             public Builder observeResourceGlobalScope(Boolean observeResourceGlobalScope) {
                 this.observeResourceGlobalScope = observeResourceGlobalScope;
@@ -663,7 +717,10 @@ public class ListAlertRulesResponseBody extends TeaModel {
             }
 
             /**
-             * observeResourceList.
+             * <p>The list of monitored resource IDs associated with the alert rule, represented as a comma-separated string rather than a JSON array. Depending on the resource type, this may include APM service IDs, instance IDs, monitoring task IDs, bucket names, or group IDs.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>app-1,app-2</p>
              */
             public Builder observeResourceList(String observeResourceList) {
                 this.observeResourceList = observeResourceList;
@@ -671,7 +728,10 @@ public class ListAlertRulesResponseBody extends TeaModel {
             }
 
             /**
-             * observeResourceType.
+             * <p>The monitored resource or entity type associated with the alert rule. Examples: acs.ecs.instance (ECS instance) and apm.service (APM service).</p>
+             * 
+             * <strong>example:</strong>
+             * <p>apm.service</p>
              */
             public Builder observeResourceType(String observeResourceType) {
                 this.observeResourceType = observeResourceType;
@@ -679,7 +739,7 @@ public class ListAlertRulesResponseBody extends TeaModel {
             }
 
             /**
-             * query.
+             * <p>The alert query configuration.</p>
              */
             public Builder query(AlertRuleQuery query) {
                 this.query = query;
@@ -687,7 +747,10 @@ public class ListAlertRulesResponseBody extends TeaModel {
             }
 
             /**
-             * regionId.
+             * <p>The region ID.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>cn-hangzhou</p>
              */
             public Builder regionId(String regionId) {
                 this.regionId = regionId;
@@ -695,7 +758,7 @@ public class ListAlertRulesResponseBody extends TeaModel {
             }
 
             /**
-             * send.
+             * <p>The alert sending configuration.</p>
              */
             public Builder send(AlertRuleSend send) {
                 this.send = send;
@@ -703,7 +766,10 @@ public class ListAlertRulesResponseBody extends TeaModel {
             }
 
             /**
-             * severityFlags.
+             * <p>The bitmap of alert severity levels configured for the rule, not a single level number or the currently triggered level. CRITICAL, ERROR, WARNING, and INFO correspond to bit values 1, 2, 4, and 8, respectively. Multiple levels are combined using bitwise OR. For example, 3 indicates that both CRITICAL and ERROR are configured. The levels are preferentially extracted from the alert condition. If unavailable, the outermost level of the rule is used.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>3</p>
              */
             public Builder severityFlags(Integer severityFlags) {
                 this.severityFlags = severityFlags;
@@ -711,7 +777,10 @@ public class ListAlertRulesResponseBody extends TeaModel {
             }
 
             /**
-             * status.
+             * <p>The current alert status of the rule.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Ok</p>
              */
             public Builder status(String status) {
                 this.status = status;
@@ -719,7 +788,10 @@ public class ListAlertRulesResponseBody extends TeaModel {
             }
 
             /**
-             * workspace.
+             * <p>The workspace identifier to which the alert rule belongs. The business source is represented by bizSource, which is different from the workspace.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>default-cms-<userId>-cn-hangzhou</p>
              */
             public Builder workspace(String workspace) {
                 this.workspace = workspace;

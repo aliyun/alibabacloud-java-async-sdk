@@ -171,7 +171,10 @@ public class IncidentTimelineForView extends TeaModel {
         } 
 
         /**
-         * <p>The type of status change.</p>
+         * <p>The status change type.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>&quot;Open -&gt; In Progress&quot;</p>
          */
         public Builder changeType(String changeType) {
             this.changeType = changeType;
@@ -179,7 +182,10 @@ public class IncidentTimelineForView extends TeaModel {
         }
 
         /**
-         * <p>The content of the timeline event.</p>
+         * <p>The timeline content.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>&quot;{&quot;action&quot;:&quot;restart&quot;,&quot;resourceId&quot;:&quot;i-bp123456&quot;}&quot;</p>
          */
         public Builder content(Object content) {
             this.content = content;
@@ -187,7 +193,10 @@ public class IncidentTimelineForView extends TeaModel {
         }
 
         /**
-         * <p>The unique identifier of the incident.</p>
+         * <p>The unique identifier of the associated incident.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>&quot;a1b2c3d4-e5f6-7890-1234-567890abcdef&quot;</p>
          */
         public Builder incidentUuid(String incidentUuid) {
             this.incidentUuid = incidentUuid;
@@ -195,7 +204,7 @@ public class IncidentTimelineForView extends TeaModel {
         }
 
         /**
-         * <p>Information about the operator.</p>
+         * <p>The operator information.</p>
          */
         public Builder operator(ContactForIncidentView operator) {
             this.operator = operator;
@@ -203,7 +212,10 @@ public class IncidentTimelineForView extends TeaModel {
         }
 
         /**
-         * <p>The UNIX timestamp when the timeline event occurred.</p>
+         * <p>The timestamp when the timeline event occurred.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1743876000000</p>
          */
         public Builder time(Long time) {
             this.time = time;
@@ -212,6 +224,9 @@ public class IncidentTimelineForView extends TeaModel {
 
         /**
          * <p>The unique identifier of the timeline record.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>&quot;x1y2z3a4-b5c6-d7e8-f9g0-h1i2j3k4l5m6&quot;</p>
          */
         public Builder timelineUuid(String timelineUuid) {
             this.timelineUuid = timelineUuid;
@@ -219,7 +234,10 @@ public class IncidentTimelineForView extends TeaModel {
         }
 
         /**
-         * <p>The title of the timeline event.</p>
+         * <p>The timeline title.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>&quot;The incident has been escalated to the on-call supervisor.&quot;</p>
          */
         public Builder title(String title) {
             this.title = title;
@@ -227,7 +245,10 @@ public class IncidentTimelineForView extends TeaModel {
         }
 
         /**
-         * <p>The type of the timeline event.</p>
+         * <p>The timeline event type.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>&quot;Comment&quot;</p>
          */
         public Builder type(String type) {
             this.type = type;
@@ -236,6 +257,9 @@ public class IncidentTimelineForView extends TeaModel {
 
         /**
          * <p>The user ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>&quot;user-abc123&quot;</p>
          */
         public Builder userId(String userId) {
             this.userId = userId;
@@ -243,7 +267,10 @@ public class IncidentTimelineForView extends TeaModel {
         }
 
         /**
-         * <p>The workspace.</p>
+         * <p>The associated workspace.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>&quot;ws-xyz789&quot;</p>
          */
         public Builder workspace(String workspace) {
             this.workspace = workspace;

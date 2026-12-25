@@ -387,7 +387,7 @@ public class CreateChatResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The event sequence number. The value increments to ensure the order of events.</p>
+             * <p>The event sequence number. It increments to ensure the order of events.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>

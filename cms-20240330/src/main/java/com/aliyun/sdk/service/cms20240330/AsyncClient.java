@@ -207,6 +207,15 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
+     * <p>Creates a digital employee.</p>
+     * 
+     * @param request the request parameters of CreateDigitalEmployee  CreateDigitalEmployeeRequest
+     * @return CreateDigitalEmployeeResponse
+     */
+    CompletableFuture<CreateDigitalEmployeeResponse> createDigitalEmployee(CreateDigitalEmployeeRequest request);
+
+    /**
+     * <b>description</b> :
      * <p>Creates a skill.</p>
      * 
      * @param request the request parameters of CreateDigitalEmployeeSkill  CreateDigitalEmployeeSkillRequest
@@ -219,6 +228,12 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return CreateEntityStoreResponse
      */
     CompletableFuture<CreateEntityStoreResponse> createEntityStore(CreateEntityStoreRequest request);
+
+    /**
+     * @param request the request parameters of CreateEscalationPolicy  CreateEscalationPolicyRequest
+     * @return CreateEscalationPolicyResponse
+     */
+    CompletableFuture<CreateEscalationPolicyResponse> createEscalationPolicy(CreateEscalationPolicyRequest request);
 
     /**
      * <b>description</b> :
@@ -350,10 +365,22 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<CreateServiceTaskResponse> createServiceTask(CreateServiceTaskRequest request);
 
     /**
+     * @param request the request parameters of CreateSiteMonitor  CreateSiteMonitorRequest
+     * @return CreateSiteMonitorResponse
+     */
+    CompletableFuture<CreateSiteMonitorResponse> createSiteMonitor(CreateSiteMonitorRequest request);
+
+    /**
      * @param request the request parameters of CreateSubscription  CreateSubscriptionRequest
      * @return CreateSubscriptionResponse
      */
     CompletableFuture<CreateSubscriptionResponse> createSubscription(CreateSubscriptionRequest request);
+
+    /**
+     * @param request the request parameters of CreateSubscriptionAndNotifyStrategy  CreateSubscriptionAndNotifyStrategyRequest
+     * @return CreateSubscriptionAndNotifyStrategyResponse
+     */
+    CompletableFuture<CreateSubscriptionAndNotifyStrategyResponse> createSubscriptionAndNotifyStrategy(CreateSubscriptionAndNotifyStrategyRequest request);
 
     /**
      * <b>description</b> :
@@ -688,6 +715,12 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<DeleteServiceTaskResponse> deleteServiceTask(DeleteServiceTaskRequest request);
 
     /**
+     * @param request the request parameters of DeleteSiteMonitor  DeleteSiteMonitorRequest
+     * @return DeleteSiteMonitorResponse
+     */
+    CompletableFuture<DeleteSiteMonitorResponse> deleteSiteMonitor(DeleteSiteMonitorRequest request);
+
+    /**
      * @param request the request parameters of DeleteSubscription  DeleteSubscriptionRequest
      * @return DeleteSubscriptionResponse
      */
@@ -832,6 +865,12 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<DisableNotifyStrategyResponse> disableNotifyStrategy(DisableNotifyStrategyRequest request);
 
     /**
+     * @param request the request parameters of DisableSiteMonitor  DisableSiteMonitorRequest
+     * @return DisableSiteMonitorResponse
+     */
+    CompletableFuture<DisableSiteMonitorResponse> disableSiteMonitor(DisableSiteMonitorRequest request);
+
+    /**
      * @param request the request parameters of DisableSubscription  DisableSubscriptionRequest
      * @return DisableSubscriptionResponse
      */
@@ -893,6 +932,12 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return EnableNotifyStrategyResponse
      */
     CompletableFuture<EnableNotifyStrategyResponse> enableNotifyStrategy(EnableNotifyStrategyRequest request);
+
+    /**
+     * @param request the request parameters of EnableSiteMonitor  EnableSiteMonitorRequest
+     * @return EnableSiteMonitorResponse
+     */
+    CompletableFuture<EnableSiteMonitorResponse> enableSiteMonitor(EnableSiteMonitorRequest request);
 
     /**
      * @param request the request parameters of EnableSubscription  EnableSubscriptionRequest
@@ -1087,6 +1132,15 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return GetDeliveryTaskResponse
      */
     CompletableFuture<GetDeliveryTaskResponse> getDeliveryTask(GetDeliveryTaskRequest request);
+
+    /**
+     * <b>description</b> :
+     * <p>Retrieves a digital employee.</p>
+     * 
+     * @param request the request parameters of GetDigitalEmployee  GetDigitalEmployeeRequest
+     * @return GetDigitalEmployeeResponse
+     */
+    CompletableFuture<GetDigitalEmployeeResponse> getDigitalEmployee(GetDigitalEmployeeRequest request);
 
     /**
      * <b>description</b> :
@@ -1620,6 +1674,15 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
+     * <p>Queries the key list of user event metadata by field type (label, annotation, or resource.tag), with support for pagination and fuzzy search.</p>
+     * 
+     * @param request the request parameters of ListEventMetaCacheKeys  ListEventMetaCacheKeysRequest
+     * @return ListEventMetaCacheKeysResponse
+     */
+    CompletableFuture<ListEventMetaCacheKeysResponse> listEventMetaCacheKeys(ListEventMetaCacheKeysRequest request);
+
+    /**
+     * <b>description</b> :
      * <p>Queries the values for a specified key in user event metadata by field type and key, with support for pagination and fuzzy search.</p>
      * 
      * @param request the request parameters of ListEventMetaCacheValues  ListEventMetaCacheValuesRequest
@@ -2085,6 +2148,12 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<SyncAlertRulesByGroupResponse> syncAlertRulesByGroup(SyncAlertRulesByGroupRequest request);
 
     /**
+     * @param request the request parameters of SyncNotifyTargetFromV1  SyncNotifyTargetFromV1Request
+     * @return SyncNotifyTargetFromV1Response
+     */
+    CompletableFuture<SyncNotifyTargetFromV1Response> syncNotifyTargetFromV1(SyncNotifyTargetFromV1Request request);
+
+    /**
      * @param request the request parameters of SyncNotifyTargetFromV1Manually  SyncNotifyTargetFromV1ManuallyRequest
      * @return SyncNotifyTargetFromV1ManuallyResponse
      */
@@ -2225,12 +2294,27 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
+     * <p>Updates a digital employee.</p>
+     * 
+     * @param request the request parameters of UpdateDigitalEmployee  UpdateDigitalEmployeeRequest
+     * @return UpdateDigitalEmployeeResponse
+     */
+    CompletableFuture<UpdateDigitalEmployeeResponse> updateDigitalEmployee(UpdateDigitalEmployeeRequest request);
+
+    /**
+     * <b>description</b> :
      * <p>Updates a skill.</p>
      * 
      * @param request the request parameters of UpdateDigitalEmployeeSkill  UpdateDigitalEmployeeSkillRequest
      * @return UpdateDigitalEmployeeSkillResponse
      */
     CompletableFuture<UpdateDigitalEmployeeSkillResponse> updateDigitalEmployeeSkill(UpdateDigitalEmployeeSkillRequest request);
+
+    /**
+     * @param request the request parameters of UpdateEscalationPolicy  UpdateEscalationPolicyRequest
+     * @return UpdateEscalationPolicyResponse
+     */
+    CompletableFuture<UpdateEscalationPolicyResponse> updateEscalationPolicy(UpdateEscalationPolicyRequest request);
 
     /**
      * @param request the request parameters of UpdateIntegrationPolicy  UpdateIntegrationPolicyRequest
@@ -2345,10 +2429,22 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<UpdateServiceRecordResponse> updateServiceRecord(UpdateServiceRecordRequest request);
 
     /**
+     * @param request the request parameters of UpdateSiteMonitor  UpdateSiteMonitorRequest
+     * @return UpdateSiteMonitorResponse
+     */
+    CompletableFuture<UpdateSiteMonitorResponse> updateSiteMonitor(UpdateSiteMonitorRequest request);
+
+    /**
      * @param request the request parameters of UpdateSubscription  UpdateSubscriptionRequest
      * @return UpdateSubscriptionResponse
      */
     CompletableFuture<UpdateSubscriptionResponse> updateSubscription(UpdateSubscriptionRequest request);
+
+    /**
+     * @param request the request parameters of UpdateSubscriptionAndNotifyStrategy  UpdateSubscriptionAndNotifyStrategyRequest
+     * @return UpdateSubscriptionAndNotifyStrategyResponse
+     */
+    CompletableFuture<UpdateSubscriptionAndNotifyStrategyResponse> updateSubscriptionAndNotifyStrategy(UpdateSubscriptionAndNotifyStrategyRequest request);
 
     /**
      * <b>description</b> :
@@ -2391,6 +2487,12 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return UpsertUmodelDataResponse
      */
     CompletableFuture<UpsertUmodelDataResponse> upsertUmodelData(UpsertUmodelDataRequest request);
+
+    /**
+     * @param request the request parameters of VerifyItsmOperator  VerifyItsmOperatorRequest
+     * @return VerifyItsmOperatorResponse
+     */
+    CompletableFuture<VerifyItsmOperatorResponse> verifyItsmOperator(VerifyItsmOperatorRequest request);
 
     /**
      * <b>description</b> :

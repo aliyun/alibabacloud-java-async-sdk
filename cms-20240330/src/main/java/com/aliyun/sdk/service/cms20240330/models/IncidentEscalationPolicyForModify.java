@@ -94,7 +94,7 @@ public class IncidentEscalationPolicyForModify extends TeaModel {
         } 
 
         /**
-         * description.
+         * <p>The description.</p>
          */
         public Builder description(String description) {
             this.description = description;
@@ -102,7 +102,7 @@ public class IncidentEscalationPolicyForModify extends TeaModel {
         }
 
         /**
-         * enable.
+         * <p>Indicates whether the policy is enabled.</p>
          */
         public Builder enable(Boolean enable) {
             this.enable = enable;
@@ -110,7 +110,7 @@ public class IncidentEscalationPolicyForModify extends TeaModel {
         }
 
         /**
-         * escalationStageList.
+         * <p>The list of escalation stages. This list defines multiple progressive escalation steps. Each stage contains trigger conditions and notification targets.</p>
          */
         public Builder escalationStageList(java.util.List<IncidentEscalationStageForView> escalationStageList) {
             this.escalationStageList = escalationStageList;
@@ -118,6 +118,7 @@ public class IncidentEscalationPolicyForModify extends TeaModel {
         }
 
         /**
+         * <p>The name.</p>
          * <p>This parameter is required.</p>
          */
         public Builder name(String name) {

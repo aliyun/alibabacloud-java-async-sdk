@@ -334,7 +334,10 @@ public class ListAlertRulesRequest extends Request {
         }
 
         /**
-         * alertRuleId.
+         * <p>The UUID of the alert rule.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>ac36a3f3-25b7-470a-82ba-01278bb6ede0</p>
          */
         public Builder alertRuleId(String alertRuleId) {
             this.putQueryParameter("alertRuleId", alertRuleId);
@@ -343,7 +346,10 @@ public class ListAlertRulesRequest extends Request {
         }
 
         /**
-         * bizSource.
+         * <p>The business source, which indicates the monitoring type.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>application_insights</p>
          */
         public Builder bizSource(String bizSource) {
             this.putQueryParameter("bizSource", bizSource);
@@ -352,7 +358,10 @@ public class ListAlertRulesRequest extends Request {
         }
 
         /**
-         * datasourceType.
+         * <p>The data source type of the alert rule used for filtering. Examples: CMS_BASIC_DS (CloudMonitor basic monitoring data source) and PROMETHEUS_DS (Prometheus data source).</p>
+         * 
+         * <strong>example:</strong>
+         * <p>CMS_BASIC_DS</p>
          */
         public Builder datasourceType(String datasourceType) {
             this.putQueryParameter("datasourceType", datasourceType);
@@ -361,7 +370,10 @@ public class ListAlertRulesRequest extends Request {
         }
 
         /**
-         * displayNameKeyWord.
+         * <p>The keyword contained in the display name of the alert rule.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>demo</p>
          */
         public Builder displayNameKeyWord(String displayNameKeyWord) {
             this.putQueryParameter("displayNameKeyWord", displayNameKeyWord);
@@ -370,7 +382,10 @@ public class ListAlertRulesRequest extends Request {
         }
 
         /**
-         * enabled.
+         * <p>Specifies whether the alert rule is enabled.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder enabled(Boolean enabled) {
             this.putQueryParameter("enabled", enabled);
@@ -379,7 +394,7 @@ public class ListAlertRulesRequest extends Request {
         }
 
         /**
-         * labelFilter.
+         * <p>The labels used to filter alert rules.</p>
          */
         public Builder labelFilter(AlertRuleLabelFilter labelFilter) {
             String labelFilterShrink = shrink(labelFilter, "labelFilter", "json");
@@ -389,7 +404,10 @@ public class ListAlertRulesRequest extends Request {
         }
 
         /**
-         * maxResults.
+         * <p>The maximum number of entries to return.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2</p>
          */
         public Builder maxResults(Integer maxResults) {
             this.putQueryParameter("maxResults", maxResults);
@@ -398,7 +416,10 @@ public class ListAlertRulesRequest extends Request {
         }
 
         /**
-         * nextToken.
+         * <p>The pagination token.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2-2f28-415d-ac79-73b40694bc71</p>
          */
         public Builder nextToken(String nextToken) {
             this.putQueryParameter("nextToken", nextToken);
@@ -407,7 +428,7 @@ public class ListAlertRulesRequest extends Request {
         }
 
         /**
-         * notificationFilter.
+         * <p>The notification recipients used to filter alert rules.</p>
          */
         public Builder notificationFilter(AlertRuleNotificationFilter notificationFilter) {
             String notificationFilterShrink = shrink(notificationFilter, "notificationFilter", "json");
@@ -417,7 +438,10 @@ public class ListAlertRulesRequest extends Request {
         }
 
         /**
-         * notifyStrategyId.
+         * <p>The ID of the associated notification policy used to filter alert rules. This matches the ID of the first notification policy in the send.notifyStrategies configuration of the alert rule.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>old-strategy</p>
          */
         public Builder notifyStrategyId(String notifyStrategyId) {
             this.putQueryParameter("notifyStrategyId", notifyStrategyId);
@@ -426,7 +450,7 @@ public class ListAlertRulesRequest extends Request {
         }
 
         /**
-         * observeResourceGlobalScope.
+         * <p>Specifies whether to filter by the global scope of monitored resources. A value of true indicates that the alert rule applies to all resources of the specified type in the account and region. A value of false indicates that the alert rule does not apply to all resources. If observeResourceInstanceId is specified, the API queries rules with a non-global scope, and this parameter is overridden to false even if true is passed.</p>
          */
         public Builder observeResourceGlobalScope(Boolean observeResourceGlobalScope) {
             this.putQueryParameter("observeResourceGlobalScope", observeResourceGlobalScope);
@@ -435,7 +459,10 @@ public class ListAlertRulesRequest extends Request {
         }
 
         /**
-         * observeResourceInstanceId.
+         * <p>The monitored resource instance or observation group ID used to filter alert rules. Only non-global rules are returned, and the resource ID list of the rule must contain this ID. For observation groups synchronized from CloudMonitor 1.0, the original group ID is also matched.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>og-61fd2e3d2ef140db</p>
          */
         public Builder observeResourceInstanceId(String observeResourceInstanceId) {
             this.putQueryParameter("observeResourceInstanceId", observeResourceInstanceId);
@@ -444,7 +471,10 @@ public class ListAlertRulesRequest extends Request {
         }
 
         /**
-         * observeResourceType.
+         * <p>The monitored resource or entity type associated with the alert rule used for filtering. Examples: acs.ecs.instance (ECS instance) and apm.service (APM service).</p>
+         * 
+         * <strong>example:</strong>
+         * <p>apm.service</p>
          */
         public Builder observeResourceType(String observeResourceType) {
             this.putQueryParameter("observeResourceType", observeResourceType);
@@ -453,7 +483,10 @@ public class ListAlertRulesRequest extends Request {
         }
 
         /**
-         * pageNumber.
+         * <p>The page number. Pages start from page 1.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
          */
         public Builder pageNumber(Integer pageNumber) {
             this.putQueryParameter("pageNumber", pageNumber);
@@ -462,7 +495,10 @@ public class ListAlertRulesRequest extends Request {
         }
 
         /**
-         * pageSize.
+         * <p>The number of entries per page. Default value: 10.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>10</p>
          */
         public Builder pageSize(Integer pageSize) {
             this.putQueryParameter("pageSize", pageSize);
@@ -471,7 +507,10 @@ public class ListAlertRulesRequest extends Request {
         }
 
         /**
-         * partitionKey.
+         * <p>The tenant partition key used to filter alert rules. The partition key is the QwenCloud UID, which is different from the workspace identifier.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>partition-1</p>
          */
         public Builder partitionKey(String partitionKey) {
             this.putQueryParameter("partitionKey", partitionKey);
@@ -480,7 +519,10 @@ public class ListAlertRulesRequest extends Request {
         }
 
         /**
-         * severityLevels.
+         * <p>The alert severity levels configured for the rule used for filtering. Separate multiple levels with commas (,). The values are case-insensitive, and rules matching any specified level are returned. Valid values: CRITICAL, ERROR, WARNING, and INFO. If this parameter is not specified or is left empty, rules are not filtered by severity level. Unrecognized levels return a parameter error.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>CRITICAL,ERROR</p>
          */
         public Builder severityLevels(String severityLevels) {
             this.putQueryParameter("severityLevels", severityLevels);
@@ -489,7 +531,10 @@ public class ListAlertRulesRequest extends Request {
         }
 
         /**
-         * status.
+         * <p>The status used to filter alert rules.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Alarm</p>
          */
         public Builder status(String status) {
             this.putQueryParameter("status", status);
@@ -498,7 +543,10 @@ public class ListAlertRulesRequest extends Request {
         }
 
         /**
-         * workspace.
+         * <p>The workspace used to filter alert rules.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>default-cms-<userId>-cn-hangzhou</p>
          */
         public Builder workspace(String workspace) {
             this.putQueryParameter("workspace", workspace);
