@@ -93,10 +93,10 @@ public class BuySecretNoResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The response code.</p>
+         * <p>The status code of the request.</p>
          * <ul>
-         * <li>The value OK indicates that the request was successful.</li>
-         * <li>Other values indicate that the request failed. For more information, see <a href="https://help.aliyun.com/document_detail/109196.html">Error codes</a>.</li>
+         * <li>A value of OK indicates that the request is successful.</li>
+         * <li>For other error codes, see <a href="https://help.aliyun.com/document_detail/109196.html">Error codes</a>.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -108,7 +108,7 @@ public class BuySecretNoResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The returned message.</p>
+         * <p>The description of the status code.</p>
          * 
          * <strong>example:</strong>
          * <p>OK</p>
@@ -119,7 +119,7 @@ public class BuySecretNoResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID.</p>
+         * <p>The ID of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>2D1AEB96-96D0-454E-B0DC-AE2A8DF08020</p>
@@ -130,7 +130,7 @@ public class BuySecretNoResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The information returned after the operation was called.</p>
+         * <p>The struct returned after the operation is successfully called.</p>
          */
         public Builder secretBuyInfoDTO(SecretBuyInfoDTO secretBuyInfoDTO) {
             this.secretBuyInfoDTO = secretBuyInfoDTO;
@@ -183,7 +183,7 @@ public class BuySecretNoResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The private number, that is, phone number X.</p>
+             * <p>The private number, which is the X number.</p>
              * 
              * <strong>example:</strong>
              * <p>1390000****</p>

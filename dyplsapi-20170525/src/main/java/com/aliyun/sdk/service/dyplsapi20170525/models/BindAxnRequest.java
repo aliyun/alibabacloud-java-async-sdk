@@ -328,13 +328,13 @@ public class BindAxnRequest extends Request {
         } 
 
         /**
-         * <p>The ASR model ID. Valid values:</p>
+         * <p>The ID of the ASR model. Valid values:</p>
          * <ul>
-         * <li><p>7ee372834d2f4cc7ac0d0ab2d0ae1aac: General-Telephone-Mandarin Chinese model.</p>
+         * <li><p>7ee372834d2f4cc7ac0d0ab2d0ae1aac: the ID of the general-telephone-Mandarin Chinese model.</p>
          * </li>
-         * <li><p>9b4afe3d224e4fa3bf963697113e2f77: General-Telephone-Cantonese model.</p>
+         * <li><p>9b4afe3d224e4fa3bf963697113e2f77: the ID of the general-telephone-Cantonese model.</p>
          * </li>
-         * <li><p>3655a6cb94764145a1f9a38a3c3b3b4b: General-Telephone-Regional accent model.</p>
+         * <li><p>3655a6cb94764145a1f9a38a3c3b3b4b: the ID of the general-telephone-regional accent model.</p>
          * </li>
          * </ul>
          * 
@@ -348,10 +348,10 @@ public class BindAxnRequest extends Request {
         }
 
         /**
-         * <p>The ASR status. Valid values:</p>
+         * <p>The Automatic Speech Recognition (ASR) status. Valid values:</p>
          * <ul>
-         * <li><strong>false</strong>: Disabled. This is the default value.</li>
-         * <li><strong>true</strong>: Enabled.</li>
+         * <li><strong>false</strong>: disables ASR. This is the default value.</li>
+         * <li><strong>true</strong>: enables ASR.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -364,7 +364,7 @@ public class BindAxnRequest extends Request {
         }
 
         /**
-         * <p>Resets the number display logic in the binding relationship. Set the value to <strong>1</strong>, which indicates that the intermediate Number X is displayed for both the caller and the callee.</p>
+         * <p>The number display logic in the binding relationship. Fixed value: <strong>1</strong> (both the caller and the callee see the intermediate Number X).</p>
          * <blockquote>
          * <p>Due to carrier regulatory restrictions, the setting to display the real number during a call does not take effect.</p>
          * </blockquote>
@@ -379,7 +379,7 @@ public class BindAxnRequest extends Request {
         }
 
         /**
-         * <p>The single-call restriction status. Valid values:</p>
+         * <p>The status of the single-call restriction. Valid values:</p>
          * <ul>
          * <li><strong>CONTROL_AX_DISABLE</strong>: Number A cannot call Number X.</li>
          * <li><strong>CONTROL_BX_DISABLE</strong>: Number B cannot call Number X.</li>
@@ -395,7 +395,7 @@ public class BindAxnRequest extends Request {
         }
 
         /**
-         * <p>The ring duration. Unit: seconds.</p>
+         * <p>The ringing duration. Unit: seconds.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -411,7 +411,7 @@ public class BindAxnRequest extends Request {
          * <blockquote>
          * <ul>
          * <li>If no available numbers in the specified city exist in the current number pool, or if this parameter is not specified, a number from another city is randomly assigned from the current number pool as Number X.</li>
-         * <li>If the <strong>Number X allocation mode</strong> is set to <strong>strict match mode</strong>, the system returns an allocation error when no eligible numbers are available.</li>
+         * <li>If the <strong>Number X allocation mode</strong> is set to <strong>Strict match mode</strong> and no eligible numbers exist, the system returns an allocation error.</li>
          * </ul>
          * </blockquote>
          * 
@@ -427,7 +427,7 @@ public class BindAxnRequest extends Request {
         /**
          * <p>The expiration time of the binding relationship. Unit: seconds.</p>
          * <blockquote>
-         * <p>The expiration time must be at least 60 seconds later than the current time.</p>
+         * <p>The time must be at least 60 seconds later than the current time.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -441,7 +441,10 @@ public class BindAxnRequest extends Request {
         }
 
         /**
-         * Extend.
+         * <p>The extension field.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{}</p>
          */
         public Builder extend(String extend) {
             this.putQueryParameter("Extend", extend);
@@ -468,7 +471,7 @@ public class BindAxnRequest extends Request {
         /**
          * <p>The number type.</p>
          * <blockquote>
-         * <p>This parameter applies to former Alibaba Dayu customers. Alibaba Cloud users can ignore this parameter.</p>
+         * <p>This parameter was used for the legacy Alibaba Dayu customer number type. The Dayu platform has been fully migrated to the cloud. You can ignore this parameter.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -514,7 +517,8 @@ public class BindAxnRequest extends Request {
         }
 
         /**
-         * <p>Number A of the AXN privacy number. Number A can be a mobile phone number or a landline number. If it is a landline number, the area code must be included, and no hyphen is required between the area code and the phone number.</p>
+         * <p>Number A of the AXN private number.
+         * Number A can be a mobile phone number or a landline number. If you use a landline number, you must add the area code. Do not add a hyphen between the area code and the phone number.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -527,13 +531,12 @@ public class BindAxnRequest extends Request {
         }
 
         /**
-         * <p>Number B of the AXN privacy number.</p>
-         * <p>Number B can be a mobile phone number or a landline number. If it is a landline number, the area code must be included, and no hyphen is required between the area code and the phone number.</p>
+         * <p>Number B of the AXN private number. Number B can be a mobile phone number or a landline number. If you use a landline number, you must add the area code. Do not add a hyphen between the area code and the phone number.</p>
          * <blockquote>
          * <ul>
          * <li>When Number A dials Number X, the call is forwarded to Number B by default. If Number B is not set, the call cannot be connected.</li>
-         * <li>When Number A dials Number X, the call is forwarded to Number B only when the <strong>callback mode for Number A</strong> is set to <strong>default mode</strong>. Otherwise, the call cannot be connected.</li>
-         * <li>To modify the <strong>callback mode for Number A</strong>, go to <a href="https://dyplsnext.console.aliyun.com/number-pool?resType=1">Number Pool Management</a> &gt; filter <strong>AXN privacy number</strong> &gt; <strong>Number Pool Management</strong> &gt; <strong>Callback mode for Number A</strong> &gt; <strong>Adjust Configuration</strong>.</li>
+         * <li>When Number A dials Number X, the call is forwarded to Number B only when the <strong>Number A callback mode</strong> is set to <strong>Default mode</strong>. If it is not set to <strong>Default mode</strong>, the call cannot be connected.</li>
+         * <li>To modify the <strong>Number A callback mode</strong>, go to <a href="https://dyplsnext.console.aliyun.com/number-pool?resType=1">Number Pool Management</a> &gt; filter by <strong>AXN private number</strong> &gt; <strong>Number Pool Management</strong> &gt; <strong>Number A callback mode</strong> &gt; <strong>Adjust Configuration</strong>.</li>
          * <li>To update Number B, call the <a href="https://www.alibabacloud.com/help/en/pnp/developer-reference/api-dyplsapi-2017-05-25-updatesubscription">UpdateSubscription</a> operation.</li>
          * </ul>
          * </blockquote>
@@ -548,10 +551,9 @@ public class BindAxnRequest extends Request {
         }
 
         /**
-         * <p>Number X of the AXN privacy number.</p>
-         * <p>Number X is a privacy number that you have <a href="https://dyplsnext.console.aliyun.com/numberbuy?spm=a2c4g.11186623.0.0.7e6449bbtiHP8m">purchased</a> in the console.</p>
+         * <p>Number X of the AXN private number. Number X is a private number that you have <a href="https://dyplsnext.console.aliyun.com/numberbuy?spm=a2c4g.11186623.0.0.7e6449bbtiHP8m">purchased</a> in the console.</p>
          * <blockquote>
-         * <p>If Number X is not specified, a number is randomly selected from the specified number pool based on the ExpectCity parameter as Number X.</p>
+         * <p>If Number X is not specified, a number is randomly selected from the specified number pool based on the ExpectCity parameter and used as Number X.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -564,7 +566,7 @@ public class BindAxnRequest extends Request {
         }
 
         /**
-         * <p>The key of the number pool. You can obtain the <strong>number pool key</strong> on the <a href="https://dyplsnext.console.aliyun.com/number-pool?spm=a2c4g.11186623.0.0.7e6449bbtiHP8m">Number Pool Management</a> page in the Privacy Protection console.</p>
+         * <p>The key of the number pool. You can obtain the key on the <a href="https://dyplsnext.console.aliyun.com/number-pool?spm=a2c4g.11186623.0.0.7e6449bbtiHP8m">Number Pool Management</a> page.</p>
          * 
          * <strong>example:</strong>
          * <p>FC2256****</p>
@@ -594,26 +596,30 @@ public class BindAxnRequest extends Request {
         }
 
         /**
-         * <p>Sets the corporate color ringback tone (CRBT) played during a dial-up to Number X after the AXN privacy number is attached.</p>
-         * <p>Specify the <strong>ringtone field</strong> and <strong>CRBT encoding</strong> for this parameter.</p>
-         * <p><strong>Ringtone field</strong> valid values:</p>
+         * <p>Settings for the corporate ringtone for dial-up to Number X after the AXN privacy number is attached.</p>
+         * <p>Specify the <strong>ringtone field</strong> and the <strong>ringtone encoding</strong> for this parameter.</p>
+         * <p>Valid values for the <strong>ringtone field</strong>:</p>
          * <ul>
-         * <li>AXNRing_AB: The ringtone Settings before Number A dials Number X and the call is connected (with a callback number) in AXN mode.</li>
-         * <li>AXNRing_A: The ringtone Settings before Number A dials Number X and the call is connected (without a callback number) in AXN mode.</li>
-         * <li>AXNRing_N: The ringtone Settings before Number N dials Number X and the call is connected in AXN mode.</li>
-         * <li>AXNRing_A_PICKUP: The ringtone Settings after Number A dials Number X and the call is connected in AXN mode.</li>
-         * <li>AXNRing_N_PICKUP: The ringtone Settings after Number N dials Number X and the call is connected in AXN mode.</li>
+         * <li>AXNRing_AB: the ringtone Settings played before the dial-up from Number A to Number X is connected (with a callback number).</li>
+         * <li>AXNRing_A: the ringtone Settings played before the dial-up from Number A to Number X is connected (without a callback number).</li>
+         * <li>AXNRing_N: the ringtone Settings played before the dial-up from Number N to Number X is connected.</li>
+         * <li>AXNRing_A_PICKUP: the ringtone Settings played after the dial-up from Number A to Number X is connected.</li>
+         * <li>AXNRing_N_PICKUP: the ringtone Settings played after the dial-up from Number N to Number X is connected.</li>
+         * <li>CALLED_PLAY_CODE: the audio played after the callee answers the dial-up (regardless of whether Number A or Number N initiates the dial-up).</li>
          * </ul>
-         * <p><strong>CRBT encoding</strong>:</p>
-         * <p>You can obtain the corporate CRBT encoding on the <a href="https://dyplsnext.console.aliyun.com/number-pool/ringtone?resType=1">Corporate CRBT Management</a> page in the Privacy Protection console.</p>
+         * <p><strong>Ringtone encoding</strong>:</p>
+         * <p>You can obtain the corporate ringtone encoding on the <a href="https://dyplsnext.console.aliyun.com/number-pool/ringtone?resType=1">Corporate Ringtone Management</a> page in the privacy protection console.</p>
          * <p><strong>Example</strong>:</p>
-         * <p>To set the ringtone played before Number A dials Number X and the call is connected (without a callback number), enter &quot;AXNRing_A&quot;: &quot;1000****1&quot;.</p>
+         * <p>To configure the ringtone Settings played before the dial-up from Number A to Number X is connected (without a callback number), enter &quot;AXNRing_A&quot;: &quot;1000****1&quot;.</p>
          * <blockquote>
-         * <p>The corporate CRBT configured at the attachment level takes precedence. If it is not set or does not take effect, the CRBT configured at the number pool level is used.</p>
+         * <p>The corporate ringtone prioritizes the ringtone Settings at the attach level. If no ringtone Settings are set at the attach level or the Settings do not take effect, the ringtone at the number pool level is used.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
-         * <p>{&quot;AXNRing_N&quot;:&quot;1000<strong><strong>1&quot;,&quot;AXNRing_A&quot;:&quot;1000</strong></strong>1&quot;}</p>
+         * <p>{
+         *   &quot;AXNRing_N&quot;: &quot;1000<strong><strong>1&quot;,
+         *   &quot;AXNRing_A&quot;: &quot;1000</strong></strong>1&quot;
+         * }</p>
          */
         public Builder ringConfig(String ringConfig) {
             this.putQueryParameter("RingConfig", ringConfig);

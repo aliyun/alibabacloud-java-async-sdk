@@ -34,8 +34,16 @@ public class UpdateSubscriptionRequest extends Request {
     private String callRestrict;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("CallTimeout")
+    private Integer callTimeout;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("Expiration")
     private String expiration;
+
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("Extend")
+    private String extend;
 
     @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("GroupId")
@@ -102,7 +110,9 @@ public class UpdateSubscriptionRequest extends Request {
         this.ASRStatus = builder.ASRStatus;
         this.callDisplayType = builder.callDisplayType;
         this.callRestrict = builder.callRestrict;
+        this.callTimeout = builder.callTimeout;
         this.expiration = builder.expiration;
+        this.extend = builder.extend;
         this.groupId = builder.groupId;
         this.isRecordingEnabled = builder.isRecordingEnabled;
         this.operateType = builder.operateType;
@@ -161,10 +171,24 @@ public class UpdateSubscriptionRequest extends Request {
     }
 
     /**
+     * @return callTimeout
+     */
+    public Integer getCallTimeout() {
+        return this.callTimeout;
+    }
+
+    /**
      * @return expiration
      */
     public String getExpiration() {
         return this.expiration;
+    }
+
+    /**
+     * @return extend
+     */
+    public String getExtend() {
+        return this.extend;
     }
 
     /**
@@ -270,7 +294,9 @@ public class UpdateSubscriptionRequest extends Request {
         private Boolean ASRStatus; 
         private Integer callDisplayType; 
         private String callRestrict; 
+        private Integer callTimeout; 
         private String expiration; 
+        private String extend; 
         private String groupId; 
         private Boolean isRecordingEnabled; 
         private String operateType; 
@@ -296,7 +322,9 @@ public class UpdateSubscriptionRequest extends Request {
             this.ASRStatus = request.ASRStatus;
             this.callDisplayType = request.callDisplayType;
             this.callRestrict = request.callRestrict;
+            this.callTimeout = request.callTimeout;
             this.expiration = request.expiration;
+            this.extend = request.extend;
             this.groupId = request.groupId;
             this.isRecordingEnabled = request.isRecordingEnabled;
             this.operateType = request.operateType;
@@ -377,6 +405,15 @@ public class UpdateSubscriptionRequest extends Request {
         }
 
         /**
+         * CallTimeout.
+         */
+        public Builder callTimeout(Integer callTimeout) {
+            this.putQueryParameter("CallTimeout", callTimeout);
+            this.callTimeout = callTimeout;
+            return this;
+        }
+
+        /**
          * <p>Re-sets the expiration time of the phone number binding.</p>
          * <blockquote>
          * </blockquote>
@@ -393,6 +430,15 @@ public class UpdateSubscriptionRequest extends Request {
         public Builder expiration(String expiration) {
             this.putQueryParameter("Expiration", expiration);
             this.expiration = expiration;
+            return this;
+        }
+
+        /**
+         * Extend.
+         */
+        public Builder extend(String extend) {
+            this.putQueryParameter("Extend", extend);
+            this.extend = extend;
             return this;
         }
 

@@ -53,9 +53,14 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Before you add an AXB binding, we recommend that you specify role A and role B in the AXB device certificate (ProductKey, DeviceName, and DeviceSecret) in your business scenario. For example, in a taxi-hailing scenario, role A is the passenger and role B is the driver.</p>
-     * <h3><a href="#qps"></a>QPS limits</h3>
-     * <p>You can call this operation up to 5,000 times per second per account. If the number of calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.</p>
+     * <ul>
+     * <li>Before you invoke this operation, make sure that you have <a href="https://dyplsnext.console.aliyun.com/numberbuy">purchased a privacy number</a> in the console.</li>
+     * <li>You can use this operation to attach numbers to an AXB intermediate number. You can also attach Number A and Number B to an AXB intermediate number on the <a href="https://dyplsnext.console.aliyun.com/number/list?resType=1&billId=FC100000165392498">Number Management</a> page in the console.</li>
+     * <li>Before you attach numbers to an AXB intermediate number, we recommend that you clarify the roles of User A and User B in your business scenario. For example, in common scenarios such as ride-hailing, User A is the passenger and User B is the driver.</li>
+     * <li>AXB intermediate numbers are mainly used for privacy protection in one-to-one scenarios. Customers attach Number A and Number B through the number privacy service. When User A calls Number X, the call is forwarded to User B. When User B calls Number X, the call is forwarded to User A. A single Number X can be reused for up to 200 attachment relationships, such as A1-X-B1, A2-X-B2, and A3-X-B3. As long as the mobile phone numbers of User A and User B are not duplicated, a single Number X can be attached to 200 pairs of mobile phone numbers simultaneously, and calls can be made concurrently.</li>
+     * </ul>
+     * <h3>QPS limit</h3>
+     * <p>The QPS limit for a single user is 5,000 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable frequency.</p>
      * 
      * @param request the request parameters of BindAxb  BindAxbRequest
      * @return BindAxbResponse
@@ -104,12 +109,12 @@ public interface AsyncClient extends SdkAutoCloseable {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>Before calling this operation, make sure that you have <a href="https://dyplsnext.console.aliyun.com/numberbuy">purchased a privacy number</a> in the console.</li>
-     * <li>You can use this operation to bind numbers to an AXN privacy number, or bind Number A and Number B to an AXN privacy number on the <a href="https://dyplsnext.console.aliyun.com/number/list?spm=a2c4g.11186623.0.0.64e649bbTzmb6j&resType=1&billId=FC100000165392498">Number Management</a> page in the console.</li>
-     * <li>Before binding numbers to an AXN privacy number, clarify the role of User A in your business scenario. For example, in a used car information publishing scenario, User A represents the contact information of the landlord or agent.</li>
+     * <li>Before you call this operation, make sure that you have <a href="https://dyplsnext.console.aliyun.com/numberbuy">purchased a private number</a> in the console.</li>
+     * <li>You can use this operation to bind numbers to an AXN private number. You can also bind Number A and Number B to an AXN private number on the <a href="https://dyplsnext.console.aliyun.com/number/list?spm=a2c4g.11186623.0.0.64e649bbTzmb6j&resType=1&billId=FC100000165392498">Number Management</a> page in the console.</li>
+     * <li>Before you bind numbers to an AXN private number, clarify the role of User A in your business scenario. For example, in a used car listing scenario, User A represents the contact information of the car owner or broker.</li>
      * </ul>
      * <h3>QPS limits</h3>
-     * <p>The QPS limit per user is 5,000 calls per second. If this limit is exceeded, API calls are throttled, which may affect your services. Call the API at a reasonable frequency.</p>
+     * <p>The queries per second (QPS) limit for a single user is 5,000 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call the operation at a reasonable frequency.</p>
      * 
      * @param request the request parameters of BindAxn  BindAxnRequest
      * @return BindAxnResponse
@@ -119,12 +124,12 @@ public interface AsyncClient extends SdkAutoCloseable {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>Before calling this operation, make sure that you have <a href="https://dyplsnext.console.aliyun.com/numberbuy">purchased privacy numbers</a> in the console.</li>
-     * <li>You can use this operation to bind numbers to an AXN extension number. You can also bind numbers A and B to an AXN extension number on the <a href="https://dyplsnext.console.aliyun.com/number/list?spm=a2c4g.11186623.0.0.64e649bbTzmb6j&resType=1&billId=FC100000165392498">Number Management</a> page in the console.</li>
-     * <li>Before binding numbers for an AXN extension number, we recommend that you clarify the roles of A and N in your business scenario. For example, if number A is a customer, number X is the privacy number assigned to the customer. Calls from any other number to number X plus the extension number are forwarded to number A. When A calls X, the call is forwarded to the default number B specified during binding.</li>
+     * <li>Before you call this operation, make sure that you have <a href="https://dyplsnext.console.aliyun.com/numberbuy">purchased privacy numbers</a> in the console.</li>
+     * <li>You can use this operation to bind numbers to an AXN extension number. You can also bind the A and B numbers to an AXN extension number on the <a href="https://dyplsnext.console.aliyun.com/number/list?spm=a2c4g.11186623.0.0.64e649bbTzmb6j&resType=1&billId=FC100000165392498">Number Management</a> page in the console.</li>
+     * <li>Before you bind numbers to an AXN extension number, we recommend that you clarify the roles of A and N in your business scenario. For example, if the A number belongs to a customer, the X number is the privacy number assigned to the customer. Calls from any other number to the X number plus the extension number are forwarded to the A number. When the A number calls the X number, the call is forwarded to the default B number specified during binding.</li>
      * </ul>
      * <h3>QPS limits</h3>
-     * <p>The queries per second (QPS) limit for a single user is 5,000 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Call this operation at a reasonable frequency.</p>
+     * <p>The QPS limit for a single user is 5,000 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call the API operation at a reasonable rate.</p>
      * 
      * @param request the request parameters of BindAxnExtension  BindAxnExtensionRequest
      * @return BindAxnExtensionResponse
@@ -192,11 +197,11 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>  After you create a phone number pool in the Phone Number Protection console, the phone number pool is empty by default. You must purchase phone numbers and add them to the phone number pool.</p>
      * <ul>
-     * <li>Before you call this operation, make sure that you are familiar with the <a href="https://help.aliyun.com/document_detail/59825.html">pricing</a> of Phone Number Protection.</li>
-     * <li>When purchasing a phone number, specify the home location. If no sufficient phone numbers are available for purchase in the home location, the purchase of the phone number fails. Before you call this operation to purchase a phone number, check the quantity of phone numbers available for purchase by using the <a href="https://help.aliyun.com/document_detail/111699.html">QuerySecretNoRemain</a> operation.</li>
-     * <li>The account used to purchase a phone number must be an enterprise account that has passed real-name verification. For more information about how to perform real-name verification, see <a href="https://help.aliyun.com/document_detail/37172.html">Enterprise verification FAQs</a>.</li>
+     * <li>After you create a number pool in the console, the number pool is empty by default. You must purchase phone numbers for the number pool.</li>
+     * <li>Purchasing phone numbers incurs resource fees. Before you call this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/59825.html">pricing</a> of the Phone Number Privacy Protection product.</li>
+     * <li>When you purchase phone numbers, if the specified location does not have enough available phone numbers, it results in a failed purchase.</li>
+     * <li>The account used to purchase phone numbers must be verified as an enterprise account. For more information about real-name verification, see <a href="https://help.aliyun.com/document_detail/37172.html">Enterprise real-name verification</a>.</li>
      * </ul>
      * 
      * @param request the request parameters of BuySecretNo  BuySecretNoRequest
@@ -206,8 +211,8 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <h3><a href="#qps"></a>QPS limits</h3>
-     * <p>You can call this operation up to 100 times per second per account. If the number of calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.</p>
+     * <h3>QPS limit</h3>
+     * <p>The QPS limit for a single user is 200 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Call this API operation at a reasonable frequency.</p>
      * 
      * @param request the request parameters of CancelPickUpWaybill  CancelPickUpWaybillRequest
      * @return CancelPickUpWaybillResponse
@@ -374,9 +379,13 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Before you call the GetSecretAsrDetail operation, set the ASRStatus parameter to true in the <a href="https://help.aliyun.com/document_detail/400483.html">BindAxn operation</a>. This ensures that you can obtain the ASR result properly.</p>
-     * <h3><a href="#qps"></a>QPS limits</h3>
-     * <p>You can call this operation up to 100 times per second per account. If the number of calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.</p>
+     * <ul>
+     * <li>To ensure that you can retrieve ASR recognition results, make sure that the ASR feature is enabled before you call this operation. You can call the <a href="https://www.alibabacloud.com/help/en/pnp/developer-reference/api-dyplsapi-2017-05-25-querysubscriptiondetail">QuerySubscriptionDetail</a> operation to query the details of a number binding and check the <strong>ASRStatus</strong> parameter in the response. If the feature is not enabled, you can call the <a href="https://www.alibabacloud.com/help/en/pnp/developer-reference/api-dyplsapi-2017-05-25-updatesubscription">UpdateSubscription</a> operation to set the <strong>ASRStatus</strong> parameter to <strong>true</strong>.</li>
+     * <li>If you subscribe to messages whose <strong>receipt message type</strong> is <strong>recording status report</strong> (SecretRecording), you can use the result fields in the report message as the input parameters of this operation. For more information, see <a href="https://www.alibabacloud.com/help/en/pnp/developer-reference/introduction-to-receipt-messages-and-receipt-message-configurations">Introduction to receipt messages and receipt message configurations</a>.</li>
+     * <li>ASR recognition takes some time for new call records. Wait for about 15 minutes before you call this operation to query the results.</li>
+     * </ul>
+     * <h3>QPS limit</h3>
+     * <p>The QPS limit for a single user is 100 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call this operation at a reasonable frequency.</p>
      * 
      * @param request the request parameters of GetSecretAsrDetail  GetSecretAsrDetailRequest
      * @return GetSecretAsrDetailResponse
@@ -385,8 +394,13 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <h3><a href="#qps"></a>QPS limits</h3>
-     * <p>You can call this operation up to 1,000 times per second per account. If the number of calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.</p>
+     * <ul>
+     * <li>You can call this API operation to retrieve the download URL for the ringback tone recording.</li>
+     * <li>If you subscribe to messages whose <strong>receipt message type</strong> is <strong>recording status report</strong> (SecretRecording), you can use the result fields in the report message as the input parameters of this API operation. For more information about how to subscribe to receipt messages, see <a href="https://www.alibabacloud.com/help/en/pnp/developer-reference/introduction-to-receipt-messages-and-receipt-message-configurations">Introduction to receipt messages and receipt message configurations</a>.</li>
+     * <li>It takes some time to generate the ringback tone recording for a new call record. Wait a few minutes before you call this API operation to query the download URL for the ringback tone recording.</li>
+     * </ul>
+     * <h3>QPS limit</h3>
+     * <p>The queries per second (QPS) limit for a single user is 1,000 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call this API operation at a reasonable frequency.</p>
      * 
      * @param request the request parameters of GetTotalPublicUrl  GetTotalPublicUrlRequest
      * @return GetTotalPublicUrlResponse
@@ -424,9 +438,13 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>After you create number group G, you can call the OperateAxgGroup operation to modify number group G. For example, you can add phone numbers to number group G, delete phone numbers from number group G, and replace all phone numbers in number group G.</p>
-     * <h3><a href="#qps"></a>QPS limits</h3>
-     * <p>You can call this operation up to 5,000 times per second per account. If the number of calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.</p>
+     * <ul>
+     * <li>After you create a G number group, you can call this operation to modify the phone numbers in the G number group. For example, you can add, delete, or fully replace phone numbers in the G number group.</li>
+     * <li>You can use this operation to modify the phone numbers in a G number group. Alternatively, log on to the console, go to the <a href="https://dyplsnext.console.aliyun.com/number-pool">Number Pool Management</a> page, filter for number pools of the <strong>AXG Private Number</strong> type, and then choose <strong>G Number Group Management</strong> &gt; <strong>G Group Number Management</strong> to modify the numbers.</li>
+     * <li>Before you call this operation, make sure that you have identified the G number group to be modified and the number pool to which the G number group belongs.</li>
+     * </ul>
+     * <h3>QPS limit</h3>
+     * <p>The QPS limit for a single user is 5,000 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable frequency.</p>
      * 
      * @param request the request parameters of OperateAxgGroup  OperateAxgGroupRequest
      * @return OperateAxgGroupResponse
@@ -435,9 +453,13 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>The OperateBlackNo operation supports the following number pool types: AXN, AXN extension, and 95AXN.</p>
-     * <h3><a href="#qps"></a>QPS limits</h3>
-     * <p>You can call this operation up to 1,000 times per second per account. If the number of calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.</p>
+     * <ul>
+     * <li>This operation supports only adding or deleting numbers in a <strong>number pool blacklist</strong>.</li>
+     * <li>This operation does not support batch processing. You can add or delete only one number in a number pool blacklist at a time.</li>
+     * <li>To add a <strong>point-to-point blacklist</strong> number, call <a href="https://www.alibabacloud.com/help/en/pnp/developer-reference/api-dyplsapi-2017-05-25-addsecretblacklist">AddSecretBlacklist</a>. To delete a <strong>point-to-point blacklist</strong> number, call <a href="https://www.alibabacloud.com/help/en/pnp/developer-reference/api-dyplsapi-2017-05-25-deletesecretblacklist">DeleteSecretBlacklist</a>.</li>
+     * </ul>
+     * <h3>QPS limit</h3>
+     * <p>The QPS limit for a single user is 1,000 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable frequency.</p>
      * 
      * @param request the request parameters of OperateBlackNo  OperateBlackNoRequest
      * @return OperateBlackNoResponse
@@ -474,22 +496,28 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>If the recording feature is enabled for a binding, all calls made by the bound phone numbers are recorded. You can obtain the download URL of a recording file by calling the QueryRecordFileDownloadUrl operation and download the recording file.</p>
-     * <blockquote>
-     * <p> We recommend that you subscribe to <a href="https://help.aliyun.com/document_detail/109198.html">the recording status report SecretRecording</a>. The values of the response parameters in SecretRecording can be used as the values of the request parameters for downloading a recording file.</p>
-     * </blockquote>
-     * <h3><a href="#"></a>Procedure for obtaining a recording file</h3>
+     * <ul>
+     * <li>If the recording feature is enabled for a binding relationship, all calls generated by the binding relationship are recorded. You can call this operation to retrieve the download URL of a recording file and download the recording file.</li>
+     * <li>You can call this operation to retrieve the download URL of a recording file and download the file. Alternatively, you can query call records on the <a href="https://dyplsnext.console.aliyun.com/call">Call Record Query</a> page in the console, click the <strong>Download</strong> drop-down list in the <strong>Recording File Actions</strong> column, and then click <strong>Recording Audio</strong> to download the recording file.</li>
+     * <li>Before calling this operation, identify the call record that corresponds to the recording file you want to retrieve.
+     * You can query call records on the <a href="https://dyplsnext.console.aliyun.com/call">Call Record Query</a> page in the console to obtain information such as the call record ID and call start time. Alternatively, refer to <a href="https://www.alibabacloud.com/help/en/pnp/developer-reference/introduction-to-receipt-messages-and-receipt-message-configurations">Introduction to receipt messages and receipt message configurations</a> and subscribe to messages whose <strong>Receipt Message Type</strong> is <strong>Recording Status Report</strong> (SecretRecording). The result fields in the report message can be used as input parameters for this operation.</li>
+     * </ul>
+     * <h3>QPS limit</h3>
+     * <p>The QPS limit for a single user is 3,000 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Call this operation at a reasonable frequency.</p>
+     * <h3>Limits on PoolKey and ProductType</h3>
+     * <p>Specify at least one of the PoolKey and ProductType parameters. If neither parameter is specified, an error is returned when you call the operation. We recommend that former Alidayu users specify the ProductType parameter and Alibaba Cloud users specify the PoolKey parameter.</p>
+     * <h3>Steps to retrieve a recording file:</h3>
      * <ol>
-     * <li>Specify the request parameter in an update or binding operation to enable the recording feature.</li>
-     * <li>Subscribe to recording message receipts in the Phone Number Protection console.</li>
-     * <li>After a recording message receipt is returned, call the QueryRecordFileDownloadUrl operation to obtain the download URL of the recording file, and download the recording file.<blockquote>
+     * <li>Specify the recording parameter when you call the operation to update or create a binding relationship.</li>
+     * <li>Subscribe to recording message receipts in the console.</li>
+     * <li>After the recording message receipt is returned, call the QueryRecordFileDownloadUrl operation to download the recording file.<blockquote>
+     * <ul>
+     * <li>The URL is valid for 2 hours. Download the recording file as soon as possible after you obtain the download URL.</li>
+     * <li>Recording files are retained for 30 days. You can only download recording files of call records generated within the last 30 days.</li>
+     * </ul>
      * </blockquote>
      * </li>
      * </ol>
-     * <ul>
-     * <li>A download URL is valid for 2 hours. Download the recording file as soon as possible after obtaining a download URL.</li>
-     * <li>The storage period of recording files is 30 days. You can download only the recording files of calls recorded in the last 30 days.</li>
-     * </ul>
      * 
      * @param request the request parameters of QueryRecordFileDownloadUrl  QueryRecordFileDownloadUrlRequest
      * @return QueryRecordFileDownloadUrlResponse
@@ -604,9 +632,11 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>After a phone number is unlocked, you can reselect the unlocked phone number when you call an operation to create a binding.</p>
-     * <h3><a href="#qps"></a>QPS limits</h3>
-     * <p>You can call this operation up to 500 times per second per account. If the number of calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.</p>
+     * <ul>
+     * <li>Call <a href="https://www.alibabacloud.com/help/en/pnp/developer-reference/api-dyplsapi-2017-05-25-locksecretno">LockSecretNo</a> to lock a number.</li>
+     * </ul>
+     * <h3>Rate limit</h3>
+     * <p>The rate limit for this API operation is 500 calls per second per user. If the limit is exceeded, API calls are throttled, which may affect your services. Call this API operation at a reasonable rate.</p>
      * 
      * @param request the request parameters of UnlockSecretNo  UnlockSecretNoRequest
      * @return UnlockSecretNoResponse

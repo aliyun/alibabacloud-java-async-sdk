@@ -131,11 +131,11 @@ public class CancelPickUpWaybillRequest extends Request {
         } 
 
         /**
-         * <p>The cancellation reason.</p>
+         * <p>The reason for cancellation.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>不想退货了</p>
+         * <p>I no longer want to return the item</p>
          */
         public Builder cancelDesc(String cancelDesc) {
             this.putQueryParameter("CancelDesc", cancelDesc);
@@ -144,7 +144,7 @@ public class CancelPickUpWaybillRequest extends Request {
         }
 
         /**
-         * <p>The content type of the HTTP request. This parameter is optional. If you specify this parameter, enter application/json;chatset=UTF-8.</p>
+         * <p>The HTTP request content type. This parameter is optional. If you specify this parameter, set it to application/json;charset=UTF-8.</p>
          * 
          * <strong>example:</strong>
          * <p>application/json;chatset=UTF-8</p>
@@ -156,7 +156,7 @@ public class CancelPickUpWaybillRequest extends Request {
         }
 
         /**
-         * <p>The ID of the external order.</p>
+         * <p>The external order ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

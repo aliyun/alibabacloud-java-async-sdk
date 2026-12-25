@@ -119,7 +119,10 @@ public class QuerySecretTransferDetailsResponseBody extends TeaModel {
         } 
 
         /**
-         * AccessDeniedDetail.
+         * <p>The details of the access denial.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{}</p>
          */
         public Builder accessDeniedDetail(String accessDeniedDetail) {
             this.accessDeniedDetail = accessDeniedDetail;
@@ -127,7 +130,14 @@ public class QuerySecretTransferDetailsResponseBody extends TeaModel {
         }
 
         /**
-         * Code.
+         * <p>The status code of the request.</p>
+         * <ul>
+         * <li>A value of OK indicates that the request is successful.</li>
+         * <li>For other error codes, see <a href="https://help.aliyun.com/document_detail/109196.html">Error codes</a>.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>OK</p>
          */
         public Builder code(String code) {
             this.code = code;
@@ -135,7 +145,7 @@ public class QuerySecretTransferDetailsResponseBody extends TeaModel {
         }
 
         /**
-         * Data.
+         * <p>The struct returned after a successful query.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -143,7 +153,10 @@ public class QuerySecretTransferDetailsResponseBody extends TeaModel {
         }
 
         /**
-         * Message.
+         * <p>The message returned in the response.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>OK</p>
          */
         public Builder message(String message) {
             this.message = message;
@@ -151,7 +164,10 @@ public class QuerySecretTransferDetailsResponseBody extends TeaModel {
         }
 
         /**
-         * RequestId.
+         * <p>The request ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>123456</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -159,7 +175,16 @@ public class QuerySecretTransferDetailsResponseBody extends TeaModel {
         }
 
         /**
-         * Success.
+         * <p>Indicates whether the request is successful. Valid values:</p>
+         * <ul>
+         * <li><p>true: The request is successful. </p>
+         * </li>
+         * <li><p>false: The request fails.</p>
+         * </li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder success(Boolean success) {
             this.success = success;
@@ -303,7 +328,10 @@ public class QuerySecretTransferDetailsResponseBody extends TeaModel {
             } 
 
             /**
-             * City.
+             * <p>The city.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Hangzhou</p>
              */
             public Builder city(String city) {
                 this.city = city;
@@ -311,7 +339,10 @@ public class QuerySecretTransferDetailsResponseBody extends TeaModel {
             }
 
             /**
-             * FailReason.
+             * <p>The reason for the failure.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>The number does not exist</p>
              */
             public Builder failReason(String failReason) {
                 this.failReason = failReason;
@@ -319,7 +350,10 @@ public class QuerySecretTransferDetailsResponseBody extends TeaModel {
             }
 
             /**
-             * GmtCreate.
+             * <p>The creation time of the number migration record.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>&quot;2026-11-20 00:00:00&quot;</p>
              */
             public Builder gmtCreate(String gmtCreate) {
                 this.gmtCreate = gmtCreate;
@@ -327,7 +361,10 @@ public class QuerySecretTransferDetailsResponseBody extends TeaModel {
             }
 
             /**
-             * GmtModified.
+             * <p>The last modification time of the number migration record.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>&quot;2026-11-20 00:00:00&quot;</p>
              */
             public Builder gmtModified(String gmtModified) {
                 this.gmtModified = gmtModified;
@@ -335,7 +372,10 @@ public class QuerySecretTransferDetailsResponseBody extends TeaModel {
             }
 
             /**
-             * Id.
+             * <p>id</p>
+             * 
+             * <strong>example:</strong>
+             * <p>90</p>
              */
             public Builder id(Long id) {
                 this.id = id;
@@ -343,7 +383,10 @@ public class QuerySecretTransferDetailsResponseBody extends TeaModel {
             }
 
             /**
-             * RecordId.
+             * <p>The ID of the migration record.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>46</p>
              */
             public Builder recordId(Long recordId) {
                 this.recordId = recordId;
@@ -351,7 +394,10 @@ public class QuerySecretTransferDetailsResponseBody extends TeaModel {
             }
 
             /**
-             * SecretNo.
+             * <p>The privacy number.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>138XXXXXX</p>
              */
             public Builder secretNo(String secretNo) {
                 this.secretNo = secretNo;
@@ -359,7 +405,14 @@ public class QuerySecretTransferDetailsResponseBody extends TeaModel {
             }
 
             /**
-             * Status.
+             * <p>The status of the number migration. Valid values:</p>
+             * <ul>
+             * <li><strong>0</strong>: The migration failed.</li>
+             * <li><strong>1</strong>: The migration succeeded.</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>1</p>
              */
             public Builder status(Long status) {
                 this.status = status;
@@ -452,7 +505,7 @@ public class QuerySecretTransferDetailsResponseBody extends TeaModel {
             } 
 
             /**
-             * List.
+             * <p>The key-value pairs of each data item.</p>
              */
             public Builder list(java.util.List<List> list) {
                 this.list = list;
@@ -460,7 +513,10 @@ public class QuerySecretTransferDetailsResponseBody extends TeaModel {
             }
 
             /**
-             * PageNo.
+             * <p>The current page number.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1</p>
              */
             public Builder pageNo(Long pageNo) {
                 this.pageNo = pageNo;
@@ -468,7 +524,10 @@ public class QuerySecretTransferDetailsResponseBody extends TeaModel {
             }
 
             /**
-             * PageSize.
+             * <p>The number of entries per page.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>10</p>
              */
             public Builder pageSize(Long pageSize) {
                 this.pageSize = pageSize;
@@ -476,7 +535,10 @@ public class QuerySecretTransferDetailsResponseBody extends TeaModel {
             }
 
             /**
-             * Total.
+             * <p>The total number of entries.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>87</p>
              */
             public Builder total(Long total) {
                 this.total = total;

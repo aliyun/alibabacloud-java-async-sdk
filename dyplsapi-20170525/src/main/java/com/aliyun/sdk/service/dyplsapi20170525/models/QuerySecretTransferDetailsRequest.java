@@ -88,7 +88,10 @@ public class QuerySecretTransferDetailsRequest extends Request {
         } 
 
         /**
-         * PageNo.
+         * <p>The current page number.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
          */
         public Builder pageNo(Long pageNo) {
             this.putQueryParameter("PageNo", pageNo);
@@ -97,7 +100,10 @@ public class QuerySecretTransferDetailsRequest extends Request {
         }
 
         /**
-         * PageSize.
+         * <p>The number of entries per page.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>10</p>
          */
         public Builder pageSize(Long pageSize) {
             this.putQueryParameter("PageSize", pageSize);
@@ -106,7 +112,7 @@ public class QuerySecretTransferDetailsRequest extends Request {
         }
 
         /**
-         * <p>迁移记录的id</p>
+         * <p>The ID of the migration record.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

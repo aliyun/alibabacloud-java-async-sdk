@@ -195,7 +195,7 @@ public class CreatePickUpWaybillPreQueryRequest extends Request {
         }
 
         /**
-         * <p>The order number in the caller\&quot;s system.</p>
+         * <p>The order number in the caller&quot;s system.</p>
          * 
          * <strong>example:</strong>
          * <p>787DFHHDS989****</p>
@@ -345,7 +345,7 @@ public class CreatePickUpWaybillPreQueryRequest extends Request {
              * <p>The district where the recipient is located.</p>
              * 
              * <strong>example:</strong>
-             * <p>Chang\&quot;an District</p>
+             * <p>Chang&quot;an District</p>
              */
             public Builder areaName(String areaName) {
                 this.areaName = areaName;
@@ -356,7 +356,7 @@ public class CreatePickUpWaybillPreQueryRequest extends Request {
              * <p>The city where the recipient is located.</p>
              * 
              * <strong>example:</strong>
-             * <p>Xi\&quot;an</p>
+             * <p>Xi&quot;an</p>
              */
             public Builder cityName(String cityName) {
                 this.cityName = cityName;

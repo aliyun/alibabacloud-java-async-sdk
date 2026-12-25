@@ -132,7 +132,7 @@ public class BindBatchAxgResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The returned data.</p>
+         * SecretBindList.
          */
         public Builder secretBindList(SecretBindList secretBindList) {
             this.secretBindList = secretBindList;

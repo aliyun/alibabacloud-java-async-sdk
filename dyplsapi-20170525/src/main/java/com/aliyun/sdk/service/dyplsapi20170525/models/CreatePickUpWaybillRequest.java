@@ -911,7 +911,7 @@ public class CreatePickUpWaybillRequest extends Request {
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
-             * <p>Xi\&quot;an</p>
+             * <p>Xi&quot;an</p>
              */
             public Builder cityName(String cityName) {
                 this.cityName = cityName;
