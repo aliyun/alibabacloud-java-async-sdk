@@ -509,6 +509,9 @@ public class ListLlmTemplatesResponseBody extends TeaModel {
      * <p>ListLlmTemplatesResponseBody</p>
      */
     public static class Data extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("Capabilities")
+        private java.util.List<String> capabilities;
+
         @com.aliyun.core.annotation.NameInMap("Config")
         private String config;
 
@@ -558,6 +561,7 @@ public class ListLlmTemplatesResponseBody extends TeaModel {
         private String status;
 
         private Data(Builder builder) {
+            this.capabilities = builder.capabilities;
             this.config = builder.config;
             this.creditMultiplier = builder.creditMultiplier;
             this.description = builder.description;
@@ -582,6 +586,13 @@ public class ListLlmTemplatesResponseBody extends TeaModel {
 
         public static Data create() {
             return builder().build();
+        }
+
+        /**
+         * @return capabilities
+         */
+        public java.util.List<String> getCapabilities() {
+            return this.capabilities;
         }
 
         /**
@@ -697,6 +708,7 @@ public class ListLlmTemplatesResponseBody extends TeaModel {
         }
 
         public static final class Builder {
+            private java.util.List<String> capabilities; 
             private String config; 
             private CreditMultiplier creditMultiplier; 
             private String description; 
@@ -718,6 +730,7 @@ public class ListLlmTemplatesResponseBody extends TeaModel {
             } 
 
             private Builder(Data model) {
+                this.capabilities = model.capabilities;
                 this.config = model.config;
                 this.creditMultiplier = model.creditMultiplier;
                 this.description = model.description;
@@ -735,6 +748,14 @@ public class ListLlmTemplatesResponseBody extends TeaModel {
                 this.routePolicyCount = model.routePolicyCount;
                 this.status = model.status;
             } 
+
+            /**
+             * <p>When querying by model group, only wuying-plan returns capability codes consistent with the model catalog. An empty array is returned if no matching capabilities are found, and the field is omitted if no model pool data is matched.</p>
+             */
+            public Builder capabilities(java.util.List<String> capabilities) {
+                this.capabilities = capabilities;
+                return this;
+            }
 
             /**
              * <p>The model configuration JSON object.</p>
