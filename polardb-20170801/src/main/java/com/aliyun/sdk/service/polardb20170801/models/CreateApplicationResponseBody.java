@@ -26,6 +26,9 @@ public class CreateApplicationResponseBody extends TeaModel {
     @com.aliyun.core.annotation.NameInMap("Description")
     private String description;
 
+    @com.aliyun.core.annotation.NameInMap("ModelSpaceName")
+    private String modelSpaceName;
+
     @com.aliyun.core.annotation.NameInMap("OrderId")
     private String orderId;
 
@@ -45,6 +48,7 @@ public class CreateApplicationResponseBody extends TeaModel {
         this.applicationId = builder.applicationId;
         this.components = builder.components;
         this.description = builder.description;
+        this.modelSpaceName = builder.modelSpaceName;
         this.orderId = builder.orderId;
         this.requestId = builder.requestId;
         this.resourceAvailable = builder.resourceAvailable;
@@ -86,6 +90,13 @@ public class CreateApplicationResponseBody extends TeaModel {
     }
 
     /**
+     * @return modelSpaceName
+     */
+    public String getModelSpaceName() {
+        return this.modelSpaceName;
+    }
+
+    /**
      * @return orderId
      */
     public String getOrderId() {
@@ -124,6 +135,7 @@ public class CreateApplicationResponseBody extends TeaModel {
         private String applicationId; 
         private java.util.List<Components> components; 
         private String description; 
+        private String modelSpaceName; 
         private String orderId; 
         private String requestId; 
         private Boolean resourceAvailable; 
@@ -137,6 +149,7 @@ public class CreateApplicationResponseBody extends TeaModel {
             this.applicationId = model.applicationId;
             this.components = model.components;
             this.description = model.description;
+            this.modelSpaceName = model.modelSpaceName;
             this.orderId = model.orderId;
             this.requestId = model.requestId;
             this.resourceAvailable = model.resourceAvailable;
@@ -175,6 +188,17 @@ public class CreateApplicationResponseBody extends TeaModel {
         }
 
         /**
+         * <p>The name of the model space. This parameter is returned when the model space is formally created and used.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>pms-app01a2b3c4d5e6f7</p>
+         */
+        public Builder modelSpaceName(String modelSpaceName) {
+            this.modelSpaceName = modelSpaceName;
+            return this;
+        }
+
+        /**
          * <p>The generated order ID.</p>
          * 
          * <strong>example:</strong>
@@ -197,7 +221,7 @@ public class CreateApplicationResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the resources are sufficient. This parameter is returned only when <code>DryRun</code> is set to <code>true</code>.</p>
+         * <p>Indicates whether the resources are sufficient. This parameter is returned only when DryRun is set to true.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -208,7 +232,7 @@ public class CreateApplicationResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The resource group ID.</p>
+         * <p>The ID of the resource group.</p>
          * 
          * <strong>example:</strong>
          * <p>rg-********************</p>
@@ -219,7 +243,7 @@ public class CreateApplicationResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the model space is used. This parameter is returned when DryRun is set to true.</p>
+         * <p>Indicates whether the model space is used. This parameter is returned during a dry run.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
