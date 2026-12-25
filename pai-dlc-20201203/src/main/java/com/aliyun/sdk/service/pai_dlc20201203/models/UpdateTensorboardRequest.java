@@ -116,7 +116,7 @@ public class UpdateTensorboardRequest extends Request {
         } 
 
         /**
-         * <p>The TensorBoard ID. For more information about how to obtain the TensorBoard ID, see <a href="https://help.aliyun.com/document_detail/459689.html">ListTensorboards</a>.</p>
+         * <p>The TensorBoard ID. To obtain the TensorBoard ID, see <a href="https://help.aliyun.com/document_detail/459689.html">ListTensorboards</a>.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -169,7 +169,7 @@ public class UpdateTensorboardRequest extends Request {
         }
 
         /**
-         * <p>The workspace ID. &lt;props=&quot;china&quot;&gt;For more information about how to obtain the workspace ID, see <a href="https://help.aliyun.com/document_detail/449124.html">ListWorkspaces</a>.</p>
+         * <p>The workspace ID. &lt;props=&quot;china&quot;&gt;For information about how to obtain the workspace ID, see <a href="https://help.aliyun.com/document_detail/449124.html">ListWorkspaces</a>.</p>
          * 
          * <strong>example:</strong>
          * <p>380</p>

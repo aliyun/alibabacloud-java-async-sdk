@@ -106,10 +106,7 @@ public class QuotaConfig extends TeaModel {
         } 
 
         /**
-         * <p>The maximum allowed priority.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>9</p>
+         * AllowedMaxPriority.
          */
         public Builder allowedMaxPriority(Integer allowedMaxPriority) {
             this.allowedMaxPriority = allowedMaxPriority;
@@ -117,7 +114,7 @@ public class QuotaConfig extends TeaModel {
         }
 
         /**
-         * <p>Specifies whether DLC is enabled.</p>
+         * EnableDLC.
          */
         public Builder enableDLC(Boolean enableDLC) {
             this.enableDLC = enableDLC;
@@ -125,7 +122,7 @@ public class QuotaConfig extends TeaModel {
         }
 
         /**
-         * <p>Specifies whether DSW is enabled.</p>
+         * EnableDSW.
          */
         public Builder enableDSW(Boolean enableDSW) {
             this.enableDSW = enableDSW;
@@ -133,7 +130,7 @@ public class QuotaConfig extends TeaModel {
         }
 
         /**
-         * <p>Specifies whether to use tide resources.</p>
+         * EnableTideResource.
          */
         public Builder enableTideResource(Boolean enableTideResource) {
             this.enableTideResource = enableTideResource;
@@ -141,10 +138,7 @@ public class QuotaConfig extends TeaModel {
         }
 
         /**
-         * <p>The resource level (L0, L1).</p>
-         * 
-         * <strong>example:</strong>
-         * <p>L0</p>
+         * ResourceLevel.
          */
         public Builder resourceLevel(String resourceLevel) {
             this.resourceLevel = resourceLevel;

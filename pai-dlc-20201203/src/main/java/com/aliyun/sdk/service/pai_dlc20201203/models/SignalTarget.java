@@ -97,9 +97,6 @@ public class SignalTarget extends TeaModel {
 
         /**
          * <p>The send scope.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>pods</p>
          */
         public Builder scope(String scope) {
             this.scope = scope;

@@ -80,10 +80,7 @@ public class PaiDashboardImportMountSummary extends TeaModel {
         } 
 
         /**
-         * <p>The read-only mount count.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>2</p>
+         * Count.
          */
         public Builder count(Integer count) {
             this.count = count;
@@ -91,10 +88,7 @@ public class PaiDashboardImportMountSummary extends TeaModel {
         }
 
         /**
-         * <p>The publish status of the import configuration.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>Published</p>
+         * Status.
          */
         public Builder status(String status) {
             this.status = status;
@@ -102,10 +96,7 @@ public class PaiDashboardImportMountSummary extends TeaModel {
         }
 
         /**
-         * <p>The mounted storage types.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>[&quot;nas&quot;]</p>
+         * Types.
          */
         public Builder types(java.util.List<String> types) {
             this.types = types;

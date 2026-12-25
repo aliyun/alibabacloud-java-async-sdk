@@ -17,6 +17,12 @@ import com.aliyun.sdk.gateway.pop.models.*;
  * <p>PaiDashboard</p>
  */
 public class PaiDashboard extends TeaModel {
+    @com.aliyun.core.annotation.NameInMap("CreationTime")
+    private String creationTime;
+
+    @com.aliyun.core.annotation.NameInMap("CreatorId")
+    private String creatorId;
+
     @com.aliyun.core.annotation.NameInMap("DashboardId")
     private String dashboardId;
 
@@ -43,6 +49,9 @@ public class PaiDashboard extends TeaModel {
 
     @com.aliyun.core.annotation.NameInMap("ImportStatus")
     private String importStatus;
+
+    @com.aliyun.core.annotation.NameInMap("ModifiedTime")
+    private String modifiedTime;
 
     @com.aliyun.core.annotation.NameInMap("NasDataSourceId")
     private String nasDataSourceId;
@@ -130,6 +139,8 @@ public class PaiDashboard extends TeaModel {
     private String workspaceId;
 
     private PaiDashboard(Builder builder) {
+        this.creationTime = builder.creationTime;
+        this.creatorId = builder.creatorId;
         this.dashboardId = builder.dashboardId;
         this.displayName = builder.displayName;
         this.enablePublicIngest = builder.enablePublicIngest;
@@ -139,6 +150,7 @@ public class PaiDashboard extends TeaModel {
         this.importMountSummary = builder.importMountSummary;
         this.importMounts = builder.importMounts;
         this.importStatus = builder.importStatus;
+        this.modifiedTime = builder.modifiedTime;
         this.nasDataSourceId = builder.nasDataSourceId;
         this.nasPath = builder.nasPath;
         this.nasUri = builder.nasUri;
@@ -179,6 +191,20 @@ public class PaiDashboard extends TeaModel {
 
     public Builder toBuilder() {
         return new Builder(this);
+    }
+
+    /**
+     * @return creationTime
+     */
+    public String getCreationTime() {
+        return this.creationTime;
+    }
+
+    /**
+     * @return creatorId
+     */
+    public String getCreatorId() {
+        return this.creatorId;
     }
 
     /**
@@ -242,6 +268,13 @@ public class PaiDashboard extends TeaModel {
      */
     public String getImportStatus() {
         return this.importStatus;
+    }
+
+    /**
+     * @return modifiedTime
+     */
+    public String getModifiedTime() {
+        return this.modifiedTime;
     }
 
     /**
@@ -441,6 +474,8 @@ public class PaiDashboard extends TeaModel {
     }
 
     public static final class Builder {
+        private String creationTime; 
+        private String creatorId; 
         private String dashboardId; 
         private String displayName; 
         private Boolean enablePublicIngest; 
@@ -450,6 +485,7 @@ public class PaiDashboard extends TeaModel {
         private PaiDashboardImportMountSummary importMountSummary; 
         private java.util.List<PaiDashboardImportMount> importMounts; 
         private String importStatus; 
+        private String modifiedTime; 
         private String nasDataSourceId; 
         private String nasPath; 
         private String nasUri; 
@@ -483,6 +519,8 @@ public class PaiDashboard extends TeaModel {
         } 
 
         private Builder(PaiDashboard model) {
+            this.creationTime = model.creationTime;
+            this.creatorId = model.creatorId;
             this.dashboardId = model.dashboardId;
             this.displayName = model.displayName;
             this.enablePublicIngest = model.enablePublicIngest;
@@ -492,6 +530,7 @@ public class PaiDashboard extends TeaModel {
             this.importMountSummary = model.importMountSummary;
             this.importMounts = model.importMounts;
             this.importStatus = model.importStatus;
+            this.modifiedTime = model.modifiedTime;
             this.nasDataSourceId = model.nasDataSourceId;
             this.nasPath = model.nasPath;
             this.nasUri = model.nasUri;
@@ -523,7 +562,29 @@ public class PaiDashboard extends TeaModel {
         } 
 
         /**
-         * <p>The ID of the managed Dashboard instance.</p>
+         * <p>实例创建时间，采用 RFC 3339 格式</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2026-12-01T00:00:00Z</p>
+         */
+        public Builder creationTime(String creationTime) {
+            this.creationTime = creationTime;
+            return this;
+        }
+
+        /**
+         * <p>实例创建人的用户 ID</p>
+         * 
+         * <strong>example:</strong>
+         * <p>123456789</p>
+         */
+        public Builder creatorId(String creatorId) {
+            this.creatorId = creatorId;
+            return this;
+        }
+
+        /**
+         * <p>托管 Dashboard 实例 ID</p>
          * 
          * <strong>example:</strong>
          * <p>pdb0123456789abc</p>
@@ -534,7 +595,7 @@ public class PaiDashboard extends TeaModel {
         }
 
         /**
-         * <p>The user-specified name of the instance.</p>
+         * <p>用户指定的实例名称</p>
          * 
          * <strong>example:</strong>
          * <p>training-dashboard</p>
@@ -545,7 +606,7 @@ public class PaiDashboard extends TeaModel {
         }
 
         /**
-         * <p>Specifies whether to request enabling public network write access. This does not mean that the public network endpoint is ready.</p>
+         * <p>是否申请开启公网写入；不等同于公网入口已就绪</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -556,7 +617,7 @@ public class PaiDashboard extends TeaModel {
         }
 
         /**
-         * <p>The reason for the instance operation or resource preparation failure. This is returned only when a failure occurs.</p>
+         * <p>实例操作或资源准备失败的原因，有失败时返回</p>
          * 
          * <strong>example:</strong>
          * <p>Insufficient quota</p>
@@ -567,7 +628,7 @@ public class PaiDashboard extends TeaModel {
         }
 
         /**
-         * <p>The server-side import path whitelist. Whitelist details are returned only by GetPaiDashboard. An empty array disables path import.</p>
+         * <p>仅 GetPaiDashboard 返回白名单明细。空数组关闭路径导入。</p>
          * 
          * <strong>example:</strong>
          * <p>[&quot;/mnt/imports/a1b2c3d4e5f6/experiments/2026&quot;]</p>
@@ -578,10 +639,7 @@ public class PaiDashboard extends TeaModel {
         }
 
         /**
-         * <p>The reason why the import configuration is incomplete or rolled back.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>The imported dataset version is not published yet.</p>
+         * ImportFailureReason.
          */
         public Builder importFailureReason(String importFailureReason) {
             this.importFailureReason = importFailureReason;
@@ -589,7 +647,7 @@ public class PaiDashboard extends TeaModel {
         }
 
         /**
-         * <p>The import mount summary, including the count, storage type, and publish status.</p>
+         * <p>包含数量、存储类型和发布状态。</p>
          */
         public Builder importMountSummary(PaiDashboardImportMountSummary importMountSummary) {
             this.importMountSummary = importMountSummary;
@@ -597,7 +655,7 @@ public class PaiDashboard extends TeaModel {
         }
 
         /**
-         * <p>The read-only mounts and container paths. Mount details are returned only by GetPaiDashboard.</p>
+         * <p>仅 GetPaiDashboard 返回挂载明细。</p>
          */
         public Builder importMounts(java.util.List<PaiDashboardImportMount> importMounts) {
             this.importMounts = importMounts;
@@ -605,7 +663,7 @@ public class PaiDashboard extends TeaModel {
         }
 
         /**
-         * <p>The import configuration status. A value of Published indicates that the configuration has been published to the workload.</p>
+         * <p>Published 表示配置已向工作负载发布。</p>
          * 
          * <strong>example:</strong>
          * <p>Published</p>
@@ -616,7 +674,18 @@ public class PaiDashboard extends TeaModel {
         }
 
         /**
-         * <p>The ID of the NAS data source used for persistence in the workspace.</p>
+         * <p>列表中的实例记录更新时间，采用 RFC 3339 格式</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2026-12-21T00:00:00Z</p>
+         */
+        public Builder modifiedTime(String modifiedTime) {
+            this.modifiedTime = modifiedTime;
+            return this;
+        }
+
+        /**
+         * <p>工作空间内用于持久化的 NAS 数据源 ID</p>
          * 
          * <strong>example:</strong>
          * <p>d-nasexample</p>
@@ -627,7 +696,7 @@ public class PaiDashboard extends TeaModel {
         }
 
         /**
-         * <p>The absolute subdirectory in NAS dedicated to the instance.</p>
+         * <p>NAS 内专供该实例使用的绝对子目录</p>
          * 
          * <strong>example:</strong>
          * <p>/dashboards/training-dashboard</p>
@@ -638,7 +707,7 @@ public class PaiDashboard extends TeaModel {
         }
 
         /**
-         * <p>The direct mount URI for the home directory. This is returned by GetPaiDashboard when URI direct mounting is used.</p>
+         * <p>主目录使用 URI 直挂时，由 GetPaiDashboard 返回。</p>
          * 
          * <strong>example:</strong>
          * <p>nas://0b7974854d.cn-hangzhou/training/</p>
@@ -649,7 +718,7 @@ public class PaiDashboard extends TeaModel {
         }
 
         /**
-         * <p>The resource configuration for a single pod.</p>
+         * <p>单个 Pod 的资源配置</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;Cpu&quot;:2,&quot;MemoryGiB&quot;:4,&quot;Gpu&quot;:0}</p>
@@ -660,7 +729,7 @@ public class PaiDashboard extends TeaModel {
         }
 
         /**
-         * <p>The quota queue priority of the Dashboard. Valid values: 1 to 9. Default value: 9.</p>
+         * <p>Dashboard 的 Quota 队列优先级，取值 1–9。未设置的实例使用 9。</p>
          * 
          * <strong>example:</strong>
          * <p>9</p>
@@ -671,7 +740,7 @@ public class PaiDashboard extends TeaModel {
         }
 
         /**
-         * <p>The private IP address of the current instance in the user VPC. This may change when the pod is rebuilt.</p>
+         * <p>当前实例用户 VPC 网卡 IP，可随 Pod 重建变化</p>
          * 
          * <strong>example:</strong>
          * <p>192.0.2.10</p>
@@ -682,7 +751,7 @@ public class PaiDashboard extends TeaModel {
         }
 
         /**
-         * <p>The ID of the elastic IP address (EIP) in NAT mode.</p>
+         * <p>NAT 模式下的弹性公网 IP ID</p>
          * 
          * <strong>example:</strong>
          * <p>eip-bp1example</p>
@@ -693,7 +762,7 @@ public class PaiDashboard extends TeaModel {
         }
 
         /**
-         * <p>The ID of the configured NAT gateway or public NLB.</p>
+         * <p>配置的 NAT 网关或公网 NLB ID</p>
          * 
          * <strong>example:</strong>
          * <p>ngw-bp1example</p>
@@ -704,7 +773,7 @@ public class PaiDashboard extends TeaModel {
         }
 
         /**
-         * <p>The public network access method, which can be NAT or NLB. Default value: NLB.</p>
+         * <p>公网接入方式 NAT 或 NLB，未配置时默认为 NLB</p>
          * 
          * <strong>example:</strong>
          * <p>NAT</p>
@@ -715,7 +784,7 @@ public class PaiDashboard extends TeaModel {
         }
 
         /**
-         * <p>The verified public network forwarding endpoint, which can be the public IP address of the NAT gateway or the NLB domain name. This is used for troubleshooting.</p>
+         * <p>已验证的公网转发地址：NAT 公网 IP 或 NLB 域名，供排查使用</p>
          * 
          * <strong>example:</strong>
          * <p>sdk.example.com</p>
@@ -726,7 +795,7 @@ public class PaiDashboard extends TeaModel {
         }
 
         /**
-         * <p>The effective public network access port, including the automatically allocated port.</p>
+         * <p>已生效的实际公网访问端口，包含自动分配结果</p>
          * 
          * <strong>example:</strong>
          * <p>32097</p>
@@ -737,7 +806,7 @@ public class PaiDashboard extends TeaModel {
         }
 
         /**
-         * <p>The supplementary description of the public network write status, which can be used to troubleshoot the cause of the not-ready state.</p>
+         * <p>公网写入状态的补充说明，可用于定位未就绪原因</p>
          * 
          * <strong>example:</strong>
          * <p>Listener is being prepared</p>
@@ -748,7 +817,7 @@ public class PaiDashboard extends TeaModel {
         }
 
         /**
-         * <p>The public network write status. Valid values: Disabled, Pending, Invalid, and Ready.</p>
+         * <p>公网写入状态：Disabled、Pending、Invalid 或 Ready</p>
          * 
          * <strong>example:</strong>
          * <p>Ready</p>
@@ -759,7 +828,7 @@ public class PaiDashboard extends TeaModel {
         }
 
         /**
-         * <p>The full HTTPS URL for public network access. This is returned only when the public network listener, certificate, source restrictions, and routing are all ready.</p>
+         * <p>仅当公网监听、证书、来源限制和路由均就绪时返回完整 HTTPS 地址</p>
          * 
          * <strong>example:</strong>
          * <p><a href="https://sdk.example.com:32097/">https://sdk.example.com:32097/</a></p>
@@ -770,7 +839,7 @@ public class PaiDashboard extends TeaModel {
         }
 
         /**
-         * <p>The requested public port in the configuration. A value of 0 indicates automatic allocation.</p>
+         * <p>配置中要求的公网端口，0 表示自动分配</p>
          * 
          * <strong>example:</strong>
          * <p>32097</p>
@@ -781,7 +850,7 @@ public class PaiDashboard extends TeaModel {
         }
 
         /**
-         * <p>The ID of the quota used by the instance.</p>
+         * <p>实例使用的 quota ID</p>
          * 
          * <strong>example:</strong>
          * <p>quota-example01</p>
@@ -792,7 +861,7 @@ public class PaiDashboard extends TeaModel {
         }
 
         /**
-         * <p>The configuration version of the instance. Obtain the latest value from the details before writing.</p>
+         * <p>实例配置版本，写入前从详情获取最新值</p>
          * 
          * <strong>example:</strong>
          * <p>3</p>
@@ -803,7 +872,7 @@ public class PaiDashboard extends TeaModel {
         }
 
         /**
-         * <p>The listening port of the Dashboard SDK container. Default value: 8197.</p>
+         * <p>Dashboard SDK 容器监听端口，默认 8197</p>
          * 
          * <strong>example:</strong>
          * <p>8197</p>
@@ -814,7 +883,7 @@ public class PaiDashboard extends TeaModel {
         }
 
         /**
-         * <p>The SDK service name. Default value: Dashboard SDK.</p>
+         * <p>SDK 服务名称，默认 Dashboard SDK</p>
          * 
          * <strong>example:</strong>
          * <p>Dashboard SDK</p>
@@ -825,7 +894,7 @@ public class PaiDashboard extends TeaModel {
         }
 
         /**
-         * <p>The ID of the security group used by the instance.</p>
+         * <p>实例使用的安全组 ID</p>
          * 
          * <strong>example:</strong>
          * <p>sg-bp1example</p>
@@ -836,7 +905,7 @@ public class PaiDashboard extends TeaModel {
         }
 
         /**
-         * <p>The current lifecycle status of the instance.</p>
+         * <p>实例当前的生命周期状态</p>
          * 
          * <strong>example:</strong>
          * <p>Running</p>
@@ -847,7 +916,7 @@ public class PaiDashboard extends TeaModel {
         }
 
         /**
-         * <p>The ID of the vSwitch used by the instance.</p>
+         * <p>实例使用的交换机 ID</p>
          * 
          * <strong>example:</strong>
          * <p>vsw-bp1example</p>
@@ -858,7 +927,7 @@ public class PaiDashboard extends TeaModel {
         }
 
         /**
-         * <p>The private DNS write URL for the Dashboard SDK. This is returned when the instance is running and the private DNS is ready, allowing SDKs in the user VPC to write data.</p>
+         * <p>实例运行且私网 DNS 就绪时返回，供用户 VPC 内的 SDK 写入数据。</p>
          * 
          * <strong>example:</strong>
          * <p><a href="http://pdb0123456789abc-sdk.pai.internal:8197">http://pdb0123456789abc-sdk.pai.internal:8197</a></p>
@@ -869,7 +938,7 @@ public class PaiDashboard extends TeaModel {
         }
 
         /**
-         * <p>The ID of the virtual private cloud (VPC) to which the instance belongs.</p>
+         * <p>实例所属专有网络 ID</p>
          * 
          * <strong>example:</strong>
          * <p>vpc-bp1example</p>
@@ -880,7 +949,7 @@ public class PaiDashboard extends TeaModel {
         }
 
         /**
-         * <p>The full HTTPS URL for VPC SDK write access.</p>
+         * <p>VPC SDK 写入的完整 HTTPS 地址</p>
          * 
          * <strong>example:</strong>
          * <p><a href="https://sdk-internal.example.com/">https://sdk-internal.example.com/</a></p>
@@ -891,7 +960,7 @@ public class PaiDashboard extends TeaModel {
         }
 
         /**
-         * <p>The backend port of the PAI web proxy, which is not exposed to training clients.</p>
+         * <p>PAI 网页代理的后端端口，不对训练客户端暴露</p>
          * 
          * <strong>example:</strong>
          * <p>8196</p>
@@ -902,7 +971,7 @@ public class PaiDashboard extends TeaModel {
         }
 
         /**
-         * <p>The web URL that requires PAI logon and workspace authorization.</p>
+         * <p>需要 PAI 登录和工作空间授权的网页地址</p>
          * 
          * <strong>example:</strong>
          * <p><a href="https://dashboard.example.com/">https://dashboard.example.com/</a></p>
@@ -913,7 +982,7 @@ public class PaiDashboard extends TeaModel {
         }
 
         /**
-         * <p>The ID of the workspace to which the instance belongs.</p>
+         * <p>实例所属工作空间 ID</p>
          * 
          * <strong>example:</strong>
          * <p>123456</p>

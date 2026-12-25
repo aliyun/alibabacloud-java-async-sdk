@@ -132,14 +132,7 @@ public class ImageItem extends TeaModel {
         } 
 
         /**
-         * <p>The type of the image accelerator. Valid values:</p>
-         * <ul>
-         * <li>cpu</li>
-         * <li>gpu</li>
-         * </ul>
-         * 
-         * <strong>example:</strong>
-         * <p>gpu</p>
+         * AcceleratorType.
          */
         public Builder acceleratorType(String acceleratorType) {
             this.acceleratorType = acceleratorType;
@@ -147,10 +140,7 @@ public class ImageItem extends TeaModel {
         }
 
         /**
-         * <p>The creator of the image.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>ken</p>
+         * AuthorId.
          */
         public Builder authorId(String authorId) {
             this.authorId = authorId;
@@ -158,14 +148,7 @@ public class ImageItem extends TeaModel {
         }
 
         /**
-         * <p>The computing framework that is encapsulated by the image. Valid values:</p>
-         * <ul>
-         * <li>TFJob</li>
-         * <li>PyTorchJob</li>
-         * </ul>
-         * 
-         * <strong>example:</strong>
-         * <p>PyTorchJob</p>
+         * Framework.
          */
         public Builder framework(String framework) {
             this.framework = framework;
@@ -173,14 +156,7 @@ public class ImageItem extends TeaModel {
         }
 
         /**
-         * <p>The image type. Valid values:</p>
-         * <ul>
-         * <li>Community</li>
-         * <li>PAI</li>
-         * </ul>
-         * 
-         * <strong>example:</strong>
-         * <p>Community</p>
+         * ImageProviderType.
          */
         public Builder imageProviderType(String imageProviderType) {
             this.imageProviderType = imageProviderType;
@@ -188,10 +164,7 @@ public class ImageItem extends TeaModel {
         }
 
         /**
-         * <p>The tag of the docker image.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>tensorflow-training:2.3-cpu-py36-ubuntu18.04</p>
+         * ImageTag.
          */
         public Builder imageTag(String imageTag) {
             this.imageTag = imageTag;
@@ -199,10 +172,7 @@ public class ImageItem extends TeaModel {
         }
 
         /**
-         * <p>The image URL address.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>registry.cn-beijing.aliyuncs.com/pai-dlc/tensorflow-training:2.3-cpu-py36-ubuntu18.04</p>
+         * ImageUrl.
          */
         public Builder imageUrl(String imageUrl) {
             this.imageUrl = imageUrl;
@@ -210,10 +180,7 @@ public class ImageItem extends TeaModel {
         }
 
         /**
-         * <p>The VPC endpoint of the image URL. This address provides faster access speed.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>registry-vpc.cn-beijing.aliyuncs.com/pai-dlc/tensorflow-training:2.3-cpu-py36-ubuntu18.04</p>
+         * ImageUrlVpc.
          */
         public Builder imageUrlVpc(String imageUrlVpc) {
             this.imageUrlVpc = imageUrlVpc;

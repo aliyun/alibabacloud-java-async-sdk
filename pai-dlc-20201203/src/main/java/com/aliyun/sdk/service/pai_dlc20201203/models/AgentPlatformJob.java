@@ -197,10 +197,7 @@ public class AgentPlatformJob extends TeaModel {
         } 
 
         /**
-         * <p>The AP task ID.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>agent-job-example</p>
+         * AgentJobId.
          */
         public Builder agentJobId(String agentJobId) {
             this.agentJobId = agentJobId;
@@ -208,10 +205,7 @@ public class AgentPlatformJob extends TeaModel {
         }
 
         /**
-         * <p>The current task attempt number.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>0</p>
+         * Attempt.
          */
         public Builder attempt(Long attempt) {
             this.attempt = attempt;
@@ -219,10 +213,7 @@ public class AgentPlatformJob extends TeaModel {
         }
 
         /**
-         * <p>The creation time in UTC RFC3339 format.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>2026-10-30T06:00:00Z</p>
+         * CreatedAt.
          */
         public Builder createdAt(String createdAt) {
             this.createdAt = createdAt;
@@ -230,10 +221,7 @@ public class AgentPlatformJob extends TeaModel {
         }
 
         /**
-         * <p>The execution duration of the current attempt in milliseconds. This value is returned only when the task is in a terminal state and both the completion time and duration are valid. Otherwise, the value is null.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>1250</p>
+         * DurationMs.
          */
         public Builder durationMs(Long durationMs) {
             this.durationMs = durationMs;
@@ -241,10 +229,7 @@ public class AgentPlatformJob extends TeaModel {
         }
 
         /**
-         * <p>The completion time in UTC RFC3339 format. Null if the task is not in a terminal state or the completion time is invalid.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>2026-10-30T06:00:01.250Z</p>
+         * FinishedAt.
          */
         public Builder finishedAt(String finishedAt) {
             this.finishedAt = finishedAt;
@@ -252,10 +237,7 @@ public class AgentPlatformJob extends TeaModel {
         }
 
         /**
-         * <p>The AP task instance ID.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>sample-001</p>
+         * InstanceId.
          */
         public Builder instanceId(String instanceId) {
             this.instanceId = instanceId;
@@ -263,10 +245,7 @@ public class AgentPlatformJob extends TeaModel {
         }
 
         /**
-         * <p>The ID of the DLC job to which the task belongs.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>dlc5yfk7eyg95lac</p>
+         * JobId.
          */
         public Builder jobId(String jobId) {
             this.jobId = jobId;
@@ -274,10 +253,7 @@ public class AgentPlatformJob extends TeaModel {
         }
 
         /**
-         * <p>The sandbox ID of the current attempt. Null if no matching information is available.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>sandbox-example</p>
+         * SandboxId.
          */
         public Builder sandboxId(String sandboxId) {
             this.sandboxId = sandboxId;
@@ -285,7 +261,7 @@ public class AgentPlatformJob extends TeaModel {
         }
 
         /**
-         * <p>The sandbox resource summary of the current attempt. Null if no matching information is available.</p>
+         * SandboxInfo.
          */
         public Builder sandboxInfo(AgentSandboxInfo sandboxInfo) {
             this.sandboxInfo = sandboxInfo;
@@ -293,10 +269,7 @@ public class AgentPlatformJob extends TeaModel {
         }
 
         /**
-         * <p>The AP task status.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>Succeeded</p>
+         * Status.
          */
         public Builder status(String status) {
             this.status = status;
@@ -304,10 +277,7 @@ public class AgentPlatformJob extends TeaModel {
         }
 
         /**
-         * <p>The AP task labels, returned in their original content and order. If missing, null, or an empty array, an empty array [] is returned.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>[&quot;scenario:swe&quot;]</p>
+         * Tags.
          */
         public Builder tags(java.util.List<String> tags) {
             this.tags = tags;
@@ -315,10 +285,7 @@ public class AgentPlatformJob extends TeaModel {
         }
 
         /**
-         * <p>The AP template name.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>swe-bench</p>
+         * Template.
          */
         public Builder template(String template) {
             this.template = template;

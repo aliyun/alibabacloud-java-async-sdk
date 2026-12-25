@@ -80,10 +80,7 @@ public class GPUDetail extends TeaModel {
         } 
 
         /**
-         * <p>The number of GPUs.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>4</p>
+         * GPU.
          */
         public Builder GPU(String GPU) {
             this.GPU = GPU;
@@ -91,10 +88,7 @@ public class GPUDetail extends TeaModel {
         }
 
         /**
-         * <p>The GPU type.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>Tesla-V100-32G</p>
+         * GPUType.
          */
         public Builder GPUType(String GPUType) {
             this.GPUType = GPUType;
@@ -102,10 +96,7 @@ public class GPUDetail extends TeaModel {
         }
 
         /**
-         * <p>The full name of the GPU type.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>nvidia.com/gpu-tesla-v100-sxm2-16gb</p>
+         * GPUTypeFullName.
          */
         public Builder GPUTypeFullName(String GPUTypeFullName) {
             this.GPUTypeFullName = GPUTypeFullName;

@@ -93,10 +93,7 @@ public class AliyunAccounts extends TeaModel {
         } 
 
         /**
-         * <p>The UID of the Alibaba Cloud account.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>1234567890123456</p>
+         * AliyunUid.
          */
         public Builder aliyunUid(String aliyunUid) {
             this.aliyunUid = aliyunUid;
@@ -104,10 +101,7 @@ public class AliyunAccounts extends TeaModel {
         }
 
         /**
-         * <p>The employee ID of the internal user.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>123456</p>
+         * EmployeeId.
          */
         public Builder employeeId(String employeeId) {
             this.employeeId = employeeId;
@@ -115,10 +109,7 @@ public class AliyunAccounts extends TeaModel {
         }
 
         /**
-         * <p>The creation time of the record.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>2021-01-18T12:52:15Z</p>
+         * GmtCreateTime.
          */
         public Builder gmtCreateTime(String gmtCreateTime) {
             this.gmtCreateTime = gmtCreateTime;
@@ -126,10 +117,7 @@ public class AliyunAccounts extends TeaModel {
         }
 
         /**
-         * <p>The last modification time of the record.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>2021-01-18T12:52:15Z</p>
+         * GmtModifyTime.
          */
         public Builder gmtModifyTime(String gmtModifyTime) {
             this.gmtModifyTime = gmtModifyTime;

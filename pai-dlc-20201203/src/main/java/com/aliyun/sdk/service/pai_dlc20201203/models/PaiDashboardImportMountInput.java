@@ -119,7 +119,7 @@ public class PaiDashboardImportMountInput extends TeaModel {
         } 
 
         /**
-         * <p>This parameter is mutually exclusive with Uri.</p>
+         * <p>与 Uri 二选一。</p>
          * 
          * <strong>example:</strong>
          * <p>d-example</p>
@@ -130,7 +130,7 @@ public class PaiDashboardImportMountInput extends TeaModel {
         }
 
         /**
-         * <p>This parameter applies only to DataSourceId.</p>
+         * <p>仅适用于 DataSourceId。</p>
          * 
          * <strong>example:</strong>
          * <p>v2</p>
@@ -141,7 +141,7 @@ public class PaiDashboardImportMountInput extends TeaModel {
         }
 
         /**
-         * <p>The 12-character lowercase hexadecimal string. This parameter is optional. Use a new identifier when you change the source, version, subdirectory, or role.</p>
+         * <p>12 位小写十六进制字符串。可省略，更换来源、版本、子目录或角色时使用新标识。</p>
          * 
          * <strong>example:</strong>
          * <p>a1b2c3d4e5f6</p>
@@ -152,7 +152,7 @@ public class PaiDashboardImportMountInput extends TeaModel {
         }
 
         /**
-         * <p>This parameter applies only to OSS dataset IDs or oss:// inline mount addresses. Specify an authorized role within the same account. This parameter is required if the workspace policy requires you to specify a role.</p>
+         * <p>仅适用于 OSS 数据集 ID 或 oss:// 直挂地址。请指定同一账号下已授权的角色。工作空间策略要求指定角色时必填。</p>
          * 
          * <strong>example:</strong>
          * <p>acs:ram::1234567890123456:role/oss-readonly</p>
@@ -163,7 +163,7 @@ public class PaiDashboardImportMountInput extends TeaModel {
         }
 
         /**
-         * <p>This parameter applies only to DataSourceId. If this parameter is omitted, the entire dataset directory is mounted.</p>
+         * <p>仅适用于 DataSourceId。省略时挂载整个数据集目录。</p>
          * 
          * <strong>example:</strong>
          * <p>experiments/2026</p>
@@ -174,7 +174,7 @@ public class PaiDashboardImportMountInput extends TeaModel {
         }
 
         /**
-         * <p>This parameter is mutually exclusive with DataSourceId. Supported URI schemes include nas://, oss://, cpfs://, and bmcpfs://. Include the directory in the URI. Do not include keys, signatures, or query parameters.</p>
+         * <p>与 DataSourceId 二选一。支持 nas://、oss://、cpfs:// 和 bmcpfs://。将目录写在 URI 中，勿包含密钥、签名或查询参数。</p>
          * 
          * <strong>example:</strong>
          * <p>oss://example-bucket.oss-cn-hangzhou-internal.aliyuncs.com/logs/</p>

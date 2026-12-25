@@ -132,10 +132,7 @@ public class AccessDeniedDetail extends TeaModel {
         } 
 
         /**
-         * <p>The denied RAM action.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>paidlc:GetPaiDashboard</p>
+         * AuthAction.
          */
         public Builder authAction(String authAction) {
             this.authAction = authAction;
@@ -143,10 +140,7 @@ public class AccessDeniedDetail extends TeaModel {
         }
 
         /**
-         * <p>The display name of the authentication principal.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>201432896739125508</p>
+         * AuthPrincipalDisplayName.
          */
         public Builder authPrincipalDisplayName(String authPrincipalDisplayName) {
             this.authPrincipalDisplayName = authPrincipalDisplayName;
@@ -154,10 +148,7 @@ public class AccessDeniedDetail extends TeaModel {
         }
 
         /**
-         * <p>The Alibaba Cloud account ID of the authentication principal.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>1204093482560110</p>
+         * AuthPrincipalOwnerId.
          */
         public Builder authPrincipalOwnerId(String authPrincipalOwnerId) {
             this.authPrincipalOwnerId = authPrincipalOwnerId;
@@ -165,10 +156,7 @@ public class AccessDeniedDetail extends TeaModel {
         }
 
         /**
-         * <p>The authentication principal type.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>SubUser</p>
+         * AuthPrincipalType.
          */
         public Builder authPrincipalType(String authPrincipalType) {
             this.authPrincipalType = authPrincipalType;
@@ -176,10 +164,7 @@ public class AccessDeniedDetail extends TeaModel {
         }
 
         /**
-         * <p>The encoded diagnostic message.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>AQIBIAAA</p>
+         * EncodedDiagnosticMessage.
          */
         public Builder encodedDiagnosticMessage(String encodedDiagnosticMessage) {
             this.encodedDiagnosticMessage = encodedDiagnosticMessage;
@@ -187,10 +172,7 @@ public class AccessDeniedDetail extends TeaModel {
         }
 
         /**
-         * <p>The permission denial type.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>ImplicitDeny</p>
+         * NoPermissionType.
          */
         public Builder noPermissionType(String noPermissionType) {
             this.noPermissionType = noPermissionType;
@@ -198,10 +180,7 @@ public class AccessDeniedDetail extends TeaModel {
         }
 
         /**
-         * <p>The hit policy type.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>AccountLevelIdentityBasedPolicy</p>
+         * PolicyType.
          */
         public Builder policyType(String policyType) {
             this.policyType = policyType;

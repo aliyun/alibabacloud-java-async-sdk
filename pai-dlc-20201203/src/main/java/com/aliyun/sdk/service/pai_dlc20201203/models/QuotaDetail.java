@@ -119,10 +119,7 @@ public class QuotaDetail extends TeaModel {
         } 
 
         /**
-         * <p>The number of CPU cores.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>2</p>
+         * CPU.
          */
         public Builder CPU(String CPU) {
             this.CPU = CPU;
@@ -130,10 +127,7 @@ public class QuotaDetail extends TeaModel {
         }
 
         /**
-         * <p>The number of GPUs.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>5</p>
+         * GPU.
          */
         public Builder GPU(String GPU) {
             this.GPU = GPU;
@@ -141,7 +135,7 @@ public class QuotaDetail extends TeaModel {
         }
 
         /**
-         * <p>The GPU details.</p>
+         * GPUDetails.
          */
         public Builder GPUDetails(java.util.List<GPUDetail> GPUDetails) {
             this.GPUDetails = GPUDetails;
@@ -149,10 +143,7 @@ public class QuotaDetail extends TeaModel {
         }
 
         /**
-         * <p>The GPU type.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>Tesla-V100</p>
+         * GPUType.
          */
         public Builder GPUType(String GPUType) {
             this.GPUType = GPUType;
@@ -160,10 +151,7 @@ public class QuotaDetail extends TeaModel {
         }
 
         /**
-         * <p>The full name of the GPU type.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>nvidia.com/gpu</p>
+         * GPUTypeFullName.
          */
         public Builder GPUTypeFullName(String GPUTypeFullName) {
             this.GPUTypeFullName = GPUTypeFullName;
@@ -171,10 +159,7 @@ public class QuotaDetail extends TeaModel {
         }
 
         /**
-         * <p>The memory capacity.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>10Gi</p>
+         * Memory.
          */
         public Builder memory(String memory) {
             this.memory = memory;

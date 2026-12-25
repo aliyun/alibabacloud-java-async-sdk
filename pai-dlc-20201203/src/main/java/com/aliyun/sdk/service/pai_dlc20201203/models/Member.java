@@ -67,10 +67,7 @@ public class Member extends TeaModel {
         } 
 
         /**
-         * <p>The member ID.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>ken_12345</p>
+         * MemberId.
          */
         public Builder memberId(String memberId) {
             this.memberId = memberId;
@@ -78,10 +75,7 @@ public class Member extends TeaModel {
         }
 
         /**
-         * <p>The member role.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>WorkspaceAdmin</p>
+         * MemberType.
          */
         public Builder memberType(String memberType) {
             this.memberType = memberType;

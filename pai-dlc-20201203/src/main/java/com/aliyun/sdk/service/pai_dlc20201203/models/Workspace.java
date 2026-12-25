@@ -158,10 +158,7 @@ public class Workspace extends TeaModel {
         } 
 
         /**
-         * <p>The creator.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>ken</p>
+         * Creator.
          */
         public Builder creator(String creator) {
             this.creator = creator;
@@ -169,10 +166,7 @@ public class Workspace extends TeaModel {
         }
 
         /**
-         * <p>The creation time.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>2021-01-12T14:36:01Z</p>
+         * GmtCreateTime.
          */
         public Builder gmtCreateTime(String gmtCreateTime) {
             this.gmtCreateTime = gmtCreateTime;
@@ -180,10 +174,7 @@ public class Workspace extends TeaModel {
         }
 
         /**
-         * <p>The last modification time.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>2021-01-12T14:36:01Z</p>
+         * GmtModifyTime.
          */
         public Builder gmtModifyTime(String gmtModifyTime) {
             this.gmtModifyTime = gmtModifyTime;
@@ -191,7 +182,7 @@ public class Workspace extends TeaModel {
         }
 
         /**
-         * <p>The member list.</p>
+         * Members.
          */
         public Builder members(java.util.List<Member> members) {
             this.members = members;
@@ -199,7 +190,7 @@ public class Workspace extends TeaModel {
         }
 
         /**
-         * <p>The resource quota list.</p>
+         * Quotas.
          */
         public Builder quotas(java.util.List<Quota> quotas) {
             this.quotas = quotas;
@@ -207,7 +198,7 @@ public class Workspace extends TeaModel {
         }
 
         /**
-         * <p>The total resources.</p>
+         * TotalResources.
          */
         public Builder totalResources(Resources totalResources) {
             this.totalResources = totalResources;
@@ -215,7 +206,7 @@ public class Workspace extends TeaModel {
         }
 
         /**
-         * <p>The administrator list.</p>
+         * WorkspaceAdmins.
          */
         public Builder workspaceAdmins(java.util.List<Member> workspaceAdmins) {
             this.workspaceAdmins = workspaceAdmins;
@@ -223,10 +214,7 @@ public class Workspace extends TeaModel {
         }
 
         /**
-         * <p>The workspace ID.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>ws-20210126170216-mtl37ge7gkvdz</p>
+         * WorkspaceId.
          */
         public Builder workspaceId(String workspaceId) {
             this.workspaceId = workspaceId;
@@ -234,10 +222,7 @@ public class Workspace extends TeaModel {
         }
 
         /**
-         * <p>The workspace name.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>dlc-workspace</p>
+         * WorkspaceName.
          */
         public Builder workspaceName(String workspaceName) {
             this.workspaceName = workspaceName;

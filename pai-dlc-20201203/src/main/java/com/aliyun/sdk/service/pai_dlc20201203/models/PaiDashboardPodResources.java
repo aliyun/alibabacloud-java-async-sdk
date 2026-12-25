@@ -80,7 +80,7 @@ public class PaiDashboardPodResources extends TeaModel {
         } 
 
         /**
-         * <p>The number of vCPUs for a Dashboard pod.</p>
+         * <p>Dashboard Pod 的 vCPU 数量</p>
          * 
          * <strong>example:</strong>
          * <p>2</p>
@@ -91,7 +91,7 @@ public class PaiDashboardPodResources extends TeaModel {
         }
 
         /**
-         * <p>The number of GPUs for a Dashboard pod. A value of 0 indicates that no GPU is requested.</p>
+         * <p>Dashboard Pod 的 GPU 卡数，0 表示不申请 GPU</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -102,7 +102,7 @@ public class PaiDashboardPodResources extends TeaModel {
         }
 
         /**
-         * <p>The memory in GiB for a Dashboard pod.</p>
+         * <p>Dashboard Pod 的内存（GiB）</p>
          * 
          * <strong>example:</strong>
          * <p>4</p>

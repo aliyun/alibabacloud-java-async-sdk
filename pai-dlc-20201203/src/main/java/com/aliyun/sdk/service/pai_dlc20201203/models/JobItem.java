@@ -140,6 +140,9 @@ public class JobItem extends TeaModel {
     @com.aliyun.core.annotation.NameInMap("RetryCount")
     private Integer retryCount;
 
+    @com.aliyun.core.annotation.NameInMap("RunningDuration")
+    private Double runningDuration;
+
     @com.aliyun.core.annotation.NameInMap("SchedulingStrategy")
     private String schedulingStrategy;
 
@@ -249,6 +252,7 @@ public class JobItem extends TeaModel {
         this.resourceType = builder.resourceType;
         this.restartTimes = builder.restartTimes;
         this.retryCount = builder.retryCount;
+        this.runningDuration = builder.runningDuration;
         this.schedulingStrategy = builder.schedulingStrategy;
         this.settings = builder.settings;
         this.status = builder.status;
@@ -573,6 +577,13 @@ public class JobItem extends TeaModel {
     }
 
     /**
+     * @return runningDuration
+     */
+    public Double getRunningDuration() {
+        return this.runningDuration;
+    }
+
+    /**
      * @return schedulingStrategy
      */
     public String getSchedulingStrategy() {
@@ -768,6 +779,7 @@ public class JobItem extends TeaModel {
         private String resourceType; 
         private String restartTimes; 
         private Integer retryCount; 
+        private Double runningDuration; 
         private String schedulingStrategy; 
         private JobSettings settings; 
         private String status; 
@@ -836,6 +848,7 @@ public class JobItem extends TeaModel {
             this.resourceType = model.resourceType;
             this.restartTimes = model.restartTimes;
             this.retryCount = model.retryCount;
+            this.runningDuration = model.runningDuration;
             this.schedulingStrategy = model.schedulingStrategy;
             this.settings = model.settings;
             this.status = model.status;
@@ -1299,6 +1312,17 @@ public class JobItem extends TeaModel {
          */
         public Builder retryCount(Integer retryCount) {
             this.retryCount = retryCount;
+            return this;
+        }
+
+        /**
+         * <p>按作业状态历史累计运行（Running）和扩缩容（Scaling）时长，单位为秒，可包含小数。排队和环境准备时间不计入。0 表示累计时长为零，-1 表示无法计算或已关闭计算。</p>
+         * 
+         * <strong>example:</strong>
+         * <p>473.5</p>
+         */
+        public Builder runningDuration(Double runningDuration) {
+            this.runningDuration = runningDuration;
             return this;
         }
 

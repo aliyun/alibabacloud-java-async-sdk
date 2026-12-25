@@ -145,10 +145,7 @@ public class PaiDashboardImportMount extends TeaModel {
         } 
 
         /**
-         * <p>The dataset ID of the current workspace.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>d-example</p>
+         * DataSourceId.
          */
         public Builder dataSourceId(String dataSourceId) {
             this.dataSourceId = dataSourceId;
@@ -156,10 +153,7 @@ public class PaiDashboardImportMount extends TeaModel {
         }
 
         /**
-         * <p>The storage type.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>nas</p>
+         * DataSourceType.
          */
         public Builder dataSourceType(String dataSourceType) {
             this.dataSourceType = dataSourceType;
@@ -167,10 +161,7 @@ public class PaiDashboardImportMount extends TeaModel {
         }
 
         /**
-         * <p>The dataset version.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>v2</p>
+         * DataSourceVersion.
          */
         public Builder dataSourceVersion(String dataSourceVersion) {
             this.dataSourceVersion = dataSourceVersion;
@@ -178,10 +169,7 @@ public class PaiDashboardImportMount extends TeaModel {
         }
 
         /**
-         * <p>The container mount identifier.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>a1b2c3d4e5f6</p>
+         * Id.
          */
         public Builder id(String id) {
             this.id = id;
@@ -189,10 +177,7 @@ public class PaiDashboardImportMount extends TeaModel {
         }
 
         /**
-         * <p>The read-only container path assigned by the platform.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>/mnt/imports/a1b2c3d4e5f6</p>
+         * MountPath.
          */
         public Builder mountPath(String mountPath) {
             this.mountPath = mountPath;
@@ -200,10 +185,7 @@ public class PaiDashboardImportMount extends TeaModel {
         }
 
         /**
-         * <p>The RAM role ARN used for OSS mounting.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>acs:ram::1234567890123456:role/oss-readonly</p>
+         * RoleArn.
          */
         public Builder roleArn(String roleArn) {
             this.roleArn = roleArn;
@@ -211,10 +193,7 @@ public class PaiDashboardImportMount extends TeaModel {
         }
 
         /**
-         * <p>The subdirectory relative to the dataset root directory.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>experiments/2026</p>
+         * SourceSubPath.
          */
         public Builder sourceSubPath(String sourceSubPath) {
             this.sourceSubPath = sourceSubPath;
@@ -222,10 +201,7 @@ public class PaiDashboardImportMount extends TeaModel {
         }
 
         /**
-         * <p>The direct mount URI of the read-only import directory.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>oss://example-bucket.oss-cn-hangzhou-internal.aliyuncs.com/logs/</p>
+         * Uri.
          */
         public Builder uri(String uri) {
             this.uri = uri;

@@ -185,7 +185,7 @@ public class RLJobDataSourceConfig extends TeaModel {
         } 
 
         /**
-         * <p>The AI computing CPFS access point ID.</p>
+         * <p>智算 CPFS 接入点 ID</p>
          * 
          * <strong>example:</strong>
          * <p>ap-example</p>
@@ -196,7 +196,7 @@ public class RLJobDataSourceConfig extends TeaModel {
         }
 
         /**
-         * <p>The datasource ID. You must specify one of DataSourceId, Uri, or ModelId.</p>
+         * <p>数据源 ID，与 Uri、ModelId 三选一</p>
          * 
          * <strong>example:</strong>
          * <p>d-gx8xxxxx</p>
@@ -207,7 +207,7 @@ public class RLJobDataSourceConfig extends TeaModel {
         }
 
         /**
-         * <p>The datasource version.</p>
+         * <p>数据源版本</p>
          * 
          * <strong>example:</strong>
          * <p>v1</p>
@@ -218,7 +218,7 @@ public class RLJobDataSourceConfig extends TeaModel {
         }
 
         /**
-         * <p>Specifies whether to enable data caching.</p>
+         * <p>是否启用数据缓存</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -229,7 +229,7 @@ public class RLJobDataSourceConfig extends TeaModel {
         }
 
         /**
-         * <p>The ModelGallery model ID to mount. The latest version of the model that you have access to is used. You must specify one of DataSourceId, Uri, or ModelId. Model mounting supports read-only access only.</p>
+         * <p>要挂载的 ModelGallery 模型 ID，使用有权访问的模型最新版本。与 DataSourceId、Uri 三选一；模型挂载仅支持只读访问。</p>
          * 
          * <strong>example:</strong>
          * <p>model-v63llpfh7u824imbni</p>
@@ -240,7 +240,7 @@ public class RLJobDataSourceConfig extends TeaModel {
         }
 
         /**
-         * <p>The mount access mode.</p>
+         * <p>挂载访问模式</p>
          * 
          * <strong>example:</strong>
          * <p>RO</p>
@@ -251,7 +251,7 @@ public class RLJobDataSourceConfig extends TeaModel {
         }
 
         /**
-         * <p>The absolute mount path in the worker container. This parameter is required for RLJob datasources.</p>
+         * <p>工作容器内的绝对挂载路径，RLJob 数据源必填</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -263,7 +263,7 @@ public class RLJobDataSourceConfig extends TeaModel {
         }
 
         /**
-         * <p>The extended datasource configuration.</p>
+         * <p>数据源扩展配置</p>
          * 
          * <strong>example:</strong>
          * <p>{}</p>
@@ -274,7 +274,7 @@ public class RLJobDataSourceConfig extends TeaModel {
         }
 
         /**
-         * <p>The ARN of the RAM role used to access the datasource.</p>
+         * <p>访问该数据源使用的 RAM 角色 ARN</p>
          * 
          * <strong>example:</strong>
          * <p>acs:ram::1872xxxxxxxxx:role/account-pai-prod</p>
@@ -285,7 +285,7 @@ public class RLJobDataSourceConfig extends TeaModel {
         }
 
         /**
-         * <p>The JSON string of the role chain used to access the datasource.</p>
+         * <p>访问数据源使用的角色链 JSON 字符串</p>
          * 
          * <strong>example:</strong>
          * <p>[]</p>
@@ -296,7 +296,7 @@ public class RLJobDataSourceConfig extends TeaModel {
         }
 
         /**
-         * <p>The datasource URI. You must specify one of DataSourceId, Uri, or ModelId.</p>
+         * <p>数据源 URI，与 DataSourceId、ModelId 三选一</p>
          * 
          * <strong>example:</strong>
          * <p>oss://example-bucket/data/</p>
