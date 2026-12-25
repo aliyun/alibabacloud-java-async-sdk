@@ -20,6 +20,12 @@ public interface AsyncClient extends SdkAutoCloseable {
     }
 
     /**
+     * @param request the request parameters of AddPoolEndpointServiceWhitelistUids  AddPoolEndpointServiceWhitelistUidsRequest
+     * @return AddPoolEndpointServiceWhitelistUidsResponse
+     */
+    CompletableFuture<AddPoolEndpointServiceWhitelistUidsResponse> addPoolEndpointServiceWhitelistUids(AddPoolEndpointServiceWhitelistUidsRequest request);
+
+    /**
      * <b>description</b> :
      * <p>This operation is asynchronous. A return value of Attaching indicates that the request is accepted. Call ListKVCacheStoreAttachInfo to query the mount records. When the record status changes to Attached, the mounting is complete.</p>
      * <ul>
@@ -30,6 +36,12 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return AttachKVCacheStoreResponse
      */
     CompletableFuture<AttachKVCacheStoreResponse> attachKVCacheStore(AttachKVCacheStoreRequest request);
+
+    /**
+     * @param request the request parameters of CreateEndpoint  CreateEndpointRequest
+     * @return CreateEndpointResponse
+     */
+    CompletableFuture<CreateEndpointResponse> createEndpoint(CreateEndpointRequest request);
 
     /**
      * <b>description</b> :
@@ -45,6 +57,18 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<CreateKVCacheStoreResponse> createKVCacheStore(CreateKVCacheStoreRequest request);
 
     /**
+     * @param request the request parameters of CreatePool  CreatePoolRequest
+     * @return CreatePoolResponse
+     */
+    CompletableFuture<CreatePoolResponse> createPool(CreatePoolRequest request);
+
+    /**
+     * @param request the request parameters of DeleteEndpoint  DeleteEndpointRequest
+     * @return DeleteEndpointResponse
+     */
+    CompletableFuture<DeleteEndpointResponse> deleteEndpoint(DeleteEndpointRequest request);
+
+    /**
      * <b>description</b> :
      * <p>The delete operation is irreversible. Data in the KVCacheStore will be cleared and cannot be recovered. Proceed with caution.</p>
      * <ul>
@@ -57,6 +81,12 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return DeleteKVCacheStoreResponse
      */
     CompletableFuture<DeleteKVCacheStoreResponse> deleteKVCacheStore(DeleteKVCacheStoreRequest request);
+
+    /**
+     * @param request the request parameters of DeletePool  DeletePoolRequest
+     * @return DeletePoolResponse
+     */
+    CompletableFuture<DeletePoolResponse> deletePool(DeletePoolRequest request);
 
     /**
      * @param request the request parameters of DescribeRegions  DescribeRegionsRequest
@@ -84,6 +114,18 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return GetKVCacheStoreResponse
      */
     CompletableFuture<GetKVCacheStoreResponse> getKVCacheStore(GetKVCacheStoreRequest request);
+
+    /**
+     * @param request the request parameters of GetObservabilityConfig  GetObservabilityConfigRequest
+     * @return GetObservabilityConfigResponse
+     */
+    CompletableFuture<GetObservabilityConfigResponse> getObservabilityConfig(GetObservabilityConfigRequest request);
+
+    /**
+     * @param request the request parameters of GetPool  GetPoolRequest
+     * @return GetPoolResponse
+     */
+    CompletableFuture<GetPoolResponse> getPool(GetPoolRequest request);
 
     /**
      * <b>description</b> :
@@ -124,6 +166,12 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<ListKVCacheStoresResponse> listKVCacheStores(ListKVCacheStoresRequest request);
 
     /**
+     * @param request the request parameters of ListPools  ListPoolsRequest
+     * @return ListPoolsResponse
+     */
+    CompletableFuture<ListPoolsResponse> listPools(ListPoolsRequest request);
+
+    /**
      * <b>description</b> :
      * <p>You can modify the Name, Description, and Capacity. The cluster ID (HpnZone) cannot be modified after creation.</p>
      * <ul>
@@ -134,5 +182,11 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return UpdateKVCacheStoreResponse
      */
     CompletableFuture<UpdateKVCacheStoreResponse> updateKVCacheStore(UpdateKVCacheStoreRequest request);
+
+    /**
+     * @param request the request parameters of UpdatePool  UpdatePoolRequest
+     * @return UpdatePoolResponse
+     */
+    CompletableFuture<UpdatePoolResponse> updatePool(UpdatePoolRequest request);
 
 }
