@@ -119,7 +119,7 @@ public class CreatePolicyAttachmentRequest extends Request {
         } 
 
         /**
-         * <p>The attached resource ID.</p>
+         * <p>The ID of the attached resource.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

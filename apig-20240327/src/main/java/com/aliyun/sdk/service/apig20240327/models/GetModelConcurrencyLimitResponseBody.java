@@ -115,7 +115,7 @@ public class GetModelConcurrencyLimitResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The cause of the error. This field may be omitted if the request is successful.</p>
+         * <p>The cause of the error. This field can be omitted if the request is successful.</p>
          * 
          * <strong>example:</strong>
          * <p>The specified gateway does not exist.</p>
@@ -461,7 +461,7 @@ public class GetModelConcurrencyLimitResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The most recent configuration version successfully delivered to the control plane.</p>
+             * <p>The configuration version that was most recently delivered to the control plane successfully.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -538,7 +538,7 @@ public class GetModelConcurrencyLimitResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The rule ID for the global model quota, which can be matched with the rule hits in the gateway throttling logs. This field is returned only when the global quota is configured.</p>
+             * <p>The rule ID for the global quota of the model, which can be matched with the rule hits in the gateway throttling logs. This field is returned only when the global quota is configured.</p>
              * 
              * <strong>example:</strong>
              * <p>model-concurrency/gw-example01/msc-example01/global</p>
@@ -549,7 +549,7 @@ public class GetModelConcurrencyLimitResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The physical model card ID (starting with mc- or msc-) or the logical model ID (starting with vm-).</p>
+             * <p>The actual model card ID (starting with mc- or msc-) or the logical model ID (starting with vm-).</p>
              * 
              * <strong>example:</strong>
              * <p>msc-example01</p>
@@ -560,7 +560,7 @@ public class GetModelConcurrencyLimitResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The saved version shared by the model TPM, RPM, and concurrency configurations. Pass this value as expectedRevision in subsequent modifications.</p>
+             * <p>The saved version shared by the TPM, RPM, and concurrency configurations of the model. Pass this value as expectedRevision for subsequent modifications.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>

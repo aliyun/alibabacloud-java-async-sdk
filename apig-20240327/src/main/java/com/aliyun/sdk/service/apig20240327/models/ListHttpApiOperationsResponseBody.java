@@ -93,7 +93,7 @@ public class ListHttpApiOperationsResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The response status code. Ok is returned if the request is successful.</p>
+         * <p>The response status code. Ok indicates a successful request.</p>
          * 
          * <strong>example:</strong>
          * <p>Ok</p>
@@ -104,7 +104,7 @@ public class ListHttpApiOperationsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The API operation list data, which includes pagination information and API operation entries.</p>
+         * <p>The API operation list data, including pagination information and API operation entries.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -112,7 +112,7 @@ public class ListHttpApiOperationsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The response message, which describes the request processing result.</p>
+         * <p>The response message that describes the request processing result.</p>
          * 
          * <strong>example:</strong>
          * <p>success</p>
@@ -123,7 +123,7 @@ public class ListHttpApiOperationsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID, which is used to trace the call.</p>
+         * <p>The request ID used to track the call.</p>
          * 
          * <strong>example:</strong>
          * <p>585657D2-1C20-5B8A-AF17-D727C6490BE4</p>
@@ -248,7 +248,7 @@ public class ListHttpApiOperationsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The total number of API operations that meet the filter conditions.</p>
+             * <p>The total number of API operations that meet the conditions.</p>
              * 
              * <strong>example:</strong>
              * <p>10</p>

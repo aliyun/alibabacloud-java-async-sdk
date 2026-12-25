@@ -18,11 +18,16 @@ import com.aliyun.sdk.gateway.pop.models.*;
  */
 public class ListModelCardsRequest extends Request {
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("gatewayId")
+    private String gatewayId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("provider")
     private String provider;
 
     private ListModelCardsRequest(Builder builder) {
         super(builder);
+        this.gatewayId = builder.gatewayId;
         this.provider = builder.provider;
     }
 
@@ -40,6 +45,13 @@ public class ListModelCardsRequest extends Request {
     }
 
     /**
+     * @return gatewayId
+     */
+    public String getGatewayId() {
+        return this.gatewayId;
+    }
+
+    /**
      * @return provider
      */
     public String getProvider() {
@@ -47,6 +59,7 @@ public class ListModelCardsRequest extends Request {
     }
 
     public static final class Builder extends Request.Builder<ListModelCardsRequest, Builder> {
+        private String gatewayId; 
         private String provider; 
 
         private Builder() {
@@ -55,11 +68,24 @@ public class ListModelCardsRequest extends Request {
 
         private Builder(ListModelCardsRequest request) {
             super(request);
+            this.gatewayId = request.gatewayId;
             this.provider = request.provider;
         } 
 
         /**
-         * <p>The model provider identifier, used to filter model cards by model provider.</p>
+         * <p>The ID of the target gateway.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>gw-example01</p>
+         */
+        public Builder gatewayId(String gatewayId) {
+            this.putQueryParameter("gatewayId", gatewayId);
+            this.gatewayId = gatewayId;
+            return this;
+        }
+
+        /**
+         * <p>The model provider identifier used to filter model cards by provider.</p>
          * 
          * <strong>example:</strong>
          * <p>provider-xxxxxxxx</p>

@@ -297,11 +297,7 @@ public class ListHttpApisRequest extends Request {
         }
 
         /**
-         * <p>The type of the gateway associated with the HTTP API. Valid values:</p>
-         * <ul>
-         * <li>API: cloud-native API gateway.</li>
-         * <li>AI: AI gateway.</li>
-         * </ul>
+         * <p>The type of the gateway associated with the HTTP API. Valid values: API (cloud-native API gateway) and AI (AI gateway).</p>
          * 
          * <strong>example:</strong>
          * <p>API</p>
@@ -313,7 +309,7 @@ public class ListHttpApisRequest extends Request {
         }
 
         /**
-         * <p>The search keyword. Fuzzy match by API name and exact match by API ID are supported.</p>
+         * <p>The search keyword. Supports fuzzy match by API name or exact match by API ID.</p>
          * 
          * <strong>example:</strong>
          * <p>test-</p>
@@ -325,7 +321,7 @@ public class ListHttpApisRequest extends Request {
         }
 
         /**
-         * <p>The name for exact search.</p>
+         * <p>The name used for exact match.</p>
          * 
          * <strong>example:</strong>
          * <p>login</p>
@@ -349,7 +345,7 @@ public class ListHttpApisRequest extends Request {
         }
 
         /**
-         * <p>The page size. Valid values: 1 to 500. Default value: 10.</p>
+         * <p>The number of entries per page. Valid values: 1 to 500. Default value: 10.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -361,7 +357,7 @@ public class ListHttpApisRequest extends Request {
         }
 
         /**
-         * <p>The resource group ID.</p>
+         * <p>The ID of the resource group.</p>
          * 
          * <strong>example:</strong>
          * <p>rg-ahr5uil8raz0rq3b</p>
@@ -373,7 +369,7 @@ public class ListHttpApisRequest extends Request {
         }
 
         /**
-         * <p>The type of the HTTP API. You can specify multiple types separated by commas (,). Valid values:</p>
+         * <p>The types of the HTTP APIs. You can specify multiple types separated by commas (,). Valid values:</p>
          * <ul>
          * <li>Http</li>
          * <li>Rest</li>
@@ -391,7 +387,7 @@ public class ListHttpApisRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to return the APIs published to the specified environment.</p>
+         * <p>Specifies whether to return the API information published to the specified environment.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -403,7 +399,7 @@ public class ListHttpApisRequest extends Request {
         }
 
         /**
-         * <p>The environment ID. If specified, the response includes the consumer authentication policy information for the specified environment ID in each API detail.</p>
+         * <p>Specifies whether to include consumer authentication policy information in the specified environment ID for each API in the response.</p>
          * 
          * <strong>example:</strong>
          * <p>env-xxx</p>
@@ -427,7 +423,7 @@ public class ListHttpApisRequest extends Request {
         }
 
         /**
-         * <p>The consumer ID. If specified, the response includes the list of authorization rules for the specified consumer ID in each API detail.</p>
+         * <p>Specifies whether to include the list of authorization rules for the specified consumer ID for each API in the response.</p>
          * 
          * <strong>example:</strong>
          * <p>cs-xxx</p>
@@ -439,7 +435,7 @@ public class ListHttpApisRequest extends Request {
         }
 
         /**
-         * <p>The environment context.</p>
+         * <p>Specifies whether to include the environment context.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -463,7 +459,7 @@ public class ListHttpApisRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to include ingress information.</p>
+         * <p>Specifies whether to include Ingress information.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -475,7 +471,7 @@ public class ListHttpApisRequest extends Request {
         }
 
         /**
-         * <p>The plugin ID. Used to retrieve the plugin release information based on this plugin ID.</p>
+         * <p>The ID of the plug-in used to retrieve the plug-in publication information.</p>
          * 
          * <strong>example:</strong>
          * <p>pl-ct9qn3um1hktue8dqol0</p>

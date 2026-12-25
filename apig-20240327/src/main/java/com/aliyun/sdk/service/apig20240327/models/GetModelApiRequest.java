@@ -60,7 +60,7 @@ public class GetModelApiRequest extends Request {
         } 
 
         /**
-         * <p>Model API ID.</p>
+         * <p>The ID of the model API.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

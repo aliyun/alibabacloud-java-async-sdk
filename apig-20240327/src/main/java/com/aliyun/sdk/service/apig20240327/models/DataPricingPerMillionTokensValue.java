@@ -80,7 +80,7 @@ public class DataPricingPerMillionTokensValue extends TeaModel {
         } 
 
         /**
-         * <p>The input pricing for cache misses.</p>
+         * <p>The input (cache miss).</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -91,7 +91,7 @@ public class DataPricingPerMillionTokensValue extends TeaModel {
         }
 
         /**
-         * <p>The output pricing.</p>
+         * <p>The output.</p>
          * 
          * <strong>example:</strong>
          * <p>30</p>
@@ -102,7 +102,7 @@ public class DataPricingPerMillionTokensValue extends TeaModel {
         }
 
         /**
-         * <p>The input pricing for cache hits.</p>
+         * <p>The input (cache hit).</p>
          * 
          * <strong>example:</strong>
          * <p>0.5</p>

@@ -475,7 +475,7 @@ public class QueryConsumerAuthorizationRulesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The API information details.</p>
+             * <p>The API details.</p>
              */
             public Builder apiInfo(HttpApiApiInfo apiInfo) {
                 this.apiInfo = apiInfo;
@@ -524,7 +524,7 @@ public class QueryConsumerAuthorizationRulesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The consumer information details.</p>
+             * <p>The consumer details.</p>
              */
             public Builder consumerInfo(ConsumerInfo consumerInfo) {
                 this.consumerInfo = consumerInfo;
@@ -543,7 +543,7 @@ public class QueryConsumerAuthorizationRulesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The publish status of the API in the current environment.</p>
+             * <p>The publication status of the API in the current environment.</p>
              * 
              * <strong>example:</strong>
              * <p>{}</p>
@@ -562,7 +562,7 @@ public class QueryConsumerAuthorizationRulesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The expiration mode. Valid values: LongTerm, ShortTerm.</p>
+             * <p>The expiration mode. Valid values: LongTerm and ShortTerm.</p>
              * 
              * <strong>example:</strong>
              * <p>ShortTerm</p>
@@ -603,7 +603,7 @@ public class QueryConsumerAuthorizationRulesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the authorized principal. Valid values: Consumer, ConsumerGroup.</p>
+             * <p>The principal type. Valid values: Consumer and ConsumerGroup.</p>
              * 
              * <strong>example:</strong>
              * <p>ConsumerGroup</p>
@@ -625,7 +625,7 @@ public class QueryConsumerAuthorizationRulesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The resource information details.</p>
+             * <p>The resource details.</p>
              */
             public Builder resourceInfo(ResourceInfo resourceInfo) {
                 this.resourceInfo = resourceInfo;

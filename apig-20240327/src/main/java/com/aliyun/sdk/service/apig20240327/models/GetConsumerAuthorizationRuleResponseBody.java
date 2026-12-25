@@ -270,7 +270,7 @@ public class GetConsumerAuthorizationRuleResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The expiration mode. Valid values: LongTerm, ShortTerm.</p>
+         * <p>The expiration mode. Valid values: LongTerm and ShortTerm.</p>
          * 
          * <strong>example:</strong>
          * <p>LongTerm</p>

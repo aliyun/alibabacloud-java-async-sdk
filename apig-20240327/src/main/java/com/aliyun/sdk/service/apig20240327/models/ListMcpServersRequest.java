@@ -146,7 +146,7 @@ public class ListMcpServersRequest extends Request {
         } 
 
         /**
-         * <p>The creation source type.</p>
+         * <p>The creation source types.</p>
          * 
          * <strong>example:</strong>
          * <p>ApiGatewayHttpToMCP</p>
@@ -158,7 +158,7 @@ public class ListMcpServersRequest extends Request {
         }
 
         /**
-         * <p>The deployment status of the MCP server.</p>
+         * <p>The deployment statuses of the MCP servers.</p>
          * 
          * <strong>example:</strong>
          * <p>Deployed</p>
@@ -183,7 +183,7 @@ public class ListMcpServersRequest extends Request {
         }
 
         /**
-         * <p>The keyword used to perform a fuzzy search for MCP servers by name.</p>
+         * <p>The keyword used to perform a fuzzy search for MCP servers by API name.</p>
          * 
          * <strong>example:</strong>
          * <p>test</p>

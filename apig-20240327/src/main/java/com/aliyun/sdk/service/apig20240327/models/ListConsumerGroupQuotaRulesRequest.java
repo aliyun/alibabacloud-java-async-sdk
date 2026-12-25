@@ -130,7 +130,7 @@ public class ListConsumerGroupQuotaRulesRequest extends Request {
         } 
 
         /**
-         * <p>The consumer group ID.</p>
+         * <p>The ID of the consumer group.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -143,7 +143,7 @@ public class ListConsumerGroupQuotaRulesRequest extends Request {
         }
 
         /**
-         * <p>The gateway ID. This parameter is optional. If specified, the results are filtered by the exact gateway ID.</p>
+         * <p>The ID of the gateway. This parameter is optional. If specified, the results are filtered by the exact gateway ID.</p>
          * 
          * <strong>example:</strong>
          * <p>gw-123456</p>
@@ -155,7 +155,7 @@ public class ListConsumerGroupQuotaRulesRequest extends Request {
         }
 
         /**
-         * <p>The keyword for the rule name. This parameter is optional. If specified, the results are filtered by a fuzzy match on the rule name.</p>
+         * <p>The keyword for the rule name. This parameter is optional. If specified, the results are filtered by fuzzy match on the rule name.</p>
          * 
          * <strong>example:</strong>
          * <p>daily</p>
@@ -191,7 +191,7 @@ public class ListConsumerGroupQuotaRulesRequest extends Request {
         }
 
         /**
-         * <p>The rule status. This parameter is optional. Valid values: enabled and disabled. If not specified, all rules are queried.</p>
+         * <p>The status of the rule. This parameter is optional. Valid values: enabled and disabled. If not specified, all statuses are queried.</p>
          * 
          * <strong>example:</strong>
          * <p>enabled</p>

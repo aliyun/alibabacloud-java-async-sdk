@@ -88,7 +88,7 @@ public class GetModelConcurrencyLimitRequest extends Request {
         }
 
         /**
-         * <p>The physical model card ID (starting with mc- or msc-) or the logical model ID (starting with vm-).</p>
+         * <p>The actual model card ID (starting with mc- or msc-) or the logical model ID (starting with vm-).</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

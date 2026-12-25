@@ -157,7 +157,7 @@ public class CreateGatewayQuotaRuleSubjectUsageExportTaskRequest extends Request
         } 
 
         /**
-         * <p>The ID of the gateway. Required. Specifies the gateway for which you want to export consumption details.</p>
+         * <p>The gateway ID. Required. Specifies the gateway for which to export consumption details.</p>
          * 
          * <strong>example:</strong>
          * <p>gw-123456</p>
@@ -169,7 +169,7 @@ public class CreateGatewayQuotaRuleSubjectUsageExportTaskRequest extends Request
         }
 
         /**
-         * <p>The ID of the quota rule. Required. The rule must belong to the gateway specified by gatewayId.</p>
+         * <p>The quota rule ID. Required. The rule must belong to the gateway specified by gatewayId.</p>
          * 
          * <strong>example:</strong>
          * <p>qr-123456</p>
@@ -181,7 +181,7 @@ public class CreateGatewayQuotaRuleSubjectUsageExportTaskRequest extends Request
         }
 
         /**
-         * <p>The ID of the consumption subject. Required. Pass the consumer ID (with the cs- prefix) for consumer rules, and the consumer group ID (with the csg- prefix) for consumer group rules. When you create a task, the subject must be bound to the specified rule, and the subject type must match the rule.</p>
+         * <p>The consumption subject ID. Required. Pass a consumer ID (with the cs- prefix) for a consumer rule, or a consumer group ID (with the csg- prefix) for a consumer group rule. When you create a task, the subject must be bound to the specified rule, and the subject type must match the rule.</p>
          * 
          * <strong>example:</strong>
          * <p>cs-123456</p>
@@ -193,9 +193,9 @@ public class CreateGatewayQuotaRuleSubjectUsageExportTaskRequest extends Request
         }
 
         /**
-         * <p>The optional token used for request idempotency. It can be up to 128 bytes in length after leading and trailing whitespaces are removed. We recommend that you use ASCII characters.</p>
-         * <p>When the same user retries with the same token and identical request parameters in the current region, the existing task is reused and its current status is returned. If the same token corresponds to different parameters, a parameter error is returned. The compared parameters include gatewayId, ruleId, subjectId, filterFailedRequests, format, and whether startTime and endTime are passed and their values. Omitting the time is not equivalent to explicitly passing 0.</p>
-         * <p>Reusing a task does not recalculate the time range or regenerate the file. When you need to re-export data (including when the original task fails or the file expires), use a new token.</p>
+         * <p>An optional token used for request idempotency. The maximum length is 128 bytes after trimming leading and trailing whitespace. Use ASCII characters.</p>
+         * <p>When the same user retries with the same token and request parameters in the current region, the existing task is reused and its current status is returned. If the same token corresponds to different parameters, a parameter error is returned. The compared parameters include gatewayId, ruleId, subjectId, filterFailedRequests, format, and whether startTime and endTime are passed and their values. Omitting the time is not equivalent to explicitly passing 0.</p>
+         * <p>Reusing a task does not recalculate the time range or regenerate the file. When you need to re-export data, including when the original task fails or the file expires, use a new token.</p>
          * 
          * <strong>example:</strong>
          * <p>usage-export-20260729-001</p>
@@ -207,8 +207,8 @@ public class CreateGatewayQuotaRuleSubjectUsageExportTaskRequest extends Request
         }
 
         /**
-         * <p>The end time of the export time range. Use a non-negative Unix timestamp in seconds. This time is exclusive.</p>
-         * <p>If only endTime is specified, one rule period is deduced forward from this time as the startTime. If neither is specified, the end time is the task creation time. If both are specified, endTime must be greater than or equal to startTime, and the span cannot exceed one rule period.</p>
+         * <p>The end time of the export time range. Use a non-negative UNIX timestamp in seconds. This time is exclusive.</p>
+         * <p>If only endTime is specified, one rule period is deduced backward from this time as the startTime. If neither is specified, the end time is the task creation time. If both are specified, endTime must be greater than or equal to startTime, and the span cannot exceed one rule period.</p>
          * 
          * <strong>example:</strong>
          * <p>1783935200</p>
@@ -220,10 +220,11 @@ public class CreateGatewayQuotaRuleSubjectUsageExportTaskRequest extends Request
         }
 
         /**
-         * <p>Specifies whether to export only consumption details with valid usage. Default value: false.</p>
+         * <p>Specifies whether to export only consumption details with valid usage. Valid values:</p>
          * <ul>
          * <li>false: Does not filter records by usage.</li>
-         * <li>true: Filters out records with zero usage based on the token or credit metering dimension of the rule, and retains only records with usage.</li>
+         * <li>true: Filters records with zero usage based on the token or credit metering dimension of the rule, and retains only records with usage.
+         * Default value: false.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -236,7 +237,7 @@ public class CreateGatewayQuotaRuleSubjectUsageExportTaskRequest extends Request
         }
 
         /**
-         * <p>The format of the exported file. Currently, only CSV_GZIP is supported. If omitted or an empty string is passed, this format is used by default. The file is a GZIP-compressed CSV file named <code>{taskId}.csv.gz</code> and must be decompressed before reading.</p>
+         * <p>The export file format. Only CSV_GZIP is supported. If omitted or an empty string is passed, this format is used by default. The file is a GZIP-compressed CSV file named <code>{taskId}.csv.gz</code>. Decompress the file before reading.</p>
          * 
          * <strong>example:</strong>
          * <p>CSV_GZIP</p>
@@ -248,13 +249,13 @@ public class CreateGatewayQuotaRuleSubjectUsageExportTaskRequest extends Request
         }
 
         /**
-         * <p>The start time of the export time range. Use a non-negative Unix timestamp in seconds. This time is inclusive.</p>
+         * <p>The start time of the export time range. Use a non-negative UNIX timestamp in seconds. This time is inclusive.</p>
          * <ul>
-         * <li>If neither startTime nor endTime is specified: The start point of the current rule epoch to the node creation time is used.</li>
-         * <li>If only startTime is specified: One rule epoch is deduced backward from this time as the endTime.</li>
-         * <li>If both are specified: endTime must be greater than or equal to startTime, and the span cannot exceed one rule epoch.</li>
+         * <li>If neither startTime nor endTime is specified: The start point of the current rule period to the task creation time is used.</li>
+         * <li>If only startTime is specified: One rule period is deduced forward from this time as the endTime.</li>
+         * <li>If both are specified: endTime must be greater than or equal to startTime, and the span cannot exceed one rule period.</li>
          * </ul>
-         * <p>The actual export start point is also limited by the rule creation time, rule reset, or the effective start point of purge history records. You can confirm this by querying the effectiveWindowStart returned by the node.</p>
+         * <p>The actual export start time is also limited by the rule creation time, rule reset, or the effective start point of clearing history records. You can confirm this by querying the effectiveWindowStart returned by the task.</p>
          * 
          * <strong>example:</strong>
          * <p>1783931600</p>

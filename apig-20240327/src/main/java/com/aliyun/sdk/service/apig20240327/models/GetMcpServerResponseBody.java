@@ -449,7 +449,7 @@ public class GetMcpServerResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The service protocol.</p>
+             * <p>The protocol.</p>
              * 
              * <strong>example:</strong>
              * <p>HTTP</p>
@@ -1150,14 +1150,12 @@ public class GetMcpServerResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The creation source type. Valid values:</p>
-             * <ul>
-             * <li>ApiGatewayHttpToMCP: Gateway-hosted HTTP-to-MCP.</li>
-             * <li>ApiGatewayMcpHosting: Gateway-hosted direct MCP proxy.</li>
-             * <li>ApiGatewayAssembly: Gateway MCP assembly.</li>
-             * <li>NacosHttpToMCP: Gateway-hosted Nacos-synchronized HTTP-to-MCP.</li>
-             * <li>NacosMcpHosting: Gateway-hosted Nacos-synchronized direct MCP proxy.</li>
-             * </ul>
+             * <p>The creation source type.
+             * ApiGatewayHttpToMCP Gateway-hosted HTTP-to-MCP
+             * ApiGatewayMcpHosting Gateway-hosted direct MCP proxy
+             * ApiGatewayAssembly Gateway MCP assembly
+             * NacosHttpToMCP Gateway-hosted Nacos-synchronized HTTP-to-MCP
+             * NacosMcpHosting Gateway-hosted Nacos-synchronized direct MCP proxy.</p>
              * 
              * <strong>example:</strong>
              * <p>ApiGatewayHttpToMCP</p>
@@ -1182,7 +1180,7 @@ public class GetMcpServerResponseBody extends TeaModel {
              * <p>The description.</p>
              * 
              * <strong>example:</strong>
-             * <p>MCP server dedicated for testing</p>
+             * <p>Test MCP server</p>
              */
             public Builder description(String description) {
                 this.description = description;
@@ -1228,7 +1226,7 @@ public class GetMcpServerResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The instance ID of the gateway.</p>
+             * <p>The gateway instance ID.</p>
              * 
              * <strong>example:</strong>
              * <p>gw-cq2vundlhtg***</p>
@@ -1250,7 +1248,7 @@ public class GetMcpServerResponseBody extends TeaModel {
              * <p>The MCP service instructions.</p>
              * 
              * <strong>example:</strong>
-             * <p>Used to query order status. An order number is required for the query</p>
+             * <p>Used to query order status. The order number is required for queries</p>
              */
             public Builder instructions(String instructions) {
                 this.instructions = instructions;
@@ -1258,7 +1256,7 @@ public class GetMcpServerResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The match rules for the route.</p>
+             * <p>The match rules of the route.</p>
              * 
              * <strong>example:</strong>
              * <p>{&quot;product_code&quot;:&quot;apigw&quot;}</p>
@@ -1272,7 +1270,7 @@ public class GetMcpServerResponseBody extends TeaModel {
              * <p>The HTTP-to-MCP configuration.</p>
              * 
              * <strong>example:</strong>
-             * <p>Base64-encoded MCP server configuration</p>
+             * <p>MCP server configuration in Base64</p>
              */
             public Builder mcpServerConfig(String mcpServerConfig) {
                 this.mcpServerConfig = mcpServerConfig;
@@ -1280,7 +1278,7 @@ public class GetMcpServerResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The attachment ID of the MCP server plug-in configuration.</p>
+             * <p>The mount ID of the MCP server plugin configuration.</p>
              * 
              * <strong>example:</strong>
              * <p>pa-adfaefwaef</p>
@@ -1324,7 +1322,7 @@ public class GetMcpServerResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The information about the Nacos-synchronized managed MCP.</p>
+             * <p>The Nacos-synchronized managed MCP information.</p>
              */
             public Builder nacosMcpSyncInfo(NacosMcpSyncInfo nacosMcpSyncInfo) {
                 this.nacosMcpSyncInfo = nacosMcpSyncInfo;
@@ -1343,7 +1341,7 @@ public class GetMcpServerResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The service protocol.</p>
+             * <p>The protocol.</p>
              * 
              * <strong>example:</strong>
              * <p>HTTP</p>
