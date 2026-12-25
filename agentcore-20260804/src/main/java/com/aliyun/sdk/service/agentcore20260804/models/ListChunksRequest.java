@@ -32,6 +32,10 @@ public class ListChunksRequest extends Request {
     private String assetId;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("chunkType")
+    private String chunkType;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("enabled")
     private Boolean enabled;
 
@@ -54,6 +58,7 @@ public class ListChunksRequest extends Request {
         this.workspaceId = builder.workspaceId;
         this.knowledgeBaseId = builder.knowledgeBaseId;
         this.assetId = builder.assetId;
+        this.chunkType = builder.chunkType;
         this.enabled = builder.enabled;
         this.keyword = builder.keyword;
         this.maxResults = builder.maxResults;
@@ -95,6 +100,13 @@ public class ListChunksRequest extends Request {
     }
 
     /**
+     * @return chunkType
+     */
+    public String getChunkType() {
+        return this.chunkType;
+    }
+
+    /**
      * @return enabled
      */
     public Boolean getEnabled() {
@@ -126,6 +138,7 @@ public class ListChunksRequest extends Request {
         private String workspaceId; 
         private String knowledgeBaseId; 
         private String assetId; 
+        private String chunkType; 
         private Boolean enabled; 
         private String keyword; 
         private Integer maxResults; 
@@ -140,6 +153,7 @@ public class ListChunksRequest extends Request {
             this.workspaceId = request.workspaceId;
             this.knowledgeBaseId = request.knowledgeBaseId;
             this.assetId = request.assetId;
+            this.chunkType = request.chunkType;
             this.enabled = request.enabled;
             this.keyword = request.keyword;
             this.maxResults = request.maxResults;
@@ -147,7 +161,7 @@ public class ListChunksRequest extends Request {
         } 
 
         /**
-         * <p>Magic parses the tenant ID from the trusted gateway call identity and verifies workspace ownership. The knowledge base is created or accessed within this tenant and workspace. Cross-tenant queries are not supported by using only knowledgeBaseId.</p>
+         * <p>The workspace ID. Magic resolves the tenant ID from the trusted gateway call identity and verifies workspace ownership. Knowledge bases are created or accessed within this tenant and workspace. Cross-tenant queries cannot be performed by using only the knowledge base ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -173,7 +187,7 @@ public class ListChunksRequest extends Request {
         }
 
         /**
-         * <p>Optional. If specified, only the chunks in the current published generation of the asset are queried. If omitted, the entire knowledge base is queried.</p>
+         * <p>Optional. If specified, only chunks of the current published generation for this asset are queried. If omitted, the entire knowledge base is queried.</p>
          * 
          * <strong>example:</strong>
          * <p>asset-001</p>
@@ -185,12 +199,19 @@ public class ListChunksRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to filter by enabled status. Valid values:</p>
-         * <ul>
-         * <li>true: Queries only enabled chunks.</li>
-         * <li>false: Queries only disabled chunks.
-         * If this parameter is omitted, chunks are not filtered by enabled status.</li>
-         * </ul>
+         * <p>If omitted, all chunk types supported by the knowledge base are returned. For plain text knowledge bases, only TEXT is returned. Valid values: TEXT, IMAGE, AUDIO, and VIDEO. Keep this parameter unchanged during pagination.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>IMAGE</p>
+         */
+        public Builder chunkType(String chunkType) {
+            this.putQueryParameter("chunkType", chunkType);
+            this.chunkType = chunkType;
+            return this;
+        }
+
+        /**
+         * <p>Specifies whether to filter by enabled status. If set to true, only enabled chunks are queried. If set to false, only disabled chunks are queried. If omitted, chunks are not filtered by enabled status.</p>
          */
         public Builder enabled(Boolean enabled) {
             this.putQueryParameter("enabled", enabled);
@@ -199,7 +220,7 @@ public class ListChunksRequest extends Request {
         }
 
         /**
-         * <p>Filters chunks by content keyword. The maximum length is 1,024 characters. This parameter is allowed only when assetId is specified. Otherwise, an InvalidParameter error is returned.</p>
+         * <p>Filters chunks by content keywords. The maximum length is 1,024 characters. This parameter is allowed only when assetId is specified. Otherwise, an InvalidParameter error is returned.</p>
          * 
          * <strong>example:</strong>
          * <p>Product documentation</p>
@@ -223,7 +244,7 @@ public class ListChunksRequest extends Request {
         }
 
         /**
-         * <p>The nextToken returned in the previous response. The token is bound to the tenant, workspace, knowledge base, filter conditions, and sort order, and cannot be reused across different scopes. If assetId is specified, the token is also bound to the current publish result. If the publish result changes, a VersionConflict (409) error is returned. For cross-asset pagination, results are sorted by assetId and chunkSeq, and a full-knowledge-base snapshot is not guaranteed.</p>
+         * <p>The nextToken returned in the previous response. It is bound to the tenant, workspace, knowledge base, filter conditions, and sorting order, and cannot be reused across different scopes. If assetId is specified, it is also bound to the current publish result. If the publish result changes, a VersionConflict (409) error is returned. Cross-asset pagination is sorted by assetId and chunkSeq, and a full-knowledge-base snapshot is not guaranteed.</p>
          * 
          * <strong>example:</strong>
          * <p>opaque-next-token</p>

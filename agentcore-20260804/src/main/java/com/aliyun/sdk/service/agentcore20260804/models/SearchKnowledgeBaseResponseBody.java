@@ -190,6 +190,279 @@ public class SearchKnowledgeBaseResponseBody extends TeaModel {
      *
      * <p>SearchKnowledgeBaseResponseBody</p>
      */
+    public static class Location extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("boxPx")
+        private java.util.List<Integer> boxPx;
+
+        @com.aliyun.core.annotation.NameInMap("endMs")
+        private Long endMs;
+
+        @com.aliyun.core.annotation.NameInMap("figure")
+        private Integer figure;
+
+        @com.aliyun.core.annotation.NameInMap("kind")
+        private String kind;
+
+        @com.aliyun.core.annotation.NameInMap("matchedFrameMs")
+        private Long matchedFrameMs;
+
+        @com.aliyun.core.annotation.NameInMap("page")
+        private Integer page;
+
+        @com.aliyun.core.annotation.NameInMap("pageSizePx")
+        private java.util.List<Integer> pageSizePx;
+
+        @com.aliyun.core.annotation.NameInMap("paragraph")
+        private Integer paragraph;
+
+        @com.aliyun.core.annotation.NameInMap("slide")
+        private Integer slide;
+
+        @com.aliyun.core.annotation.NameInMap("startMs")
+        private Long startMs;
+
+        private Location(Builder builder) {
+            this.boxPx = builder.boxPx;
+            this.endMs = builder.endMs;
+            this.figure = builder.figure;
+            this.kind = builder.kind;
+            this.matchedFrameMs = builder.matchedFrameMs;
+            this.page = builder.page;
+            this.pageSizePx = builder.pageSizePx;
+            this.paragraph = builder.paragraph;
+            this.slide = builder.slide;
+            this.startMs = builder.startMs;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static Location create() {
+            return builder().build();
+        }
+
+        /**
+         * @return boxPx
+         */
+        public java.util.List<Integer> getBoxPx() {
+            return this.boxPx;
+        }
+
+        /**
+         * @return endMs
+         */
+        public Long getEndMs() {
+            return this.endMs;
+        }
+
+        /**
+         * @return figure
+         */
+        public Integer getFigure() {
+            return this.figure;
+        }
+
+        /**
+         * @return kind
+         */
+        public String getKind() {
+            return this.kind;
+        }
+
+        /**
+         * @return matchedFrameMs
+         */
+        public Long getMatchedFrameMs() {
+            return this.matchedFrameMs;
+        }
+
+        /**
+         * @return page
+         */
+        public Integer getPage() {
+            return this.page;
+        }
+
+        /**
+         * @return pageSizePx
+         */
+        public java.util.List<Integer> getPageSizePx() {
+            return this.pageSizePx;
+        }
+
+        /**
+         * @return paragraph
+         */
+        public Integer getParagraph() {
+            return this.paragraph;
+        }
+
+        /**
+         * @return slide
+         */
+        public Integer getSlide() {
+            return this.slide;
+        }
+
+        /**
+         * @return startMs
+         */
+        public Long getStartMs() {
+            return this.startMs;
+        }
+
+        public static final class Builder {
+            private java.util.List<Integer> boxPx; 
+            private Long endMs; 
+            private Integer figure; 
+            private String kind; 
+            private Long matchedFrameMs; 
+            private Integer page; 
+            private java.util.List<Integer> pageSizePx; 
+            private Integer paragraph; 
+            private Integer slide; 
+            private Long startMs; 
+
+            private Builder() {
+            } 
+
+            private Builder(Location model) {
+                this.boxPx = model.boxPx;
+                this.endMs = model.endMs;
+                this.figure = model.figure;
+                this.kind = model.kind;
+                this.matchedFrameMs = model.matchedFrameMs;
+                this.page = model.page;
+                this.pageSizePx = model.pageSizePx;
+                this.paragraph = model.paragraph;
+                this.slide = model.slide;
+                this.startMs = model.startMs;
+            } 
+
+            /**
+             * <p>相对于页面左上角，依次为左、上、右、下边界，无法定位时省略。</p>
+             * 
+             * <strong>example:</strong>
+             * <p>[50,80,850,620]</p>
+             */
+            public Builder boxPx(java.util.List<Integer> boxPx) {
+                this.boxPx = boxPx;
+                return this;
+            }
+
+            /**
+             * <p>相对原始媒体起点的毫秒数。</p>
+             * 
+             * <strong>example:</strong>
+             * <p>768000</p>
+             */
+            public Builder endMs(Long endMs) {
+                this.endMs = endMs;
+                return this;
+            }
+
+            /**
+             * <p>图片在对应位置的序号，从 1 开始。</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1</p>
+             */
+            public Builder figure(Integer figure) {
+                this.figure = figure;
+                return this;
+            }
+
+            /**
+             * <p>page 表示页，slide 表示幻灯片，paragraph 表示段落，image 表示整图，time 表示时间区间。</p>
+             * 
+             * <strong>example:</strong>
+             * <p>page</p>
+             */
+            public Builder kind(String kind) {
+                this.kind = kind;
+                return this;
+            }
+
+            /**
+             * <p>视觉检索命中视频画面的毫秒位置。</p>
+             * 
+             * <strong>example:</strong>
+             * <p>754000</p>
+             */
+            public Builder matchedFrameMs(Long matchedFrameMs) {
+                this.matchedFrameMs = matchedFrameMs;
+                return this;
+            }
+
+            /**
+             * <p>从 1 开始，仅在 kind 为 page 时返回。</p>
+             * 
+             * <strong>example:</strong>
+             * <p>3</p>
+             */
+            public Builder page(Integer page) {
+                this.page = page;
+                return this;
+            }
+
+            /**
+             * <p>依次为宽和高，无法定位页面时省略。</p>
+             * 
+             * <strong>example:</strong>
+             * <p>[1200,1600]</p>
+             */
+            public Builder pageSizePx(java.util.List<Integer> pageSizePx) {
+                this.pageSizePx = pageSizePx;
+                return this;
+            }
+
+            /**
+             * <p>从 1 开始，仅在 kind 为 paragraph 时返回。</p>
+             * 
+             * <strong>example:</strong>
+             * <p>5</p>
+             */
+            public Builder paragraph(Integer paragraph) {
+                this.paragraph = paragraph;
+                return this;
+            }
+
+            /**
+             * <p>从 1 开始，仅在 kind 为 slide 时返回。</p>
+             * 
+             * <strong>example:</strong>
+             * <p>2</p>
+             */
+            public Builder slide(Integer slide) {
+                this.slide = slide;
+                return this;
+            }
+
+            /**
+             * <p>相对原始媒体起点的毫秒数。</p>
+             * 
+             * <strong>example:</strong>
+             * <p>750000</p>
+             */
+            public Builder startMs(Long startMs) {
+                this.startMs = startMs;
+                return this;
+            }
+
+            public Location build() {
+                return new Location(this);
+            } 
+
+        } 
+
+    }
+    /**
+     * 
+     * {@link SearchKnowledgeBaseResponseBody} extends {@link TeaModel}
+     *
+     * <p>SearchKnowledgeBaseResponseBody</p>
+     */
     public static class Scores extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("fusion")
         private Double fusion;
@@ -203,11 +476,15 @@ public class SearchKnowledgeBaseResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("vector")
         private Double vector;
 
+        @com.aliyun.core.annotation.NameInMap("visual")
+        private Double visual;
+
         private Scores(Builder builder) {
             this.fusion = builder.fusion;
             this.keyword = builder.keyword;
             this.rerank = builder.rerank;
             this.vector = builder.vector;
+            this.visual = builder.visual;
         }
 
         public static Builder builder() {
@@ -246,11 +523,19 @@ public class SearchKnowledgeBaseResponseBody extends TeaModel {
             return this.vector;
         }
 
+        /**
+         * @return visual
+         */
+        public Double getVisual() {
+            return this.visual;
+        }
+
         public static final class Builder {
             private Double fusion; 
             private Double keyword; 
             private Double rerank; 
             private Double vector; 
+            private Double visual; 
 
             private Builder() {
             } 
@@ -260,6 +545,7 @@ public class SearchKnowledgeBaseResponseBody extends TeaModel {
                 this.keyword = model.keyword;
                 this.rerank = model.rerank;
                 this.vector = model.vector;
+                this.visual = model.visual;
             } 
 
             /**
@@ -306,6 +592,17 @@ public class SearchKnowledgeBaseResponseBody extends TeaModel {
                 return this;
             }
 
+            /**
+             * <p>图文模型的视觉向量通道归一化分数，仅视觉向量命中时返回。</p>
+             * 
+             * <strong>example:</strong>
+             * <p>0.85</p>
+             */
+            public Builder visual(Double visual) {
+                this.visual = visual;
+                return this;
+            }
+
             public Scores build() {
                 return new Scores(this);
             } 
@@ -332,11 +629,32 @@ public class SearchKnowledgeBaseResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("chunkToken")
         private String chunkToken;
 
+        @com.aliyun.core.annotation.NameInMap("chunkType")
+        private String chunkType;
+
         @com.aliyun.core.annotation.NameInMap("content")
         private String content;
 
+        @com.aliyun.core.annotation.NameInMap("contentSource")
+        private String contentSource;
+
+        @com.aliyun.core.annotation.NameInMap("contentType")
+        private String contentType;
+
+        @com.aliyun.core.annotation.NameInMap("expiresAt")
+        private String expiresAt;
+
         @com.aliyun.core.annotation.NameInMap("fileName")
         private String fileName;
+
+        @com.aliyun.core.annotation.NameInMap("location")
+        private Location location;
+
+        @com.aliyun.core.annotation.NameInMap("mediaToken")
+        private String mediaToken;
+
+        @com.aliyun.core.annotation.NameInMap("mediaUrl")
+        private String mediaUrl;
 
         @com.aliyun.core.annotation.NameInMap("score")
         private Double score;
@@ -355,8 +673,15 @@ public class SearchKnowledgeBaseResponseBody extends TeaModel {
             this.assetName = builder.assetName;
             this.chunkSeq = builder.chunkSeq;
             this.chunkToken = builder.chunkToken;
+            this.chunkType = builder.chunkType;
             this.content = builder.content;
+            this.contentSource = builder.contentSource;
+            this.contentType = builder.contentType;
+            this.expiresAt = builder.expiresAt;
             this.fileName = builder.fileName;
+            this.location = builder.location;
+            this.mediaToken = builder.mediaToken;
+            this.mediaUrl = builder.mediaUrl;
             this.score = builder.score;
             this.scores = builder.scores;
             this.sourceLocation = builder.sourceLocation;
@@ -400,6 +725,13 @@ public class SearchKnowledgeBaseResponseBody extends TeaModel {
         }
 
         /**
+         * @return chunkType
+         */
+        public String getChunkType() {
+            return this.chunkType;
+        }
+
+        /**
          * @return content
          */
         public String getContent() {
@@ -407,10 +739,52 @@ public class SearchKnowledgeBaseResponseBody extends TeaModel {
         }
 
         /**
+         * @return contentSource
+         */
+        public String getContentSource() {
+            return this.contentSource;
+        }
+
+        /**
+         * @return contentType
+         */
+        public String getContentType() {
+            return this.contentType;
+        }
+
+        /**
+         * @return expiresAt
+         */
+        public String getExpiresAt() {
+            return this.expiresAt;
+        }
+
+        /**
          * @return fileName
          */
         public String getFileName() {
             return this.fileName;
+        }
+
+        /**
+         * @return location
+         */
+        public Location getLocation() {
+            return this.location;
+        }
+
+        /**
+         * @return mediaToken
+         */
+        public String getMediaToken() {
+            return this.mediaToken;
+        }
+
+        /**
+         * @return mediaUrl
+         */
+        public String getMediaUrl() {
+            return this.mediaUrl;
         }
 
         /**
@@ -446,8 +820,15 @@ public class SearchKnowledgeBaseResponseBody extends TeaModel {
             private String assetName; 
             private Integer chunkSeq; 
             private String chunkToken; 
+            private String chunkType; 
             private String content; 
+            private String contentSource; 
+            private String contentType; 
+            private String expiresAt; 
             private String fileName; 
+            private Location location; 
+            private String mediaToken; 
+            private String mediaUrl; 
             private Double score; 
             private Scores scores; 
             private String sourceLocation; 
@@ -461,8 +842,15 @@ public class SearchKnowledgeBaseResponseBody extends TeaModel {
                 this.assetName = model.assetName;
                 this.chunkSeq = model.chunkSeq;
                 this.chunkToken = model.chunkToken;
+                this.chunkType = model.chunkType;
                 this.content = model.content;
+                this.contentSource = model.contentSource;
+                this.contentType = model.contentType;
+                this.expiresAt = model.expiresAt;
                 this.fileName = model.fileName;
+                this.location = model.location;
+                this.mediaToken = model.mediaToken;
+                this.mediaUrl = model.mediaUrl;
                 this.score = model.score;
                 this.scores = model.scores;
                 this.sourceLocation = model.sourceLocation;
@@ -514,6 +902,17 @@ public class SearchKnowledgeBaseResponseBody extends TeaModel {
             }
 
             /**
+             * <p>TEXT 表示正文，IMAGE 表示独立图片或文档中的图片，AUDIO 和 VIDEO 表示音视频片段。省略时按 TEXT 处理。</p>
+             * 
+             * <strong>example:</strong>
+             * <p>IMAGE</p>
+             */
+            public Builder chunkType(String chunkType) {
+                this.chunkType = chunkType;
+                return this;
+            }
+
+            /**
              * <p>The chunk content that has passed permission, enablement status, and published version validations.</p>
              * 
              * <strong>example:</strong>
@@ -525,6 +924,39 @@ public class SearchKnowledgeBaseResponseBody extends TeaModel {
             }
 
             /**
+             * <p>OCR 为识别文字，CAPTION 为图注，OCR_AND_CAPTION 为两者合并，ASR 为转写，SUBTITLE 为字幕，MIXED 为多来源，NONE 为无文字。</p>
+             * 
+             * <strong>example:</strong>
+             * <p>OCR</p>
+             */
+            public Builder contentSource(String contentSource) {
+                this.contentSource = contentSource;
+                return this;
+            }
+
+            /**
+             * <p>签名地址对应媒体文件的 MIME 类型。</p>
+             * 
+             * <strong>example:</strong>
+             * <p>video/mp4</p>
+             */
+            public Builder contentType(String contentType) {
+                this.contentType = contentType;
+                return this;
+            }
+
+            /**
+             * <p>媒体签名地址过期的 UTC 时间。</p>
+             * 
+             * <strong>example:</strong>
+             * <p>2026-12-17T10:00:45Z</p>
+             */
+            public Builder expiresAt(String expiresAt) {
+                this.expiresAt = expiresAt;
+                return this;
+            }
+
+            /**
              * <p>The file name that matches the published original file. It is not affected by changes to the asset display name.</p>
              * 
              * <strong>example:</strong>
@@ -532,6 +964,36 @@ public class SearchKnowledgeBaseResponseBody extends TeaModel {
              */
             public Builder fileName(String fileName) {
                 this.fileName = fileName;
+                return this;
+            }
+
+            /**
+             * <p>文档页码、段落、整图或音视频起止时间。</p>
+             */
+            public Builder location(Location location) {
+                this.location = location;
+                return this;
+            }
+
+            /**
+             * <p>有效期 15 分钟。拥有目标知识库 agentcore:GetChunkMediaUrl 权限的用户可将此令牌原样传给 GetChunkMediaUrl，获取该切片的媒体签名地址。过期后请重新查询。</p>
+             * 
+             * <strong>example:</strong>
+             * <p>mt-example</p>
+             */
+            public Builder mediaToken(String mediaToken) {
+                this.mediaToken = mediaToken;
+                return this;
+            }
+
+            /**
+             * <p>URL 模式直返的媒体签名地址，有效期 15 分钟，以 expiresAt 为准。请勿持久保存或写入日志。</p>
+             * 
+             * <strong>example:</strong>
+             * <p><a href="https://example.com/media/clip.mp4">https://example.com/media/clip.mp4</a></p>
+             */
+            public Builder mediaUrl(String mediaUrl) {
+                this.mediaUrl = mediaUrl;
                 return this;
             }
 

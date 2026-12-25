@@ -180,7 +180,7 @@ public class ListAssetsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The asset details on the current page, sorted in descending order by the most recent upload acceptance time and assetId. Asynchronous index updates may cause brief sorting delays after new uploads or overwrites.</p>
+         * <p>The asset details on the current page, sorted in descending order by the latest upload acceptance time and assetId. Asynchronous index updates may cause brief delays in sorting after new uploads or overwrites.</p>
          */
         public Builder items(java.util.List<Items> items) {
             this.items = items;
@@ -188,7 +188,7 @@ public class ListAssetsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The page size used for this request.</p>
+         * <p>The page size used for the current request.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -199,7 +199,7 @@ public class ListAssetsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The description of the masked result.</p>
+         * <p>The description of the data masking result.</p>
          * 
          * <strong>example:</strong>
          * <p>success</p>
@@ -210,7 +210,7 @@ public class ListAssetsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Pass this value as is to continue pagination. If this value is empty, pagination ends. Do not use totalCount to determine the next page. Cross-page snapshots are not guaranteed during concurrent uploads, overwrites, deletions, or status changes.</p>
+         * <p>Pass this value as is to continue pagination. If it is empty, pagination ends. Do not use totalCount to determine the next page. Cross-page snapshots are not guaranteed during concurrent uploads, overwrites, deletions, or status changes.</p>
          * 
          * <strong>example:</strong>
          * <p>opaque-next-token</p>
@@ -240,7 +240,7 @@ public class ListAssetsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The number of undeleted assets that meet the file name prefix and status filter conditions for this request. This count is cached for 60 seconds based on the resource scope and filter conditions, and may be briefly stale. The first request after a cold cache or expiration synchronously scans the count. Concurrent scans do not guarantee transactional snapshots or exact consistency with the current page, and cannot be used for quota validation or determining the next page.</p>
+         * <p>The count of undeleted assets that meet the file name prefix and status filter conditions of the current request. This count is cached for 60 seconds based on the resource scope and filter conditions, and may be briefly stale. The first request after a cold cache or expiration synchronously scans the count. Concurrent scans do not guarantee transactional snapshots or exact consistency with the current page, and cannot be used for quota verification or determining the next page.</p>
          * 
          * <strong>example:</strong>
          * <p>120</p>
@@ -445,7 +445,7 @@ public class ListAssetsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>This parameter is required when the strategy is BY_HEADING, and the value ranges from 1 to 6. Headings at or above this level are used as boundaries. Deeper headings are retained in the body text. Overlong sections fall back to paragraph or sentence splitting. Documents without headings fall back to intelligent splitting. This parameter is ignored for other strategies and is validated by the backend based on the strategy.</p>
+             * <p>Required when the strategy is BY_HEADING, with a range of 1 to 6. Headings at or above this level are used as boundaries. Deeper headings are retained in the body text. Overlong sections fall back to paragraph or sentence splitting. Documents without headings fall back to intelligent splitting. This parameter is ignored for other strategies and is validated by the backend based on the strategy.</p>
              * 
              * <strong>example:</strong>
              * <p>2</p>
@@ -456,7 +456,7 @@ public class ListAssetsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The value ranges from 1 to 6,000 characters, following the character length standard of EB, not the number of tokens. If omitted, the server-side default value is used.</p>
+             * <p>Ranges from 1 to 6,000 characters. This follows the character length metric of EB and is not the token count. If omitted, the server default value is used.</p>
              * 
              * <strong>example:</strong>
              * <p>512</p>
@@ -467,7 +467,7 @@ public class ListAssetsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>This parameter takes effect only when the strategy is BY_LENGTH. The unit is characters, and the default value is 0. A valid value must be greater than or equal to 0 and less than the effective maxChunkSize. The total length after overlapping must not exceed the maximum chunk size. This parameter is ignored for other strategies and is validated by the backend based on the strategy.</p>
+             * <p>Takes effect only when the strategy is BY_LENGTH. The unit is characters, and the default value is 0. A valid value must be greater than or equal to 0 and less than the effective maxChunkSize. The length after overlapping must not exceed the maximum chunk length. This parameter is ignored for other strategies and is validated by the backend based on the strategy.</p>
              * 
              * <strong>example:</strong>
              * <p>40</p>
@@ -486,7 +486,7 @@ public class ListAssetsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>This parameter is required and cannot be empty when the strategy is BY_SEPARATOR. It matches the literal string as a whole without using regular expressions. This parameter is ignored for other strategies.</p>
+             * <p>Required and non-empty when the strategy is BY_SEPARATOR. It matches the literal string as a whole without using regular expressions. This parameter is ignored for other strategies.</p>
              * 
              * <strong>example:</strong>
              * <p>\n\n</p>
@@ -497,7 +497,7 @@ public class ListAssetsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The saved chunking strategy. AUTO indicates automatic chunking, and BY_SEPARATOR indicates chunking by separator. BY_LENGTH and BY_HEADING are returned only for backward compatibility with historical configurations. Only AUTO and BY_SEPARATOR are accepted when creating or updating configurations in the first phase.</p>
+             * <p>The saved chunking strategy. AUTO indicates automatic chunking, and BY_SEPARATOR indicates chunking by separator. BY_LENGTH and BY_HEADING are returned only for backward compatibility with historical configurations. Only AUTO and BY_SEPARATOR are accepted when creating or updating configurations in the current phase.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -568,7 +568,7 @@ public class ListAssetsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The stable product error code. This code does not return internal task IDs, stack traces, or storage addresses.</p>
+             * <p>The stable product error code. Internal task identifiers, stack traces, and storage addresses are not returned.</p>
              * 
              * <strong>example:</strong>
              * <p>ProcessingFailed</p>
@@ -579,7 +579,7 @@ public class ListAssetsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The masked error summary that can be displayed to users.</p>
+             * <p>The sanitized error summary that can be displayed to users.</p>
              * 
              * <strong>example:</strong>
              * <p>File parsing failed</p>
@@ -651,7 +651,7 @@ public class ListAssetsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The field name declared in the metadataSchema. It must not be duplicated within the same request. Fixed value and system variable fields are generated by the server and cannot be overwritten by clients.</p>
+             * <p>The field name declared in metadataSchema. It must not be duplicated in the same request. Fixed value and system variable fields are generated by the server and cannot be overwritten by the client.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -663,7 +663,7 @@ public class ListAssetsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The string parsed according to the schema type. If omitted or empty during upload, it indicates that no value is assigned and the value is populated by the schema. In UpdateAsset, omitting the field, setting it to null, or providing an empty string deletes the key, and unsubmitted keys remain unchanged. For DATETIME, ISO 8601 with a time zone, yyyy-MM-dd HH:mm:ss, or yyyy-MM-dd is accepted.</p>
+             * <p>The string parsed according to the schema type. If omitted or empty during upload, it indicates no value is assigned and is populated by the schema. In UpdateAsset, omitting, null, or an empty string indicates the deletion of the key, while unsubmitted keys remain unchanged. For DATETIME, ISO 8601 with time zone, yyyy-MM-dd HH:mm:ss, or yyyy-MM-dd is accepted.</p>
              * 
              * <strong>example:</strong>
              * <p>engineering</p>
@@ -690,6 +690,9 @@ public class ListAssetsResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("assetId")
         private String assetId;
 
+        @com.aliyun.core.annotation.NameInMap("audioChunkCount")
+        private Integer audioChunkCount;
+
         @com.aliyun.core.annotation.NameInMap("chunkConfiguration")
         private ChunkConfiguration chunkConfiguration;
 
@@ -702,11 +705,17 @@ public class ListAssetsResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("createdAt")
         private String createdAt;
 
+        @com.aliyun.core.annotation.NameInMap("durationMs")
+        private Long durationMs;
+
         @com.aliyun.core.annotation.NameInMap("enabled")
         private Boolean enabled;
 
         @com.aliyun.core.annotation.NameInMap("fileName")
         private String fileName;
+
+        @com.aliyun.core.annotation.NameInMap("imageChunkCount")
+        private Integer imageChunkCount;
 
         @com.aliyun.core.annotation.NameInMap("knowledgeBaseId")
         private String knowledgeBaseId;
@@ -738,20 +747,29 @@ public class ListAssetsResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("status")
         private String status;
 
+        @com.aliyun.core.annotation.NameInMap("tags")
+        private java.util.List<String> tags;
+
         @com.aliyun.core.annotation.NameInMap("updatedAt")
         private String updatedAt;
+
+        @com.aliyun.core.annotation.NameInMap("videoChunkCount")
+        private Integer videoChunkCount;
 
         @com.aliyun.core.annotation.NameInMap("workspaceId")
         private String workspaceId;
 
         private Items(Builder builder) {
             this.assetId = builder.assetId;
+            this.audioChunkCount = builder.audioChunkCount;
             this.chunkConfiguration = builder.chunkConfiguration;
             this.chunkCount = builder.chunkCount;
             this.contentType = builder.contentType;
             this.createdAt = builder.createdAt;
+            this.durationMs = builder.durationMs;
             this.enabled = builder.enabled;
             this.fileName = builder.fileName;
+            this.imageChunkCount = builder.imageChunkCount;
             this.knowledgeBaseId = builder.knowledgeBaseId;
             this.lastError = builder.lastError;
             this.metadata = builder.metadata;
@@ -762,7 +780,9 @@ public class ListAssetsResponseBody extends TeaModel {
             this.sourceType = builder.sourceType;
             this.sourceUri = builder.sourceUri;
             this.status = builder.status;
+            this.tags = builder.tags;
             this.updatedAt = builder.updatedAt;
+            this.videoChunkCount = builder.videoChunkCount;
             this.workspaceId = builder.workspaceId;
         }
 
@@ -779,6 +799,13 @@ public class ListAssetsResponseBody extends TeaModel {
          */
         public String getAssetId() {
             return this.assetId;
+        }
+
+        /**
+         * @return audioChunkCount
+         */
+        public Integer getAudioChunkCount() {
+            return this.audioChunkCount;
         }
 
         /**
@@ -810,6 +837,13 @@ public class ListAssetsResponseBody extends TeaModel {
         }
 
         /**
+         * @return durationMs
+         */
+        public Long getDurationMs() {
+            return this.durationMs;
+        }
+
+        /**
          * @return enabled
          */
         public Boolean getEnabled() {
@@ -821,6 +855,13 @@ public class ListAssetsResponseBody extends TeaModel {
          */
         public String getFileName() {
             return this.fileName;
+        }
+
+        /**
+         * @return imageChunkCount
+         */
+        public Integer getImageChunkCount() {
+            return this.imageChunkCount;
         }
 
         /**
@@ -894,10 +935,24 @@ public class ListAssetsResponseBody extends TeaModel {
         }
 
         /**
+         * @return tags
+         */
+        public java.util.List<String> getTags() {
+            return this.tags;
+        }
+
+        /**
          * @return updatedAt
          */
         public String getUpdatedAt() {
             return this.updatedAt;
+        }
+
+        /**
+         * @return videoChunkCount
+         */
+        public Integer getVideoChunkCount() {
+            return this.videoChunkCount;
         }
 
         /**
@@ -909,12 +964,15 @@ public class ListAssetsResponseBody extends TeaModel {
 
         public static final class Builder {
             private String assetId; 
+            private Integer audioChunkCount; 
             private ChunkConfiguration chunkConfiguration; 
             private Integer chunkCount; 
             private String contentType; 
             private String createdAt; 
+            private Long durationMs; 
             private Boolean enabled; 
             private String fileName; 
+            private Integer imageChunkCount; 
             private String knowledgeBaseId; 
             private LastError lastError; 
             private java.util.List<Metadata> metadata; 
@@ -925,7 +983,9 @@ public class ListAssetsResponseBody extends TeaModel {
             private String sourceType; 
             private String sourceUri; 
             private String status; 
+            private java.util.List<String> tags; 
             private String updatedAt; 
+            private Integer videoChunkCount; 
             private String workspaceId; 
 
             private Builder() {
@@ -933,12 +993,15 @@ public class ListAssetsResponseBody extends TeaModel {
 
             private Builder(Items model) {
                 this.assetId = model.assetId;
+                this.audioChunkCount = model.audioChunkCount;
                 this.chunkConfiguration = model.chunkConfiguration;
                 this.chunkCount = model.chunkCount;
                 this.contentType = model.contentType;
                 this.createdAt = model.createdAt;
+                this.durationMs = model.durationMs;
                 this.enabled = model.enabled;
                 this.fileName = model.fileName;
+                this.imageChunkCount = model.imageChunkCount;
                 this.knowledgeBaseId = model.knowledgeBaseId;
                 this.lastError = model.lastError;
                 this.metadata = model.metadata;
@@ -949,12 +1012,14 @@ public class ListAssetsResponseBody extends TeaModel {
                 this.sourceType = model.sourceType;
                 this.sourceUri = model.sourceUri;
                 this.status = model.status;
+                this.tags = model.tags;
                 this.updatedAt = model.updatedAt;
+                this.videoChunkCount = model.videoChunkCount;
                 this.workspaceId = model.workspaceId;
             } 
 
             /**
-             * <p>The stable ID of the asset. You can specify this ID when creating an asset. If assetId is not specified but clientToken is provided, the platform stably derives the ID based on the resource scope and clientToken. If neither is provided, a new asset is created for each request. Setting overwrite=true allows you to register a new upload session for the same asset, and the previously published version continues to be used until the new result is published.</p>
+             * <p>The stable ID of the asset. You can specify it during creation. If assetId is not specified but clientToken is provided, the platform stably derives it based on the resource scope and clientToken. If neither is provided, a new asset is created for each request. Setting overwrite=true allows you to register a new upload session for the same asset, and the old published version continues to be used before the new result is published.</p>
              * 
              * <strong>example:</strong>
              * <p>asset-001</p>
@@ -965,7 +1030,18 @@ public class ListAssetsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The effective chunking configuration used for processing this asset. Explicitly uploaded configurations take precedence over the knowledge base defaults. Subsequent modifications to the knowledge base configuration do not change this snapshot.</p>
+             * <p>The number of currently published audio chunks.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>0</p>
+             */
+            public Builder audioChunkCount(Integer audioChunkCount) {
+                this.audioChunkCount = audioChunkCount;
+                return this;
+            }
+
+            /**
+             * <p>The effective chunk configuration used for the current asset processing. Explicit upload configurations take precedence over knowledge base defaults. Subsequent modifications to the knowledge base configuration do not change this snapshot.</p>
              */
             public Builder chunkConfiguration(ChunkConfiguration chunkConfiguration) {
                 this.chunkConfiguration = chunkConfiguration;
@@ -973,7 +1049,7 @@ public class ListAssetsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The total number of chunks in the currently published result. This value is 0 before the first publication. During re-chunking or editing, the count still reflects the published result.</p>
+             * <p>The total number of chunks in the currently published result. This value is 0 before the first publication. It still counts the published result during rechunking or editing.</p>
              * 
              * <strong>example:</strong>
              * <p>20</p>
@@ -984,7 +1060,7 @@ public class ListAssetsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The MIME type of the uploaded original file for this asset.</p>
+             * <p>The MIME type of the uploaded original file for the asset.</p>
              * 
              * <strong>example:</strong>
              * <p>application/pdf</p>
@@ -1006,7 +1082,18 @@ public class ListAssetsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>If disabled, the asset does not participate in regular viewing, retrieval, and downloading. Management APIs are still controlled by management permissions.</p>
+             * <p>The total duration of the audio or video in milliseconds.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>3600000</p>
+             */
+            public Builder durationMs(Long durationMs) {
+                this.durationMs = durationMs;
+                return this;
+            }
+
+            /**
+             * <p>When disabled, the item is excluded from regular viewing, search, and download operations. Management APIs remain subject to administrative permissions.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -1028,6 +1115,17 @@ public class ListAssetsResponseBody extends TeaModel {
             }
 
             /**
+             * <p>The number of chunks for standalone images and document-embedded images in the currently published result. This value is 0 when no images are published.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>2</p>
+             */
+            public Builder imageChunkCount(Integer imageChunkCount) {
+                this.imageChunkCount = imageChunkCount;
+                return this;
+            }
+
+            /**
              * <p>The knowledge base to which the asset belongs.</p>
              * 
              * <strong>example:</strong>
@@ -1039,7 +1137,7 @@ public class ListAssetsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The masked error for the current upload or processing. This error does not contain internal credentials, paths, or run IDs.</p>
+             * <p>The sanitized error for the current upload or processing operation. Internal credentials, paths, and run identifiers are excluded.</p>
              */
             public Builder lastError(LastError lastError) {
                 this.lastError = lastError;
@@ -1047,7 +1145,7 @@ public class ListAssetsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The complete list of effective metadata key-value pairs, including constants and system variable results. Patches involving retrieval projections do not overwrite previous effective values until new results are published.</p>
+             * <p>The complete list of effective metadata key-value pairs, including constants and system variable results. Patches involving search projections do not overwrite old effective values until new results are published.</p>
              * 
              * <strong>example:</strong>
              * <p>[{&quot;key&quot;:&quot;department&quot;,&quot;value&quot;:&quot;engineering&quot;}]</p>
@@ -1058,7 +1156,7 @@ public class ListAssetsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The default name is the uploaded file name. You can modify the display name by calling UpdateAsset.</p>
+             * <p>The default value is the uploaded file name. You can modify the display name by calling UpdateAsset.</p>
              * 
              * <strong>example:</strong>
              * <p>guide.pdf</p>
@@ -1069,7 +1167,7 @@ public class ListAssetsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether a published version exists and the asset is neither disabled nor deleted. This value may still be true if re-chunking or editing fails, and is false if the first processing fails.</p>
+             * <p>Indicates whether the published result is available. The value is true when a published version exists and the asset is neither disabled nor deleted. The value may remain true if rechunking or editing fails, and is false if the initial processing fails.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -1102,7 +1200,7 @@ public class ListAssetsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The import channel of the asset, such as UPLOAD or OSS. This value is recorded by the platform based on the trusted access path and is not used to grant access permissions.</p>
+             * <p>The asset import channel, such as UPLOAD or OSS. This is recorded by the platform based on the trusted access path and is not used to grant access permissions.</p>
              * 
              * <strong>example:</strong>
              * <p>UPLOAD</p>
@@ -1113,7 +1211,7 @@ public class ListAssetsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The URI of the original file source. This value is used only for tracing, does not authorize downloads, and does not trigger server-side fetching.</p>
+             * <p>The URI of the original source. This is used only for tracing, does not authorize downloads, and does not trigger server-side fetching.</p>
              * 
              * <strong>example:</strong>
              * <p>oss://source-bucket/path/guide.pdf</p>
@@ -1124,13 +1222,24 @@ public class ListAssetsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The current upload or processing status of the document. Uploads, rebuilds, and chunk body edits are polled through GetAsset. PENDING indicates waiting for processing, PROCESSING indicates processing is in progress, COMPLETED indicates the result is published, and FAILED indicates a final failure with lastError returned. This status does not represent the result of a specific historical request. No readable result is available if the first processing fails. During overwrite uploads, rebuilds, or edits, and after failures, the published result remains readable if the enabled and deletion statuses allow it.</p>
+             * <p>The current upload or processing status of the document. Uploads, rebuilds, and chunk body edits are polled through GetAsset. PENDING indicates waiting for processing, PROCESSING indicates processing, COMPLETED indicates successful publication, and FAILED indicates final failure with lastError returned. This does not represent the result of a specific historical request. There are no readable results if the first processing fails. During overwrite uploads, rebuilds, or edits, and after failures, published results remain readable if the enabled and deletion statuses allow.</p>
              * 
              * <strong>example:</strong>
              * <p>PROCESSING</p>
              */
             public Builder status(String status) {
                 this.status = status;
+                return this;
+            }
+
+            /**
+             * <p>The currently published asset tags. This is an empty array if no tags are applied.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>[&quot;设备维护&quot;]</p>
+             */
+            public Builder tags(java.util.List<String> tags) {
+                this.tags = tags;
                 return this;
             }
 
@@ -1142,6 +1251,17 @@ public class ListAssetsResponseBody extends TeaModel {
              */
             public Builder updatedAt(String updatedAt) {
                 this.updatedAt = updatedAt;
+                return this;
+            }
+
+            /**
+             * <p>The number of published video chunks. Representative frames are not counted separately.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>120</p>
+             */
+            public Builder videoChunkCount(Integer videoChunkCount) {
+                this.videoChunkCount = videoChunkCount;
                 return this;
             }
 

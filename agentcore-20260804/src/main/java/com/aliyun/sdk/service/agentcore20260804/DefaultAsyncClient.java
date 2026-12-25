@@ -460,8 +460,8 @@ public final class DefaultAsyncClient implements AsyncClient {
     /**
      * <b>description</b> :
      * <p>Deploys a user-provided code package or container image as an agent in a workspace. This corresponds to the &quot;Custom Code / Image&quot; creation method in the console.</p>
-     * <h3>Preparations</h3>
-     * <p>Prepare a writable workspace and submit <code>name</code>, <code>roleArn</code>, <code>artifact</code>, and <code>runtime</code>. In <code>runtime</code>, specify both <code>compute</code> and <code>sessionPolicy</code>. <code>roleArn</code> is the RAM role used by the agent to access user cloud resources.</p>
+     * <h3>Before you begin</h3>
+     * <p>Prepare a writable workspace and submit name, roleArn, artifact, and runtime. In runtime, specify both compute and sessionPolicy. roleArn is the RAM role used by the agent to access your cloud resources.</p>
      * <h3>Select a deployment method</h3>
      * <table>
      * <thead>
@@ -472,29 +472,29 @@ public final class DefaultAsyncClient implements AsyncClient {
      * </thead>
      * <tbody><tr>
      * <td>ACR image</td>
-     * <td><code>artifact.port</code>, and <code>type=acr</code>, <code>instanceId</code>, <code>namespace</code>, <code>repo</code>, and <code>tag</code> in <code>artifact.container</code>.</td>
+     * <td>artifact.port, and type=acr, instanceId, namespace, repo, and tag in artifact.container.</td>
      * </tr>
      * <tr>
      * <td>Custom image</td>
-     * <td><code>artifact.port</code>, <code>artifact.container.type=custom</code>, and the complete <code>customImage</code>. The <code>clientToken</code> query parameter is required.</td>
+     * <td>artifact.port, artifact.container.type=custom, and a complete customImage. The clientToken query parameter is required.</td>
      * </tr>
      * <tr>
      * <td>Code package</td>
-     * <td><code>artifact.port</code>, and <code>sourceUri</code>, <code>languageRuntime</code>, and <code>entrypoint</code> in <code>artifact.code</code>.</td>
+     * <td>artifact.port, and sourceUri, languageRuntime, and entrypoint in artifact.code.</td>
      * </tr>
      * <tr>
-     * <td><code>artifact.code</code> and <code>artifact.container</code> are mutually exclusive. The service listening port ranges from 1 to 65535. You can specify a startup command for a container image by using <code>artifact.container.entrypoint</code>. If omitted, the default startup method of the image is used.</td>
+     * <td>artifact.code and artifact.container are mutually exclusive. The service listening port ranges from 1 to 65535. You can specify a startup command for a container image through artifact.container.entrypoint. If omitted, the default startup method of the image is used.</td>
      * <td></td>
      * </tr>
      * </tbody></table>
      * <h3>Code package</h3>
      * <ul>
-     * <li>Supports ZIP and TAR.GZ formats. The compressed package size ranges from 1 to 500,000,000 bytes. Dependencies must be included in the package. The platform does not install dependencies or perform online builds.</li>
-     * <li>Invoke <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListAgentCodeRuntimes">ListAgentCodeRuntimes</a> to query the active <code>languageRuntime</code> values.</li>
-     * <li>For local files, first invoke <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetAgentCodePackageUploadUrl">GetAgentCodePackageUploadUrl</a>, upload the file directly based on the upload method, URL, and request headers in the response, and then commit <code>sourceUri</code>.</li>
-     * <li><code>sourceUri</code> supports <code>oss://</code> or HTTPS object URLs of standard OSS public domain names, including signed URLs. Private OSS objects must grant read permissions to the workspace role. You can invoke <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetAgentCodePackageOssRamAuthorizeUrl">GetAgentCodePackageOssRamAuthorizeUrl</a> to complete the authorization first.</li>
-     * <li>Read permissions, objects, and sizes are checked upon commit, and a fixed copy is saved. If the transfer failed, the agent configuration is not created. Archive integrity and decompression are checked when the instance starts.</li>
-     * <li><code>entrypoint</code> is the startup command executed in the <code>/code</code> folder, such as <code>python main.py</code>. The command does not automatically execute shell pipelines or expand environment variables. You can write complex startup logic into a script within the package.
+     * <li>ZIP and TAR.GZ formats are supported. The compressed package size ranges from 1 to 500,000,000 bytes. Dependencies must be included in the package. The platform does not install dependencies or perform online builds.</li>
+     * <li>Invoke <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListAgentCodeRuntimes">ListAgentCodeRuntimes</a> to query the currently active <code>languageRuntime</code> values.</li>
+     * <li>For local files, first invoke <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetAgentCodePackageUploadUrl">GetAgentCodePackageUploadUrl</a>. Upload the file directly by using the upload method, URL, and request headers returned in the response, and then commit <code>sourceUri</code>.</li>
+     * <li><code>sourceUri</code> supports <code>oss://</code> or HTTPS object URLs with standard OSS public domain names, including signed URLs. For private OSS objects, the workspace role must have read permissions. You can first invoke <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetAgentCodePackageOssRamAuthorizeUrl">GetAgentCodePackageOssRamAuthorizeUrl</a> to complete the authorization.</li>
+     * <li>Read permissions, object existence, and size are checked during commit, and a fixed copy is saved. If the transfer failed, the agent configuration is not created. Archive integrity and decompression are checked when the instance starts.</li>
+     * <li><code>entrypoint</code> is the startup command executed in the <code>/code</code> folder, such as <code>python main.py</code>. The command does not automatically execute shell pipelines or expand environment variables. For complex startup logic, write the logic into a script within the package.
      * Sample request body for a code package (the runtime environment is subject to the query result):</li>
      * </ul>
      * <pre><code class="language-json">{
@@ -519,7 +519,7 @@ public final class DefaultAsyncClient implements AsyncClient {
      * }
      * </code></pre>
      * <h3>Custom image</h3>
-     * <p>Specify the complete image address in <code>customImage.image</code>. Tags or digests are supported. Do not include protocols or user information. Configure the image pull network separately in <code>customImage.pullNetwork</code>:</p>
+     * <p>Specify the full image address in customImage.image. Tags or digests are supported. Do not include the protocol or user information. Configure the image pull network separately in customImage.pullNetwork:</p>
      * <table>
      * <thead>
      * <tr>
@@ -528,24 +528,24 @@ public final class DefaultAsyncClient implements AsyncClient {
      * </tr>
      * </thead>
      * <tbody><tr>
-     * <td>Internet</td>
-     * <td><code>type=public</code>. Do not specify VPC fields.</td>
+     * <td>Public network</td>
+     * <td>type=public. Do not specify VPC fields.</td>
      * </tr>
      * <tr>
      * <td>VPC</td>
-     * <td><code>type=vpc</code>. Specify <code>vpcId</code>, <code>vSwitchId</code>, and <code>securityGroupId</code>.</td>
+     * <td>type=vpc. Specify vpcId, vSwitchId, and securityGroupId.</td>
      * </tr>
      * <tr>
-     * <td>If repository authentication is required, provide both <code>customImage.username</code> and <code>customImage.password</code>. For anonymous access, omit both. The response does not return the password. The image pull network and the agent runtime network are configured separately.</td>
+     * <td>If repository authentication is required, specify both customImage.username and customImage.password. For anonymous access, omit both. The password is not returned in the response. The image pull network and the agent runtime network are configured separately.</td>
      * <td></td>
      * </tr>
      * <tr>
-     * <td><code>useImageCache=true</code> applies only to ACR images. For custom images and code packages, set this field to <code>false</code> or omit it.</td>
+     * <td>useImageCache=true applies only to ACR images. For custom images and code packages, set this field to false or omit it.</td>
      * <td></td>
      * </tr>
      * </tbody></table>
      * <h3>Runtime configuration</h3>
-     * <p>Omitted fields in <code>runtime.hpa</code> use the following default values:</p>
+     * <p>Omitted fields in runtime.hpa use the following default values:</p>
      * <table>
      * <thead>
      * <tr>
@@ -555,64 +555,64 @@ public final class DefaultAsyncClient implements AsyncClient {
      * </tr>
      * </thead>
      * <tbody><tr>
-     * <td><code>enabled</code></td>
-     * <td><code>false</code></td>
-     * <td>Specifies whether to enable elastic scaling.</td>
+     * <td>enabled</td>
+     * <td>false</td>
+     * <td>Specifies whether to enable auto scaling.</td>
      * </tr>
      * <tr>
-     * <td><code>minSandboxCount</code></td>
-     * <td><code>1</code></td>
+     * <td>minSandboxCount</td>
+     * <td>1</td>
      * <td>The minimum number of instances. Valid values: 0 to 100.</td>
      * </tr>
      * <tr>
-     * <td><code>maxSandboxCount</code></td>
-     * <td><code>10</code></td>
+     * <td>maxSandboxCount</td>
+     * <td>10</td>
      * <td>The maximum number of instances. Valid values: 0 to 100. This value cannot be less than the minimum value.</td>
      * </tr>
      * <tr>
-     * <td><code>maxConcurrentSessionsPerSandbox</code></td>
-     * <td><code>20</code></td>
+     * <td>maxConcurrentSessionsPerSandbox</td>
+     * <td>20</td>
      * <td>The maximum number of concurrent sessions per instance. Valid values: 1 to 20.</td>
      * </tr>
      * <tr>
-     * <td><code>sessionTtlSeconds</code></td>
-     * <td><code>600</code></td>
+     * <td>sessionTtlSeconds</td>
+     * <td>600</td>
      * <td>The maximum idle time for a session, in seconds. Valid values: 60 to 86400.</td>
      * </tr>
      * <tr>
-     * <td>If <code>sessionPolicy.type=ISOLATED_HEADER_FIELD</code>, you must provide a valid HTTP request header name in <code>headerName</code>. Do not specify this field for other policies.</td>
+     * <td>When sessionPolicy.type=ISOLATED_HEADER_FIELD, you must provide a valid HTTP request header name in headerName. Do not specify this field for other policies.</td>
      * <td></td>
      * <td></td>
      * </tr>
      * <tr>
-     * <td>If <code>network</code> is omitted, the default access policy on the agent side is used. Actual access is still restricted by the workspace network. When submitting access items, specify the corresponding <code>enabled</code> field.</td>
+     * <td>When network is omitted, the default access policy on the agent side is used. Actual access is still subject to the workspace network restrictions. When submitting access items, specify the corresponding enabled field.</td>
      * <td></td>
      * <td></td>
      * </tr>
      * <tr>
-     * <td>The total number of items in <code>ossMounts</code> and <code>agenticFsMounts</code> cannot exceed 10. The mount target <code>mountPath</code> must use an absolute path within the container, such as <code>/data/train</code>. It cannot conflict with platform-reserved directories, be duplicated, or form parent-child directory overrides.</td>
+     * <td>The total number of items in ossMounts and agenticFsMounts cannot exceed 10. The mount target mountPath uses an absolute path in the container, such as /data/train. It cannot conflict with platform-reserved directories, and cannot be duplicated or form parent-child directory overrides.</td>
      * <td></td>
      * <td></td>
      * </tr>
      * <tr>
-     * <td>File mounts are used to allow the agent to access persistent data. When using AgenticFS, you can call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetWorkspaceAgenticFsMountRamAuthorizeUrl">GetWorkspaceAgenticFsMountRamAuthorizeUrl</a> to complete access point authorization first.</td>
+     * <td>File mounts allow the agent to access persistent data. When using AgenticFS, you can call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetWorkspaceAgenticFsMountRamAuthorizeUrl">GetWorkspaceAgenticFsMountRamAuthorizeUrl</a> to authorize the access point.</td>
      * <td></td>
      * <td></td>
      * </tr>
      * <tr>
-     * <td>The <code>path</code> for an OSS mount must be a non-empty directory prefix within a bucket. The <code>server</code> for an AgenticFS mount is the access point domain name, without a protocol, port, or path. The <code>path</code> must be an existing non-empty relative directory within the access point. You cannot mount the root directory of the access point. If <code>readOnly</code> is omitted, it defaults to <code>false</code>.</td>
+     * <td>The path for an OSS mount must be a non-empty directory prefix in the bucket. The server for an AgenticFS mount is the AccessPoint domain name, without a protocol, port, or path. The path is an existing non-empty relative directory in the AccessPoint. You cannot mount the root directory of the AccessPoint. If readOnly is omitted, it defaults to false.</td>
      * <td></td>
      * <td></td>
      * </tr>
      * <tr>
-     * <td>Environment variable names must be non-empty and unique in the list. Values must be strings, and empty strings are allowed. When configuring <code>healthCheck</code>, you must provide <code>port</code>. Omitting the health check means no configuration is applied. When configuring <code>logging.sls</code>, provide both non-empty <code>project</code> and <code>logstore</code> values.</td>
+     * <td>Environment variable names must be non-empty and unique in the list. Values are strings, and empty strings are allowed. When configuring healthCheck, you must specify port. Omitting the health check means no health check is configured. When configuring logging.sls, specify both non-empty project and logstore.</td>
      * <td></td>
      * <td></td>
      * </tr>
      * </tbody></table>
      * <h3>Query results and retries</h3>
-     * <p>A successful response indicates that the request has been accepted. Save the <code>agentId</code> and call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetCustomAgent">GetCustomAgent</a>. Check <code>latestVersionStatus</code>, <code>latestExecutionError</code>, <code>status</code>, and <code>sandboxPhaseCounts</code> to confirm the configuration processing and instance status.
-     * The <code>clientToken</code> query parameter is required for custom image submissions, and optional for ACR image and code package submissions. The token must be 1 to 128 characters in length and can contain letters, digits, periods, underscores, colons, and hyphens. Reuse the original token for retries of the same submission. The same parameters return the existing accepted result. Use a new token for different submission content.</p>
+     * <p>A successful response indicates that the request has been accepted. Save the agentId and call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetCustomAgent">GetCustomAgent</a>. Check latestVersionStatus, latestExecutionError, status, and sandboxPhaseCounts to confirm the configuration processing and instance status.
+     * You must provide the clientToken query parameter when submitting a custom image. It is optional for ACR image and code package submissions. The token length is 1 to 128 characters. Letters, digits, periods, underscores, colons, and hyphens are allowed. Reuse the original token for retries of the same submission. The same parameters return the existing accepted result. Use a new token for different submission content.</p>
      * 
      * @param request the request parameters of CreateCustomAgent  CreateCustomAgentRequest
      * @return CreateCustomAgentResponse
@@ -908,7 +908,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Creates a knowledge base in a specified workspace of the current tenant and persistently binds the trusted tenant ID and workspace ID. The creation process is asynchronous, and the response returns the resource status. Use GetKnowledgeBase or ListKnowledgeBases to query the status and lastError.</p>
+     * <p>Creates a knowledge base in a specified workspace. Multimodal capabilities are enabled by default for standard platform libraries. The creation process is asynchronous. You can query the status and lastError by calling GetKnowledgeBase or ListKnowledgeBases.</p>
      * 
      * @param request the request parameters of CreateKnowledgeBase  CreateKnowledgeBaseRequest
      * @return CreateKnowledgeBaseResponse
@@ -1263,7 +1263,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Creates an AgentCore workspace as a resource scope for organizing agents, models, Model Context Protocol (MCP) services, and collaboration configurations.
+     * <p>Creates an AgentCore workspace as a resource scope for organizing agents, models, MCP services, and collaboration configurations.
      * After the workspace is created, you can use the returned workspace ID to call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetWorkspace">GetWorkspace</a> to query the details, and then manage agents and associated resources in the workspace. For network configuration fields and their dependencies, see the request parameters table.</p>
      * 
      * @param request the request parameters of CreateWorkspace  CreateWorkspaceRequest
@@ -2547,7 +2547,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Returns a time-limited download URL for the published original file of an asset by using a unified OSS public endpoint. Returns a status conflict if the asset is unpublished during initial processing. The published original file can still be downloaded during re-chunking or editing, subject to validation of current permissions, enabled status, and deletion status.</p>
+     * <p>Retrieves the download URL for the original file of a published asset. The URL is valid for up to 15 minutes, and each download connection is limited to 1 MB/s. Returns a status conflict before the initial publication. The published original file remains downloadable during re-chunking or editing.</p>
      * 
      * @param request the request parameters of GetAssetDownloadUrl  GetAssetDownloadUrlRequest
      * @return GetAssetDownloadUrlResponse
@@ -2568,7 +2568,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Queries a chunk in the currently published generation by its 1-based logical sequence number within the asset and verifies the ownership relationship between the chunk and the asset.</p>
+     * <p>Queries a published chunk by asset ID and 1-based chunk sequence number.</p>
      * 
      * @param request the request parameters of GetChunk  GetChunkRequest
      * @return GetChunkResponse
@@ -2582,6 +2582,44 @@ public final class DefaultAsyncClient implements AsyncClient {
             return this.handler.execute(params);
         } catch (Exception e) {
             CompletableFuture<GetChunkResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * <b>description</b> :
+     * <h2>Procedure</h2>
+     * <ol>
+     * <li>Obtain the <code>mediaToken</code> of the target chunk from <code>data.chunks[]</code> in <code>SearchKnowledgeBase</code>, <code>data</code> in <code>GetChunk</code>, or <code>items[]</code> in <code>ListChunks</code>. This token is not returned for text chunks.</li>
+     * <li>Call this operation in the original workspace and knowledge base, and pass <code>mediaToken</code> as a query parameter. If <code>mediaVariant</code> is omitted, image chunks return images, and audio and video chunks return their corresponding clips. To obtain a representative frame image of a video clip, set <code>mediaVariant</code> to <code>FRAME</code>.</li>
+     * <li>Send an HTTPS GET request to <code>data.mediaUrl</code> to download the media before the time specified by <code>data.expiresAt</code>. To download the original asset, call <code>GetAssetDownloadUrl</code>.</li>
+     * </ol>
+     * <h2>Permissions and validity period</h2>
+     * <ul>
+     * <li>Both Alibaba Cloud accounts and RAM users can call this operation. RAM users must have the <code>agentcore:GetChunkMediaUrl</code> permission on the target knowledge base. If you only have search permissions, you can set <code>mediaReturnMode=URL</code> when calling <code>SearchKnowledgeBase</code> to directly obtain the download URLs of media in the search results.</li>
+     * <li>A <code>mediaToken</code> is valid for 15 minutes from the time it is signed. The download URL has an independent timer starting from its generation and is valid for up to 15 minutes, subject to <code>data.expiresAt</code>.</li>
+     * <li>After a new version is released, tokens of the old version become invalid. If an asset or chunk is disabled or deleted, you can no longer obtain its download URL, although previously issued URLs may remain available until they expire. Do not log tokens, full request URLs, or download URLs.</li>
+     * </ul>
+     * <h2>FAQ</h2>
+     * <ul>
+     * <li><code>400 InvalidParameter</code> indicates an invalid parameter. Check whether <code>mediaToken</code> is empty or exceeds 512 characters, whether query parameters are duplicated, and the value and case of <code>mediaVariant</code>.</li>
+     * <li><code>403 Forbidden.AccessDenied</code> or <code>403 NoPermission</code> indicates that the system will deny access. Check whether the caller has the permission to invoke the <code>agentcore:GetChunkMediaUrl</code> operation on the target knowledge base.</li>
+     * <li>If you receive <code>404 Resource.NotFound</code>, verify the workspace and knowledge base, re-query published and enabled chunks, and use a new token. If the request failed only when <code>FRAME</code> is requested, confirm that the video has a representative frame, or use <code>CLIP</code> to obtain the video clip.</li>
+     * </ul>
+     * 
+     * @param request the request parameters of GetChunkMediaUrl  GetChunkMediaUrlRequest
+     * @return GetChunkMediaUrlResponse
+     */
+    @Override
+    public CompletableFuture<GetChunkMediaUrlResponse> getChunkMediaUrl(GetChunkMediaUrlRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("GetChunkMediaUrl").setMethod(HttpMethod.GET).setPathRegex("/workspaces/{workspaceId}/knowledge-bases/{knowledgeBaseId}/chunks/media-url").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(GetChunkMediaUrlResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<GetChunkMediaUrlResponse> future = new CompletableFuture<>();
             future.completeExceptionally(e);
             return future;
         }
@@ -2617,9 +2655,9 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Queries the configuration, artifacts, and running status of a custom code or image agent to confirm the processing and effective results of creation or updates.</p>
+     * <p>Queries the configuration, artifacts, and running status of a custom code or image agent to confirm the processing and activation results of creation or update operations.</p>
      * <h3>Query configuration processing results</h3>
-     * <p>After creation or update, you can poll this operation. The returned configuration corresponds to the latest submitted version and may not yet be in effect.</p>
+     * <p>After a creation or update, you can poll this operation. The returned configuration belongs to the latest submitted version and may not yet be in effect.</p>
      * <table>
      * <thead>
      * <tr>
@@ -2641,7 +2679,7 @@ public final class DefaultAsyncClient implements AsyncClient {
      * </tr>
      * <tr>
      * <td><code>latestExecutionError</code></td>
-     * <td>The reason why the latest version is waiting for retry or execution failed, and whether automatic retry is enabled.</td>
+     * <td>The reason why the latest version is waiting for a retry or has failed, and whether it will be automatically retried.</td>
      * </tr>
      * <tr>
      * <td><code>status</code></td>
@@ -2652,14 +2690,14 @@ public final class DefaultAsyncClient implements AsyncClient {
      * <td>The snapshot of the number of running instances in each phase.</td>
      * </tr>
      * <tr>
-     * <td><code>pending</code>, <code>processing</code>, and <code>waiting_retry</code> indicate that processing is ongoing. <code>succeeded</code> indicates that the configuration is processed successfully. If the status is <code>failed</code>, troubleshoot the issue based on <code>latestExecutionError</code>. Instance status and configuration processing status are queried separately.</td>
+     * <td><code>pending</code>, <code>processing</code>, and <code>waiting_retry</code> indicate that processing is continuing. <code>succeeded</code> indicates that the configuration has been successfully processed. If the status is <code>failed</code>, troubleshoot the issue by referring to <code>latestExecutionError</code>. Instance status and configuration processing status are queried separately.</td>
      * <td></td>
      * </tr>
      * </tbody></table>
      * <h3>Code packages and images</h3>
-     * <p>In code package mode, <code>artifact.code.sourceUri</code> is the saved fixed package address, and <code>codePackageInfo</code> provides the package information. To download the current fixed package, call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetAgentCodePackageDownloadUrl">GetAgentCodePackageDownloadUrl</a>.
-     * In image mode, <code>customImage</code> is the most recently saved custom source, and <code>currentImage</code> is the image source of the effective version. The two may be different. You can use <code>imagePreparation.preparationId</code> to call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetCustomAgentImagePreparation">GetCustomAgentImagePreparation</a> to query the preparation and deployment phases of the custom image. <code>imageCachePreparation.statusAtAcceptance</code> only indicates the cache status at the time of acceptance.
-     * The response does not return the image repository password. A resource not found error is returned if you query an agent that does not exist, has been deleted, or does not belong to the specified workspace.</p>
+     * <p>In code package mode, <code>artifact.code.sourceUri</code> is the saved fixed package URL, and <code>codePackageInfo</code> provides the package information. To download the current fixed package, call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetAgentCodePackageDownloadUrl">GetAgentCodePackageDownloadUrl</a>.
+     * In image mode, <code>customImage</code> is the most recently saved custom source, and <code>currentImage</code> is the image source of the effective version. The two may differ. You can use <code>imagePreparation.preparationId</code> to call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetCustomAgentImagePreparation">GetCustomAgentImagePreparation</a> to query the preparation and deployment phases of the custom image. <code>imageCachePreparation.statusAtAcceptance</code> only indicates the cache status at the time of acceptance.
+     * The response does not return the image repository password. When you query an agent that does not exist, has been deleted, or does not belong to the specified workspace, a resource not found error is returned.</p>
      * 
      * @param request the request parameters of GetCustomAgent  GetCustomAgentRequest
      * @return GetCustomAgentResponse
@@ -3166,7 +3204,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Queries the public information, configuration, and current lifecycle status of a knowledge base in a specified workspace of the current tenant. You can use the status and lastError fields to track the creation and deletion progress and identify failure causes.</p>
+     * <p>Queries the configuration and status of a specified knowledge base. Use the status field to check the creation progress and refer to the lastError field for why it failed. The intelligent pattern does not return specific model, vector dimensions, and chunking configurations.</p>
      * 
      * @param request the request parameters of GetKnowledgeBase  GetKnowledgeBaseRequest
      * @return GetKnowledgeBaseResponse
@@ -3199,11 +3237,11 @@ public final class DefaultAsyncClient implements AsyncClient {
      * </thead>
      * <tbody><tr>
      * <td><code>latestSpecVersion</code></td>
-     * <td>The latest submitted desired configuration version.</td>
+     * <td>The latest submitted expected configuration version.</td>
      * </tr>
      * <tr>
      * <td><code>latestVersionStatus</code></td>
-     * <td>The processing status of the desired version.</td>
+     * <td>The processing status of the expected version.</td>
      * </tr>
      * <tr>
      * <td><code>status</code></td>
@@ -3214,13 +3252,13 @@ public final class DefaultAsyncClient implements AsyncClient {
      * <td>The current snapshot of the number of instances in each phase.</td>
      * </tr>
      * <tr>
-     * <td>Successful configuration processing does not mean that all old instances have been replaced. To view specific instances or active sessions, call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListSandboxes">ListSandboxes</a> and <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListSandboxSessions">ListSandboxSessions</a>, respectively.</td>
+     * <td>Successful configuration processing does not mean that all old instances have been replaced. To view specific instances or active sessions, call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListSandboxes">ListSandboxes</a> and <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListSandboxSessions">ListSandboxSessions</a>.</td>
      * <td></td>
      * </tr>
      * </tbody></table>
      * <h3>Harness and skill versions</h3>
-     * <p><code>harness.type</code> indicates the runtime framework determined at creation. For qodercli, <code>connectorServiceAccountKey</code> returns the ID of the bound account key record, not the original key.
-     * <code>configuredSkills</code> refers to explicitly configured skills. <code>skills</code> includes the aggregated results of template and explicit configurations. <code>resolvedVersion</code> is the current target version, and <code>appliedVersion</code> is the version that has taken effect at runtime. The two may differ during an update. <code>fromTemplate=true</code> indicates that the skill comes from a template.
+     * <p><code>harness.type</code> indicates the runtime framework determined at creation. The <code>connectorServiceAccountKey</code> of qodercli returns the ID of the bound account key record, not the original key.
+     * <code>configuredSkills</code> are explicitly configured skills. <code>skills</code> contains the aggregated results of templates and explicit configurations. <code>resolvedVersion</code> is the current target version, and <code>appliedVersion</code> is the version that has taken effect at runtime. These two versions may differ during an update. <code>fromTemplate=true</code> indicates that the skill comes from a template.
      * If you query an agent that does not exist, has been deleted, or does not belong to the specified workspace, a resource not found error is returned.</p>
      * 
      * @param request the request parameters of GetManagedAgent  GetManagedAgentRequest
@@ -3904,7 +3942,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Performs a paged query for undeleted assets in a knowledge base by file name prefix and processing status. Results are sorted in descending order by the most recent upload time, and then in descending order by asset ID for assets with the same upload time. The upload time refers to the acceptance time of the most recent BeginAssetUpload request. An overwrite upload updates it, but idempotent token replays or source deduplicate reuse keep it unchanged. It does not represent the processing time. The list index is updated asynchronously and may experience a short delay. The total count is cached for 60 seconds based on the resource scope and filter conditions, and may be briefly stale. Paging stops only when the nextToken is empty. If the legacy table lacks the upload time column or sorting index, a ServiceUnavailable error is returned. In this case, use a newly created knowledge base.</p>
+     * <p>Performs a paged query of undeleted assets based on the file name prefix and processing status. Results are sorted in descending order of the time when the most recent upload was initiated, and then in descending order of asset ID for assets with the same upload time. An overwrite upload updates the sorting order, but reusing a session does not. List updates may experience a brief delay. An empty nextToken indicates that paging has reached the last page.</p>
      * 
      * @param request the request parameters of ListAssets  ListAssetsRequest
      * @return ListAssetsResponse
@@ -3925,7 +3963,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Performs a paging query for the currently published chunks in a knowledge base. Results can be filtered by asset, keyword, and enabled status. If assetId is specified, sorting is by chunkSeq, and nextToken is attached to the current publish result of the asset. If the publish result changes, a VersionConflict (409) error is returned. If assetId is not specified, sorting is by assetId and chunkSeq, and a full-knowledge-base snapshot is not guaranteed. The token is always attached to the tenant, workspace, knowledge base, filter conditions, and sorting.</p>
+     * <p>Performs a paging query of published chunks in a knowledge base or a specified asset. It supports combined filtering by keyword, chunk type, and enabled status.</p>
      * 
      * @param request the request parameters of ListChunks  ListChunksRequest
      * @return ListChunksResponse
@@ -4226,7 +4264,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Performs a paging query of knowledge bases in a specified workspace of the current tenant. Each returned item includes the status and lastError fields, which can be used to track the progress of knowledge base creation and deletion operations and identify the causes of failures.</p>
+     * <p>Performs a paging query of knowledge bases in a specified workspace. You can use the status field to check the creation progress and the lastError field to identify the cause of a failed operation. In intelligent mode, specific models, vector dimensions, and chunking configurations are not returned.</p>
      * 
      * @param request the request parameters of ListKnowledgeBases  ListKnowledgeBasesRequest
      * @return ListKnowledgeBasesResponse
@@ -4819,12 +4857,12 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Performs a paged query for workspaces accessible to the current account for workspace selection or workspace overview.</p>
+     * <p>Performs a paged query on workspaces accessible to the current account. This paging mechanism is used for selecting a workspace or viewing a workspace overview.</p>
      * <ul>
-     * <li>Use <code>nameLike</code> to filter by name using fuzzy match.</li>
-     * <li>Use <code>maxResults</code> to configure the Settings for the number of entries per page. If this parameter is omitted or set to <code>0</code>, the default value is 20.</li>
-     * <li>Use <code>nextToken</code> to query the next page during paging, or use <code>skip</code> to skip a specified number of workspaces.
-     * The list is sorted in the order of creation. By default, deleted workspaces (with the <code>Deleted</code> status) are not returned.</li>
+     * <li>Use <code>nameLike</code> to filter workspaces by name using fuzzy match.</li>
+     * <li>Use the <code>maxResults</code> Settings to specify the number of entries per page. If this parameter is omitted or set to <code>0</code>, the default value is 20.</li>
+     * <li>Use <code>nextToken</code> to query the next page, or use <code>skip</code> to skip a specified number of workspaces.
+     * The list is sorted by creation order. By default, deleted (<code>Deleted</code>) workspaces are not returned.</li>
      * </ul>
      * 
      * @param request the request parameters of ListWorkspaces  ListWorkspacesRequest
@@ -5346,7 +5384,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Updates the asset name, enabled status, metadata patch, or asset-level chunking configuration. At least one of these items must be provided in the request. Metadata is incrementally merged, and chunkConfiguration triggers asynchronous re-chunking. Changes that affect retrieval projections cause the backend to create a new generation and conditionally publish it. Before publication, old published results remain readable as long as the asset is not disabled, not deleted, and authorization remains valid. Published results are not modified in place. Failed processing in the current phase is not retried. For FAILED assets, only the name or enabled status can be modified. Submitting metadata or chunkConfiguration returns InvalidAssetState.</p>
+     * <p>Updates the name, enabled status, tags, metadata, or chunking configuration of an asset. Modifying the chunking configuration triggers asynchronous reprocessing of the asset. Before new results are published, the original results of enabled assets remain retrievable. For assets in the FAILED state, only the name or enabled field can be modified.</p>
      * 
      * @param request the request parameters of UpdateAsset  UpdateAssetRequest
      * @return UpdateAssetResponse
@@ -5482,11 +5520,11 @@ public final class DefaultAsyncClient implements AsyncClient {
      * </thead>
      * <tbody><tr>
      * <td><code>name</code></td>
-     * <td>Omit to retain the original name. It cannot be <code>null</code> or a blank string.</td>
+     * <td>Omitted to retain the original name. It cannot be <code>null</code> or a blank string.</td>
      * </tr>
      * <tr>
      * <td><code>description</code></td>
-     * <td>Omit to retain the original description. Pass <code>null</code> to clear the description.</td>
+     * <td>Omitted to retain the original description. Pass <code>null</code> to clear the description.</td>
      * </tr>
      * <tr>
      * <td><code>artifact</code></td>
@@ -5494,11 +5532,11 @@ public final class DefaultAsyncClient implements AsyncClient {
      * </tr>
      * <tr>
      * <td><code>runtime</code></td>
-     * <td>When submitting, specify both <code>compute</code> and <code>sessionPolicy</code>. To retain the elastic policy, submit the complete <code>hpa</code>.</td>
+     * <td>If a complete configuration already exists, submit only the fields to be modified. When setting for the first time or resetting after clearing, you must submit both <code>compute</code> and <code>sessionPolicy</code>.</td>
      * </tr>
      * <tr>
      * <td><code>environment</code></td>
-     * <td>The environment variable list is replaced as a whole. It must include all variables that you want to retain.</td>
+     * <td>The environment variable list is replaced as a whole. It must include all variables to be retained.</td>
      * </tr>
      * <tr>
      * <td><code>network</code></td>
@@ -5506,7 +5544,7 @@ public final class DefaultAsyncClient implements AsyncClient {
      * </tr>
      * <tr>
      * <td><code>healthCheck</code></td>
-     * <td>When submitting, you must specify <code>port</code>. Other unspecified configurations use default values. Pass <code>null</code> to remove the health check.</td>
+     * <td>When submitting, <code>port</code> is required. Other unspecified configurations use default values. Pass <code>null</code> to remove the health check.</td>
      * </tr>
      * <tr>
      * <td><code>logging</code></td>
@@ -5518,7 +5556,7 @@ public final class DefaultAsyncClient implements AsyncClient {
      * </tr>
      * </tbody></table>
      * <h3>Deployment artifacts</h3>
-     * <p>Three deployment methods are supported: code packages, ACR images, and custom images. When updating or switching the deployment method, provide the configuration according to the target method.</p>
+     * <p>Three deployment methods are supported: code package, ACR image, and custom image. When updating or switching the deployment method, provide the configuration according to the target method.</p>
      * <table>
      * <thead>
      * <tr>
@@ -5544,81 +5582,70 @@ public final class DefaultAsyncClient implements AsyncClient {
      * </tr>
      * </tbody></table>
      * <ul>
-     * <li><code>customImage</code> must include the complete image address <code>image</code> and the independent pull network <code>pullNetwork</code>. The image address does not include a protocol or user information, and supports addresses with tags or digests.</li>
-     * <li>For public network pulling, set <code>pullNetwork.type=public</code> and do not include VPC fields. For VPC pulling, set <code>type=vpc</code> and provide <code>vpcId</code>, <code>vSwitchId</code>, and <code>securityGroupId</code> at the same time. The image pull network and the agent runtime network are configured separately.</li>
+     * <li><code>customImage</code> must include the complete image address <code>image</code> and the independent pull network <code>pullNetwork</code>. The image address does not include a protocol or user information, and supports addresses with tags or summary.</li>
+     * <li>For public network pulling, specify <code>pullNetwork.type=public</code> and do not include VPC fields. For VPC pulling, specify <code>type=vpc</code> and provide <code>vpcId</code>, <code>vSwitchId</code>, and <code>securityGroupId</code> at the same time. The image pull network and the agent runtime network are configured separately.</li>
      * <li>When repository authentication is required, provide non-empty <code>username</code> and <code>password</code> at the same time. For anonymous access, omit both. The response does not return the password.</li>
      * <li>Omitting the entire <code>customImage</code> retains the saved image source. Submit the complete object when updating the custom image source. You do not need to resubmit this object when only adjusting the runtime configuration.</li>
-     * <li>Custom images and code packages do not support enabling <code>useImageCache</code>. The value of this field in the final configuration must be <code>false</code>. When this field is omitted for a custom image, it is treated as <code>false</code>. When switching to a code package, if the original configuration is <code>true</code>, you must explicitly change it to <code>false</code>. When updating other sources, omitting this field retains the original value.
+     * <li>Custom images and code packages do not support enabling <code>useImageCache</code>. The value in the final configuration must be <code>false</code>. When omitted for a custom image, it is treated as <code>false</code>. When switching to a code package, if the original configuration is <code>true</code>, you must explicitly change it to <code>false</code>. When updating other sources, omitting this field retains the original value.
      * <strong>Code package</strong></li>
      * <li>Supports ZIP or TAR.GZ. The compressed package size cannot exceed <code>500000000</code> bytes. Dependencies are packaged by the caller. The platform does not execute online building or dependency installation.</li>
-     * <li>Query the available <code>languageRuntime</code> values by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListAgentCodeRuntimes">ListAgentCodeRuntimes</a>.</li>
+     * <li>Query available <code>languageRuntime</code> values through <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/ListAgentCodeRuntimes">ListAgentCodeRuntimes</a>.</li>
      * <li><code>sourceUri</code> supports <code>oss://</code> addresses or HTTPS object addresses of standard OSS public domain names, including signed URLs.</li>
      * <li>For local code packages, first call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetAgentCodePackageUploadUrl">GetAgentCodePackageUploadUrl</a>, upload the file according to the response information, and then submit the returned <code>sourceUri</code>.</li>
-     * <li>The new source is verified for read permissions, objects, and size before acceptance, and is transferred to a fixed copy on the platform. If the transfer fails, the current agent configuration is not saved. Common updates can reuse the saved fixed code package address.</li>
+     * <li>The new source verifies read permissions, objects, and sizes before acceptance, and transfers them to a fixed platform copy. If the transfer fails, the current agent configuration is not saved. Normal updates can reuse the saved fixed code package address.</li>
      * </ul>
      * <h3>Runtime configuration and elasticity</h3>
-     * <p>Omitting the entire <code>runtime</code> retains the original runtime configuration. When submitting <code>runtime</code>, you must specify both <code>compute</code> and <code>sessionPolicy</code>.
-     * If you submit <code>runtime</code> but omit <code>hpa</code>, or omit some fields in <code>hpa</code>, the unspecified items use the following default values. <strong>To retain the existing elastic policy, submit the complete <code>hpa</code>.</strong></p>
+     * <p>If a complete configuration already exists, you can update <code>compute</code>, <code>sessionPolicy</code>, or <code>hpa</code> individually. The server validates after merging. Unsubmitted fields retain their original values. Explicitly passing <code>runtime</code> as <code>null</code> purges the entire runtime configuration.
+     * For Router and hybrid entry points, switch the elasticity switch of the default endpoint through <code>UpdateServiceEndpoint</code>. When you invoke this operation, omit <code>enabled</code> or keep the original value. Direct switching returns <code>InvalidParameter.Runtime.Hpa.Enabled</code>. Pure <code>GATEWAY_API</code> default entry points can be switched through this operation.
+     * To be compatible with legacy forms, when the Router and hybrid entry points submit <code>runtime.compute.computeClass</code>, <code>hpa.enabled=true</code>, and the following four non-empty fields in the table at the same time, the server retains the original switch. If the original switch is turned off, it remains turned off after a successful update. If the default endpoint already has an independent elastic policy, the original upper and lower limits of the number of instances are also retained.</p>
      * <table>
      * <thead>
      * <tr>
-     * <th>Field</th>
-     * <th>Default value</th>
-     * <th>Description</th>
+     * <th>hpa field</th>
+     * <th>Update rule</th>
      * </tr>
      * </thead>
      * <tbody><tr>
-     * <td><code>enabled</code></td>
-     * <td><code>false</code></td>
-     * <td>Specifies whether to enable elastic scaling.</td>
-     * </tr>
-     * <tr>
      * <td><code>minSandboxCount</code></td>
-     * <td><code>1</code></td>
-     * <td>The minimum number of instances.</td>
+     * <td>The lower limit of the number of instances. Valid values: 0 to 100. It cannot exceed the upper limit.</td>
      * </tr>
      * <tr>
      * <td><code>maxSandboxCount</code></td>
-     * <td><code>10</code></td>
-     * <td>The maximum number of instances, which cannot be less than the minimum number.</td>
+     * <td>The upper limit of the number of instances. Valid values: 0 to 100. It cannot be less than the lower limit.</td>
      * </tr>
      * <tr>
      * <td><code>maxConcurrentSessionsPerSandbox</code></td>
-     * <td><code>20</code></td>
-     * <td>The maximum number of concurrent sessions per instance. Valid values: 1 to 20.</td>
+     * <td>The upper limit of the number of concurrent sessions per instance. Valid values: 1 to 100. Explicitly passing <code>null</code> restores it to 20.</td>
      * </tr>
      * <tr>
      * <td><code>sessionTtlSeconds</code></td>
-     * <td><code>600</code></td>
-     * <td>The maximum idle time of a session, in seconds.</td>
+     * <td>The idle timeout of a session. Valid values: 20 to 86400 seconds. Explicitly passing <code>null</code> restores it to 600 seconds.</td>
      * </tr>
      * <tr>
-     * <td>The upper and lower limits of the number of instances are configuration values. You can query the current number of instances through <code>sandboxPhaseCounts</code>.</td>
-     * <td></td>
+     * <td>The upper and lower limits of the number of instances are configuration values. Query the current number of instances through <code>sandboxPhaseCounts</code>.</td>
      * <td></td>
      * </tr>
      * <tr>
      * <td>When <code>sessionPolicy.type=ISOLATED_HEADER_FIELD</code>, you must specify a valid HTTP request header name <code>headerName</code>. Do not specify <code>headerName</code> for other session policies.</td>
-     * <td></td>
      * <td></td>
      * </tr>
      * </tbody></table>
      * <h3>Network and mounts</h3>
      * <p>Omitting the entire <code>network</code> retains the original configuration. When submitting this object, omitted access items are treated as allowed on the agent side. Actual access is restricted by the workspace network configuration.
      * To retain the original restrictions, submit both <code>accessInternet.enabled</code> and <code>accessVpc.enabled</code> at the same time. Do not submit only one of them.
-     * The total number of <code>ossMounts</code> and <code>agenticFsMounts</code> cannot exceed 10. When updating either list, you must include all mount items that you want to retain in the list. The two lists are updated separately. You can set <code>agenticFsMounts=[]</code> to clear AgenticFS mounts. You cannot use <code>null</code> to clear them.
-     * In this operation, ACR images, custom images, and code packages all use the same user mount target rules: <code>mountPath</code> is the absolute path in the container, such as <code>/data/train</code>. It must not conflict with platform reserved directories. Mount targets must not be duplicated or form parent-child directory overwrites.</p>
+     * The total number of <code>ossMounts</code> and <code>agenticFsMounts</code> cannot exceed 10. When updating either list, you must include all mount items to be retained in that list. The two lists are updated separately. <code>agenticFsMounts=[]</code> can clear AgenticFS mounts. You cannot use <code>null</code> to clear them.
+     * In this operation, ACR images, custom images, and code packages all use the same user mount target rules: <code>mountPath</code> is an absolute path in the container, such as <code>/data/train</code>. It must not conflict with platform reserved directories. Mount targets must not be duplicated or form parent-child directory overrides.</p>
      * <h3>Environment variables</h3>
-     * <p>Omitting the entire <code>environment</code> retains the original configuration. When submitting <code>environment.variables</code>, the original list is replaced as a whole with the current list. You must include all variables that you want to retain.
+     * <p>Omitting the entire <code>environment</code> retains the original configuration. When submitting <code>environment.variables</code>, the original list is replaced as a whole with the current list. It must include all variables to be retained.
      * The following methods all clear the environment variables configured by the user:</p>
      * <ul>
      * <li><code>environment.variables=[]</code>.</li>
      * <li><code>environment=null</code>.</li>
-     * <li>Submit <code>environment</code> but omit <code>variables</code>, such as <code>environment={}</code>.
-     * Variable names must be non-empty and unique in the list. Variable values must be strings, and empty strings are allowed.</li>
+     * <li>Submitting <code>environment</code> but omitting <code>variables</code>, such as <code>environment={}</code>.
+     * Variable names must be non-empty and unique in the list. Variable values must be strings. Empty strings are allowed.</li>
      * </ul>
-     * <h3>Health checks and logging</h3>
-     * <p>Omitting the entire <code>healthCheck</code> retains the original configuration. Passing <code>null</code> removes the health check. When submitting this object, you must specify <code>port</code>. Other unspecified items use the following default values.</p>
+     * <h3>Health check and logging</h3>
+     * <p>Omitting the entire <code>healthCheck</code> retains the original configuration. Passing <code>null</code> removes the health check. When submitting this object, <code>port</code> is required. Other unspecified items use the following default values.</p>
      * <table>
      * <thead>
      * <tr>
@@ -5666,7 +5693,7 @@ public final class DefaultAsyncClient implements AsyncClient {
      * </tr>
      * <tr>
      * <td><code>effectiveSpecVersion</code></td>
-     * <td>The effective configuration version.</td>
+     * <td>The configuration version that took effect most recently. It can be omitted or null before the first time it takes effect.</td>
      * </tr>
      * <tr>
      * <td><code>latestVersionStatus</code></td>
@@ -5674,7 +5701,7 @@ public final class DefaultAsyncClient implements AsyncClient {
      * </tr>
      * <tr>
      * <td><code>latestExecutionError</code></td>
-     * <td>The reason why the latest configuration is waiting for a retry or fails to be executed, and whether to automatically retry.</td>
+     * <td>The reason why the latest configuration is waiting for a retry or fails to execute, and whether it is automatically retried.</td>
      * </tr>
      * <tr>
      * <td><code>status</code></td>
@@ -5682,18 +5709,18 @@ public final class DefaultAsyncClient implements AsyncClient {
      * </tr>
      * <tr>
      * <td><code>sandboxPhaseCounts</code></td>
-     * <td>The snapshot of the number of instances counted by phase.</td>
+     * <td>A snapshot of the number of instances counted by phase.</td>
      * </tr>
      * <tr>
-     * <td>When <code>latestVersionStatus</code> is <code>pending</code>, <code>processing</code>, or <code>waiting_retry</code>, you can continue to query later. <code>succeeded</code> indicates that the configuration is processed successfully. When the value is <code>failed</code>, troubleshoot the configuration based on <code>latestExecutionError</code>.</td>
+     * <td>When <code>latestVersionStatus</code> is <code>pending</code>, <code>processing</code>, or <code>waiting_retry</code>, you can continue to query later. <code>succeeded</code> indicates that the configuration is processed successfully. When it is <code>failed</code>, troubleshoot the configuration based on <code>latestExecutionError</code>.</td>
      * <td></td>
      * </tr>
      * <tr>
-     * <td>When explicitly submitting <code>customImage</code> or explicitly setting <code>artifact.container.type=custom</code>, you must provide <code>clientToken</code> in the query parameters. You can also optionally pass this parameter when updating ACR images or code packages to reuse the acceptance result of the same submission. The identifier is 1 to 128 characters in length and can contain letters, digits, periods, underscores, colons, and hyphens.</td>
+     * <td>When explicitly submitting <code>customImage</code> or explicitly setting <code>artifact.container.type=custom</code>, you must provide <code>clientToken</code> in the query parameters. You can also optionally pass this parameter when updating ACR images or code packages to reuse the acceptance result of the same submission. The identifier is 1 to 128 characters in length and allows letters, digits, periods, underscores, colons, and hyphens.</td>
      * <td></td>
      * </tr>
      * <tr>
-     * <td>When retrying the same submission, reuse the original <code>clientToken</code>. The service returns the existing acceptance result based on the tenant, workspace, and this identifier. Use a new identifier when modifying the submission content.</td>
+     * <td>When retrying the same submission, reuse the original <code>clientToken</code>. The server returns the existing acceptance result based on the tenant, workspace, and this identifier. Use a new identifier when modifying the submission content.</td>
      * <td></td>
      * </tr>
      * </tbody></table>
@@ -5916,7 +5943,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Updates the name, description, chunking configuration, or search configuration of a knowledge base. The metadataSchema, embeddingModel, and embeddingDimension parameters cannot be modified after creation. The chunking configuration applies only to subsequently uploaded assets and does not implicitly rebuild existing assets.</p>
+     * <p>Updates the name, description, chunking configuration, or retrieval configuration of a knowledge base. The configuration mode (configurationMode), upload type, metadata definition, embedding model, and embedding dimensions cannot be modified after creation. Modifying the chunking configuration is not supported in intelligent mode. In custom mode, the new chunking configuration applies only to subsequently uploaded or reprocessed assets and does not automatically reprocess existing assets.</p>
      * 
      * @param request the request parameters of UpdateKnowledgeBase  UpdateKnowledgeBaseRequest
      * @return UpdateKnowledgeBaseResponse
@@ -5957,7 +5984,7 @@ public final class DefaultAsyncClient implements AsyncClient {
      * </tr>
      * <tr>
      * <td><code>runtime</code></td>
-     * <td>Specify both <code>compute</code> and <code>sessionPolicy</code> when submitting. Omitting the entire object retains the original runtime configuration.</td>
+     * <td>If a complete configuration already exists, submit only the fields to be modified. When setting for the first time or resetting after clearing, you must submit both <code>compute</code> and <code>sessionPolicy</code>.</td>
      * </tr>
      * <tr>
      * <td><code>tools</code>, <code>skills</code>, <code>promptVariables</code>, <code>subAgents</code></td>
@@ -5969,7 +5996,7 @@ public final class DefaultAsyncClient implements AsyncClient {
      * </tr>
      * <tr>
      * <td><code>network</code></td>
-     * <td>Specify both <code>accessInternet.enabled</code> and <code>accessVpc.enabled</code> when submitting.</td>
+     * <td>Specify both <code>accessInternet.enabled</code> and <code>accessVpc.enabled</code> upon submission.</td>
      * </tr>
      * <tr>
      * <td><code>ossMounts</code>, <code>agenticFsMounts</code></td>
@@ -6001,57 +6028,48 @@ public final class DefaultAsyncClient implements AsyncClient {
      * <td></td>
      * </tr>
      * <tr>
-     * <td>For <code>template.aiRegistry</code>, specify the agent template name and an optional version. If the version is omitted during creation, the published version is resolved and fixed. When a template is used, <code>instruction</code>, <code>promptVariables</code>, and <code>subAgents</code> are derived from the template, and the corresponding fields in this request do not take effect. Explicit Skills and template Skills are recorded separately. You can query the target and effective versions through <code>configuredSkills</code> and <code>skills</code>.</td>
+     * <td>For <code>template.aiRegistry</code>, specify the agent template name and an optional version. If the version is omitted during creation, the published version is resolved and fixed. When a template is used, <code>instruction</code>, <code>promptVariables</code>, and <code>subAgents</code> are derived from the template, and the corresponding fields in the current request do not take effect. Explicit Skills and template Skills are recorded separately. You can query the target and effective versions through <code>configuredSkills</code> and <code>skills</code>.</td>
      * <td></td>
      * </tr>
      * </tbody></table>
      * <h3>Elasticity and instances</h3>
-     * <p>If <code>runtime</code> is committed but <code>hpa</code> or some of its fields are omitted, the following default values are used for the unspecified items. To retain the existing elastic policy, commit the complete <code>hpa</code>.</p>
+     * <p>If a complete configuration already exists, you can update <code>compute</code>, <code>sessionPolicy</code>, or <code>hpa</code> individually. The server validates the merged configuration, and uncommitted fields retain their original values. Explicitly passing <code>runtime</code> as <code>null</code> purges the entire runtime configuration.
+     * For Router and hybrid ingress, switch the elasticity toggle of the default endpoint through <code>UpdateServiceEndpoint</code>. Omit <code>enabled</code> or keep its original value when you invoke this operation. Directly switching it returns <code>InvalidParameter.Runtime.Hpa.Enabled</code>. The default ingress of pure <code>GATEWAY_API</code> can be switched through this operation.
+     * To be compatible with legacy forms, when committing <code>runtime.compute.computeClass</code>, <code>hpa.enabled=true</code>, and the four non-empty fields in the following table simultaneously for the Router and hybrid ingress, the server retains the original toggle. If the original toggle is shutdown, it remains shutdown after a successful update. If the default endpoint already has an independent elastic policy, the original upper and lower limits of the instance count are also retained.</p>
      * <table>
      * <thead>
      * <tr>
-     * <th>Field</th>
-     * <th>Default value</th>
-     * <th>Value and meaning</th>
+     * <th>hpa field</th>
+     * <th>Update rule</th>
      * </tr>
      * </thead>
      * <tbody><tr>
-     * <td><code>enabled</code></td>
-     * <td><code>false</code></td>
-     * <td>Specifies whether to enable elastic scaling.</td>
-     * </tr>
-     * <tr>
      * <td><code>minSandboxCount</code></td>
-     * <td><code>1</code></td>
-     * <td>The lower limit of the number of instances. Valid values: 0 to 100.</td>
+     * <td>The lower limit of the instance count. Valid values: 0 to 100. It cannot exceed the upper limit.</td>
      * </tr>
      * <tr>
      * <td><code>maxSandboxCount</code></td>
-     * <td><code>10</code></td>
-     * <td>The upper limit of the number of instances. Valid values: 0 to 100. The value cannot be less than the lower limit.</td>
+     * <td>The upper limit of the instance count. Valid values: 0 to 100. It cannot be less than the lower limit.</td>
      * </tr>
      * <tr>
      * <td><code>maxConcurrentSessionsPerSandbox</code></td>
-     * <td><code>20</code></td>
-     * <td>The maximum number of concurrent sessions per instance. Valid values: 1 to 20.</td>
+     * <td>The upper limit of concurrent sessions per instance. Valid values: 1 to 100. Explicitly passing <code>null</code> recovers it to 20.</td>
      * </tr>
      * <tr>
      * <td><code>sessionTtlSeconds</code></td>
-     * <td><code>600</code></td>
-     * <td>The maximum idle time of a session, in seconds. Valid values: 60 to 86400.</td>
+     * <td>The idle timeout of a session. Valid values: 20 to 86400 seconds. Explicitly passing <code>null</code> recovers it to 600 seconds.</td>
      * </tr>
      * <tr>
-     * <td>If you only modify the instructions, model, or skills, you can omit the entire <code>runtime</code> and the original runtime configuration remains unchanged. The upper and lower limits of the number of instances are configuration borders. You can query the actual number through <code>sandboxPhaseCounts</code>.</td>
-     * <td></td>
+     * <td>When modifying only instructions, models, or skills, you can omit the entire <code>runtime</code>, and the original runtime configuration remains unchanged. The upper and lower limits of the instance count are configuration borders. Query the actual count through <code>sandboxPhaseCounts</code>.</td>
      * <td></td>
      * </tr>
      * </tbody></table>
      * <h3>Environment and mounts</h3>
      * <p>Omitting the entire <code>environment</code> retains the original configuration. Submitting <code>environment={}</code> or <code>environment=null</code> clears the environment configuration. Environment variable values must be strings, and variable names must be non-empty and unique.
-     * The total number of <code>ossMounts</code> and <code>agenticFsMounts</code> cannot exceed 10. The mount target <code>mountPath</code> uses an absolute path in the container, such as <code>/data/train</code>. It cannot conflict with platform reserved directories, and cannot be duplicated or form parent-child directory overwrites.
-     * The <code>path</code> for OSS mounts must be a non-empty directory prefix in the bucket. For AgenticFS mounts, <code>server</code> is the AccessPoint domain name, without a protocol, port, or path. <code>path</code> is an existing non-empty relative directory in the AccessPoint. You cannot mount the root directory of the AccessPoint. If <code>readOnly</code> is omitted, the default value is <code>false</code>.</p>
+     * The total number of <code>ossMounts</code> and <code>agenticFsMounts</code> cannot exceed 10. The mount target <code>mountPath</code> uses an absolute path within the container, such as <code>/data/train</code>. It cannot conflict with platform-reserved directories, nor can it be duplicated or form parent-child directory overrides.
+     * The <code>path</code> for OSS mounts must be a non-empty directory prefix within the bucket. For AgenticFS mounts, <code>server</code> is the AccessPoint domain name, without a protocol, port, or path. <code>path</code> is an existing non-empty relative directory within the AccessPoint, and the root directory of the AccessPoint cannot be mounted. <code>readOnly</code> defaults to <code>false</code> if omitted.</p>
      * <h3>Query update results</h3>
-     * <p>A successful response indicates that the update request has been accepted. Call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetManagedAgent">GetManagedAgent</a> to query <code>latestSpecVersion</code>, <code>latestVersionStatus</code>, <code>status</code>, and <code>sandboxPhaseCounts</code> to confirm the configuration processing and instance status. <code>clientToken</code> does not currently provide idempotency guarantees.</p>
+     * <p>A successful response indicates that the update request has been accepted. Call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetManagedAgent">GetManagedAgent</a> to query <code>latestSpecVersion</code>, <code>latestVersionStatus</code>, <code>status</code>, and <code>sandboxPhaseCounts</code> to confirm the configuration processing and instance status. <code>clientToken</code> currently does not provide idempotency guarantees.</p>
      * 
      * @param request the request parameters of UpdateManagedAgent  UpdateManagedAgentRequest
      * @return UpdateManagedAgentResponse

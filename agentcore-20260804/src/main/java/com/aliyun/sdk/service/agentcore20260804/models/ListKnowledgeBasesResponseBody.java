@@ -188,7 +188,7 @@ public class ListKnowledgeBasesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The page size used in the current request.</p>
+         * <p>The page size used for this request.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -210,7 +210,7 @@ public class ListKnowledgeBasesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The token used to retrieve the next page of results. Pass the nextToken value from the previous response to continue pagination. An empty value indicates that no more results are available.</p>
+         * <p>The token used to retrieve the next page of results. Pass the nextToken value from the previous response as is to continue pagination. An empty value indicates that no more results are available.</p>
          * 
          * <strong>example:</strong>
          * <p>eyJvZmZzZXQiOjIwfQ==</p>
@@ -221,7 +221,7 @@ public class ListKnowledgeBasesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID.</p>
+         * <p>The request tracking ID.</p>
          * 
          * <strong>example:</strong>
          * <p>01A00000-0000-0000-0000-000000000001</p>
@@ -240,7 +240,7 @@ public class ListKnowledgeBasesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of knowledge bases in the current workspace. Pagination ends when the nextToken value is empty.</p>
+         * <p>The total number of knowledge bases in the current workspace. Pagination ends when nextToken is empty.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -445,7 +445,7 @@ public class ListKnowledgeBasesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>This parameter is required when the strategy is set to BY_HEADING, and the valid values range from 1 to 6. Headings at or above this level are used as boundaries. Deeper headings are retained in the body text. Overlong sections fall back to paragraph or sentence splitting. Documents without headings fall back to intelligent splitting. This parameter is ignored for other strategies and is validated by the backend based on the strategy.</p>
+             * <p>Required when the strategy is BY_HEADING. Valid values: 1 to 6. Headings at or above this level are used as boundaries. Deeper headings are retained in the body text. Overlong sections fall back to paragraph or sentence chunking. Documents without headings fall back to intelligent chunking. This parameter is ignored for other strategies and validated by the backend based on the strategy.</p>
              * 
              * <strong>example:</strong>
              * <p>2</p>
@@ -456,7 +456,7 @@ public class ListKnowledgeBasesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The maximum chunk size ranges from 1 to 6,000 characters. This value follows the character length metric of EB and is not the number of tokens. If this parameter is omitted, the server-side default value is used.</p>
+             * <p>Valid values: 1 to 6000 characters. This parameter measures character length rather than token count. If omitted, the server default value is used.</p>
              * 
              * <strong>example:</strong>
              * <p>512</p>
@@ -467,7 +467,7 @@ public class ListKnowledgeBasesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>This parameter takes effect only when the strategy is set to BY_LENGTH. The unit is characters, and the default value is 0. A valid value must be greater than or equal to 0 and less than the valid maxChunkSize. The total length after overlapping must not exceed the maximum chunk size. This parameter is ignored for other strategies and is validated by the backend based on the strategy.</p>
+             * <p>Takes effect only when the strategy is BY_LENGTH. The unit is characters, and the default value is 0. Valid values must be greater than or equal to 0 and less than the effective maxChunkSize. The chunk length after overlapping must not exceed the maximum chunk length. This parameter is ignored for other strategies and validated by the backend based on the strategy.</p>
              * 
              * <strong>example:</strong>
              * <p>40</p>
@@ -478,7 +478,7 @@ public class ListKnowledgeBasesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The text preprocessing rules applied before splitting.</p>
+             * <p>The text preprocessing rules applied before chunking.</p>
              */
             public Builder preprocessRules(PreprocessRules preprocessRules) {
                 this.preprocessRules = preprocessRules;
@@ -486,7 +486,7 @@ public class ListKnowledgeBasesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>This parameter is required and cannot be empty when the strategy is set to BY_SEPARATOR. The separator is matched as a whole literal string without using regular expressions. This parameter is ignored for other strategies.</p>
+             * <p>Required and non-empty when the strategy is BY_SEPARATOR. It matches the literal string as a whole without using regular expressions. This parameter is ignored for other strategies.</p>
              * 
              * <strong>example:</strong>
              * <p>\n\n</p>
@@ -497,7 +497,7 @@ public class ListKnowledgeBasesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The saved chunking strategy. AUTO indicates automatic chunking, and BY_SEPARATOR indicates chunking by separator. BY_LENGTH and BY_HEADING are returned only for backward compatibility with historical configurations. Only AUTO and BY_SEPARATOR are accepted when you create or update a configuration in the first phase.</p>
+             * <p>Returns the saved chunking strategy. AUTO indicates automatic chunking, and BY_SEPARATOR indicates chunking by separator. BY_LENGTH and BY_HEADING are returned only for backward compatibility with historical configurations. Only AUTO and BY_SEPARATOR are accepted when you create or update a configuration in the first phase.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -644,7 +644,7 @@ public class ListKnowledgeBasesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The details return AVAILABLE, ACCESS_DENIED, KEY_DISABLED, KEY_PENDING_DELETION, KEY_NOT_FOUND, or DEPENDENCY_UNAVAILABLE based on the current key usage probe. If real-time probing is not performed, PENDING_VERIFICATION is returned.</p>
+             * <p>Based on the current key probe, the detailed status is AVAILABLE, ACCESS_DENIED, KEY_DISABLED, KEY_PENDING_DELETION, KEY_NOT_FOUND, or DEPENDENCY_UNAVAILABLE. If real-time probing is not performed, the status is PENDING_VERIFICATION.</p>
              * 
              * <strong>example:</strong>
              * <p>AVAILABLE</p>
@@ -666,7 +666,7 @@ public class ListKnowledgeBasesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>NONE indicates that resource-level KMS encryption is not enabled. PLATFORM_MANAGED indicates platform-managed encryption. CUSTOMER_MANAGED indicates customer-managed keys.</p>
+             * <p>NONE indicates that resource-level KMS encryption is disabled. PLATFORM_MANAGED indicates platform-managed encryption. CUSTOMER_MANAGED indicates customer-managed keys.</p>
              * 
              * <strong>example:</strong>
              * <p>CUSTOMER_MANAGED</p>
@@ -685,7 +685,7 @@ public class ListKnowledgeBasesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Specifies whether the published version of the knowledge base can be queried through the existing search endpoint. This is independent of the verification status of the physical encryption of index replicas.</p>
+             * <p>Indicates whether the published version of the knowledge base can be queried through existing search endpoints. This is independent of the verification status of physical encryption for index replicas.</p>
              */
             public Builder protectedSearchEnabled(Boolean protectedSearchEnabled) {
                 this.protectedSearchEnabled = protectedSearchEnabled;
@@ -774,7 +774,7 @@ public class ListKnowledgeBasesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The masked error summary that can be displayed to users.</p>
+             * <p>The desensitized error summary that can be displayed to users.</p>
              * 
              * <strong>example:</strong>
              * <p>File parsing failed</p>
@@ -874,7 +874,7 @@ public class ListKnowledgeBasesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The metadata field name of the knowledge base in the workspace. It must be unique within the same schema and cannot occupy system-reserved fields.</p>
+             * <p>The name of the metadata field for the knowledge base within the workspace. It must be unique within the same schema and cannot occupy system control fields.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -886,7 +886,7 @@ public class ListKnowledgeBasesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>STRING, LONG, DOUBLE, BOOLEAN, or DATETIME. Uploaded and updated string values are parsed by the backend based on this type. Nested objects are not accepted.</p>
+             * <p>The field type. Valid values: STRING, LONG, DOUBLE, BOOLEAN, and DATETIME. Uploaded and updated string values are parsed by the backend based on this type. Nested objects are not accepted.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -898,7 +898,7 @@ public class ListKnowledgeBasesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The fixed value or system variable name. The following variables are retained: DOCUMENT_NAME, FILE_TYPE, FILE_SIZE, DOCUMENT_UPLOAD_TIME, SOURCE_TYPE, SOURCE_URI, and SOURCE_MODIFIED_TIME. DOCUMENT_* refers to the original asset in this operation, and the variable names are retained for EB compatibility.</p>
+             * <p>The fixed value or system variable name. The following variables are used: DOCUMENT_NAME, FILE_TYPE, FILE_SIZE, DOCUMENT_UPLOAD_TIME, SOURCE_TYPE, SOURCE_URI, and SOURCE_MODIFIED_TIME. In this operation, DOCUMENT_* refers to the original asset. The variable names are retained for EB compatibility.</p>
              * 
              * <strong>example:</strong>
              * <p>engineering</p>
@@ -909,7 +909,7 @@ public class ListKnowledgeBasesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>CONSTANT indicates a constant: a fixed value is used when the value is not empty, and the value is assigned by the upload when no value is configured. SYSTEM_VARIABLE indicates that the value is generated by the system and cannot be overwritten by the customer. The schema cannot be modified after creation.</p>
+             * <p>The value mode. CONSTANT indicates a constant: a fixed value is used when the value is not empty, and the value is assigned during upload if no value is configured. SYSTEM_VARIABLE indicates that the value is generated by the system and cannot be overwritten by users. This mode cannot be modified after the schema is created.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -922,6 +922,720 @@ public class ListKnowledgeBasesResponseBody extends TeaModel {
 
             public MetadataSchema build() {
                 return new MetadataSchema(this);
+            } 
+
+        } 
+
+    }
+    /**
+     * 
+     * {@link ListKnowledgeBasesResponseBody} extends {@link TeaModel}
+     *
+     * <p>ListKnowledgeBasesResponseBody</p>
+     */
+    public static class Image extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("chunkStrategy")
+        private String chunkStrategy;
+
+        @com.aliyun.core.annotation.NameInMap("embeddingDimension")
+        private Integer embeddingDimension;
+
+        @com.aliyun.core.annotation.NameInMap("embeddingModel")
+        private String embeddingModel;
+
+        private Image(Builder builder) {
+            this.chunkStrategy = builder.chunkStrategy;
+            this.embeddingDimension = builder.embeddingDimension;
+            this.embeddingModel = builder.embeddingModel;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static Image create() {
+            return builder().build();
+        }
+
+        /**
+         * @return chunkStrategy
+         */
+        public String getChunkStrategy() {
+            return this.chunkStrategy;
+        }
+
+        /**
+         * @return embeddingDimension
+         */
+        public Integer getEmbeddingDimension() {
+            return this.embeddingDimension;
+        }
+
+        /**
+         * @return embeddingModel
+         */
+        public String getEmbeddingModel() {
+            return this.embeddingModel;
+        }
+
+        public static final class Builder {
+            private String chunkStrategy; 
+            private Integer embeddingDimension; 
+            private String embeddingModel; 
+
+            private Builder() {
+            } 
+
+            private Builder(Image model) {
+                this.chunkStrategy = model.chunkStrategy;
+                this.embeddingDimension = model.embeddingDimension;
+                this.embeddingModel = model.embeddingModel;
+            } 
+
+            /**
+             * <p>AUTO indicates automatic slicing by the system. SINGLE_IMAGE indicates one slice per image. The default value is AUTO in intelligent mode and SINGLE_IMAGE in custom mode.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>SINGLE_IMAGE</p>
+             */
+            public Builder chunkStrategy(String chunkStrategy) {
+                this.chunkStrategy = chunkStrategy;
+                return this;
+            }
+
+            /**
+             * <p>If omitted, the value is selected by the system. Current default value: 1024. qwen3-vl-embedding supports 256, 512, 768, 1024, 1536, 2048, and 2560. qwen2.5-vl-embedding supports 512, 768, 1024, and 2048. tongyi-embedding-vision-plus supports 64, 128, 256, 512, 1024, and 1152.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1024</p>
+             */
+            public Builder embeddingDimension(Integer embeddingDimension) {
+                this.embeddingDimension = embeddingDimension;
+                return this;
+            }
+
+            /**
+             * <p>The vector model shared by embedded images in documents and standalone images. If omitted, the model is selected based on the region where the knowledge base is located. Select a model available in the current region.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>qwen3-vl-embedding</p>
+             */
+            public Builder embeddingModel(String embeddingModel) {
+                this.embeddingModel = embeddingModel;
+                return this;
+            }
+
+            public Image build() {
+                return new Image(this);
+            } 
+
+        } 
+
+    }
+    /**
+     * 
+     * {@link ListKnowledgeBasesResponseBody} extends {@link TeaModel}
+     *
+     * <p>ListKnowledgeBasesResponseBody</p>
+     */
+    public static class ChunkConfigurationPreprocessRules extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("removeUrlsAndEmails")
+        private Boolean removeUrlsAndEmails;
+
+        @com.aliyun.core.annotation.NameInMap("replaceConsecutiveWhitespace")
+        private Boolean replaceConsecutiveWhitespace;
+
+        private ChunkConfigurationPreprocessRules(Builder builder) {
+            this.removeUrlsAndEmails = builder.removeUrlsAndEmails;
+            this.replaceConsecutiveWhitespace = builder.replaceConsecutiveWhitespace;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static ChunkConfigurationPreprocessRules create() {
+            return builder().build();
+        }
+
+        /**
+         * @return removeUrlsAndEmails
+         */
+        public Boolean getRemoveUrlsAndEmails() {
+            return this.removeUrlsAndEmails;
+        }
+
+        /**
+         * @return replaceConsecutiveWhitespace
+         */
+        public Boolean getReplaceConsecutiveWhitespace() {
+            return this.replaceConsecutiveWhitespace;
+        }
+
+        public static final class Builder {
+            private Boolean removeUrlsAndEmails; 
+            private Boolean replaceConsecutiveWhitespace; 
+
+            private Builder() {
+            } 
+
+            private Builder(ChunkConfigurationPreprocessRules model) {
+                this.removeUrlsAndEmails = model.removeUrlsAndEmails;
+                this.replaceConsecutiveWhitespace = model.replaceConsecutiveWhitespace;
+            } 
+
+            /**
+             * <p>Specifies whether to remove URLs and email addresses during parsing.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>false</p>
+             */
+            public Builder removeUrlsAndEmails(Boolean removeUrlsAndEmails) {
+                this.removeUrlsAndEmails = removeUrlsAndEmails;
+                return this;
+            }
+
+            /**
+             * <p>Specifies whether to replace consecutive spaces, line breaks, and tabs with a single space.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>true</p>
+             */
+            public Builder replaceConsecutiveWhitespace(Boolean replaceConsecutiveWhitespace) {
+                this.replaceConsecutiveWhitespace = replaceConsecutiveWhitespace;
+                return this;
+            }
+
+            public ChunkConfigurationPreprocessRules build() {
+                return new ChunkConfigurationPreprocessRules(this);
+            } 
+
+        } 
+
+    }
+    /**
+     * 
+     * {@link ListKnowledgeBasesResponseBody} extends {@link TeaModel}
+     *
+     * <p>ListKnowledgeBasesResponseBody</p>
+     */
+    public static class TextChunkConfiguration extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("headingLevel")
+        private Integer headingLevel;
+
+        @com.aliyun.core.annotation.NameInMap("maxChunkSize")
+        @com.aliyun.core.annotation.Validation(maximum = 6000, minimum = 1)
+        private Integer maxChunkSize;
+
+        @com.aliyun.core.annotation.NameInMap("overlapSize")
+        private Integer overlapSize;
+
+        @com.aliyun.core.annotation.NameInMap("preprocessRules")
+        private ChunkConfigurationPreprocessRules preprocessRules;
+
+        @com.aliyun.core.annotation.NameInMap("separator")
+        @com.aliyun.core.annotation.Validation(maxLength = 32)
+        private String separator;
+
+        @com.aliyun.core.annotation.NameInMap("strategy")
+        private String strategy;
+
+        private TextChunkConfiguration(Builder builder) {
+            this.headingLevel = builder.headingLevel;
+            this.maxChunkSize = builder.maxChunkSize;
+            this.overlapSize = builder.overlapSize;
+            this.preprocessRules = builder.preprocessRules;
+            this.separator = builder.separator;
+            this.strategy = builder.strategy;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static TextChunkConfiguration create() {
+            return builder().build();
+        }
+
+        /**
+         * @return headingLevel
+         */
+        public Integer getHeadingLevel() {
+            return this.headingLevel;
+        }
+
+        /**
+         * @return maxChunkSize
+         */
+        public Integer getMaxChunkSize() {
+            return this.maxChunkSize;
+        }
+
+        /**
+         * @return overlapSize
+         */
+        public Integer getOverlapSize() {
+            return this.overlapSize;
+        }
+
+        /**
+         * @return preprocessRules
+         */
+        public ChunkConfigurationPreprocessRules getPreprocessRules() {
+            return this.preprocessRules;
+        }
+
+        /**
+         * @return separator
+         */
+        public String getSeparator() {
+            return this.separator;
+        }
+
+        /**
+         * @return strategy
+         */
+        public String getStrategy() {
+            return this.strategy;
+        }
+
+        public static final class Builder {
+            private Integer headingLevel; 
+            private Integer maxChunkSize; 
+            private Integer overlapSize; 
+            private ChunkConfigurationPreprocessRules preprocessRules; 
+            private String separator; 
+            private String strategy; 
+
+            private Builder() {
+            } 
+
+            private Builder(TextChunkConfiguration model) {
+                this.headingLevel = model.headingLevel;
+                this.maxChunkSize = model.maxChunkSize;
+                this.overlapSize = model.overlapSize;
+                this.preprocessRules = model.preprocessRules;
+                this.separator = model.separator;
+                this.strategy = model.strategy;
+            } 
+
+            /**
+             * <p>This parameter takes effect only when the strategy is BY_HEADING. The heading level ranges from 1 to 6. Headings with a level number less than or equal to this value are used as chunk boundaries.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>2</p>
+             */
+            public Builder headingLevel(Integer headingLevel) {
+                this.headingLevel = headingLevel;
+                return this;
+            }
+
+            /**
+             * <p>The maximum number of characters per chunk. Valid values: 1 to 6000. Default value: 512.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1024</p>
+             */
+            public Builder maxChunkSize(Integer maxChunkSize) {
+                this.maxChunkSize = maxChunkSize;
+                return this;
+            }
+
+            /**
+             * <p>This parameter takes effect only when the strategy is BY_LENGTH. The number of overlapping characters between adjacent chunks. Valid values: greater than or equal to 0 and less than maxChunkSize. Default value: 0.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>40</p>
+             */
+            public Builder overlapSize(Integer overlapSize) {
+                this.overlapSize = overlapSize;
+                return this;
+            }
+
+            /**
+             * <p>The text preprocessing rules applied before chunking.</p>
+             */
+            public Builder preprocessRules(ChunkConfigurationPreprocessRules preprocessRules) {
+                this.preprocessRules = preprocessRules;
+                return this;
+            }
+
+            /**
+             * <p>Required and non-empty when the strategy is BY_SEPARATOR. It matches the literal string as a whole without using regular expressions. This parameter is ignored for other strategies.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>\n\n</p>
+             */
+            public Builder separator(String separator) {
+                this.separator = separator;
+                return this;
+            }
+
+            /**
+             * <p>If omitted, the default value is AUTO, which indicates automatic chunking based on content. BY_SEPARATOR indicates chunking based on separators.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>AUTO</p>
+             */
+            public Builder strategy(String strategy) {
+                this.strategy = strategy;
+                return this;
+            }
+
+            public TextChunkConfiguration build() {
+                return new TextChunkConfiguration(this);
+            } 
+
+        } 
+
+    }
+    /**
+     * 
+     * {@link ListKnowledgeBasesResponseBody} extends {@link TeaModel}
+     *
+     * <p>ListKnowledgeBasesResponseBody</p>
+     */
+    public static class Text extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("chunkConfiguration")
+        private TextChunkConfiguration chunkConfiguration;
+
+        @com.aliyun.core.annotation.NameInMap("embeddingDimension")
+        private Integer embeddingDimension;
+
+        @com.aliyun.core.annotation.NameInMap("embeddingModel")
+        private String embeddingModel;
+
+        private Text(Builder builder) {
+            this.chunkConfiguration = builder.chunkConfiguration;
+            this.embeddingDimension = builder.embeddingDimension;
+            this.embeddingModel = builder.embeddingModel;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static Text create() {
+            return builder().build();
+        }
+
+        /**
+         * @return chunkConfiguration
+         */
+        public TextChunkConfiguration getChunkConfiguration() {
+            return this.chunkConfiguration;
+        }
+
+        /**
+         * @return embeddingDimension
+         */
+        public Integer getEmbeddingDimension() {
+            return this.embeddingDimension;
+        }
+
+        /**
+         * @return embeddingModel
+         */
+        public String getEmbeddingModel() {
+            return this.embeddingModel;
+        }
+
+        public static final class Builder {
+            private TextChunkConfiguration chunkConfiguration; 
+            private Integer embeddingDimension; 
+            private String embeddingModel; 
+
+            private Builder() {
+            } 
+
+            private Builder(Text model) {
+                this.chunkConfiguration = model.chunkConfiguration;
+                this.embeddingDimension = model.embeddingDimension;
+                this.embeddingModel = model.embeddingModel;
+            } 
+
+            /**
+             * <p>Automatic chunking is used by default. Modifications apply to newly uploaded or reprocessed documents.</p>
+             */
+            public Builder chunkConfiguration(TextChunkConfiguration chunkConfiguration) {
+                this.chunkConfiguration = chunkConfiguration;
+                return this;
+            }
+
+            /**
+             * <p>Default value: 1024. text-embedding-v3 supports 64, 128, 256, 512, 768, and 1024. text-embedding-v4 supports 64, 128, 256, 512, 768, 1024, 1536, and 2048. qwen3.7-text-embedding supports 256, 512, 768, 1024, 1536, 2048, and 2560. qwen3.7-text-embedding-flash supports 256, 512, 768, and 1024. This parameter cannot be modified after creation.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1024</p>
+             */
+            public Builder embeddingDimension(Integer embeddingDimension) {
+                this.embeddingDimension = embeddingDimension;
+                return this;
+            }
+
+            /**
+             * <p>Optional in custom mode. If omitted, the default value is text-embedding-v4. Omit this parameter in intelligent mode. This parameter cannot be modified after creation.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>text-embedding-v4</p>
+             */
+            public Builder embeddingModel(String embeddingModel) {
+                this.embeddingModel = embeddingModel;
+                return this;
+            }
+
+            public Text build() {
+                return new Text(this);
+            } 
+
+        } 
+
+    }
+    /**
+     * 
+     * {@link ListKnowledgeBasesResponseBody} extends {@link TeaModel}
+     *
+     * <p>ListKnowledgeBasesResponseBody</p>
+     */
+    public static class Video extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("chunkStrategy")
+        private String chunkStrategy;
+
+        @com.aliyun.core.annotation.NameInMap("embeddingDimension")
+        private Integer embeddingDimension;
+
+        @com.aliyun.core.annotation.NameInMap("embeddingModel")
+        private String embeddingModel;
+
+        @com.aliyun.core.annotation.NameInMap("segmentSeconds")
+        @com.aliyun.core.annotation.Validation(maximum = 600, minimum = 1)
+        private Integer segmentSeconds;
+
+        private Video(Builder builder) {
+            this.chunkStrategy = builder.chunkStrategy;
+            this.embeddingDimension = builder.embeddingDimension;
+            this.embeddingModel = builder.embeddingModel;
+            this.segmentSeconds = builder.segmentSeconds;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static Video create() {
+            return builder().build();
+        }
+
+        /**
+         * @return chunkStrategy
+         */
+        public String getChunkStrategy() {
+            return this.chunkStrategy;
+        }
+
+        /**
+         * @return embeddingDimension
+         */
+        public Integer getEmbeddingDimension() {
+            return this.embeddingDimension;
+        }
+
+        /**
+         * @return embeddingModel
+         */
+        public String getEmbeddingModel() {
+            return this.embeddingModel;
+        }
+
+        /**
+         * @return segmentSeconds
+         */
+        public Integer getSegmentSeconds() {
+            return this.segmentSeconds;
+        }
+
+        public static final class Builder {
+            private String chunkStrategy; 
+            private Integer embeddingDimension; 
+            private String embeddingModel; 
+            private Integer segmentSeconds; 
+
+            private Builder() {
+            } 
+
+            private Builder(Video model) {
+                this.chunkStrategy = model.chunkStrategy;
+                this.embeddingDimension = model.embeddingDimension;
+                this.embeddingModel = model.embeddingModel;
+                this.segmentSeconds = model.segmentSeconds;
+            } 
+
+            /**
+             * <p>Default value: AUTO. Chunks the video automatically based on its content. If explicitly set to FIXED_DURATION, chunks the video by a fixed duration, and the last chunk retains the remaining duration.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>AUTO</p>
+             */
+            public Builder chunkStrategy(String chunkStrategy) {
+                this.chunkStrategy = chunkStrategy;
+                return this;
+            }
+
+            /**
+             * <p>If omitted, the value is selected by the system. Current default value: 1024. qwen3-vl-embedding supports 256, 512, 768, 1024, 1536, 2048, and 2560. qwen2.5-vl-embedding supports 512, 768, 1024, and 2048. tongyi-embedding-vision-plus supports 64, 128, 256, 512, 1024, and 1152.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1024</p>
+             */
+            public Builder embeddingDimension(Integer embeddingDimension) {
+                this.embeddingDimension = embeddingDimension;
+                return this;
+            }
+
+            /**
+             * <p>The embedding model used for video chunk frames. If omitted, the model is selected based on the region of the knowledge base. Select a model available in the current region.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>qwen3-vl-embedding</p>
+             */
+            public Builder embeddingModel(String embeddingModel) {
+                this.embeddingModel = embeddingModel;
+                return this;
+            }
+
+            /**
+             * <p>Required only when chunkStrategy is set to FIXED_DURATION. Valid values: integers from 1 to 600, in seconds. Do not specify this parameter for automatic chunking.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>6</p>
+             */
+            public Builder segmentSeconds(Integer segmentSeconds) {
+                this.segmentSeconds = segmentSeconds;
+                return this;
+            }
+
+            public Video build() {
+                return new Video(this);
+            } 
+
+        } 
+
+    }
+    /**
+     * 
+     * {@link ListKnowledgeBasesResponseBody} extends {@link TeaModel}
+     *
+     * <p>ListKnowledgeBasesResponseBody</p>
+     */
+    public static class Multimodal extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("assetTypes")
+        private java.util.List<String> assetTypes;
+
+        @com.aliyun.core.annotation.NameInMap("image")
+        private Image image;
+
+        @com.aliyun.core.annotation.NameInMap("text")
+        private Text text;
+
+        @com.aliyun.core.annotation.NameInMap("video")
+        private Video video;
+
+        private Multimodal(Builder builder) {
+            this.assetTypes = builder.assetTypes;
+            this.image = builder.image;
+            this.text = builder.text;
+            this.video = builder.video;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static Multimodal create() {
+            return builder().build();
+        }
+
+        /**
+         * @return assetTypes
+         */
+        public java.util.List<String> getAssetTypes() {
+            return this.assetTypes;
+        }
+
+        /**
+         * @return image
+         */
+        public Image getImage() {
+            return this.image;
+        }
+
+        /**
+         * @return text
+         */
+        public Text getText() {
+            return this.text;
+        }
+
+        /**
+         * @return video
+         */
+        public Video getVideo() {
+            return this.video;
+        }
+
+        public static final class Builder {
+            private java.util.List<String> assetTypes; 
+            private Image image; 
+            private Text text; 
+            private Video video; 
+
+            private Builder() {
+            } 
+
+            private Builder(Multimodal model) {
+                this.assetTypes = model.assetTypes;
+                this.image = model.image;
+                this.text = model.text;
+                this.video = model.video;
+            } 
+
+            /**
+             * <p>If this parameter is omitted or an empty array is passed during creation, all four types (DOCUMENT, IMAGE, AUDIO, and VIDEO) are supported by default. If a non-empty array is passed, only the listed types can be uploaded, and duplicates are not allowed. Pass [&quot;DOCUMENT&quot;] to allow only documents, or [&quot;IMAGE&quot;] to allow only standalone images. When documents are allowed, not selecting IMAGE does not affect the extraction and retrieval of embedded images in documents. This setting does not restrict query inputs. The response returns the actual allowed upload types.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>[&quot;IMAGE&quot;,&quot;VIDEO&quot;]</p>
+             */
+            public Builder assetTypes(java.util.List<String> assetTypes) {
+                this.assetTypes = assetTypes;
+                return this;
+            }
+
+            /**
+             * <p>Applies to embedded images in documents and standalone images. Omit the image parameter when using the default configurations.</p>
+             */
+            public Builder image(Image image) {
+                this.image = image;
+                return this;
+            }
+
+            /**
+             * <p>The text embedding model, dimension, and chunking configuration in custom mode. This parameter can be omitted during creation. This field is not returned in intelligent mode.</p>
+             */
+            public Builder text(Text text) {
+                this.text = text;
+                return this;
+            }
+
+            /**
+             * <p>This parameter can be set in Settings only when VIDEO upload is allowed. Omit the video parameter when using the default configurations.</p>
+             */
+            public Builder video(Video video) {
+                this.video = video;
+                return this;
+            }
+
+            public Multimodal build() {
+                return new Multimodal(this);
             } 
 
         } 
@@ -1058,7 +1772,7 @@ public class ListKnowledgeBasesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The fusion algorithm. RRF indicates reciprocal rank fusion, and WEIGHTED indicates weighted normalization fusion. This parameter takes effect only when the search mode is HYBRID. The system default value is RRF.</p>
+             * <p>RRF indicates reciprocal rank fusion, and WEIGHTED indicates weighted normalization fusion. This parameter takes effect only for HYBRID search. The system default value is RRF.</p>
              * 
              * <strong>example:</strong>
              * <p>RRF</p>
@@ -1069,7 +1783,7 @@ public class ListKnowledgeBasesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>This parameter applies to all three search modes. An explicit specification in the request overrides this configuration. If neither is configured, the value is false.</p>
+             * <p>Applies to all three search modes. This configuration is overridden if explicitly specified in the request. If neither is configured, the value is false.</p>
              * 
              * <strong>example:</strong>
              * <p>false</p>
@@ -1080,7 +1794,7 @@ public class ListKnowledgeBasesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Supports qwen3-rerank, qwen3.7-text-rerank, gte-rerank-v2, and qwen3-vl-rerank. The request configuration takes precedence over this configuration. If neither is configured, qwen3-rerank is used.</p>
+             * <p>Supported models: qwen3-rerank, qwen3.7-text-rerank, gte-rerank-v2, and qwen3-vl-rerank. The request configuration takes precedence over this configuration. If neither is configured, qwen3-rerank is used.</p>
              * 
              * <strong>example:</strong>
              * <p>qwen3-rerank</p>
@@ -1102,7 +1816,7 @@ public class ListKnowledgeBasesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The maximum number of results to return is 100. The request configuration takes precedence over the knowledge base configuration. If neither is configured, 10 is used. The actual number of results may be less than this value after filtering by permissions and published versions.</p>
+             * <p>A maximum of 100 results are returned. The request configuration takes precedence over the knowledge base configuration. If neither is configured, 10 is used. The actual number of results may be less than this value after permission and published version filtering.</p>
              * 
              * <strong>example:</strong>
              * <p>20</p>
@@ -1113,7 +1827,7 @@ public class ListKnowledgeBasesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The vector branch weight for WEIGHTED. The system default value is 0.7. The keyword branch weight is 1 minus this value.</p>
+             * <p>The vector weight for WEIGHTED fusion. The system default value is 0.7. The keyword weight is 1 minus this value.</p>
              * 
              * <strong>example:</strong>
              * <p>0.7</p>
@@ -1137,8 +1851,15 @@ public class ListKnowledgeBasesResponseBody extends TeaModel {
      * <p>ListKnowledgeBasesResponseBody</p>
      */
     public static class Items extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("assetTagsEnabled")
+        private Boolean assetTagsEnabled;
+
         @com.aliyun.core.annotation.NameInMap("chunkConfiguration")
+        @Deprecated
         private ChunkConfiguration chunkConfiguration;
+
+        @com.aliyun.core.annotation.NameInMap("configurationMode")
+        private String configurationMode;
 
         @com.aliyun.core.annotation.NameInMap("createdAt")
         private String createdAt;
@@ -1147,9 +1868,11 @@ public class ListKnowledgeBasesResponseBody extends TeaModel {
         private String description;
 
         @com.aliyun.core.annotation.NameInMap("embeddingDimension")
+        @Deprecated
         private Integer embeddingDimension;
 
         @com.aliyun.core.annotation.NameInMap("embeddingModel")
+        @Deprecated
         private String embeddingModel;
 
         @com.aliyun.core.annotation.NameInMap("encryption")
@@ -1163,6 +1886,9 @@ public class ListKnowledgeBasesResponseBody extends TeaModel {
 
         @com.aliyun.core.annotation.NameInMap("metadataSchema")
         private java.util.List<MetadataSchema> metadataSchema;
+
+        @com.aliyun.core.annotation.NameInMap("multimodal")
+        private Multimodal multimodal;
 
         @com.aliyun.core.annotation.NameInMap("name")
         private String name;
@@ -1186,7 +1912,9 @@ public class ListKnowledgeBasesResponseBody extends TeaModel {
         private String workspaceId;
 
         private Items(Builder builder) {
+            this.assetTagsEnabled = builder.assetTagsEnabled;
             this.chunkConfiguration = builder.chunkConfiguration;
+            this.configurationMode = builder.configurationMode;
             this.createdAt = builder.createdAt;
             this.description = builder.description;
             this.embeddingDimension = builder.embeddingDimension;
@@ -1195,6 +1923,7 @@ public class ListKnowledgeBasesResponseBody extends TeaModel {
             this.knowledgeBaseId = builder.knowledgeBaseId;
             this.lastError = builder.lastError;
             this.metadataSchema = builder.metadataSchema;
+            this.multimodal = builder.multimodal;
             this.name = builder.name;
             this.regionId = builder.regionId;
             this.searchConfiguration = builder.searchConfiguration;
@@ -1213,10 +1942,24 @@ public class ListKnowledgeBasesResponseBody extends TeaModel {
         }
 
         /**
+         * @return assetTagsEnabled
+         */
+        public Boolean getAssetTagsEnabled() {
+            return this.assetTagsEnabled;
+        }
+
+        /**
          * @return chunkConfiguration
          */
         public ChunkConfiguration getChunkConfiguration() {
             return this.chunkConfiguration;
+        }
+
+        /**
+         * @return configurationMode
+         */
+        public String getConfigurationMode() {
+            return this.configurationMode;
         }
 
         /**
@@ -1276,6 +2019,13 @@ public class ListKnowledgeBasesResponseBody extends TeaModel {
         }
 
         /**
+         * @return multimodal
+         */
+        public Multimodal getMultimodal() {
+            return this.multimodal;
+        }
+
+        /**
          * @return name
          */
         public String getName() {
@@ -1325,7 +2075,9 @@ public class ListKnowledgeBasesResponseBody extends TeaModel {
         }
 
         public static final class Builder {
+            private Boolean assetTagsEnabled; 
             private ChunkConfiguration chunkConfiguration; 
+            private String configurationMode; 
             private String createdAt; 
             private String description; 
             private Integer embeddingDimension; 
@@ -1334,6 +2086,7 @@ public class ListKnowledgeBasesResponseBody extends TeaModel {
             private String knowledgeBaseId; 
             private LastError lastError; 
             private java.util.List<MetadataSchema> metadataSchema; 
+            private Multimodal multimodal; 
             private String name; 
             private String regionId; 
             private SearchConfiguration searchConfiguration; 
@@ -1346,7 +2099,9 @@ public class ListKnowledgeBasesResponseBody extends TeaModel {
             } 
 
             private Builder(Items model) {
+                this.assetTagsEnabled = model.assetTagsEnabled;
                 this.chunkConfiguration = model.chunkConfiguration;
+                this.configurationMode = model.configurationMode;
                 this.createdAt = model.createdAt;
                 this.description = model.description;
                 this.embeddingDimension = model.embeddingDimension;
@@ -1355,6 +2110,7 @@ public class ListKnowledgeBasesResponseBody extends TeaModel {
                 this.knowledgeBaseId = model.knowledgeBaseId;
                 this.lastError = model.lastError;
                 this.metadataSchema = model.metadataSchema;
+                this.multimodal = model.multimodal;
                 this.name = model.name;
                 this.regionId = model.regionId;
                 this.searchConfiguration = model.searchConfiguration;
@@ -1365,7 +2121,18 @@ public class ListKnowledgeBasesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The valid configuration with parsed default values. This configuration only affects subsequently uploaded or explicitly reprocessed assets.</p>
+             * <p>Specifies whether asset tags can be set and used for filtering through the tags parameter of SearchKnowledgeBase.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>true</p>
+             */
+            public Builder assetTagsEnabled(Boolean assetTagsEnabled) {
+                this.assetTagsEnabled = assetTagsEnabled;
+                return this;
+            }
+
+            /**
+             * <p>The valid configuration with default values resolved. This configuration only affects subsequently uploaded or explicitly reprocessed assets.</p>
              */
             public Builder chunkConfiguration(ChunkConfiguration chunkConfiguration) {
                 this.chunkConfiguration = chunkConfiguration;
@@ -1373,7 +2140,18 @@ public class ListKnowledgeBasesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ISO 8601 UTC time.</p>
+             * <p>The configuration mode selected during creation. AUTO indicates intelligent configuration, and CUSTOM indicates custom configuration. This mode cannot be changed after creation.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>AUTO</p>
+             */
+            public Builder configurationMode(String configurationMode) {
+                this.configurationMode = configurationMode;
+                return this;
+            }
+
+            /**
+             * <p>The time in ISO 8601 UTC format.</p>
              * 
              * <strong>example:</strong>
              * <p>2026-10-27T02:00:00Z</p>
@@ -1395,7 +2173,7 @@ public class ListKnowledgeBasesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The effective vector dimensions. Default value: 1024. This value cannot be modified after creation.</p>
+             * <p>The vector dimensions that actually take effect. Default value: 1024. This parameter cannot be modified after creation.</p>
              * 
              * <strong>example:</strong>
              * <p>1024</p>
@@ -1406,7 +2184,7 @@ public class ListKnowledgeBasesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the effective model. This value cannot be modified after creation. Default value: text-embedding-v4.</p>
+             * <p>The name of the model that actually takes effect. This parameter cannot be modified after creation. Default value: text-embedding-v4.</p>
              * 
              * <strong>example:</strong>
              * <p>text-embedding-v4</p>
@@ -1417,7 +2195,7 @@ public class ListKnowledgeBasesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The masked configuration for the customer-managed key knowledge base. Query the details for the real-time key usage status.</p>
+             * <p>The encryption configuration of the knowledge base. To query the real-time key usage status, call GetKnowledgeBase.</p>
              */
             public Builder encryption(Encryption encryption) {
                 this.encryption = encryption;
@@ -1425,7 +2203,7 @@ public class ListKnowledgeBasesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The stable knowledge base ID generated by the platform. This ID is persistently bound to the tenantId and workspaceId. Queries and modifications must validate all three identifiers simultaneously. Access based solely on the ID is not allowed.</p>
+             * <p>The stable knowledge base ID generated by the platform. It is persistently bound to the tenantId and workspaceId. Queries and modifications must verify all three identifiers simultaneously. Access based solely on the ID is not allowed.</p>
              * 
              * <strong>example:</strong>
              * <p>kb-001</p>
@@ -1436,7 +2214,7 @@ public class ListKnowledgeBasesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The masked error summary when a lifecycle operation fails.</p>
+             * <p>The desensitized error summary when a lifecycle operation fails.</p>
              */
             public Builder lastError(LastError lastError) {
                 this.lastError = lastError;
@@ -1444,10 +2222,18 @@ public class ListKnowledgeBasesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The metadata schema is determined upon creation and cannot be modified after creation. It includes constant or system variable configurations.</p>
+             * <p>The metadata field definitions. These are determined upon creation and cannot be modified afterward. They include configurations for constants or system variables.</p>
              */
             public Builder metadataSchema(java.util.List<MetadataSchema> metadataSchema) {
                 this.metadataSchema = metadataSchema;
+                return this;
+            }
+
+            /**
+             * <p>In intelligent mode, only the actually allowed file types (assetTypes) are returned. In custom mode, text configurations are returned through multimodal.text, and enabled image and video configurations are also returned. When creating a multimodal knowledge base, if any of embeddingModel, embeddingDimension, or chunkConfiguration is passed at the top level, the response also returns these three items at the top level. Updates do not change the return location.</p>
+             */
+            public Builder multimodal(Multimodal multimodal) {
+                this.multimodal = multimodal;
                 return this;
             }
 
@@ -1463,7 +2249,7 @@ public class ListKnowledgeBasesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The region where the knowledge base is located. It is consistent with the workspace to which it belongs and is maintained by the server.</p>
+             * <p>The region where the knowledge base is located. This matches the region of the associated workspace and is maintained by the server.</p>
              * 
              * <strong>example:</strong>
              * <p>cn-hangzhou</p>
@@ -1474,7 +2260,7 @@ public class ListKnowledgeBasesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The valid search configuration with parsed platform default values. This configuration can be overridden by a single search request.</p>
+             * <p>The valid search configuration with platform default values resolved. This configuration can be overridden by a single search request.</p>
              */
             public Builder searchConfiguration(SearchConfiguration searchConfiguration) {
                 this.searchConfiguration = searchConfiguration;
@@ -1482,7 +2268,7 @@ public class ListKnowledgeBasesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The lifecycle status. You can call the GetKnowledgeBase and ListKnowledgeBases operations to query the creation progress: Creating indicates that the creation is in progress, Active indicates that the creation is successful, and CreateFailed indicates that the creation failed. A deletion acceptance response may return Deleting, DeleteFailed, or Deleted. After a deletion is accepted, GetKnowledgeBase returns a resource not found error, ListKnowledgeBases no longer displays the resource, and the backend continues the cleanup process. For the cause of a creation failure, refer to lastError.</p>
+             * <p>You can call the GetKnowledgeBase and ListKnowledgeBases operations to query the creation progress. Creating indicates that the knowledge base is being created, Active indicates that the creation is successful, and CreateFailed indicates that the creation failed. The deletion acceptance response may return Deleting, DeleteFailed, or Deleted. After a deletion request is accepted, GetKnowledgeBase returns a resource not found error, ListKnowledgeBases no longer displays the resource, and the backend continues cleanup. For the cause of a creation failure, see lastError.</p>
              * 
              * <strong>example:</strong>
              * <p>Active</p>
@@ -1493,7 +2279,7 @@ public class ListKnowledgeBasesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The read-only tenant ownership. This value is parsed by Magic based on the trusted gateway call identity and bound during creation. It matches the tenant of the associated workspace. Client-specified values or modifications are not accepted.</p>
+             * <p>The read-only tenant to which the resource belongs. It is resolved by Magic based on the trusted gateway call identity and bound during creation. It matches the tenant of the associated workspace. Client-specified or modified values are not accepted.</p>
              * 
              * <strong>example:</strong>
              * <p>1234567890123456</p>
@@ -1504,7 +2290,7 @@ public class ListKnowledgeBasesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ISO 8601 UTC time.</p>
+             * <p>The time in ISO 8601 UTC format.</p>
              * 
              * <strong>example:</strong>
              * <p>2026-10-27T02:05:00Z</p>

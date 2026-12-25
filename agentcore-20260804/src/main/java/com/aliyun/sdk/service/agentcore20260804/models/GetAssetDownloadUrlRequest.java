@@ -90,7 +90,7 @@ public class GetAssetDownloadUrlRequest extends Request {
         } 
 
         /**
-         * <p>The ID of the workspace. Magic resolves the tenantId from the trusted gateway and validates workspace ownership. Knowledge bases are created or accessed within this tenant and workspace. Cross-tenant queries cannot be performed based only on knowledgeBaseId.</p>
+         * <p>The AgentCore workspace ID. Magic resolves the tenant ID and validates workspace ownership through a trusted gateway call. Knowledge bases are created or accessed within this tenant and workspace. Cross-tenant queries are not supported based solely on the knowledge base ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -116,7 +116,7 @@ public class GetAssetDownloadUrlRequest extends Request {
         }
 
         /**
-         * <p>The ID of the asset for which you want to download the published original file.</p>
+         * <p>The ID of the asset whose published original file is to be downloaded.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

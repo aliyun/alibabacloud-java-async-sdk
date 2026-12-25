@@ -618,6 +618,9 @@ public class CompleteAssetUploadResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("assetId")
         private String assetId;
 
+        @com.aliyun.core.annotation.NameInMap("audioChunkCount")
+        private Integer audioChunkCount;
+
         @com.aliyun.core.annotation.NameInMap("chunkConfiguration")
         private ChunkConfiguration chunkConfiguration;
 
@@ -630,11 +633,17 @@ public class CompleteAssetUploadResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("createdAt")
         private String createdAt;
 
+        @com.aliyun.core.annotation.NameInMap("durationMs")
+        private Long durationMs;
+
         @com.aliyun.core.annotation.NameInMap("enabled")
         private Boolean enabled;
 
         @com.aliyun.core.annotation.NameInMap("fileName")
         private String fileName;
+
+        @com.aliyun.core.annotation.NameInMap("imageChunkCount")
+        private Integer imageChunkCount;
 
         @com.aliyun.core.annotation.NameInMap("knowledgeBaseId")
         private String knowledgeBaseId;
@@ -666,20 +675,29 @@ public class CompleteAssetUploadResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("status")
         private String status;
 
+        @com.aliyun.core.annotation.NameInMap("tags")
+        private java.util.List<String> tags;
+
         @com.aliyun.core.annotation.NameInMap("updatedAt")
         private String updatedAt;
+
+        @com.aliyun.core.annotation.NameInMap("videoChunkCount")
+        private Integer videoChunkCount;
 
         @com.aliyun.core.annotation.NameInMap("workspaceId")
         private String workspaceId;
 
         private Data(Builder builder) {
             this.assetId = builder.assetId;
+            this.audioChunkCount = builder.audioChunkCount;
             this.chunkConfiguration = builder.chunkConfiguration;
             this.chunkCount = builder.chunkCount;
             this.contentType = builder.contentType;
             this.createdAt = builder.createdAt;
+            this.durationMs = builder.durationMs;
             this.enabled = builder.enabled;
             this.fileName = builder.fileName;
+            this.imageChunkCount = builder.imageChunkCount;
             this.knowledgeBaseId = builder.knowledgeBaseId;
             this.lastError = builder.lastError;
             this.metadata = builder.metadata;
@@ -690,7 +708,9 @@ public class CompleteAssetUploadResponseBody extends TeaModel {
             this.sourceType = builder.sourceType;
             this.sourceUri = builder.sourceUri;
             this.status = builder.status;
+            this.tags = builder.tags;
             this.updatedAt = builder.updatedAt;
+            this.videoChunkCount = builder.videoChunkCount;
             this.workspaceId = builder.workspaceId;
         }
 
@@ -707,6 +727,13 @@ public class CompleteAssetUploadResponseBody extends TeaModel {
          */
         public String getAssetId() {
             return this.assetId;
+        }
+
+        /**
+         * @return audioChunkCount
+         */
+        public Integer getAudioChunkCount() {
+            return this.audioChunkCount;
         }
 
         /**
@@ -738,6 +765,13 @@ public class CompleteAssetUploadResponseBody extends TeaModel {
         }
 
         /**
+         * @return durationMs
+         */
+        public Long getDurationMs() {
+            return this.durationMs;
+        }
+
+        /**
          * @return enabled
          */
         public Boolean getEnabled() {
@@ -749,6 +783,13 @@ public class CompleteAssetUploadResponseBody extends TeaModel {
          */
         public String getFileName() {
             return this.fileName;
+        }
+
+        /**
+         * @return imageChunkCount
+         */
+        public Integer getImageChunkCount() {
+            return this.imageChunkCount;
         }
 
         /**
@@ -822,10 +863,24 @@ public class CompleteAssetUploadResponseBody extends TeaModel {
         }
 
         /**
+         * @return tags
+         */
+        public java.util.List<String> getTags() {
+            return this.tags;
+        }
+
+        /**
          * @return updatedAt
          */
         public String getUpdatedAt() {
             return this.updatedAt;
+        }
+
+        /**
+         * @return videoChunkCount
+         */
+        public Integer getVideoChunkCount() {
+            return this.videoChunkCount;
         }
 
         /**
@@ -837,12 +892,15 @@ public class CompleteAssetUploadResponseBody extends TeaModel {
 
         public static final class Builder {
             private String assetId; 
+            private Integer audioChunkCount; 
             private ChunkConfiguration chunkConfiguration; 
             private Integer chunkCount; 
             private String contentType; 
             private String createdAt; 
+            private Long durationMs; 
             private Boolean enabled; 
             private String fileName; 
+            private Integer imageChunkCount; 
             private String knowledgeBaseId; 
             private LastError lastError; 
             private java.util.List<Metadata> metadata; 
@@ -853,7 +911,9 @@ public class CompleteAssetUploadResponseBody extends TeaModel {
             private String sourceType; 
             private String sourceUri; 
             private String status; 
+            private java.util.List<String> tags; 
             private String updatedAt; 
+            private Integer videoChunkCount; 
             private String workspaceId; 
 
             private Builder() {
@@ -861,12 +921,15 @@ public class CompleteAssetUploadResponseBody extends TeaModel {
 
             private Builder(Data model) {
                 this.assetId = model.assetId;
+                this.audioChunkCount = model.audioChunkCount;
                 this.chunkConfiguration = model.chunkConfiguration;
                 this.chunkCount = model.chunkCount;
                 this.contentType = model.contentType;
                 this.createdAt = model.createdAt;
+                this.durationMs = model.durationMs;
                 this.enabled = model.enabled;
                 this.fileName = model.fileName;
+                this.imageChunkCount = model.imageChunkCount;
                 this.knowledgeBaseId = model.knowledgeBaseId;
                 this.lastError = model.lastError;
                 this.metadata = model.metadata;
@@ -877,7 +940,9 @@ public class CompleteAssetUploadResponseBody extends TeaModel {
                 this.sourceType = model.sourceType;
                 this.sourceUri = model.sourceUri;
                 this.status = model.status;
+                this.tags = model.tags;
                 this.updatedAt = model.updatedAt;
+                this.videoChunkCount = model.videoChunkCount;
                 this.workspaceId = model.workspaceId;
             } 
 
@@ -889,6 +954,17 @@ public class CompleteAssetUploadResponseBody extends TeaModel {
              */
             public Builder assetId(String assetId) {
                 this.assetId = assetId;
+                return this;
+            }
+
+            /**
+             * <p>当前已发布的音频片段数量。</p>
+             * 
+             * <strong>example:</strong>
+             * <p>0</p>
+             */
+            public Builder audioChunkCount(Integer audioChunkCount) {
+                this.audioChunkCount = audioChunkCount;
                 return this;
             }
 
@@ -934,6 +1010,17 @@ public class CompleteAssetUploadResponseBody extends TeaModel {
             }
 
             /**
+             * <p>音频或视频总时长，单位为毫秒。</p>
+             * 
+             * <strong>example:</strong>
+             * <p>3600000</p>
+             */
+            public Builder durationMs(Long durationMs) {
+                this.durationMs = durationMs;
+                return this;
+            }
+
+            /**
              * <p>Specifies whether the asset is enabled. If disabled, the asset does not participate in regular viewing, retrieval, and downloading. Management APIs are still controlled by management permissions.</p>
              * 
              * <strong>example:</strong>
@@ -952,6 +1039,17 @@ public class CompleteAssetUploadResponseBody extends TeaModel {
              */
             public Builder fileName(String fileName) {
                 this.fileName = fileName;
+                return this;
+            }
+
+            /**
+             * <p>当前已发布结果中独立图片和文档内嵌图片的切片数。无已发布图片时为 0。</p>
+             * 
+             * <strong>example:</strong>
+             * <p>2</p>
+             */
+            public Builder imageChunkCount(Integer imageChunkCount) {
+                this.imageChunkCount = imageChunkCount;
                 return this;
             }
 
@@ -1063,6 +1161,17 @@ public class CompleteAssetUploadResponseBody extends TeaModel {
             }
 
             /**
+             * <p>当前已发布的资产标签，未打标签时为空数组。</p>
+             * 
+             * <strong>example:</strong>
+             * <p>[&quot;设备维护&quot;]</p>
+             */
+            public Builder tags(java.util.List<String> tags) {
+                this.tags = tags;
+                return this;
+            }
+
+            /**
              * <p>The creation time in ISO 8601 UTC format.</p>
              * 
              * <strong>example:</strong>
@@ -1070,6 +1179,17 @@ public class CompleteAssetUploadResponseBody extends TeaModel {
              */
             public Builder updatedAt(String updatedAt) {
                 this.updatedAt = updatedAt;
+                return this;
+            }
+
+            /**
+             * <p>已发布的视频片段数量，代表帧不单独计数。</p>
+             * 
+             * <strong>example:</strong>
+             * <p>120</p>
+             */
+            public Builder videoChunkCount(Integer videoChunkCount) {
+                this.videoChunkCount = videoChunkCount;
                 return this;
             }
 

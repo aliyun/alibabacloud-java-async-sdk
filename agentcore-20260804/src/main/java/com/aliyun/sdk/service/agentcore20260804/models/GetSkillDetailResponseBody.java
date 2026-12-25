@@ -673,7 +673,10 @@ public class GetSkillDetailResponseBody extends TeaModel {
             }
 
             /**
-             * displayName.
+             * <p>The display name of the skill. This value is null if not configured.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Code Review Assistant</p>
              */
             public Builder displayName(String displayName) {
                 this.displayName = displayName;

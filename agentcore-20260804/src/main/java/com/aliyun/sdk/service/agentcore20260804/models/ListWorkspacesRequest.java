@@ -114,7 +114,7 @@ public class ListWorkspacesRequest extends Request {
         }
 
         /**
-         * <p>The cursor used to query the next page.</p>
+         * <p>The cursor for querying the next page.</p>
          * 
          * <strong>example:</strong>
          * <p>d29ya3NwYWNlLW9mZnNldDoyMA</p>
@@ -126,7 +126,7 @@ public class ListWorkspacesRequest extends Request {
         }
 
         /**
-         * <p>If specified, only workspaces that belong to the resource group are returned.</p>
+         * <p>If specified, only workspaces that belong to this resource group are returned.</p>
          * 
          * <strong>example:</strong>
          * <p>rg-acfm1234567890</p>

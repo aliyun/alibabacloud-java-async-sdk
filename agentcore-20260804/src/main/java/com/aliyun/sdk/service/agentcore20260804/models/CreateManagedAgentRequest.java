@@ -136,6 +136,12 @@ public class CreateManagedAgentRequest extends Request {
      * <p>CreateManagedAgentRequest</p>
      */
     public static class AgenticFsMounts extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("accessPointId")
+        private String accessPointId;
+
+        @com.aliyun.core.annotation.NameInMap("fileSystemId")
+        private String fileSystemId;
+
         @com.aliyun.core.annotation.NameInMap("mountPath")
         private String mountPath;
 
@@ -149,6 +155,8 @@ public class CreateManagedAgentRequest extends Request {
         private String server;
 
         private AgenticFsMounts(Builder builder) {
+            this.accessPointId = builder.accessPointId;
+            this.fileSystemId = builder.fileSystemId;
             this.mountPath = builder.mountPath;
             this.path = builder.path;
             this.readOnly = builder.readOnly;
@@ -161,6 +169,20 @@ public class CreateManagedAgentRequest extends Request {
 
         public static AgenticFsMounts create() {
             return builder().build();
+        }
+
+        /**
+         * @return accessPointId
+         */
+        public String getAccessPointId() {
+            return this.accessPointId;
+        }
+
+        /**
+         * @return fileSystemId
+         */
+        public String getFileSystemId() {
+            return this.fileSystemId;
         }
 
         /**
@@ -192,6 +214,8 @@ public class CreateManagedAgentRequest extends Request {
         }
 
         public static final class Builder {
+            private String accessPointId; 
+            private String fileSystemId; 
             private String mountPath; 
             private String path; 
             private Boolean readOnly; 
@@ -201,11 +225,29 @@ public class CreateManagedAgentRequest extends Request {
             } 
 
             private Builder(AgenticFsMounts model) {
+                this.accessPointId = model.accessPointId;
+                this.fileSystemId = model.fileSystemId;
                 this.mountPath = model.mountPath;
                 this.path = model.path;
                 this.readOnly = model.readOnly;
                 this.server = model.server;
             } 
+
+            /**
+             * accessPointId.
+             */
+            public Builder accessPointId(String accessPointId) {
+                this.accessPointId = accessPointId;
+                return this;
+            }
+
+            /**
+             * fileSystemId.
+             */
+            public Builder fileSystemId(String fileSystemId) {
+                this.fileSystemId = fileSystemId;
+                return this;
+            }
 
             /**
              * <p>The absolute mount path in the container, such as /data/train. Mount targets must not be duplicated or overlap in parent-child relationships, and must avoid platform-reserved directories.</p>
