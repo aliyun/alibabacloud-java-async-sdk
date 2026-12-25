@@ -45,6 +45,10 @@ public class ListAgentUsageConversationsRequest extends Request {
     @com.aliyun.core.annotation.NameInMap("Sources")
     private String sources;
 
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("UsageTypes")
+    private String usageTypes;
+
     private ListAgentUsageConversationsRequest(Builder builder) {
         super(builder);
         this.channelIds = builder.channelIds;
@@ -54,6 +58,7 @@ public class ListAgentUsageConversationsRequest extends Request {
         this.month = builder.month;
         this.pageNumber = builder.pageNumber;
         this.sources = builder.sources;
+        this.usageTypes = builder.usageTypes;
     }
 
     public static Builder builder() {
@@ -118,6 +123,13 @@ public class ListAgentUsageConversationsRequest extends Request {
         return this.sources;
     }
 
+    /**
+     * @return usageTypes
+     */
+    public String getUsageTypes() {
+        return this.usageTypes;
+    }
+
     public static final class Builder extends Request.Builder<ListAgentUsageConversationsRequest, Builder> {
         private String channelIds; 
         private String cursor; 
@@ -126,6 +138,7 @@ public class ListAgentUsageConversationsRequest extends Request {
         private String month; 
         private Integer pageNumber; 
         private String sources; 
+        private String usageTypes; 
 
         private Builder() {
             super();
@@ -140,6 +153,7 @@ public class ListAgentUsageConversationsRequest extends Request {
             this.month = request.month;
             this.pageNumber = request.pageNumber;
             this.sources = request.sources;
+            this.usageTypes = request.usageTypes;
         } 
 
         /**
@@ -223,6 +237,18 @@ public class ListAgentUsageConversationsRequest extends Request {
         public Builder sources(String sources) {
             this.putQueryParameter("Sources", sources);
             this.sources = sources;
+            return this;
+        }
+
+        /**
+         * <p>Filters the usage types aggregated by session or task. Valid values: free, postpay, included, and mixed. Separate multiple values with commas. Only the specified types are matched. The total count is calculated and the results are paginated after filtering.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>postpay</p>
+         */
+        public Builder usageTypes(String usageTypes) {
+            this.putQueryParameter("UsageTypes", usageTypes);
+            this.usageTypes = usageTypes;
             return this;
         }
 
