@@ -963,6 +963,15 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<DescribeIpAbroadCountryInfosResponse> describeIpAbroadCountryInfos(DescribeIpAbroadCountryInfosRequest request);
 
     /**
+     * <b>description</b> :
+     * <p>Before calling this operation, ensure that the WAF instance uses the pay-as-you-go billing method and the Log Service feature is enabled. You can call the <a href="https://help.aliyun.com/document_detail/433756.html">DescribeInstance</a> operation to query the instance details. If the returned Edition parameter is default_version, the instance uses the pay-as-you-go billing method. If the instance does not use the pay-as-you-go billing method, this operation is not supported, and you must purchase a new WAF instance. If the returned Details.LogService parameter is true, Log Service is enabled. If Log Service is not enabled, log on to the WAF console and upgrade the instance to enable the feature.</p>
+     * 
+     * @param request the request parameters of DescribeLogAutoScalePolicy  DescribeLogAutoScalePolicyRequest
+     * @return DescribeLogAutoScalePolicyResponse
+     */
+    CompletableFuture<DescribeLogAutoScalePolicyResponse> describeLogAutoScalePolicy(DescribeLogAutoScalePolicyRequest request);
+
+    /**
      * @param request the request parameters of DescribeLogDeliveryConfig  DescribeLogDeliveryConfigRequest
      * @return DescribeLogDeliveryConfigResponse
      */
@@ -1645,6 +1654,15 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return ModifyHybridCloudServerResponse
      */
     CompletableFuture<ModifyHybridCloudServerResponse> modifyHybridCloudServer(ModifyHybridCloudServerRequest request);
+
+    /**
+     * <b>description</b> :
+     * <p>Before calling this operation, make sure that the WAF instance is a pay-as-you-go instance and the Log Service feature is enabled. You can call the <a href="https://help.aliyun.com/document_detail/433756.html">DescribeInstance</a> operation to query the instance details. If the returned Edition parameter is set to default_version, the instance is a pay-as-you-go instance. If the instance is not a pay-as-you-go instance, this operation is not supported. In this case, purchase a new WAF instance. If the returned Details.LogService parameter is set to true, the Log Service feature is enabled. If the feature is not enabled, log on to the WAF console and upgrade the instance to enable the feature.</p>
+     * 
+     * @param request the request parameters of ModifyLogAutoScalePolicy  ModifyLogAutoScalePolicyRequest
+     * @return ModifyLogAutoScalePolicyResponse
+     */
+    CompletableFuture<ModifyLogAutoScalePolicyResponse> modifyLogAutoScalePolicy(ModifyLogAutoScalePolicyRequest request);
 
     /**
      * <b>description</b> :

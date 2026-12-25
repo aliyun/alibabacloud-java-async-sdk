@@ -2652,6 +2652,27 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Before calling this operation, ensure that the WAF instance uses the pay-as-you-go billing method and the Log Service feature is enabled. You can call the <a href="https://help.aliyun.com/document_detail/433756.html">DescribeInstance</a> operation to query the instance details. If the returned Edition parameter is default_version, the instance uses the pay-as-you-go billing method. If the instance does not use the pay-as-you-go billing method, this operation is not supported, and you must purchase a new WAF instance. If the returned Details.LogService parameter is true, Log Service is enabled. If Log Service is not enabled, log on to the WAF console and upgrade the instance to enable the feature.</p>
+     * 
+     * @param request the request parameters of DescribeLogAutoScalePolicy  DescribeLogAutoScalePolicyRequest
+     * @return DescribeLogAutoScalePolicyResponse
+     */
+    @Override
+    public CompletableFuture<DescribeLogAutoScalePolicyResponse> describeLogAutoScalePolicy(DescribeLogAutoScalePolicyRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("DescribeLogAutoScalePolicy").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(DescribeLogAutoScalePolicyResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<DescribeLogAutoScalePolicyResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
      * @param request the request parameters of DescribeLogDeliveryConfig  DescribeLogDeliveryConfigRequest
      * @return DescribeLogDeliveryConfigResponse
      */
@@ -4518,6 +4539,27 @@ public final class DefaultAsyncClient implements AsyncClient {
             return this.handler.execute(params);
         } catch (Exception e) {
             CompletableFuture<ModifyHybridCloudServerResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Before calling this operation, make sure that the WAF instance is a pay-as-you-go instance and the Log Service feature is enabled. You can call the <a href="https://help.aliyun.com/document_detail/433756.html">DescribeInstance</a> operation to query the instance details. If the returned Edition parameter is set to default_version, the instance is a pay-as-you-go instance. If the instance is not a pay-as-you-go instance, this operation is not supported. In this case, purchase a new WAF instance. If the returned Details.LogService parameter is set to true, the Log Service feature is enabled. If the feature is not enabled, log on to the WAF console and upgrade the instance to enable the feature.</p>
+     * 
+     * @param request the request parameters of ModifyLogAutoScalePolicy  ModifyLogAutoScalePolicyRequest
+     * @return ModifyLogAutoScalePolicyResponse
+     */
+    @Override
+    public CompletableFuture<ModifyLogAutoScalePolicyResponse> modifyLogAutoScalePolicy(ModifyLogAutoScalePolicyRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("ModifyLogAutoScalePolicy").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(ModifyLogAutoScalePolicyResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<ModifyLogAutoScalePolicyResponse> future = new CompletableFuture<>();
             future.completeExceptionally(e);
             return future;
         }

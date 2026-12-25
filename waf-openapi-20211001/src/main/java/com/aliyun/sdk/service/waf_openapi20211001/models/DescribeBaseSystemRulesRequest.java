@@ -18,6 +18,10 @@ import com.aliyun.sdk.gateway.pop.models.*;
  */
 public class DescribeBaseSystemRulesRequest extends Request {
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("Category")
+    private String category;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("DetectType")
     private String detectType;
 
@@ -76,6 +80,7 @@ public class DescribeBaseSystemRulesRequest extends Request {
 
     private DescribeBaseSystemRulesRequest(Builder builder) {
         super(builder);
+        this.category = builder.category;
         this.detectType = builder.detectType;
         this.instanceId = builder.instanceId;
         this.lang = builder.lang;
@@ -103,6 +108,13 @@ public class DescribeBaseSystemRulesRequest extends Request {
 @Override
     public Builder toBuilder() {
         return new Builder(this);
+    }
+
+    /**
+     * @return category
+     */
+    public String getCategory() {
+        return this.category;
     }
 
     /**
@@ -204,6 +216,7 @@ public class DescribeBaseSystemRulesRequest extends Request {
     }
 
     public static final class Builder extends Request.Builder<DescribeBaseSystemRulesRequest, Builder> {
+        private String category; 
         private String detectType; 
         private String instanceId; 
         private String lang; 
@@ -225,6 +238,7 @@ public class DescribeBaseSystemRulesRequest extends Request {
 
         private Builder(DescribeBaseSystemRulesRequest request) {
             super(request);
+            this.category = request.category;
             this.detectType = request.detectType;
             this.instanceId = request.instanceId;
             this.lang = request.lang;
@@ -240,6 +254,22 @@ public class DescribeBaseSystemRulesRequest extends Request {
             this.ruleStatus = request.ruleStatus;
             this.templateId = request.templateId;
         } 
+
+        /**
+         * <p>The system rule category. Valid values:</p>
+         * <ul>
+         * <li><strong>request</strong> (default): Inbound rules.</li>
+         * <li><strong>full_transaction</strong>: Bidirectional rules.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>request</p>
+         */
+        public Builder category(String category) {
+            this.putQueryParameter("Category", category);
+            this.category = category;
+            return this;
+        }
 
         /**
          * <p>The detection module. Valid values:</p>

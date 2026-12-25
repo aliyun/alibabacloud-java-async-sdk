@@ -122,6 +122,9 @@ public class DescribeBaseSystemRulesResponseBody extends TeaModel {
      * <p>DescribeBaseSystemRulesResponseBody</p>
      */
     public static class Rules extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("Category")
+        private String category;
+
         @com.aliyun.core.annotation.NameInMap("CveId")
         private String cveId;
 
@@ -150,6 +153,7 @@ public class DescribeBaseSystemRulesResponseBody extends TeaModel {
         private Long updateTime;
 
         private Rules(Builder builder) {
+            this.category = builder.category;
             this.cveId = builder.cveId;
             this.description = builder.description;
             this.detectType = builder.detectType;
@@ -167,6 +171,13 @@ public class DescribeBaseSystemRulesResponseBody extends TeaModel {
 
         public static Rules create() {
             return builder().build();
+        }
+
+        /**
+         * @return category
+         */
+        public String getCategory() {
+            return this.category;
         }
 
         /**
@@ -233,6 +244,7 @@ public class DescribeBaseSystemRulesResponseBody extends TeaModel {
         }
 
         public static final class Builder {
+            private String category; 
             private String cveId; 
             private String description; 
             private String detectType; 
@@ -247,6 +259,7 @@ public class DescribeBaseSystemRulesResponseBody extends TeaModel {
             } 
 
             private Builder(Rules model) {
+                this.category = model.category;
                 this.cveId = model.cveId;
                 this.description = model.description;
                 this.detectType = model.detectType;
@@ -257,6 +270,21 @@ public class DescribeBaseSystemRulesResponseBody extends TeaModel {
                 this.ruleStatus = model.ruleStatus;
                 this.updateTime = model.updateTime;
             } 
+
+            /**
+             * <p>The system rule category. Valid values:</p>
+             * <ul>
+             * <li><strong>request</strong> (default): Inbound rules.</li>
+             * <li><strong>full_transaction</strong>: Bidirectional rules.</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>request</p>
+             */
+            public Builder category(String category) {
+                this.category = category;
+                return this;
+            }
 
             /**
              * <p>The CVE ID of the vulnerability associated with the system rule.</p>

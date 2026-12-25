@@ -18,6 +18,10 @@ import com.aliyun.sdk.gateway.pop.models.*;
  */
 public class DescribeBaseRuleChangeLogRequest extends Request {
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("Category")
+    private String category;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("InstanceId")
     @com.aliyun.core.annotation.Validation(required = true)
     private String instanceId;
@@ -44,6 +48,7 @@ public class DescribeBaseRuleChangeLogRequest extends Request {
 
     private DescribeBaseRuleChangeLogRequest(Builder builder) {
         super(builder);
+        this.category = builder.category;
         this.instanceId = builder.instanceId;
         this.lang = builder.lang;
         this.pageNumber = builder.pageNumber;
@@ -63,6 +68,13 @@ public class DescribeBaseRuleChangeLogRequest extends Request {
 @Override
     public Builder toBuilder() {
         return new Builder(this);
+    }
+
+    /**
+     * @return category
+     */
+    public String getCategory() {
+        return this.category;
     }
 
     /**
@@ -108,6 +120,7 @@ public class DescribeBaseRuleChangeLogRequest extends Request {
     }
 
     public static final class Builder extends Request.Builder<DescribeBaseRuleChangeLogRequest, Builder> {
+        private String category; 
         private String instanceId; 
         private String lang; 
         private Integer pageNumber; 
@@ -121,6 +134,7 @@ public class DescribeBaseRuleChangeLogRequest extends Request {
 
         private Builder(DescribeBaseRuleChangeLogRequest request) {
             super(request);
+            this.category = request.category;
             this.instanceId = request.instanceId;
             this.lang = request.lang;
             this.pageNumber = request.pageNumber;
@@ -128,6 +142,22 @@ public class DescribeBaseRuleChangeLogRequest extends Request {
             this.regionId = request.regionId;
             this.resourceManagerResourceGroupId = request.resourceManagerResourceGroupId;
         } 
+
+        /**
+         * <p>The system rule category. Valid values:</p>
+         * <ul>
+         * <li><strong>request</strong> (default): inbound rules</li>
+         * <li><strong>full_transaction</strong>: bidirectional rules</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>request</p>
+         */
+        public Builder category(String category) {
+            this.putQueryParameter("Category", category);
+            this.category = category;
+            return this;
+        }
 
         /**
          * <p>The ID of the WAF instance.</p>
