@@ -139,7 +139,7 @@ public class ListSensitiveColumnsDetailResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The details of the sensitive field.</p>
+         * SensitiveColumnsDetailList.
          */
         public Builder sensitiveColumnsDetailList(SensitiveColumnsDetailList sensitiveColumnsDetailList) {
             this.sensitiveColumnsDetailList = sensitiveColumnsDetailList;
@@ -324,10 +324,7 @@ public class ListSensitiveColumnsDetailResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The description of the field.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>test</p>
+             * ColumnDescription.
              */
             public Builder columnDescription(String columnDescription) {
                 this.columnDescription = columnDescription;
@@ -335,10 +332,7 @@ public class ListSensitiveColumnsDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the field.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>ColumnName_test</p>
+             * ColumnName.
              */
             public Builder columnName(String columnName) {
                 this.columnName = columnName;
@@ -346,10 +340,7 @@ public class ListSensitiveColumnsDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The data type of the field.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>varchar(32)</p>
+             * ColumnType.
              */
             public Builder columnType(String columnType) {
                 this.columnType = columnType;
@@ -357,10 +348,7 @@ public class ListSensitiveColumnsDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the database.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>1860****</p>
+             * DbId.
              */
             public Builder dbId(Long dbId) {
                 this.dbId = dbId;
@@ -368,10 +356,7 @@ public class ListSensitiveColumnsDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the database.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>mysql</p>
+             * DbType.
              */
             public Builder dbType(String dbType) {
                 this.dbType = dbType;
@@ -379,10 +364,7 @@ public class ListSensitiveColumnsDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the environment to which the database belongs.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>product</p>
+             * EnvType.
              */
             public Builder envType(String envType) {
                 this.envType = envType;
@@ -390,14 +372,7 @@ public class ListSensitiveColumnsDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the database is a logical database. Valid values:</p>
-             * <ul>
-             * <li><strong>true</strong>: The database is a logical database.</li>
-             * <li><strong>false</strong>: The database is not a logical database.</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>false</p>
+             * Logic.
              */
             public Builder logic(Boolean logic) {
                 this.logic = logic;
@@ -405,10 +380,7 @@ public class ListSensitiveColumnsDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the database.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>SchemaName_test</p>
+             * SchemaName.
              */
             public Builder schemaName(String schemaName) {
                 this.schemaName = schemaName;
@@ -416,10 +388,7 @@ public class ListSensitiveColumnsDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name that is used to search for the database.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>test@xxx:3306</p>
+             * SearchName.
              */
             public Builder searchName(String searchName) {
                 this.searchName = searchName;
@@ -427,10 +396,7 @@ public class ListSensitiveColumnsDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the table.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>test</p>
+             * TableName.
              */
             public Builder tableName(String tableName) {
                 this.tableName = tableName;

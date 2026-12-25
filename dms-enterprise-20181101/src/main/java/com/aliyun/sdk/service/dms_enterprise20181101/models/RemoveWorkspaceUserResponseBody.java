@@ -80,7 +80,10 @@ public class RemoveWorkspaceUserResponseBody extends TeaModel {
         } 
 
         /**
-         * Data.
+         * <p>Indicates whether the users were successfully removed from the workspace.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder data(Boolean data) {
             this.data = data;
@@ -88,7 +91,7 @@ public class RemoveWorkspaceUserResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Id of the request</p>
+         * <p>The ID of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>E5EE2B9E-2F95-57FA-B284-CB441CEE49D6</p>
@@ -99,7 +102,16 @@ public class RemoveWorkspaceUserResponseBody extends TeaModel {
         }
 
         /**
-         * Success.
+         * <p>Indicates whether the request succeeded:</p>
+         * <ul>
+         * <li><p><strong>true</strong>: The request succeeded.</p>
+         * </li>
+         * <li><p><strong>false</strong>: The request failed.</p>
+         * </li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder success(Boolean success) {
             this.success = success;

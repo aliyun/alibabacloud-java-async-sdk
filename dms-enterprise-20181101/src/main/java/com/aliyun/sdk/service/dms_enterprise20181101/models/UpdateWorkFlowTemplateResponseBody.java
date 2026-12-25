@@ -12,14 +12,11 @@ import com.aliyun.sdk.gateway.pop.models.*;
 
 /**
  * 
- * {@link ChatWithDesensitizeSSEResponseBody} extends {@link TeaModel}
+ * {@link UpdateWorkFlowTemplateResponseBody} extends {@link TeaModel}
  *
- * <p>ChatWithDesensitizeSSEResponseBody</p>
+ * <p>UpdateWorkFlowTemplateResponseBody</p>
  */
-public class ChatWithDesensitizeSSEResponseBody extends TeaModel {
-    @com.aliyun.core.annotation.NameInMap("Data")
-    private String data;
-
+public class UpdateWorkFlowTemplateResponseBody extends TeaModel {
     @com.aliyun.core.annotation.NameInMap("ErrorCode")
     private String errorCode;
 
@@ -32,8 +29,7 @@ public class ChatWithDesensitizeSSEResponseBody extends TeaModel {
     @com.aliyun.core.annotation.NameInMap("Success")
     private Boolean success;
 
-    private ChatWithDesensitizeSSEResponseBody(Builder builder) {
-        this.data = builder.data;
+    private UpdateWorkFlowTemplateResponseBody(Builder builder) {
         this.errorCode = builder.errorCode;
         this.errorMessage = builder.errorMessage;
         this.requestId = builder.requestId;
@@ -44,19 +40,12 @@ public class ChatWithDesensitizeSSEResponseBody extends TeaModel {
         return new Builder();
     }
 
-    public static ChatWithDesensitizeSSEResponseBody create() {
+    public static UpdateWorkFlowTemplateResponseBody create() {
         return builder().build();
     }
 
     public Builder toBuilder() {
         return new Builder(this);
-    }
-
-    /**
-     * @return data
-     */
-    public String getData() {
-        return this.data;
     }
 
     /**
@@ -88,7 +77,6 @@ public class ChatWithDesensitizeSSEResponseBody extends TeaModel {
     }
 
     public static final class Builder {
-        private String data; 
         private String errorCode; 
         private String errorMessage; 
         private String requestId; 
@@ -97,8 +85,7 @@ public class ChatWithDesensitizeSSEResponseBody extends TeaModel {
         private Builder() {
         } 
 
-        private Builder(ChatWithDesensitizeSSEResponseBody model) {
-            this.data = model.data;
+        private Builder(UpdateWorkFlowTemplateResponseBody model) {
             this.errorCode = model.errorCode;
             this.errorMessage = model.errorMessage;
             this.requestId = model.requestId;
@@ -106,21 +93,10 @@ public class ChatWithDesensitizeSSEResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The data returned.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>true</p>
-         */
-        public Builder data(String data) {
-            this.data = data;
-            return this;
-        }
-
-        /**
          * <p>The error code.</p>
          * 
          * <strong>example:</strong>
-         * <p>UnknownError</p>
+         * <p>403</p>
          */
         public Builder errorCode(String errorCode) {
             this.errorCode = errorCode;
@@ -139,10 +115,10 @@ public class ChatWithDesensitizeSSEResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Request ID.</p>
+         * <p>The ID of the request.</p>
          * 
          * <strong>example:</strong>
-         * <p>283C461F-11D8-48AA-B695-DF092DA32AF3</p>
+         * <p>34E01EDD-6A16-4CF0-9541-C644D1BE01AA</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -164,8 +140,8 @@ public class ChatWithDesensitizeSSEResponseBody extends TeaModel {
             return this;
         }
 
-        public ChatWithDesensitizeSSEResponseBody build() {
-            return new ChatWithDesensitizeSSEResponseBody(this);
+        public UpdateWorkFlowTemplateResponseBody build() {
+            return new UpdateWorkFlowTemplateResponseBody(this);
         } 
 
     } 

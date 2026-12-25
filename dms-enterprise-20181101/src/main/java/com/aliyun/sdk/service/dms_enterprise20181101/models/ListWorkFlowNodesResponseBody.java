@@ -150,7 +150,7 @@ public class ListWorkFlowNodesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The details of approval nodes.</p>
+         * WorkflowNodes.
          */
         public Builder workflowNodes(WorkflowNodes workflowNodes) {
             this.workflowNodes = workflowNodes;
@@ -229,10 +229,7 @@ public class ListWorkFlowNodesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The nickname of the approver.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>test</p>
+             * NickName.
              */
             public Builder nickName(String nickName) {
                 this.nickName = nickName;
@@ -240,10 +237,7 @@ public class ListWorkFlowNodesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The real name of the approver.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>test</p>
+             * RealName.
              */
             public Builder realName(String realName) {
                 this.realName = realName;
@@ -251,10 +245,7 @@ public class ListWorkFlowNodesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the approver. The ID is different from the ID of the Alibaba Cloud account of the approver.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>123</p>
+             * UserId.
              */
             public Builder userId(Long userId) {
                 this.userId = userId;
@@ -440,7 +431,7 @@ public class ListWorkFlowNodesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The details about approvers.</p>
+             * AuditUsers.
              */
             public Builder auditUsers(AuditUsers auditUsers) {
                 this.auditUsers = auditUsers;
@@ -448,10 +439,7 @@ public class ListWorkFlowNodesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The description of the approval template.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>test</p>
+             * Comment.
              */
             public Builder comment(String comment) {
                 this.comment = comment;
@@ -459,10 +447,7 @@ public class ListWorkFlowNodesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the creator. This ID is different from the ID of the Alibaba Cloud account of the creator.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>123</p>
+             * CreateUserId.
              */
             public Builder createUserId(Long createUserId) {
                 this.createUserId = createUserId;
@@ -470,10 +455,7 @@ public class ListWorkFlowNodesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the user who creates the approval node.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>test</p>
+             * CreateUserNickName.
              */
             public Builder createUserNickName(String createUserNickName) {
                 this.createUserNickName = createUserNickName;
@@ -481,10 +463,7 @@ public class ListWorkFlowNodesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the approval node.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>123</p>
+             * NodeId.
              */
             public Builder nodeId(Long nodeId) {
                 this.nodeId = nodeId;
@@ -492,10 +471,7 @@ public class ListWorkFlowNodesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the approval node.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>test</p>
+             * NodeName.
              */
             public Builder nodeName(String nodeName) {
                 this.nodeName = nodeName;
@@ -503,14 +479,7 @@ public class ListWorkFlowNodesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the approval node. Valid values:</p>
-             * <ul>
-             * <li>SYS: The approval node is predefined by the system.</li>
-             * <li>USER_LIST: The approval node is created by a user.</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>SYS</p>
+             * NodeType.
              */
             public Builder nodeType(String nodeType) {
                 this.nodeType = nodeType;

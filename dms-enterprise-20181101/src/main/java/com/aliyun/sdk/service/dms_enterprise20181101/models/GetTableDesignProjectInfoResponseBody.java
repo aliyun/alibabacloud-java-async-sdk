@@ -106,7 +106,7 @@ public class GetTableDesignProjectInfoResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The error code returned if the request failed.</p>
+         * <p>The error code returned if an exception occurred during the request.</p>
          * 
          * <strong>example:</strong>
          * <p>UnknownError</p>
@@ -117,7 +117,7 @@ public class GetTableDesignProjectInfoResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The error message returned if the request failed.</p>
+         * <p>The error message returned if the call failed.</p>
          * 
          * <strong>example:</strong>
          * <p>UnknownError</p>
@@ -128,7 +128,7 @@ public class GetTableDesignProjectInfoResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The information about the schema design project.</p>
+         * <p>The schema design project information.</p>
          */
         public Builder projectInfo(ProjectInfo projectInfo) {
             this.projectInfo = projectInfo;
@@ -136,7 +136,7 @@ public class GetTableDesignProjectInfoResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID. You can use the request ID to query logs and troubleshoot issues.</p>
+         * <p>The request ID, which is used to locate logs and troubleshoot issues.</p>
          * 
          * <strong>example:</strong>
          * <p>48778434-5796-571A-8455-A59146588401</p>
@@ -149,8 +149,8 @@ public class GetTableDesignProjectInfoResponseBody extends TeaModel {
         /**
          * <p>Indicates whether the request was successful. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong></li>
-         * <li><strong>false</strong></li>
+         * <li><strong>true</strong>: The request was successful.</li>
+         * <li><strong>false</strong>: The request failed.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -285,10 +285,10 @@ public class GetTableDesignProjectInfoResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The alias of the database instance.</p>
+             * <p>The alias of the instance.</p>
              * 
              * <strong>example:</strong>
-             * <p>poc_test</p>
+             * <p>Core transaction database</p>
              */
             public Builder alias(String alias) {
                 this.alias = alias;
@@ -296,7 +296,7 @@ public class GetTableDesignProjectInfoResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The database ID.</p>
+             * <p>The ID of the database.</p>
              * 
              * <strong>example:</strong>
              * <p>11****</p>
@@ -307,7 +307,7 @@ public class GetTableDesignProjectInfoResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the database. For more information about the valid values of this parameter, see <a href="https://help.aliyun.com/document_detail/198106.html">DbType parameter</a>.</p>
+             * <p>The type of the database. For more information about the valid values, see <a href="https://help.aliyun.com/document_detail/198106.html">DbType parameter description</a>.</p>
              * 
              * <strong>example:</strong>
              * <p>POLARDB</p>
@@ -318,16 +318,16 @@ public class GetTableDesignProjectInfoResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the environment in which the database instance is deployed. Valid values:</p>
+             * <p>The environment type. Valid values:</p>
              * <ul>
-             * <li><strong>product</strong>: production environment.</li>
-             * <li><strong>dev</strong>: development environment.</li>
-             * <li><strong>pre</strong>: pre-release environment.</li>
-             * <li><strong>test</strong>: test environment.</li>
-             * <li><strong>sit</strong>: system integration testing (SIT) environment.</li>
-             * <li><strong>uat</strong>: user acceptance testing (UAT) environment.</li>
-             * <li><strong>pet</strong>: stress testing environment.</li>
-             * <li><strong>stag</strong>: staging environment.</li>
+             * <li><strong>product</strong>: Production environment.</li>
+             * <li><strong>dev</strong>: Development environment.</li>
+             * <li><strong>pre</strong>: Staging environment.</li>
+             * <li><strong>test</strong>: Testing environment.</li>
+             * <li><strong>sit</strong>: SIT environment.</li>
+             * <li><strong>uat</strong>: UAT environment.</li>
+             * <li><strong>pet</strong>: Stress testing environment.</li>
+             * <li><strong>stag</strong>: STAG environment.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -341,8 +341,8 @@ public class GetTableDesignProjectInfoResponseBody extends TeaModel {
             /**
              * <p>Indicates whether the database is a logical database. Valid values:</p>
              * <ul>
-             * <li><strong>true</strong></li>
-             * <li><strong>false</strong></li>
+             * <li><strong>true</strong>: Yes.</li>
+             * <li><strong>false</strong>: No.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -354,7 +354,7 @@ public class GetTableDesignProjectInfoResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The database name.</p>
+             * <p>The name of the database.</p>
              * 
              * <strong>example:</strong>
              * <p>bk_atc020</p>
@@ -365,7 +365,7 @@ public class GetTableDesignProjectInfoResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name that is used to search for the database.</p>
+             * <p>The search name of the database.</p>
              * 
              * <strong>example:</strong>
              * <p><a href="mailto:schema_name@127.0.XX.XX">schema_name@127.0.XX.XX</a></p>
@@ -526,7 +526,7 @@ public class GetTableDesignProjectInfoResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The information about the change base database of the schema design ticket.</p>
+             * <p>The information about the baseline database for changes in the schema design.</p>
              */
             public Builder baseDatabase(BaseDatabase baseDatabase) {
                 this.baseDatabase = baseDatabase;
@@ -534,7 +534,7 @@ public class GetTableDesignProjectInfoResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the user who created the ticket.</p>
+             * <p>The user ID of the ticket creator.</p>
              * 
              * <strong>example:</strong>
              * <p>71****</p>
@@ -548,7 +548,7 @@ public class GetTableDesignProjectInfoResponseBody extends TeaModel {
              * <p>The description of the schema design project.</p>
              * 
              * <strong>example:</strong>
-             * <p>test</p>
+             * <p>Test</p>
              */
             public Builder description(String description) {
                 this.description = description;
@@ -600,11 +600,11 @@ public class GetTableDesignProjectInfoResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The state of the schema design project. Valid values:</p>
+             * <p>The status of the schema design project. Valid values:</p>
              * <ul>
-             * <li><strong>DESIGN</strong>: The schema is being designed.</li>
-             * <li><strong>PUBLISHED</strong>: The schema is published.</li>
-             * <li><strong>CLOSE</strong>: The ticket is closed.</li>
+             * <li><strong>DESIGN</strong>: Designing.</li>
+             * <li><strong>PUBLISHED</strong>: Published.</li>
+             * <li><strong>CLOSE</strong>: Closed.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -619,7 +619,7 @@ public class GetTableDesignProjectInfoResponseBody extends TeaModel {
              * <p>The name of the schema design project.</p>
              * 
              * <strong>example:</strong>
-             * <p>test</p>
+             * <p>User growth campaign</p>
              */
             public Builder title(String title) {
                 this.title = title;

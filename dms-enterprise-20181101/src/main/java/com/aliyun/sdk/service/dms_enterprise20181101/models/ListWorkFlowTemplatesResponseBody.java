@@ -150,7 +150,7 @@ public class ListWorkFlowTemplatesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The approval templates.</p>
+         * WorkFlowTemplates.
          */
         public Builder workFlowTemplates(WorkFlowTemplates workFlowTemplates) {
             this.workFlowTemplates = workFlowTemplates;
@@ -281,10 +281,7 @@ public class ListWorkFlowTemplatesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The description of the approval node.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>test</p>
+             * Comment.
              */
             public Builder comment(String comment) {
                 this.comment = comment;
@@ -292,10 +289,7 @@ public class ListWorkFlowTemplatesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the creator.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>1234</p>
+             * CreateUserId.
              */
             public Builder createUserId(Long createUserId) {
                 this.createUserId = createUserId;
@@ -303,10 +297,7 @@ public class ListWorkFlowTemplatesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the approval node.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>123</p>
+             * NodeId.
              */
             public Builder nodeId(Long nodeId) {
                 this.nodeId = nodeId;
@@ -314,10 +305,7 @@ public class ListWorkFlowTemplatesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the approval node.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>test</p>
+             * NodeName.
              */
             public Builder nodeName(String nodeName) {
                 this.nodeName = nodeName;
@@ -325,14 +313,7 @@ public class ListWorkFlowTemplatesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the approval node. Valid values:</p>
-             * <ul>
-             * <li>SYS: The approval node is predefined by the system.</li>
-             * <li>USER_LIST: The approval node is created by a user.</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>SYS</p>
+             * NodeType.
              */
             public Builder nodeType(String nodeType) {
                 this.nodeType = nodeType;
@@ -340,10 +321,7 @@ public class ListWorkFlowTemplatesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The position of the approval node.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>1</p>
+             * Position.
              */
             public Builder position(Integer position) {
                 this.position = position;
@@ -351,10 +329,7 @@ public class ListWorkFlowTemplatesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the template.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>12345</p>
+             * TemplateId.
              */
             public Builder templateId(Long templateId) {
                 this.templateId = templateId;
@@ -540,10 +515,7 @@ public class ListWorkFlowTemplatesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The description of the approval template.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>test</p>
+             * Comment.
              */
             public Builder comment(String comment) {
                 this.comment = comment;
@@ -551,10 +523,7 @@ public class ListWorkFlowTemplatesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the creator.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>1234</p>
+             * CreateUserId.
              */
             public Builder createUserId(Long createUserId) {
                 this.createUserId = createUserId;
@@ -562,14 +531,7 @@ public class ListWorkFlowTemplatesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the approval template is enabled. Valid values:</p>
-             * <ul>
-             * <li>Y: The approval template is enabled.</li>
-             * <li>N: The approval template is disabled.</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>Y</p>
+             * Enabled.
              */
             public Builder enabled(String enabled) {
                 this.enabled = enabled;
@@ -577,14 +539,7 @@ public class ListWorkFlowTemplatesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the approval template is predefined by the system. Valid values:</p>
-             * <ul>
-             * <li>1: The approval template is predefined by the system.</li>
-             * <li>0: The approval template is not predefined by the system.</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>1</p>
+             * IsSystem.
              */
             public Builder isSystem(Integer isSystem) {
                 this.isSystem = isSystem;
@@ -592,10 +547,7 @@ public class ListWorkFlowTemplatesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the approval template.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>12345</p>
+             * TemplateId.
              */
             public Builder templateId(Long templateId) {
                 this.templateId = templateId;
@@ -603,10 +555,7 @@ public class ListWorkFlowTemplatesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the approval template.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>Admin</p>
+             * TemplateName.
              */
             public Builder templateName(String templateName) {
                 this.templateName = templateName;
@@ -614,7 +563,7 @@ public class ListWorkFlowTemplatesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The details of approval nodes.</p>
+             * WorkflowNodes.
              */
             public Builder workflowNodes(WorkflowNodes workflowNodes) {
                 this.workflowNodes = workflowNodes;

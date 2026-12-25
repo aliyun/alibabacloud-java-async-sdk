@@ -106,7 +106,7 @@ public class GetInstanceResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The error code that is returned.</p>
+         * <p>The error code.</p>
          * 
          * <strong>example:</strong>
          * <p>UnknownError</p>
@@ -117,7 +117,7 @@ public class GetInstanceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The error message that is returned.</p>
+         * <p>The error message.</p>
          * 
          * <strong>example:</strong>
          * <p>UnknownError</p>
@@ -128,7 +128,7 @@ public class GetInstanceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The details of the database instance.</p>
+         * <p>The instance details.</p>
          */
         public Builder instance(Instance instance) {
             this.instance = instance;
@@ -136,7 +136,7 @@ public class GetInstanceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the request.</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>F6C80B69-3203-56AC-8021-18BA72A6F4E1</p>
@@ -147,9 +147,9 @@ public class GetInstanceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the request was successful. Valid values:</p>
+         * <p>Indicates whether the request is successful. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: The request was successful.</li>
+         * <li><strong>true</strong>: The request is successful.</li>
          * <li><strong>false</strong>: The request failed.</li>
          * </ul>
          * 
@@ -330,9 +330,9 @@ public class GetInstanceResponseBody extends TeaModel {
             /**
              * <p>The type of the control mode. Valid values:</p>
              * <ul>
-             * <li><strong>COMMON</strong>: Security Collaboration</li>
-             * <li><strong>NONE_CONTROL</strong>: Flexible Management</li>
-             * <li><strong>STABLE</strong>: Stable Change</li>
+             * <li><strong>COMMON</strong>: Security collaboration mode.</li>
+             * <li><strong>NONE_CONTROL</strong>: Free operation mode.</li>
+             * <li><strong>STABLE</strong>: Stable change mode.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -344,10 +344,10 @@ public class GetInstanceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the security rule set corresponding to the control mode.</p>
+             * <p>The name of the security rule corresponding to the control mode.</p>
              * 
              * <strong>example:</strong>
-             * <p>test group name</p>
+             * <p>Free operation</p>
              */
             public Builder groupName(String groupName) {
                 this.groupName = groupName;
@@ -739,7 +739,7 @@ public class GetInstanceResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The name of the database link for the database instance.</p>
+             * <p>The data link name of the instance.</p>
              * 
              * <strong>example:</strong>
              * <p>test</p>
@@ -750,7 +750,7 @@ public class GetInstanceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The password that is used to log on to the database.</p>
+             * <p>The password of the database user.</p>
              * 
              * <strong>example:</strong>
              * <hr>
@@ -761,7 +761,7 @@ public class GetInstanceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The account that is used to log on to the database instance.</p>
+             * <p>The username used to log on to the instance.</p>
              * 
              * <strong>example:</strong>
              * <p>dbuser</p>
@@ -772,7 +772,7 @@ public class GetInstanceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the database administrator (DBA) for the database instance.</p>
+             * <p>The ID of the DBA for the instance.</p>
              * 
              * <strong>example:</strong>
              * <p>29****</p>
@@ -783,7 +783,7 @@ public class GetInstanceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The nickname of the DBA for the database instance.</p>
+             * <p>The nickname of the DBA for the instance.</p>
              * 
              * <strong>example:</strong>
              * <p>dbaname</p>
@@ -794,7 +794,7 @@ public class GetInstanceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the lock-free schema change feature is enabled for the database instance.</p>
+             * <p>The online DDL configuration of the instance.</p>
              * 
              * <strong>example:</strong>
              * <p>0</p>
@@ -805,7 +805,7 @@ public class GetInstanceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the Elastic Compute Service (ECS) instance on which the database instance is deployed.</p>
+             * <p>The ECS instance ID.</p>
              * 
              * <strong>example:</strong>
              * <p>i-bp124ldpklqz59y3****</p>
@@ -816,7 +816,7 @@ public class GetInstanceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the region in which the database instance resides.</p>
+             * <p>The region to which the instance belongs.</p>
              * 
              * <strong>example:</strong>
              * <p>cn-beijing</p>
@@ -827,16 +827,16 @@ public class GetInstanceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the environment to which the database instance belongs. Valid values:</p>
+             * <p>The environment type of the instance. Valid values:</p>
              * <ul>
-             * <li><strong>product</strong>: production environment</li>
-             * <li><strong>dev</strong>: development environment</li>
-             * <li><strong>pre</strong>: staging environment</li>
-             * <li><strong>test</strong>: test environment</li>
-             * <li><strong>sit</strong>: system integration testing (SIT) environment</li>
-             * <li><strong>uat</strong>: user acceptance testing (UAT) environment</li>
-             * <li><strong>pet</strong>: stress testing environment</li>
-             * <li><strong>stag</strong>: STAG environment</li>
+             * <li><strong>product</strong>: Production environment.</li>
+             * <li><strong>dev</strong>: Development environment.</li>
+             * <li><strong>pre</strong>: Staging environment.</li>
+             * <li><strong>test</strong>: Testing environment.</li>
+             * <li><strong>sit</strong>: SIT environment.</li>
+             * <li><strong>uat</strong>: UAT environment.</li>
+             * <li><strong>pet</strong>: Stress testing environment.</li>
+             * <li><strong>stag</strong>: STAG environment.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -848,7 +848,7 @@ public class GetInstanceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The timeout period for exporting data from the database instance.</p>
+             * <p>The export timeout period of the instance.</p>
              * 
              * <strong>example:</strong>
              * <p>86400</p>
@@ -859,7 +859,7 @@ public class GetInstanceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The host address that is used to connect to the database instance.</p>
+             * <p>The endpoint of the instance.</p>
              * 
              * <strong>example:</strong>
              * <p>192.168.XXX.XXX</p>
@@ -870,10 +870,10 @@ public class GetInstanceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The alias of the database instance.</p>
+             * <p>The alias of the instance.</p>
              * 
              * <strong>example:</strong>
-             * <p>test</p>
+             * <p>Test</p>
              */
             public Builder instanceAlias(String instanceAlias) {
                 this.instanceAlias = instanceAlias;
@@ -881,7 +881,7 @@ public class GetInstanceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the database instance.</p>
+             * <p>The instance ID.</p>
              * 
              * <strong>example:</strong>
              * <p>188****</p>
@@ -892,7 +892,7 @@ public class GetInstanceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The source of the database instance.</p>
+             * <p>The source of the instance.</p>
              * 
              * <strong>example:</strong>
              * <p>ECS_OWN</p>
@@ -903,7 +903,7 @@ public class GetInstanceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the database instance.</p>
+             * <p>The database type of the instance.</p>
              * 
              * <strong>example:</strong>
              * <p>postgresql</p>
@@ -914,7 +914,7 @@ public class GetInstanceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The IDs of the owners for the database instance.</p>
+             * OwnerIdList.
              */
             public Builder ownerIdList(OwnerIdList ownerIdList) {
                 this.ownerIdList = ownerIdList;
@@ -922,7 +922,7 @@ public class GetInstanceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The nicknames of the owners for the database instance.</p>
+             * OwnerNameList.
              */
             public Builder ownerNameList(OwnerNameList ownerNameList) {
                 this.ownerNameList = ownerNameList;
@@ -930,7 +930,7 @@ public class GetInstanceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The port number that is used to connect to the database instance.</p>
+             * <p>The connection port of the instance.</p>
              * 
              * <strong>example:</strong>
              * <p>5432</p>
@@ -941,7 +941,7 @@ public class GetInstanceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The timeout period for querying data in the database instance.</p>
+             * <p>The query timeout period of the instance.</p>
              * 
              * <strong>example:</strong>
              * <p>7200</p>
@@ -952,7 +952,7 @@ public class GetInstanceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the security rule set for the database instance.</p>
+             * <p>The ID of the security rule for the instance.</p>
              * 
              * <strong>example:</strong>
              * <p>3****</p>
@@ -963,11 +963,11 @@ public class GetInstanceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Whether sensitive data protection is enabled.  Valid values:</p>
+             * <p>Specifies whether sensitive data protection is enabled. Valid values:</p>
              * <ul>
-             * <li><p><strong>true</strong>: Enable.</p>
+             * <li><p><strong>true</strong>: Enabled.</p>
              * </li>
-             * <li><p><strong>false</strong>: Close.</p>
+             * <li><p><strong>false</strong>: Disabled.</p>
              * </li>
              * </ul>
              * 
@@ -980,7 +980,16 @@ public class GetInstanceResponseBody extends TeaModel {
             }
 
             /**
-             * SellTrust.
+             * <p>Specifies whether security hosting is enabled. Valid values:</p>
+             * <ul>
+             * <li><p><strong>true</strong>: Enabled.</p>
+             * </li>
+             * <li><p><strong>false</strong>: Disabled.</p>
+             * </li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>true</p>
              */
             public Builder sellTrust(String sellTrust) {
                 this.sellTrust = sellTrust;
@@ -988,7 +997,7 @@ public class GetInstanceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The SID of the database instance.</p>
+             * <p>The SID of the instance.</p>
              * 
              * <strong>example:</strong>
              * <p>test</p>
@@ -999,7 +1008,7 @@ public class GetInstanceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The control mode of the database instance.</p>
+             * <p>The control mode information for the instance.</p>
              */
             public Builder standardGroup(StandardGroup standardGroup) {
                 this.standardGroup = standardGroup;
@@ -1007,10 +1016,10 @@ public class GetInstanceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The status of the database instance. Valid values:</p>
+             * <p>The instance status. Valid values:</p>
              * <ul>
-             * <li><strong>NORMAL</strong>: normal</li>
-             * <li><strong>DISABLE</strong>: disabled</li>
+             * <li><strong>NORMAL</strong>: Normal.</li>
+             * <li><strong>DISABLE</strong>: Disabled.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1022,10 +1031,10 @@ public class GetInstanceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the cross-database query feature is enabled for the database instance. Valid values:</p>
+             * <p>Specifies whether cross-database query is enabled for the instance. Valid values:</p>
              * <ul>
-             * <li><strong>0</strong>: disabled</li>
-             * <li><strong>1</strong>: enabled</li>
+             * <li><strong>0</strong>: Disabled.</li>
+             * <li><strong>1</strong>: Enabled.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1037,7 +1046,7 @@ public class GetInstanceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the virtual private cloud (VPC) to which the database instance belongs.</p>
+             * <p>The ID of the VPC to which the instance belongs.</p>
              * 
              * <strong>example:</strong>
              * <p>vpc-o6wrloqsdqc9io3mg****</p>

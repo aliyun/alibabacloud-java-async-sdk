@@ -128,7 +128,7 @@ public class GetStructSyncJobAnalyzeResultResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the request.</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>1810E635-A2D7-428B-BAA9-85DAEB9B1A77</p>
@@ -139,7 +139,7 @@ public class GetStructSyncJobAnalyzeResultResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The analysis result of the schema synchronization task.</p>
+         * <p>The analysis results of the schema synchronization task.</p>
          */
         public Builder structSyncJobAnalyzeResult(StructSyncJobAnalyzeResult structSyncJobAnalyzeResult) {
             this.structSyncJobAnalyzeResult = structSyncJobAnalyzeResult;
@@ -318,13 +318,13 @@ public class GetStructSyncJobAnalyzeResultResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The type of the comparison. Valid values:</p>
+             * <p>The comparison type. Valid values:</p>
              * <ul>
-             * <li><strong>CREATE_TABLE</strong>: compares the created tables.</li>
-             * <li><strong>ALTER_TABLE</strong>: compares the modified tables.</li>
-             * <li><strong>EQUAL_TABLE</strong>: compares the identical tables.</li>
-             * <li><strong>PASS_TABLE</strong>: compares the tables that are skipped during schema synchronization.</li>
-             * <li><strong>NOT_COMPARE</strong>: does not compare tables.</li>
+             * <li><strong>CREATE_TABLE</strong>: Create a table.</li>
+             * <li><strong>ALTER_TABLE</strong>: Modify a table.</li>
+             * <li><strong>EQUAL_TABLE</strong>: Identical tables.</li>
+             * <li><strong>PASS_TABLE</strong>: Skipped tables.</li>
+             * <li><strong>NOT_COMPARE</strong>: Tables to be analyzed.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -406,7 +406,7 @@ public class GetStructSyncJobAnalyzeResultResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The details of the analysis results.</p>
+             * <p>The list of analysis result details.</p>
              */
             public Builder resultList(java.util.List<ResultList> resultList) {
                 this.resultList = resultList;
@@ -414,7 +414,7 @@ public class GetStructSyncJobAnalyzeResultResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The statistics on the analysis results.</p>
+             * <p>The list of summary results.</p>
              */
             public Builder summaryList(java.util.List<SummaryList> summaryList) {
                 this.summaryList = summaryList;

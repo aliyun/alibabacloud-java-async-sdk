@@ -152,7 +152,7 @@ public class SearchTableResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The details of the tables.</p>
+         * SearchTableList.
          */
         public Builder searchTableList(SearchTableList searchTableList) {
             this.searchTableList = searchTableList;
@@ -517,10 +517,7 @@ public class SearchTableResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The name that is used to search for the database to which the table belongs.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>test</p>
+             * DBSearchName.
              */
             public Builder DBSearchName(String DBSearchName) {
                 this.DBSearchName = DBSearchName;
@@ -528,10 +525,7 @@ public class SearchTableResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the database to which the table belongs.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>1</p>
+             * DatabaseId.
              */
             public Builder databaseId(String databaseId) {
                 this.databaseId = databaseId;
@@ -539,10 +533,7 @@ public class SearchTableResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the database.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>test</p>
+             * DbName.
              */
             public Builder dbName(String dbName) {
                 this.dbName = dbName;
@@ -550,20 +541,7 @@ public class SearchTableResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the database. Valid values:</p>
-             * <ul>
-             * <li><strong>MySQL</strong></li>
-             * <li><strong>SQLServer</strong></li>
-             * <li><strong>PostgreSQL</strong></li>
-             * <li><strong>Oracle</strong></li>
-             * <li><strong>DRDS</strong></li>
-             * <li><strong>OceanBase</strong></li>
-             * <li><strong>Mongo</strong></li>
-             * <li><strong>Redis</strong></li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>mysql</p>
+             * DbType.
              */
             public Builder dbType(String dbType) {
                 this.dbType = dbType;
@@ -571,10 +549,7 @@ public class SearchTableResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The description of the table.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>test</p>
+             * Description.
              */
             public Builder description(String description) {
                 this.description = description;
@@ -582,10 +557,7 @@ public class SearchTableResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The encoding format of the table.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>utf8</p>
+             * Encoding.
              */
             public Builder encoding(String encoding) {
                 this.encoding = encoding;
@@ -593,10 +565,7 @@ public class SearchTableResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The engine of the table.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>innodb</p>
+             * Engine.
              */
             public Builder engine(String engine) {
                 this.engine = engine;
@@ -604,10 +573,7 @@ public class SearchTableResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the environment to which the database belongs.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>test</p>
+             * EnvType.
              */
             public Builder envType(String envType) {
                 this.envType = envType;
@@ -615,14 +581,7 @@ public class SearchTableResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the table is a logical table. Valid values:</p>
-             * <ul>
-             * <li><strong>true</strong>: The table is a logical table.</li>
-             * <li><strong>false</strong>: The table is not a logical table.</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>false</p>
+             * Logic.
              */
             public Builder logic(Boolean logic) {
                 this.logic = logic;
@@ -630,7 +589,7 @@ public class SearchTableResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The IDs of the table owners.</p>
+             * OwnerIdList.
              */
             public Builder ownerIdList(OwnerIdList ownerIdList) {
                 this.ownerIdList = ownerIdList;
@@ -638,7 +597,7 @@ public class SearchTableResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The nicknames of the table owners.</p>
+             * OwnerNameList.
              */
             public Builder ownerNameList(OwnerNameList ownerNameList) {
                 this.ownerNameList = ownerNameList;
@@ -646,10 +605,7 @@ public class SearchTableResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The GUID of the table.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>IDB_L_9032.db-test.yuyang_test</p>
+             * TableGuid.
              */
             public Builder tableGuid(String tableGuid) {
                 this.tableGuid = tableGuid;
@@ -657,10 +613,7 @@ public class SearchTableResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the table.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>1</p>
+             * TableId.
              */
             public Builder tableId(String tableId) {
                 this.tableId = tableId;
@@ -668,10 +621,7 @@ public class SearchTableResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the table.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>test_table</p>
+             * TableName.
              */
             public Builder tableName(String tableName) {
                 this.tableName = tableName;
@@ -679,10 +629,7 @@ public class SearchTableResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the database to which the table belongs.</p>
-             * 
-             * <strong>example:</strong>
-             * <p><a href="mailto:test@xxx.xxx.xxx.xxx">test@xxx.xxx.xxx.xxx</a>:3306</p>
+             * TableSchemaName.
              */
             public Builder tableSchemaName(String tableSchemaName) {
                 this.tableSchemaName = tableSchemaName;

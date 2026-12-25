@@ -128,9 +128,9 @@ public class CreateUploadFileJobRequest extends Request {
         }
 
         /**
-         * <p>The name of the attachment file.</p>
+         * <p>The file name.</p>
          * <blockquote>
-         * <p> The file name must end with .txt or .sql. For example, the file name can be test.txt or test.sql.</p>
+         * <p>The file name must end with .txt or .sql, such as test.txt or test.sql.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -144,12 +144,12 @@ public class CreateUploadFileJobRequest extends Request {
         }
 
         /**
-         * <p>The purpose of the attachment file. Valid values:</p>
+         * <p>The purpose of the uploaded attachment. Valid values:</p>
          * <ul>
-         * <li><strong>datacorrect</strong>: The file is uploaded to change data.</li>
-         * <li><strong>order_info_attachment</strong>: The file is uploaded as an attachment in a ticket.</li>
-         * <li><strong>big-file</strong>: The file is uploaded to import multiple data records at a time.</li>
-         * <li><strong>sqlreview</strong>: The file is uploaded for SQL review.</li>
+         * <li><strong>datacorrect</strong>: Data change ticket.</li>
+         * <li><strong>order_info_attachment</strong>: Ticket attachment.</li>
+         * <li><strong>big-file</strong>: Batch data import.</li>
+         * <li><strong>sqlreview</strong>: SQL review.</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 
@@ -163,9 +163,9 @@ public class CreateUploadFileJobRequest extends Request {
         }
 
         /**
-         * <p>The ID of the tenant.</p>
+         * <p>The tenant ID.</p>
          * <blockquote>
-         * <p> You can call the <a href="https://help.aliyun.com/document_detail/198073.html">GetUserActiveTenant</a> operation to query the tenant ID.</p>
+         * <p>You can call the <a href="https://help.aliyun.com/document_detail/198073.html">GetUserActiveTenant</a> operation to obtain this parameter.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -178,9 +178,9 @@ public class CreateUploadFileJobRequest extends Request {
         }
 
         /**
-         * <p>The URL of the attachment file. The URL must be an HTTP URL or an HTTPS URL.</p>
+         * <p>The URL of the uploaded attachment. Only HTTP and HTTPS URLs are supported.</p>
          * <blockquote>
-         * <p> You can upload the attachment file to an Object Storage Service (OSS) bucket and obtain the URL of the file in the OSS console. For more information, see <a href="https://help.aliyun.com/document_detail/195674.html">Share objects</a>.</p>
+         * <p>You can upload an object to a bucket and obtain the shared URL of the object. For more information, see <a href="https://help.aliyun.com/document_detail/195674.html">Share objects</a>.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 

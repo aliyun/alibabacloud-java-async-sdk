@@ -832,10 +832,10 @@ public class GetPermApplyOrderDetailResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The name of the column.</p>
+             * <p>Field name.</p>
              * 
              * <strong>example:</strong>
-             * <p>test_col</p>
+             * <p>xrxs_xid</p>
              */
             public Builder columnName(String columnName) {
                 this.columnName = columnName;
@@ -843,10 +843,14 @@ public class GetPermApplyOrderDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The database ID.</p>
+             * <p>Database ID (DatabaseId). Databases are classified into physical databases and logical databases:  </p>
+             * <ul>
+             * <li>Physical database ID: You can invoke the <a href="https://help.aliyun.com/document_detail/141873.html">ListDatabases</a> or <a href="https://help.aliyun.com/document_detail/141876.html">SearchDatabase</a> API to obtain this value.  </li>
+             * <li>Logical database ID: You can invoke the <a href="https://help.aliyun.com/document_detail/141874.html">ListLogicDatabases</a> or <a href="https://help.aliyun.com/document_detail/141876.html">SearchDatabase</a> API to obtain this value.</li>
+             * </ul>
              * 
              * <strong>example:</strong>
-             * <p>12345</p>
+             * <p>69256456</p>
              */
             public Builder dbId(Long dbId) {
                 this.dbId = dbId;
@@ -854,10 +858,10 @@ public class GetPermApplyOrderDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the database is a logical database. Valid values:</p>
+             * <p>Indicates whether the database is a logical database. Valid values:  </p>
              * <ul>
-             * <li><strong>true</strong></li>
-             * <li><strong>false</strong></li>
+             * <li><strong>true</strong>: Yes  </li>
+             * <li><strong>false</strong>: No</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -869,7 +873,14 @@ public class GetPermApplyOrderDetailResponseBody extends TeaModel {
             }
 
             /**
-             * MatchMode.
+             * <p>Matching mode. Valid values and their descriptions are as follows:  </p>
+             * <ul>
+             * <li>EQ: exact match  </li>
+             * <li>LIKE: fuzzy matching</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>EQ</p>
              */
             public Builder matchMode(String matchMode) {
                 this.matchMode = matchMode;
@@ -877,7 +888,10 @@ public class GetPermApplyOrderDetailResponseBody extends TeaModel {
             }
 
             /**
-             * RowGroupId.
+             * <p>Row control group ID.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>123434</p>
              */
             public Builder rowGroupId(Long rowGroupId) {
                 this.rowGroupId = rowGroupId;
@@ -885,7 +899,10 @@ public class GetPermApplyOrderDetailResponseBody extends TeaModel {
             }
 
             /**
-             * SchemaName.
+             * <p>Database name.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>testdb003</p>
              */
             public Builder schemaName(String schemaName) {
                 this.schemaName = schemaName;
@@ -893,10 +910,10 @@ public class GetPermApplyOrderDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the table.</p>
+             * <p>Table name.</p>
              * 
              * <strong>example:</strong>
-             * <p>test_tb</p>
+             * <p>ods_qr_dms_vehicleorder_df</p>
              */
             public Builder tableName(String tableName) {
                 this.tableName = tableName;
@@ -950,7 +967,10 @@ public class GetPermApplyOrderDetailResponseBody extends TeaModel {
             } 
 
             /**
-             * RowValue.
+             * <p>Row value.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>test_value</p>
              */
             public Builder rowValue(String rowValue) {
                 this.rowValue = rowValue;
@@ -1150,7 +1170,7 @@ public class GetPermApplyOrderDetailResponseBody extends TeaModel {
             }
 
             /**
-             * RowInfo.
+             * <p>Row-level permission request, including detailed information about the affected rows.</p>
              */
             public Builder rowInfo(RowInfo rowInfo) {
                 this.rowInfo = rowInfo;
@@ -1158,7 +1178,7 @@ public class GetPermApplyOrderDetailResponseBody extends TeaModel {
             }
 
             /**
-             * RowValueInfo.
+             * <p>Row-level permission request; row value information.</p>
              */
             public Builder rowValueInfo(RowValueInfo rowValueInfo) {
                 this.rowValueInfo = rowValueInfo;

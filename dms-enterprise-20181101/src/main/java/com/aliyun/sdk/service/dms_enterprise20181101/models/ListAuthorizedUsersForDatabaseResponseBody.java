@@ -67,7 +67,7 @@ public class ListAuthorizedUsersForDatabaseResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The request ID. You can use the ID to locate logs and troubleshoot issues.</p>
+         * <p>The ID of the request. You can use the ID to locate logs and troubleshoot issues.</p>
          * 
          * <strong>example:</strong>
          * <p>FE8EE2F1-4880-46BC-A704-5CF63EAF9A04</p>
@@ -78,7 +78,7 @@ public class ListAuthorizedUsersForDatabaseResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The list of users that have permissions on the specified instance.</p>
+         * <p>The list of users who have permissions.</p>
          */
         public Builder users(java.util.List<Users> users) {
             this.users = users;
@@ -157,7 +157,7 @@ public class ListAuthorizedUsersForDatabaseResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The UID of the user&quot;s Alibaba Cloud account.</p>
+             * <p>The UID of the Alibaba Cloud account to which the user belongs.</p>
              * 
              * <strong>example:</strong>
              * <p>164882191****</p>
@@ -168,7 +168,7 @@ public class ListAuthorizedUsersForDatabaseResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The user IDs.</p>
+             * <p>The ID of the user.</p>
              * 
              * <strong>example:</strong>
              * <p>51****</p>

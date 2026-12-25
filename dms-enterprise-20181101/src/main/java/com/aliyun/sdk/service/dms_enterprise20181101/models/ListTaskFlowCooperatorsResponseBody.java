@@ -106,7 +106,7 @@ public class ListTaskFlowCooperatorsResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The users that are involved in the task flow.</p>
+         * CooperatorList.
          */
         public Builder cooperatorList(CooperatorList cooperatorList) {
             this.cooperatorList = cooperatorList;
@@ -246,10 +246,7 @@ public class ListTaskFlowCooperatorsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The email address of the user.</p>
-             * 
-             * <strong>example:</strong>
-             * <p><a href="mailto:test@XX.com">test@XX.com</a></p>
+             * Email.
              */
             public Builder email(String email) {
                 this.email = email;
@@ -257,10 +254,7 @@ public class ListTaskFlowCooperatorsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The username.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>name</p>
+             * LoginName.
              */
             public Builder loginName(String loginName) {
                 this.loginName = loginName;
@@ -268,10 +262,7 @@ public class ListTaskFlowCooperatorsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The alias of the user.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>name</p>
+             * NickName.
              */
             public Builder nickName(String nickName) {
                 this.nickName = nickName;
@@ -279,10 +270,7 @@ public class ListTaskFlowCooperatorsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>userId.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>123</p>
+             * UserId.
              */
             public Builder userId(String userId) {
                 this.userId = userId;

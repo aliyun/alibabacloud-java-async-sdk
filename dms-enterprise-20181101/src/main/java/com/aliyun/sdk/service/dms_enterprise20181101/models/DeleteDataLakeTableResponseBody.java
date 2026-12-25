@@ -93,7 +93,7 @@ public class DeleteDataLakeTableResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The error code that is returned if the request failed.</p>
+         * <p>The error code returned if an exception occurs.</p>
          * 
          * <strong>example:</strong>
          * <p>UnknownError</p>
@@ -104,7 +104,7 @@ public class DeleteDataLakeTableResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The error message that is returned if the request failed.</p>
+         * <p>The error message returned if the call fails.</p>
          * 
          * <strong>example:</strong>
          * <p>UnknownError</p>
@@ -115,7 +115,7 @@ public class DeleteDataLakeTableResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID. You can use the request ID to locate logs and troubleshoot issues.</p>
+         * <p>The request ID. You can use this ID to locate logs and troubleshoot issues.</p>
          * 
          * <strong>example:</strong>
          * <p>8E88933E-E3D4-5BA8-8CBF-0A1CAE666690</p>
@@ -128,8 +128,10 @@ public class DeleteDataLakeTableResponseBody extends TeaModel {
         /**
          * <p>Indicates whether the request was successful. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: The request was successful.</li>
-         * <li><strong>false</strong>: The request failed.</li>
+         * <li><p><strong>true</strong>: The request was successful.</p>
+         * </li>
+         * <li><p><strong>false</strong>: The request failed.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>

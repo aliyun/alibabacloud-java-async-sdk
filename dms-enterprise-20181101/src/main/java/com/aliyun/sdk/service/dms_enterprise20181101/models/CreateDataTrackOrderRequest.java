@@ -131,7 +131,7 @@ public class CreateDataTrackOrderRequest extends Request {
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>test</p>
+         * <p>Business test.</p>
          */
         public Builder comment(String comment) {
             this.putQueryParameter("Comment", comment);

@@ -106,7 +106,7 @@ public class GetDataTrackJobTableMetaResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The error code returned if the request failed.</p>
+         * <p>The error code.</p>
          * 
          * <strong>example:</strong>
          * <p>UnknownError</p>
@@ -117,7 +117,7 @@ public class GetDataTrackJobTableMetaResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The error message returned if the request failed.</p>
+         * <p>The error message.</p>
          * 
          * <strong>example:</strong>
          * <p>UnknownError</p>
@@ -154,7 +154,7 @@ public class GetDataTrackJobTableMetaResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The metadata of tables.</p>
+         * <p>The list of table metadata.</p>
          */
         public Builder tableMetaList(java.util.List<TableMetaList> tableMetaList) {
             this.tableMetaList = tableMetaList;
@@ -390,7 +390,7 @@ public class GetDataTrackJobTableMetaResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The information about columns.</p>
+             * <p>The list of columns.</p>
              */
             public Builder columns(java.util.List<Columns> columns) {
                 this.columns = columns;

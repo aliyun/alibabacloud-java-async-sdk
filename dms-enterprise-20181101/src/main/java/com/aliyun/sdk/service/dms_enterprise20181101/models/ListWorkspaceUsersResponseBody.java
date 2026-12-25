@@ -119,7 +119,7 @@ public class ListWorkspaceUsersResponseBody extends TeaModel {
         } 
 
         /**
-         * Data.
+         * <p>Indicates whether the call is successful.</p>
          */
         public Builder data(java.util.List<Data> data) {
             this.data = data;
@@ -127,7 +127,10 @@ public class ListWorkspaceUsersResponseBody extends TeaModel {
         }
 
         /**
-         * MaxResults.
+         * <p>The maximum number of entries to return per request. You can use this parameter with NextToken to implement pagination.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>20</p>
          */
         public Builder maxResults(Integer maxResults) {
             this.maxResults = maxResults;
@@ -135,7 +138,10 @@ public class ListWorkspaceUsersResponseBody extends TeaModel {
         }
 
         /**
-         * NextToken.
+         * <p>The next token. This parameter is currently not used.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>NesLoKLEdIZrKhDT7I2gS****</p>
          */
         public Builder nextToken(String nextToken) {
             this.nextToken = nextToken;
@@ -154,7 +160,10 @@ public class ListWorkspaceUsersResponseBody extends TeaModel {
         }
 
         /**
-         * Success.
+         * <p>Indicates whether the request is successful.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder success(Boolean success) {
             this.success = success;
@@ -162,7 +171,10 @@ public class ListWorkspaceUsersResponseBody extends TeaModel {
         }
 
         /**
-         * TotalCount.
+         * <p>The total number of records.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
          */
         public Builder totalCount(String totalCount) {
             this.totalCount = totalCount;
@@ -252,7 +264,10 @@ public class ListWorkspaceUsersResponseBody extends TeaModel {
             }
 
             /**
-             * LoginName.
+             * <p>The logon name of the user.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>li</p>
              */
             public Builder loginName(String loginName) {
                 this.loginName = loginName;
@@ -260,7 +275,10 @@ public class ListWorkspaceUsersResponseBody extends TeaModel {
             }
 
             /**
-             * NickName.
+             * <p>The nickname of the user.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>dynamic_320514_20250429102514</p>
              */
             public Builder nickName(String nickName) {
                 this.nickName = nickName;

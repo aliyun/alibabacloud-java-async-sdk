@@ -71,8 +71,16 @@ public class CreateDifyInstanceRequest extends Request {
     private String dbInstancePassword;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("DbManageType")
+    private String dbManageType;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("DbResourceId")
     private Integer dbResourceId;
+
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("DbResourceQuota")
+    private String dbResourceQuota;
 
     @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("DbStorageSize")
@@ -289,7 +297,9 @@ public class CreateDifyInstanceRequest extends Request {
         this.dbInstanceCategory = builder.dbInstanceCategory;
         this.dbInstanceClass = builder.dbInstanceClass;
         this.dbInstancePassword = builder.dbInstancePassword;
+        this.dbManageType = builder.dbManageType;
         this.dbResourceId = builder.dbResourceId;
+        this.dbResourceQuota = builder.dbResourceQuota;
         this.dbStorageSize = builder.dbStorageSize;
         this.dbStorageType = builder.dbStorageType;
         this.difyInstanceName = builder.difyInstanceName;
@@ -446,10 +456,24 @@ public class CreateDifyInstanceRequest extends Request {
     }
 
     /**
+     * @return dbManageType
+     */
+    public String getDbManageType() {
+        return this.dbManageType;
+    }
+
+    /**
      * @return dbResourceId
      */
     public Integer getDbResourceId() {
         return this.dbResourceId;
+    }
+
+    /**
+     * @return dbResourceQuota
+     */
+    public String getDbResourceQuota() {
+        return this.dbResourceQuota;
     }
 
     /**
@@ -809,7 +833,9 @@ public class CreateDifyInstanceRequest extends Request {
         private String dbInstanceCategory; 
         private String dbInstanceClass; 
         private String dbInstancePassword; 
+        private String dbManageType; 
         private Integer dbResourceId; 
+        private String dbResourceQuota; 
         private String dbStorageSize; 
         private String dbStorageType; 
         private String difyInstanceName; 
@@ -879,7 +905,9 @@ public class CreateDifyInstanceRequest extends Request {
             this.dbInstanceCategory = request.dbInstanceCategory;
             this.dbInstanceClass = request.dbInstanceClass;
             this.dbInstancePassword = request.dbInstancePassword;
+            this.dbManageType = request.dbManageType;
             this.dbResourceId = request.dbResourceId;
+            this.dbResourceQuota = request.dbResourceQuota;
             this.dbStorageSize = request.dbStorageSize;
             this.dbStorageType = request.dbStorageType;
             this.difyInstanceName = request.difyInstanceName;
@@ -1052,11 +1080,29 @@ public class CreateDifyInstanceRequest extends Request {
         }
 
         /**
+         * DbManageType.
+         */
+        public Builder dbManageType(String dbManageType) {
+            this.putQueryParameter("DbManageType", dbManageType);
+            this.dbManageType = dbManageType;
+            return this;
+        }
+
+        /**
          * DbResourceId.
          */
         public Builder dbResourceId(Integer dbResourceId) {
             this.putQueryParameter("DbResourceId", dbResourceId);
             this.dbResourceId = dbResourceId;
+            return this;
+        }
+
+        /**
+         * DbResourceQuota.
+         */
+        public Builder dbResourceQuota(String dbResourceQuota) {
+            this.putQueryParameter("DbResourceQuota", dbResourceQuota);
+            this.dbResourceQuota = dbResourceQuota;
             return this;
         }
 

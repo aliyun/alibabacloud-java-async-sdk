@@ -143,7 +143,7 @@ public class UpdateTaskFlowNotificationRequest extends Request {
         }
 
         /**
-         * <p>The unique ID of the task flow. You can call the <a href="https://help.aliyun.com/document_detail/424565.html">ListTaskFlow</a> or <a href="https://help.aliyun.com/document_detail/426672.html">ListLhTaskFlowAndScenario</a> operation to query the task flow ID.</p>
+         * <p>The task flow ID, which is the unique identifier of the task flow. You can obtain this parameter by calling the <a href="https://help.aliyun.com/document_detail/424565.html">ListTaskFlow</a> or <a href="https://help.aliyun.com/document_detail/426672.html">ListLhTaskFlowAndScenario</a> operation.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -156,7 +156,7 @@ public class UpdateTaskFlowNotificationRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to enable notifications for failed task flows. Notifications are disabled by default. You can enable notifications based on your business requirements.</p>
+         * <p>Specifies whether to enable notifications when the task flow fails. This feature is disabled by default. Manually enable it.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -169,7 +169,7 @@ public class UpdateTaskFlowNotificationRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to enable SLA global notifications for task flows. Notifications are disabled by default. You can enable notifications based on your business requirements.</p>
+         * <p>Specifies whether to enable the global SLA notification switch for the task flow. This feature is disabled by default. Manually enable it.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -182,7 +182,7 @@ public class UpdateTaskFlowNotificationRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to enable notifications for successful task flows. Notifications are disabled by default. You can enable notifications based on your business requirements.</p>
+         * <p>Specifies whether to enable notifications when the task flow succeeds. This feature is disabled by default. Manually enable it.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -195,9 +195,9 @@ public class UpdateTaskFlowNotificationRequest extends Request {
         }
 
         /**
-         * <p>The ID of the tenant.</p>
+         * <p>The tenant ID.</p>
          * <blockquote>
-         * <p> To view the ID of the tenant, go to the Data Management (DMS) console and move the pointer over the profile picture in the upper-right corner. For more information, see <a href="https://help.aliyun.com/document_detail/181330.html">View information about the current tenant</a>.</p>
+         * <p>You can view the tenant ID by hovering over the profile picture in the upper-right corner of the console. For more information, see <a href="https://help.aliyun.com/document_detail/181330.html">View tenant information</a>.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>

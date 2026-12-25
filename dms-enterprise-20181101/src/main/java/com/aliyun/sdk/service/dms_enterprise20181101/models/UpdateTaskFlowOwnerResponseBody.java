@@ -93,7 +93,7 @@ public class UpdateTaskFlowOwnerResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The error code returned if the request failed.</p>
+         * <p>The error code.</p>
          * 
          * <strong>example:</strong>
          * <p>UnknownError</p>
@@ -104,7 +104,7 @@ public class UpdateTaskFlowOwnerResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The error message returned if the request failed.</p>
+         * <p>The error message returned if the call failed.</p>
          * 
          * <strong>example:</strong>
          * <p>UnknownError</p>
@@ -115,7 +115,7 @@ public class UpdateTaskFlowOwnerResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the request. You can use the ID to locate logs and troubleshoot issues.</p>
+         * <p>The request ID. Used to locate logs and troubleshoot issues.</p>
          * 
          * <strong>example:</strong>
          * <p>482C61C1-2537-5BFB-8E58-34D9F17AD3C3</p>

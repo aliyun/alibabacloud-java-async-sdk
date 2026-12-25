@@ -12,11 +12,11 @@ import com.aliyun.sdk.gateway.pop.models.*;
 
 /**
  * 
- * {@link ChatWithDesensitizeSSEResponse} extends {@link TeaModel}
+ * {@link CreateWorkFlowNodeResponse} extends {@link TeaModel}
  *
- * <p>ChatWithDesensitizeSSEResponse</p>
+ * <p>CreateWorkFlowNodeResponse</p>
  */
-public class ChatWithDesensitizeSSEResponse extends Response {
+public class CreateWorkFlowNodeResponse extends Response {
     @com.aliyun.core.annotation.NameInMap("headers")
     private java.util.Map<String, String> headers;
 
@@ -24,16 +24,16 @@ public class ChatWithDesensitizeSSEResponse extends Response {
     private Integer statusCode;
 
     @com.aliyun.core.annotation.NameInMap("body")
-    private ChatWithDesensitizeSSEResponseBody body;
+    private CreateWorkFlowNodeResponseBody body;
 
-    private ChatWithDesensitizeSSEResponse(BuilderImpl builder) {
+    private CreateWorkFlowNodeResponse(BuilderImpl builder) {
         super(builder);
         this.headers = builder.headers;
         this.statusCode = builder.statusCode;
         this.body = builder.body;
     }
 
-    public static ChatWithDesensitizeSSEResponse create() {
+    public static CreateWorkFlowNodeResponse create() {
         return new BuilderImpl().build();
     }
 
@@ -59,35 +59,35 @@ public class ChatWithDesensitizeSSEResponse extends Response {
     /**
      * @return body
      */
-    public ChatWithDesensitizeSSEResponseBody getBody() {
+    public CreateWorkFlowNodeResponseBody getBody() {
         return this.body;
     }
 
-    public interface Builder extends Response.Builder<ChatWithDesensitizeSSEResponse, Builder> {
+    public interface Builder extends Response.Builder<CreateWorkFlowNodeResponse, Builder> {
 
         Builder headers(java.util.Map<String, String> headers);
 
         Builder statusCode(Integer statusCode);
 
-        Builder body(ChatWithDesensitizeSSEResponseBody body);
+        Builder body(CreateWorkFlowNodeResponseBody body);
 
         @Override
-        ChatWithDesensitizeSSEResponse build();
+        CreateWorkFlowNodeResponse build();
 
     } 
 
     private static final class BuilderImpl
-            extends Response.BuilderImpl<ChatWithDesensitizeSSEResponse, Builder>
+            extends Response.BuilderImpl<CreateWorkFlowNodeResponse, Builder>
             implements Builder {
         private java.util.Map<String, String> headers; 
         private Integer statusCode; 
-        private ChatWithDesensitizeSSEResponseBody body; 
+        private CreateWorkFlowNodeResponseBody body; 
 
         private BuilderImpl() {
             super();
         } 
 
-        private BuilderImpl(ChatWithDesensitizeSSEResponse response) {
+        private BuilderImpl(CreateWorkFlowNodeResponse response) {
             super(response);
             this.headers = response.headers;
             this.statusCode = response.statusCode;
@@ -116,14 +116,14 @@ public class ChatWithDesensitizeSSEResponse extends Response {
          * body.
          */
         @Override
-        public Builder body(ChatWithDesensitizeSSEResponseBody body) {
+        public Builder body(CreateWorkFlowNodeResponseBody body) {
             this.body = body;
             return this;
         }
 
         @Override
-        public ChatWithDesensitizeSSEResponse build() {
-            return new ChatWithDesensitizeSSEResponse(this);
+        public CreateWorkFlowNodeResponse build() {
+            return new CreateWorkFlowNodeResponse(this);
         } 
 
     } 

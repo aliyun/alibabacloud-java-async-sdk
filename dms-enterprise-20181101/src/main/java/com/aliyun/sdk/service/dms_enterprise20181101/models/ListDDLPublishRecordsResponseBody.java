@@ -753,7 +753,7 @@ public class ListDDLPublishRecordsResponseBody extends TeaModel {
              * <p>Release remarks.</p>
              * 
              * <strong>example:</strong>
-             * <p>Release remarks</p>
+             * <p>Publish remarks</p>
              */
             public Builder comment(String comment) {
                 this.comment = comment;

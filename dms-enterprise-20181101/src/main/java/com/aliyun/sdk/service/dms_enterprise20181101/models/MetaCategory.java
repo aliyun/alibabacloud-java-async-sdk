@@ -158,7 +158,10 @@ public class MetaCategory extends TeaModel {
         } 
 
         /**
-         * CategoryId.
+         * <p>The ID of the category.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>30000181325</p>
          */
         public Builder categoryId(Long categoryId) {
             this.categoryId = categoryId;
@@ -166,7 +169,10 @@ public class MetaCategory extends TeaModel {
         }
 
         /**
-         * CreateTime.
+         * <p>The creation time.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2024-08-13 10:02:02</p>
          */
         public Builder createTime(String createTime) {
             this.createTime = createTime;
@@ -174,7 +180,10 @@ public class MetaCategory extends TeaModel {
         }
 
         /**
-         * Depth.
+         * <p>The category level. The root category is 1.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
          */
         public Builder depth(Integer depth) {
             this.depth = depth;
@@ -182,7 +191,10 @@ public class MetaCategory extends TeaModel {
         }
 
         /**
-         * Description.
+         * <p>The description.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>test</p>
          */
         public Builder description(String description) {
             this.description = description;
@@ -190,7 +202,10 @@ public class MetaCategory extends TeaModel {
         }
 
         /**
-         * Name.
+         * <p>The category name.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>default</p>
          */
         public Builder name(String name) {
             this.name = name;
@@ -198,7 +213,10 @@ public class MetaCategory extends TeaModel {
         }
 
         /**
-         * OwnerIds.
+         * <p>The user IDs of the owners. Multiple user IDs are separated by commas. You can obtain the UserId value by calling the <a href="https://help.aliyun.com/document_detail/147098.html">GetUser</a> or <a href="https://help.aliyun.com/document_detail/141938.html">ListUsers</a> operation.</p>
+         * <blockquote>
+         * <p>The parameter name for the user ID is UserId.</p>
+         * </blockquote>
          */
         public Builder ownerIds(java.util.List<Long> ownerIds) {
             this.ownerIds = ownerIds;
@@ -206,7 +224,7 @@ public class MetaCategory extends TeaModel {
         }
 
         /**
-         * OwnerNickNames.
+         * <p>The nickname of the owner.</p>
          */
         public Builder ownerNickNames(java.util.List<String> ownerNickNames) {
             this.ownerNickNames = ownerNickNames;
@@ -214,7 +232,10 @@ public class MetaCategory extends TeaModel {
         }
 
         /**
-         * ParentCategoryId.
+         * <p>The parent category ID. This value is empty for the root category.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>30000322682</p>
          */
         public Builder parentCategoryId(Long parentCategoryId) {
             this.parentCategoryId = parentCategoryId;
@@ -222,7 +243,10 @@ public class MetaCategory extends TeaModel {
         }
 
         /**
-         * Remark.
+         * <p>The remarks.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>asdasdasda</p>
          */
         public Builder remark(String remark) {
             this.remark = remark;

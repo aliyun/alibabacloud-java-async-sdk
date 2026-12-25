@@ -459,17 +459,14 @@ public class RegisterInstanceRequest extends Request {
         }
 
         /**
-         * <p>The name of the database link for cross-database queries.</p>
+         * <p>The name of the datalink for cross-database query.</p>
          * <blockquote>
-         * </blockquote>
          * <ul>
-         * <li><p>This parameter is required if UseDsql is set to 1.</p>
-         * </li>
-         * <li><p>The name can contain only lowercase letters and underscores (_).</p>
-         * </li>
-         * <li><p>The name must be unique within a tenant.</p>
-         * </li>
+         * <li>This parameter is required if UseDsql is set to 1.</li>
+         * <li>The datalink name can only contain lowercase letters and underscores (_).</li>
+         * <li>The datalink name must be globally unique within the tenant.</li>
          * </ul>
+         * </blockquote>
          * 
          * <strong>example:</strong>
          * <p>dblink_test</p>
@@ -481,11 +478,11 @@ public class RegisterInstanceRequest extends Request {
         }
 
         /**
-         * <p>The password that is used to log on to the database.</p>
+         * <p>The password used to access the database.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <hr>
+         * <p>Example_passw0rd</p>
          */
         public Builder databasePassword(String databasePassword) {
             this.putQueryParameter("DatabasePassword", databasePassword);
@@ -494,7 +491,7 @@ public class RegisterInstanceRequest extends Request {
         }
 
         /**
-         * <p>The account that is used to log on to the database.</p>
+         * <p>The username used to access the database.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -507,7 +504,7 @@ public class RegisterInstanceRequest extends Request {
         }
 
         /**
-         * <p>The ID of the user who assumes the DBA role of the database instance. You can call the <a href="https://help.aliyun.com/document_detail/141938.html">ListUsers</a> or <a href="https://help.aliyun.com/document_detail/141567.html">GetInstance</a> operation to query the user ID.</p>
+         * <p>The UID of the user who assumes the DBA role for the instance. You can call the <a href="https://help.aliyun.com/document_detail/141938.html">ListUsers</a> or <a href="https://help.aliyun.com/document_detail/141567.html">GetInstance</a> operation to obtain the value of this parameter.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -520,7 +517,7 @@ public class RegisterInstanceRequest extends Request {
         }
 
         /**
-         * <p>The ID of the user who assumes the DBA role of the database instance. If the user ID is a non-numeric value such as a role or an account, you can use this parameter to replace DbaUid.</p>
+         * <p>The string used to replace the DbaUid field. You can enter a non-numeric DBA UID, such as a role account.</p>
          * 
          * <strong>example:</strong>
          * <p>22275482072787****</p>
@@ -532,14 +529,14 @@ public class RegisterInstanceRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to enable the lock-free schema change feature for the database instance. Valid values:</p>
+         * <p>Specifies whether schema evolution is prioritized. Valid values:</p>
          * <ul>
-         * <li><strong>0</strong>: disables the lock-free schema change feature.</li>
-         * <li><strong>1</strong>: uses the online DDL of MySQL first.</li>
-         * <li><strong>2</strong>: uses the lock-free schema change feature of DMS first.</li>
+         * <li><strong>0</strong>: not used</li>
+         * <li><strong>1</strong>: native lock-free takes priority, falling back to execute in DMS if failed</li>
+         * <li><strong>2</strong>: execute via DMS lock-free</li>
          * </ul>
          * <blockquote>
-         * <p>Supported database types: ApsaraDB RDS for MySQL, PolarDB for MySQL, ApsaraDB MyBase for MySQL, and third-party MySQL databases.</p>
+         * <p>Supported database types: ApsaraDB RDS for MySQL, PolarDB for MySQL engine, ApsaraDB MyBase for MySQL, and MySQL databases from other sources.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -552,9 +549,9 @@ public class RegisterInstanceRequest extends Request {
         }
 
         /**
-         * <p>The ID of the ECS instance on which the database instance is deployed.</p>
+         * <p>The ECS instance ID.</p>
          * <blockquote>
-         * <p>This parameter is required if the InstanceSource parameter is set to ECS_OWN.</p>
+         * <p>This parameter is required if InstanceSource is set to ECS_OWN.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -567,9 +564,9 @@ public class RegisterInstanceRequest extends Request {
         }
 
         /**
-         * <p>The ID of the region in which the database instance resides.</p>
+         * <p>The region where the instance resides.</p>
          * <blockquote>
-         * <p>This parameter is required if the InstanceSource parameter is set to RDS, ECS_OWN, or VPC_IDC.</p>
+         * <p>This parameter is required if InstanceSource is set to RDS, ECS_OWN, or VPC_IDC.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -582,9 +579,10 @@ public class RegisterInstanceRequest extends Request {
         }
 
         /**
+         * <p>Specifies whether to enable sensitive data protection. Valid values:</p>
          * <ul>
-         * <li><strong>Y:</strong> enables the sensitive data protection feature</li>
-         * <li><strong>NULL or other:</strong> disables the sensitive data protection feature</li>
+         * <li><strong>Y</strong>: enables sensitive data protection</li>
+         * <li><strong>NULL or other values</strong>: disables sensitive data protection</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -597,16 +595,16 @@ public class RegisterInstanceRequest extends Request {
         }
 
         /**
-         * <p>The type of the environment in which the database instance is deployed. Valid values:</p>
+         * <p>The environment type. Valid values:</p>
          * <ul>
          * <li>product: production environment</li>
          * <li>dev: development environment</li>
-         * <li>pre: pre-release environment</li>
+         * <li>pre: staging environment</li>
          * <li>test: test environment</li>
-         * <li>sit: system integration testing (SIT) environment</li>
-         * <li>uat: user acceptance testing (UAT) environment</li>
+         * <li>sit: SIT environment</li>
+         * <li>uat: UAT environment</li>
          * <li>pet: stress testing environment</li>
-         * <li>stag: staging environment</li>
+         * <li>stag: STAG environment</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 
@@ -620,7 +618,7 @@ public class RegisterInstanceRequest extends Request {
         }
 
         /**
-         * <p>The timeout period for exporting data from the database instance. Unit: seconds.</p>
+         * <p>The export timeout period. Unit: seconds.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -633,7 +631,7 @@ public class RegisterInstanceRequest extends Request {
         }
 
         /**
-         * <p>The host address that is used to connect to the database instance.</p>
+         * <p>The host address of the destination database.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -646,11 +644,11 @@ public class RegisterInstanceRequest extends Request {
         }
 
         /**
-         * <p>The alias of the database instance. Specify an alias that can help you identify the database instance in DMS.</p>
+         * <p>The alias of the instance. This alias helps you quickly identify and locate the instance.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>Test instance</p>
+         * <p>test_instance</p>
          */
         public Builder instanceAlias(String instanceAlias) {
             this.putQueryParameter("InstanceAlias", instanceAlias);
@@ -661,10 +659,10 @@ public class RegisterInstanceRequest extends Request {
         /**
          * <p>The source of the database instance. Valid values:</p>
          * <ul>
-         * <li><strong>PUBLIC_OWN:</strong> a self-managed database instance that is deployed on the Internet</li>
-         * <li><strong>RDS:</strong> an ApsaraDB RDS instance</li>
-         * <li><strong>ECS_OWN:</strong> a self-managed database that is deployed on an Elastic Compute Service (ECS) instance</li>
-         * <li><strong>VPC_IDC:</strong> a self-managed database instance that is deployed in a data center connected over a virtual private cloud (VPC)</li>
+         * <li><strong>PUBLIC_OWN</strong>: self-managed instance connected over the Internet</li>
+         * <li><strong>RDS</strong>: ApsaraDB RDS instance</li>
+         * <li><strong>ECS_OWN</strong>: self-managed instance hosted on an ECS instance</li>
+         * <li><strong>VPC_IDC</strong>: self-managed instance in a VPC-connected IDC</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 
@@ -678,7 +676,7 @@ public class RegisterInstanceRequest extends Request {
         }
 
         /**
-         * <p>The type of the database. For more information about the valid values of this parameter, see <a href="https://help.aliyun.com/document_detail/198106.html">DbType parameter</a>.</p>
+         * <p>The database type. For valid values, see <a href="https://help.aliyun.com/document_detail/198106.html">DbType parameter description</a>.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -691,10 +689,10 @@ public class RegisterInstanceRequest extends Request {
         }
 
         /**
-         * <p>The network type of the database instance. Valid values:</p>
+         * <p>The network type. Valid values:</p>
          * <ul>
-         * <li><strong>CLASSIC:</strong> classic network</li>
-         * <li><strong>VPC:</strong> VPC</li>
+         * <li><strong>CLASSIC</strong>: classic network</li>
+         * <li><strong>VPC</strong>: VPC</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 
@@ -708,7 +706,7 @@ public class RegisterInstanceRequest extends Request {
         }
 
         /**
-         * <p>The port that is used to connect to the database instance.</p>
+         * <p>The access port of the destination database.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -721,7 +719,7 @@ public class RegisterInstanceRequest extends Request {
         }
 
         /**
-         * <p>The timeout period for querying data in the database instance. Unit: seconds.</p>
+         * <p>The query timeout period. Unit: seconds.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -734,7 +732,10 @@ public class RegisterInstanceRequest extends Request {
         }
 
         /**
-         * ResourceGroup.
+         * <p>The name of the resource group to which the instance belongs.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>group1</p>
          */
         public Builder resourceGroup(String resourceGroup) {
             this.putQueryParameter("ResourceGroup", resourceGroup);
@@ -743,11 +744,11 @@ public class RegisterInstanceRequest extends Request {
         }
 
         /**
-         * <p>The name of the security rule set (GroupName) for the database instance. You can call the <a href="https://help.aliyun.com/document_detail/417891.html">ListStandardGroups</a> or <a href="https://help.aliyun.com/document_detail/141567.html">GetInstance</a> operation to query the name of the security rule set.</p>
+         * <p>The security rule set (GroupName) of the instance. You can call the <a href="https://help.aliyun.com/document_detail/417891.html">ListStandardGroups</a> or <a href="https://help.aliyun.com/document_detail/141567.html">GetInstance</a> operation to obtain the value of this parameter.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>Test</p>
+         * <p>test_rule</p>
          */
         public Builder safeRule(String safeRule) {
             this.putQueryParameter("SafeRule", safeRule);
@@ -756,13 +757,13 @@ public class RegisterInstanceRequest extends Request {
         }
 
         /**
-         * <p>The system ID (SID) of the database.</p>
+         * <p>The SID of the database.</p>
          * <blockquote>
-         * <p>This parameter is required if the InstanceType parameter is set to ORACLE.</p>
+         * <p>This parameter is required if InstanceType is set to ORACLE.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
-         * <p>XXX</p>
+         * <p>test_sid</p>
          */
         public Builder sid(String sid) {
             this.putQueryParameter("Sid", sid);
@@ -771,10 +772,10 @@ public class RegisterInstanceRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to skip the connectivity test. Valid values:</p>
+         * <p>Specifies whether the instance ignores the connectivity test. Valid values:</p>
          * <ul>
-         * <li><strong>true:</strong> skips the connectivity test</li>
-         * <li><strong>false:</strong> does not skip the connectivity test</li>
+         * <li><strong>true</strong>: ignored</li>
+         * <li><strong>false</strong>: not ignored</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -787,7 +788,7 @@ public class RegisterInstanceRequest extends Request {
         }
 
         /**
-         * <p>The ID of the classification template. You can call the <a href="https://help.aliyun.com/document_detail/460613.html">ListClassificationTemplates</a> operation to query the template ID.</p>
+         * <p>The ID of the classification template. You can call the <a href="https://help.aliyun.com/document_detail/460613.html">ListClassificationTemplates</a> operation to obtain the value of this parameter.</p>
          * 
          * <strong>example:</strong>
          * <p>31***</p>
@@ -799,7 +800,7 @@ public class RegisterInstanceRequest extends Request {
         }
 
         /**
-         * <p>The type of the classification template. You can call the <a href="https://help.aliyun.com/document_detail/460613.html">ListClassificationTemplates</a> operation to query the template type.</p>
+         * <p>The classification template type. You can call the <a href="https://help.aliyun.com/document_detail/460613.html">ListClassificationTemplates</a> operation to obtain the value of this parameter.</p>
          * 
          * <strong>example:</strong>
          * <p>INNER</p>
@@ -811,7 +812,7 @@ public class RegisterInstanceRequest extends Request {
         }
 
         /**
-         * <p>The ID of the tenant. You can call the <a href="https://help.aliyun.com/document_detail/198073.html">GetUserActiveTenant</a> operation to query the tenant ID.</p>
+         * <p>The tenant ID. You can call the <a href="https://help.aliyun.com/document_detail/198073.html">GetUserActiveTenant</a> operation to obtain the value of this parameter.</p>
          * 
          * <strong>example:</strong>
          * <p>3***</p>
@@ -823,13 +824,13 @@ public class RegisterInstanceRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to enable the cross-database query feature for the database instance. Valid values:</p>
+         * <p>Specifies whether to enable cross-instance query. Valid values:</p>
          * <ul>
-         * <li><strong>0</strong>: disables the cross-database query feature.</li>
-         * <li><strong>1</strong>: enables the cross-database query feature.</li>
+         * <li><strong>0</strong>: disabled</li>
+         * <li><strong>1</strong>: enabled</li>
          * </ul>
          * <blockquote>
-         * <p>Supported database types: MySQL, SQL Server, PostgreSQL, PolarDB for PostgreSQL (compatible with Oracle), and ApsaraDB for Redis.</p>
+         * <p>Supported database types: MySQL, SQL Server, PostgreSQL, PolarDB for PostgreSQL (Compatible with Oracle), and Redis.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -842,9 +843,9 @@ public class RegisterInstanceRequest extends Request {
         }
 
         /**
-         * <p>The ID of the VPC to which the database instance belongs.</p>
+         * <p>The VPC ID.</p>
          * <blockquote>
-         * <p>This parameter is required if the InstanceSource parameter is set to VPC_IDC.</p>
+         * <p>This parameter is required if InstanceSource is set to VPC_IDC.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>

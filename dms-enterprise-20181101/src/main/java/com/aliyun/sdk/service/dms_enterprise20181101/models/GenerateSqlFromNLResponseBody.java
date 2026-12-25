@@ -106,7 +106,7 @@ public class GenerateSqlFromNLResponseBody extends TeaModel {
         } 
 
         /**
-         * Data.
+         * <p>The returned data.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -114,7 +114,10 @@ public class GenerateSqlFromNLResponseBody extends TeaModel {
         }
 
         /**
-         * ErrorCode.
+         * <p>The error code.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>UnknownError</p>
          */
         public Builder errorCode(String errorCode) {
             this.errorCode = errorCode;
@@ -122,7 +125,10 @@ public class GenerateSqlFromNLResponseBody extends TeaModel {
         }
 
         /**
-         * ErrorMessage.
+         * <p>The error message.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>UnknownError</p>
          */
         public Builder errorMessage(String errorMessage) {
             this.errorMessage = errorMessage;
@@ -130,7 +136,10 @@ public class GenerateSqlFromNLResponseBody extends TeaModel {
         }
 
         /**
-         * RequestId.
+         * <p>The request ID. You can use this ID to locate logs and troubleshoot issues.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>0C1CB646-1DE4-4AD0-B4A4-7D47DD52E931</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -138,7 +147,16 @@ public class GenerateSqlFromNLResponseBody extends TeaModel {
         }
 
         /**
-         * Success.
+         * <p>Indicates whether the request was successful.</p>
+         * <ul>
+         * <li><p><strong>true</strong>: The request was successful.</p>
+         * </li>
+         * <li><p><strong>false</strong>: The request failed.</p>
+         * </li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder success(Boolean success) {
             this.success = success;
@@ -217,7 +235,10 @@ public class GenerateSqlFromNLResponseBody extends TeaModel {
             } 
 
             /**
-             * Content.
+             * <p>The content of the knowledge item.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>{&quot;Status&quot;: &quot;OK&quot;}</p>
              */
             public Builder content(String content) {
                 this.content = content;
@@ -225,7 +246,10 @@ public class GenerateSqlFromNLResponseBody extends TeaModel {
             }
 
             /**
-             * Level.
+             * <p>The status of the knowledge item. Valid values include <code>to_complete</code>, <code>to_review</code>, <code>to_verify</code>, and <code>verified</code>.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>verified</p>
              */
             public Builder level(String level) {
                 this.level = level;
@@ -233,7 +257,10 @@ public class GenerateSqlFromNLResponseBody extends TeaModel {
             }
 
             /**
-             * Name.
+             * <p>The name of the knowledge item.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>sample_tbl</p>
              */
             public Builder name(String name) {
                 this.name = name;
@@ -326,7 +353,10 @@ public class GenerateSqlFromNLResponseBody extends TeaModel {
             } 
 
             /**
-             * Question.
+             * <p>The natural language question.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>How many visits does instance xxx have?</p>
              */
             public Builder question(String question) {
                 this.question = question;
@@ -334,7 +364,10 @@ public class GenerateSqlFromNLResponseBody extends TeaModel {
             }
 
             /**
-             * Score.
+             * <p>The confidence score for the generated SQL statement, ranging from 0 to 1. A higher score indicates greater confidence.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>0.52</p>
              */
             public Builder score(String score) {
                 this.score = score;
@@ -342,7 +375,10 @@ public class GenerateSqlFromNLResponseBody extends TeaModel {
             }
 
             /**
-             * Sql.
+             * <p>A similar SQL statement.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>SELECT * WHERE ResourceType = &quot;ACS::ECS::Instance&quot; AND ResourceGroupId != &quot;rg-xxx&quot;</p>
              */
             public Builder sql(String sql) {
                 this.sql = sql;
@@ -350,7 +386,10 @@ public class GenerateSqlFromNLResponseBody extends TeaModel {
             }
 
             /**
-             * Thought.
+             * <p>The thought process used to generate the SQL statement.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Metric: The user asked about the xx metric. Based on the context, xxx needs to be calculated. Dimension (filter condition): The user&quot;s question mentions the xx condition. Based on the context, the core dimension is xxx. In conclusion, the xxx table and the xxx columns are required. Among the columns, xxx is selected as the projection, xxx is used as the filter condition, and xxx is used as the grouping condition.</p>
              */
             public Builder thought(String thought) {
                 this.thought = thought;
@@ -404,7 +443,10 @@ public class GenerateSqlFromNLResponseBody extends TeaModel {
             } 
 
             /**
-             * TableName.
+             * <p>The name of the table.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>ins_1.db1.table1</p>
              */
             public Builder tableName(String tableName) {
                 this.tableName = tableName;
@@ -523,7 +565,7 @@ public class GenerateSqlFromNLResponseBody extends TeaModel {
             } 
 
             /**
-             * KnowledgeReferences.
+             * <p>A list of knowledge items referenced during SQL generation.</p>
              */
             public Builder knowledgeReferences(java.util.List<KnowledgeReferences> knowledgeReferences) {
                 this.knowledgeReferences = knowledgeReferences;
@@ -531,7 +573,10 @@ public class GenerateSqlFromNLResponseBody extends TeaModel {
             }
 
             /**
-             * Question.
+             * <p>The natural language question provided as input.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Query the number of user visits today</p>
              */
             public Builder question(String question) {
                 this.question = question;
@@ -539,7 +584,7 @@ public class GenerateSqlFromNLResponseBody extends TeaModel {
             }
 
             /**
-             * SimilarSql.
+             * <p>A list of similar SQL statements.</p>
              */
             public Builder similarSql(java.util.List<SimilarSql> similarSql) {
                 this.similarSql = similarSql;
@@ -547,7 +592,10 @@ public class GenerateSqlFromNLResponseBody extends TeaModel {
             }
 
             /**
-             * Sql.
+             * <p>The generated SQL statement.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>SELECT * FROM table WHERE condition;</p>
              */
             public Builder sql(String sql) {
                 this.sql = sql;
@@ -555,7 +603,7 @@ public class GenerateSqlFromNLResponseBody extends TeaModel {
             }
 
             /**
-             * Tables.
+             * <p>A list of tables used to generate the SQL statement.</p>
              */
             public Builder tables(java.util.List<Tables> tables) {
                 this.tables = tables;
@@ -563,7 +611,10 @@ public class GenerateSqlFromNLResponseBody extends TeaModel {
             }
 
             /**
-             * Thought.
+             * <p>The thought process used to generate the SQL statement.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>The SQL statement was generated based on the analysis of the user’s question and the provided knowledge.</p>
              */
             public Builder thought(String thought) {
                 this.thought = thought;

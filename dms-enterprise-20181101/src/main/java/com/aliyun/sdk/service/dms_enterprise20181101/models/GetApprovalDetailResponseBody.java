@@ -220,10 +220,7 @@ public class GetApprovalDetailResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The ID of the user.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>1</p>
+             * Id.
              */
             public Builder id(Long id) {
                 this.id = id;
@@ -231,10 +228,7 @@ public class GetApprovalDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The nickname of the user.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>nickName</p>
+             * NickName.
              */
             public Builder nickName(String nickName) {
                 this.nickName = nickName;
@@ -515,7 +509,7 @@ public class GetApprovalDetailResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The IDs of the approvers.</p>
+             * AuditUserIdList.
              */
             public Builder auditUserIdList(AuditUserIdList auditUserIdList) {
                 this.auditUserIdList = auditUserIdList;
@@ -523,10 +517,7 @@ public class GetApprovalDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the approval node.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>DBA</p>
+             * NodeName.
              */
             public Builder nodeName(String nodeName) {
                 this.nodeName = nodeName;
@@ -534,10 +525,7 @@ public class GetApprovalDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The remarks of the approval.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>Reason: Approved</p>
+             * OperateComment.
              */
             public Builder operateComment(String operateComment) {
                 this.operateComment = operateComment;
@@ -545,10 +533,7 @@ public class GetApprovalDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the ticket was submitted.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>2019-10-15 13:47:54</p>
+             * OperateTime.
              */
             public Builder operateTime(String operateTime) {
                 this.operateTime = operateTime;
@@ -556,10 +541,7 @@ public class GetApprovalDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the user who submitted the ticket.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>1****</p>
+             * OperatorId.
              */
             public Builder operatorId(Long operatorId) {
                 this.operatorId = operatorId;
@@ -567,18 +549,7 @@ public class GetApprovalDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The approval status of the ticket. Valid values:</p>
-             * <ul>
-             * <li><strong>START</strong>: The ticket was submitted.</li>
-             * <li><strong>ERROR</strong>: An error occurred.</li>
-             * <li><strong>AUDITING</strong>: The ticket is being reviewed.</li>
-             * <li><strong>REJECT</strong>: The ticket was rejected.</li>
-             * <li><strong>CANCEL</strong>: The ticket was revoked.</li>
-             * <li><strong>APPROVED</strong>: The ticket was approved.</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>APPROVED</p>
+             * WorkflowInsCode.
              */
             public Builder workflowInsCode(String workflowInsCode) {
                 this.workflowInsCode = workflowInsCode;
@@ -864,7 +835,7 @@ public class GetApprovalDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The information about the approver.</p>
+             * CurrentHandlers.
              */
             public Builder currentHandlers(CurrentHandlers currentHandlers) {
                 this.currentHandlers = currentHandlers;
@@ -875,7 +846,7 @@ public class GetApprovalDetailResponseBody extends TeaModel {
              * <p>The description of the approval process.</p>
              * 
              * <strong>example:</strong>
-             * <p>[Instance permissions] Application&lt;br/&gt;Permission type: ⌈Logon⌋&lt;br/&gt;Application period: 30.0 days&lt;br/&gt;Background description: [Instance permissions] logon test&lt;br/&gt;&lt;br/&gt;[Application list]&lt;br/&gt;&lt;span style=&quot;color:red&quot;&gt;product&lt;/span&gt; rm-bp144d5ky4l4rli0417****.mysql.rds.aliyuncs.com:3306 - PRODUCT&lt;br/&gt;</p>
+             * <p>[Instance permissions] application<br/>Permission type: Logon<br/>Application period: 30.0 days<br/>Background: [Instance permissions] test logon<br/><br/>[Application list]<br/>&lt;span style=&quot;color:red&quot;&gt;product</span> rm-bp144d5ky4l4rli0417****.mysql.rds.aliyuncs.com:3306 - PRODUCT<br/></p>
              */
             public Builder description(String description) {
                 this.description = description;
@@ -915,7 +886,7 @@ public class GetApprovalDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The reasons for the approval.</p>
+             * ReasonList.
              */
             public Builder reasonList(ReasonList reasonList) {
                 this.reasonList = reasonList;
@@ -959,7 +930,7 @@ public class GetApprovalDetailResponseBody extends TeaModel {
              * <p>The title of the approval process.</p>
              * 
              * <strong>example:</strong>
-             * <p>Permission application ticket - 384****</p>
+             * <p>Permission application ticket-384****</p>
              */
             public Builder title(String title) {
                 this.title = title;
@@ -987,7 +958,7 @@ public class GetApprovalDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The details of approval nodes.</p>
+             * WorkflowNodes.
              */
             public Builder workflowNodes(WorkflowNodes workflowNodes) {
                 this.workflowNodes = workflowNodes;

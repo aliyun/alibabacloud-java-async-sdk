@@ -106,7 +106,7 @@ public class ListTaskFlowEdgesByConditionResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The list of task flow edges.</p>
+         * Edges.
          */
         public Builder edges(Edges edges) {
             this.edges = edges;
@@ -233,10 +233,7 @@ public class ListTaskFlowEdgesByConditionResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The ID of the task flow edge.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>24***</p>
+             * Id.
              */
             public Builder id(Long id) {
                 this.id = id;
@@ -244,10 +241,7 @@ public class ListTaskFlowEdgesByConditionResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the end node on the edge.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>44***</p>
+             * NodeEnd.
              */
             public Builder nodeEnd(Long nodeEnd) {
                 this.nodeEnd = nodeEnd;
@@ -255,10 +249,7 @@ public class ListTaskFlowEdgesByConditionResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the start node on the edge.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>44***</p>
+             * NodeFrom.
              */
             public Builder nodeFrom(Long nodeFrom) {
                 this.nodeFrom = nodeFrom;

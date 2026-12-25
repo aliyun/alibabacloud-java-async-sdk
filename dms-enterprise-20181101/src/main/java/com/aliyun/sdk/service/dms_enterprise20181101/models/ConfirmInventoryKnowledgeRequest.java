@@ -113,6 +113,7 @@ public class ConfirmInventoryKnowledgeRequest extends Request {
         }
 
         /**
+         * <p>The ID of the knowledge entity.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -125,6 +126,7 @@ public class ConfirmInventoryKnowledgeRequest extends Request {
         }
 
         /**
+         * <p>The ID of the inventory task.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -137,6 +139,7 @@ public class ConfirmInventoryKnowledgeRequest extends Request {
         }
 
         /**
+         * <p>The knowledge type. Valid values: TABLE, COLUMN, DB, DMS_SQL, DMS_SEG, INCLUDE_SQL, ASSET_DOMAIN_TREE, META_LINEAGE, META_TERM, and DATA_STANDARD.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

@@ -202,7 +202,7 @@ public class ListTaskFlowsByPageRequest extends Request {
          * <p>The keyword that is used to search for task flow names.</p>
          * 
          * <strong>example:</strong>
-         * <p>Test node</p>
+         * <p>test node</p>
          */
         public Builder searchKey(String searchKey) {
             this.putQueryParameter("SearchKey", searchKey);

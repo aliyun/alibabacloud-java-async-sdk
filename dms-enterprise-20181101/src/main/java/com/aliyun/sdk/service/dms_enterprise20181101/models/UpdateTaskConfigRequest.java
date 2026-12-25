@@ -113,7 +113,7 @@ public class UpdateTaskConfigRequest extends Request {
         }
 
         /**
-         * <p>The advanced configuration for the node. The value of this parameter must be a JSON string.</p>
+         * <p>The advanced configuration of the node. The value is in JSON string format.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -126,7 +126,7 @@ public class UpdateTaskConfigRequest extends Request {
         }
 
         /**
-         * <p>The ID of the task node. You can call the <a href="https://help.aliyun.com/document_detail/424711.html">GetTaskInstanceRelation</a> operation to query the node ID.</p>
+         * <p>The node ID. You can call the <a href="https://help.aliyun.com/document_detail/424711.html">GetTaskInstanceRelation</a> operation to obtain this parameter.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -139,7 +139,7 @@ public class UpdateTaskConfigRequest extends Request {
         }
 
         /**
-         * <p>The ID of the tenant. You can call the <a href="https://help.aliyun.com/document_detail/198073.html">GetUserActiveTenant</a> or <a href="https://help.aliyun.com/document_detail/198074.html">ListUserTenants</a> operation to query the tenant ID.</p>
+         * <p>The tenant ID. You can call the <a href="https://help.aliyun.com/document_detail/198073.html">GetUserActiveTenant</a> or <a href="https://help.aliyun.com/document_detail/198074.html">ListUserTenants</a> operation to obtain this parameter.</p>
          * 
          * <strong>example:</strong>
          * <p>3***</p>

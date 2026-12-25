@@ -141,7 +141,7 @@ public class ListOrdersResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The details about the tickets.</p>
+         * Orders.
          */
         public Builder orders(Orders orders) {
             this.orders = orders;
@@ -149,7 +149,7 @@ public class ListOrdersResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the request.</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>427688B8-ADFB-4C4E-9D45-EF5C1FD6E23D</p>
@@ -160,9 +160,9 @@ public class ListOrdersResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the request was successful. Valid values:</p>
+         * <p>Indicates whether the request is successful. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: The request was successful.</li>
+         * <li><strong>true</strong>: The request is successful.</li>
          * <li><strong>false</strong>: The request failed.</li>
          * </ul>
          * 
@@ -175,7 +175,7 @@ public class ListOrdersResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of entries that are returned.</p>
+         * <p>The total number of entries.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -335,10 +335,7 @@ public class ListOrdersResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The remarks of the ticket.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>test</p>
+             * Comment.
              */
             public Builder comment(String comment) {
                 this.comment = comment;
@@ -346,10 +343,7 @@ public class ListOrdersResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The user who submitted the ticket.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>test</p>
+             * Committer.
              */
             public Builder committer(String committer) {
                 this.committer = committer;
@@ -357,10 +351,7 @@ public class ListOrdersResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the user who submitted the ticket.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>51****</p>
+             * CommitterId.
              */
             public Builder committerId(Long committerId) {
                 this.committerId = committerId;
@@ -368,10 +359,7 @@ public class ListOrdersResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the ticket was created.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>2022-04-08 11:15:46</p>
+             * CreateTime.
              */
             public Builder createTime(String createTime) {
                 this.createTime = createTime;
@@ -379,10 +367,7 @@ public class ListOrdersResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the ticket was last modified.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>2022-04-08 11:27:45</p>
+             * LastModifyTime.
              */
             public Builder lastModifyTime(String lastModifyTime) {
                 this.lastModifyTime = lastModifyTime;
@@ -390,10 +375,7 @@ public class ListOrdersResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the ticket.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>51****</p>
+             * OrderId.
              */
             public Builder orderId(Long orderId) {
                 this.orderId = orderId;
@@ -401,10 +383,7 @@ public class ListOrdersResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the ticket.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>DC_COMMON</p>
+             * PluginType.
              */
             public Builder pluginType(String pluginType) {
                 this.pluginType = pluginType;
@@ -412,20 +391,7 @@ public class ListOrdersResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The status code of the ticket. Valid values:</p>
-             * <ul>
-             * <li><strong>fail</strong>: The ticket fails to be executed.</li>
-             * <li><strong>toaudit</strong>: The ticket is waiting for approval.</li>
-             * <li><strong>cancel</strong>: The ticket is cancelled.</li>
-             * <li><strong>processing</strong>: The ticket is being executed.</li>
-             * <li><strong>approved</strong>: The ticket is approved.</li>
-             * <li><strong>reject</strong>: The ticket is rejected.</li>
-             * <li><strong>success</strong>: The ticket is executed.</li>
-             * <li><strong>closed</strong>: The ticket is closed.</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>success</p>
+             * StatusCode.
              */
             public Builder statusCode(String statusCode) {
                 this.statusCode = statusCode;
@@ -433,10 +399,7 @@ public class ListOrdersResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The status description of the ticket.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>changed successfully</p>
+             * StatusDesc.
              */
             public Builder statusDesc(String statusDesc) {
                 this.statusDesc = statusDesc;

@@ -104,7 +104,7 @@ public class UpdateTaskFlowEdgesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The error message returned if the request failed.</p>
+         * <p>The error message returned if the call failed.</p>
          * 
          * <strong>example:</strong>
          * <p>UnknownError</p>
@@ -115,7 +115,7 @@ public class UpdateTaskFlowEdgesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID.</p>
+         * <p>The request ID, which can be used to locate logs and troubleshoot issues.</p>
          * 
          * <strong>example:</strong>
          * <p>93FC1AE1-EC54-52B1-B146-650180FB82E8</p>
@@ -128,8 +128,8 @@ public class UpdateTaskFlowEdgesResponseBody extends TeaModel {
         /**
          * <p>Indicates whether the request was successful. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong></li>
-         * <li><strong>false</strong></li>
+         * <li><strong>true</strong>: The request was successful.</li>
+         * <li><strong>false</strong>: The request failed.</li>
          * </ul>
          * 
          * <strong>example:</strong>

@@ -106,7 +106,7 @@ public class AddAuthorityTemplateItemsResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>Indicates whether the resource is added to the permission template.</p>
+         * <p>Indicates whether the resources were successfully added to the permission template.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -117,7 +117,7 @@ public class AddAuthorityTemplateItemsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The error code returned if the request failed. The error code that is returned if the request failed.</p>
+         * <p>The error code. This parameter is returned only when the request fails.</p>
          * 
          * <strong>example:</strong>
          * <p>UnknownError</p>
@@ -128,7 +128,7 @@ public class AddAuthorityTemplateItemsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The error message that is returned if the request failed.</p>
+         * <p>The error message returned when the call fails.</p>
          * 
          * <strong>example:</strong>
          * <p>UnknownError</p>
@@ -139,7 +139,7 @@ public class AddAuthorityTemplateItemsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID. You can use the ID to query logs and troubleshoot issues.</p>
+         * <p>The ID of the request. You can use the ID to locate logs and troubleshoot issues.</p>
          * 
          * <strong>example:</strong>
          * <p>3D3FB827-E667-50DB-AD59-C83F8237FECB</p>
@@ -152,8 +152,10 @@ public class AddAuthorityTemplateItemsResponseBody extends TeaModel {
         /**
          * <p>Indicates whether the request was successful. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: The request was successful.</li>
-         * <li><strong>false</strong>: The request failed.</li>
+         * <li><p><strong>true</strong>: The request was successful.</p>
+         * </li>
+         * <li><p><strong>false</strong>: The request failed.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>

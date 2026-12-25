@@ -119,7 +119,7 @@ public class ListTaskFlowInstanceResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The information about the execution records returned.</p>
+         * DAGInstanceList.
          */
         public Builder DAGInstanceList(DAGInstanceList DAGInstanceList) {
             this.DAGInstanceList = DAGInstanceList;
@@ -374,10 +374,7 @@ public class ListTaskFlowInstanceResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The business time of the task flow. The time is displayed in the yyyy-MM-DD HH:mm:ss format.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>2021-11-10 14:37:26</p>
+             * BusinessTime.
              */
             public Builder businessTime(String businessTime) {
                 this.businessTime = businessTime;
@@ -385,10 +382,7 @@ public class ListTaskFlowInstanceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the task flow.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>7***</p>
+             * DagId.
              */
             public Builder dagId(String dagId) {
                 this.dagId = dagId;
@@ -396,10 +390,7 @@ public class ListTaskFlowInstanceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the task flow.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>Spark_SQL_test</p>
+             * DagName.
              */
             public Builder dagName(String dagName) {
                 this.dagName = dagName;
@@ -407,10 +398,7 @@ public class ListTaskFlowInstanceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The version of the task flow.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>[]</p>
+             * DagVersion.
              */
             public Builder dagVersion(String dagVersion) {
                 this.dagVersion = dagVersion;
@@ -418,10 +406,7 @@ public class ListTaskFlowInstanceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the execution of the task flow was complete. The time is displayed in the yyyy-MM-DD HH:mm:ss format.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>2021-11-11 14:38:57</p>
+             * EndTime.
              */
             public Builder endTime(String endTime) {
                 this.endTime = endTime;
@@ -429,10 +414,7 @@ public class ListTaskFlowInstanceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the previously published version of the task flow.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>2****</p>
+             * HistoryDagId.
              */
             public Builder historyDagId(Long historyDagId) {
                 this.historyDagId = historyDagId;
@@ -440,10 +422,7 @@ public class ListTaskFlowInstanceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the execution record.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>9234</p>
+             * Id.
              */
             public Builder id(Long id) {
                 this.id = id;
@@ -451,10 +430,7 @@ public class ListTaskFlowInstanceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The description of the task.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>test</p>
+             * Message.
              */
             public Builder message(String message) {
                 this.message = message;
@@ -462,10 +438,7 @@ public class ListTaskFlowInstanceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the task flow owner.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>test_name</p>
+             * OwnerName.
              */
             public Builder ownerName(String ownerName) {
                 this.ownerName = ownerName;
@@ -473,18 +446,7 @@ public class ListTaskFlowInstanceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The status of the task flow. Valid values:</p>
-             * <ul>
-             * <li><strong>0</strong>: The task flow is waiting to be scheduled.</li>
-             * <li><strong>1</strong>: The task flow is being executed.</li>
-             * <li><strong>2</strong>: The task flow is paused.</li>
-             * <li><strong>3</strong>: The task flow failed.</li>
-             * <li><strong>4</strong>: The task flow is executed.</li>
-             * <li><strong>5</strong>: The task flow is complete.</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>4</p>
+             * Status.
              */
             public Builder status(Integer status) {
                 this.status = status;
@@ -492,14 +454,7 @@ public class ListTaskFlowInstanceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The mode in which the task flow is triggered. Valid values:</p>
-             * <ul>
-             * <li><strong>0</strong>: The task flow is automatically triggered based on periodic scheduling.</li>
-             * <li><strong>1</strong>: The task flow is manually triggered.</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>1</p>
+             * TriggerType.
              */
             public Builder triggerType(Integer triggerType) {
                 this.triggerType = triggerType;
@@ -507,10 +462,7 @@ public class ListTaskFlowInstanceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the execution of the task flow was start. The time is displayed in the yyyy-MM-DD HH:mm:ss format.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>2021-11-11 14:35:57</p>
+             * startTime.
              */
             public Builder startTime(String startTime) {
                 this.startTime = startTime;

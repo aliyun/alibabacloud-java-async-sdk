@@ -171,7 +171,10 @@ public class MetaCategoryTableEntity extends TeaModel {
         } 
 
         /**
-         * CatalogName.
+         * <p>The catalog name. For PostgreSQL databases, this parameter represents the database name.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>hive</p>
          */
         public Builder catalogName(String catalogName) {
             this.catalogName = catalogName;
@@ -179,7 +182,10 @@ public class MetaCategoryTableEntity extends TeaModel {
         }
 
         /**
-         * CategoryId.
+         * <p>The category ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>30000254257</p>
          */
         public Builder categoryId(Long categoryId) {
             this.categoryId = categoryId;
@@ -187,7 +193,10 @@ public class MetaCategoryTableEntity extends TeaModel {
         }
 
         /**
-         * DatabaseSearchName.
+         * <p>The database search name.</p>
+         * 
+         * <strong>example:</strong>
+         * <p><a href="mailto:xxx@yyy.zzz">xxx@yyy.zzz</a></p>
          */
         public Builder databaseSearchName(String databaseSearchName) {
             this.databaseSearchName = databaseSearchName;
@@ -195,7 +204,13 @@ public class MetaCategoryTableEntity extends TeaModel {
         }
 
         /**
-         * DbId.
+         * <p>The database ID. You can call the <a href="https://help.aliyun.com/document_detail/141873.html">ListDatabases</a> operation to obtain the ID of a physical database, or call the <a href="https://help.aliyun.com/document_detail/141874.html">ListLogicDatabases</a> operation to obtain the ID of a logical database.</p>
+         * <blockquote>
+         * <p>The value of DatabaseId is the same as the value of DbId.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>123***</p>
          */
         public Builder dbId(Integer dbId) {
             this.dbId = dbId;
@@ -203,7 +218,20 @@ public class MetaCategoryTableEntity extends TeaModel {
         }
 
         /**
-         * DbType.
+         * <p>The database type. Valid values include but are not limited to:</p>
+         * <ul>
+         * <li><strong>MySQL</strong></li>
+         * <li><strong>SQLServer</strong></li>
+         * <li><strong>PostgreSQL</strong></li>
+         * <li><strong>Oracle</strong></li>
+         * <li><strong>DRDS</strong></li>
+         * <li><strong>OceanBase</strong></li>
+         * <li><strong>Mongo</strong></li>
+         * <li><strong>Redis</strong></li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>MySQL</p>
          */
         public Builder dbType(String dbType) {
             this.dbType = dbType;
@@ -211,7 +239,10 @@ public class MetaCategoryTableEntity extends TeaModel {
         }
 
         /**
-         * Description.
+         * <p>The description.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>ga_platform_alb</p>
          */
         public Builder description(String description) {
             this.description = description;
@@ -219,7 +250,10 @@ public class MetaCategoryTableEntity extends TeaModel {
         }
 
         /**
-         * InstanceId.
+         * <p>The instance ID. You can call the <a href="https://help.aliyun.com/document_detail/141936.html">ListInstances</a> or <a href="https://help.aliyun.com/document_detail/141567.html">GetInstance</a> operation to obtain the value of this parameter.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>174****</p>
          */
         public Builder instanceId(Integer instanceId) {
             this.instanceId = instanceId;
@@ -227,7 +261,13 @@ public class MetaCategoryTableEntity extends TeaModel {
         }
 
         /**
-         * SchemaName.
+         * <p>The database name. For PostgreSQL databases, this parameter represents the schema name. You can call the <a href="https://help.aliyun.com/document_detail/141876.html">SearchDatabase</a> operation to obtain the value of this parameter.</p>
+         * <blockquote>
+         * <p>You can also call the <a href="https://help.aliyun.com/document_detail/141873.html">ListDatabases</a> operation to obtain the SchemaName value of a physical database, or call the <a href="https://help.aliyun.com/document_detail/141874.html">ListLogicDatabases</a> operation to obtain the SchemaName value of a logical database.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>test_schema</p>
          */
         public Builder schemaName(String schemaName) {
             this.schemaName = schemaName;
@@ -235,7 +275,10 @@ public class MetaCategoryTableEntity extends TeaModel {
         }
 
         /**
-         * TableName.
+         * <p>The table name.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>test_table</p>
          */
         public Builder tableName(String tableName) {
             this.tableName = tableName;
@@ -243,7 +286,10 @@ public class MetaCategoryTableEntity extends TeaModel {
         }
 
         /**
-         * TableSchemaName.
+         * <p>The table schema name. This parameter applies only to SQL Server, where it represents the schema name.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>dbo</p>
          */
         public Builder tableSchemaName(String tableSchemaName) {
             this.tableSchemaName = tableSchemaName;

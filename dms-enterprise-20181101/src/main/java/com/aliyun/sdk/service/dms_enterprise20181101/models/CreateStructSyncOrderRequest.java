@@ -193,7 +193,7 @@ public class CreateStructSyncOrderRequest extends Request {
          * </blockquote>
          * 
          * <strong>example:</strong>
-         * <p>1</p>
+         * <p>3***</p>
          */
         public Builder tid(Long tid) {
             this.putQueryParameter("Tid", tid);
@@ -293,7 +293,7 @@ public class CreateStructSyncOrderRequest extends Request {
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
-             * <p>4324532</p>
+             * <p>432****</p>
              */
             public Builder dbId(Long dbId) {
                 this.dbId = dbId;
@@ -511,7 +511,7 @@ public class CreateStructSyncOrderRequest extends Request {
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
-             * <p>432432</p>
+             * <p>432***</p>
              */
             public Builder dbId(Long dbId) {
                 this.dbId = dbId;

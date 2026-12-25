@@ -106,7 +106,7 @@ public class GetLhSpaceByNameResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The error code returned if the request fails.</p>
+         * <p>The error code.</p>
          * 
          * <strong>example:</strong>
          * <p>UnknownError</p>
@@ -117,7 +117,7 @@ public class GetLhSpaceByNameResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The error message returned if the request fails.</p>
+         * <p>The error message.</p>
          * 
          * <strong>example:</strong>
          * <p>UnknownError</p>
@@ -128,7 +128,7 @@ public class GetLhSpaceByNameResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The workspace for data warehouse development.</p>
+         * <p>The data warehouse development project workspace.</p>
          */
         public Builder lakehouseSpace(LakehouseSpace lakehouseSpace) {
             this.lakehouseSpace = lakehouseSpace;
@@ -136,7 +136,7 @@ public class GetLhSpaceByNameResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the request.</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>FE8CA4A8-AB2D-55B7-BD30-01A4609F40D8</p>
@@ -337,7 +337,7 @@ public class GetLhSpaceByNameResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The ID of the user who creates the workspace.</p>
+             * <p>The user ID of the project workspace creator.</p>
              * 
              * <strong>example:</strong>
              * <p>51***</p>
@@ -348,7 +348,7 @@ public class GetLhSpaceByNameResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The description of the workspace.</p>
+             * <p>The description of the project workspace.</p>
              * 
              * <strong>example:</strong>
              * <p>test</p>
@@ -359,7 +359,7 @@ public class GetLhSpaceByNameResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the development database.</p>
+             * <p>The database ID of the development database.</p>
              * 
              * <strong>example:</strong>
              * <p>2435****</p>
@@ -370,7 +370,7 @@ public class GetLhSpaceByNameResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the database. Valid values:</p>
+             * <p>The database type. Currently, only the following types are supported:</p>
              * <ul>
              * <li><strong>14</strong>: AnalyticDB for MySQL</li>
              * <li><strong>18</strong>: AnalyticDB for PostgreSQL</li>
@@ -385,7 +385,7 @@ public class GetLhSpaceByNameResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the workspace.</p>
+             * <p>The ID of the project workspace.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -396,10 +396,10 @@ public class GetLhSpaceByNameResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the workspace is deleted. Valid values:</p>
+             * <p>Indicates whether the project workspace is deleted. Valid values:</p>
              * <ul>
-             * <li><strong>true</strong>: The workspace is deleted.</li>
-             * <li><strong>false</strong>: The workspace is not deleted.</li>
+             * <li><strong>true</strong>: The project workspace is deleted.</li>
+             * <li><strong>false</strong>: The project workspace is not deleted.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -411,9 +411,9 @@ public class GetLhSpaceByNameResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The mode in which the workspace runs. Valid values:</p>
+             * <p>The mode of the project workspace. Valid values:</p>
              * <ul>
-             * <li><strong>0</strong>: basic mode</li>
+             * <li><strong>0</strong>: simple mode</li>
              * <li><strong>1</strong>: standard mode</li>
              * </ul>
              * 
@@ -426,7 +426,7 @@ public class GetLhSpaceByNameResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the production database.</p>
+             * <p>The database ID of the production database.</p>
              * 
              * <strong>example:</strong>
              * <p>2442****</p>
@@ -437,10 +437,10 @@ public class GetLhSpaceByNameResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The configuration of the workspace. Valid values:</p>
+             * <p>The project workspace configuration. The following configuration items are supported:</p>
              * <ul>
-             * <li><strong>skipManualRunCheck</strong>: No security rule check is required in the trial run phase.</li>
-             * <li><strong>skipPublishApprove</strong>: No approval is required for publishing and O&amp;M.</li>
+             * <li><strong>skipManualRunCheck</strong>: Skips security rule checks for trial runs.</li>
+             * <li><strong>skipPublishApprove</strong>: Skips approval for publishing and O&amp;M operations.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -452,7 +452,7 @@ public class GetLhSpaceByNameResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the workspace.</p>
+             * <p>The name of the project workspace.</p>
              * 
              * <strong>example:</strong>
              * <p>test_space</p>
@@ -463,7 +463,7 @@ public class GetLhSpaceByNameResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the tenant to which the workspace belongs.</p>
+             * <p>The tenant ID of the project workspace.</p>
              * 
              * <strong>example:</strong>
              * <p>3***</p>

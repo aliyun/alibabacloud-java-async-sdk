@@ -141,7 +141,7 @@ public class ListInstanceUserPermissionsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the request.</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>7D162AAE-6501-5691-BF14-D7018F662895</p>
@@ -167,7 +167,7 @@ public class ListInstanceUserPermissionsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of returned entries.</p>
+         * <p>The total number of entries.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -178,7 +178,7 @@ public class ListInstanceUserPermissionsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The permissions of the user on the instance.</p>
+         * UserPermissions.
          */
         public Builder userPermissions(UserPermissions userPermissions) {
             this.userPermissions = userPermissions;
@@ -296,10 +296,7 @@ public class ListInstanceUserPermissionsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The time when the permissions were granted.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>2019-12-12 00:00:00</p>
+             * CreateDate.
              */
             public Builder createDate(String createDate) {
                 this.createDate = createDate;
@@ -307,10 +304,7 @@ public class ListInstanceUserPermissionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the permissions expire.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>2020-12-12 00:00:00</p>
+             * ExpireDate.
              */
             public Builder expireDate(String expireDate) {
                 this.expireDate = expireDate;
@@ -318,10 +312,7 @@ public class ListInstanceUserPermissionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>This parameter is reserved.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>XXX</p>
+             * ExtraData.
              */
             public Builder extraData(String extraData) {
                 this.extraData = extraData;
@@ -329,10 +320,7 @@ public class ListInstanceUserPermissionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The user who grants the permissions.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>xxx authorization</p>
+             * OriginFrom.
              */
             public Builder originFrom(String originFrom) {
                 this.originFrom = originFrom;
@@ -340,14 +328,7 @@ public class ListInstanceUserPermissionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the permissions. Valid values:</p>
-             * <ul>
-             * <li>LOGIN: the logon permissions</li>
-             * <li>PERF: the query permissions on the instance</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>LOGIN</p>
+             * PermType.
              */
             public Builder permType(String permType) {
                 this.permType = permType;
@@ -355,10 +336,7 @@ public class ListInstanceUserPermissionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the authorization record.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>773****</p>
+             * UserAccessId.
              */
             public Builder userAccessId(String userAccessId) {
                 this.userAccessId = userAccessId;
@@ -505,10 +483,7 @@ public class ListInstanceUserPermissionsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The ID of the instance.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>174****</p>
+             * InstanceId.
              */
             public Builder instanceId(String instanceId) {
                 this.instanceId = instanceId;
@@ -516,7 +491,7 @@ public class ListInstanceUserPermissionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The details of permissions.</p>
+             * PermDetails.
              */
             public Builder permDetails(PermDetails permDetails) {
                 this.permDetails = permDetails;
@@ -524,10 +499,7 @@ public class ListInstanceUserPermissionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the user.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>51****</p>
+             * UserId.
              */
             public Builder userId(String userId) {
                 this.userId = userId;
@@ -535,10 +507,7 @@ public class ListInstanceUserPermissionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The nickname of the user.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>test_nick_name</p>
+             * UserNickName.
              */
             public Builder userNickName(String userNickName) {
                 this.userNickName = userNickName;

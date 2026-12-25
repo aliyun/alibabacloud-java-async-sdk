@@ -184,7 +184,7 @@ public class CreateDataExportOrderRequest extends Request {
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>business_test</p>
+         * <p>Business test.</p>
          */
         public Builder comment(String comment) {
             this.putQueryParameter("Comment", comment);
@@ -365,7 +365,7 @@ public class CreateDataExportOrderRequest extends Request {
              * <p>The information to be embedded as a watermark into data.</p>
              * 
              * <strong>example:</strong>
-             * <p>test</p>
+             * <p>Test</p>
              */
             public Builder dataWatermark(String dataWatermark) {
                 this.dataWatermark = dataWatermark;
@@ -376,7 +376,7 @@ public class CreateDataExportOrderRequest extends Request {
              * <p>The information to be embedded as a watermark into files.</p>
              * 
              * <strong>example:</strong>
-             * <p>test</p>
+             * <p>Test</p>
              */
             public Builder fileWatermark(String fileWatermark) {
                 this.fileWatermark = fileWatermark;
@@ -573,7 +573,7 @@ public class CreateDataExportOrderRequest extends Request {
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
-             * <p>test</p>
+             * <p>Test</p>
              */
             public Builder classify(String classify) {
                 this.classify = classify;
@@ -625,7 +625,7 @@ public class CreateDataExportOrderRequest extends Request {
              * <p>The reason for skipping verification. This parameter is required if you set IgnoreAffectRows to true.</p>
              * 
              * <strong>example:</strong>
-             * <p>Test only, does not affect the business, and does not require verification.</p>
+             * <p>For testing only. It does not affect the business and does not need to be verified.</p>
              */
             public Builder ignoreAffectRowsReason(String ignoreAffectRowsReason) {
                 this.ignoreAffectRowsReason = ignoreAffectRowsReason;

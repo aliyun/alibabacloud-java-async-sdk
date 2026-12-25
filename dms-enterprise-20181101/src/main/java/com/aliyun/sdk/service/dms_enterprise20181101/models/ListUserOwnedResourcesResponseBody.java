@@ -119,7 +119,7 @@ public class ListUserOwnedResourcesResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>Indicates whether the request was successful. Valid values:</p>
+         * Data.
          */
         public Builder data(Data data) {
             this.data = data;
@@ -127,7 +127,7 @@ public class ListUserOwnedResourcesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The error code returned if the request failed.</p>
+         * <p>The error code.</p>
          * 
          * <strong>example:</strong>
          * <p>UnknownError</p>
@@ -138,7 +138,7 @@ public class ListUserOwnedResourcesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The error message that is returned if the request failed.</p>
+         * <p>The error message returned when the call fails.</p>
          * 
          * <strong>example:</strong>
          * <p>UnknownError</p>
@@ -152,7 +152,7 @@ public class ListUserOwnedResourcesResponseBody extends TeaModel {
          * <p>The request ID. You can use the request ID to locate logs and troubleshoot issues.</p>
          * 
          * <strong>example:</strong>
-         * <p>8E88933E-E3D4-5BA8-8CBF-0A1CAE666690</p>
+         * <p>8E88933E-E3D4-5BA8-8CBF-0A1CAEXXXXXX</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -160,7 +160,7 @@ public class ListUserOwnedResourcesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the request was successful.</p>
+         * <p>Specifies whether the request is successful.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -171,7 +171,7 @@ public class ListUserOwnedResourcesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of entries returned. By default, this parameter is not returned.</p>
+         * <p>The total number of entries that meet the request conditions. This parameter is optional and is not returned by default.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -383,10 +383,7 @@ public class ListUserOwnedResourcesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The alias of the instance.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>DMS_GYX_TESTupdata</p>
+             * Alias.
              */
             public Builder alias(String alias) {
                 this.alias = alias;
@@ -394,10 +391,7 @@ public class ListUserOwnedResourcesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the database in DMS.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>29697059</p>
+             * DbId.
              */
             public Builder dbId(String dbId) {
                 this.dbId = dbId;
@@ -405,10 +399,7 @@ public class ListUserOwnedResourcesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the instance to which the database belongs.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>876XXX</p>
+             * DbInstanceId.
              */
             public Builder dbInstanceId(String dbInstanceId) {
                 this.dbInstanceId = dbInstanceId;
@@ -416,10 +407,7 @@ public class ListUserOwnedResourcesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The database engine type. For more information about the valid values of the DbType parameter, see <a href="https://help.aliyun.com/document_detail/198106.html">DbType parameter</a>.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>MySQL</p>
+             * DbType.
              */
             public Builder dbType(String dbType) {
                 this.dbType = dbType;
@@ -427,10 +415,7 @@ public class ListUserOwnedResourcesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the environment to which the database instance belongs.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>product</p>
+             * EnvType.
              */
             public Builder envType(String envType) {
                 this.envType = envType;
@@ -438,10 +423,7 @@ public class ListUserOwnedResourcesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The endpoint of the instance to which the database belongs.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>rm-wz98bw60x1i1303c5.mysql.rds.aliyuncs.com</p>
+             * Host.
              */
             public Builder host(String host) {
                 this.host = host;
@@ -449,10 +431,7 @@ public class ListUserOwnedResourcesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the instance.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>291594</p>
+             * InstanceId.
              */
             public Builder instanceId(String instanceId) {
                 this.instanceId = instanceId;
@@ -460,14 +439,7 @@ public class ListUserOwnedResourcesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the database is a logical database. Valid values:</p>
-             * <ul>
-             * <li><strong>true</strong>: The database is a logical database</li>
-             * <li><strong>false</strong>: The database is a physical database.</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>false</p>
+             * Logic.
              */
             public Builder logic(Boolean logic) {
                 this.logic = logic;
@@ -475,10 +447,7 @@ public class ListUserOwnedResourcesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The connection port of the instance to which the database belongs.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>6379</p>
+             * Port.
              */
             public Builder port(Long port) {
                 this.port = port;
@@ -486,10 +455,7 @@ public class ListUserOwnedResourcesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the database.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>as_task_engine</p>
+             * SchemaName.
              */
             public Builder schemaName(String schemaName) {
                 this.schemaName = schemaName;
@@ -497,10 +463,7 @@ public class ListUserOwnedResourcesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The query name of the database.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>dtstest [dtstest_dms]</p>
+             * SearchName.
              */
             public Builder searchName(String searchName) {
                 this.searchName = searchName;
@@ -508,10 +471,7 @@ public class ListUserOwnedResourcesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The table ID.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>1760934555</p>
+             * TableId.
              */
             public Builder tableId(String tableId) {
                 this.tableId = tableId;
@@ -519,10 +479,7 @@ public class ListUserOwnedResourcesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The table name.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>addepmap</p>
+             * TableName.
              */
             public Builder tableName(String tableName) {
                 this.tableName = tableName;

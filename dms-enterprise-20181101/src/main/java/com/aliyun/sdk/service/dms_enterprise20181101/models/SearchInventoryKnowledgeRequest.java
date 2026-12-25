@@ -167,6 +167,7 @@ public class SearchInventoryKnowledgeRequest extends Request {
         }
 
         /**
+         * <p>The ID of the inventory task.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -179,7 +180,10 @@ public class SearchInventoryKnowledgeRequest extends Request {
         }
 
         /**
-         * Offset.
+         * <p>The pagination offset. Default value: 0.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>0</p>
          */
         public Builder offset(Integer offset) {
             this.putQueryParameter("Offset", offset);
@@ -188,7 +192,10 @@ public class SearchInventoryKnowledgeRequest extends Request {
         }
 
         /**
-         * Query.
+         * <p>The search keyword used for fuzzy matching of knowledge content.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Order</p>
          */
         public Builder query(String query) {
             this.putQueryParameter("Query", query);
@@ -197,7 +204,10 @@ public class SearchInventoryKnowledgeRequest extends Request {
         }
 
         /**
-         * ShowType.
+         * <p>The knowledge display type used for filtering, such as TABLE, COLUMN, SQL, SEG, LINEAGE, and TERM.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>TABLE</p>
          */
         public Builder showType(String showType) {
             this.putQueryParameter("ShowType", showType);
@@ -206,7 +216,10 @@ public class SearchInventoryKnowledgeRequest extends Request {
         }
 
         /**
-         * Size.
+         * <p>The number of entries to return on each page. Default value: 20. Maximum value: 100.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>20</p>
          */
         public Builder size(Integer size) {
             this.putQueryParameter("Size", size);
@@ -215,7 +228,10 @@ public class SearchInventoryKnowledgeRequest extends Request {
         }
 
         /**
-         * SortBy.
+         * <p>The field used for sorting. Valid values: confidence and entityId. Default value: confidence.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>confidence</p>
          */
         public Builder sortBy(String sortBy) {
             this.putQueryParameter("SortBy", sortBy);
@@ -224,7 +240,15 @@ public class SearchInventoryKnowledgeRequest extends Request {
         }
 
         /**
-         * SortOrder.
+         * <p>The sort order. Valid values:</p>
+         * <ul>
+         * <li>asc: ascending order</li>
+         * <li>desc: descending order
+         * Default value: desc.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>desc</p>
          */
         public Builder sortOrder(String sortOrder) {
             this.putQueryParameter("SortOrder", sortOrder);

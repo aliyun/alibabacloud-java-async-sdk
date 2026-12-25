@@ -154,7 +154,7 @@ public class OptimizeSqlByMetaAgentRequest extends Request {
          * <p>The remarks.</p>
          * 
          * <strong>example:</strong>
-         * <p>是否为慢SQL</p>
+         * <p>Whether it is a slow SQL query</p>
          */
         public Builder query(String query) {
             this.putQueryParameter("Query", query);

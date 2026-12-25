@@ -106,7 +106,7 @@ public class CreateUploadFileJobResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The error code returned.</p>
+         * <p>The error code.</p>
          * 
          * <strong>example:</strong>
          * <p>InvalidParameterValid</p>
@@ -117,7 +117,7 @@ public class CreateUploadFileJobResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The error message returned.</p>
+         * <p>The error message.</p>
          * 
          * <strong>example:</strong>
          * <p>Unsupported url scheme : null, scheme must be https or http</p>
@@ -128,9 +128,9 @@ public class CreateUploadFileJobResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The key of the task.</p>
+         * <p>The key of the file upload task.</p>
          * <blockquote>
-         * <p> You can call the <a href="https://help.aliyun.com/document_detail/206069.html">GetUserUploadFileJob</a> operation to query the progress and details of the task.</p>
+         * <p>You can call the <a href="https://help.aliyun.com/document_detail/206069.html">GetUserUploadFileJob</a> operation to query the progress and details of the file upload task.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -142,7 +142,7 @@ public class CreateUploadFileJobResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the request.</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>E103C5F9-DE47-53F2-BF34-D71DF38F****</p>
@@ -153,10 +153,10 @@ public class CreateUploadFileJobResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the request was successful. Valid values:</p>
+         * <p>Indicates whether the request is successful. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: The request was successful.</li>
-         * <li><strong>false</strong>: The request failed.</li>
+         * <li><strong>true</strong>: The request is successful.</li>
+         * <li><strong>false</strong>: The request fails.</li>
          * </ul>
          * 
          * <strong>example:</strong>

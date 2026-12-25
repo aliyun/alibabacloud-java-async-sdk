@@ -112,7 +112,7 @@ public class UpdateTaskFlowCooperatorsRequest extends Request {
         }
 
         /**
-         * <p>The IDs of the users who are involved in the task flow to be updated.</p>
+         * <p>The list of user IDs of the collaborators to update.</p>
          */
         public Builder cooperatorIds(java.util.List<String> cooperatorIds) {
             String cooperatorIdsShrink = shrink(cooperatorIds, "CooperatorIds", "json");
@@ -122,7 +122,7 @@ public class UpdateTaskFlowCooperatorsRequest extends Request {
         }
 
         /**
-         * <p>The ID of the task flow. You can call the <a href="https://help.aliyun.com/document_detail/424565.html">ListTaskFlow</a> or <a href="https://help.aliyun.com/document_detail/426672.html">ListLhTaskFlowAndScenario</a> operation to query the task flow ID.</p>
+         * <p>The task flow ID. You can obtain this parameter by calling the <a href="https://help.aliyun.com/document_detail/424565.html">ListTaskFlow</a> or <a href="https://help.aliyun.com/document_detail/426672.html">ListLhTaskFlowAndScenario</a> operation.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -135,9 +135,9 @@ public class UpdateTaskFlowCooperatorsRequest extends Request {
         }
 
         /**
-         * <p>The ID of the tenant.</p>
+         * <p>The tenant ID.</p>
          * <blockquote>
-         * <p>:To view the ID of the tenant, go to the Data Management (DMS) console and move the pointer over the profile picture in the upper-right corner. For more information, see <a href="https://help.aliyun.com/document_detail/181330.html">View information about the current tenant</a>.</p>
+         * <p>You can view the tenant ID by hovering over the profile icon in the upper-right corner of the console. For more information, see <a href="https://help.aliyun.com/document_detail/181330.html">View tenant information</a>.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>

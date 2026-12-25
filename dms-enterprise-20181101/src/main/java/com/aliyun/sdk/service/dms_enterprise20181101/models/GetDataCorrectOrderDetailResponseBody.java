@@ -883,10 +883,7 @@ public class GetDataCorrectOrderDetailResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The database ID.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>1860****</p>
+             * DbId.
              */
             public Builder dbId(Integer dbId) {
                 this.dbId = dbId;
@@ -894,10 +891,7 @@ public class GetDataCorrectOrderDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The engine of the database.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>mysql</p>
+             * DbType.
              */
             public Builder dbType(String dbType) {
                 this.dbType = dbType;
@@ -905,20 +899,7 @@ public class GetDataCorrectOrderDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the environment to which the database belongs. Valid values:</p>
-             * <ul>
-             * <li>product: production environment.</li>
-             * <li>dev: development environment.</li>
-             * <li>pre: pre-release environment.</li>
-             * <li>test: test environment.</li>
-             * <li>sit: system integration testing (SIT) environment</li>
-             * <li>uat: user acceptance testing (UAT) environment.</li>
-             * <li>pet: stress testing environment.</li>
-             * <li>stag: staging environment.</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>product</p>
+             * EnvType.
              */
             public Builder envType(String envType) {
                 this.envType = envType;
@@ -926,14 +907,7 @@ public class GetDataCorrectOrderDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the database is a logical database. Valid values:</p>
-             * <ul>
-             * <li><strong>true.</strong>: The database is a logical database.</li>
-             * <li><strong>false</strong>: The database is a physical database.</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>false</p>
+             * Logic.
              */
             public Builder logic(Boolean logic) {
                 this.logic = logic;
@@ -941,10 +915,7 @@ public class GetDataCorrectOrderDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name that is used to search for the database.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>xxx@xxx:3306</p>
+             * SearchName.
              */
             public Builder searchName(String searchName) {
                 this.searchName = searchName;
@@ -1387,16 +1358,7 @@ public class GetDataCorrectOrderDetailResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The state of the precheck. Valid values:</p>
-             * <ul>
-             * <li><strong>WAITING</strong>: The ticket is pending precheck.</li>
-             * <li><strong>RUNNING</strong>: The ticket is being prechecked.</li>
-             * <li><strong>SUCCESS</strong>: The ticket passes the precheck.</li>
-             * <li><strong>FAIL</strong>: The ticket fails the precheck.</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>SUCCESS</p>
+             * CheckStatus.
              */
             public Builder checkStatus(String checkStatus) {
                 this.checkStatus = checkStatus;
@@ -1404,16 +1366,7 @@ public class GetDataCorrectOrderDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The check step of the precheck. Valid values:</p>
-             * <ul>
-             * <li><strong>SQL_PARSE</strong>: The system checks the syntax of the SQL statement.</li>
-             * <li><strong>SQL_TYPE_CHECK</strong>: The system checks the type of the SQL statement.</li>
-             * <li><strong>PERMISSION_CHECK</strong>: The system checks the permissions required for the data change.</li>
-             * <li><strong>ROW_CHECK</strong>: The system checks the number of affected rows.</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>PERMISSION_CHECK</p>
+             * CheckStep.
              */
             public Builder checkStep(String checkStep) {
                 this.checkStep = checkStep;
@@ -1421,10 +1374,7 @@ public class GetDataCorrectOrderDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The message that appears when a check step is executed.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>tip messsage</p>
+             * UserTip.
              */
             public Builder userTip(String userTip) {
                 this.userTip = userTip;
@@ -1605,7 +1555,7 @@ public class GetDataCorrectOrderDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The information about the database in which data is changed.</p>
+             * DatabaseList.
              */
             public Builder databaseList(DatabaseList databaseList) {
                 this.databaseList = databaseList;
@@ -1637,7 +1587,7 @@ public class GetDataCorrectOrderDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The precheck details of the ticket.</p>
+             * PreCheckDetail.
              */
             public Builder preCheckDetail(PreCheckDetail preCheckDetail) {
                 this.preCheckDetail = preCheckDetail;

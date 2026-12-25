@@ -127,7 +127,7 @@ public class ResumeTaskFlowInstanceRequest extends Request {
         }
 
         /**
-         * <p>The ID of the task flow. You can call the <a href="https://help.aliyun.com/document_detail/424565.html">ListTaskFlow</a> or <a href="https://help.aliyun.com/document_detail/426672.html">ListLhTaskFlowAndScenario</a> operation to query the task flow ID.</p>
+         * <p>The task flow ID. You can call the <a href="https://help.aliyun.com/document_detail/424565.html">ListTaskFlow</a> or <a href="https://help.aliyun.com/document_detail/426672.html">ListLhTaskFlowAndScenario</a> operation to obtain this parameter.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -140,7 +140,7 @@ public class ResumeTaskFlowInstanceRequest extends Request {
         }
 
         /**
-         * <p>The ID of the execution record of the task flow. You can call the <a href="https://help.aliyun.com/document_detail/424689.html">ListTaskFlowInstance</a> operation to query the execution record ID.</p>
+         * <p>The ID of the task flow instance. You can call the <a href="https://help.aliyun.com/document_detail/424689.html">ListTaskFlowInstance</a> operation to obtain this parameter.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -153,7 +153,7 @@ public class ResumeTaskFlowInstanceRequest extends Request {
         }
 
         /**
-         * <p>The version number of the task flow. You can call the <a href="https://help.aliyun.com/document_detail/424682.html">ListDAGVersions</a> operation to query the version number.</p>
+         * <p>The version number of the task flow. You can call the <a href="https://help.aliyun.com/document_detail/424682.html">ListDAGVersions</a> operation to obtain this parameter.</p>
          * 
          * <strong>example:</strong>
          * <p>[]</p>
@@ -165,7 +165,7 @@ public class ResumeTaskFlowInstanceRequest extends Request {
         }
 
         /**
-         * <p>The ID of the tenant. You can call the <a href="https://help.aliyun.com/document_detail/198073.html">GetUserActiveTenant</a> or <a href="https://help.aliyun.com/document_detail/198074.html">ListUserTenants</a> operation to query the tenant ID.</p>
+         * <p>The tenant ID. You can call the <a href="https://help.aliyun.com/document_detail/198073.html">GetUserActiveTenant</a> or <a href="https://help.aliyun.com/document_detail/198074.html">ListUserTenants</a> operation to obtain this parameter.</p>
          * 
          * <strong>example:</strong>
          * <p>3***</p>

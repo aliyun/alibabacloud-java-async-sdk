@@ -128,7 +128,7 @@ public class ListIndexesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The details of indexes.</p>
+         * IndexList.
          */
         public Builder indexList(IndexList indexList) {
             this.indexList = indexList;
@@ -136,7 +136,7 @@ public class ListIndexesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the request.</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>1F4DE2F1-5B47-462A-A973-E02EB7AF386B</p>
@@ -255,10 +255,7 @@ public class ListIndexesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The description of the index.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>test</p>
+             * IndexComment.
              */
             public Builder indexComment(String indexComment) {
                 this.indexComment = indexComment;
@@ -266,10 +263,7 @@ public class ListIndexesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the index.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>1</p>
+             * IndexId.
              */
             public Builder indexId(String indexId) {
                 this.indexId = indexId;
@@ -277,10 +271,7 @@ public class ListIndexesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the index.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>idx_test</p>
+             * IndexName.
              */
             public Builder indexName(String indexName) {
                 this.indexName = indexName;
@@ -288,17 +279,7 @@ public class ListIndexesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the index. Valid values:</p>
-             * <ul>
-             * <li>Primary</li>
-             * <li>Unique</li>
-             * <li>Normal</li>
-             * <li>FullText</li>
-             * <li>Spatial</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>Primary</p>
+             * IndexType.
              */
             public Builder indexType(String indexType) {
                 this.indexType = indexType;
@@ -306,10 +287,7 @@ public class ListIndexesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the table.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>1</p>
+             * TableId.
              */
             public Builder tableId(String tableId) {
                 this.tableId = tableId;

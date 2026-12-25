@@ -187,7 +187,7 @@ public class GetOpLogRequest extends Request {
          * <p>DatabaseName.</p>
          * 
          * <strong>example:</strong>
-         * <p>dmstest@rm-bp1qb97d4b****.mysql.rds.aliyuncs.com:3306[poc_dev]</p>
+         * <p>dmstest@rm-bp1qb97d4b****.mysql.rds.aliyuncs.com:3306【poc_dev】</p>
          */
         public Builder databaseName(String databaseName) {
             this.putQueryParameter("DatabaseName", databaseName);

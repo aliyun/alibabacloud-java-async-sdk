@@ -154,10 +154,10 @@ public class ListAuthorizedUsersForDatabaseRequest extends Request {
         }
 
         /**
-         * <p>The database ID. The database can be a physical database or a logical database.</p>
+         * <p>The database ID. Databases are classified into physical and logical databases:</p>
          * <ul>
-         * <li>To query the ID of a physical database, call the <a href="https://help.aliyun.com/document_detail/141873.html">ListDatabases</a> or <a href="https://help.aliyun.com/document_detail/141876.html">SearchDatabase</a> operation.</li>
-         * <li>To query the ID of a logical database, call the <a href="https://help.aliyun.com/document_detail/141874.html">ListLogicDatabases</a> or <a href="https://help.aliyun.com/document_detail/141876.html">SearchDatabase</a> operation.</li>
+         * <li>Physical database ID: Call the <a href="https://help.aliyun.com/document_detail/141873.html">ListDatabases</a> or <a href="https://help.aliyun.com/document_detail/141876.html">SearchDatabase</a> operation to obtain the value of this parameter.</li>
+         * <li>Logical database ID: Call the <a href="https://help.aliyun.com/document_detail/141874.html">ListLogicDatabases</a> or <a href="https://help.aliyun.com/document_detail/141876.html">SearchDatabase</a> operation to obtain the value of this parameter.</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 
@@ -173,7 +173,7 @@ public class ListAuthorizedUsersForDatabaseRequest extends Request {
         /**
          * <p>Specifies whether the database is a logical database. Valid values:</p>
          * <ul>
-         * <li><strong>true.</strong>: The database is a logical database</li>
+         * <li><strong>true</strong>: The database is a logical database.</li>
          * <li><strong>false</strong>: The database is a physical database.</li>
          * </ul>
          * 
@@ -199,7 +199,7 @@ public class ListAuthorizedUsersForDatabaseRequest extends Request {
         }
 
         /**
-         * <p>The number of entries to return on each page.</p>
+         * <p>The number of entries per page.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -211,7 +211,7 @@ public class ListAuthorizedUsersForDatabaseRequest extends Request {
         }
 
         /**
-         * <p>The keyword that is used for the search.</p>
+         * <p>The search keyword.</p>
          * 
          * <strong>example:</strong>
          * <p>poc_test</p>
@@ -223,9 +223,9 @@ public class ListAuthorizedUsersForDatabaseRequest extends Request {
         }
 
         /**
-         * <p>The ID of the tenant.</p>
+         * <p>The tenant ID.</p>
          * <blockquote>
-         * <p>To view the ID of the tenant, go to the Data Management (DMS) console and move the pointer over the profile picture in the upper-right corner. For more information, see the <a href="https://help.aliyun.com/document_detail/181330.html">View information about the current tenant</a> section of the &quot;Manage DMS tenants&quot; topic.</p>
+         * <p>You can obtain the tenant ID by moving the pointer over the profile picture in the upper-right corner of the console. For more information, see <a href="https://help.aliyun.com/document_detail/181330.html">View tenant information</a>.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>

@@ -547,7 +547,7 @@ public class ListSensitiveDataAuditLogResponseBody extends TeaModel {
              * </ul>
              * 
              * <strong>example:</strong>
-             * <p>Ticket - 1****</p>
+             * <p>Ticket-1****</p>
              */
             public Builder targetName(String targetName) {
                 this.targetName = targetName;

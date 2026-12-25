@@ -93,7 +93,7 @@ public class ReRunTaskFlowInstanceResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The error code returned if the request failed.</p>
+         * <p>The error code.</p>
          * 
          * <strong>example:</strong>
          * <p>UnknownError</p>
@@ -115,7 +115,7 @@ public class ReRunTaskFlowInstanceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the request. You can use the ID to query logs and troubleshoot issues.</p>
+         * <p>The request ID. You can use the ID to locate logs and troubleshoot issues.</p>
          * 
          * <strong>example:</strong>
          * <p>8CFF2295-8249-5287-B888-DBD4F0D76CB0</p>

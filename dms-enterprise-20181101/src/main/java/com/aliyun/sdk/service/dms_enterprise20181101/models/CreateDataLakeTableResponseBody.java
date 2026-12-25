@@ -106,7 +106,7 @@ public class CreateDataLakeTableResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The error code returned if the request failed.</p>
+         * <p>The error code returned when an exception occurs.</p>
          * 
          * <strong>example:</strong>
          * <p>UnknownError</p>
@@ -117,7 +117,7 @@ public class CreateDataLakeTableResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The error message that is returned if the request failed.</p>
+         * <p>The error message returned when the call fails.</p>
          * 
          * <strong>example:</strong>
          * <p>UnknownError</p>
@@ -128,7 +128,7 @@ public class CreateDataLakeTableResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the request. You can use the request ID to locate logs and troubleshoot issues.</p>
+         * <p>The request ID. You can use the ID to locate logs and troubleshoot issues.</p>
          * 
          * <strong>example:</strong>
          * <p>7FAD400F-7A5C-4193-8F9A-39D86C4F0231</p>
@@ -139,10 +139,12 @@ public class CreateDataLakeTableResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the request was successful. Valid values:</p>
+         * <p>Indicates whether the request is successful. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: The request was successful.</li>
-         * <li><strong>false</strong>: The request failed.</li>
+         * <li><p><strong>true</strong>: The request is successful.</p>
+         * </li>
+         * <li><p><strong>false</strong>: The request fails.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -154,7 +156,7 @@ public class CreateDataLakeTableResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The information about the table.</p>
+         * <p>The details of the table.</p>
          */
         public Builder table(DLTable table) {
             this.table = table;

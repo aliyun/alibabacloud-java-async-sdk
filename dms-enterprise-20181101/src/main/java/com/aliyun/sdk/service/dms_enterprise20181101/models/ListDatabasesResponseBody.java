@@ -119,7 +119,7 @@ public class ListDatabasesResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The details of the databases.</p>
+         * DatabaseList.
          */
         public Builder databaseList(DatabaseList databaseList) {
             this.databaseList = databaseList;
@@ -127,7 +127,7 @@ public class ListDatabasesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The error code returned if the request failed.</p>
+         * <p>The error code.</p>
          * 
          * <strong>example:</strong>
          * <p>UnknownError</p>
@@ -138,7 +138,7 @@ public class ListDatabasesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The error message returned if the request failed.</p>
+         * <p>The error message.</p>
          * 
          * <strong>example:</strong>
          * <p>UnknownError</p>
@@ -149,7 +149,7 @@ public class ListDatabasesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the request.</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>5541CDA6-F674-435C-81BD-40C2FB926CE3</p>
@@ -171,7 +171,7 @@ public class ListDatabasesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The number of databases that belong to an instance.</p>
+         * <p>The total number of databases in the instance.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -530,10 +530,7 @@ public class ListDatabasesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The name of the catalog to which the database belongs.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>1</p>
+             * CatalogName.
              */
             public Builder catalogName(String catalogName) {
                 this.catalogName = catalogName;
@@ -541,10 +538,7 @@ public class ListDatabasesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the database.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>1</p>
+             * DatabaseId.
              */
             public Builder databaseId(String databaseId) {
                 this.databaseId = databaseId;
@@ -552,10 +546,7 @@ public class ListDatabasesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the database engine.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>mysql</p>
+             * DbType.
              */
             public Builder dbType(String dbType) {
                 this.dbType = dbType;
@@ -563,10 +554,7 @@ public class ListDatabasesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the DBA.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>1</p>
+             * DbaId.
              */
             public Builder dbaId(String dbaId) {
                 this.dbaId = dbaId;
@@ -574,10 +562,7 @@ public class ListDatabasesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The nickname of the Database administrator (DBA) to which the database belongs.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>dba_user</p>
+             * DbaName.
              */
             public Builder dbaName(String dbaName) {
                 this.dbaName = dbaName;
@@ -585,10 +570,7 @@ public class ListDatabasesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The encoding format of the database.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>utf-8</p>
+             * Encoding.
              */
             public Builder encoding(String encoding) {
                 this.encoding = encoding;
@@ -596,10 +578,7 @@ public class ListDatabasesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the environment to which the database belongs.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>dev</p>
+             * EnvType.
              */
             public Builder envType(String envType) {
                 this.envType = envType;
@@ -607,10 +586,7 @@ public class ListDatabasesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The endpoint of the instance to which the database belongs.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>xxx.xxx.xxx.xxx</p>
+             * Host.
              */
             public Builder host(String host) {
                 this.host = host;
@@ -618,10 +594,7 @@ public class ListDatabasesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the instance to which the database belongs.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>1</p>
+             * InstanceId.
              */
             public Builder instanceId(String instanceId) {
                 this.instanceId = instanceId;
@@ -629,7 +602,7 @@ public class ListDatabasesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The IDs of the owners of the database.</p>
+             * OwnerIdList.
              */
             public Builder ownerIdList(OwnerIdList ownerIdList) {
                 this.ownerIdList = ownerIdList;
@@ -637,7 +610,7 @@ public class ListDatabasesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The nicknames of the database owners.</p>
+             * OwnerNameList.
              */
             public Builder ownerNameList(OwnerNameList ownerNameList) {
                 this.ownerNameList = ownerNameList;
@@ -645,10 +618,7 @@ public class ListDatabasesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The connection port of the instance to which the database belongs.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>3306</p>
+             * Port.
              */
             public Builder port(Integer port) {
                 this.port = port;
@@ -656,10 +626,7 @@ public class ListDatabasesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the database.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>test</p>
+             * SchemaName.
              */
             public Builder schemaName(String schemaName) {
                 this.schemaName = schemaName;
@@ -667,10 +634,7 @@ public class ListDatabasesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name that is used for searching the database.</p>
-             * 
-             * <strong>example:</strong>
-             * <p><a href="mailto:test@xxx.xxx.xxx.xxx">test@xxx.xxx.xxx.xxx</a>:3306</p>
+             * SearchName.
              */
             public Builder searchName(String searchName) {
                 this.searchName = searchName;
@@ -678,10 +642,7 @@ public class ListDatabasesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The system ID (SID) of the instance to which the database belongs.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>test</p>
+             * Sid.
              */
             public Builder sid(String sid) {
                 this.sid = sid;
@@ -689,16 +650,7 @@ public class ListDatabasesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The state of the database. Valid values:</p>
-             * <ul>
-             * <li>NORMAL: The database is normal.</li>
-             * <li>DISABLE: The database is disabled.</li>
-             * <li>OFFLINE: The database is unpublished.</li>
-             * <li>NOT_EXIST: The database does not exist.</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>NORMAL</p>
+             * State.
              */
             public Builder state(String state) {
                 this.state = state;

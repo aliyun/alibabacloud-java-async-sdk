@@ -154,6 +154,7 @@ public class SearchTableAssetKnowledgeRequest extends Request {
         }
 
         /**
+         * <p>The ID of the database. You can call the <a href="https://help.aliyun.com/document_detail/141873.html">ListDatabases</a> operation to obtain the ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -166,7 +167,10 @@ public class SearchTableAssetKnowledgeRequest extends Request {
         }
 
         /**
-         * Offset.
+         * <p>The pagination offset. Default value: 0.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>0</p>
          */
         public Builder offset(Integer offset) {
             this.putQueryParameter("Offset", offset);
@@ -175,7 +179,10 @@ public class SearchTableAssetKnowledgeRequest extends Request {
         }
 
         /**
-         * SearchKey.
+         * <p>The search keyword used for fuzzy matching of knowledge content.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Order</p>
          */
         public Builder searchKey(String searchKey) {
             this.putQueryParameter("SearchKey", searchKey);
@@ -184,7 +191,10 @@ public class SearchTableAssetKnowledgeRequest extends Request {
         }
 
         /**
-         * ShowType.
+         * <p>The filter for the knowledge display type. Valid values include TABLE, COLUMN, SQL, and SEG. If you leave this parameter empty, all types are queried.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>TABLE</p>
          */
         public Builder showType(String showType) {
             this.putQueryParameter("ShowType", showType);
@@ -193,7 +203,10 @@ public class SearchTableAssetKnowledgeRequest extends Request {
         }
 
         /**
-         * Size.
+         * <p>The number of entries to return on each page. Default value: 20.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>20</p>
          */
         public Builder size(Integer size) {
             this.putQueryParameter("Size", size);
@@ -202,6 +215,7 @@ public class SearchTableAssetKnowledgeRequest extends Request {
         }
 
         /**
+         * <p>The name of the table.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

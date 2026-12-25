@@ -119,7 +119,7 @@ public class ListTablesResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The error code returned.</p>
+         * <p>The error code.</p>
          * 
          * <strong>example:</strong>
          * <p>UnknownError</p>
@@ -130,7 +130,7 @@ public class ListTablesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The error message returned.</p>
+         * <p>The error message.</p>
          * 
          * <strong>example:</strong>
          * <p>UnknownError</p>
@@ -141,7 +141,7 @@ public class ListTablesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the request.</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>B16FB618-5E96-4FFD-BB0D-490C890A4030</p>
@@ -152,10 +152,12 @@ public class ListTablesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the request was successful. Valid values:</p>
+         * <p>Indicates if the request was successful. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: The request was successful.</li>
-         * <li><strong>false</strong>: The request failed.</li>
+         * <li><p><strong>true</strong>: The request succeeded.</p>
+         * </li>
+         * <li><p><strong>false</strong>: The request failed.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -167,7 +169,7 @@ public class ListTablesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The details of the tables.</p>
+         * <p>The details about the tables.</p>
          */
         public Builder tableList(TableList tableList) {
             this.tableList = tableList;
@@ -175,7 +177,7 @@ public class ListTablesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of tables that meet the query conditions.</p>
+         * <p>The total number of matching tables.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -495,10 +497,7 @@ public class ListTablesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The ID of the physical database.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>1860****</p>
+             * DatabaseId.
              */
             public Builder databaseId(String databaseId) {
                 this.databaseId = databaseId;
@@ -506,10 +505,7 @@ public class ListTablesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The description of the table.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>test</p>
+             * Description.
              */
             public Builder description(String description) {
                 this.description = description;
@@ -517,10 +513,7 @@ public class ListTablesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The encoding format of the table.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>utf8</p>
+             * Encoding.
              */
             public Builder encoding(String encoding) {
                 this.encoding = encoding;
@@ -528,10 +521,7 @@ public class ListTablesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The engine of the table.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>InnoDB</p>
+             * Engine.
              */
             public Builder engine(String engine) {
                 this.engine = engine;
@@ -539,10 +529,7 @@ public class ListTablesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of rows in the table. This is a statistical value and does not indicate the actual number of rows.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>10085</p>
+             * NumRows.
              */
             public Builder numRows(Long numRows) {
                 this.numRows = numRows;
@@ -550,7 +537,7 @@ public class ListTablesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID list of the table owners.</p>
+             * OwnerIdList.
              */
             public Builder ownerIdList(OwnerIdList ownerIdList) {
                 this.ownerIdList = ownerIdList;
@@ -558,7 +545,7 @@ public class ListTablesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The nickname list of the table owners.</p>
+             * OwnerNameList.
              */
             public Builder ownerNameList(OwnerNameList ownerNameList) {
                 this.ownerNameList = ownerNameList;
@@ -566,10 +553,7 @@ public class ListTablesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The storage space that is occupied by the table. This is a statistical value and does not indicate the accurate storage space. Unit: MB.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>1024</p>
+             * StoreCapacity.
              */
             public Builder storeCapacity(Long storeCapacity) {
                 this.storeCapacity = storeCapacity;
@@ -577,10 +561,7 @@ public class ListTablesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The GUID of the table in DMS.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>IDB_44743****.qntest.consumption_records</p>
+             * TableGuid.
              */
             public Builder tableGuid(String tableGuid) {
                 this.tableGuid = tableGuid;
@@ -588,10 +569,7 @@ public class ListTablesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the table.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>44743****</p>
+             * TableId.
              */
             public Builder tableId(String tableId) {
                 this.tableId = tableId;
@@ -599,10 +577,7 @@ public class ListTablesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The table name.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>consumption_records</p>
+             * TableName.
              */
             public Builder tableName(String tableName) {
                 this.tableName = tableName;
@@ -610,10 +585,7 @@ public class ListTablesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The database in which the table resides.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>qntest</p>
+             * TableSchemaName.
              */
             public Builder tableSchemaName(String tableSchemaName) {
                 this.tableSchemaName = tableSchemaName;
@@ -621,10 +593,7 @@ public class ListTablesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the table. Default value: NORMAL.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>NORMAL</p>
+             * TableType.
              */
             public Builder tableType(String tableType) {
                 this.tableType = tableType;

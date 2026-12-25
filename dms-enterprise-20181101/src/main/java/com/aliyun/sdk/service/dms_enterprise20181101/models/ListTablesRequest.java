@@ -167,7 +167,7 @@ public class ListTablesRequest extends Request {
         }
 
         /**
-         * <p>The ID of the physical database. You can call the <a href="https://help.aliyun.com/document_detail/141873.html">ListDatabases</a> or <a href="https://help.aliyun.com/document_detail/141876.html">SearchDatabase</a> operation to obtain the ID of the physical database.</p>
+         * <p>The ID of the physical database. You can obtain this ID by calling <a href="https://help.aliyun.com/document_detail/141873.html">ListDatabases</a> or <a href="https://help.aliyun.com/document_detail/141876.html">SearchDatabase</a>.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -192,7 +192,7 @@ public class ListTablesRequest extends Request {
         }
 
         /**
-         * <p>The number of entries to return on each page.</p>
+         * <p>The number of entries per page.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -204,7 +204,10 @@ public class ListTablesRequest extends Request {
         }
 
         /**
-         * RealLoginUserUid.
+         * <p>The ID of the user that calls the API.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1234</p>
          */
         public Builder realLoginUserUid(String realLoginUserUid) {
             this.putQueryParameter("RealLoginUserUid", realLoginUserUid);
@@ -213,10 +216,12 @@ public class ListTablesRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to return the GUID of a table. Valid values:</p>
+         * <p>Specifies whether to return the globally unique identifier (GUID) of the table. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: returns the GUID of a table.</li>
-         * <li><strong>false</strong>: does not return the GUID of a table.</li>
+         * <li><p><strong>true</strong>: Returns the GUID of the table.</p>
+         * </li>
+         * <li><p><strong>false</strong>: Does not return the GUID of the table.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -229,7 +234,7 @@ public class ListTablesRequest extends Request {
         }
 
         /**
-         * <p>The name used to search for tables. Fuzzy search is supported.</p>
+         * <p>The keyword for a fuzzy search on table names.</p>
          * 
          * <strong>example:</strong>
          * <p>test</p>
@@ -241,7 +246,7 @@ public class ListTablesRequest extends Request {
         }
 
         /**
-         * <p>The ID of the tenant. You can call the <a href="https://help.aliyun.com/document_detail/198073.html">GetUserActiveTenant</a> or <a href="https://help.aliyun.com/document_detail/198074.html">ListUserTenants</a> operation to query the tenant ID.</p>
+         * <p>The tenant ID. You can obtain this ID by calling <a href="https://help.aliyun.com/document_detail/198073.html">GetUserActiveTenant</a> or <a href="https://help.aliyun.com/document_detail/198074.html">ListUserTenants</a>.</p>
          * 
          * <strong>example:</strong>
          * <p>3***</p>

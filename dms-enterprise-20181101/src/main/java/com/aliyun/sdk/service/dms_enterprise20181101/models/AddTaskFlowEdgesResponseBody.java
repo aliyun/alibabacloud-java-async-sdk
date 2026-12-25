@@ -106,7 +106,7 @@ public class AddTaskFlowEdgesResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The list of task flow edge IDs.</p>
+         * EdgeIds.
          */
         public Builder edgeIds(EdgeIds edgeIds) {
             this.edgeIds = edgeIds;
@@ -114,7 +114,7 @@ public class AddTaskFlowEdgesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The error code returned if the request failed.</p>
+         * <p>The error code.</p>
          * 
          * <strong>example:</strong>
          * <p>UnknownError</p>
@@ -125,7 +125,7 @@ public class AddTaskFlowEdgesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The error message returned if the request failed.</p>
+         * <p>The error message returned if the call failed.</p>
          * 
          * <strong>example:</strong>
          * <p>UnknownError</p>
@@ -136,7 +136,7 @@ public class AddTaskFlowEdgesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the request. You can use the ID to query logs and troubleshoot issues.</p>
+         * <p>The request ID. The unique identifier of the request, which is used to locate logs and troubleshoot issues.</p>
          * 
          * <strong>example:</strong>
          * <p>E5EE2B9E-2F95-57FA-B284-CB441CEE49D6</p>

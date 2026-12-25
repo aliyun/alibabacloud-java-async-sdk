@@ -119,7 +119,7 @@ public class ListLhTaskFlowAndScenarioResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The error code returned if the request fails.</p>
+         * <p>The error code.</p>
          * 
          * <strong>example:</strong>
          * <p>UnknownError</p>
@@ -130,7 +130,7 @@ public class ListLhTaskFlowAndScenarioResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The error message returned if the request fails.</p>
+         * <p>The error message.</p>
          * 
          * <strong>example:</strong>
          * <p>UnknownError</p>
@@ -141,7 +141,7 @@ public class ListLhTaskFlowAndScenarioResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The task flows in the default business scenario.</p>
+         * RawDAGList.
          */
         public Builder rawDAGList(RawDAGList rawDAGList) {
             this.rawDAGList = rawDAGList;
@@ -149,7 +149,7 @@ public class ListLhTaskFlowAndScenarioResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the request.</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>48602B78-0DDF-414C-8688-70CAB6070115</p>
@@ -160,7 +160,7 @@ public class ListLhTaskFlowAndScenarioResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The task flows in other business scenarios.</p>
+         * ScenarioDAGList.
          */
         public Builder scenarioDAGList(ScenarioDAGList scenarioDAGList) {
             this.scenarioDAGList = scenarioDAGList;
@@ -168,10 +168,10 @@ public class ListLhTaskFlowAndScenarioResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the request is successful. Valid values:</p>
+         * <p>Indicates whether the request was successful. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: The request is successful.</li>
-         * <li><strong>false</strong>: The request fails.</li>
+         * <li><strong>true</strong>: The request was successful.</li>
+         * <li><strong>false</strong>: The request failed.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -423,14 +423,7 @@ public class ListLhTaskFlowAndScenarioResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Indicates whether the task flow can be modified. Valid values:</p>
-             * <ul>
-             * <li><strong>true</strong>: The task flow can be modified.</li>
-             * <li><strong>false</strong>: The task flow cannot be modified.</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>true</p>
+             * CanEdit.
              */
             public Builder canEdit(Boolean canEdit) {
                 this.canEdit = canEdit;
@@ -438,10 +431,7 @@ public class ListLhTaskFlowAndScenarioResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the user who creates the task flow.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>51****</p>
+             * CreatorId.
              */
             public Builder creatorId(String creatorId) {
                 this.creatorId = creatorId;
@@ -449,10 +439,7 @@ public class ListLhTaskFlowAndScenarioResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the user who creates the workspace.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>Creator_Name</p>
+             * CreatorNickName.
              */
             public Builder creatorNickName(String creatorNickName) {
                 this.creatorNickName = creatorNickName;
@@ -460,10 +447,7 @@ public class ListLhTaskFlowAndScenarioResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the task flow.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>Dag_Name</p>
+             * DagName.
              */
             public Builder dagName(String dagName) {
                 this.dagName = dagName;
@@ -471,10 +455,7 @@ public class ListLhTaskFlowAndScenarioResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The user ID of the task flow owner.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>51****</p>
+             * DagOwnerId.
              */
             public Builder dagOwnerId(String dagOwnerId) {
                 this.dagOwnerId = dagOwnerId;
@@ -482,10 +463,7 @@ public class ListLhTaskFlowAndScenarioResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the task flow owner.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>Owner_Name</p>
+             * DagOwnerNickName.
              */
             public Builder dagOwnerNickName(String dagOwnerNickName) {
                 this.dagOwnerNickName = dagOwnerNickName;
@@ -493,12 +471,7 @@ public class ListLhTaskFlowAndScenarioResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The extended field. No meaning is specified for this field.</p>
-             * 
-             * <strong>example:</strong>
-             * <ul>
-             * <li></li>
-             * </ul>
+             * DataFlowId.
              */
             public Builder dataFlowId(Long dataFlowId) {
                 this.dataFlowId = dataFlowId;
@@ -506,12 +479,7 @@ public class ListLhTaskFlowAndScenarioResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The extended field. No meaning is specified for this field.</p>
-             * 
-             * <strong>example:</strong>
-             * <ul>
-             * <li></li>
-             * </ul>
+             * DemoId.
              */
             public Builder demoId(String demoId) {
                 this.demoId = demoId;
@@ -519,10 +487,7 @@ public class ListLhTaskFlowAndScenarioResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the latest deployment record.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>12**</p>
+             * DeployId.
              */
             public Builder deployId(Long deployId) {
                 this.deployId = deployId;
@@ -530,10 +495,7 @@ public class ListLhTaskFlowAndScenarioResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the task flow.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>134137****</p>
+             * Id.
              */
             public Builder id(Long id) {
                 this.id = id;
@@ -541,14 +503,7 @@ public class ListLhTaskFlowAndScenarioResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the task flow is deleted. Valid values:</p>
-             * <ul>
-             * <li><strong>true</strong>: deleted</li>
-             * <li><strong>false</strong>: not deleted</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>false</p>
+             * IsDeleted.
              */
             public Builder isDeleted(Boolean isDeleted) {
                 this.isDeleted = isDeleted;
@@ -556,15 +511,7 @@ public class ListLhTaskFlowAndScenarioResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The status of the latest execution. Valid values:</p>
-             * <ul>
-             * <li><strong>0</strong>: invalid</li>
-             * <li><strong>1</strong>: scheduling disabled</li>
-             * <li><strong>2</strong>: waiting to be scheduled</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>0</p>
+             * LatestInstanceStatus.
              */
             public Builder latestInstanceStatus(Integer latestInstanceStatus) {
                 this.latestInstanceStatus = latestInstanceStatus;
@@ -572,10 +519,7 @@ public class ListLhTaskFlowAndScenarioResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the latest execution record was generated.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>2022-04-14</p>
+             * LatestInstanceTime.
              */
             public Builder latestInstanceTime(Integer latestInstanceTime) {
                 this.latestInstanceTime = latestInstanceTime;
@@ -583,10 +527,7 @@ public class ListLhTaskFlowAndScenarioResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the business scenario.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>2**</p>
+             * ScenarioId.
              */
             public Builder scenarioId(Long scenarioId) {
                 this.scenarioId = scenarioId;
@@ -594,10 +535,7 @@ public class ListLhTaskFlowAndScenarioResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the workspace.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>1</p>
+             * SpaceId.
              */
             public Builder spaceId(Long spaceId) {
                 this.spaceId = spaceId;
@@ -605,15 +543,7 @@ public class ListLhTaskFlowAndScenarioResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The status of the task flow. Valid values:</p>
-             * <ul>
-             * <li><strong>0</strong>: invalid</li>
-             * <li><strong>1</strong>: scheduling disabled</li>
-             * <li><strong>2</strong>: waiting to be scheduled</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>2</p>
+             * Status.
              */
             public Builder status(Integer status) {
                 this.status = status;
@@ -916,14 +846,7 @@ public class ListLhTaskFlowAndScenarioResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Indicates whether the task flow can be modified. Valid values:</p>
-             * <ul>
-             * <li><strong>true</strong>: The task flow can be modified.</li>
-             * <li><strong>false</strong>: The task flow cannot be modified.</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>true</p>
+             * CanEdit.
              */
             public Builder canEdit(Boolean canEdit) {
                 this.canEdit = canEdit;
@@ -931,10 +854,7 @@ public class ListLhTaskFlowAndScenarioResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the user who creates the task flow.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>51****</p>
+             * CreatorId.
              */
             public Builder creatorId(String creatorId) {
                 this.creatorId = creatorId;
@@ -942,10 +862,7 @@ public class ListLhTaskFlowAndScenarioResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the user who creates the workspace.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>Creator_Name</p>
+             * CreatorNickName.
              */
             public Builder creatorNickName(String creatorNickName) {
                 this.creatorNickName = creatorNickName;
@@ -953,10 +870,7 @@ public class ListLhTaskFlowAndScenarioResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the task flow.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>Dag_Name</p>
+             * DagName.
              */
             public Builder dagName(String dagName) {
                 this.dagName = dagName;
@@ -964,10 +878,7 @@ public class ListLhTaskFlowAndScenarioResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The user ID of the task flow owner.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>51****</p>
+             * DagOwnerId.
              */
             public Builder dagOwnerId(String dagOwnerId) {
                 this.dagOwnerId = dagOwnerId;
@@ -975,10 +886,7 @@ public class ListLhTaskFlowAndScenarioResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the task flow owner.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>Owner_Name</p>
+             * DagOwnerNickName.
              */
             public Builder dagOwnerNickName(String dagOwnerNickName) {
                 this.dagOwnerNickName = dagOwnerNickName;
@@ -986,12 +894,7 @@ public class ListLhTaskFlowAndScenarioResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The extended field. No meaning is specified for this field.</p>
-             * 
-             * <strong>example:</strong>
-             * <ul>
-             * <li></li>
-             * </ul>
+             * DataFlowId.
              */
             public Builder dataFlowId(Long dataFlowId) {
                 this.dataFlowId = dataFlowId;
@@ -999,12 +902,7 @@ public class ListLhTaskFlowAndScenarioResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The extended field. No meaning is specified for this field.</p>
-             * 
-             * <strong>example:</strong>
-             * <ul>
-             * <li></li>
-             * </ul>
+             * DemoId.
              */
             public Builder demoId(String demoId) {
                 this.demoId = demoId;
@@ -1012,10 +910,7 @@ public class ListLhTaskFlowAndScenarioResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the latest deployment record.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>12**</p>
+             * DeployId.
              */
             public Builder deployId(Long deployId) {
                 this.deployId = deployId;
@@ -1023,10 +918,7 @@ public class ListLhTaskFlowAndScenarioResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the task flow.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>9***</p>
+             * Id.
              */
             public Builder id(Long id) {
                 this.id = id;
@@ -1034,14 +926,7 @@ public class ListLhTaskFlowAndScenarioResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the task flow is deleted. Valid values:</p>
-             * <ul>
-             * <li><strong>true</strong>: deleted</li>
-             * <li><strong>false</strong>: not deleted</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>false</p>
+             * IsDeleted.
              */
             public Builder isDeleted(Boolean isDeleted) {
                 this.isDeleted = isDeleted;
@@ -1049,15 +934,7 @@ public class ListLhTaskFlowAndScenarioResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The status of the latest execution. Valid values:</p>
-             * <ul>
-             * <li>0: invalid</li>
-             * <li>1: scheduling disabled</li>
-             * <li>2: waiting to be scheduled</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>1</p>
+             * LatestInstanceStatus.
              */
             public Builder latestInstanceStatus(Integer latestInstanceStatus) {
                 this.latestInstanceStatus = latestInstanceStatus;
@@ -1065,10 +942,7 @@ public class ListLhTaskFlowAndScenarioResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the latest execution record was generated.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>2022-04-14</p>
+             * LatestInstanceTime.
              */
             public Builder latestInstanceTime(Integer latestInstanceTime) {
                 this.latestInstanceTime = latestInstanceTime;
@@ -1076,10 +950,7 @@ public class ListLhTaskFlowAndScenarioResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the business scenario.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>2**</p>
+             * ScenarioId.
              */
             public Builder scenarioId(Long scenarioId) {
                 this.scenarioId = scenarioId;
@@ -1087,10 +958,7 @@ public class ListLhTaskFlowAndScenarioResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the workspace.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>1</p>
+             * SpaceId.
              */
             public Builder spaceId(Long spaceId) {
                 this.spaceId = spaceId;
@@ -1098,15 +966,7 @@ public class ListLhTaskFlowAndScenarioResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The status of the task flow. Valid values:</p>
-             * <ul>
-             * <li><strong>0</strong>: invalid</li>
-             * <li><strong>1</strong>: scheduling disabled</li>
-             * <li><strong>2</strong>: waiting to be scheduled</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>1</p>
+             * Status.
              */
             public Builder status(Integer status) {
                 this.status = status;
@@ -1240,10 +1100,7 @@ public class ListLhTaskFlowAndScenarioResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The ID of the user who creates the business scenario.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>51****</p>
+             * CreatorId.
              */
             public Builder creatorId(String creatorId) {
                 this.creatorId = creatorId;
@@ -1251,10 +1108,7 @@ public class ListLhTaskFlowAndScenarioResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The description of the business scenario.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>test</p>
+             * Description.
              */
             public Builder description(String description) {
                 this.description = description;
@@ -1262,10 +1116,7 @@ public class ListLhTaskFlowAndScenarioResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the business scenario.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>Scenario_2</p>
+             * ScenarioName.
              */
             public Builder scenarioName(String scenarioName) {
                 this.scenarioName = scenarioName;
@@ -1332,7 +1183,7 @@ public class ListLhTaskFlowAndScenarioResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The list of task flows.</p>
+             * DagList.
              */
             public Builder dagList(DagList dagList) {
                 this.dagList = dagList;
@@ -1340,7 +1191,7 @@ public class ListLhTaskFlowAndScenarioResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The information about the business scenario.</p>
+             * Scenario.
              */
             public Builder scenario(Scenario scenario) {
                 this.scenario = scenario;

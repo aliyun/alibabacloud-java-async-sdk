@@ -490,17 +490,14 @@ public class ModifyInstanceRequest extends Request {
         }
 
         /**
-         * <p>The name of the database link for cross-database queries.</p>
+         * <p>The name of the cross-database query datalink.</p>
          * <blockquote>
-         * </blockquote>
          * <ul>
-         * <li><p>This property must be specified when UseDsql is set to 1.</p>
-         * </li>
-         * <li><p>The name can contain only lowercase letters and underscores (_).</p>
-         * </li>
-         * <li><p>The name must be unique within a tenant.</p>
-         * </li>
+         * <li>This parameter is required if UseDsql is set to 1.</li>
+         * <li>The DBLink name can contain only lowercase letters and underscores (_).</li>
+         * <li>The DBLink name must be globally unique within the tenant.</li>
          * </ul>
+         * </blockquote>
          * 
          * <strong>example:</strong>
          * <p>dblink_test</p>
@@ -512,7 +509,7 @@ public class ModifyInstanceRequest extends Request {
         }
 
         /**
-         * <p>The password of the account that is used to log on to the database instance.</p>
+         * <p>The database password.</p>
          * 
          * <strong>example:</strong>
          * <p>test***</p>
@@ -524,7 +521,7 @@ public class ModifyInstanceRequest extends Request {
         }
 
         /**
-         * <p>The account that is used to log on to the database instance.</p>
+         * <p>The database account.</p>
          * 
          * <strong>example:</strong>
          * <p>testsdb</p>
@@ -536,7 +533,7 @@ public class ModifyInstanceRequest extends Request {
         }
 
         /**
-         * <p>The ID of the user who assumes the database administrator (DBA) role. You can call the <a href="https://help.aliyun.com/document_detail/141938.html">ListUsers</a> or <a href="https://help.aliyun.com/document_detail/141567.html">GetInstance</a> operation to obtain the value of this parameter.</p>
+         * <p>The user ID of the DBA for the instance. You can call the <a href="https://help.aliyun.com/document_detail/141938.html">ListUsers</a> or <a href="https://help.aliyun.com/document_detail/141567.html">GetInstance</a> operation to obtain this parameter.</p>
          * 
          * <strong>example:</strong>
          * <p>27****</p>
@@ -548,14 +545,14 @@ public class ModifyInstanceRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to enable lock-free schema change. Valid values:</p>
+         * <p>Specifies whether structure change priority is enabled. Valid values:</p>
          * <ul>
-         * <li><strong>0</strong>: Disable Lock-free Schema Change.</li>
-         * <li><strong>1</strong>: MySQL native online DDL first.</li>
-         * <li><strong>2</strong>: DMS native online DDL first.</li>
+         * <li><strong>0</strong>: Do not use.</li>
+         * <li><strong>1</strong>: Native Online DDL takes priority.</li>
+         * <li><strong>2</strong>: DMS lock-free structure change takes priority.</li>
          * </ul>
          * <blockquote>
-         * <p>Supported databases include ApsaraDB RDS for MySQL, PolarDB for MySQL, ApsaraDB MyBase for MySQL, and third-party MySQL databases.</p>
+         * <p>Supported database types: ApsaraDB RDS for MySQL, PolarDB for MySQL engine, MyBase for MySQL, and MySQL from other sources.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -568,9 +565,9 @@ public class ModifyInstanceRequest extends Request {
         }
 
         /**
-         * <p>The ID of the ECS instance.</p>
+         * <p>The instance ID of the ECS instance.</p>
          * <blockquote>
-         * <p> This parameter is required if InstanceSource is set to ECS_OWN.</p>
+         * <p>This parameter is required if InstanceSource is set to ECS_OWN.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -583,9 +580,9 @@ public class ModifyInstanceRequest extends Request {
         }
 
         /**
-         * <p>The region in which the ECS instance resides.</p>
+         * <p>The region in which the instance resides.</p>
          * <blockquote>
-         * <p> This parameter is required if InstanceSource is set to RDS, ECS_OWN, or VPC_IDC.</p>
+         * <p>This parameter is required if InstanceSource is set to RDS, ECS_OWN, or VPC_IDC.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -598,10 +595,10 @@ public class ModifyInstanceRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to enable Security Collaboration for the database instance. Valid values:</p>
+         * <p>Specifies whether to enable the security collaboration feature for the instance.</p>
          * <ul>
          * <li>Y: Enable.</li>
-         * <li>N: Disable.</li>
+         * <li>N: Do not enable.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -614,10 +611,10 @@ public class ModifyInstanceRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to enable sensitive data protection. Valid values:</p>
+         * <p>Specifies whether to enable the sensitive data protection feature for the instance.</p>
          * <ul>
-         * <li>Y: Enable.</li>
-         * <li>N: Disable.</li>
+         * <li>Y: Enable sensitive data protection.</li>
+         * <li>N: Do not enable sensitive data protection.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -630,14 +627,14 @@ public class ModifyInstanceRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to enable Stable Change for the database instance. Valid values:</p>
+         * <p>Specifies whether to enable the stable change feature for the instance.</p>
          * <ul>
          * <li>Y: Enable.</li>
-         * <li>N: Disable.</li>
+         * <li>N: Do not enable.</li>
          * </ul>
          * 
          * <strong>example:</strong>
-         * <p>NULL</p>
+         * <p>N</p>
          */
         public Builder enableSellStable(String enableSellStable) {
             this.putQueryParameter("EnableSellStable", enableSellStable);
@@ -646,10 +643,10 @@ public class ModifyInstanceRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to enable the security hosting feature for the database instance. Valid values:</p>
+         * <p>Specifies whether to enable security hosting for the instance.</p>
          * <ul>
-         * <li>Y: Enable.</li>
-         * <li>N: Disable.</li>
+         * <li>Y: Enable security hosting mode.</li>
+         * <li>N: Do not enable security hosting mode.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -662,16 +659,16 @@ public class ModifyInstanceRequest extends Request {
         }
 
         /**
-         * <p>The type of the environment in which the database instance is deployed. Valid values:</p>
+         * <p>The environment type. Valid values:</p>
          * <ul>
          * <li><strong>product</strong>: production environment.</li>
          * <li><strong>dev</strong>: development environment.</li>
          * <li><strong>pre</strong>: pre-release environment.</li>
          * <li><strong>test</strong>: test environment.</li>
-         * <li><strong>sit</strong>: system integration testing (SIT) environment.</li>
-         * <li><strong>uat</strong>: user acceptance testing (UAT) environment.</li>
+         * <li><strong>sit</strong>: SIT environment.</li>
+         * <li><strong>uat</strong>: UAT environment.</li>
          * <li><strong>pet</strong>: stress testing environment.</li>
-         * <li><strong>stag</strong>: staging environment.</li>
+         * <li><strong>stag</strong>: STAG environment.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -684,7 +681,7 @@ public class ModifyInstanceRequest extends Request {
         }
 
         /**
-         * <p>The timeout period for exporting data from the database instance. Unit: seconds.</p>
+         * <p>The export timeout period. Unit: seconds.</p>
          * 
          * <strong>example:</strong>
          * <p>86400</p>
@@ -696,7 +693,7 @@ public class ModifyInstanceRequest extends Request {
         }
 
         /**
-         * <p>The endpoint that is used to connect to the database instance.</p>
+         * <p>The endpoint of the instance.</p>
          * 
          * <strong>example:</strong>
          * <p>192.XXX.0.56</p>
@@ -708,7 +705,7 @@ public class ModifyInstanceRequest extends Request {
         }
 
         /**
-         * <p>The alias of the database instance. Specify an alias that can help you quickly identify the database instance in Data Management (DMS).</p>
+         * <p>The alias of the instance, which helps users quickly identify and locate the instance.</p>
          * 
          * <strong>example:</strong>
          * <p>instance_test</p>
@@ -720,7 +717,7 @@ public class ModifyInstanceRequest extends Request {
         }
 
         /**
-         * <p>The ID of the instance. You can call the <a href="https://help.aliyun.com/document_detail/141936.html">ListInstances</a> or <a href="https://help.aliyun.com/document_detail/141567.html">GetInstance</a> operation to query the instance ID.</p>
+         * <p>The instance ID. You can call the <a href="https://help.aliyun.com/document_detail/141936.html">ListInstances</a> or <a href="https://help.aliyun.com/document_detail/141567.html">GetInstance</a> operation to obtain this parameter.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -733,12 +730,12 @@ public class ModifyInstanceRequest extends Request {
         }
 
         /**
-         * <p>The source of the database instance. Valid values:</p>
+         * <p>The source of the instance. Valid values:</p>
          * <ul>
-         * <li><strong>PUBLIC_OWN</strong>: a self-managed database instance that is deployed on the Internet.</li>
-         * <li><strong>RDS</strong>: an ApsaraDB RDS instance.</li>
-         * <li><strong>ECS_OWN</strong>: a self-managed database instance that is deployed on an Elastic Compute Service (ECS) instance.</li>
-         * <li><strong>VPC_IDC</strong>: a self-managed database instance that is deployed in a data center connected over a virtual private cloud (VPC).</li>
+         * <li><strong>PUBLIC_OWN</strong>: self-managed instance connected over the Internet.</li>
+         * <li><strong>RDS</strong>: ApsaraDB RDS instance.</li>
+         * <li><strong>ECS_OWN</strong>: self-managed instance on an ECS instance.</li>
+         * <li><strong>VPC_IDC</strong>: self-managed instance in a VPC-connected IDC.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -751,7 +748,7 @@ public class ModifyInstanceRequest extends Request {
         }
 
         /**
-         * <p>The type of the database instance. For more information about the valid values of this parameter, see <a href="https://help.aliyun.com/document_detail/198106.html">DbType parameter</a>.</p>
+         * <p>The database type. For more information about valid values, see <a href="https://help.aliyun.com/document_detail/198106.html">DbType parameter description</a>.</p>
          * 
          * <strong>example:</strong>
          * <p>MySQL</p>
@@ -763,9 +760,9 @@ public class ModifyInstanceRequest extends Request {
         }
 
         /**
-         * <p>The network type of the database instance. Valid values:</p>
+         * <p>The network type. Valid values:</p>
          * <ul>
-         * <li><strong>CLASSIC</strong>: the classic network.</li>
+         * <li><strong>CLASSIC</strong>: classic network.</li>
          * <li><strong>VPC</strong>: VPC.</li>
          * </ul>
          * 
@@ -779,7 +776,7 @@ public class ModifyInstanceRequest extends Request {
         }
 
         /**
-         * <p>The port that is used to connect to the database instance.</p>
+         * <p>The port used to access the instance.</p>
          * 
          * <strong>example:</strong>
          * <p>3306</p>
@@ -791,7 +788,7 @@ public class ModifyInstanceRequest extends Request {
         }
 
         /**
-         * <p>The timeout period for querying data from the database instance. Unit: seconds.</p>
+         * <p>The query timeout period. Unit: seconds.</p>
          * 
          * <strong>example:</strong>
          * <p>7200</p>
@@ -803,7 +800,10 @@ public class ModifyInstanceRequest extends Request {
         }
 
         /**
-         * <p>The name of the security rule set for the database instance. This parameter is required if Security Collaboration is enabled. You can call the<a href="https://help.aliyun.com/document_detail/465940.html">ListStandardGroups</a> or <a href="https://help.aliyun.com/document_detail/465826.html">GetInstance</a> operation to obtain the name of the security rule set from GroupName.</p>
+         * <p>If you want to enable the security collaboration feature package, you must configure a security rule set (GroupName) for the instance. You can call the <a href="https://help.aliyun.com/document_detail/465940.html">ListStandardGroups</a> or <a href="https://help.aliyun.com/document_detail/465826.html">GetInstance</a> operation to obtain this parameter.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Finance-production</p>
          */
         public Builder safeRule(String safeRule) {
             this.putQueryParameter("SafeRule", safeRule);
@@ -812,7 +812,7 @@ public class ModifyInstanceRequest extends Request {
         }
 
         /**
-         * <p>The system ID (SID) of the database instance.</p>
+         * <p>The SID of the instance.</p>
          * <blockquote>
          * <p>This parameter is required if InstanceType is set to ORACLE.</p>
          * </blockquote>
@@ -827,10 +827,10 @@ public class ModifyInstanceRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to skip the connectivity test. Valid values:</p>
+         * <p>Specifies whether to skip the connectivity test for the instance. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong></li>
-         * <li><strong>false</strong></li>
+         * <li><strong>true</strong>: Skip.</li>
+         * <li><strong>false</strong>: Do not skip.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -843,7 +843,7 @@ public class ModifyInstanceRequest extends Request {
         }
 
         /**
-         * <p>The ID of the classification and grading template. You can call the <a href="https://help.aliyun.com/document_detail/465947.html">ListClassificationTemplates</a> operation to query the template ID.</p>
+         * <p>The data classification template ID. You can call the <a href="https://help.aliyun.com/document_detail/465947.html">ListClassificationTemplates</a> operation to obtain this parameter.</p>
          * 
          * <strong>example:</strong>
          * <p>31***</p>
@@ -855,7 +855,7 @@ public class ModifyInstanceRequest extends Request {
         }
 
         /**
-         * <p>The type of the classification and grading template. You can call the <a href="https://help.aliyun.com/document_detail/465947.html">ListClassificationTemplates</a> operation to query the template type.</p>
+         * <p>The data categorization templatetype. You can call the <a href="https://help.aliyun.com/document_detail/465947.html">ListClassificationTemplates</a> operation to obtain this parameter.</p>
          * 
          * <strong>example:</strong>
          * <p>INNER</p>
@@ -867,9 +867,9 @@ public class ModifyInstanceRequest extends Request {
         }
 
         /**
-         * <p>The ID of the tenant.</p>
+         * <p>The tenant ID.</p>
          * <blockquote>
-         * <p>You can move the pointer over the profile picture in the upper-right corner of the DMS console to obtain the tenant ID.</p>
+         * <p>You can find the tenant ID by hovering over the profile icon in the upper-right corner of the DMS console.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -882,13 +882,13 @@ public class ModifyInstanceRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to enable cross-instance query for the database instance. Valid values:</p>
+         * <p>Specifies whether to enable cross-instance query. Valid values:</p>
          * <ul>
-         * <li><strong>0</strong>: Disables cross-database query.</li>
-         * <li><strong>1</strong>: Enables cross-database query.</li>
+         * <li><strong>0</strong>: Disable.</li>
+         * <li><strong>1</strong>: Enable.</li>
          * </ul>
          * <blockquote>
-         * <p>Supported databases include MySQL, SQL Server, PostgreSQL, PolarDB for Oracle, and Redis.</p>
+         * <p>Supported database types: MySQL, SQL Server, PostgreSQL, PolarDB for PostgreSQL (Oracle-Compatible), and Redis.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -901,20 +901,18 @@ public class ModifyInstanceRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to allow Data Management Service (DMS) to connect to the database instance by using SSL connections. Before you use SSL connections, make sure that the SSL encryption feature is enabled for the database instance. Valid values:</p>
+         * <p>Specifies whether to enable SSL connection. After SSL is enabled, DMS connects to the database over SSL. The prerequisite is that the database has SSL enabled. The following options are supported:</p>
          * <ul>
-         * <li><strong>0</strong> (default): DMS automatically checks whether self-negotiation is enabled for the database instance. DMS automatically checks whether the SSL encryption feature is enabled for the database instance. If the SSL encryption feature is enabled, DMS connects to the database instance by using SSL connections. Otherwise, DMS connects to the database instance without encryption.</li>
-         * <li><strong>1</strong>: DMS connects to the database instance by using SSL connections. This value is invalid if the SSL encryption feature is disabled for the database instance.</li>
-         * <li><strong>-1</strong>: DMS does not connect to the database instance by using SSL connections.</li>
+         * <li><strong>0</strong>: Default value (DMS and the database service automatically negotiate whether to enable SSL). The system automatically identifies whether the target database has SSL enabled. If the database has SSL enabled, DMS connects to the database over SSL. If the database does not have SSL enabled, DMS connects through a regular connection.</li>
+         * <li><strong>1</strong>: Enable SSL connection. If the database does not have SSL enabled, this parameter does not take effect.</li>
+         * <li><strong>-1</strong>: Disable SSL connection.</li>
          * </ul>
          * <blockquote>
-         * </blockquote>
          * <ul>
-         * <li><p>This parameter is available only for a MySQL or Redis database instance.</p>
-         * </li>
-         * <li><p>SSL encrypts network connections at the transport layer to improve the security and integrity of data in transmission. However, SSL increases the response time of network connections.</p>
-         * </li>
+         * <li>This configuration item appears only when the database type is MySQL or Redis.</li>
+         * <li>SSL (Secure Sockets Layer) encrypts network Connections at the transport layer, improving the security and integrity of communication data, but increases network connection response time.</li>
          * </ul>
+         * </blockquote>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -926,9 +924,9 @@ public class ModifyInstanceRequest extends Request {
         }
 
         /**
-         * <p>The VPC ID.</p>
+         * <p>The VPC ID of the instance.</p>
          * <blockquote>
-         * <p> This parameter is required if InstanceSource is set to VPC_IDC.</p>
+         * <p>This parameter is required if InstanceSource is set to VPC_IDC.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>

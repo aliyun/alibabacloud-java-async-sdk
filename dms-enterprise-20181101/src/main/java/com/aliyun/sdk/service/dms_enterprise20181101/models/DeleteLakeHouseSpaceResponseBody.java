@@ -93,7 +93,7 @@ public class DeleteLakeHouseSpaceResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The error code returned if the request fails.</p>
+         * <p>The error code.</p>
          * 
          * <strong>example:</strong>
          * <p>NoPermission</p>
@@ -104,7 +104,7 @@ public class DeleteLakeHouseSpaceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The error message returned if the request fails.</p>
+         * <p>The error message.</p>
          * 
          * <strong>example:</strong>
          * <p>You are not authorized to perform this operation.</p>
@@ -115,7 +115,7 @@ public class DeleteLakeHouseSpaceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the request.</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>E76DD2E7-EBAC-5724-B163-19AAC233F8F2</p>

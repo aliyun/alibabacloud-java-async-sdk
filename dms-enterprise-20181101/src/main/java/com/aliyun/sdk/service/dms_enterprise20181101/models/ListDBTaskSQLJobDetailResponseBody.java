@@ -119,7 +119,7 @@ public class ListDBTaskSQLJobDetailResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The details of SQL tasks.</p>
+         * <p>The list of SQL task details.</p>
          */
         public Builder DBTaskSQLJobDetailList(java.util.List<DBTaskSQLJobDetailList> DBTaskSQLJobDetailList) {
             this.DBTaskSQLJobDetailList = DBTaskSQLJobDetailList;
@@ -127,7 +127,7 @@ public class ListDBTaskSQLJobDetailResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The error code that is returned.</p>
+         * <p>The error code.</p>
          * 
          * <strong>example:</strong>
          * <p>MissingJobId</p>
@@ -138,7 +138,7 @@ public class ListDBTaskSQLJobDetailResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The error message that is returned.</p>
+         * <p>The error message.</p>
          * 
          * <strong>example:</strong>
          * <p>JobId is mandatory for this action.</p>
@@ -160,10 +160,10 @@ public class ListDBTaskSQLJobDetailResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the request is successful. Valid values:</p>
+         * <p>Indicates whether the request was successful. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: The request is successful.</li>
-         * <li><strong>false</strong>: The request fails.</li>
+         * <li><strong>true</strong>: The request was successful.</li>
+         * <li><strong>false</strong>: The request failed.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -413,7 +413,7 @@ public class ListDBTaskSQLJobDetailResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The number of rows affected by the SQL task.</p>
+             * <p>The number of rows affected by the SQL execution.</p>
              * 
              * <strong>example:</strong>
              * <p>0</p>
@@ -424,7 +424,7 @@ public class ListDBTaskSQLJobDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The SQL statement that was executed in the SQL task.</p>
+             * <p>The SQL statement that is currently being executed.</p>
              * 
              * <strong>example:</strong>
              * <p>update a set id = 1 where id  = 1;</p>
@@ -446,7 +446,7 @@ public class ListDBTaskSQLJobDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The point in time when the SQL task ended.</p>
+             * <p>The end time of the SQL execution.</p>
              * 
              * <strong>example:</strong>
              * <p>2021-12-16 00:00:01</p>
@@ -457,7 +457,7 @@ public class ListDBTaskSQLJobDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of times that the SQL statement was executed.</p>
+             * <p>The number of executions.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -468,7 +468,7 @@ public class ListDBTaskSQLJobDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the details of the SQL task.</p>
+             * <p>The ID of the SQL task detail.</p>
              * 
              * <strong>example:</strong>
              * <p>24723****</p>
@@ -490,7 +490,7 @@ public class ListDBTaskSQLJobDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The details of the operational log.</p>
+             * <p>The log details.</p>
              * 
              * <strong>example:</strong>
              * <p>log_info</p>
@@ -516,10 +516,10 @@ public class ListDBTaskSQLJobDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the SQL statement was skipped. Valid values:</p>
+             * <p>Indicates whether the execution of the SQL script was skipped. Valid values:</p>
              * <ul>
-             * <li><strong>true</strong>: The SQL statement was skipped.</li>
-             * <li><strong>false</strong>: The SQL statement was not skipped.</li>
+             * <li><strong>true</strong>: The execution was skipped.</li>
+             * <li><strong>false</strong>: The execution was not skipped.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -531,7 +531,10 @@ public class ListDBTaskSQLJobDetailResponseBody extends TeaModel {
             }
 
             /**
-             * SqlId.
+             * <p>The ID of the SQL task detail.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>24723****</p>
              */
             public Builder sqlId(Long sqlId) {
                 this.sqlId = sqlId;
@@ -550,7 +553,7 @@ public class ListDBTaskSQLJobDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The point in time when the SQL task started.</p>
+             * <p>The start time of the SQL execution.</p>
              * 
              * <strong>example:</strong>
              * <p>2021-12-16 00:00:00</p>
@@ -561,16 +564,16 @@ public class ListDBTaskSQLJobDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The status of the SQL task. Valid values:</p>
+             * <p>The status of the SQL task detail. Valid values:</p>
              * <ul>
-             * <li><strong>INIT</strong>: The SQL task was initialized.</li>
-             * <li><strong>PENDING</strong>: The SQL task waited to be run.</li>
-             * <li><strong>BE_SCHEDULED</strong>: The SQL task waited to be scheduled.</li>
-             * <li><strong>FAIL</strong>: The SQL task failed.</li>
-             * <li><strong>SUCCESS</strong>: The SQL task was successful.</li>
-             * <li><strong>PAUSE</strong>: The SQL task was paused.</li>
-             * <li><strong>DELETE</strong>: The SQL task was deleted.</li>
-             * <li><strong>RUNNING</strong>: The SQL task was being run.</li>
+             * <li><strong>INIT</strong>: Initialized.</li>
+             * <li><strong>PENDING</strong>: Pending capture.</li>
+             * <li><strong>BE_SCHEDULED</strong>: Pending scheduling.</li>
+             * <li><strong>FAIL</strong>: Execution failed.</li>
+             * <li><strong>SUCCESS</strong>: Execution succeeded.</li>
+             * <li><strong>PAUSE</strong>: Paused.</li>
+             * <li><strong>DELETE</strong>: Deleted.</li>
+             * <li><strong>RUNNING</strong>: Executing.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -582,7 +585,7 @@ public class ListDBTaskSQLJobDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The duration of the SQL task. Unit: milliseconds.</p>
+             * <p>The execution duration of the SQL statement, in milliseconds.</p>
              * 
              * <strong>example:</strong>
              * <p>38</p>

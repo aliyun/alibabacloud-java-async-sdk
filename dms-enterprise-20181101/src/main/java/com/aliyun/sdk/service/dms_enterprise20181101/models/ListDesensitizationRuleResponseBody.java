@@ -397,7 +397,7 @@ public class ListDesensitizationRuleResponseBody extends TeaModel {
              * <p>The name of the user who last modified the masking rule.</p>
              * 
              * <strong>example:</strong>
-             * <p>test user</p>
+             * <p>Test user</p>
              */
             public Builder lastModifierName(String lastModifierName) {
                 this.lastModifierName = lastModifierName;
@@ -419,7 +419,7 @@ public class ListDesensitizationRuleResponseBody extends TeaModel {
              * <p>The description of the rule.</p>
              * 
              * <strong>example:</strong>
-             * <p>hash desensitization algorithm</p>
+             * <p>Hash desensitization algorithm</p>
              */
             public Builder ruleDesc(String ruleDesc) {
                 this.ruleDesc = ruleDesc;
@@ -441,7 +441,7 @@ public class ListDesensitizationRuleResponseBody extends TeaModel {
              * <p>The name of the masking rule.</p>
              * 
              * <strong>example:</strong>
-             * <p>default desensitization rule test</p>
+             * <p>Data masking rule test</p>
              */
             public Builder ruleName(String ruleName) {
                 this.ruleName = ruleName;

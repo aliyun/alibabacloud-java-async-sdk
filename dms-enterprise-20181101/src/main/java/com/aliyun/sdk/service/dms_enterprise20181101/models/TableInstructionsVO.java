@@ -132,7 +132,10 @@ public class TableInstructionsVO extends TeaModel {
         } 
 
         /**
-         * AssetCreatedGmt.
+         * <p>The creation time of the business knowledge, in the yyyy-MM-dd HH:mm:ss format.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2026-10-22 10:00:00</p>
          */
         public Builder assetCreatedGmt(String assetCreatedGmt) {
             this.assetCreatedGmt = assetCreatedGmt;
@@ -140,7 +143,10 @@ public class TableInstructionsVO extends TeaModel {
         }
 
         /**
-         * AssetDescription.
+         * <p>The usage instructions for the table, derived from the instructions content in the table knowledge parsing result.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Use order_id to locate orders when querying orders</p>
          */
         public Builder assetDescription(String assetDescription) {
             this.assetDescription = assetDescription;
@@ -148,7 +154,10 @@ public class TableInstructionsVO extends TeaModel {
         }
 
         /**
-         * AssetModifiedGmt.
+         * <p>The last modification time of the business knowledge, in the yyyy-MM-dd HH:mm:ss format.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2026-10-22 10:30:00</p>
          */
         public Builder assetModifiedGmt(String assetModifiedGmt) {
             this.assetModifiedGmt = assetModifiedGmt;
@@ -156,7 +165,10 @@ public class TableInstructionsVO extends TeaModel {
         }
 
         /**
-         * DbId.
+         * <p>The database ID in DMS.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>101</p>
          */
         public Builder dbId(Integer dbId) {
             this.dbId = dbId;
@@ -164,7 +176,10 @@ public class TableInstructionsVO extends TeaModel {
         }
 
         /**
-         * DbType.
+         * <p>The database type, such as mysql for MySQL.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>mysql</p>
          */
         public Builder dbType(String dbType) {
             this.dbType = dbType;
@@ -172,7 +187,10 @@ public class TableInstructionsVO extends TeaModel {
         }
 
         /**
-         * Summary.
+         * <p>The summary of the business knowledge for the table.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Order business data</p>
          */
         public Builder summary(String summary) {
             this.summary = summary;
@@ -180,7 +198,10 @@ public class TableInstructionsVO extends TeaModel {
         }
 
         /**
-         * TableName.
+         * <p>The table name.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>orders</p>
          */
         public Builder tableName(String tableName) {
             this.tableName = tableName;

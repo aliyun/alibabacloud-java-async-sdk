@@ -199,7 +199,7 @@ public class BatchCreateDataLakePartitionsRequest extends Request {
         }
 
         /**
-         * <p>The catalog name.</p>
+         * <p>The name of the data catalog.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -225,7 +225,7 @@ public class BatchCreateDataLakePartitionsRequest extends Request {
         }
 
         /**
-         * <p>The name of the database that you want to query.</p>
+         * <p>The name of the database.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -238,10 +238,12 @@ public class BatchCreateDataLakePartitionsRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to ignore this exception if the name of the new partition is the same as that of an existing partition. Valid values:</p>
+         * <p>Specifies whether to ignore the exception if the name of a partition to be added duplicates an existing partition name. Valid values:</p>
          * <ul>
-         * <li>true: Ignore the exception.</li>
-         * <li>false: Do not ignore the exception.</li>
+         * <li><p>true: The exception is ignored.</p>
+         * </li>
+         * <li><p>false: The exception is not ignored.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -254,7 +256,7 @@ public class BatchCreateDataLakePartitionsRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to return partition information. If the value is true, Partitions is returned.</p>
+         * <p>Specifies whether to return partition information. If this parameter is set to true, the Partitions field is returned.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -266,7 +268,7 @@ public class BatchCreateDataLakePartitionsRequest extends Request {
         }
 
         /**
-         * <p>The information about the new partitions.</p>
+         * <p>The information about the partitions to be added.</p>
          * <p>This parameter is required.</p>
          */
         public Builder partitionInputs(java.util.List<DLPartitionInput> partitionInputs) {
@@ -290,9 +292,9 @@ public class BatchCreateDataLakePartitionsRequest extends Request {
         }
 
         /**
-         * <p>The ID of the tenant.</p>
+         * <p>The tenant ID.</p>
          * <blockquote>
-         * <p>To view the tenant ID, go to the Data Management (DMS) console and move the pointer over the profile picture in the upper-right corner. For more information, see the <a href="https://help.aliyun.com/document_detail/181330.html">View information about the current tenant</a> section of the &quot;Manage DMS tenants&quot; topic.</p>
+         * <p>Move the pointer over the profile picture in the upper-right corner of the console to view the tenant ID. For more information, see <a href="https://help.aliyun.com/document_detail/181330.html">View tenant information</a>.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>

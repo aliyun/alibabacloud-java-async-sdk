@@ -106,7 +106,7 @@ public class ListColumnsResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The details about columns.</p>
+         * ColumnList.
          */
         public Builder columnList(ColumnList columnList) {
             this.columnList = columnList;
@@ -363,14 +363,7 @@ public class ListColumnsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Indicates whether the column is an auto-increment column. Valid values:</p>
-             * <ul>
-             * <li>true: The column is an auto-increment column.</li>
-             * <li>false: The column is not an auto-increment column.</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>false</p>
+             * AutoIncrement.
              */
             public Builder autoIncrement(Boolean autoIncrement) {
                 this.autoIncrement = autoIncrement;
@@ -378,10 +371,7 @@ public class ListColumnsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the column.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>62589****</p>
+             * ColumnId.
              */
             public Builder columnId(String columnId) {
                 this.columnId = columnId;
@@ -389,10 +379,7 @@ public class ListColumnsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the column.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>name</p>
+             * ColumnName.
              */
             public Builder columnName(String columnName) {
                 this.columnName = columnName;
@@ -400,10 +387,7 @@ public class ListColumnsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The data type of the column.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>varchar</p>
+             * ColumnType.
              */
             public Builder columnType(String columnType) {
                 this.columnType = columnType;
@@ -411,10 +395,7 @@ public class ListColumnsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The length of the field.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>4</p>
+             * DataLength.
              */
             public Builder dataLength(Long dataLength) {
                 this.dataLength = dataLength;
@@ -422,10 +403,7 @@ public class ListColumnsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of valid digits for the field.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>0</p>
+             * DataPrecision.
              */
             public Builder dataPrecision(Integer dataPrecision) {
                 this.dataPrecision = dataPrecision;
@@ -433,10 +411,7 @@ public class ListColumnsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of decimal places for the field.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>0</p>
+             * DataScale.
              */
             public Builder dataScale(Integer dataScale) {
                 this.dataScale = dataScale;
@@ -444,10 +419,7 @@ public class ListColumnsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The default value of the column.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>def_value</p>
+             * DefaultValue.
              */
             public Builder defaultValue(String defaultValue) {
                 this.defaultValue = defaultValue;
@@ -455,10 +427,7 @@ public class ListColumnsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The description of the column.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>test</p>
+             * Description.
              */
             public Builder description(String description) {
                 this.description = description;
@@ -466,16 +435,7 @@ public class ListColumnsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the masking algorithm that is used for the field. Valid values:</p>
-             * <ul>
-             * <li>null: No masking algorithm is used.</li>
-             * <li>DEFAULT: A full masking algorithm is used.</li>
-             * <li>FIX_POS: The fixed position is masked.</li>
-             * <li>FIX_CHAR: The fixed characters are replaced.</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>DEFAULT</p>
+             * FunctionType.
              */
             public Builder functionType(String functionType) {
                 this.functionType = functionType;
@@ -483,14 +443,7 @@ public class ListColumnsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the column can be empty. Valid values:</p>
-             * <ul>
-             * <li><strong>true</strong>: The column can be empty.</li>
-             * <li><strong>false</strong>: The column cannot be empty.</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>false</p>
+             * Nullable.
              */
             public Builder nullable(Boolean nullable) {
                 this.nullable = nullable;
@@ -498,18 +451,7 @@ public class ListColumnsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The security level of the column. Valid values:</p>
-             * <ul>
-             * <li>INNER: The column is an internal column but not sensitive.</li>
-             * <li>SENSITIVE: The column is a sensitive column.</li>
-             * <li>CONFIDENTIAL: The column is a confidential column.</li>
-             * </ul>
-             * <blockquote>
-             * <p>For more information, see <a href="https://help.aliyun.com/document_detail/66091.html">Sensitivity levels of fields</a>.</p>
-             * </blockquote>
-             * 
-             * <strong>example:</strong>
-             * <p>INNER</p>
+             * SecurityLevel.
              */
             public Builder securityLevel(String securityLevel) {
                 this.securityLevel = securityLevel;
@@ -517,14 +459,7 @@ public class ListColumnsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the column is a sensitive column. Valid values:</p>
-             * <ul>
-             * <li><strong>true</strong>: The column is a sensitive column.</li>
-             * <li><strong>false</strong>: The column is not a sensitive column.</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>false</p>
+             * Sensitive.
              */
             public Builder sensitive(Boolean sensitive) {
                 this.sensitive = sensitive;

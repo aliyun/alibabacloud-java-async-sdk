@@ -141,7 +141,7 @@ public class SearchDatabaseResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the request.</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>E0D21075-CD3E-4D98-8264-FD8AD04A63B6</p>
@@ -152,7 +152,7 @@ public class SearchDatabaseResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The information about the databases.</p>
+         * SearchDatabaseList.
          */
         public Builder searchDatabaseList(SearchDatabaseList searchDatabaseList) {
             this.searchDatabaseList = searchDatabaseList;
@@ -175,7 +175,7 @@ public class SearchDatabaseResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of entries returned.</p>
+         * <p>The total number of entries that meet the specified conditions.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -534,10 +534,7 @@ public class SearchDatabaseResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The alias of the database.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>test_rds</p>
+             * Alias.
              */
             public Builder alias(String alias) {
                 this.alias = alias;
@@ -545,13 +542,7 @@ public class SearchDatabaseResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the catalog to which the database belongs.</p>
-             * <blockquote>
-             * <p>If the type of the database engine is PostgreSQL, the name of the database is displayed.</p>
-             * </blockquote>
-             * 
-             * <strong>example:</strong>
-             * <p>dmstest</p>
+             * CatalogName.
              */
             public Builder catalogName(String catalogName) {
                 this.catalogName = catalogName;
@@ -559,10 +550,7 @@ public class SearchDatabaseResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the database.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>2528****</p>
+             * DatabaseId.
              */
             public Builder databaseId(String databaseId) {
                 this.databaseId = databaseId;
@@ -570,10 +558,7 @@ public class SearchDatabaseResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the data link for cross-database queries.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>datalink_name</p>
+             * DatalinkName.
              */
             public Builder datalinkName(String datalinkName) {
                 this.datalinkName = datalinkName;
@@ -581,10 +566,7 @@ public class SearchDatabaseResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the database engine.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>mysql</p>
+             * DbType.
              */
             public Builder dbType(String dbType) {
                 this.dbType = dbType;
@@ -592,10 +574,7 @@ public class SearchDatabaseResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the user who assumes the database administrator (DBA) role.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>10****</p>
+             * DbaId.
              */
             public Builder dbaId(String dbaId) {
                 this.dbaId = dbaId;
@@ -603,10 +582,7 @@ public class SearchDatabaseResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The encoding method of the database.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>utf8</p>
+             * Encoding.
              */
             public Builder encoding(String encoding) {
                 this.encoding = encoding;
@@ -614,10 +590,7 @@ public class SearchDatabaseResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The environment type of the database. For more information, see <a href="https://help.aliyun.com/document_detail/163309.html">Change the environment type of an instance</a>.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>test</p>
+             * EnvType.
              */
             public Builder envType(String envType) {
                 this.envType = envType;
@@ -625,10 +598,7 @@ public class SearchDatabaseResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The endpoint of the instance in which the database resides.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>rm-xxxx.mysql.rds.aliyuncs.com</p>
+             * Host.
              */
             public Builder host(String host) {
                 this.host = host;
@@ -636,14 +606,7 @@ public class SearchDatabaseResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the database is a logical database. Valid values:</p>
-             * <ul>
-             * <li><strong>true</strong>: The database is a logical database.</li>
-             * <li><strong>false</strong>: The database is not a logical database.</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>false</p>
+             * Logic.
              */
             public Builder logic(Boolean logic) {
                 this.logic = logic;
@@ -651,7 +614,7 @@ public class SearchDatabaseResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The IDs of the owners of the databases.</p>
+             * OwnerIdList.
              */
             public Builder ownerIdList(OwnerIdList ownerIdList) {
                 this.ownerIdList = ownerIdList;
@@ -659,7 +622,7 @@ public class SearchDatabaseResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The nicknames of the database owners.</p>
+             * OwnerNameList.
              */
             public Builder ownerNameList(OwnerNameList ownerNameList) {
                 this.ownerNameList = ownerNameList;
@@ -667,10 +630,7 @@ public class SearchDatabaseResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The port of the instance in which the database resides.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>3306</p>
+             * Port.
              */
             public Builder port(Integer port) {
                 this.port = port;
@@ -678,10 +638,7 @@ public class SearchDatabaseResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the database.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>test</p>
+             * SchemaName.
              */
             public Builder schemaName(String schemaName) {
                 this.schemaName = schemaName;
@@ -689,10 +646,7 @@ public class SearchDatabaseResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name that is used to search for the database.</p>
-             * 
-             * <strong>example:</strong>
-             * <p><a href="mailto:test@xxx.xxx.xxx.xxx">test@xxx.xxx.xxx.xxx</a>:3306</p>
+             * SearchName.
              */
             public Builder searchName(String searchName) {
                 this.searchName = searchName;
@@ -700,10 +654,7 @@ public class SearchDatabaseResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The system ID (SID) of the instance in which the database resides.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>testSid</p>
+             * Sid.
              */
             public Builder sid(String sid) {
                 this.sid = sid;

@@ -314,7 +314,10 @@ public class TableKnowledgeVO extends TeaModel {
         } 
 
         /**
-         * AssetCreatedGmt.
+         * <p>The creation time of the business knowledge. The format is yyyy-MM-dd HH:mm:ss.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2026-10-22 10:00:00</p>
          */
         public Builder assetCreatedGmt(String assetCreatedGmt) {
             this.assetCreatedGmt = assetCreatedGmt;
@@ -322,7 +325,10 @@ public class TableKnowledgeVO extends TeaModel {
         }
 
         /**
-         * AssetDescription.
+         * <p>The business knowledge content of the table.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Stores orders and their associated business information</p>
          */
         public Builder assetDescription(String assetDescription) {
             this.assetDescription = assetDescription;
@@ -330,7 +336,10 @@ public class TableKnowledgeVO extends TeaModel {
         }
 
         /**
-         * AssetModifiedGmt.
+         * <p>The last modification time of the business knowledge. The format is yyyy-MM-dd HH:mm:ss.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2026-10-22 10:30:00</p>
          */
         public Builder assetModifiedGmt(String assetModifiedGmt) {
             this.assetModifiedGmt = assetModifiedGmt;
@@ -338,7 +347,10 @@ public class TableKnowledgeVO extends TeaModel {
         }
 
         /**
-         * DbId.
+         * <p>The database ID in DMS.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>101</p>
          */
         public Builder dbId(Integer dbId) {
             this.dbId = dbId;
@@ -346,7 +358,10 @@ public class TableKnowledgeVO extends TeaModel {
         }
 
         /**
-         * DbName.
+         * <p>The database name.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>business_db</p>
          */
         public Builder dbName(String dbName) {
             this.dbName = dbName;
@@ -354,7 +369,10 @@ public class TableKnowledgeVO extends TeaModel {
         }
 
         /**
-         * DbType.
+         * <p>The database type. For example, mysql indicates MySQL.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>mysql</p>
          */
         public Builder dbType(String dbType) {
             this.dbType = dbType;
@@ -362,7 +380,10 @@ public class TableKnowledgeVO extends TeaModel {
         }
 
         /**
-         * Description.
+         * <p>The table comment in the CREATE TABLE statement.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Order table</p>
          */
         public Builder description(String description) {
             this.description = description;
@@ -370,7 +391,10 @@ public class TableKnowledgeVO extends TeaModel {
         }
 
         /**
-         * EnvType.
+         * <p>The environment type of the instance.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>product</p>
          */
         public Builder envType(String envType) {
             this.envType = envType;
@@ -378,7 +402,10 @@ public class TableKnowledgeVO extends TeaModel {
         }
 
         /**
-         * HotLevel.
+         * <p>The knowledge popularity level. A value of 0 indicates that no popularity score is available. Values from 1 to 5 indicate popularity levels from low to high.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>3</p>
          */
         public Builder hotLevel(Integer hotLevel) {
             this.hotLevel = hotLevel;
@@ -386,7 +413,10 @@ public class TableKnowledgeVO extends TeaModel {
         }
 
         /**
-         * InstanceId.
+         * <p>The instance ID in DMS.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>10</p>
          */
         public Builder instanceId(Integer instanceId) {
             this.instanceId = instanceId;
@@ -394,7 +424,10 @@ public class TableKnowledgeVO extends TeaModel {
         }
 
         /**
-         * InstanceName.
+         * <p>The instance name.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Business database instance</p>
          */
         public Builder instanceName(String instanceName) {
             this.instanceName = instanceName;
@@ -402,7 +435,10 @@ public class TableKnowledgeVO extends TeaModel {
         }
 
         /**
-         * Level.
+         * <p>The knowledge level. This parameter is used to distinguish the generation, confirmation, and lock statuses of the knowledge. A value greater than 3 indicates the locked status.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>5</p>
          */
         public Builder level(Integer level) {
             this.level = level;
@@ -410,7 +446,19 @@ public class TableKnowledgeVO extends TeaModel {
         }
 
         /**
-         * LevelType.
+         * <p>The knowledge status. Valid values:</p>
+         * <ul>
+         * <li>to_completed: To be supplemented.</li>
+         * <li>to_verify: To be verified.</li>
+         * <li>verified: Verified.</li>
+         * <li>verify_failed: Verification failed.</li>
+         * <li>is_delete: Deleted.</li>
+         * <li>unlocked: Unlocked.</li>
+         * <li>locked: Locked.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>locked</p>
          */
         public Builder levelType(String levelType) {
             this.levelType = levelType;
@@ -418,7 +466,11 @@ public class TableKnowledgeVO extends TeaModel {
         }
 
         /**
-         * Logic.
+         * <p>Specifies whether the table is a logical table. Valid values:</p>
+         * <ul>
+         * <li>true: The table is a logical table.</li>
+         * <li>false: The table is a physical table.</li>
+         * </ul>
          */
         public Builder logic(Boolean logic) {
             this.logic = logic;
@@ -426,7 +478,10 @@ public class TableKnowledgeVO extends TeaModel {
         }
 
         /**
-         * NumRows.
+         * <p>The number of rows in the table.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>10000</p>
          */
         public Builder numRows(Long numRows) {
             this.numRows = numRows;
@@ -434,7 +489,10 @@ public class TableKnowledgeVO extends TeaModel {
         }
 
         /**
-         * SchemaName.
+         * <p>The schema name of the database.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>business_db</p>
          */
         public Builder schemaName(String schemaName) {
             this.schemaName = schemaName;
@@ -442,7 +500,10 @@ public class TableKnowledgeVO extends TeaModel {
         }
 
         /**
-         * Size.
+         * <p>The storage capacity of the table. Unit: MB.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>128</p>
          */
         public Builder size(Long size) {
             this.size = size;
@@ -450,7 +511,10 @@ public class TableKnowledgeVO extends TeaModel {
         }
 
         /**
-         * Summary.
+         * <p>The summary of the business knowledge for the table.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Order business data</p>
          */
         public Builder summary(String summary) {
             this.summary = summary;
@@ -458,7 +522,10 @@ public class TableKnowledgeVO extends TeaModel {
         }
 
         /**
-         * TableId.
+         * <p>The table ID in DMS.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1001</p>
          */
         public Builder tableId(Long tableId) {
             this.tableId = tableId;
@@ -466,7 +533,10 @@ public class TableKnowledgeVO extends TeaModel {
         }
 
         /**
-         * TableName.
+         * <p>The table name.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>orders</p>
          */
         public Builder tableName(String tableName) {
             this.tableName = tableName;
@@ -474,7 +544,10 @@ public class TableKnowledgeVO extends TeaModel {
         }
 
         /**
-         * Title.
+         * <p>The business title of the table.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Order information</p>
          */
         public Builder title(String title) {
             this.title = title;

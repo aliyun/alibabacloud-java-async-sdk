@@ -106,7 +106,7 @@ public class ListDataCorrectPreCheckSQLResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The error code returned.</p>
+         * <p>The error code.</p>
          * 
          * <strong>example:</strong>
          * <p>UnknownError</p>
@@ -117,7 +117,7 @@ public class ListDataCorrectPreCheckSQLResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The error message returned.</p>
+         * <p>The error message.</p>
          * 
          * <strong>example:</strong>
          * <p>UnknownError</p>
@@ -128,7 +128,7 @@ public class ListDataCorrectPreCheckSQLResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The precheck information about SQL statements.</p>
+         * <p>The list of SQL statements in the precheck phase.</p>
          */
         public Builder preCheckSQLList(java.util.List<PreCheckSQLList> preCheckSQLList) {
             this.preCheckSQLList = preCheckSQLList;
@@ -136,7 +136,7 @@ public class ListDataCorrectPreCheckSQLResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the request.</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>31853A2B-DC9D-5B39-8492-D2AC8BCF550E</p>
@@ -147,10 +147,10 @@ public class ListDataCorrectPreCheckSQLResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the request is successful. Valid values:</p>
+         * <p>Indicates whether the request was successful. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: The request is successful.</li>
-         * <li><strong>false</strong>: The request fails.</li>
+         * <li><strong>true</strong>: The request was successful.</li>
+         * <li><strong>false</strong>: The request failed.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -318,7 +318,7 @@ public class ListDataCorrectPreCheckSQLResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The key that is used to query the details of optimization suggestions. You can call the <a href="https://help.aliyun.com/document_detail/265977.html">GetSQLReviewOptimizeDetail</a> operation to query the details of optimization suggestions based on the key.</p>
+             * <p>The query key for the details of SQL review and optimization suggestions. You can call the <a href="https://help.aliyun.com/document_detail/265977.html">GetSQLReviewOptimizeDetail</a> operation based on this key to query the details of the SQL review and optimization suggestions.</p>
              * 
              * <strong>example:</strong>
              * <p>b9e771fc6ec247dea6d06a32c777****</p>
@@ -329,13 +329,13 @@ public class ListDataCorrectPreCheckSQLResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The review status of the SQL statement. Valid values:</p>
+             * <p>The SQL review status. Valid values:</p>
              * <ul>
-             * <li><strong>WAITING</strong>: The SQL statement is pending for review.</li>
-             * <li><strong>RUNNING</strong>: The SQL statement is being reviewed.</li>
-             * <li><strong>IGNORE</strong>: The SQL statement review is skipped.</li>
-             * <li><strong>PASS</strong>: The SQL statement passed the review.</li>
-             * <li><strong>BLOCK</strong>: The SQL statement failed the review.</li>
+             * <li><strong>WAITING</strong>: Waiting for review.</li>
+             * <li><strong>RUNNING</strong>: Reviewing.</li>
+             * <li><strong>IGNORE</strong>: Review ignored.</li>
+             * <li><strong>PASS</strong>: Review passed.</li>
+             * <li><strong>BLOCK</strong>: Review failed.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -358,7 +358,7 @@ public class ListDataCorrectPreCheckSQLResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the table whose data is changed.</p>
+             * <p>The names of the tables involved in the data change.</p>
              * 
              * <strong>example:</strong>
              * <p>Text_TableNames</p>

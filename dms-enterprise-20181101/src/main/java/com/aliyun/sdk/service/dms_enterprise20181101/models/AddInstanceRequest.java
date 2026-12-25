@@ -27,12 +27,10 @@ public class AddInstanceRequest extends Request {
 
     @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("DatabasePassword")
-    @com.aliyun.core.annotation.Validation(required = true)
     private String databasePassword;
 
     @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("DatabaseUser")
-    @com.aliyun.core.annotation.Validation(required = true)
     private String databaseUser;
 
     @com.aliyun.core.annotation.Query
@@ -97,6 +95,10 @@ public class AddInstanceRequest extends Request {
     @com.aliyun.core.annotation.NameInMap("InstanceType")
     @com.aliyun.core.annotation.Validation(required = true)
     private String instanceType;
+
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("LoginType")
+    private Integer loginType;
 
     @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("NetworkType")
@@ -174,6 +176,7 @@ public class AddInstanceRequest extends Request {
         this.instanceAlias = builder.instanceAlias;
         this.instanceSource = builder.instanceSource;
         this.instanceType = builder.instanceType;
+        this.loginType = builder.loginType;
         this.networkType = builder.networkType;
         this.port = builder.port;
         this.queryTimeout = builder.queryTimeout;
@@ -329,6 +332,13 @@ public class AddInstanceRequest extends Request {
     }
 
     /**
+     * @return loginType
+     */
+    public Integer getLoginType() {
+        return this.loginType;
+    }
+
+    /**
      * @return networkType
      */
     public String getNetworkType() {
@@ -438,6 +448,7 @@ public class AddInstanceRequest extends Request {
         private String instanceAlias; 
         private String instanceSource; 
         private String instanceType; 
+        private Integer loginType; 
         private String networkType; 
         private Integer port; 
         private Integer queryTimeout; 
@@ -476,6 +487,7 @@ public class AddInstanceRequest extends Request {
             this.instanceAlias = request.instanceAlias;
             this.instanceSource = request.instanceSource;
             this.instanceType = request.instanceType;
+            this.loginType = request.loginType;
             this.networkType = request.networkType;
             this.port = request.port;
             this.queryTimeout = request.queryTimeout;
@@ -501,17 +513,14 @@ public class AddInstanceRequest extends Request {
         }
 
         /**
-         * <p>The name of the database link for cross-database queries.</p>
+         * <p>The name of the cross-database query datalink.</p>
          * <blockquote>
-         * </blockquote>
          * <ul>
-         * <li><p>This property must be specified when UseDsql is set to 1.</p>
-         * </li>
-         * <li><p>The name can contain only lowercase letters and underscores (_).</p>
-         * </li>
-         * <li><p>The name must be unique within a tenant.</p>
-         * </li>
+         * <li>This parameter is required if UseDsql is set to 1.</li>
+         * <li>The DBLink name can contain only lowercase letters and underscores (_).</li>
+         * <li>The DBLink name must be globally unique within the tenant.</li>
          * </ul>
+         * </blockquote>
          * 
          * <strong>example:</strong>
          * <p>dblink_test</p>
@@ -523,8 +532,7 @@ public class AddInstanceRequest extends Request {
         }
 
         /**
-         * <p>The password of the database account.</p>
-         * <p>This parameter is required.</p>
+         * <p>The database password.</p>
          * 
          * <strong>example:</strong>
          * <p>test***</p>
@@ -536,8 +544,7 @@ public class AddInstanceRequest extends Request {
         }
 
         /**
-         * <p>The name of the database account.</p>
-         * <p>This parameter is required.</p>
+         * <p>The database account.</p>
          * 
          * <strong>example:</strong>
          * <p>testsdb</p>
@@ -549,7 +556,7 @@ public class AddInstanceRequest extends Request {
         }
 
         /**
-         * <p>The ID of the user who assumes the database administrator (DBA) role. You can call the <a href="https://help.aliyun.com/document_detail/141938.html">ListUsers</a> or <a href="https://help.aliyun.com/document_detail/141567.html">GetInstance</a> operation to obtain the value of this parameter.</p>
+         * <p>The user ID of the DBA for the instance. You can call the <a href="https://help.aliyun.com/document_detail/141938.html">ListUsers</a> or <a href="https://help.aliyun.com/document_detail/141567.html">GetInstance</a> operation to obtain this value.</p>
          * 
          * <strong>example:</strong>
          * <p>27****</p>
@@ -561,14 +568,14 @@ public class AddInstanceRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to enable Lock-free Schema Change. Valid values:</p>
+         * <p>Specifies whether DMS structure change is prioritized. Valid values:</p>
          * <ul>
-         * <li><strong>0</strong>: does not enable lock-free schema change.</li>
-         * <li><strong>1</strong>: uses the native online DDL operations of MySQL first.</li>
-         * <li><strong>2:</strong> uses lock-free schema change first.</li>
+         * <li><strong>0</strong>: Do not use.</li>
+         * <li><strong>1</strong>: Native Online DDL takes priority.</li>
+         * <li><strong>2</strong>: DMS lock-free structure change takes priority.</li>
          * </ul>
          * <blockquote>
-         * <p>Supported databases include ApsaraDB RDS for MySQL, PolarDB for MySQL, ApsaraDB MyBase for MySQL, and third-party MySQL databases.</p>
+         * <p>Supported database types: ApsaraDB RDS for MySQL, PolarDB for MySQL, MyBase for MySQL, and other MySQL sources.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -581,7 +588,7 @@ public class AddInstanceRequest extends Request {
         }
 
         /**
-         * <p>The ID of the instance. If your instance is a database instance connected by using a database gateway, specify the gateway ID for this parameter.</p>
+         * <p>The instance ID. For example, if your instance is a Database Gateway instance, enter the gateway ID.</p>
          * <blockquote>
          * <p>This parameter is required if InstanceSource is set to ECS_OWN or GATEWAY.</p>
          * </blockquote>
@@ -596,7 +603,7 @@ public class AddInstanceRequest extends Request {
         }
 
         /**
-         * <p>The region in which the ECS instance resides.</p>
+         * <p>The region in which the instance resides.</p>
          * <blockquote>
          * <p>This parameter is required if InstanceSource is set to RDS, ECS_OWN, GATEWAY, or VPC_IDC.</p>
          * </blockquote>
@@ -611,10 +618,10 @@ public class AddInstanceRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to enable Security Collaboration for the database instance. Valid values:</p>
+         * <p>Specifies whether to enable the security collaboration feature for the instance. Valid values:</p>
          * <ul>
-         * <li>Y: enables Security Collaboration.</li>
-         * <li>N: disables Security Collaboration.</li>
+         * <li>Y: Enable.</li>
+         * <li>N: Do not enable.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -627,10 +634,10 @@ public class AddInstanceRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to enable sensitive data protection. Valid values:</p>
+         * <p>Specifies whether to enable the sensitive data protection feature for the instance. Valid values:</p>
          * <ul>
-         * <li>Y: enables the sensitive data protection feature for the database instance.</li>
-         * <li>N: disables the sensitive data protection feature for the database instance.</li>
+         * <li>Y: Enable.</li>
+         * <li>N: Do not enable.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -643,14 +650,14 @@ public class AddInstanceRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to enable Stable Change for the database instance. Valid values:</p>
+         * <p>Specifies whether to enable the stable change feature for the instance. Valid values:</p>
          * <ul>
-         * <li>Y: Enables Stable Change.</li>
-         * <li>N: Disables Stable Change.</li>
+         * <li>Y: Enable.</li>
+         * <li>N: Do not enable.</li>
          * </ul>
          * 
          * <strong>example:</strong>
-         * <p>NULL</p>
+         * <p>N</p>
          */
         public Builder enableSellStable(String enableSellStable) {
             this.putQueryParameter("EnableSellStable", enableSellStable);
@@ -659,10 +666,10 @@ public class AddInstanceRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to enable the security hosting feature for the database instance. Valid values:</p>
+         * <p>Specifies whether to enable security hosting for the instance. Valid values:</p>
          * <ul>
-         * <li>Y: enables the security hosting feature for the database instance.</li>
-         * <li>N: disables the security hosting feature for the database instance.</li>
+         * <li>Y: Enable security hosting mode.</li>
+         * <li>N: Do not enable security hosting mode.</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 
@@ -676,16 +683,16 @@ public class AddInstanceRequest extends Request {
         }
 
         /**
-         * <p>The type of the environment to which the database instance belongs. Valid values:</p>
+         * <p>The environment type. Valid values:</p>
          * <ul>
-         * <li><strong>product:</strong> the production environment.</li>
+         * <li><strong>product</strong>: production environment.</li>
          * <li><strong>dev</strong>: development environment.</li>
          * <li><strong>pre</strong>: pre-release environment.</li>
          * <li><strong>test</strong>: test environment.</li>
-         * <li><strong>sit</strong>: system integration testing (SIT) environment.</li>
-         * <li><strong>uat</strong>: user acceptance testing (UAT) environment.</li>
+         * <li><strong>sit</strong>: SIT environment.</li>
+         * <li><strong>uat</strong>: UAT environment.</li>
          * <li><strong>pet</strong>: stress testing environment.</li>
-         * <li><strong>stag</strong>: staging environment.</li>
+         * <li><strong>stag</strong>: STAG environment.</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 
@@ -699,7 +706,7 @@ public class AddInstanceRequest extends Request {
         }
 
         /**
-         * <p>The timeout period for exporting data from the database instance. Unit: seconds.</p>
+         * <p>The export timeout period. Unit: seconds.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -712,11 +719,11 @@ public class AddInstanceRequest extends Request {
         }
 
         /**
-         * <p>The endpoint that is used to connect to the database.</p>
+         * <p>The database connection address.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>172.XX.XXX.254</p>
+         * <p>rm-bp1g3tf90******.sqlserver.rds.aliyuncs.com</p>
          */
         public Builder host(String host) {
             this.putQueryParameter("Host", host);
@@ -725,8 +732,11 @@ public class AddInstanceRequest extends Request {
         }
 
         /**
-         * <p>The alias of the database instance. Specify an alias that can help you identify the database instance in DMS.</p>
+         * <p>The alias of the instance, which helps you quickly identify the instance.</p>
          * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Test instance.</p>
          */
         public Builder instanceAlias(String instanceAlias) {
             this.putQueryParameter("InstanceAlias", instanceAlias);
@@ -735,13 +745,13 @@ public class AddInstanceRequest extends Request {
         }
 
         /**
-         * <p>The source of the database instance. Valid values:</p>
+         * <p>The source of the instance. Valid values:</p>
          * <ul>
-         * <li><strong>PUBLIC_OWN</strong>: a self-managed database instance that is deployed on the Internet.</li>
+         * <li><strong>PUBLIC_OWN</strong>: a self-managed instance connected over the Internet.</li>
          * <li><strong>RDS</strong>: an ApsaraDB RDS instance.</li>
-         * <li><strong>ECS_OWN</strong>: a self-managed database instance that is deployed on an Elastic Compute Service (ECS) instance.</li>
-         * <li><strong>VPC_IDC</strong>: a self-managed database instance that is deployed in a data center connected over a virtual private cloud (VPC).</li>
-         * <li><strong>GATEWAY</strong>: a database instance connected by using a database gateway.</li>
+         * <li><strong>ECS_OWN</strong>: a self-managed instance on an ECS instance.</li>
+         * <li><strong>VPC_IDC</strong>: a self-managed instance in a VPC-connected IDC.</li>
+         * <li><strong>GATEWAY</strong>: a Database Gateway instance.</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 
@@ -755,7 +765,7 @@ public class AddInstanceRequest extends Request {
         }
 
         /**
-         * <p>The type of the database instance. For more information about the valid values of this parameter, see <a href="https://help.aliyun.com/document_detail/198106.html">DbType parameter</a>.</p>
+         * <p>The database type. For valid values, see <a href="https://help.aliyun.com/document_detail/198106.html">DbType parameter description</a>.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -768,10 +778,26 @@ public class AddInstanceRequest extends Request {
         }
 
         /**
+         * <ul>
+         * <li>0: username and password logon.</li>
+         * <li>1: password-only (Redis).</li>
+         * <li>2: password-free logon (Redis).</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>0</p>
+         */
+        public Builder loginType(Integer loginType) {
+            this.putQueryParameter("LoginType", loginType);
+            this.loginType = loginType;
+            return this;
+        }
+
+        /**
          * <p>The network type. Valid values:</p>
          * <ul>
-         * <li><strong>CLASSIC:</strong> the classic network.</li>
-         * <li><strong>VPC</strong></li>
+         * <li><strong>CLASSIC</strong>: classic network.</li>
+         * <li><strong>VPC</strong>: VPC network.</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 
@@ -785,7 +811,7 @@ public class AddInstanceRequest extends Request {
         }
 
         /**
-         * <p>The port that is used to connect to the database.</p>
+         * <p>The database connection port.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -798,7 +824,7 @@ public class AddInstanceRequest extends Request {
         }
 
         /**
-         * <p>The timeout period for querying data from the database instance. Unit: seconds.</p>
+         * <p>The query timeout period. Unit: seconds.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -811,7 +837,10 @@ public class AddInstanceRequest extends Request {
         }
 
         /**
-         * RoleArn.
+         * <p>The ARN of the authorized role in the target account, used for cross-tenant registration.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>acs:ram::1760865*********:role/dms-role-arn</p>
          */
         public Builder roleArn(String roleArn) {
             this.putQueryParameter("RoleArn", roleArn);
@@ -820,7 +849,10 @@ public class AddInstanceRequest extends Request {
         }
 
         /**
-         * <p>The name of the security rule set for the database instance. This parameter is required if Security Collaboration is enabled. You can call the<a href="https://help.aliyun.com/document_detail/465940.html">ListStandardGroups</a> or <a href="https://help.aliyun.com/document_detail/465826.html">GetInstance</a> operation to obtain the name of the security rule set from GroupName.</p>
+         * <p>If you want to enable the security collaboration feature, you must specify the security rule set (GroupName) for the instance. You can call the <a href="https://help.aliyun.com/document_detail/465940.html">ListStandardGroups</a> or <a href="https://help.aliyun.com/document_detail/465826.html">GetInstance</a> operation to obtain this value.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Finance-Production.</p>
          */
         public Builder safeRule(String safeRule) {
             this.putQueryParameter("SafeRule", safeRule);
@@ -829,7 +861,7 @@ public class AddInstanceRequest extends Request {
         }
 
         /**
-         * <p>The system ID (SID) of the database instance.</p>
+         * <p>The SID of the instance.</p>
          * <blockquote>
          * <p>This parameter is required if InstanceType is set to ORACLE.</p>
          * </blockquote>
@@ -844,10 +876,10 @@ public class AddInstanceRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to skip the connectivity test. Valid values:</p>
+         * <p>Specifies whether to skip the connectivity test for the instance. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong></li>
-         * <li><strong>false</strong></li>
+         * <li><strong>true</strong>: Skip.</li>
+         * <li><strong>false</strong>: Do not skip.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -860,7 +892,7 @@ public class AddInstanceRequest extends Request {
         }
 
         /**
-         * <p>The ID of the classification and grading template. You can call the <a href="https://help.aliyun.com/document_detail/465947.html">ListClassificationTemplates</a> operation to query the template ID.</p>
+         * <p>The ID of the data classification template. You can call the <a href="https://help.aliyun.com/document_detail/465947.html">ListClassificationTemplates</a> operation to obtain this value.</p>
          * 
          * <strong>example:</strong>
          * <p>31***</p>
@@ -872,7 +904,7 @@ public class AddInstanceRequest extends Request {
         }
 
         /**
-         * <p>The type of the classification and grading template. You can call the <a href="https://help.aliyun.com/document_detail/465947.html">ListClassificationTemplates</a> operation to query the template type.</p>
+         * <p>The categorization templatetype. You can call the <a href="https://help.aliyun.com/document_detail/465947.html">ListClassificationTemplates</a> operation to obtain this value.</p>
          * 
          * <strong>example:</strong>
          * <p>INNER</p>
@@ -884,9 +916,9 @@ public class AddInstanceRequest extends Request {
         }
 
         /**
-         * <p>The ID of the tenant.</p>
+         * <p>The tenant ID.</p>
          * <blockquote>
-         * <p>You can move the pointer over the profile picture in the upper-right corner of the DMS console to obtain the tenant ID.</p>
+         * <p>You can find the tenant ID by hovering over the profile icon in the upper-right corner of the DMS console.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -899,13 +931,13 @@ public class AddInstanceRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to enable cross-database query for the database instance. Valid values:</p>
+         * <p>Specifies whether to enable cross-instance query. Valid values:</p>
          * <ul>
-         * <li><strong>0: does not enable cross-database query.</strong></li>
-         * <li><strong>1</strong>: enables cross-database query.</li>
+         * <li><strong>0</strong>: Disable.</li>
+         * <li><strong>1</strong>: Enable.</li>
          * </ul>
          * <blockquote>
-         * <p>Supported databases include MySQL, SQL Server, PostgreSQL, PolarDB for Oracle, and Redis.</p>
+         * <p>Supported database types: MySQL, SQL Server, PostgreSQL, PolarDB for PostgreSQL (Oracle-Compatible), and Redis.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -918,20 +950,18 @@ public class AddInstanceRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to allow Data Management Service (DMS) to connect to the database instance by using SSL connections. Before you use SSL connections, make sure that the SSL encryption feature is enabled for the database instance. Valid values:</p>
+         * <p>Specifies whether to enable SSL connection. After SSL is enabled, DMS connects to the database over SSL. The database must have SSL enabled before you use this parameter. Valid values:</p>
          * <ul>
-         * <li><strong>0</strong> (default): DMS automatically checks whether self-negotiation is enabled for the database instance. DMS automatically checks whether the SSL encryption feature is enabled for the database instance. If the SSL encryption feature is enabled, DMS connects to the database instance by using SSL connections. Otherwise, DMS connects to the database instance without encryption.</li>
-         * <li><strong>1</strong>: DMS connects to the database instance by using SSL connections. This value is invalid if the SSL encryption feature is disabled for the database instance.</li>
-         * <li><strong>-1</strong>: DMS does not connect to the database instance by using SSL connections.</li>
+         * <li><strong>0</strong>: Default value (DMS and the database service automatically negotiate whether to enable SSL). The system automatically identifies whether the target database has SSL enabled. If SSL is enabled, DMS connects to the database over SSL. Otherwise, DMS connects through a regular method.</li>
+         * <li><strong>1</strong>: Enable SSL connection. If the database does not have SSL enabled, this parameter does not take effect.</li>
+         * <li><strong>-1</strong>: Disable SSL connection.</li>
          * </ul>
          * <blockquote>
-         * </blockquote>
          * <ul>
-         * <li><p>This parameter is available only for a MySQL or Redis database instance.</p>
-         * </li>
-         * <li><p>SSL encrypts network connections at the transport layer to improve the security and integrity of data in transmission. However, SSL increases the response time of network connections.</p>
-         * </li>
+         * <li>This configuration item is available only when the database type is MySQL or Redis.</li>
+         * <li>SSL (Secure Sockets Layer) encrypts network Connections at the transport layer, improving the security and integrity of communication data, but increases network connection response time.</li>
          * </ul>
+         * </blockquote>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -943,7 +973,7 @@ public class AddInstanceRequest extends Request {
         }
 
         /**
-         * <p>The ID of the instance connected over a VPC.</p>
+         * <p>The instance ID of the VPC.</p>
          * <blockquote>
          * <p>This parameter is required if InstanceSource is set to VPC_IDC.</p>
          * </blockquote>

@@ -119,7 +119,7 @@ public class ListDatabaseUserPermssionsResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The error code returned if the request failed.</p>
+         * <p>The error code.</p>
          * 
          * <strong>example:</strong>
          * <p>UnknownError</p>
@@ -130,7 +130,7 @@ public class ListDatabaseUserPermssionsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The error message returned if the request failed.</p>
+         * <p>The error message.</p>
          * 
          * <strong>example:</strong>
          * <p>UnknownError</p>
@@ -141,7 +141,7 @@ public class ListDatabaseUserPermssionsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the request.</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>68075D06-7406-4887-83A7-F558A4D28C13</p>
@@ -163,7 +163,7 @@ public class ListDatabaseUserPermssionsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of entries returned.</p>
+         * <p>The total number of entries that meet the conditions.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -174,7 +174,7 @@ public class ListDatabaseUserPermssionsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The details of user permissions.</p>
+         * UserPermissions.
          */
         public Builder userPermissions(UserPermissions userPermissions) {
             this.userPermissions = userPermissions;
@@ -292,10 +292,7 @@ public class ListDatabaseUserPermssionsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The time when the permission was created.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>2019-12-12 00:00:00</p>
+             * CreateDate.
              */
             public Builder createDate(String createDate) {
                 this.createDate = createDate;
@@ -303,10 +300,7 @@ public class ListDatabaseUserPermssionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the permissions expire.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>2020-12-12 00:00:00</p>
+             * ExpireDate.
              */
             public Builder expireDate(String expireDate) {
                 this.expireDate = expireDate;
@@ -314,10 +308,7 @@ public class ListDatabaseUserPermssionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The extra information. This parameter is reserved.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>DEFAULT</p>
+             * ExtraData.
              */
             public Builder extraData(String extraData) {
                 this.extraData = extraData;
@@ -325,10 +316,7 @@ public class ListDatabaseUserPermssionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The description of the entity that authorizes the permission.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>xxx grant</p>
+             * OriginFrom.
              */
             public Builder originFrom(String originFrom) {
                 this.originFrom = originFrom;
@@ -336,15 +324,7 @@ public class ListDatabaseUserPermssionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the permission. Valid values:</p>
-             * <ul>
-             * <li>QUERY: the query permissions</li>
-             * <li>EXPORT: the export permissions</li>
-             * <li>CORRECT: the change permissions</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>QUERY</p>
+             * PermType.
              */
             public Builder permType(String permType) {
                 this.permType = permType;
@@ -352,10 +332,7 @@ public class ListDatabaseUserPermssionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the authorization record.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>13434</p>
+             * UserAccessId.
              */
             public Builder userAccessId(String userAccessId) {
                 this.userAccessId = userAccessId;
@@ -645,10 +622,7 @@ public class ListDatabaseUserPermssionsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The alias of the database instance.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>instance_alias</p>
+             * Alias.
              */
             public Builder alias(String alias) {
                 this.alias = alias;
@@ -656,10 +630,7 @@ public class ListDatabaseUserPermssionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of a column.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>column_name</p>
+             * ColumnName.
              */
             public Builder columnName(String columnName) {
                 this.columnName = columnName;
@@ -667,10 +638,7 @@ public class ListDatabaseUserPermssionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the database.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>1234</p>
+             * DbId.
              */
             public Builder dbId(String dbId) {
                 this.dbId = dbId;
@@ -678,10 +646,7 @@ public class ListDatabaseUserPermssionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the database engine.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>mysql</p>
+             * DbType.
              */
             public Builder dbType(String dbType) {
                 this.dbType = dbType;
@@ -689,10 +654,7 @@ public class ListDatabaseUserPermssionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of resources on which the user has permissions.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>DATABASE</p>
+             * DsType.
              */
             public Builder dsType(String dsType) {
                 this.dsType = dsType;
@@ -700,10 +662,7 @@ public class ListDatabaseUserPermssionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the environment to which the database belongs.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>product</p>
+             * EnvType.
              */
             public Builder envType(String envType) {
                 this.envType = envType;
@@ -711,10 +670,7 @@ public class ListDatabaseUserPermssionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the instance.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>1443</p>
+             * InstanceId.
              */
             public Builder instanceId(String instanceId) {
                 this.instanceId = instanceId;
@@ -722,10 +678,7 @@ public class ListDatabaseUserPermssionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the database is a logical database.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>false</p>
+             * Logic.
              */
             public Builder logic(Boolean logic) {
                 this.logic = logic;
@@ -733,7 +686,7 @@ public class ListDatabaseUserPermssionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The details of user permissions.</p>
+             * PermDetails.
              */
             public Builder permDetails(PermDetails permDetails) {
                 this.permDetails = permDetails;
@@ -741,10 +694,7 @@ public class ListDatabaseUserPermssionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the database.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>xxx@xxxx:3306</p>
+             * SchemaName.
              */
             public Builder schemaName(String schemaName) {
                 this.schemaName = schemaName;
@@ -752,10 +702,7 @@ public class ListDatabaseUserPermssionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name that is used to search for the database.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>xxx</p>
+             * SearchName.
              */
             public Builder searchName(String searchName) {
                 this.searchName = searchName;
@@ -763,10 +710,7 @@ public class ListDatabaseUserPermssionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the table.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>42345</p>
+             * TableId.
              */
             public Builder tableId(String tableId) {
                 this.tableId = tableId;
@@ -774,10 +718,7 @@ public class ListDatabaseUserPermssionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the table.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>table_name</p>
+             * TableName.
              */
             public Builder tableName(String tableName) {
                 this.tableName = tableName;
@@ -785,10 +726,7 @@ public class ListDatabaseUserPermssionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the user.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>14324</p>
+             * UserId.
              */
             public Builder userId(String userId) {
                 this.userId = userId;
@@ -796,10 +734,7 @@ public class ListDatabaseUserPermssionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The nickname of the user.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>user_nick_name</p>
+             * UserNickName.
              */
             public Builder userNickName(String userNickName) {
                 this.userNickName = userNickName;

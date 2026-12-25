@@ -102,7 +102,10 @@ public class ListWorkspaceUsersRequest extends Request {
         } 
 
         /**
-         * MaxResults.
+         * <p>The maximum number of entries to return per request. You can use this parameter with NextToken to implement pagination.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>20</p>
          */
         public Builder maxResults(Integer maxResults) {
             this.putQueryParameter("MaxResults", maxResults);
@@ -111,7 +114,10 @@ public class ListWorkspaceUsersRequest extends Request {
         }
 
         /**
-         * NextToken.
+         * <p>The next token. This parameter is currently not used.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>f056501ada12c1cc</p>
          */
         public Builder nextToken(String nextToken) {
             this.putQueryParameter("NextToken", nextToken);
@@ -120,7 +126,10 @@ public class ListWorkspaceUsersRequest extends Request {
         }
 
         /**
-         * PageNum.
+         * <p>The page number.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
          */
         public Builder pageNum(String pageNum) {
             this.putQueryParameter("PageNum", pageNum);
@@ -129,6 +138,7 @@ public class ListWorkspaceUsersRequest extends Request {
         }
 
         /**
+         * <p>The workspace ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

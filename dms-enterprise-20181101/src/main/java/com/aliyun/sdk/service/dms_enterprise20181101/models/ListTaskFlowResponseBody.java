@@ -154,7 +154,7 @@ public class ListTaskFlowResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The information about the task flows returned.</p>
+         * TaskFlowList.
          */
         public Builder taskFlowList(TaskFlowList taskFlowList) {
             this.taskFlowList = taskFlowList;
@@ -298,10 +298,7 @@ public class ListTaskFlowResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The ID of the user who creates the task flow.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>51****</p>
+             * CreatorId.
              */
             public Builder creatorId(String creatorId) {
                 this.creatorId = creatorId;
@@ -309,10 +306,7 @@ public class ListTaskFlowResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the user who creates the task flow.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>Creator_NickName</p>
+             * CreatorNickName.
              */
             public Builder creatorNickName(String creatorNickName) {
                 this.creatorNickName = creatorNickName;
@@ -320,10 +314,7 @@ public class ListTaskFlowResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the task flow owner.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>Owner_NickName</p>
+             * DagOwnerNickName.
              */
             public Builder dagOwnerNickName(String dagOwnerNickName) {
                 this.dagOwnerNickName = dagOwnerNickName;
@@ -331,10 +322,7 @@ public class ListTaskFlowResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the latest deployment record.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>12**</p>
+             * DeployId.
              */
             public Builder deployId(Long deployId) {
                 this.deployId = deployId;
@@ -342,10 +330,7 @@ public class ListTaskFlowResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the task flow.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>134137****</p>
+             * Id.
              */
             public Builder id(Long id) {
                 this.id = id;
@@ -353,15 +338,7 @@ public class ListTaskFlowResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The status of the latest execution. Valid values:</p>
-             * <ul>
-             * <li><strong>0</strong>: invalid.</li>
-             * <li><strong>1</strong>: scheduling disabled.</li>
-             * <li><strong>2</strong>: waiting to be scheduled.</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>0</p>
+             * LatestInstanceStatus.
              */
             public Builder latestInstanceStatus(Integer latestInstanceStatus) {
                 this.latestInstanceStatus = latestInstanceStatus;
@@ -369,10 +346,7 @@ public class ListTaskFlowResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the latest execution record was generated.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>2022-04-13</p>
+             * LatestInstanceTime.
              */
             public Builder latestInstanceTime(String latestInstanceTime) {
                 this.latestInstanceTime = latestInstanceTime;
@@ -380,15 +354,7 @@ public class ListTaskFlowResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The status of the task flow. Valid values:</p>
-             * <ul>
-             * <li><strong>0</strong>: The task flow is invalid.</li>
-             * <li><strong>1</strong>: Scheduling is disabled for the task flow.</li>
-             * <li><strong>2</strong>: The task flow is waiting to be scheduled.</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>2</p>
+             * Status.
              */
             public Builder status(Integer status) {
                 this.status = status;

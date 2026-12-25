@@ -90,6 +90,7 @@ public class UpdateWorkspaceUserRequest extends Request {
         } 
 
         /**
+         * <p>The DMS user ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -102,6 +103,10 @@ public class UpdateWorkspaceUserRequest extends Request {
         }
 
         /**
+         * <p>The IDs of multiple workspace roles, separated by commas. If this parameter is specified, it takes precedence.</p>
+         * <blockquote>
+         * <p>Notice: roleId and roleIds cannot both be empty.</notice></p>
+         * </blockquote>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -114,6 +119,7 @@ public class UpdateWorkspaceUserRequest extends Request {
         }
 
         /**
+         * <p>The workspace ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

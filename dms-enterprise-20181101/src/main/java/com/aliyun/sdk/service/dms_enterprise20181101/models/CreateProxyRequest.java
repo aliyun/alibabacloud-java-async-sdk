@@ -128,7 +128,7 @@ public class CreateProxyRequest extends Request {
         }
 
         /**
-         * <p>The ID of the database instance. You can call the <a href="https://www.alibabacloud.com/help/en/data-management-service/latest/listinstances">ListInstances</a> or <a href="https://www.alibabacloud.com/help/en/data-management-service/latest/getinstance">GetInstance</a> operation to query the database instance ID.</p>
+         * <p>The instance ID. You can call the <a href="https://help.aliyun.com/document_detail/141936.html">ListInstances</a> or <a href="https://help.aliyun.com/document_detail/141567.html">GetInstance</a> operation to obtain the value of this parameter.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -141,7 +141,7 @@ public class CreateProxyRequest extends Request {
         }
 
         /**
-         * <p>The password of the database account.</p>
+         * <p>The database password.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -154,7 +154,7 @@ public class CreateProxyRequest extends Request {
         }
 
         /**
-         * <p>The ID of the tenant. You can call the <a href="https://www.alibabacloud.com/help/en/data-management-service/latest/getuseractivetenant">GetUserActiveTenant</a> operation to query the tenant ID.</p>
+         * <p>The tenant ID. You can call the <a href="https://help.aliyun.com/document_detail/198073.html">GetUserActiveTenant</a> operation to obtain the value of this parameter.</p>
          * 
          * <strong>example:</strong>
          * <p>3***</p>
@@ -166,7 +166,7 @@ public class CreateProxyRequest extends Request {
         }
 
         /**
-         * <p>The username of the database account.</p>
+         * <p>The database account.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

@@ -12,11 +12,11 @@ import com.aliyun.sdk.gateway.pop.models.*;
 
 /**
  * 
- * {@link ChatWithDesensitizeResponse} extends {@link TeaModel}
+ * {@link TagMetaAssetResponse} extends {@link TeaModel}
  *
- * <p>ChatWithDesensitizeResponse</p>
+ * <p>TagMetaAssetResponse</p>
  */
-public class ChatWithDesensitizeResponse extends Response {
+public class TagMetaAssetResponse extends Response {
     @com.aliyun.core.annotation.NameInMap("headers")
     private java.util.Map<String, String> headers;
 
@@ -24,16 +24,16 @@ public class ChatWithDesensitizeResponse extends Response {
     private Integer statusCode;
 
     @com.aliyun.core.annotation.NameInMap("body")
-    private ChatWithDesensitizeResponseBody body;
+    private TagMetaAssetResponseBody body;
 
-    private ChatWithDesensitizeResponse(BuilderImpl builder) {
+    private TagMetaAssetResponse(BuilderImpl builder) {
         super(builder);
         this.headers = builder.headers;
         this.statusCode = builder.statusCode;
         this.body = builder.body;
     }
 
-    public static ChatWithDesensitizeResponse create() {
+    public static TagMetaAssetResponse create() {
         return new BuilderImpl().build();
     }
 
@@ -59,35 +59,35 @@ public class ChatWithDesensitizeResponse extends Response {
     /**
      * @return body
      */
-    public ChatWithDesensitizeResponseBody getBody() {
+    public TagMetaAssetResponseBody getBody() {
         return this.body;
     }
 
-    public interface Builder extends Response.Builder<ChatWithDesensitizeResponse, Builder> {
+    public interface Builder extends Response.Builder<TagMetaAssetResponse, Builder> {
 
         Builder headers(java.util.Map<String, String> headers);
 
         Builder statusCode(Integer statusCode);
 
-        Builder body(ChatWithDesensitizeResponseBody body);
+        Builder body(TagMetaAssetResponseBody body);
 
         @Override
-        ChatWithDesensitizeResponse build();
+        TagMetaAssetResponse build();
 
     } 
 
     private static final class BuilderImpl
-            extends Response.BuilderImpl<ChatWithDesensitizeResponse, Builder>
+            extends Response.BuilderImpl<TagMetaAssetResponse, Builder>
             implements Builder {
         private java.util.Map<String, String> headers; 
         private Integer statusCode; 
-        private ChatWithDesensitizeResponseBody body; 
+        private TagMetaAssetResponseBody body; 
 
         private BuilderImpl() {
             super();
         } 
 
-        private BuilderImpl(ChatWithDesensitizeResponse response) {
+        private BuilderImpl(TagMetaAssetResponse response) {
             super(response);
             this.headers = response.headers;
             this.statusCode = response.statusCode;
@@ -116,14 +116,14 @@ public class ChatWithDesensitizeResponse extends Response {
          * body.
          */
         @Override
-        public Builder body(ChatWithDesensitizeResponseBody body) {
+        public Builder body(TagMetaAssetResponseBody body) {
             this.body = body;
             return this;
         }
 
         @Override
-        public ChatWithDesensitizeResponse build() {
-            return new ChatWithDesensitizeResponse(this);
+        public TagMetaAssetResponse build() {
+            return new TagMetaAssetResponse(this);
         } 
 
     } 

@@ -128,7 +128,7 @@ public class GetTaskInstanceRelationResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The information about the nodes in the execution record of the task flow.</p>
+         * NodeList.
          */
         public Builder nodeList(NodeList nodeList) {
             this.nodeList = nodeList;
@@ -311,10 +311,7 @@ public class GetTaskInstanceRelationResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The business time of the node.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>2021-11-09 14:37:26</p>
+             * BusinessTime.
              */
             public Builder businessTime(String businessTime) {
                 this.businessTime = businessTime;
@@ -322,10 +319,7 @@ public class GetTaskInstanceRelationResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the execution of the task flow was complete. The time is displayed in the yyyy-MM-DD HH:mm:ss format.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>2021-11-11 14:38:57</p>
+             * EndTime.
              */
             public Builder endTime(String endTime) {
                 this.endTime = endTime;
@@ -333,10 +327,7 @@ public class GetTaskInstanceRelationResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The amount of time consumed for running the node. Unit: milliseconds.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>170655</p>
+             * ExecuteTime.
              */
             public Builder executeTime(Long executeTime) {
                 this.executeTime = executeTime;
@@ -344,10 +335,7 @@ public class GetTaskInstanceRelationResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the execution record of the task flow.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>14059</p>
+             * Id.
              */
             public Builder id(Long id) {
                 this.id = id;
@@ -355,10 +343,7 @@ public class GetTaskInstanceRelationResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The description of the task.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>test</p>
+             * Message.
              */
             public Builder message(String message) {
                 this.message = message;
@@ -366,10 +351,7 @@ public class GetTaskInstanceRelationResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the node.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>14059</p>
+             * NodeId.
              */
             public Builder nodeId(Long nodeId) {
                 this.nodeId = nodeId;
@@ -377,10 +359,7 @@ public class GetTaskInstanceRelationResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the node.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>Spark SQL-1</p>
+             * NodeName.
              */
             public Builder nodeName(String nodeName) {
                 this.nodeName = nodeName;
@@ -388,10 +367,7 @@ public class GetTaskInstanceRelationResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the node. For more information about the valid values for this parameter, see <a href="https://help.aliyun.com/document_detail/424705.html">NodeType parameter</a>.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>36</p>
+             * NodeType.
              */
             public Builder nodeType(Integer nodeType) {
                 this.nodeType = nodeType;
@@ -399,18 +375,7 @@ public class GetTaskInstanceRelationResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The status of the node. Valid values:</p>
-             * <ul>
-             * <li><strong>0</strong>: The node is waiting to be scheduled.</li>
-             * <li><strong>1</strong>: The node is running.</li>
-             * <li><strong>2</strong>: The node is suspended.</li>
-             * <li><strong>3</strong>: The node failed to run.</li>
-             * <li><strong>4</strong>: The node is run.</li>
-             * <li><strong>5</strong>: The node is complete.</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>4</p>
+             * Status.
              */
             public Builder status(Integer status) {
                 this.status = status;

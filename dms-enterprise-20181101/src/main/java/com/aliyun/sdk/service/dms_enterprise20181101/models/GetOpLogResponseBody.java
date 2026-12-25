@@ -141,7 +141,7 @@ public class GetOpLogResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The details of the operation log.</p>
+         * OpLogDetails.
          */
         public Builder opLogDetails(OpLogDetails opLogDetails) {
             this.opLogDetails = opLogDetails;
@@ -322,18 +322,7 @@ public class GetOpLogResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The endpoint of the database instance.</p>
-             * <blockquote>
-             * </blockquote>
-             * <ul>
-             * <li><p>This parameter is valid only for database instances of the LocalInstance type.</p>
-             * </li>
-             * <li><p>This parameter is valid only for operations on the functional modules related to tasks.</p>
-             * </li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p><a href="mailto:dmstest_prod_database@dmstest.rds">dmstest_prod_database@dmstest.rds</a>... [Test instance]</p>
+             * Database.
              */
             public Builder database(String database) {
                 this.database = database;
@@ -341,10 +330,7 @@ public class GetOpLogResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The functional module for which the operation log is queried.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>SECURITY_RULE</p>
+             * Module.
              */
             public Builder module(String module) {
                 this.module = module;
@@ -352,10 +338,7 @@ public class GetOpLogResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The details of the operation.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>SELECT * FROM <code>orders</code> \n LIMIT 20</p>
+             * OpContent.
              */
             public Builder opContent(String opContent) {
                 this.opContent = opContent;
@@ -363,10 +346,7 @@ public class GetOpLogResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the operation was performed.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>2022-03-28 16:45:19</p>
+             * OpTime.
              */
             public Builder opTime(String opTime) {
                 this.opTime = opTime;
@@ -374,10 +354,7 @@ public class GetOpLogResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the user who performed the operation.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>51****</p>
+             * OpUserId.
              */
             public Builder opUserId(Long opUserId) {
                 this.opUserId = opUserId;
@@ -385,13 +362,7 @@ public class GetOpLogResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the ticket or task.</p>
-             * <blockquote>
-             * <p> This parameter is valid only for operations on the functional modules related to tasks and the task management module in system management.</p>
-             * </blockquote>
-             * 
-             * <strong>example:</strong>
-             * <p>509****</p>
+             * OrderId.
              */
             public Builder orderId(Long orderId) {
                 this.orderId = orderId;
@@ -399,10 +370,7 @@ public class GetOpLogResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the Alibaba Cloud account.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>22275482072787****</p>
+             * UserId.
              */
             public Builder userId(String userId) {
                 this.userId = userId;
@@ -410,10 +378,7 @@ public class GetOpLogResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The display name of the user.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>test_name</p>
+             * UserNick.
              */
             public Builder userNick(String userNick) {
                 this.userNick = userNick;

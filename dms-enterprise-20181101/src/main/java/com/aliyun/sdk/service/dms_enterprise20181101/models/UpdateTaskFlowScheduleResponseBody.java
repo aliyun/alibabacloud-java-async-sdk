@@ -93,7 +93,7 @@ public class UpdateTaskFlowScheduleResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The error code returned if the request failed.</p>
+         * <p>The error code.</p>
          * 
          * <strong>example:</strong>
          * <p>InvalidParameterValid</p>
@@ -104,7 +104,7 @@ public class UpdateTaskFlowScheduleResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The error message returned if the request failed.</p>
+         * <p>The error message returned if the call failed.</p>
          * 
          * <strong>example:</strong>
          * <p>InvalidParameterValid</p>
@@ -115,7 +115,7 @@ public class UpdateTaskFlowScheduleResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the request. You can use the ID to query logs and troubleshoot issues.</p>
+         * <p>The request ID, which is used to locate logs and troubleshoot issues.</p>
          * 
          * <strong>example:</strong>
          * <p>7BF38A13-C181-5B5E-97F1-8643F8A10093</p>

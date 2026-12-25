@@ -218,7 +218,7 @@ public class ListDesensitizationRuleRequest extends Request {
          * <p>The name of the masking rule.</p>
          * 
          * <strong>example:</strong>
-         * <p>default desensitization rule test</p>
+         * <p>Data masking rule test</p>
          */
         public Builder ruleName(String ruleName) {
             this.putQueryParameter("RuleName", ruleName);

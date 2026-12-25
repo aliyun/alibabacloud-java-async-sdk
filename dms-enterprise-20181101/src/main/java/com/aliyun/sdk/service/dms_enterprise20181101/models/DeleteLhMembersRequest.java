@@ -128,7 +128,7 @@ public class DeleteLhMembersRequest extends Request {
         }
 
         /**
-         * <p>The ID of the user to be removed. You can call the <a href="https://help.aliyun.com/document_detail/141938.html">ListUsers</a> or <a href="https://help.aliyun.com/document_detail/147098.html">GetUser</a> operation to obtain the user ID.</p>
+         * <p>The list of target user information.</p>
          * <p>This parameter is required.</p>
          */
         public Builder memberIds(java.util.List<Integer> memberIds) {
@@ -139,10 +139,10 @@ public class DeleteLhMembersRequest extends Request {
         }
 
         /**
-         * <p>The ID of the object.</p>
+         * <p>The object ID:</p>
          * <ul>
-         * <li>If the object is a workspace, you can call the <a href="https://help.aliyun.com/document_detail/424379.html">GetLhSpaceByName</a> operation to obtain the workspace ID.</li>
-         * <li>If the object is a task flow, you can call the <a href="https://help.aliyun.com/document_detail/426672.html">ListLhTaskFlowAndScenario</a> operation to obtain the task flow ID.</li>
+         * <li>The project workspace ID (Id). You can call the <a href="https://help.aliyun.com/document_detail/424379.html">GetLhSpaceByName</a> operation to obtain this value.</li>
+         * <li>The task flow ID (Id). You can call the <a href="https://help.aliyun.com/document_detail/426672.html">ListLhTaskFlowAndScenario</a> operation to obtain this value.</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 
@@ -156,9 +156,9 @@ public class DeleteLhMembersRequest extends Request {
         }
 
         /**
-         * <p>The type of the object. Valid values:</p>
+         * <p>The object type. Valid values:</p>
          * <ul>
-         * <li><strong>0</strong>: workspace</li>
+         * <li><strong>0</strong>: project workspace</li>
          * <li><strong>1</strong>: task flow</li>
          * </ul>
          * <p>This parameter is required.</p>
@@ -173,7 +173,7 @@ public class DeleteLhMembersRequest extends Request {
         }
 
         /**
-         * <p>The ID of the tenant. You can call the <a href="https://help.aliyun.com/document_detail/198073.html">GetUserActiveTenant</a> or <a href="https://help.aliyun.com/document_detail/198074.html">ListUserTenants</a> operation to obtain the tenant ID.</p>
+         * <p>The tenant ID. You can call the <a href="https://help.aliyun.com/document_detail/198073.html">GetUserActiveTenant</a> or <a href="https://help.aliyun.com/document_detail/198074.html">ListUserTenants</a> operation to obtain this value.</p>
          * 
          * <strong>example:</strong>
          * <p>3***</p>

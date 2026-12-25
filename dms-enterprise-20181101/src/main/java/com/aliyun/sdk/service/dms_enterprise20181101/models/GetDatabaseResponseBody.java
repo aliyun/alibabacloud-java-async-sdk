@@ -106,7 +106,7 @@ public class GetDatabaseResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The details of the database.</p>
+         * <p>The database details.</p>
          */
         public Builder database(Database database) {
             this.database = database;
@@ -136,7 +136,7 @@ public class GetDatabaseResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the request.</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>3CDB8601-AD74-4A47-8114-08E08CD6****</p>
@@ -147,10 +147,10 @@ public class GetDatabaseResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the request is successful. Valid values:</p>
+         * <p>Indicates whether the request was successful. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: The request is successful.</li>
-         * <li><strong>false</strong>: The request fails.</li>
+         * <li><strong>true</strong>: The request was successful.</li>
+         * <li><strong>false</strong>: The request failed.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -523,7 +523,7 @@ public class GetDatabaseResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The name of the catalog to which the database belongs.</p>
+             * <p>The catalog name of the database.</p>
              * 
              * <strong>example:</strong>
              * <p>def</p>
@@ -534,7 +534,7 @@ public class GetDatabaseResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the database.</p>
+             * <p>The database ID.</p>
              * 
              * <strong>example:</strong>
              * <p>984****</p>
@@ -545,7 +545,7 @@ public class GetDatabaseResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the database. For more information about the valid values of this parameter, see <a href="https://help.aliyun.com/document_detail/198106.html">DbType parameter</a>.</p>
+             * <p>The database type. For more information about the valid values, see <a href="https://help.aliyun.com/document_detail/198106.html">DbType parameter description</a>.</p>
              * 
              * <strong>example:</strong>
              * <p>mysql</p>
@@ -556,7 +556,7 @@ public class GetDatabaseResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the database administrator (DBA).</p>
+             * <p>The user ID of the DBA of the target database.</p>
              * 
              * <strong>example:</strong>
              * <p>27****</p>
@@ -567,7 +567,7 @@ public class GetDatabaseResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The nickname of the DBA.</p>
+             * <p>The nickname of the DBA of the target database.</p>
              * 
              * <strong>example:</strong>
              * <p>dba_name</p>
@@ -578,7 +578,7 @@ public class GetDatabaseResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The encoding format of the database.</p>
+             * <p>The encoding of the database.</p>
              * 
              * <strong>example:</strong>
              * <p>utf8mb4</p>
@@ -589,16 +589,16 @@ public class GetDatabaseResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the environment to which the database belongs. Valid values:</p>
+             * <p>The environment type of the database. Valid values:</p>
              * <ul>
-             * <li><strong>product</strong>: production environment</li>
-             * <li><strong>dev</strong>: development environment</li>
-             * <li><strong>pre</strong>: staging environment</li>
-             * <li><strong>test</strong>: test environment</li>
-             * <li><strong>sit</strong>: SIT environment</li>
-             * <li><strong>uat</strong>: user acceptance testing (UAT) environment</li>
-             * <li><strong>pet</strong>: stress testing environment</li>
-             * <li><strong>stag</strong>: STAG environment</li>
+             * <li><strong>product</strong>: Production environment.</li>
+             * <li><strong>dev</strong>: Development environment.</li>
+             * <li><strong>pre</strong>: Staging environment.</li>
+             * <li><strong>test</strong>: Testing environment.</li>
+             * <li><strong>sit</strong>: SIT environment.</li>
+             * <li><strong>uat</strong>: UAT environment.</li>
+             * <li><strong>pet</strong>: Stress testing environment.</li>
+             * <li><strong>stag</strong>: STAG environment.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -610,7 +610,7 @@ public class GetDatabaseResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The endpoint that is used to connect to the database.</p>
+             * <p>The database endpoint.</p>
              * 
              * <strong>example:</strong>
              * <p>192.168.XX.XX</p>
@@ -632,7 +632,7 @@ public class GetDatabaseResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the instance.</p>
+             * <p>The instance ID.</p>
              * 
              * <strong>example:</strong>
              * <p>149****</p>
@@ -643,7 +643,7 @@ public class GetDatabaseResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The IDs of the owners of the database.</p>
+             * OwnerIdList.
              */
             public Builder ownerIdList(OwnerIdList ownerIdList) {
                 this.ownerIdList = ownerIdList;
@@ -651,7 +651,7 @@ public class GetDatabaseResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The names of the owners of the database.</p>
+             * OwnerNameList.
              */
             public Builder ownerNameList(OwnerNameList ownerNameList) {
                 this.ownerNameList = ownerNameList;
@@ -659,7 +659,7 @@ public class GetDatabaseResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The port that is used to connect to the database.</p>
+             * <p>The database connection port.</p>
              * 
              * <strong>example:</strong>
              * <p>3306</p>
@@ -681,7 +681,7 @@ public class GetDatabaseResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The keyword that is used to search for the database.</p>
+             * <p>The search name of the database.</p>
              * 
              * <strong>example:</strong>
              * <p><a href="mailto:mysql@192.168.XX.XX">mysql@192.168.XX.XX</a>:3306</p>
@@ -692,10 +692,7 @@ public class GetDatabaseResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The SID of the database.</p>
-             * <blockquote>
-             * <p> The value of the parameter is returned only for Oracle databases.</p>
-             * </blockquote>
+             * <p>The SID of the database. This parameter is displayed only for Oracle databases.</p>
              * 
              * <strong>example:</strong>
              * <p>test_sid</p>
@@ -706,12 +703,12 @@ public class GetDatabaseResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The status of the database. Valid values:</p>
+             * <p>The state of the database. Valid values:</p>
              * <ul>
-             * <li><strong>NORMAL</strong>: The database is running as expected.</li>
-             * <li><strong>DISABLE</strong>: The database is disabled.</li>
-             * <li><strong>OFFLINE</strong>: The database is unpublished.</li>
-             * <li><strong>NOT_EXIST</strong>: The database does not exist.</li>
+             * <li><strong>NORMAL</strong>: Normal.</li>
+             * <li><strong>DISABLE</strong>: Disabled.</li>
+             * <li><strong>OFFLINE</strong>: Offline.</li>
+             * <li><strong>NOT_EXIST</strong>: Does not exist.</li>
              * </ul>
              * 
              * <strong>example:</strong>

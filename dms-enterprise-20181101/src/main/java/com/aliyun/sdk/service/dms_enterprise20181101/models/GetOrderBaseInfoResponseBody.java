@@ -592,7 +592,7 @@ public class GetOrderBaseInfoResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The IDs of the operators that are related to the ticket.</p>
+             * RelatedUserList.
              */
             public Builder relatedUserList(RelatedUserList relatedUserList) {
                 this.relatedUserList = relatedUserList;
@@ -600,7 +600,7 @@ public class GetOrderBaseInfoResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The nicknames of the operators that are related to the ticket.</p>
+             * RelatedUserNickList.
              */
             public Builder relatedUserNickList(RelatedUserNickList relatedUserNickList) {
                 this.relatedUserNickList = relatedUserNickList;

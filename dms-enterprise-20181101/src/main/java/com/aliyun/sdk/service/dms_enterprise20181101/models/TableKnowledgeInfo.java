@@ -132,7 +132,10 @@ public class TableKnowledgeInfo extends TeaModel {
         } 
 
         /**
-         * AssetDescription.
+         * <p>The usage instructions for the table.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Use order_id to locate orders when querying orders</p>
          */
         public Builder assetDescription(String assetDescription) {
             this.assetDescription = assetDescription;
@@ -140,7 +143,10 @@ public class TableKnowledgeInfo extends TeaModel {
         }
 
         /**
-         * AssetModifiedGmt.
+         * <p>The last modification time of the business knowledge, in the yyyy-MM-dd HH:mm:ss format.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2026-10-22 10:30:00</p>
          */
         public Builder assetModifiedGmt(String assetModifiedGmt) {
             this.assetModifiedGmt = assetModifiedGmt;
@@ -148,7 +154,7 @@ public class TableKnowledgeInfo extends TeaModel {
         }
 
         /**
-         * ColumnList.
+         * <p>The column list information.</p>
          */
         public Builder columnList(java.util.List<ColumnKnowledgeInfo> columnList) {
             this.columnList = columnList;
@@ -156,7 +162,10 @@ public class TableKnowledgeInfo extends TeaModel {
         }
 
         /**
-         * Description.
+         * <p>The table description in the table creation statement.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Order table</p>
          */
         public Builder description(String description) {
             this.description = description;
@@ -164,7 +173,10 @@ public class TableKnowledgeInfo extends TeaModel {
         }
 
         /**
-         * Level.
+         * <p>The knowledge level. It is used to distinguish the generation, confirmation, and lock statuses of the knowledge. A value greater than 3 indicates the locked status.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>5</p>
          */
         public Builder level(Integer level) {
             this.level = level;
@@ -172,7 +184,10 @@ public class TableKnowledgeInfo extends TeaModel {
         }
 
         /**
-         * Summary.
+         * <p>The business description of the table, which can be edited by calling EditMetaKnowledgeAsset.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Stores order business data</p>
          */
         public Builder summary(String summary) {
             this.summary = summary;
@@ -180,7 +195,10 @@ public class TableKnowledgeInfo extends TeaModel {
         }
 
         /**
-         * TableName.
+         * <p>The table name.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>orders</p>
          */
         public Builder tableName(String tableName) {
             this.tableName = tableName;

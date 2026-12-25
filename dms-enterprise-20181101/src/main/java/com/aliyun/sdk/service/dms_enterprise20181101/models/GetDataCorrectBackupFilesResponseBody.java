@@ -106,7 +106,7 @@ public class GetDataCorrectBackupFilesResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The download URL of the backup file for the ticket.</p>
+         * DataCorrectBackupFiles.
          */
         public Builder dataCorrectBackupFiles(DataCorrectBackupFiles dataCorrectBackupFiles) {
             this.dataCorrectBackupFiles = dataCorrectBackupFiles;
@@ -136,7 +136,7 @@ public class GetDataCorrectBackupFilesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the request.</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>4AFF4109-FEFB-44E8-96A3-923B1FA8C46E</p>

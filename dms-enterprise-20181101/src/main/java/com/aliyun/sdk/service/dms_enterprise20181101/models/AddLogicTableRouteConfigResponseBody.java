@@ -93,7 +93,7 @@ public class AddLogicTableRouteConfigResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The error code returned.</p>
+         * <p>The error code.</p>
          * 
          * <strong>example:</strong>
          * <p>UnknownError</p>
@@ -104,7 +104,7 @@ public class AddLogicTableRouteConfigResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The error message returned.</p>
+         * <p>The error message.</p>
          * 
          * <strong>example:</strong>
          * <p>can not find table, tableId : 11133</p>
@@ -115,7 +115,7 @@ public class AddLogicTableRouteConfigResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the request.</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>B43AD641-49C2-5299-9E06-1B37EC1B****</p>

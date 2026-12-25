@@ -96,7 +96,10 @@ public class GetAIOrderApprovalCommentSSERequest extends Request {
         }
 
         /**
-         * OrderId.
+         * <p>The ticket ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>420****</p>
          */
         public Builder orderId(Long orderId) {
             this.putQueryParameter("OrderId", orderId);
@@ -105,7 +108,10 @@ public class GetAIOrderApprovalCommentSSERequest extends Request {
         }
 
         /**
-         * SessionId.
+         * <p>The session ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>48363552-225c-4c93-aeab-ea9b9d064b96</p>
          */
         public Builder sessionId(String sessionId) {
             this.putQueryParameter("SessionId", sessionId);

@@ -171,7 +171,7 @@ public class BatchUpdateDataLakePartitionsRequest extends Request {
         }
 
         /**
-         * <p>The name of the data directory.</p>
+         * <p>The name of the data catalog.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -197,7 +197,7 @@ public class BatchUpdateDataLakePartitionsRequest extends Request {
         }
 
         /**
-         * <p>The name of the database that you want to query.</p>
+         * <p>The name of the database.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -210,7 +210,7 @@ public class BatchUpdateDataLakePartitionsRequest extends Request {
         }
 
         /**
-         * <p>The information about the created partition.</p>
+         * <p>The information about the partitions to be added.</p>
          * <p>This parameter is required.</p>
          */
         public Builder partitionInputs(java.util.List<DLPartitionInput> partitionInputs) {
@@ -221,7 +221,7 @@ public class BatchUpdateDataLakePartitionsRequest extends Request {
         }
 
         /**
-         * <p>The name of the table</p>
+         * <p>The name of the table.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -234,9 +234,9 @@ public class BatchUpdateDataLakePartitionsRequest extends Request {
         }
 
         /**
-         * <p>The ID of the tenant.</p>
+         * <p>The tenant ID.</p>
          * <blockquote>
-         * <p>To view the ID of the tenant, go to the Data Management (DMS) console and move the pointer over the profile picture in the upper-right corner. For more information, see the <a href="https://help.aliyun.com/document_detail/181330.html">View information about the current tenant</a> section of the &quot;Manage DMS tenants&quot; topic.</p>
+         * <p>You can obtain the tenant ID by moving the pointer over the profile picture in the upper-right corner of the console. For more information, see <a href="https://help.aliyun.com/document_detail/181330.html">View tenant information</a>.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>

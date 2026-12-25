@@ -112,7 +112,7 @@ public class UpdateTaskFlowConstantsRequest extends Request {
         }
 
         /**
-         * <p>The constants for the task flow.</p>
+         * <p>The constant list of the task flow.</p>
          */
         public Builder dagConstants(java.util.List<DagConstants> dagConstants) {
             String dagConstantsShrink = shrink(dagConstants, "DagConstants", "json");
@@ -122,7 +122,7 @@ public class UpdateTaskFlowConstantsRequest extends Request {
         }
 
         /**
-         * <p>The ID of the task flow. You can call the <a href="https://help.aliyun.com/document_detail/424565.html">ListTaskFlow</a> or <a href="https://help.aliyun.com/document_detail/426672.html">ListLhTaskFlowAndScenario</a> operation to query the task flow ID.</p>
+         * <p>The task flow ID. You can call the <a href="https://help.aliyun.com/document_detail/424565.html">ListTaskFlow</a> or <a href="https://help.aliyun.com/document_detail/426672.html">ListLhTaskFlowAndScenario</a> operation to obtain this parameter.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -135,7 +135,7 @@ public class UpdateTaskFlowConstantsRequest extends Request {
         }
 
         /**
-         * <p>The ID of the tenant. You can call the <a href="https://help.aliyun.com/document_detail/198073.html">GetUserActiveTenant</a> or <a href="https://help.aliyun.com/document_detail/198074.html">ListUserTenants</a> operation to query the tenant ID.</p>
+         * <p>The tenant ID. You can call the <a href="https://help.aliyun.com/document_detail/198073.html">GetUserActiveTenant</a> or <a href="https://help.aliyun.com/document_detail/198074.html">ListUserTenants</a> operation to obtain this parameter.</p>
          * 
          * <strong>example:</strong>
          * <p>3***</p>
@@ -206,7 +206,7 @@ public class UpdateTaskFlowConstantsRequest extends Request {
             } 
 
             /**
-             * <p>The key name of a constant for the task flow.</p>
+             * <p>The key name of the task flow constant.</p>
              * 
              * <strong>example:</strong>
              * <p>poc_test</p>
@@ -217,7 +217,7 @@ public class UpdateTaskFlowConstantsRequest extends Request {
             }
 
             /**
-             * <p>The key value of a constant for the task flow.</p>
+             * <p>The key value of the task flow constant.</p>
              * 
              * <strong>example:</strong>
              * <p>poc_test</p>

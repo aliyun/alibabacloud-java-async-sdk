@@ -168,6 +168,7 @@ public class SimplyAddInstanceRequest extends Request {
         }
 
         /**
+         * <p>The database password.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -180,6 +181,7 @@ public class SimplyAddInstanceRequest extends Request {
         }
 
         /**
+         * <p>The database username.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -192,7 +194,10 @@ public class SimplyAddInstanceRequest extends Request {
         }
 
         /**
-         * Host.
+         * <p>The database endpoint.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>192.XXX.0.56</p>
          */
         public Builder host(String host) {
             this.putQueryParameter("Host", host);
@@ -201,7 +206,10 @@ public class SimplyAddInstanceRequest extends Request {
         }
 
         /**
-         * InstanceId.
+         * <p>The ID of the Alibaba Cloud instance resource.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>rm****</p>
          */
         public Builder instanceId(String instanceId) {
             this.putQueryParameter("InstanceId", instanceId);
@@ -210,7 +218,10 @@ public class SimplyAddInstanceRequest extends Request {
         }
 
         /**
-         * InstanceRegion.
+         * <p>The region where the instance is located.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>cn-hangzhou</p>
          */
         public Builder instanceRegion(String instanceRegion) {
             this.putQueryParameter("InstanceRegion", instanceRegion);
@@ -219,7 +230,10 @@ public class SimplyAddInstanceRequest extends Request {
         }
 
         /**
-         * Port.
+         * <p>The connection port of the instance.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>5432</p>
          */
         public Builder port(Integer port) {
             this.putQueryParameter("Port", port);
@@ -228,7 +242,10 @@ public class SimplyAddInstanceRequest extends Request {
         }
 
         /**
-         * RealLoginUserUid.
+         * <p>The UID of the Alibaba Cloud account of the user who actually calls the API operation.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>21400447956867****</p>
          */
         public Builder realLoginUserUid(String realLoginUserUid) {
             this.putQueryParameter("RealLoginUserUid", realLoginUserUid);

@@ -127,10 +127,10 @@ public class BuyPayAsYouGoOrderRequest extends Request {
         }
 
         /**
-         * <p>The type of the resource that you want to purchase.</p>
+         * <p>The commodity type. Valid values:</p>
          * <ul>
-         * <li><strong>VersionType</strong>: DMS that supports control modes</li>
-         * <li><strong>SensitiveDataProtection</strong>: DMS that supports sensitive data protection</li>
+         * <li><strong>versionType</strong>: control mode</li>
+         * <li><strong>SensitiveDataProtection</strong>: sensitive data protection</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 
@@ -144,9 +144,9 @@ public class BuyPayAsYouGoOrderRequest extends Request {
         }
 
         /**
-         * <p>The number of database instances that you want to use DMS to manage.</p>
+         * <p>The usage quota for the control mode or sensitive data protection.</p>
          * <blockquote>
-         * <p>A quota can be used for only one database instance.</p>
+         * <p>One quota can be used for only one database instance.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -160,9 +160,9 @@ public class BuyPayAsYouGoOrderRequest extends Request {
         }
 
         /**
-         * <p>The ID of the tenant.</p>
+         * <p>The tenant ID.</p>
          * <blockquote>
-         * <p>To view the ID of the tenant, go to the Data Management (DMS) console and move the pointer over the profile picture in the upper-right corner. For more information, see <a href="https://help.aliyun.com/document_detail/181330.html">View information about the current tenant</a>.</p>
+         * <p>You can obtain the tenant ID by moving the pointer over the profile picture in the upper-right corner of the console. For more information, see <a href="https://help.aliyun.com/document_detail/181330.html">View tenant information</a>.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -175,10 +175,10 @@ public class BuyPayAsYouGoOrderRequest extends Request {
         }
 
         /**
-         * <p>The control mode of DMS. Valid values:</p>
+         * <p>The type of the control mode. This parameter is required when the commodity type is set to control mode. Valid values:</p>
          * <ul>
-         * <li><strong>stand</strong>: Stable Change</li>
-         * <li><strong>safety</strong>: Security Collaboration</li>
+         * <li><strong>stand</strong>: stable change</li>
+         * <li><strong>safety</strong>: security collaboration</li>
          * </ul>
          * 
          * <strong>example:</strong>

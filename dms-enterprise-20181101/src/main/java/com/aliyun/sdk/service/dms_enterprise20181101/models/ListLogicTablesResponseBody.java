@@ -141,7 +141,7 @@ public class ListLogicTablesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The details of the logical tables.</p>
+         * LogicTableList.
          */
         public Builder logicTableList(LogicTableList logicTableList) {
             this.logicTableList = logicTableList;
@@ -452,10 +452,7 @@ public class ListLogicTablesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The ID of the logical database.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>1</p>
+             * DatabaseId.
              */
             public Builder databaseId(String databaseId) {
                 this.databaseId = databaseId;
@@ -463,10 +460,7 @@ public class ListLogicTablesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the table is a logical table. The value is fixed to true.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>true</p>
+             * Logic.
              */
             public Builder logic(Boolean logic) {
                 this.logic = logic;
@@ -474,7 +468,7 @@ public class ListLogicTablesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The IDs of the owners of the logical tables.</p>
+             * OwnerIdList.
              */
             public Builder ownerIdList(OwnerIdList ownerIdList) {
                 this.ownerIdList = ownerIdList;
@@ -482,7 +476,7 @@ public class ListLogicTablesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The nicknames of the owners of the logical tables.</p>
+             * OwnerNameList.
              */
             public Builder ownerNameList(OwnerNameList ownerNameList) {
                 this.ownerNameList = ownerNameList;
@@ -490,10 +484,7 @@ public class ListLogicTablesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The logical database to which the logical table belongs.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>yuyang_test</p>
+             * SchemaName.
              */
             public Builder schemaName(String schemaName) {
                 this.schemaName = schemaName;
@@ -501,10 +492,7 @@ public class ListLogicTablesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of logical tables.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>4</p>
+             * TableCount.
              */
             public Builder tableCount(String tableCount) {
                 this.tableCount = tableCount;
@@ -512,10 +500,7 @@ public class ListLogicTablesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The expression of the logical table.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>test[1-4]</p>
+             * TableExpr.
              */
             public Builder tableExpr(String tableExpr) {
                 this.tableExpr = tableExpr;
@@ -523,10 +508,7 @@ public class ListLogicTablesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The GUID of the logical table.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>IDB_L_308302.yuyang_test.test_ch</p>
+             * TableGuid.
              */
             public Builder tableGuid(String tableGuid) {
                 this.tableGuid = tableGuid;
@@ -534,10 +516,7 @@ public class ListLogicTablesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the logical table.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>1</p>
+             * TableId.
              */
             public Builder tableId(String tableId) {
                 this.tableId = tableId;
@@ -545,10 +524,7 @@ public class ListLogicTablesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the logical table.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>test</p>
+             * TableName.
              */
             public Builder tableName(String tableName) {
                 this.tableName = tableName;

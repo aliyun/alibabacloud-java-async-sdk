@@ -145,7 +145,7 @@ public class ListWorkspacesResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The dataset.</p>
+         * Data.
          */
         public Builder data(Data data) {
             this.data = data;
@@ -164,7 +164,7 @@ public class ListWorkspacesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The error message that is returned if the request failed.</p>
+         * <p>The error message returned when the call fails.</p>
          * 
          * <strong>example:</strong>
          * <p>UnknownError</p>
@@ -175,7 +175,7 @@ public class ListWorkspacesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of workspaces that meet the condition, which is the same as the TotalCount parameter.</p>
+         * <p>The total number of workspaces that meet the conditions. This parameter is the same as TotalCount.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -186,7 +186,7 @@ public class ListWorkspacesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>NextToken does not take effect.</p>
+         * <p>The NextToken parameter is not used at this time.</p>
          * 
          * <strong>example:</strong>
          * <p>token-xxx</p>
@@ -208,10 +208,10 @@ public class ListWorkspacesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the call was successful. Valid values:</p>
+         * <p>Indicates whether the request is successful. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: The request succeeded.</li>
-         * <li><strong>false</strong>: The request failed.</li>
+         * <li><strong>true</strong>: The request is successful.</li>
+         * <li><strong>false</strong>: The request fails.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -513,10 +513,7 @@ public class ListWorkspacesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Whether the current user has joined the workspace.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>true</p>
+             * AlreadyJoined.
              */
             public Builder alreadyJoined(Boolean alreadyJoined) {
                 this.alreadyJoined = alreadyJoined;
@@ -524,10 +521,7 @@ public class ListWorkspacesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the creator.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>123</p>
+             * CreatorId.
              */
             public Builder creatorId(Long creatorId) {
                 this.creatorId = creatorId;
@@ -535,10 +529,7 @@ public class ListWorkspacesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The nickname of the creator.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>work*****</p>
+             * CreatorNickName.
              */
             public Builder creatorNickName(String creatorNickName) {
                 this.creatorNickName = creatorNickName;
@@ -546,10 +537,7 @@ public class ListWorkspacesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The Alibaba Cloud account UID of the creator.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>1344****</p>
+             * CreatorUid.
              */
             public Builder creatorUid(String creatorUid) {
                 this.creatorUid = creatorUid;
@@ -557,10 +545,7 @@ public class ListWorkspacesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The description of the workspace.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>Test</p>
+             * Description.
              */
             public Builder description(String description) {
                 this.description = description;
@@ -568,10 +553,7 @@ public class ListWorkspacesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The creation time.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>2025-01-01 00:00:00</p>
+             * GmtCreate.
              */
             public Builder gmtCreate(String gmtCreate) {
                 this.gmtCreate = gmtCreate;
@@ -579,10 +561,7 @@ public class ListWorkspacesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The update time.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>2025-01-01 00:00:00</p>
+             * GmtModified.
              */
             public Builder gmtModified(String gmtModified) {
                 this.gmtModified = gmtModified;
@@ -590,10 +569,7 @@ public class ListWorkspacesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the workspace.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>workspace-xxxx</p>
+             * Name.
              */
             public Builder name(String name) {
                 this.name = name;
@@ -601,10 +577,7 @@ public class ListWorkspacesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The owner ID.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>123****</p>
+             * OwnerId.
              */
             public Builder ownerId(Long ownerId) {
                 this.ownerId = ownerId;
@@ -612,10 +585,7 @@ public class ListWorkspacesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The nickname of the owner.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>hel****</p>
+             * OwnerNickName.
              */
             public Builder ownerNickName(String ownerNickName) {
                 this.ownerNickName = ownerNickName;
@@ -623,10 +593,7 @@ public class ListWorkspacesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The Alibaba Cloud UID of the owner.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>15608564799****</p>
+             * OwnerUid.
              */
             public Builder ownerUid(String ownerUid) {
                 this.ownerUid = ownerUid;
@@ -634,10 +601,7 @@ public class ListWorkspacesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The region ID.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>cn-hangzhou</p>
+             * Region.
              */
             public Builder region(String region) {
                 this.region = region;
@@ -645,10 +609,7 @@ public class ListWorkspacesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the service account.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>12345</p>
+             * ServiceAccountId.
              */
             public Builder serviceAccountId(Long serviceAccountId) {
                 this.serviceAccountId = serviceAccountId;
@@ -656,10 +617,7 @@ public class ListWorkspacesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The nickname of the service account.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>testname</p>
+             * ServiceAccountNickName.
              */
             public Builder serviceAccountNickName(String serviceAccountNickName) {
                 this.serviceAccountNickName = serviceAccountNickName;
@@ -667,10 +625,7 @@ public class ListWorkspacesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The Alibaba Cloud account UID of the service account.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>1422****</p>
+             * ServiceAccountUid.
              */
             public Builder serviceAccountUid(String serviceAccountUid) {
                 this.serviceAccountUid = serviceAccountUid;
@@ -678,10 +633,7 @@ public class ListWorkspacesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the tenant to which the workspace belongs.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>23456</p>
+             * TenantId.
              */
             public Builder tenantId(Long tenantId) {
                 this.tenantId = tenantId;
@@ -689,10 +641,7 @@ public class ListWorkspacesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The VPC ID.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>vpc-25fl3qjqb****</p>
+             * VpcId.
              */
             public Builder vpcId(String vpcId) {
                 this.vpcId = vpcId;
@@ -700,10 +649,7 @@ public class ListWorkspacesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The workspace ID.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>8652340494****</p>
+             * WorkspaceId.
              */
             public Builder workspaceId(Long workspaceId) {
                 this.workspaceId = workspaceId;
@@ -711,10 +657,7 @@ public class ListWorkspacesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the workspace.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>test-workspace</p>
+             * WorkspaceName.
              */
             public Builder workspaceName(String workspaceName) {
                 this.workspaceName = workspaceName;

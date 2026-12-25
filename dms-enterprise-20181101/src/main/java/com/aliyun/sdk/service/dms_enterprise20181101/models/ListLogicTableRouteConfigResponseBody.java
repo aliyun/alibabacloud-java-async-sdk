@@ -128,7 +128,7 @@ public class ListLogicTableRouteConfigResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The routing algorithms.</p>
+         * LogicTableRouteConfigList.
          */
         public Builder logicTableRouteConfigList(LogicTableRouteConfigList logicTableRouteConfigList) {
             this.logicTableRouteConfigList = logicTableRouteConfigList;
@@ -233,10 +233,7 @@ public class ListLogicTableRouteConfigResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The routing algorithm expression.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>#id#%16\t</p>
+             * RouteExpr.
              */
             public Builder routeExpr(String routeExpr) {
                 this.routeExpr = routeExpr;
@@ -244,10 +241,7 @@ public class ListLogicTableRouteConfigResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The unique key of the routing algorithm.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>1</p>
+             * RouteKey.
              */
             public Builder routeKey(String routeKey) {
                 this.routeKey = routeKey;
@@ -255,10 +249,7 @@ public class ListLogicTableRouteConfigResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the logical table.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>4****</p>
+             * TableId.
              */
             public Builder tableId(Long tableId) {
                 this.tableId = tableId;

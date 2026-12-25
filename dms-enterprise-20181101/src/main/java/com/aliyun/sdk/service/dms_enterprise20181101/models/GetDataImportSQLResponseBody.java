@@ -106,7 +106,7 @@ public class GetDataImportSQLResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The error code returned if the request failed.</p>
+         * <p>The error code.</p>
          * 
          * <strong>example:</strong>
          * <p>UnknownError</p>
@@ -117,7 +117,7 @@ public class GetDataImportSQLResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The error message returned if the request failed.</p>
+         * <p>The error message returned if the call fails.</p>
          * 
          * <strong>example:</strong>
          * <p>UnknownError</p>
@@ -128,7 +128,7 @@ public class GetDataImportSQLResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID. You can use the ID to locate logs and troubleshoot issues.</p>
+         * <p>The request ID. You can use this ID to locate logs and troubleshoot issues.</p>
          * 
          * <strong>example:</strong>
          * <p>B43AD641-49C2-5299-9E06-1B37EC1B****</p>
@@ -139,7 +139,7 @@ public class GetDataImportSQLResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The details of SQL statements.</p>
+         * <p>The SQL details.</p>
          */
         public Builder SQLDetail(SQLDetail SQLDetail) {
             this.SQLDetail = SQLDetail;
@@ -149,8 +149,8 @@ public class GetDataImportSQLResponseBody extends TeaModel {
         /**
          * <p>Indicates whether the request was successful. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong></li>
-         * <li><strong>false</strong></li>
+         * <li><strong>true</strong>: The request was successful.</li>
+         * <li><strong>false</strong>: The request failed.</li>
          * </ul>
          * 
          * <strong>example:</strong>

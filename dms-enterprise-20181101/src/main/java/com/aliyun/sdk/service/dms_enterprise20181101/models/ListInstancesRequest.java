@@ -62,6 +62,10 @@ public class ListInstancesRequest extends Request {
     private String searchKey;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("SellTrust")
+    private Boolean sellTrust;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("Tid")
     private Long tid;
 
@@ -78,6 +82,7 @@ public class ListInstancesRequest extends Request {
         this.realLoginUserUid = builder.realLoginUserUid;
         this.region = builder.region;
         this.searchKey = builder.searchKey;
+        this.sellTrust = builder.sellTrust;
         this.tid = builder.tid;
     }
 
@@ -172,6 +177,13 @@ public class ListInstancesRequest extends Request {
     }
 
     /**
+     * @return sellTrust
+     */
+    public Boolean getSellTrust() {
+        return this.sellTrust;
+    }
+
+    /**
      * @return tid
      */
     public Long getTid() {
@@ -190,6 +202,7 @@ public class ListInstancesRequest extends Request {
         private String realLoginUserUid; 
         private String region; 
         private String searchKey; 
+        private Boolean sellTrust; 
         private Long tid; 
 
         private Builder() {
@@ -209,6 +222,7 @@ public class ListInstancesRequest extends Request {
             this.realLoginUserUid = request.realLoginUserUid;
             this.region = request.region;
             this.searchKey = request.searchKey;
+            this.sellTrust = request.sellTrust;
             this.tid = request.tid;
         } 
 
@@ -222,7 +236,7 @@ public class ListInstancesRequest extends Request {
         }
 
         /**
-         * <p>The type of the database. For more information about the valid values of this parameter, see <a href="https://help.aliyun.com/document_detail/198106.html">DbType parameter</a>.</p>
+         * <p>The database type. For valid values, see <a href="https://help.aliyun.com/document_detail/198106.html">DbType parameter description</a>.</p>
          * 
          * <strong>example:</strong>
          * <p>MySQL</p>
@@ -234,16 +248,16 @@ public class ListInstancesRequest extends Request {
         }
 
         /**
-         * <p>The type of the environment to which the database instance belongs. Valid values:</p>
+         * <p>The environment type. Valid values:</p>
          * <ul>
-         * <li><strong>product:</strong> production environment</li>
+         * <li><strong>product</strong>: production environment</li>
          * <li><strong>dev</strong>: development environment</li>
          * <li><strong>pre</strong>: pre-release environment</li>
          * <li><strong>test</strong>: test environment</li>
-         * <li><strong>sit</strong>: system integration testing (SIT) environment</li>
-         * <li><strong>uat</strong>: user acceptance testing (UAT) environment</li>
+         * <li><strong>sit</strong>: SIT environment</li>
+         * <li><strong>uat</strong>: UAT environment</li>
          * <li><strong>pet</strong>: stress testing environment</li>
-         * <li><strong>stag:</strong> staging environment</li>
+         * <li><strong>stag</strong>: STAG environment</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -256,12 +270,12 @@ public class ListInstancesRequest extends Request {
         }
 
         /**
-         * <p>The source of the database instance. Valid values:</p>
+         * <p>The instance source. Valid values:</p>
          * <ul>
-         * <li><strong>PUBLIC_OWN</strong>: a self-managed database instance that is deployed on the Internet</li>
-         * <li><strong>RDS</strong>: an ApsaraDB RDS instance</li>
-         * <li><strong>ECS_OWN</strong>: a self-managed database that is deployed on an Elastic Compute Service (ECS) instance</li>
-         * <li><strong>VPC_IDC</strong>: a self-managed database instance that is deployed in a data center connected over a virtual private cloud (VPC)</li>
+         * <li><strong>PUBLIC_OWN</strong>: self-managed instance on the Internet</li>
+         * <li><strong>RDS</strong>: ApsaraDB RDS instance</li>
+         * <li><strong>ECS_OWN</strong>: self-managed instance on an ECS instance</li>
+         * <li><strong>VPC_IDC</strong>: self-managed instance in a VPC-connected IDC</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -274,10 +288,10 @@ public class ListInstancesRequest extends Request {
         }
 
         /**
-         * <p>The status of the database instance. Valid values:</p>
+         * <p>The instance status. Valid values:</p>
          * <ul>
-         * <li><strong>NORMAL</strong></li>
-         * <li><strong>DISABLE</strong></li>
+         * <li><strong>NORMAL</strong>: normal</li>
+         * <li><strong>DISABLE</strong>: disabled</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -290,10 +304,10 @@ public class ListInstancesRequest extends Request {
         }
 
         /**
-         * <p>The network type of the database instance. Valid values:</p>
+         * <p>The network type of the instance. Valid values:</p>
          * <ul>
-         * <li><strong>CLASSIC:</strong> classic network</li>
-         * <li><strong>VPC:</strong> VPC</li>
+         * <li><strong>CLASSIC</strong>: classic network</li>
+         * <li><strong>VPC</strong>: VPC</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -306,7 +320,7 @@ public class ListInstancesRequest extends Request {
         }
 
         /**
-         * <p>The number of the page to return.</p>
+         * <p>The page number.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -318,7 +332,7 @@ public class ListInstancesRequest extends Request {
         }
 
         /**
-         * <p>The number of entries to return on each page. The number cannot exceed 100.</p>
+         * <p>The number of entries per page. The value cannot exceed 100.</p>
          * 
          * <strong>example:</strong>
          * <p>50</p>
@@ -330,7 +344,10 @@ public class ListInstancesRequest extends Request {
         }
 
         /**
-         * RealLoginUserUid.
+         * <p>The Alibaba Cloud account UID of the user who calls the API.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>21400447956867****</p>
          */
         public Builder realLoginUserUid(String realLoginUserUid) {
             this.putQueryParameter("RealLoginUserUid", realLoginUserUid);
@@ -339,7 +356,10 @@ public class ListInstancesRequest extends Request {
         }
 
         /**
-         * Region.
+         * <p>The region ID of the instance.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>cn-hangzhou</p>
          */
         public Builder region(String region) {
             this.putQueryParameter("Region", region);
@@ -348,7 +368,7 @@ public class ListInstancesRequest extends Request {
         }
 
         /**
-         * <p>The keyword that is used to search for database instances.</p>
+         * <p>The search keyword.</p>
          * 
          * <strong>example:</strong>
          * <p>test</p>
@@ -360,7 +380,21 @@ public class ListInstancesRequest extends Request {
         }
 
         /**
-         * <p>The ID of the tenant. You can call the <a href="https://help.aliyun.com/document_detail/198073.html">GetUserActiveTenant</a> operation to obtain the tenant ID.</p>
+         * <p>Specifies whether to filter instances by security hosting status. Valid values:</p>
+         * <ul>
+         * <li><strong>true</strong>: Only instances with security hosting enabled are returned.</li>
+         * <li><strong>false</strong>: Only instances with security hosting disabled are returned.</li>
+         * <li>Not specified: Instances are not filtered by security hosting status.</li>
+         * </ul>
+         */
+        public Builder sellTrust(Boolean sellTrust) {
+            this.putQueryParameter("SellTrust", sellTrust);
+            this.sellTrust = sellTrust;
+            return this;
+        }
+
+        /**
+         * <p>The tenant ID. You can call the <a href="https://help.aliyun.com/document_detail/198073.html">GetUserActiveTenant</a> operation to obtain the value of this parameter.</p>
          * 
          * <strong>example:</strong>
          * <p>3***</p>

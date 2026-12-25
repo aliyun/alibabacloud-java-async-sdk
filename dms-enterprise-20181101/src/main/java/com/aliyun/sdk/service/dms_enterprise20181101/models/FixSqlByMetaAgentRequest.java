@@ -140,7 +140,7 @@ public class FixSqlByMetaAgentRequest extends Request {
         }
 
         /**
-         * <p>The ID of the database. You can call the <a href="https://help.aliyun.com/document_detail/141873.html">ListDatabases</a> operation to obtain the ID.</p>
+         * <p>The database ID. You can call the <a href="https://help.aliyun.com/document_detail/141873.html">ListDatabases</a> operation to obtain the database ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -165,7 +165,7 @@ public class FixSqlByMetaAgentRequest extends Request {
         }
 
         /**
-         * <p>The name of the selected model. You can use only Qwen series models.</p>
+         * <p>The name of the selected model. Only Qwen series models are supported.</p>
          * 
          * <strong>example:</strong>
          * <p>qwen-plus</p>
@@ -180,7 +180,7 @@ public class FixSqlByMetaAgentRequest extends Request {
          * <p>The remarks.</p>
          * 
          * <strong>example:</strong>
-         * <p>正确字段是啥？</p>
+         * <p>What is the correct field?</p>
          */
         public Builder query(String query) {
             this.putQueryParameter("Query", query);
@@ -189,7 +189,7 @@ public class FixSqlByMetaAgentRequest extends Request {
         }
 
         /**
-         * <p>The SQL statement that reports the error.</p>
+         * <p>The SQL statement that contains errors.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

@@ -246,10 +246,7 @@ public class GetTaskFlowGraphResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The ID of the task flow.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>15***</p>
+             * DagId.
              */
             public Builder dagId(Long dagId) {
                 this.dagId = dagId;
@@ -257,10 +254,7 @@ public class GetTaskFlowGraphResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the task flow edge.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>24***</p>
+             * Id.
              */
             public Builder id(Long id) {
                 this.id = id;
@@ -268,10 +262,7 @@ public class GetTaskFlowGraphResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the end node on the edge.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>44***</p>
+             * NodeEnd.
              */
             public Builder nodeEnd(Long nodeEnd) {
                 this.nodeEnd = nodeEnd;
@@ -279,10 +270,7 @@ public class GetTaskFlowGraphResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the start node on the edge.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>44***</p>
+             * NodeFrom.
              */
             public Builder nodeFrom(Long nodeFrom) {
                 this.nodeFrom = nodeFrom;
@@ -481,10 +469,7 @@ public class GetTaskFlowGraphResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The ID of the task flow.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>15***</p>
+             * DagId.
              */
             public Builder dagId(Long dagId) {
                 this.dagId = dagId;
@@ -492,10 +477,7 @@ public class GetTaskFlowGraphResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The position of the node in the DAG.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>{&quot;x&quot;:541,&quot;y&quot;:322,&quot;layoutType&quot;:&quot;Horizontal&quot;}</p>
+             * GraphParam.
              */
             public Builder graphParam(String graphParam) {
                 this.graphParam = graphParam;
@@ -503,7 +485,7 @@ public class GetTaskFlowGraphResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The advanced configuration of the node.</p>
+             * NodeConfig.
              */
             public Builder nodeConfig(String nodeConfig) {
                 this.nodeConfig = nodeConfig;
@@ -511,10 +493,7 @@ public class GetTaskFlowGraphResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The configuration of the node.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>{ODI3OTNRVC****UHVFT29&quot;}</p>
+             * NodeContent.
              */
             public Builder nodeContent(String nodeContent) {
                 this.nodeContent = nodeContent;
@@ -522,10 +501,7 @@ public class GetTaskFlowGraphResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the node.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>44***</p>
+             * NodeId.
              */
             public Builder nodeId(Long nodeId) {
                 this.nodeId = nodeId;
@@ -533,10 +509,7 @@ public class GetTaskFlowGraphResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the node.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>test</p>
+             * NodeName.
              */
             public Builder nodeName(String nodeName) {
                 this.nodeName = nodeName;
@@ -544,10 +517,7 @@ public class GetTaskFlowGraphResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the node. For more information about the valid values for this parameter, see <a href="https://help.aliyun.com/document_detail/424705.html">NodeType parameter</a>.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>36</p>
+             * NodeType.
              */
             public Builder nodeType(Long nodeType) {
                 this.nodeType = nodeType;
@@ -555,10 +525,7 @@ public class GetTaskFlowGraphResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time variables for the node.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>{&quot;variables&quot;:[{&quot;name&quot;:&quot;Today&quot;,&quot;pattern&quot;:&quot;yyyy-MM-dd|+1d&quot;}]}</p>
+             * TimeVariables.
              */
             public Builder timeVariables(String timeVariables) {
                 this.timeVariables = timeVariables;
@@ -744,7 +711,7 @@ public class GetTaskFlowGraphResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The list of task flow edges.</p>
+             * Edges.
              */
             public Builder edges(Edges edges) {
                 this.edges = edges;
@@ -752,7 +719,7 @@ public class GetTaskFlowGraphResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The node list of the task flow.</p>
+             * Nodes.
              */
             public Builder nodes(Nodes nodes) {
                 this.nodes = nodes;

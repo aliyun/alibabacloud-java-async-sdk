@@ -1642,6 +1642,9 @@ public class GetDataArchiveOrderDetailResponseBody extends TeaModel {
 
             /**
              * <p>The usernames of the database owners.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Jane</p>
              */
             public Builder ownerNames(java.util.List<String> ownerNames) {
                 this.ownerNames = ownerNames;
@@ -3082,7 +3085,7 @@ public class GetDataArchiveOrderDetailResponseBody extends TeaModel {
              * <p>The status description of the ticket.</p>
              * 
              * <strong>example:</strong>
-             * <p>a ticket task is being executed.</p>
+             * <p>Executing ticket task.</p>
              */
             public Builder statusDesc(String statusDesc) {
                 this.statusDesc = statusDesc;
@@ -3104,7 +3107,7 @@ public class GetDataArchiveOrderDetailResponseBody extends TeaModel {
              * <p>The description of the approval process.</p>
              * 
              * <strong>example:</strong>
-             * <p>approved</p>
+             * <p>Approved</p>
              */
             public Builder workflowStatusDesc(String workflowStatusDesc) {
                 this.workflowStatusDesc = workflowStatusDesc;

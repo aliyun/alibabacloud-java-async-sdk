@@ -31,7 +31,26 @@ public final class DefaultAsyncClient implements AsyncClient {
         this.product = "dms-enterprise";
         this.version = "2018-11-01";
         this.endpointRule = "central";
-        this.endpointMap = new java.util.HashMap<>();
+        this.endpointMap = CommonUtil.buildMap(
+            new TeaPair("cn-beijing", "dms-enterprise.cn-beijing.aliyuncs.com"),
+            new TeaPair("cn-qingdao", "dms-enterprise.cn-qingdao.aliyuncs.com"),
+            new TeaPair("cn-shanghai", "dms-enterprise.cn-shanghai.aliyuncs.com"),
+            new TeaPair("cn-hongkong", "dms-enterprise.cn-hongkong.aliyuncs.com"),
+            new TeaPair("cn-zhangjiakou", "dms-enterprise.cn-zhangjiakou.aliyuncs.com"),
+            new TeaPair("cn-shenzhen", "dms-enterprise.cn-shenzhen.aliyuncs.com"),
+            new TeaPair("ap-northeast-2", "dms-enterprise.ap-northeast-2.aliyuncs.com"),
+            new TeaPair("ap-northeast-1", "dms-enterprise.ap-northeast-1.aliyuncs.com"),
+            new TeaPair("cn-chengdu", "dms-enterprise.cn-chengdu.aliyuncs.com"),
+            new TeaPair("ap-southeast-1", "dms-enterprise.ap-southeast-1.aliyuncs.com"),
+            new TeaPair("ap-southeast-3", "dms-enterprise.ap-southeast-3.aliyuncs.com"),
+            new TeaPair("cn-huhehaote", "dms-enterprise.cn-huhehaote.aliyuncs.com"),
+            new TeaPair("ap-southeast-5", "dms-enterprise.ap-southeast-5.aliyuncs.com"),
+            new TeaPair("cn-hangzhou", "dms-enterprise.cn-hangzhou.aliyuncs.com"),
+            new TeaPair("us-east-1", "dms-enterprise.us-east-1.aliyuncs.com"),
+            new TeaPair("us-west-1", "dms-enterprise.us-west-1.aliyuncs.com"),
+            new TeaPair("eu-central-1", "dms-enterprise.eu-central-1.aliyuncs.com"),
+            new TeaPair("na-south-1", "dms-enterprise.na-south-1.aliyuncs.com")
+        );
         this.REQUEST = TeaRequest.create().setProduct(product).setEndpointRule(endpointRule).setEndpointMap(endpointMap).setVersion(version);
     }
 
@@ -78,7 +97,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>You must be a database administrator (DBA) or a DMS administrator. For more information, see <a href="https://help.aliyun.com/document_detail/324212.html">View system roles</a>.</p>
+     * <p>Your system role must be DBA or administrator. To view your system role, see <a href="https://help.aliyun.com/document_detail/324212.html">View my system role</a>.</p>
      * 
      * @param request the request parameters of AddInstance  AddInstanceRequest
      * @return AddInstanceResponse
@@ -99,12 +118,11 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>You must call this operation as a DMS administrator, a database administrator (DBA), or a workspace administrator.
-     * Usage notes:</p>
+     * <p>Before you begin: Your user role must be administrator, DBA, or storage management administrator.<br>Additional information:</p>
      * <ul>
-     * <li>Before you call this operation to add a user as a task flow developer, make sure that you have added the user as a workspace member.</li>
-     * <li>You cannot call this operation to transfer the ownership of a task flow. To transfer the ownership of a task flow, call the <a href="https://help.aliyun.com/document_detail/424761.html">ChangLhDagOwner</a> operation.</li>
-     * <li>For more information about workspace roles and permissions, see <a href="https://help.aliyun.com/document_detail/410893.html">Manage permissions on a workspace</a>.</li>
+     * <li>Before adding a node flow developer, first add the user as a workspace member. </li>
+     * <li>This operation does not support transferring node flow owners. Invoke the <a href="https://help.aliyun.com/document_detail/424761.html">ChangLhDagOwner</a> operation to transfer the node flow owner of a project workspace.</li>
+     * <li>For more information about role assignments in a data warehouse development project workspace, see <a href="https://help.aliyun.com/document_detail/410893.html">Project workspace permission system</a>.</li>
      * </ul>
      * 
      * @param request the request parameters of AddLhMembers  AddLhMembersRequest
@@ -162,10 +180,11 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>When you add directed edges for a task node, take note of the following limits:</p>
+     * <h3>Before you begin</h3>
+     * <p>The edges to be added must meet the following requirements. Otherwise, the edges cannot be added:</p>
      * <ol>
-     * <li>The endpoints of the specified edge exist in the Directed Acyclic Graph (DAG) of the task flow specified by DagId.</li>
-     * <li>After a backward edge is added, the DAG does not contain loops.</li>
+     * <li>The specified edge endpoints exist in the task flow DAG specified by DagId. </li>
+     * <li>After the directed edges are added, the DAG does not contain cycles.</li>
      * </ol>
      * 
      * @param request the request parameters of AddTaskFlowEdges  AddTaskFlowEdgesRequest
@@ -186,6 +205,13 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <h2>Before you begin</h2>
+     * <ul>
+     * <li>A virtual private cloud (VPC) is created.</li>
+     * <li>You have logged on to the Data Management (DMS) console by using an Alibaba Cloud account or a privileged Resource Access Management (RAM) user, and granted DMS the permissions to access cloud resources (AliyunDMSProcessingDataRolePolicy).</li>
+     * </ul>
+     * 
      * @param request the request parameters of AddWorkspaceUser  AddWorkspaceUserRequest
      * @return AddWorkspaceUserResponse
      */
@@ -205,10 +231,10 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>The following conditions must be met before you call this API operation.</p>
+     * <p>You must meet the following requirements before you can call this API operation:</p>
      * <ul>
-     * <li>The database instance is of one of the following types: ApsaraDB RDS for MySQL, PolarDB for MySQL, AnalyticDB for MySQL, ApsaraDB RDS for PostgreSQL, PolarDB for PostgreSQL, AnalyticDB for PostgreSQL, Oracle, and openGauss.</li>
-     * <li>A database instance is managed in Security Collaboration mode. For more information about control modes, see <a href="https://help.aliyun.com/document_detail/151629.html">Control modes</a>.</li>
+     * <li>The database is ApsaraDB RDS for MySQL, PolarDB for MySQL, AnalyticDB for MySQL, ApsaraDB RDS for PostgreSQL, PolarDB for PostgreSQL, AnalyticDB for PostgreSQL, Oracle, or OpenGauss.</li>
+     * <li>The control mode of the instance is Security Collaboration. For more information about control modes, see <a href="https://help.aliyun.com/document_detail/151629.html">Control modes</a>.</li>
      * </ul>
      * 
      * @param request the request parameters of AnalyzeSQLLineage  AnalyzeSQLLineageRequest
@@ -230,7 +256,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>You can call this operation to answer the syntax questions of the corresponding engine according to the specified database ID.</p>
+     * <p>Answers syntax questions for the corresponding database engine based on a specified database ID.</p>
      * 
      * @param request the request parameters of AnswerSqlSyntaxByMetaAgent  AnswerSqlSyntaxByMetaAgentRequest
      * @return AnswerSqlSyntaxByMetaAgentResponse
@@ -269,7 +295,80 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>During a data backfill, task flows are run in sequence based on their dates. You can specify whether task flows are run in chronological or reverse chronological order. After the data backfill is complete, you can specify a date or date range, and a node range to run task flows.</p>
+     * <p>Streams asset Q&amp;A results over Server-Sent Events (SSE). If DbId is specified, the Q&amp;A is performed within the specified database by using the asset_answer_agent. If DbId is not specified, tenant-level cross-database global Q&amp;A is performed by using the tenant_answer_agent.</p>
+     * 
+     * @param request the request parameters of AssetAnswerSSE  AssetAnswerSSERequest
+     * @return AssetAnswerSSEResponse
+     */
+    @Override
+    public CompletableFuture<AssetAnswerSSEResponse> assetAnswerSSE(AssetAnswerSSERequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("AssetAnswerSSE").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(AssetAnswerSSEResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<AssetAnswerSSEResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    @Override
+    public ResponseIterable<AssetAnswerSSEResponseBody> assetAnswerSSEWithResponseIterable(AssetAnswerSSERequest request) {
+        this.handler.validateRequestModel(request);
+        TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.SSE).setAction("AssetAnswerSSE").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+        AssetAnswerSSEResponseBodyIterator iterator = AssetAnswerSSEResponseBodyIterator.create();
+        ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withHttpResponseHandler(new SSEHttpResponseHandler(iterator));
+        this.handler.execute(params);
+        return new ResponseIterable<>(iterator);
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Submits an asynchronous export task with the same filter conditions as SearchInventoryAsset or ExportInventoryAsset. The API immediately returns an exportTaskId with the status set to RUNNING. After the system generates an XLSX file and uploads it to OSS in the background, poll the task status by calling GetInventoryExportTaskStatus. When the status is SUCCESS, a presigned downloadUrl is returned. The Size and Offset parameters are not required. A maximum of 50,000 records can be exported in a single request.</p>
+     * 
+     * @param request the request parameters of AsyncExportInventoryAsset  AsyncExportInventoryAssetRequest
+     * @return AsyncExportInventoryAssetResponse
+     */
+    @Override
+    public CompletableFuture<AsyncExportInventoryAssetResponse> asyncExportInventoryAsset(AsyncExportInventoryAssetRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("AsyncExportInventoryAsset").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(AsyncExportInventoryAssetResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<AsyncExportInventoryAssetResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Submits an asynchronous export task with the same filter conditions as SearchInventoryKnowledge or ExportInventoryKnowledge. The API immediately returns an exportTaskId with the status set to RUNNING. After the system generates an XLSX file and uploads it to OSS in the background, you can poll the task status by calling GetInventoryExportTaskStatus. When the status is SUCCESS, a pre-signed downloadUrl is returned. The Size and Offset parameters are not required. A maximum of 50,000 records can be exported in a single task.</p>
+     * 
+     * @param request the request parameters of AsyncExportInventoryKnowledge  AsyncExportInventoryKnowledgeRequest
+     * @return AsyncExportInventoryKnowledgeResponse
+     */
+    @Override
+    public CompletableFuture<AsyncExportInventoryKnowledgeResponse> asyncExportInventoryKnowledge(AsyncExportInventoryKnowledgeRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("AsyncExportInventoryKnowledge").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(AsyncExportInventoryKnowledgeResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<AsyncExportInventoryKnowledgeResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>During data backfill, the task flow performs sequential execution by date. You can specify ascending or descending order by date to execute. After the data backfill is complete, you can specify a date or date range and a node range to run the task flow.</p>
      * 
      * @param request the request parameters of BackFill  BackFillRequest
      * @return BackFillResponse
@@ -361,6 +460,9 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <p><em>[Deprecated]</em>* ChangeColumnSecLevel is deprecated. Call the <a href="https://help.aliyun.com/document_detail/2536099.html">ChangeColumnSecurityLevel</a> operation to modify the sensitivity level of a column.</p>
+     * 
      * @param request the request parameters of ChangeColumnSecLevel  ChangeColumnSecLevelRequest
      * @return ChangeColumnSecLevelResponse
      */
@@ -398,10 +500,10 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Usage notes:</p>
+     * <p>Additional information:</p>
      * <ul>
-     * <li>If you call this operation to transfer the ownership of a published task flow, the ownership transfer does not take effect.</li>
-     * <li>You can call the <a href="https://help.aliyun.com/document_detail/424712.html">ReDeployLhDagVersion</a> operation to redeploy a published version of a task flow.</li>
+     * <li>After the task flow owner is transferred, the owner of the published task flow remains unchanged.</li>
+     * <li>You can call the <a href="https://help.aliyun.com/document_detail/424712.html">ReDeployLhDagVersion</a> operation to redeploy a historical version of the task flow.</li>
      * </ul>
      * 
      * @param request the request parameters of ChangeLhDagOwner  ChangeLhDagOwnerRequest
@@ -422,61 +524,6 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
-     * <b>description</b> :
-     * <p>Chat API with DMS Data Masking capabilities.</p>
-     * 
-     * @param request the request parameters of ChatWithDesensitize  ChatWithDesensitizeRequest
-     * @return ChatWithDesensitizeResponse
-     */
-    @Override
-    public CompletableFuture<ChatWithDesensitizeResponse> chatWithDesensitize(ChatWithDesensitizeRequest request) {
-        try {
-            this.handler.validateRequestModel(request);
-            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("ChatWithDesensitize").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(true).setReqBodyType(BodyType.FORM).formModel(request);
-            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(ChatWithDesensitizeResponse.create());
-            return this.handler.execute(params);
-        } catch (Exception e) {
-            CompletableFuture<ChatWithDesensitizeResponse> future = new CompletableFuture<>();
-            future.completeExceptionally(e);
-            return future;
-        }
-    }
-
-    /**
-     * <b>description</b> :
-     * <p>Chat SSE API with DMS Data Masking capability.</p>
-     * 
-     * @param request the request parameters of ChatWithDesensitizeSSE  ChatWithDesensitizeSSERequest
-     * @return ChatWithDesensitizeSSEResponse
-     */
-    @Override
-    public CompletableFuture<ChatWithDesensitizeSSEResponse> chatWithDesensitizeSSE(ChatWithDesensitizeSSERequest request) {
-        try {
-            this.handler.validateRequestModel(request);
-            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("ChatWithDesensitizeSSE").setMethod(HttpMethod.POST).setPathRegex("/worknode/innerapi/services").setBodyType(BodyType.JSON).setBodyIsForm(true).setReqBodyType(BodyType.FORM).formModel(request);
-            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(ChatWithDesensitizeSSEResponse.create());
-            return this.handler.execute(params);
-        } catch (Exception e) {
-            CompletableFuture<ChatWithDesensitizeSSEResponse> future = new CompletableFuture<>();
-            future.completeExceptionally(e);
-            return future;
-        }
-    }
-
-    @Override
-    public ResponseIterable<ChatWithDesensitizeSSEResponseBody> chatWithDesensitizeSSEWithResponseIterable(ChatWithDesensitizeSSERequest request) {
-        this.handler.validateRequestModel(request);
-        TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.SSE).setAction("ChatWithDesensitizeSSE").setMethod(HttpMethod.POST).setPathRegex("/worknode/innerapi/services").setBodyType(BodyType.JSON).setBodyIsForm(true).setReqBodyType(BodyType.FORM).formModel(request);
-        ChatWithDesensitizeSSEResponseBodyIterator iterator = ChatWithDesensitizeSSEResponseBodyIterator.create();
-        ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withHttpResponseHandler(new SSEHttpResponseHandler(iterator));
-        this.handler.execute(params);
-        return new ResponseIterable<>(iterator);
-    }
-
-    /**
-     * <b>description</b> :
-     * <p>Verify the permissions on multiple tables at a time.</p>
-     * 
      * @param request the request parameters of CheckBatchTableAccessPermission  CheckBatchTableAccessPermissionRequest
      * @return CheckBatchTableAccessPermissionResponse
      */
@@ -496,7 +543,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>查询资产盘点任务的执行状态与进度信息，包含子任务列表、进度百分比、知识统计等</p>
+     * <p>Queries the execution status and progress information of an asset inventory task, including the subtask list, progress percentage, and knowledge statistics.</p>
      * 
      * @param request the request parameters of CheckInventoryJob  CheckInventoryJobRequest
      * @return CheckInventoryJobResponse
@@ -510,6 +557,45 @@ public final class DefaultAsyncClient implements AsyncClient {
             return this.handler.execute(params);
         } catch (Exception e) {
             CompletableFuture<CheckInventoryJobResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Clears all tables mounted under a specified business category while keeping the category structure unchanged. The category level is not limited (L1 to L4 are all supported). The operation recursively covers all descendant categories with the specified category as the root. It only unmounts the tables from the categories and does not delete any categories. If DryRun is set to true, the operation only returns the statistics of affected items without actually clearing them.</p>
+     * 
+     * @param request the request parameters of ClearCategoryMountedTables  ClearCategoryMountedTablesRequest
+     * @return ClearCategoryMountedTablesResponse
+     */
+    @Override
+    public CompletableFuture<ClearCategoryMountedTablesResponse> clearCategoryMountedTables(ClearCategoryMountedTablesRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("ClearCategoryMountedTables").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(ClearCategoryMountedTablesResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<ClearCategoryMountedTablesResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of CloneStandardGroup  CloneStandardGroupRequest
+     * @return CloneStandardGroupResponse
+     */
+    @Override
+    public CompletableFuture<CloneStandardGroupResponse> cloneStandardGroup(CloneStandardGroupRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("CloneStandardGroup").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(CloneStandardGroupResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<CloneStandardGroupResponse> future = new CompletableFuture<>();
             future.completeExceptionally(e);
             return future;
         }
@@ -535,7 +621,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>确认盘点任务中的单条知识，将其标记为已认证状态（解锁级别）</p>
+     * <p>Confirms a single knowledge entry in an inventory task and marks it as certified (unlocked level).</p>
      * 
      * @param request the request parameters of ConfirmInventoryKnowledge  ConfirmInventoryKnowledgeRequest
      * @return ConfirmInventoryKnowledgeResponse
@@ -658,8 +744,8 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>For more information about the historical data cleaning, see <a href="https://help.aliyun.com/document_detail/162507.html">Clear historical data</a>.
-     * This operation can be used only for MySQL databases.</p>
+     * <p>This API currently supports only MySQL instances under Security Collaboration control mode.
+     * For more information about this feature, see <a href="https://help.aliyun.com/document_detail/162507.html">Historical Data Cleanup</a>.</p>
      * 
      * @param request the request parameters of CreateDataCronClearOrder  CreateDataCronClearOrderRequest
      * @return CreateDataCronClearOrderResponse
@@ -679,6 +765,9 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Only database instances in the Security Collaboration management mode can call this API.</p>
+     * 
      * @param request the request parameters of CreateDataExportOrder  CreateDataExportOrderRequest
      * @return CreateDataExportOrderResponse
      */
@@ -698,7 +787,8 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>For more information about the Large Data Import feature, see <a href="https://help.aliyun.com/document_detail/161439.html">Import data</a>.</p>
+     * <p>Only database instances whose control mode is set to Security Collaboration can call this API operation.
+     * For more information about this feature, see <a href="https://help.aliyun.com/document_detail/161439.html">Data import</a>.</p>
      * 
      * @param request the request parameters of CreateDataImportOrder  CreateDataImportOrderRequest
      * @return CreateDataImportOrderResponse
@@ -811,6 +901,9 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Only database instances in the Security Collaboration management mode can call this API.</p>
+     * 
      * @param request the request parameters of CreateDatabaseExportOrder  CreateDatabaseExportOrderRequest
      * @return CreateDatabaseExportOrderResponse
      */
@@ -860,8 +953,31 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>For more information about the lock-free change feature, see <a href="https://help.aliyun.com/document_detail/207847.html">Overview</a>.
-     * This operation can be used only for instances that are managed in Stable Change or Security Collaboration mode. For more information, see <a href="https://help.aliyun.com/document_detail/96145.html">Change data without the need to lock tables</a> and <a href="https://help.aliyun.com/document_detail/98373.html">Change schemas without locking tables</a>.</p>
+     * <p>Creates an asset inventory task. You can select instances, databases, or tables as the dimension for knowledge inventory. The task ID is returned.</p>
+     * 
+     * @param request the request parameters of CreateForecastAgent  CreateForecastAgentRequest
+     * @return CreateForecastAgentResponse
+     */
+    @Override
+    public CompletableFuture<CreateForecastAgentResponse> createForecastAgent(CreateForecastAgentRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("CreateForecastAgent").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(CreateForecastAgentResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<CreateForecastAgentResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * <b>description</b> :
+     * <ul>
+     * <li>This API supports only instances whose control mode is Security Collaboration. For more information, see <a href="https://help.aliyun.com/document_detail/96145.html">Lockless Data Change</a> and <a href="https://help.aliyun.com/document_detail/98373.html">Lockless Schema Evolution</a>.</li>
+     * <li>After successfully invoking CreateFreeLockCorrectOrder, you must also invoke the <a href="https://help.aliyun.com/document_detail/465869.html">SubmitOrderApproval</a> API to submit the ticket for approval, the <a href="https://help.aliyun.com/document_detail/465870.html">ApproveOrder</a> API to approve the ticket, and the <a href="https://help.aliyun.com/document_detail/466296.html">ExecuteDataCorrect</a> API to execute the data change.</li>
+     * </ul>
      * 
      * @param request the request parameters of CreateFreeLockCorrectOrder  CreateFreeLockCorrectOrderRequest
      * @return CreateFreeLockCorrectOrderResponse
@@ -882,7 +998,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>创建资产盘点任务，支持选择实例、数据库、表维度进行知识盘点，返回任务ID</p>
+     * <p>Creates an asset inventory task. You can perform a knowledge inventory at the instance, database, or table level. The task ID is returned.</p>
      * 
      * @param request the request parameters of CreateInventoryJob  CreateInventoryJobRequest
      * @return CreateInventoryJobResponse
@@ -903,8 +1019,8 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>  The workspace name must be unique within a tenant. If a workspace with the same name already exists within the tenant, the call may fail.</p>
      * <ul>
+     * <li>The workspace name must be unique within a tenant. If a workspace with the same name already exists within the tenant, the call may fail.</li>
      * <li>You can call the <a href="https://help.aliyun.com/document_detail/424379.html">GetLhSpaceByName</a> operation to query whether a workspace with a specific name already exists as a DMS administrator or database administrator (DBA).</li>
      * </ul>
      * 
@@ -963,12 +1079,12 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>To facilitate ticket creation, you can call the following dedicated operations to create some types of tickets:</p>
+     * <p>To simplify the process of creating tickets, call the dedicated API operations to create the following types of tickets:</p>
      * <ul>
-     * <li><a href="https://help.aliyun.com/document_detail/208388.html">CreateDataCorrectOrder</a>: creates a regular data change ticket.</li>
-     * <li><a href="https://help.aliyun.com/document_detail/208385.html">CreateDataCronClearOrder</a>: creates a ticket to clear historical data.</li>
-     * <li><a href="https://help.aliyun.com/document_detail/208387.html">CreateDataImportOrder</a>: creates a data import ticket.</li>
-     * <li><a href="https://help.aliyun.com/document_detail/208386.html">CreateFreeLockCorrectOrder</a>: creates a lock-free change ticket.</li>
+     * <li>Common data change ticket: Call the <a href="https://help.aliyun.com/document_detail/208388.html">CreateDataCorrectOrder</a> operation.</li>
+     * <li>Historical data cleanup ticket: Call the <a href="https://help.aliyun.com/document_detail/208385.html">CreateDataCronClearOrder</a> operation.</li>
+     * <li>Data import ticket: Call the <a href="https://help.aliyun.com/document_detail/208387.html">CreateDataImportOrder</a> operation.</li>
+     * <li>Lock-free change ticket: Call the <a href="https://help.aliyun.com/document_detail/208386.html">CreateFreeLockCorrectOrder</a> operation.</li>
      * </ul>
      * 
      * @param request the request parameters of CreateOrder  CreateOrderRequest
@@ -1012,9 +1128,9 @@ public final class DefaultAsyncClient implements AsyncClient {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>The database instance runs the MySQL or MariaDB database engine. For example, the database instance can be an ApsaraDB RDS for MySQL instance, a PolarDB for MySQL cluster, a Distributed Relational Database Service (DRDS) cluster, or an AnalyticDB for MySQL cluster. The database instance can also be a self-managed MySQL or MariaDB database, or a MySQL or MariaDB database in a third-party cloud.</li>
-     * <li>The database instance resides in the China (Hangzhou) or China (Beijing) region.</li>
-     * <li>You are a Data Management (DMS) administrator, a database administrator (DBA), or the owner of the database instance.</li>
+     * <li>The database type of the instance is MySQL or MariaDB. Supported databases include ApsaraDB RDS for MySQL, PolarDB for MySQL, PolarDB-X, AnalyticDB for MySQL, self-managed MySQL and MariaDB databases, and MySQL and MariaDB databases on third-party clouds.</li>
+     * <li>The database instance is deployed in the China (Hangzhou) or China (Beijing) region.</li>
+     * <li>Your user role is Administrator, DBA, or the owner of the target instance.</li>
      * </ul>
      * 
      * @param request the request parameters of CreateProxy  CreateProxyRequest
@@ -1059,6 +1175,9 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Only database instances in the Security Collaboration management mode can call this API.</p>
+     * 
      * @param request the request parameters of CreatePublishGroupTask  CreatePublishGroupTaskRequest
      * @return CreatePublishGroupTaskResponse
      */
@@ -1135,6 +1254,9 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Only database instances in the Security Collaboration management mode can call this API.</p>
+     * 
      * @param request the request parameters of CreateStructSyncOrder  CreateStructSyncOrderRequest
      * @return CreateStructSyncOrderResponse
      */
@@ -1225,11 +1347,47 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * @param request the request parameters of CreateWorkFlowNode  CreateWorkFlowNodeRequest
+     * @return CreateWorkFlowNodeResponse
+     */
+    @Override
+    public CompletableFuture<CreateWorkFlowNodeResponse> createWorkFlowNode(CreateWorkFlowNodeRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("CreateWorkFlowNode").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(CreateWorkFlowNodeResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<CreateWorkFlowNodeResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of CreateWorkFlowTemplate  CreateWorkFlowTemplateRequest
+     * @return CreateWorkFlowTemplateResponse
+     */
+    @Override
+    public CompletableFuture<CreateWorkFlowTemplateResponse> createWorkFlowTemplate(CreateWorkFlowTemplateRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("CreateWorkFlowTemplate").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(CreateWorkFlowTemplateResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<CreateWorkFlowTemplateResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
      * <b>description</b> :
-     * <h2><a href="#"></a>Prerequisites</h2>
+     * <h2>Before you begin</h2>
      * <ul>
-     * <li>A virtual private cloud (VPC) is created.</li>
-     * <li>Log on to the DMS console by using an Alibaba Cloud account or a RAM user that has high permissions, and grant DMS the permissions to access cloud resources (AliyunDMSProcessingDataRolePolicy).</li>
+     * <li>A VPC is created.</li>
+     * <li>Logon to the DMS console by using an Alibaba Cloud account or a Resource Access Management (RAM) user with the required permissions, and grant DMS the permissions to access cloud resources (AliyunDMSProcessingDataRolePolicy).</li>
      * </ul>
      * 
      * @param request the request parameters of CreateWorkspace  CreateWorkspaceRequest
@@ -1416,8 +1574,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>You must call this operation as a DMS administrator, a database administrator (DBA), or a workspace administrator.
-     * You cannot call this operation to transfer the ownership of a task flow. To transfer the ownership of a task flow, call the <a href="https://help.aliyun.com/document_detail/424761.html">ChangLhDagOwner</a> operation.</p>
+     * <p>Before you begin: Your user role must be administrator, DBA, or project administrator.<br>Note: This operation does not support transferring task flow owners. To transfer a project workspace task flow owner, call the <a href="https://help.aliyun.com/document_detail/424761.html">ChangLhDagOwner</a> operation.</p>
      * 
      * @param request the request parameters of DeleteLhMembers  DeleteLhMembersRequest
      * @return DeleteLhMembersResponse
@@ -1630,10 +1787,13 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>The effect of deleting a user by calling this operation is the same as that of deleting a user by choosing System Management &gt; User Management in the DMS Enterprise console. The administrator of DMS Enterprise can call this operation to delete a user that is no longer used from DMS Enterprise. After the user is deleted, the data source permission, data owner configuration, and database administrator (DBA) configuration of the corresponding Alibaba Cloud account or Resource Access Management (RAM) user are revoked and become invalid.</p>
-     * <blockquote>
-     * <p> This operation only removes the association of the Alibaba Cloud account or RAM user with DMS Enterprise of the enterprise, rather than actually deleting the Alibaba Cloud account or RAM user. After the user is deleted, the Alibaba Cloud account or RAM user cannot log on to DMS Enterprise, unless the user is added to DMS Enterprise again.</p>
+     * <ul>
+     * <li>Only administrators can call this API operation to delete a user (Alibaba Cloud account) from DMS. For more information about deleting users, see <a href="https://help.aliyun.com/document_detail/60376.html">Manage DMS users</a>.</li>
+     * <li>After a user is deleted, the data source permissions and data owner configurations of the user are revoked, and the user cannot log on to DMS unless the Alibaba Cloud account ID is added to DMS again.<blockquote>
+     * <p>The delete operation only dissociates the Alibaba Cloud account from the user in DMS. It does not delete the Alibaba Cloud account.</p>
      * </blockquote>
+     * </li>
+     * </ul>
      * 
      * @param request the request parameters of DeleteUser  DeleteUserRequest
      * @return DeleteUserResponse
@@ -1792,6 +1952,48 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
+     * <p>Only database instances whose control mode is Security Collaboration can call this API.</p>
+     * 
+     * @param request the request parameters of DescribeForecastAgent  DescribeForecastAgentRequest
+     * @return DescribeForecastAgentResponse
+     */
+    @Override
+    public CompletableFuture<DescribeForecastAgentResponse> describeForecastAgent(DescribeForecastAgentRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("DescribeForecastAgent").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(DescribeForecastAgentResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<DescribeForecastAgentResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Generates an OSS PostObject V4 direct upload signature for asset inventory document uploads. The client uses the returned uploadHost, uploadDir, policy, ossCredential, ossDate, ossSignature, and ossSecurityToken to upload files directly. After a successful upload, pass the OSS key as the InputFiles parameter of CreateInventoryJob.</p>
+     * 
+     * @param request the request parameters of DescribeInventoryFileUploadSignature  DescribeInventoryFileUploadSignatureRequest
+     * @return DescribeInventoryFileUploadSignatureResponse
+     */
+    @Override
+    public CompletableFuture<DescribeInventoryFileUploadSignatureResponse> describeInventoryFileUploadSignature(DescribeInventoryFileUploadSignatureRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("DescribeInventoryFileUploadSignature").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(DescribeInventoryFileUploadSignatureResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<DescribeInventoryFileUploadSignatureResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * <b>description</b> :
      * <p>The effect of disabling a user by calling this operation is the same as that of disabling a user by choosing System Management &gt; User Management in the DMS Enterprise console. The administrator of DMS Enterprise can call this operation to disable a user that is temporarily not used in DMS Enterprise. After the user is disabled, the data source permission, data owner configuration, and database administrator (DBA) configuration of the corresponding Alibaba Cloud account or Resource Access Management (RAM) user are revoked and become invalid.</p>
      * <blockquote>
      * <p> This operation only stops the Alibaba Cloud account or RAM user from logging on to DMS Enterprise of the enterprise, rather than actually disabling the Alibaba Cloud account or RAM user. After the user is disabled, the Alibaba Cloud account or RAM user cannot log on to DMS Enterprise, unless the user is enabled again. The disabled user, however, still exists in DMS Enterprise.</p>
@@ -1815,6 +2017,9 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Only database instances in the Security Collaboration management mode can call this API.</p>
+     * 
      * @param request the request parameters of DownloadDataTrackResult  DownloadDataTrackResultRequest
      * @return DownloadDataTrackResultResponse
      */
@@ -1873,6 +2078,27 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
+     * <p>Edits the business knowledge of a table (AI-enhanced description and summary), which affects the accuracy of semantic table search.</p>
+     * 
+     * @param request the request parameters of EditTableAssetInfo  EditTableAssetInfoRequest
+     * @return EditTableAssetInfoResponse
+     */
+    @Override
+    public CompletableFuture<EditTableAssetInfoResponse> editTableAssetInfo(EditTableAssetInfoRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("EditTableAssetInfo").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(EditTableAssetInfoResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<EditTableAssetInfoResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * <b>description</b> :
      * <p>The effect of enabling a user by calling this operation is the same as that of enabling a user by choosing System Management &gt; User Management in the DMS Enterprise console. The administrator of DMS Enterprise can call this operation to enable a user that has been disabled in DMS Enterprise. After the user is enabled, the corresponding Alibaba Cloud account or Resource Access Management (RAM) user can continue to log on to DMS Enterprise and perform relevant operations.</p>
      * <blockquote>
      * <p> This operation only enables the Alibaba Cloud account or RAM user to log on to DMS Enterprise of the enterprise and perform relevant operations, rather than granting other permissions to the Alibaba Cloud account or RAM user.</p>
@@ -1896,6 +2122,9 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Only database instances in Security Collaboration control mode support this API.</p>
+     * 
      * @param request the request parameters of ExecuteDataCorrect  ExecuteDataCorrectRequest
      * @return ExecuteDataCorrectResponse
      */
@@ -1914,6 +2143,9 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Only database instances whose control mode is set to Security Collaboration can call this API.</p>
+     * 
      * @param request the request parameters of ExecuteDataExport  ExecuteDataExportRequest
      * @return ExecuteDataExportResponse
      */
@@ -1933,7 +2165,10 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>You can call this operation only for instances that are managed in Security Collaboration mode.</p>
+     * <ul>
+     * <li>Currently, only instances with security hosting enabled can call this API operation. For more information about how to enable security hosting, see <a href="https://help.aliyun.com/document_detail/2637012.html">Security hosting</a>.</li>
+     * <li>This API operation does not support NoSQL databases.</li>
+     * </ul>
      * 
      * @param request the request parameters of ExecuteScript  ExecuteScriptRequest
      * @return ExecuteScriptResponse
@@ -1978,7 +2213,49 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>You can call this operation to analyze and fix SQL errors based on the specified SQL statement, error message, and database ID.</p>
+     * <p>Exports all inventoried table assets based on the same filter conditions as SearchInventoryAsset. The server generates an XLSX file, uploads it to Object Storage Service (OSS), and returns a pre-signed download URL valid for one hour. Pagination parameters such as Size and Offset are not required. A maximum of 50,000 records can be exported in a single request.</p>
+     * 
+     * @param request the request parameters of ExportInventoryAsset  ExportInventoryAssetRequest
+     * @return ExportInventoryAssetResponse
+     */
+    @Override
+    public CompletableFuture<ExportInventoryAssetResponse> exportInventoryAsset(ExportInventoryAssetRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("ExportInventoryAsset").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(ExportInventoryAssetResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<ExportInventoryAssetResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Exports all inventory knowledge based on the same filter conditions as SearchInventoryKnowledge. The server generates an XLSX file, uploads it to OSS, and returns a pre-signed download URL valid for 1 hour. Pagination parameters such as Size and Offset are not required. A maximum of 50,000 records can be exported in a single request.</p>
+     * 
+     * @param request the request parameters of ExportInventoryKnowledge  ExportInventoryKnowledgeRequest
+     * @return ExportInventoryKnowledgeResponse
+     */
+    @Override
+    public CompletableFuture<ExportInventoryKnowledgeResponse> exportInventoryKnowledge(ExportInventoryKnowledgeRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("ExportInventoryKnowledge").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(ExportInventoryKnowledgeResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<ExportInventoryKnowledgeResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Analyzes the cause of an SQL error and fixes the error based on the SQL statement, error message, and database ID provided by the user.</p>
      * 
      * @param request the request parameters of FixSqlByMetaAgent  FixSqlByMetaAgentRequest
      * @return FixSqlByMetaAgentResponse
@@ -2017,15 +2294,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <h2>请求说明</h2>
-     * <ul>
-     * <li>该API用于将用户的自然语言问题转换为可执行的SQL查询语句。</li>
-     * <li>用户需要提供数据库ID (<code>dbId</code>) 和实例ID (<code>instanceId</code>)，以及想要查询的问题描述 (<code>question</code>)。</li>
-     * <li>可选参数包括业务知识 (<code>knowledge</code>)、数据库方言 (<code>dialect</code>)、历史消息 (<code>history</code>)、算法级别 (<code>level</code>) 和指定模型名称 (<code>model</code>)。</li>
-     * <li><code>dialect</code> 默认值为 &quot;SQL&quot;，表示生成标准SQL语句；<code>level</code> 默认值为 &quot;base&quot;，代表基础级别的处理。</li>
-     * <li>如果请求中包含多个表且这些表不属于同一个数据库，则返回的 <code>dbId</code> 将为0，表明这是一个跨库查询。</li>
-     * <li>返回结果中除了生成的SQL语句外，还包括了求解时用到的表、引用的知识点、展示用的SQL等信息，方便进一步理解和使用。</li>
-     * </ul>
+     * <p>In addition to the generated SQL statement, the result provides other useful information, such as the tables used, related concepts, and similar SQL.</p>
      * 
      * @param request the request parameters of GenerateSqlFromNL  GenerateSqlFromNLRequest
      * @return GenerateSqlFromNLResponse
@@ -2045,6 +2314,13 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <p>You can call this operation to retrieve approval suggestions generated by a large language model only after a ticket is created.
+     * The OrderId parameter is required.</p>
+     * <blockquote>
+     * <p>You can call the <a href="https://help.aliyun.com/document_detail/144643.html">ListOrders</a> operation to obtain the OrderId parameter of tickets pending approval and determine whether the ticket has been created.</p>
+     * </blockquote>
+     * 
      * @param request the request parameters of GetAIOrderApprovalCommentSSE  GetAIOrderApprovalCommentSSERequest
      * @return GetAIOrderApprovalCommentSSEResponse
      */
@@ -2110,7 +2386,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>You must be a Data Management (DMS) administrator or a database administrator (DBA). For more information about how to view system roles, see <a href="https://help.aliyun.com/document_detail/324212.html">View system roles</a>.</p>
+     * <p>Your system role in Data Management (DMS) is Administrator or DBA. For more information about how to view your system role, see <a href="https://help.aliyun.com/document_detail/324212.html">View my system roles</a>.</p>
      * 
      * @param request the request parameters of GetAuthorityTemplate  GetAuthorityTemplateRequest
      * @return GetAuthorityTemplateResponse
@@ -2425,7 +2701,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>You can call this operation only if the data is imported in security mode in your data import ticket.</p>
+     * <p>This API operation is supported only for data import tickets whose import pattern is safe mode. It does not support data import in the express pattern.</p>
      * 
      * @param request the request parameters of GetDataImportSQL  GetDataImportSQLRequest
      * @return GetDataImportSQLResponse
@@ -2643,6 +2919,27 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Note: Deleting an instance removes it from the DMS instance list only. This operation does not delete or deactivate your instance.</p>
+     * 
+     * @param request the request parameters of GetForecastAgentInstance  GetForecastAgentInstanceRequest
+     * @return GetForecastAgentInstanceResponse
+     */
+    @Override
+    public CompletableFuture<GetForecastAgentInstanceResponse> getForecastAgentInstance(GetForecastAgentInstanceRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("GetForecastAgentInstance").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(GetForecastAgentInstanceResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<GetForecastAgentInstanceResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
      * @param request the request parameters of GetInstance  GetInstanceRequest
      * @return GetInstanceResponse
      */
@@ -2683,7 +2980,28 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>You are a DMS administrator or a database administrator (DBA).</p>
+     * <p>Polls the task status based on the exportTaskId returned by AsyncExportInventoryKnowledge or AsyncExportInventoryAsset. Returns an OSS pre-signed downloadUrl when the status is SUCCESS (signed upon each query), returns an errorMessage when the status is FAILED, and returns no downloadUrl when the status is RUNNING.</p>
+     * 
+     * @param request the request parameters of GetInventoryExportTaskStatus  GetInventoryExportTaskStatusRequest
+     * @return GetInventoryExportTaskStatusResponse
+     */
+    @Override
+    public CompletableFuture<GetInventoryExportTaskStatusResponse> getInventoryExportTaskStatus(GetInventoryExportTaskStatusRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("GetInventoryExportTaskStatus").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(GetInventoryExportTaskStatusResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<GetInventoryExportTaskStatusResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>The user role must be administrator or DBA.</p>
      * 
      * @param request the request parameters of GetLhSpaceByName  GetLhSpaceByNameRequest
      * @return GetLhSpaceByNameResponse
@@ -2722,6 +3040,27 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
+     * <p>Queries whether the current authenticated Alibaba Cloud account has generated trial package purchase records (version=trial), including expired and discontinued records. This does not indicate that the current entitlements are valid. This operation does not accept the UID parameter and does not read internal trial records.</p>
+     * 
+     * @param request the request parameters of GetMetaAgentTrialPurchaseStatus  GetMetaAgentTrialPurchaseStatusRequest
+     * @return GetMetaAgentTrialPurchaseStatusResponse
+     */
+    @Override
+    public CompletableFuture<GetMetaAgentTrialPurchaseStatusResponse> getMetaAgentTrialPurchaseStatus(GetMetaAgentTrialPurchaseStatusRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("GetMetaAgentTrialPurchaseStatus").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(GetMetaAgentTrialPurchaseStatusResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<GetMetaAgentTrialPurchaseStatusResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * <b>description</b> :
      * <p>You can call this operation only for database instances whose control mode is Security Collaboration.</p>
      * 
      * @param request the request parameters of GetMetaTableColumn  GetMetaTableColumnRequest
@@ -2743,7 +3082,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>You can call this operation only for database instances whose control mode is Security Collaboration.</p>
+     * <p>Only database instances in the Security Collaboration control mode can call this API.</p>
      * 
      * @param request the request parameters of GetMetaTableDetailInfo  GetMetaTableDetailInfoRequest
      * @return GetMetaTableDetailInfoResponse
@@ -2802,6 +3141,9 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <p>You can call this operation to obtain the download URL of an attachment only if the attachment was uploaded when the order was created. &gt; You can call the <a href="https://help.aliyun.com/document_detail/465868.html">GetOrderBaseInfo</a> operation and check whether the AttachmentKey parameter is returned to determine whether an attachment was uploaded when the order was created.</p>
+     * 
      * @param request the request parameters of GetOrderAttachmentFile  GetOrderAttachmentFileRequest
      * @return GetOrderAttachmentFileResponse
      */
@@ -2875,7 +3217,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>You can call this operation to query the information about tickets that apply for permissions on databases, tables, and sensitive columns.</p>
+     * <p>This API is applicable for obtaining permissions for: <strong>database-permission</strong>, <strong>table-permission</strong>, and <strong>sensitive column-permission</strong>.</p>
      * 
      * @param request the request parameters of GetPermApplyOrderDetail  GetPermApplyOrderDetailRequest
      * @return GetPermApplyOrderDetailResponse
@@ -3100,7 +3442,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>查询表的字段知识列表，返回每个字段的元信息（类型、可空、自增等）、业务描述、术语、数据标准、安全等级与索引信息</p>
+     * <p>Queries the field knowledge list of a table and returns the metadata (such as type, nullability, and auto-increment), business description, terms, data standards, security level, and index information for each field.</p>
      * 
      * @param request the request parameters of GetTableColumnList  GetTableColumnListRequest
      * @return GetTableColumnListResponse
@@ -3175,7 +3517,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>查询表的业务知识/使用说明，返回 AI 增强业务描述、表业务摘要、关联资产列表，用于辅助语义找表与表用法说明</p>
+     * <p>Queries the business knowledge and usage instructions of a table. Returns AI-enhanced business descriptions, table business summaries, and a list of associated assets to assist with semantic table search and table usage instructions.</p>
      * 
      * @param request the request parameters of GetTableInstructions  GetTableInstructionsRequest
      * @return GetTableInstructionsResponse
@@ -3196,7 +3538,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>查询表的资产知识详情，返回表的基本元信息、AI 增强的业务描述、汇总信息以及字段知识列表</p>
+     * <p>Queries the asset knowledge details of a table and returns the basic metadata, AI-enhanced business descriptions, summary information, and field knowledge list of the table.</p>
      * 
      * @param request the request parameters of GetTableKnowledgeDetails  GetTableKnowledgeDetailsRequest
      * @return GetTableKnowledgeDetailsResponse
@@ -3217,7 +3559,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>This API can be called only for database instances that are enabled for security hosting.</p>
+     * <p>You can call this API only for database instances that have security hosting enabled.</p>
      * 
      * @param request the request parameters of GetTableKnowledgeInfo  GetTableKnowledgeInfoRequest
      * @return GetTableKnowledgeInfoResponse
@@ -3400,7 +3742,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>You must be a database administrator (DBA) or a Data Management (DMS) administrator. For more information about how to view system roles, see <a href="https://help.aliyun.com/document_detail/324212.html">View system roles</a>.</p>
+     * <p>Your system role in Data Management (DMS) is Administrator or DBA. For more information about how to view your system role, see <a href="https://help.aliyun.com/document_detail/324212.html">View my system roles</a>.</p>
      * 
      * @param request the request parameters of GrantTemplateAuthority  GrantTemplateAuthorityRequest
      * @return GrantTemplateAuthorityResponse
@@ -3492,6 +3834,27 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Lists the asset category tree (up to 4 levels) to confirm the target folder ID before mounting.</p>
+     * 
+     * @param request the request parameters of ListAssetCategories  ListAssetCategoriesRequest
+     * @return ListAssetCategoriesResponse
+     */
+    @Override
+    public CompletableFuture<ListAssetCategoriesResponse> listAssetCategories(ListAssetCategoriesRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("ListAssetCategories").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(ListAssetCategoriesResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<ListAssetCategoriesResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
      * @param request the request parameters of ListAuthorityTemplate  ListAuthorityTemplateRequest
      * @return ListAuthorityTemplateResponse
      */
@@ -3576,6 +3939,27 @@ public final class DefaultAsyncClient implements AsyncClient {
             return this.handler.execute(params);
         } catch (Exception e) {
             CompletableFuture<ListAuthorizedUsersForInstanceResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Lists the mounted table assets and the current directory mount path under a specified category.</p>
+     * 
+     * @param request the request parameters of ListCategoryMountedTables  ListCategoryMountedTablesRequest
+     * @return ListCategoryMountedTablesResponse
+     */
+    @Override
+    public CompletableFuture<ListCategoryMountedTablesResponse> listCategoryMountedTables(ListCategoryMountedTablesRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("ListCategoryMountedTables").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(ListCategoryMountedTablesResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<ListCategoryMountedTablesResponse> future = new CompletableFuture<>();
             future.completeExceptionally(e);
             return future;
         }
@@ -3694,7 +4078,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>For more information about the Normal Data Modify feature, see <a href="https://help.aliyun.com/document_detail/58419.html">Change regular data</a>.</p>
+     * <p>For more information about this feature, see <a href="https://help.aliyun.com/document_detail/58419.html">Regular data change</a>.</p>
      * 
      * @param request the request parameters of ListDataCorrectPreCheckDB  ListDataCorrectPreCheckDBRequest
      * @return ListDataCorrectPreCheckDBResponse
@@ -3715,7 +4099,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>For more information about the Normal Data Modify feature, see <a href="https://help.aliyun.com/document_detail/58419.html">Change regular data</a>.</p>
+     * <p>For more information about this feature, see <a href="https://help.aliyun.com/document_detail/58419.html">Regular data change</a>.</p>
      * 
      * @param request the request parameters of ListDataCorrectPreCheckSQL  ListDataCorrectPreCheckSQLRequest
      * @return ListDataCorrectPreCheckSQLResponse
@@ -3736,7 +4120,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>You can call this operation only if the data is imported in security mode in your data import ticket.</p>
+     * <p>This API operation is supported only for data import tickets in safe mode. Data import in express pattern is not supported.</p>
      * 
      * @param request the request parameters of ListDataImportSQLPreCheckDetail  ListDataImportSQLPreCheckDetailRequest
      * @return ListDataImportSQLPreCheckDetailResponse
@@ -3757,7 +4141,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>You can call this operation only if the data is imported in security mode in your data import ticket.</p>
+     * <p>This API operation is supported only for data import tickets whose import pattern is safe mode. It does not support data import in express pattern.</p>
      * 
      * @param request the request parameters of ListDataImportSQLType  ListDataImportSQLTypeRequest
      * @return ListDataImportSQLTypeResponse
@@ -4077,6 +4461,9 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Only database instances in the Secure Collaboration control mode can call this API.</p>
+     * 
      * @param request the request parameters of ListIndexes  ListIndexesRequest
      * @return ListIndexesResponse
      */
@@ -4150,7 +4537,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>对应控制台 /knowledge/job/inventory/list，分页查询当前租户下的资产盘点任务历史，支持按任务 ID、创建人关键词及状态筛选</p>
+     * <p>Corresponds to the /knowledge/job/inventory/list page in the console. Performs a paging query on the history of asset inventory tasks for the current tenant and supports filtering by task ID, creator keyword, and status.</p>
      * 
      * @param request the request parameters of ListInventoryJobs  ListInventoryJobsRequest
      * @return ListInventoryJobsResponse
@@ -4171,9 +4558,9 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>  Before you call this operation, make sure that you have the access permissions on the workspace. If you do not have the access permissions on the workspace, you can contact a DMS administrator, database administrator (DBA), or workspace administrator to add you as a member of the workspace. The <a href="https://help.aliyun.com/document_detail/424759.html">AddLhMembers</a> operation can be called to add a workspace member.</p>
      * <ul>
-     * <li>If you are a DMS administrator or a workspace administrator, you can query the business scenarios and task flows related to a user in a workspace based on the user ID.</li>
+     * <li>Before you begin: You must have access permissions on the target project workspace. If you do not have access permissions on the project workspace, a DMS administrator, DBA, or storage management administrator can invoke <a href="https://help.aliyun.com/document_detail/424759.html">AddLhMembers</a> to add you as a member of the target project workspace.</li>
+     * <li>Additional information: If your user role is DMS administrator or storage management administrator, you can specify a user ID to query the common scenarios and node flow list associated with that user in a project workspace.</li>
      * </ul>
      * 
      * @param request the request parameters of ListLhTaskFlowAndScenario  ListLhTaskFlowAndScenarioRequest
@@ -4356,6 +4743,9 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <p>To query the execution history of the SQL window, call the <a href="https://www.alibabacloud.com/help/en/dms/developer-reference/api-dms-2025-04-14-getsqlconsoleoperationlog">GetSqlConsoleOperationLog</a> operation.</p>
+     * 
      * @param request the request parameters of ListSQLExecAuditLog  ListSQLExecAuditLogRequest
      * @return ListSQLExecAuditLogResponse
      */
@@ -4431,6 +4821,9 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <p>This API is deprecated and no longer maintained. We recommend that you call the <a href="https://help.aliyun.com/document_detail/2539519.html">ListSensitiveColumnInfo</a> operation to obtain information about the desensitization algorithms of sensitive columns.</p>
+     * 
      * @param request the request parameters of ListSensitiveColumns  ListSensitiveColumnsRequest
      * @return ListSensitiveColumnsResponse
      */
@@ -4540,7 +4933,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>You can call this operation only for database instances whose control mode is Security Collaboration.</p>
+     * <p>This API can only be used for database instances where the control mode is set to secure collaboration.</p>
      * 
      * @param request the request parameters of ListTables  ListTablesRequest
      * @return ListTablesResponse
@@ -4815,6 +5208,9 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Only users with the system role of administrator or DBA can call this API.</p>
+     * 
      * @param request the request parameters of ListWorkFlowNodes  ListWorkFlowNodesRequest
      * @return ListWorkFlowNodesResponse
      */
@@ -4851,6 +5247,13 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <h2>Before you begin</h2>
+     * <ul>
+     * <li>A VPC is created.</li>
+     * <li>Logon to the DMS console by using an Alibaba Cloud account or a privileged Resource Access Management (RAM) user, and grant DMS the permissions to access cloud resources (AliyunDMSProcessingDataRolePolicy).</li>
+     * </ul>
+     * 
      * @param request the request parameters of ListWorkspaceUsers  ListWorkspaceUsersRequest
      * @return ListWorkspaceUsersResponse
      */
@@ -4905,6 +5308,9 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <p>This API can be invoked only for database instances whose control mode is Security Collaboration.</p>
+     * 
      * @param request the request parameters of ModifyDataCorrectExecSQL  ModifyDataCorrectExecSQLRequest
      * @return ModifyDataCorrectExecSQLResponse
      */
@@ -4953,6 +5359,27 @@ public final class DefaultAsyncClient implements AsyncClient {
             return this.handler.execute(params);
         } catch (Exception e) {
             CompletableFuture<ModifyInstanceResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Manually mounts a table to a specified business category to correct incorrect category mounting. This operation uses single-mount semantics, which means mounting the table to a new category automatically unmounts it from the old category. The table can only be mounted to a leaf category. If neither CategoryId nor CategoryPath is specified, the operation functions solely as an unmount operation.</p>
+     * 
+     * @param request the request parameters of MountTableToCategory  MountTableToCategoryRequest
+     * @return MountTableToCategoryResponse
+     */
+    @Override
+    public CompletableFuture<MountTableToCategoryResponse> mountTableToCategory(MountTableToCategoryRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("MountTableToCategory").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(MountTableToCategoryResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<MountTableToCategoryResponse> future = new CompletableFuture<>();
             future.completeExceptionally(e);
             return future;
         }
@@ -5194,7 +5621,8 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Prerequisites: You are a DMS administrator or a database administrator (DBA). You can call the <a href="https://help.aliyun.com/document_detail/141938.html">ListUsers</a> or <a href="https://help.aliyun.com/document_detail/147098.html">GetUser</a> operation to query your user role from the RoleIdList parameter that is returned.</p>
+     * <p>Before you begin:
+     * Your user role must be Administrator or DBA. You can call the <a href="https://help.aliyun.com/document_detail/141938.html">ListUsers</a> or <a href="https://help.aliyun.com/document_detail/147098.html">GetUser</a> operation to obtain the RoleIdList of the user role.</p>
      * 
      * @param request the request parameters of RegisterInstance  RegisterInstanceRequest
      * @return RegisterInstanceResponse
@@ -5271,6 +5699,13 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <h2>Prerequisites</h2>
+     * <ul>
+     * <li>A VPC has been created.</li>
+     * <li>Log on to the DMS console using an Alibaba Cloud account (root account) or a RAM user with the required permissions, and grant DMS permissions to access cloud resources (AliyunDMSProcessingDataRolePolicy).</li>
+     * </ul>
+     * 
      * @param request the request parameters of RemoveWorkspaceUser  RemoveWorkspaceUserRequest
      * @return RemoveWorkspaceUserResponse
      */
@@ -5289,6 +5724,9 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <p>This API can be invoked only for database instances whose control mode is Security Collaboration.</p>
+     * 
      * @param request the request parameters of RestartDataCorrectSQLJob  RestartDataCorrectSQLJobRequest
      * @return RestartDataCorrectSQLJobResponse
      */
@@ -5326,7 +5764,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>You can call this operation only for task flows that are suspended.</p>
+     * <p>This operation is applicable only to task flow instances that are paused.</p>
      * 
      * @param request the request parameters of ResumeTaskFlowInstance  ResumeTaskFlowInstanceRequest
      * @return ResumeTaskFlowInstanceResponse
@@ -5346,6 +5784,9 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <p>This API can be invoked only for database instances whose control mode is Security Collaboration.</p>
+     * 
      * @param request the request parameters of RetryDataCorrectPreCheck  RetryDataCorrectPreCheckRequest
      * @return RetryDataCorrectPreCheckResponse
      */
@@ -5440,7 +5881,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>对应控制台 /knowledge/job/inventory/asset，分页查询指定盘点任务产出的表级资产信息，支持关键词筛选与排序</p>
+     * <p>Corresponds to the /knowledge/job/inventory/asset page in the console. Performs a paging query on the table-level asset information generated by a specified inventory task, and supports keyword filtering and sorting.</p>
      * 
      * @param request the request parameters of SearchInventoryAsset  SearchInventoryAssetRequest
      * @return SearchInventoryAssetResponse
@@ -5461,7 +5902,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>分页查询盘点任务产出的知识列表，支持按关键词、知识类型、排序方式等条件筛选</p>
+     * <p>Queries the knowledge list generated by an inventory task by using paging, and supports filtering by conditions such as keywords, knowledge types, and sorting methods.</p>
      * 
      * @param request the request parameters of SearchInventoryKnowledge  SearchInventoryKnowledgeRequest
      * @return SearchInventoryKnowledgeResponse
@@ -5503,7 +5944,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>分页查询某张表相关的资产知识列表，支持按知识类型、关键词等条件筛选，返回 KnowledgeBaseVO 分页结果</p>
+     * <p>Performs a paging query on the asset knowledge list related to a specific table. Supports filtering by conditions such as knowledge type and keywords, and returns KnowledgeBaseVO paging results.</p>
      * 
      * @param request the request parameters of SearchTableAssetKnowledge  SearchTableAssetKnowledgeRequest
      * @return SearchTableAssetKnowledgeResponse
@@ -5524,7 +5965,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>根据用户提供的问题，智能搜索获取表知识</p>
+     * <p>Retrieves table knowledge through intelligent search based on user-provided questions.</p>
      * 
      * @param request the request parameters of SearchTableKnowledge  SearchTableKnowledgeRequest
      * @return SearchTableKnowledgeResponse
@@ -5544,6 +5985,34 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Searches for related tables across databases within a tenant by using natural language without the need to specify a database ID, and returns a list of structured TableKnowledgeVO objects.</p>
+     * 
+     * @param request the request parameters of SearchTenantTableKnowledge  SearchTenantTableKnowledgeRequest
+     * @return SearchTenantTableKnowledgeResponse
+     */
+    @Override
+    public CompletableFuture<SearchTenantTableKnowledgeResponse> searchTenantTableKnowledge(SearchTenantTableKnowledgeRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("SearchTenantTableKnowledge").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(SearchTenantTableKnowledgeResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<SearchTenantTableKnowledgeResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * <b>description</b> :
+     * <h2>Before you begin</h2>
+     * <ul>
+     * <li>A VPC is created.</li>
+     * <li>Logon to the DMS console by using an Alibaba Cloud account or a privileged Resource Access Management (RAM) user, and grant DMS the permissions to access cloud resources (AliyunDMSProcessingDataRolePolicy).</li>
+     * </ul>
+     * 
      * @param request the request parameters of SearchWorkspaceRoles  SearchWorkspaceRolesRequest
      * @return SearchWorkspaceRolesResponse
      */
@@ -5556,6 +6025,27 @@ public final class DefaultAsyncClient implements AsyncClient {
             return this.handler.execute(params);
         } catch (Exception e) {
             CompletableFuture<SearchWorkspaceRolesResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Note: Deleting an instance removes it from the DMS instance list. This operation does not delete or take the instance offline.</p>
+     * 
+     * @param request the request parameters of SetForecastAgentInstance  SetForecastAgentInstanceRequest
+     * @return SetForecastAgentInstanceResponse
+     */
+    @Override
+    public CompletableFuture<SetForecastAgentInstanceResponse> setForecastAgentInstance(SetForecastAgentInstanceRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("SetForecastAgentInstance").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(SetForecastAgentInstanceResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<SetForecastAgentInstanceResponse> future = new CompletableFuture<>();
             future.completeExceptionally(e);
             return future;
         }
@@ -5598,6 +6088,9 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Your system role must be DBA or administrator. For more information about how to view your system role, see <a href="https://help.aliyun.com/document_detail/324212.html">View my system roles</a>.</p>
+     * 
      * @param request the request parameters of SimplyAddInstance  SimplyAddInstanceRequest
      * @return SimplyAddInstanceResponse
      */
@@ -5724,6 +6217,9 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Only database instances in the Security Collaboration management mode can call this API.</p>
+     * 
      * @param request the request parameters of SyncDatabaseMeta  SyncDatabaseMetaRequest
      * @return SyncDatabaseMetaResponse
      */
@@ -5764,11 +6260,52 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <h3><a href="#"></a>Usage notes</h3>
-     * <p>An edge can be created only when the following conditions are met:</p>
+     * <p>Calls this operation to bind a tag to a specified table asset. A DataAgent workspace uses a predefined TagName to identify the workspace and adds tables from DMS-managed data sources to the data center of the workspace.
+     * The type of the asset to be added is table (META_TABLE). In DataAgent scenarios, set both CreateTagIfNotExists and TagSpread to true. This enables automatic creation of the label if it does not exist, and uploads the table label to the parent database.
+     * After the table is added, you can call <a href="https://api.aliyun.com/document/dms-enterprise/2018-11-01/ListTagMetaAsset">ListTagMetaAsset</a> to query the database and table information under the same tag. To query the database list, set MetaType to META_DATABASE. To query the table list under a specific database, set MetaType to META_TABLE and set MetaParentId to the corresponding DMS database ID (dbId). To remove a table from the data center, call UnTagMetaAsset to unbind the tag from the table.</p>
+     * 
+     * @param request the request parameters of TagMetaAsset  TagMetaAssetRequest
+     * @return TagMetaAssetResponse
+     */
+    @Override
+    public CompletableFuture<TagMetaAssetResponse> tagMetaAsset(TagMetaAssetRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("TagMetaAsset").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(TagMetaAssetResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<TagMetaAssetResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of TestInstanceConnection  TestInstanceConnectionRequest
+     * @return TestInstanceConnectionResponse
+     */
+    @Override
+    public CompletableFuture<TestInstanceConnectionResponse> testInstanceConnection(TestInstanceConnectionRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("TestInstanceConnection").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(TestInstanceConnectionResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<TestInstanceConnectionResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * <b>description</b> :
+     * <h3>Before you begin</h3>
+     * <p>The newly added edges must meet the following requirements. Otherwise, the edges cannot be added:</p>
      * <ol>
-     * <li>The start and end nodes of the edge exist in the directed acyclic graph (DAG) of the task flow specified by DagId.</li>
-     * <li>After the edge is created, the DAG does not contain loops.</li>
+     * <li>The specified edge endpoints exist in the task flow DAG specified by DagId. </li>
+     * <li>After the directed edges are added, no cycles exist in the DAG.</li>
      * </ol>
      * 
      * @param request the request parameters of TryRunTaskFlow  TryRunTaskFlowRequest
@@ -5940,7 +6477,32 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>SLA rules take effect after task flows are deployed and published.</p>
+     * <p>Before calling this operation, ensure that the current DMS user has the administrator or DBA role and is granted the dms:UpdateOnlineDDLParams permission. Use the POST method.
+     * Call ListDBTaskSQLJobDetail to obtain the JobDetailId of the target SQL statement before calling this operation to adjust parameters. You can call GetOnlineDDLProgress to view the task progress and current parameters.
+     * Only lock-free structure change tasks that are initializing, executing, or restarting are supported. Parameters cannot be adjusted after the task enters the cutover phase, is paused, or is completed. Native DDL tasks of PolarDB-X are not supported.
+     * A successful call indicates that the parameter modification request has been processed, but it does not mean that the new values are immediately applied to the batch being executed. The parameters take effect in subsequent relevant phases. Avoid frequent concurrent modifications to the same task.
+     * Except for Tid and JobDetailId, you must specify at least one runtime parameter. Unspecified parameters retain their original values. You cannot clear parameters by passing empty values. When modifying the cutover window, you must specify both the start time and end time. You can pass 00:00:00 and 23:59:59 to restore the all-day window.</p>
+     * 
+     * @param request the request parameters of UpdateOnlineDDLParams  UpdateOnlineDDLParamsRequest
+     * @return UpdateOnlineDDLParamsResponse
+     */
+    @Override
+    public CompletableFuture<UpdateOnlineDDLParamsResponse> updateOnlineDDLParams(UpdateOnlineDDLParamsRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("UpdateOnlineDDLParams").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(UpdateOnlineDDLParamsResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<UpdateOnlineDDLParamsResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>SLA rules take effect when the task flow is deployed and published.</p>
      * 
      * @param request the request parameters of UpdateSLARules  UpdateSLARulesRequest
      * @return UpdateSLARulesResponse
@@ -5997,7 +6559,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>You can call this operation to configure a failed task or rerun a task.</p>
+     * <p>You can also call this operation to configure failed nodes and rerun nodes.</p>
      * 
      * @param request the request parameters of UpdateTaskConfig  UpdateTaskConfigRequest
      * @return UpdateTaskConfigResponse
@@ -6018,7 +6580,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>You can call this operation to modify node configurations.</p>
+     * <p>This operation can be used to update node content.</p>
      * 
      * @param request the request parameters of UpdateTaskContent  UpdateTaskContentRequest
      * @return UpdateTaskContentResponse
@@ -6039,7 +6601,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>You can call this operation to modify node configurations.</p>
+     * <p>This API operation modifies the configuration content of a node.</p>
      * 
      * @param request the request parameters of UpdateTaskContentV2  UpdateTaskContentV2Request
      * @return UpdateTaskContentV2Response
@@ -6096,12 +6658,12 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <h3></h3>
-     * <p>The edges can be updated only when the following conditions are met:</p>
+     * <h3>Before you begin</h3>
+     * <p>The edges to be updated must meet the following requirements. Otherwise, the update fails:</p>
      * <ol>
-     * <li>The specified edge exists in the directed acyclic graph (DAG) of the task flow specified by DagId.</li>
-     * <li>The specified edge nodes exist in the DAG of the task flow specified by DagId.</li>
-     * <li>After the update, rings do not exist in the DAG.</li>
+     * <li>The specified edge exists in the task flow DAG specified by DagId. </li>
+     * <li>The specified edge endpoints exist in the task flow DAG specified by DagId. </li>
+     * <li>No cycle exists in the DAG after the update.</li>
      * </ol>
      * 
      * @param request the request parameters of UpdateTaskFlowEdges  UpdateTaskFlowEdgesRequest
@@ -6159,7 +6721,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Note: The new owner of the task flow must belong to the same tenant as the previous owner.</p>
+     * <p>Transfer restriction: The new task flow owner must be under the same tenant.</p>
      * 
      * @param request the request parameters of UpdateTaskFlowOwner  UpdateTaskFlowOwnerRequest
      * @return UpdateTaskFlowOwnerResponse
@@ -6180,7 +6742,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>You can call this operation to perform a full update. For incremental updates, see AddTaskFlowEdges, UpdateTaskFlowEdges, and DeleteTaskFlowEdgesByMultiCondition.</p>
+     * <p>This is a full update operation. To make incremental changes, refer to <a href="https://help.aliyun.com/document_detail/466023.html">AddTaskFlowEdges</a>, <a href="https://help.aliyun.com/document_detail/466026.html">UpdateTaskFlowEdges</a>, and <a href="https://help.aliyun.com/document_detail/466021.html">DeleteTaskFlowEdgesByCondition</a>.</p>
      * 
      * @param request the request parameters of UpdateTaskFlowRelations  UpdateTaskFlowRelationsRequest
      * @return UpdateTaskFlowRelationsResponse
@@ -6201,8 +6763,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>You can call this operation to update the scheduling properties for a task flow in the editing state. You can configure a <strong>timed scheduling</strong> task flow or an <strong>event scheduling</strong> task flow. When you configure a <strong>timed scheduling</strong> task flow, you can choose from one-time scheduling or periodic scheduling. When you configure an <strong>event scheduling</strong> task flow, you can subscribe to task flows or task flow nodes.****\
-     * After you update the scheduling properties, you need to publish and deploy the task flow again. The new task flow instance will run based on the updated scheduling properties.</p>
+     * <p>This operation updates the scheduling settings of a task flow in edit mode. You can configure <strong>timed scheduling</strong>, <strong>periodic scheduling</strong>, and <strong>event scheduling</strong>. <strong>Timed scheduling</strong> supports one-time or periodic scheduling. <strong>Event scheduling</strong> supports subscriptions to task flows and task flow nodes.<br>After the configuration is updated, republish and deploy the task flow. New task flow instances are then scheduled based on the updated scheduling settings.</p>
      * 
      * @param request the request parameters of UpdateTaskFlowSchedule  UpdateTaskFlowScheduleRequest
      * @return UpdateTaskFlowScheduleResponse
@@ -6259,7 +6820,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Only nodes of single-instance SQL assignment, script code, and ECS remote command have output variables.</p>
+     * <p>Only single-instance SQL assignment, script code, and ECS remote command nodes have output variables.</p>
      * 
      * @param request the request parameters of UpdateTaskOutput  UpdateTaskOutputRequest
      * @return UpdateTaskOutputResponse
@@ -6315,6 +6876,42 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * @param request the request parameters of UpdateWorkFlowNode  UpdateWorkFlowNodeRequest
+     * @return UpdateWorkFlowNodeResponse
+     */
+    @Override
+    public CompletableFuture<UpdateWorkFlowNodeResponse> updateWorkFlowNode(UpdateWorkFlowNodeRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("UpdateWorkFlowNode").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(UpdateWorkFlowNodeResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<UpdateWorkFlowNodeResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of UpdateWorkFlowTemplate  UpdateWorkFlowTemplateRequest
+     * @return UpdateWorkFlowTemplateResponse
+     */
+    @Override
+    public CompletableFuture<UpdateWorkFlowTemplateResponse> updateWorkFlowTemplate(UpdateWorkFlowTemplateRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("UpdateWorkFlowTemplate").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(UpdateWorkFlowTemplateResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<UpdateWorkFlowTemplateResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
      * @param request the request parameters of UpdateWorkspace  UpdateWorkspaceRequest
      * @return UpdateWorkspaceResponse
      */
@@ -6333,6 +6930,13 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <h2>Before you begin</h2>
+     * <ul>
+     * <li>A VPC is created.</li>
+     * <li>Logon to the DMS console by using an Alibaba Cloud account or a privileged Resource Access Management (RAM) user, and grant DMS the permissions to access cloud resources (AliyunDMSProcessingDataRolePolicy).</li>
+     * </ul>
+     * 
      * @param request the request parameters of UpdateWorkspaceUser  UpdateWorkspaceUserRequest
      * @return UpdateWorkspaceUserResponse
      */

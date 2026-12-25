@@ -119,7 +119,7 @@ public class ListMetaCategoryResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The list of categories.</p>
+         * CategoryList.
          */
         public Builder categoryList(CategoryList categoryList) {
             this.categoryList = categoryList;

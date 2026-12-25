@@ -119,7 +119,7 @@ public class SearchWorkspaceRolesResponseBody extends TeaModel {
         } 
 
         /**
-         * Data.
+         * <p>Indicates whether the workspace was deleted successfully.</p>
          */
         public Builder data(java.util.List<Data> data) {
             this.data = data;
@@ -127,7 +127,10 @@ public class SearchWorkspaceRolesResponseBody extends TeaModel {
         }
 
         /**
-         * MaxResults.
+         * <p>The total number of workspaces that meet the specified conditions. This parameter is the same as TotalCount.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>20</p>
          */
         public Builder maxResults(Integer maxResults) {
             this.maxResults = maxResults;
@@ -135,7 +138,10 @@ public class SearchWorkspaceRolesResponseBody extends TeaModel {
         }
 
         /**
-         * NextToken.
+         * <p>The next token.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>NesLoKLEdIZrKhDT7I2gS****</p>
          */
         public Builder nextToken(String nextToken) {
             this.nextToken = nextToken;
@@ -154,7 +160,10 @@ public class SearchWorkspaceRolesResponseBody extends TeaModel {
         }
 
         /**
-         * Success.
+         * <p>Indicates whether the request is successful.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder success(Boolean success) {
             this.success = success;
@@ -162,7 +171,10 @@ public class SearchWorkspaceRolesResponseBody extends TeaModel {
         }
 
         /**
-         * TotalCount.
+         * <p>The total number of entries returned for the request. This parameter is optional and is not returned by default.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
          */
         public Builder totalCount(String totalCount) {
             this.totalCount = totalCount;
@@ -254,7 +266,13 @@ public class SearchWorkspaceRolesResponseBody extends TeaModel {
             } 
 
             /**
-             * RoleId.
+             * <p>The role ID.</p>
+             * <blockquote>
+             * <p>Required when the IdentityType parameter is set to ROLE.</p>
+             * </blockquote>
+             * 
+             * <strong>example:</strong>
+             * <p>MANAGER</p>
              */
             public Builder roleId(Long roleId) {
                 this.roleId = roleId;
@@ -262,7 +280,10 @@ public class SearchWorkspaceRolesResponseBody extends TeaModel {
             }
 
             /**
-             * RoleName.
+             * <p>The role name.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>SLBLogDefaultRole</p>
              */
             public Builder roleName(String roleName) {
                 this.roleName = roleName;
@@ -270,7 +291,10 @@ public class SearchWorkspaceRolesResponseBody extends TeaModel {
             }
 
             /**
-             * RoleSource.
+             * <p>The source of the role.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>INNER</p>
              */
             public Builder roleSource(String roleSource) {
                 this.roleSource = roleSource;
@@ -278,7 +302,10 @@ public class SearchWorkspaceRolesResponseBody extends TeaModel {
             }
 
             /**
-             * RoleSourceName.
+             * <p>The name of the source.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>inner</p>
              */
             public Builder roleSourceName(String roleSourceName) {
                 this.roleSourceName = roleSourceName;

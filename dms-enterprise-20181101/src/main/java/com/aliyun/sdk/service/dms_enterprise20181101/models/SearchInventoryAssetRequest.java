@@ -153,6 +153,7 @@ public class SearchInventoryAssetRequest extends Request {
         }
 
         /**
+         * <p>The ID of the inventory task.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -165,7 +166,10 @@ public class SearchInventoryAssetRequest extends Request {
         }
 
         /**
-         * Offset.
+         * <p>The pagination offset. Default value: 0.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>0</p>
          */
         public Builder offset(Integer offset) {
             this.putQueryParameter("Offset", offset);
@@ -174,7 +178,10 @@ public class SearchInventoryAssetRequest extends Request {
         }
 
         /**
-         * Query.
+         * <p>The search keyword used for fuzzy matching of asset information such as table names.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>order</p>
          */
         public Builder query(String query) {
             this.putQueryParameter("Query", query);
@@ -183,7 +190,10 @@ public class SearchInventoryAssetRequest extends Request {
         }
 
         /**
-         * Size.
+         * <p>The number of entries to return on each page. Default value: 20. Maximum value: 100.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>20</p>
          */
         public Builder size(Integer size) {
             this.putQueryParameter("Size", size);
@@ -192,7 +202,10 @@ public class SearchInventoryAssetRequest extends Request {
         }
 
         /**
-         * SortBy.
+         * <p>The field by which to sort the results. Valid values: confidence and entityId. Default value: confidence.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>confidence</p>
          */
         public Builder sortBy(String sortBy) {
             this.putQueryParameter("SortBy", sortBy);
@@ -201,7 +214,10 @@ public class SearchInventoryAssetRequest extends Request {
         }
 
         /**
-         * SortOrder.
+         * <p>The sort order. Valid values: asc for ascending order and desc for descending order. Default value: desc.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>desc</p>
          */
         public Builder sortOrder(String sortOrder) {
             this.putQueryParameter("SortOrder", sortOrder);

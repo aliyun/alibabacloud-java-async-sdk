@@ -80,7 +80,10 @@ public class UpdateWorkspaceUserResponseBody extends TeaModel {
         } 
 
         /**
-         * Data.
+         * <p>The dataset.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder data(Boolean data) {
             this.data = data;
@@ -99,7 +102,10 @@ public class UpdateWorkspaceUserResponseBody extends TeaModel {
         }
 
         /**
-         * Success.
+         * <p>Indicates whether the request is successful.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder success(Boolean success) {
             this.success = success;

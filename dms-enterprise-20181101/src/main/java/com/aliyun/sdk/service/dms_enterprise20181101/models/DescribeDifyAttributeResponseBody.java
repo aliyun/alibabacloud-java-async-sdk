@@ -227,11 +227,26 @@ public class DescribeDifyAttributeResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("AppUuid")
         private String appUuid;
 
+        @com.aliyun.core.annotation.NameInMap("BackupVSwitchId")
+        private String backupVSwitchId;
+
         @com.aliyun.core.annotation.NameInMap("BillingInstanceId")
         private String billingInstanceId;
 
         @com.aliyun.core.annotation.NameInMap("ChargeType")
         private String chargeType;
+
+        @com.aliyun.core.annotation.NameInMap("DbManageType")
+        private String dbManageType;
+
+        @com.aliyun.core.annotation.NameInMap("DbResourceId")
+        private Integer dbResourceId;
+
+        @com.aliyun.core.annotation.NameInMap("DbResourceName")
+        private String dbResourceName;
+
+        @com.aliyun.core.annotation.NameInMap("DbResourceSpec")
+        private String dbResourceSpec;
 
         @com.aliyun.core.annotation.NameInMap("DifyInstanceId")
         private String difyInstanceId;
@@ -239,8 +254,23 @@ public class DescribeDifyAttributeResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("DifyInstanceName")
         private String difyInstanceName;
 
+        @com.aliyun.core.annotation.NameInMap("Edition")
+        private String edition;
+
         @com.aliyun.core.annotation.NameInMap("ExpireTime")
         private Long expireTime;
+
+        @com.aliyun.core.annotation.NameInMap("KvStoreResourceId")
+        private Integer kvStoreResourceId;
+
+        @com.aliyun.core.annotation.NameInMap("KvStoreResourceName")
+        private String kvStoreResourceName;
+
+        @com.aliyun.core.annotation.NameInMap("KvStoreResourceSpec")
+        private String kvStoreResourceSpec;
+
+        @com.aliyun.core.annotation.NameInMap("MajorVersion")
+        private String majorVersion;
 
         @com.aliyun.core.annotation.NameInMap("RegionId")
         private String regionId;
@@ -263,6 +293,15 @@ public class DescribeDifyAttributeResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("VSwitchId")
         private String vSwitchId;
 
+        @com.aliyun.core.annotation.NameInMap("VectordbResourceId")
+        private Integer vectordbResourceId;
+
+        @com.aliyun.core.annotation.NameInMap("VectordbResourceName")
+        private String vectordbResourceName;
+
+        @com.aliyun.core.annotation.NameInMap("VectordbResourceSpec")
+        private String vectordbResourceSpec;
+
         @com.aliyun.core.annotation.NameInMap("VpcId")
         private String vpcId;
 
@@ -275,11 +314,21 @@ public class DescribeDifyAttributeResponseBody extends TeaModel {
         private Root(Builder builder) {
             this.appType = builder.appType;
             this.appUuid = builder.appUuid;
+            this.backupVSwitchId = builder.backupVSwitchId;
             this.billingInstanceId = builder.billingInstanceId;
             this.chargeType = builder.chargeType;
+            this.dbManageType = builder.dbManageType;
+            this.dbResourceId = builder.dbResourceId;
+            this.dbResourceName = builder.dbResourceName;
+            this.dbResourceSpec = builder.dbResourceSpec;
             this.difyInstanceId = builder.difyInstanceId;
             this.difyInstanceName = builder.difyInstanceName;
+            this.edition = builder.edition;
             this.expireTime = builder.expireTime;
+            this.kvStoreResourceId = builder.kvStoreResourceId;
+            this.kvStoreResourceName = builder.kvStoreResourceName;
+            this.kvStoreResourceSpec = builder.kvStoreResourceSpec;
+            this.majorVersion = builder.majorVersion;
             this.regionId = builder.regionId;
             this.replicas = builder.replicas;
             this.resourceQuota = builder.resourceQuota;
@@ -287,6 +336,9 @@ public class DescribeDifyAttributeResponseBody extends TeaModel {
             this.status = builder.status;
             this.storageType = builder.storageType;
             this.vSwitchId = builder.vSwitchId;
+            this.vectordbResourceId = builder.vectordbResourceId;
+            this.vectordbResourceName = builder.vectordbResourceName;
+            this.vectordbResourceSpec = builder.vectordbResourceSpec;
             this.vpcId = builder.vpcId;
             this.workspaceId = builder.workspaceId;
             this.zoneId = builder.zoneId;
@@ -315,6 +367,13 @@ public class DescribeDifyAttributeResponseBody extends TeaModel {
         }
 
         /**
+         * @return backupVSwitchId
+         */
+        public String getBackupVSwitchId() {
+            return this.backupVSwitchId;
+        }
+
+        /**
          * @return billingInstanceId
          */
         public String getBillingInstanceId() {
@@ -326,6 +385,34 @@ public class DescribeDifyAttributeResponseBody extends TeaModel {
          */
         public String getChargeType() {
             return this.chargeType;
+        }
+
+        /**
+         * @return dbManageType
+         */
+        public String getDbManageType() {
+            return this.dbManageType;
+        }
+
+        /**
+         * @return dbResourceId
+         */
+        public Integer getDbResourceId() {
+            return this.dbResourceId;
+        }
+
+        /**
+         * @return dbResourceName
+         */
+        public String getDbResourceName() {
+            return this.dbResourceName;
+        }
+
+        /**
+         * @return dbResourceSpec
+         */
+        public String getDbResourceSpec() {
+            return this.dbResourceSpec;
         }
 
         /**
@@ -343,10 +430,45 @@ public class DescribeDifyAttributeResponseBody extends TeaModel {
         }
 
         /**
+         * @return edition
+         */
+        public String getEdition() {
+            return this.edition;
+        }
+
+        /**
          * @return expireTime
          */
         public Long getExpireTime() {
             return this.expireTime;
+        }
+
+        /**
+         * @return kvStoreResourceId
+         */
+        public Integer getKvStoreResourceId() {
+            return this.kvStoreResourceId;
+        }
+
+        /**
+         * @return kvStoreResourceName
+         */
+        public String getKvStoreResourceName() {
+            return this.kvStoreResourceName;
+        }
+
+        /**
+         * @return kvStoreResourceSpec
+         */
+        public String getKvStoreResourceSpec() {
+            return this.kvStoreResourceSpec;
+        }
+
+        /**
+         * @return majorVersion
+         */
+        public String getMajorVersion() {
+            return this.majorVersion;
         }
 
         /**
@@ -399,6 +521,27 @@ public class DescribeDifyAttributeResponseBody extends TeaModel {
         }
 
         /**
+         * @return vectordbResourceId
+         */
+        public Integer getVectordbResourceId() {
+            return this.vectordbResourceId;
+        }
+
+        /**
+         * @return vectordbResourceName
+         */
+        public String getVectordbResourceName() {
+            return this.vectordbResourceName;
+        }
+
+        /**
+         * @return vectordbResourceSpec
+         */
+        public String getVectordbResourceSpec() {
+            return this.vectordbResourceSpec;
+        }
+
+        /**
          * @return vpcId
          */
         public String getVpcId() {
@@ -422,11 +565,21 @@ public class DescribeDifyAttributeResponseBody extends TeaModel {
         public static final class Builder {
             private String appType; 
             private String appUuid; 
+            private String backupVSwitchId; 
             private String billingInstanceId; 
             private String chargeType; 
+            private String dbManageType; 
+            private Integer dbResourceId; 
+            private String dbResourceName; 
+            private String dbResourceSpec; 
             private String difyInstanceId; 
             private String difyInstanceName; 
+            private String edition; 
             private Long expireTime; 
+            private Integer kvStoreResourceId; 
+            private String kvStoreResourceName; 
+            private String kvStoreResourceSpec; 
+            private String majorVersion; 
             private String regionId; 
             private String replicas; 
             private String resourceQuota; 
@@ -434,6 +587,9 @@ public class DescribeDifyAttributeResponseBody extends TeaModel {
             private String status; 
             private String storageType; 
             private String vSwitchId; 
+            private Integer vectordbResourceId; 
+            private String vectordbResourceName; 
+            private String vectordbResourceSpec; 
             private String vpcId; 
             private String workspaceId; 
             private String zoneId; 
@@ -444,11 +600,21 @@ public class DescribeDifyAttributeResponseBody extends TeaModel {
             private Builder(Root model) {
                 this.appType = model.appType;
                 this.appUuid = model.appUuid;
+                this.backupVSwitchId = model.backupVSwitchId;
                 this.billingInstanceId = model.billingInstanceId;
                 this.chargeType = model.chargeType;
+                this.dbManageType = model.dbManageType;
+                this.dbResourceId = model.dbResourceId;
+                this.dbResourceName = model.dbResourceName;
+                this.dbResourceSpec = model.dbResourceSpec;
                 this.difyInstanceId = model.difyInstanceId;
                 this.difyInstanceName = model.difyInstanceName;
+                this.edition = model.edition;
                 this.expireTime = model.expireTime;
+                this.kvStoreResourceId = model.kvStoreResourceId;
+                this.kvStoreResourceName = model.kvStoreResourceName;
+                this.kvStoreResourceSpec = model.kvStoreResourceSpec;
+                this.majorVersion = model.majorVersion;
                 this.regionId = model.regionId;
                 this.replicas = model.replicas;
                 this.resourceQuota = model.resourceQuota;
@@ -456,6 +622,9 @@ public class DescribeDifyAttributeResponseBody extends TeaModel {
                 this.status = model.status;
                 this.storageType = model.storageType;
                 this.vSwitchId = model.vSwitchId;
+                this.vectordbResourceId = model.vectordbResourceId;
+                this.vectordbResourceName = model.vectordbResourceName;
+                this.vectordbResourceSpec = model.vectordbResourceSpec;
                 this.vpcId = model.vpcId;
                 this.workspaceId = model.workspaceId;
                 this.zoneId = model.zoneId;
@@ -478,6 +647,14 @@ public class DescribeDifyAttributeResponseBody extends TeaModel {
             }
 
             /**
+             * BackupVSwitchId.
+             */
+            public Builder backupVSwitchId(String backupVSwitchId) {
+                this.backupVSwitchId = backupVSwitchId;
+                return this;
+            }
+
+            /**
              * BillingInstanceId.
              */
             public Builder billingInstanceId(String billingInstanceId) {
@@ -490,6 +667,38 @@ public class DescribeDifyAttributeResponseBody extends TeaModel {
              */
             public Builder chargeType(String chargeType) {
                 this.chargeType = chargeType;
+                return this;
+            }
+
+            /**
+             * DbManageType.
+             */
+            public Builder dbManageType(String dbManageType) {
+                this.dbManageType = dbManageType;
+                return this;
+            }
+
+            /**
+             * DbResourceId.
+             */
+            public Builder dbResourceId(Integer dbResourceId) {
+                this.dbResourceId = dbResourceId;
+                return this;
+            }
+
+            /**
+             * DbResourceName.
+             */
+            public Builder dbResourceName(String dbResourceName) {
+                this.dbResourceName = dbResourceName;
+                return this;
+            }
+
+            /**
+             * DbResourceSpec.
+             */
+            public Builder dbResourceSpec(String dbResourceSpec) {
+                this.dbResourceSpec = dbResourceSpec;
                 return this;
             }
 
@@ -510,10 +719,50 @@ public class DescribeDifyAttributeResponseBody extends TeaModel {
             }
 
             /**
+             * Edition.
+             */
+            public Builder edition(String edition) {
+                this.edition = edition;
+                return this;
+            }
+
+            /**
              * ExpireTime.
              */
             public Builder expireTime(Long expireTime) {
                 this.expireTime = expireTime;
+                return this;
+            }
+
+            /**
+             * KvStoreResourceId.
+             */
+            public Builder kvStoreResourceId(Integer kvStoreResourceId) {
+                this.kvStoreResourceId = kvStoreResourceId;
+                return this;
+            }
+
+            /**
+             * KvStoreResourceName.
+             */
+            public Builder kvStoreResourceName(String kvStoreResourceName) {
+                this.kvStoreResourceName = kvStoreResourceName;
+                return this;
+            }
+
+            /**
+             * KvStoreResourceSpec.
+             */
+            public Builder kvStoreResourceSpec(String kvStoreResourceSpec) {
+                this.kvStoreResourceSpec = kvStoreResourceSpec;
+                return this;
+            }
+
+            /**
+             * MajorVersion.
+             */
+            public Builder majorVersion(String majorVersion) {
+                this.majorVersion = majorVersion;
                 return this;
             }
 
@@ -570,6 +819,30 @@ public class DescribeDifyAttributeResponseBody extends TeaModel {
              */
             public Builder vSwitchId(String vSwitchId) {
                 this.vSwitchId = vSwitchId;
+                return this;
+            }
+
+            /**
+             * VectordbResourceId.
+             */
+            public Builder vectordbResourceId(Integer vectordbResourceId) {
+                this.vectordbResourceId = vectordbResourceId;
+                return this;
+            }
+
+            /**
+             * VectordbResourceName.
+             */
+            public Builder vectordbResourceName(String vectordbResourceName) {
+                this.vectordbResourceName = vectordbResourceName;
+                return this;
+            }
+
+            /**
+             * VectordbResourceSpec.
+             */
+            public Builder vectordbResourceSpec(String vectordbResourceSpec) {
+                this.vectordbResourceSpec = vectordbResourceSpec;
                 return this;
             }
 

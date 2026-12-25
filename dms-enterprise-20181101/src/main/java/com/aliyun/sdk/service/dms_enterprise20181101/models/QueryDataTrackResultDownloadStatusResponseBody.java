@@ -106,7 +106,7 @@ public class QueryDataTrackResultDownloadStatusResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The error code returned if the request failed.</p>
+         * <p>The error code.</p>
          * 
          * <strong>example:</strong>
          * <p>UnknownError</p>
@@ -117,7 +117,7 @@ public class QueryDataTrackResultDownloadStatusResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The error message returned if the request failed.</p>
+         * <p>The error message.</p>
          * 
          * <strong>example:</strong>
          * <p>UnknownError</p>
@@ -128,7 +128,7 @@ public class QueryDataTrackResultDownloadStatusResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the request.</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>0C1CB646-1DE4-4AD0-B4A4-7D47DD52E931</p>
@@ -139,7 +139,7 @@ public class QueryDataTrackResultDownloadStatusResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The information about the download progress.</p>
+         * <p>The download progress information.</p>
          */
         public Builder statusResult(StatusResult statusResult) {
             this.statusResult = statusResult;
@@ -248,11 +248,11 @@ public class QueryDataTrackResultDownloadStatusResponseBody extends TeaModel {
             /**
              * <p>The status of the download task. Valid values:</p>
              * <ul>
-             * <li><strong>INIT</strong>: The download task is being initialized.</li>
-             * <li><strong>LISTING</strong>: The download task is in a transient intermediate state during the initialization.</li>
-             * <li><strong>DOWNLOADING</strong>: The download task is being processed.</li>
-             * <li><strong>DOWNLOAD_SUCCESS</strong>: The download task was successfully processed.</li>
-             * <li><strong>DOWNLOAD_FAIL</strong>: The download task failed.</li>
+             * <li><strong>INIT</strong>: The task is initialized.</li>
+             * <li><strong>LISTING</strong>: The task is being initialized. This is a transient intermediate state.</li>
+             * <li><strong>DOWNLOADING</strong>: The download is in progress.</li>
+             * <li><strong>DOWNLOAD_SUCCESS</strong>: The download succeeded.</li>
+             * <li><strong>DOWNLOAD_FAIL</strong>: The download failed.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -264,7 +264,7 @@ public class QueryDataTrackResultDownloadStatusResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The URL that is used to download data tracking logs. This parameter is returned only when the value of DownloadStatus is DOWNLOAD_SUCCESS.</p>
+             * <p>The download URL. This parameter is returned only when the status of the download task is DOWNLOAD_SUCCESS.</p>
              * 
              * <strong>example:</strong>
              * <p><a href="https://idbsaasstore.oss-cn-zhangjiakou.aliyuncs.com/****_REDO_31201_207.zip?Expires=1682239593&OSSAccessKeyId=****&Signature=">https://idbsaasstore.oss-cn-zhangjiakou.aliyuncs.com/****_REDO_31201_207.zip?Expires=1682239593&amp;OSSAccessKeyId=****&amp;Signature=</a>****</p>
@@ -275,7 +275,7 @@ public class QueryDataTrackResultDownloadStatusResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The description of the state.</p>
+             * <p>The status description.</p>
              * 
              * <strong>example:</strong>
              * <p>SUCCESS</p>
@@ -286,7 +286,7 @@ public class QueryDataTrackResultDownloadStatusResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The total number of entries returned.</p>
+             * <p>The total number of records.</p>
              * 
              * <strong>example:</strong>
              * <p>69</p>

@@ -178,7 +178,7 @@ public class ListUsersResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The details of users.</p>
+         * UserList.
          */
         public Builder userList(UserList userList) {
             this.userList = userList;
@@ -560,10 +560,7 @@ public class ListUsersResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The number of queries that were performed on the current day.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>0</p>
+             * CurExecuteCount.
              */
             public Builder curExecuteCount(Long curExecuteCount) {
                 this.curExecuteCount = curExecuteCount;
@@ -571,10 +568,7 @@ public class ListUsersResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of rows that were queried on the current day.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>0</p>
+             * CurResultCount.
              */
             public Builder curResultCount(Long curResultCount) {
                 this.curResultCount = curResultCount;
@@ -582,18 +576,7 @@ public class ListUsersResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The DingTalk chatbot URL that is used to receive notifications.</p>
-             * <blockquote>
-             * </blockquote>
-             * <ul>
-             * <li><p>The system returns this parameter if you have set a DingTalk chatbot URL in the console. To set a DingTalk chatbot URL in the console, move the pointer over the profile picture in the upper-right corner and click the Edit icon next to <strong>Notice</strong>.</p>
-             * </li>
-             * <li><p>The system does not return this parameter if you have not set a DingTalk chatbot URL.</p>
-             * </li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p><a href="https://XXX.dingtalk.com/robot/send?access_token=9b7a4a562cbe7fcdea9962afac7b9d7b4504d564948083419750f9cafa78e4ef">https://XXX.dingtalk.com/robot/send?access_token=9b7a4a562cbe7fcdea9962afac7b9d7b4504d564948083419750f9cafa78e4ef</a></p>
+             * DingRobot.
              */
             public Builder dingRobot(String dingRobot) {
                 this.dingRobot = dingRobot;
@@ -601,18 +584,7 @@ public class ListUsersResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The email address that is used to receive notifications.</p>
-             * <blockquote>
-             * </blockquote>
-             * <ul>
-             * <li><p>The system returns this parameter if you have set an email address in the console. To set an email address in the console, move the pointer over the profile picture in the upper-right corner and click the Edit icon next to <strong>Notice</strong>.</p>
-             * </li>
-             * <li><p>The system does not return this parameter if you have not set an email address.</p>
-             * </li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p><a href="mailto:username@example.com">username@example.com</a></p>
+             * Email.
              */
             public Builder email(String email) {
                 this.email = email;
@@ -620,10 +592,7 @@ public class ListUsersResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the user last logged on to the console.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>2021-11-08 13:43:43</p>
+             * LastLoginTime.
              */
             public Builder lastLoginTime(String lastLoginTime) {
                 this.lastLoginTime = lastLoginTime;
@@ -631,10 +600,7 @@ public class ListUsersResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The maximum number of queries that can be performed on the current day.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>2000</p>
+             * MaxExecuteCount.
              */
             public Builder maxExecuteCount(Long maxExecuteCount) {
                 this.maxExecuteCount = maxExecuteCount;
@@ -642,10 +608,7 @@ public class ListUsersResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The maximum number of rows that can be queried on the current day.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>50000</p>
+             * MaxResultCount.
              */
             public Builder maxResultCount(Long maxResultCount) {
                 this.maxResultCount = maxResultCount;
@@ -653,18 +616,7 @@ public class ListUsersResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The mobile phone number of the user.</p>
-             * <blockquote>
-             * </blockquote>
-             * <ul>
-             * <li><p>The system returns this parameter if you have set a mobile phone number in the console. To set a mobile phone number in the console, move the pointer over the profile picture in the upper-right corner and click the Edit icon next to <strong>Notice</strong>.</p>
-             * </li>
-             * <li><p>The system does not return this parameter if you have not set a mobile phone number.</p>
-             * </li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>1389999****</p>
+             * Mobile.
              */
             public Builder mobile(String mobile) {
                 this.mobile = mobile;
@@ -672,10 +624,7 @@ public class ListUsersResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The nickname of the user.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>test_NickName</p>
+             * NickName.
              */
             public Builder nickName(String nickName) {
                 this.nickName = nickName;
@@ -683,17 +632,7 @@ public class ListUsersResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The notification method. The system returns one or more values. Valid values:</p>
-             * <ul>
-             * <li><strong>SMS</strong>: text message</li>
-             * <li><strong>EMAIL</strong>: email.</li>
-             * <li><strong>DINGDING</strong>: DingTalk.</li>
-             * <li><strong>DINGROBOT</strong>: DingTalk chatbot.</li>
-             * <li><strong>WEBHOOK</strong>: webhook.</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>DINGROBOT</p>
+             * NotificationMode.
              */
             public Builder notificationMode(String notificationMode) {
                 this.notificationMode = notificationMode;
@@ -701,10 +640,7 @@ public class ListUsersResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the Alibaba Cloud account of the user.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>140692647406****</p>
+             * ParentUid.
              */
             public Builder parentUid(String parentUid) {
                 this.parentUid = parentUid;
@@ -712,7 +648,7 @@ public class ListUsersResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The IDs of the roles.</p>
+             * RoleIdList.
              */
             public Builder roleIdList(RoleIdList roleIdList) {
                 this.roleIdList = roleIdList;
@@ -720,7 +656,7 @@ public class ListUsersResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The names of roles.</p>
+             * RoleNameList.
              */
             public Builder roleNameList(RoleNameList roleNameList) {
                 this.roleNameList = roleNameList;
@@ -728,14 +664,7 @@ public class ListUsersResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The signature method that is used to secure connections when a webhook URL is used. Valid values:</p>
-             * <ul>
-             * <li><strong>NONE</strong>: no signature.</li>
-             * <li><strong>HMAC_SHA1</strong>: HMAC_SHA1.</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>HMAC_SHA1</p>
+             * SignatureMethod.
              */
             public Builder signatureMethod(String signatureMethod) {
                 this.signatureMethod = signatureMethod;
@@ -743,15 +672,7 @@ public class ListUsersResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The status of the user. Valid values:</p>
-             * <ul>
-             * <li><strong>NORMAL</strong>: The user is normal.</li>
-             * <li><strong>DISABLE</strong>: The user is disabled.</li>
-             * <li><strong>DELETE</strong>: The user is deleted.</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>NORMAL</p>
+             * State.
              */
             public Builder state(String state) {
                 this.state = state;
@@ -759,10 +680,7 @@ public class ListUsersResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the Alibaba Cloud account.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>167382665015****</p>
+             * Uid.
              */
             public Builder uid(String uid) {
                 this.uid = uid;
@@ -770,10 +688,7 @@ public class ListUsersResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the user.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>8****</p>
+             * UserId.
              */
             public Builder userId(String userId) {
                 this.userId = userId;
@@ -781,18 +696,7 @@ public class ListUsersResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The webhook URL that is used to receive notifications.</p>
-             * <blockquote>
-             * </blockquote>
-             * <ul>
-             * <li><p>If you have set a webhook URL, DMS sends notifications to the specified URL.</p>
-             * </li>
-             * <li><p>The system does not return this parameter if you have not set a webhook URL.</p>
-             * </li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p><a href="http://dms-XXX.aliyun.com:8">http://dms-XXX.aliyun.com:8</a>***</p>
+             * Webhook.
              */
             public Builder webhook(String webhook) {
                 this.webhook = webhook;

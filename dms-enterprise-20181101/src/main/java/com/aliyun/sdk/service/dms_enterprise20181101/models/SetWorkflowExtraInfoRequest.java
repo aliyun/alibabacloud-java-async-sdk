@@ -195,10 +195,12 @@ public class SetWorkflowExtraInfoRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether the Sign button is displayed in the ticket approval section of the DMS console for a third-party approval workflow. Valid values:</p>
+         * <p>Specifies whether to display the Add Approver button in the DMS ticket approval area when a third-party approval flow is used to approve tickets. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong> (default): The Sign button is displayed.</li>
-         * <li><strong>false</strong>: The Sign button is not displayed.</li>
+         * <li><p><strong>true</strong> (default): The Add Approver button is displayed in the DMS console.</p>
+         * </li>
+         * <li><p><strong>false</strong>: The Add Approver button is not displayed in the DMS ticket approval area.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -211,10 +213,12 @@ public class SetWorkflowExtraInfoRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether the Agree button is displayed in the ticket approval section of the DMS console for a third-party approval workflow. Valid values:</p>
+         * <p>Specifies whether to display the Approve button in the DMS ticket approval area when a third-party approval flow is used to approve tickets. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong> (default): The Agree button is displayed.</li>
-         * <li><strong>false</strong>: The Agree button is not displayed.</li>
+         * <li><p><strong>true</strong> (default): The Approve button is displayed in the DMS console.</p>
+         * </li>
+         * <li><p><strong>false</strong>: The Approve button is not displayed in the DMS ticket approval area.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -227,10 +231,12 @@ public class SetWorkflowExtraInfoRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether the Revoke button is displayed in the ticket approval section of the DMS console for a third-party approval workflow. Valid values:</p>
+         * <p>Specifies whether to display the Cancel button in the DMS ticket approval area when a third-party approval flow is used to approve tickets. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong> (default): The Revoke button is displayed.</li>
-         * <li><strong>false</strong>: The Revoke button is not displayed.</li>
+         * <li><p><strong>true</strong> (default): The Cancel button is displayed in the DMS ticket approval area.</p>
+         * </li>
+         * <li><p><strong>false</strong>: The Cancel button is not displayed in the DMS ticket approval area.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -243,10 +249,12 @@ public class SetWorkflowExtraInfoRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether the Reject button is displayed in the ticket approval section of the DMS console for a third-party approval workflow. Valid values:</p>
+         * <p>Specifies whether to display the Reject button in the DMS ticket approval area when a third-party approval flow is used to approve tickets. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong> (default): The Reject button is displayed.</li>
-         * <li><strong>false</strong>: The Reject button is not displayed.</li>
+         * <li><p><strong>true</strong> (default): The Reject button is displayed in the DMS console.</p>
+         * </li>
+         * <li><p><strong>false</strong>: The Reject button is not displayed in the DMS ticket approval area.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -259,10 +267,12 @@ public class SetWorkflowExtraInfoRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether the Forward button is displayed in the ticket approval section of the DMS console for a third-party approval workflow. Valid values:</p>
+         * <p>Specifies whether to display the Transfer button in the DMS ticket approval area when a third-party approval flow is used to approve tickets. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong> (default): The Forward button is displayed.</li>
-         * <li><strong>false</strong>: The Forward button is not displayed.</li>
+         * <li><p><strong>true</strong> (default): The Transfer button is displayed in the DMS console.</p>
+         * </li>
+         * <li><p><strong>false</strong>: The Transfer button is not displayed in the DMS ticket approval area.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -275,7 +285,7 @@ public class SetWorkflowExtraInfoRequest extends Request {
         }
 
         /**
-         * <p>The remarks of approval workflow for third parties.</p>
+         * <p>The comment on the third-party approval flow.</p>
          * 
          * <strong>example:</strong>
          * <p>test</p>
@@ -287,7 +297,7 @@ public class SetWorkflowExtraInfoRequest extends Request {
         }
 
         /**
-         * <p>The link of approval workflow for third parties.</p>
+         * <p>The URL of the third-party approval flow.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="https://xxx">https://xxx</a></p>
@@ -299,9 +309,9 @@ public class SetWorkflowExtraInfoRequest extends Request {
         }
 
         /**
-         * <p>The ID of the tenant.</p>
+         * <p>The tenant ID.</p>
          * <blockquote>
-         * <p> To view the ID of the tenant, go to the DMS console and move the pointer over the profile picture in the upper-right corner. For more information, see the <a href="https://help.aliyun.com/document_detail/181330.html">View information about the current tenant</a> section of the &quot;Manage DMS tenants&quot; topic.</p>
+         * <p>You can obtain the tenant ID by moving the pointer over the profile picture in the upper-right corner of the DMS console. For more information, see <a href="https://help.aliyun.com/document_detail/181330.html">View tenant information</a>.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -314,7 +324,7 @@ public class SetWorkflowExtraInfoRequest extends Request {
         }
 
         /**
-         * <p>The ID of the approval workflow. You can call the <a href="https://help.aliyun.com/document_detail/144642.html">GetOrderBaseInfo</a> operation to query the ID of the approval workflow.</p>
+         * <p>The ID of the approval flow. You can call the <a href="https://help.aliyun.com/document_detail/144642.html">GetOrderBaseInfo</a> operation to obtain the value of this parameter.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

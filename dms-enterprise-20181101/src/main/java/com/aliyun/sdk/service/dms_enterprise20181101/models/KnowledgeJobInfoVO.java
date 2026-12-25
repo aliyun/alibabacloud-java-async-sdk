@@ -184,7 +184,10 @@ public class KnowledgeJobInfoVO extends TeaModel {
         } 
 
         /**
-         * CreateTime.
+         * <p>The creation time of the task. The format is yyyy-MM-dd HH:mm:ss.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2026-10-22 10:00:00</p>
          */
         public Builder createTime(String createTime) {
             this.createTime = createTime;
@@ -192,7 +195,10 @@ public class KnowledgeJobInfoVO extends TeaModel {
         }
 
         /**
-         * Creator.
+         * <p>The creator of the task.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Sample user</p>
          */
         public Builder creator(String creator) {
             this.creator = creator;
@@ -200,7 +206,10 @@ public class KnowledgeJobInfoVO extends TeaModel {
         }
 
         /**
-         * Description.
+         * <p>The description of the task provided when the task is created.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Inventory the business knowledge of the order database</p>
          */
         public Builder description(String description) {
             this.description = description;
@@ -208,7 +217,10 @@ public class KnowledgeJobInfoVO extends TeaModel {
         }
 
         /**
-         * EndTime.
+         * <p>The end time of the task. The format is yyyy-MM-dd HH:mm:ss.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2026-10-22 10:30:00</p>
          */
         public Builder endTime(String endTime) {
             this.endTime = endTime;
@@ -216,7 +228,10 @@ public class KnowledgeJobInfoVO extends TeaModel {
         }
 
         /**
-         * JobId.
+         * <p>The ID of the knowledge inventory task.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
          */
         public Builder jobId(Integer jobId) {
             this.jobId = jobId;
@@ -224,7 +239,10 @@ public class KnowledgeJobInfoVO extends TeaModel {
         }
 
         /**
-         * KnowledgeCnt.
+         * <p>The number of knowledge items inventoried in the task, which is the sum of the counts of all knowledge types.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>25</p>
          */
         public Builder knowledgeCnt(Integer knowledgeCnt) {
             this.knowledgeCnt = knowledgeCnt;
@@ -232,7 +250,10 @@ public class KnowledgeJobInfoVO extends TeaModel {
         }
 
         /**
-         * Progress.
+         * <p>The execution progress of the task, in percentage. It is calculated as the average progress of all subtasks. If there are no subtasks, the value is 0.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>100</p>
          */
         public Builder progress(Integer progress) {
             this.progress = progress;
@@ -240,7 +261,10 @@ public class KnowledgeJobInfoVO extends TeaModel {
         }
 
         /**
-         * ShowJobId.
+         * <p>The task number for display. If the task ID is less than 1000, it is padded to four digits. For example, if the task ID is 1, TASK_0001 is displayed.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>TASK_0001</p>
          */
         public Builder showJobId(String showJobId) {
             this.showJobId = showJobId;
@@ -248,7 +272,18 @@ public class KnowledgeJobInfoVO extends TeaModel {
         }
 
         /**
-         * Status.
+         * <p>The status of the knowledge inventory task. Valid values:</p>
+         * <ul>
+         * <li>INIT: The task is created.</li>
+         * <li>RUNNING: The task is running.</li>
+         * <li>INTERCEPT: The task is interrupted.</li>
+         * <li>FAILED: The task failed.</li>
+         * <li>OVER: The task is terminated.</li>
+         * <li>SUCCESS: The task succeeded.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>SUCCESS</p>
          */
         public Builder status(String status) {
             this.status = status;
@@ -256,7 +291,10 @@ public class KnowledgeJobInfoVO extends TeaModel {
         }
 
         /**
-         * Supplement.
+         * <p>The supplementary information provided when the task is created.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Focus on sorting out the relationship between order and payment data</p>
          */
         public Builder supplement(String supplement) {
             this.supplement = supplement;
@@ -264,7 +302,10 @@ public class KnowledgeJobInfoVO extends TeaModel {
         }
 
         /**
-         * TableCnt.
+         * <p>The number of tables involved in the task.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>10</p>
          */
         public Builder tableCnt(Integer tableCnt) {
             this.tableCnt = tableCnt;

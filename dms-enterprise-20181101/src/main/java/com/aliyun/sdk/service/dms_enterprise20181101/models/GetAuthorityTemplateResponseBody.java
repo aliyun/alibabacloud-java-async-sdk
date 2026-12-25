@@ -127,7 +127,7 @@ public class GetAuthorityTemplateResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The error code returned if the request failed.</p>
+         * <p>The error code.</p>
          * 
          * <strong>example:</strong>
          * <p>UnknownError</p>
@@ -138,7 +138,7 @@ public class GetAuthorityTemplateResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The error message returned if the request failed.</p>
+         * <p>The error message.</p>
          * 
          * <strong>example:</strong>
          * <p>UnknownError</p>
@@ -176,6 +176,9 @@ public class GetAuthorityTemplateResponseBody extends TeaModel {
 
         /**
          * <p>The ID of the tenant.</p>
+         * <blockquote>
+         * <p>You can obtain the tenant ID by moving the pointer over the profile picture in the upper-right corner of the console. For more information, see <a href="https://help.aliyun.com/document_detail/181330.html">View tenant information</a>.</p>
+         * </blockquote>
          * 
          * <strong>example:</strong>
          * <p>3***</p>
@@ -322,12 +325,7 @@ public class GetAuthorityTemplateResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Other information. For example, you can add the logon permission on an instance to the permission template.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>&quot;permissionTypes&quot;: [
-             *             &quot;LOGIN&quot;
-             *           ]</p>
+             * Attribute.
              */
             public Builder attribute(String attribute) {
                 this.attribute = attribute;
@@ -335,10 +333,7 @@ public class GetAuthorityTemplateResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the database.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>43***</p>
+             * DbId.
              */
             public Builder dbId(Long dbId) {
                 this.dbId = dbId;
@@ -346,10 +341,7 @@ public class GetAuthorityTemplateResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the instance.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>188****</p>
+             * InstanceId.
              */
             public Builder instanceId(Long instanceId) {
                 this.instanceId = instanceId;
@@ -357,10 +349,7 @@ public class GetAuthorityTemplateResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the resource.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>12***</p>
+             * ItemId.
              */
             public Builder itemId(Long itemId) {
                 this.itemId = itemId;
@@ -368,10 +357,7 @@ public class GetAuthorityTemplateResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the user who modified the resource.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>51***</p>
+             * ModifierId.
              */
             public Builder modifierId(Long modifierId) {
                 this.modifierId = modifierId;
@@ -379,17 +365,7 @@ public class GetAuthorityTemplateResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the resource. Valid values:</p>
-             * <ul>
-             * <li><strong>INSTANCE</strong>: instance</li>
-             * <li><strong>LOGIC_DB</strong>: logical database</li>
-             * <li><strong>META_DB</strong>: physical database</li>
-             * <li><strong>LOGIC_TABLE</strong>: logical table</li>
-             * <li><strong>SINGLE_TABLE</strong>: physical table</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>INSTANCE</p>
+             * ResourceType.
              */
             public Builder resourceType(String resourceType) {
                 this.resourceType = resourceType;
@@ -397,10 +373,7 @@ public class GetAuthorityTemplateResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the table.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>ExampleTable</p>
+             * TableName.
              */
             public Builder tableName(String tableName) {
                 this.tableName = tableName;
@@ -408,10 +381,7 @@ public class GetAuthorityTemplateResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the permission template.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>1563</p>
+             * TemplateId.
              */
             public Builder templateId(Long templateId) {
                 this.templateId = templateId;
@@ -584,7 +554,7 @@ public class GetAuthorityTemplateResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The resource information in the permission template.</p>
+             * AuthorityTemplateItemList.
              */
             public Builder authorityTemplateItemList(AuthorityTemplateItemList authorityTemplateItemList) {
                 this.authorityTemplateItemList = authorityTemplateItemList;
@@ -603,7 +573,7 @@ public class GetAuthorityTemplateResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the user who created the permission template.</p>
+             * <p>The ID of the creator of the permission template.</p>
              * 
              * <strong>example:</strong>
              * <p>12***</p>
@@ -614,7 +584,7 @@ public class GetAuthorityTemplateResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The description of the permission template.</p>
+             * <p>The description of the template.</p>
              * 
              * <strong>example:</strong>
              * <p>This template is used for business testing.</p>
@@ -628,7 +598,7 @@ public class GetAuthorityTemplateResponseBody extends TeaModel {
              * <p>The name of the permission template.</p>
              * 
              * <strong>example:</strong>
-             * <p>TestTemplate</p>
+             * <p>Test template.</p>
              */
             public Builder name(String name) {
                 this.name = name;

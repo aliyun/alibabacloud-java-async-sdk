@@ -530,7 +530,7 @@ public class GetPagedInstanceResponseBody extends TeaModel {
              * <p>The unique ID of the task flow.</p>
              * 
              * <strong>example:</strong>
-             * <p>33753</p>
+             * <p>33***</p>
              */
             public Builder dagId(Long dagId) {
                 this.dagId = dagId;
@@ -589,7 +589,7 @@ public class GetPagedInstanceResponseBody extends TeaModel {
              * <p>The ID of the historical task flow.</p>
              * 
              * <strong>example:</strong>
-             * <p>6851</p>
+             * <p>68***</p>
              */
             public Builder historyDagId(Long historyDagId) {
                 this.historyDagId = historyDagId;
@@ -600,7 +600,7 @@ public class GetPagedInstanceResponseBody extends TeaModel {
              * <p>The task flow ID.</p>
              * 
              * <strong>example:</strong>
-             * <p>24271</p>
+             * <p>24****</p>
              */
             public Builder id(Long id) {
                 this.id = id;
@@ -611,7 +611,7 @@ public class GetPagedInstanceResponseBody extends TeaModel {
              * <p>The context of the last execution of the task flow.</p>
              * 
              * <strong>example:</strong>
-             * <p>{”nodes&quot;:[11694,11695]&quot;}</p>
+             * <p>{”nodes&quot;:[11***,11***]&quot;}</p>
              */
             public Builder lastRunningContext(String lastRunningContext) {
                 this.lastRunningContext = lastRunningContext;
@@ -620,6 +620,9 @@ public class GetPagedInstanceResponseBody extends TeaModel {
 
             /**
              * <p>The details of the current task execution.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>”Archive task log: xxxx“</p>
              */
             public Builder msg(String msg) {
                 this.msg = msg;
@@ -664,7 +667,7 @@ public class GetPagedInstanceResponseBody extends TeaModel {
              * <p>The ID of the tenant.</p>
              * 
              * <strong>example:</strong>
-             * <p>3406</p>
+             * <p>34***</p>
              */
             public Builder tenantId(String tenantId) {
                 this.tenantId = tenantId;
@@ -690,7 +693,7 @@ public class GetPagedInstanceResponseBody extends TeaModel {
              * <p>The version number.</p>
              * 
              * <strong>example:</strong>
-             * <p>1</p>
+             * <p>13***</p>
              */
             public Builder version(String version) {
                 this.version = version;

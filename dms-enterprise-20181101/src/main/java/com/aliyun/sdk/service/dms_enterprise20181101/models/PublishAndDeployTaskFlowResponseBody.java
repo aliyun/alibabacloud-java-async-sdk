@@ -106,10 +106,10 @@ public class PublishAndDeployTaskFlowResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The ID of the deployment record.</p>
+         * <p>The deployment record ID.</p>
          * 
          * <strong>example:</strong>
-         * <p>12**</p>
+         * <p>61***</p>
          */
         public Builder deployId(Long deployId) {
             this.deployId = deployId;
@@ -117,7 +117,7 @@ public class PublishAndDeployTaskFlowResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The error code returned if the request failed.</p>
+         * <p>The error code.</p>
          * 
          * <strong>example:</strong>
          * <p>UnknownError</p>
@@ -139,10 +139,10 @@ public class PublishAndDeployTaskFlowResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the request. You can use the ID to query logs and troubleshoot issues.</p>
+         * <p>The request ID. You can use the ID to locate logs and troubleshoot issues.</p>
          * 
          * <strong>example:</strong>
-         * <p>64E26249-B61F-51C6-B6DF-47EFF50128CC</p>
+         * <p>A7160423-2A83-592B-97E2-D8AE7B11C520</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;

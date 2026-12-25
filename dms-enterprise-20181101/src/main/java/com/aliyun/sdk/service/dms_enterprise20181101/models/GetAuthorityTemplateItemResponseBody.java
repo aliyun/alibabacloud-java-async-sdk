@@ -119,7 +119,7 @@ public class GetAuthorityTemplateItemResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The permission templates.</p>
+         * AuthorityTemplateItemList.
          */
         public Builder authorityTemplateItemList(AuthorityTemplateItemList authorityTemplateItemList) {
             this.authorityTemplateItemList = authorityTemplateItemList;
@@ -322,12 +322,7 @@ public class GetAuthorityTemplateItemResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The additional information. For example, permissions to log on to an instance are added to the permission template.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>&quot;permissionTypes&quot;: [
-             *             &quot;LOGIN&quot;
-             *           ]</p>
+             * Attribute.
              */
             public Builder attribute(String attribute) {
                 this.attribute = attribute;
@@ -335,10 +330,7 @@ public class GetAuthorityTemplateItemResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the database.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>43***</p>
+             * DbId.
              */
             public Builder dbId(Long dbId) {
                 this.dbId = dbId;
@@ -346,10 +338,7 @@ public class GetAuthorityTemplateItemResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the instance.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>188****</p>
+             * InstanceId.
              */
             public Builder instanceId(Long instanceId) {
                 this.instanceId = instanceId;
@@ -357,10 +346,7 @@ public class GetAuthorityTemplateItemResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the resource.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>12***</p>
+             * ItemId.
              */
             public Builder itemId(Long itemId) {
                 this.itemId = itemId;
@@ -368,10 +354,7 @@ public class GetAuthorityTemplateItemResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the user who modifies the resource.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>51***</p>
+             * ModifierId.
              */
             public Builder modifierId(Long modifierId) {
                 this.modifierId = modifierId;
@@ -379,17 +362,7 @@ public class GetAuthorityTemplateItemResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the resource. Valid values:</p>
-             * <ul>
-             * <li><strong>INSTANCE</strong>: instance</li>
-             * <li><strong>LOGIC_DB</strong>: logical database</li>
-             * <li><strong>META_DB</strong>: physical database</li>
-             * <li><strong>LOGIC_TABLE</strong>: logical table</li>
-             * <li><strong>LOGIC_TABLE</strong>: physical table</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>INSTANCE</p>
+             * ResourceType.
              */
             public Builder resourceType(String resourceType) {
                 this.resourceType = resourceType;
@@ -397,10 +370,7 @@ public class GetAuthorityTemplateItemResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the table.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>ExampleTable</p>
+             * TableName.
              */
             public Builder tableName(String tableName) {
                 this.tableName = tableName;
@@ -408,10 +378,7 @@ public class GetAuthorityTemplateItemResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the permission template.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>1563</p>
+             * TemplateId.
              */
             public Builder templateId(Long templateId) {
                 this.templateId = templateId;

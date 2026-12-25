@@ -106,7 +106,7 @@ public class ListDataCorrectPreCheckDBResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The error code returned.</p>
+         * <p>The error code.</p>
          * 
          * <strong>example:</strong>
          * <p>UnknownError</p>
@@ -117,7 +117,7 @@ public class ListDataCorrectPreCheckDBResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The error message returned.</p>
+         * <p>The error message.</p>
          * 
          * <strong>example:</strong>
          * <p>UnknownError</p>
@@ -128,7 +128,7 @@ public class ListDataCorrectPreCheckDBResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The information about the databases that are involved in the precheck.</p>
+         * <p>The list of database information in the precheck phase.</p>
          */
         public Builder preCheckDBList(java.util.List<PreCheckDBList> preCheckDBList) {
             this.preCheckDBList = preCheckDBList;
@@ -136,7 +136,7 @@ public class ListDataCorrectPreCheckDBResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the request.</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>95A972AF-FAED-4768-9360-7C0DF5D594D0</p>
@@ -229,7 +229,7 @@ public class ListDataCorrectPreCheckDBResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The ID of the database.</p>
+             * <p>The database ID.</p>
              * 
              * <strong>example:</strong>
              * <p>43***</p>
@@ -240,7 +240,7 @@ public class ListDataCorrectPreCheckDBResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the database.</p>
+             * <p>The database name.</p>
              * 
              * <strong>example:</strong>
              * <p>test@localhost:3306</p>

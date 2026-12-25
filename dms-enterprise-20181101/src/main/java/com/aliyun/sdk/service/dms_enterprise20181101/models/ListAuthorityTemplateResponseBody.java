@@ -132,7 +132,7 @@ public class ListAuthorityTemplateResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The permission templates.</p>
+         * AuthorityTemplateViewList.
          */
         public Builder authorityTemplateViewList(AuthorityTemplateViewList authorityTemplateViewList) {
             this.authorityTemplateViewList = authorityTemplateViewList;
@@ -307,10 +307,7 @@ public class ListAuthorityTemplateResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The time when the permission template was created. The time is in the yyyy-MM-DD HH:mm:ss format.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>2023-10-26 11:37:47</p>
+             * CreateTime.
              */
             public Builder createTime(String createTime) {
                 this.createTime = createTime;
@@ -318,10 +315,7 @@ public class ListAuthorityTemplateResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the user who created the permission template.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>522****</p>
+             * CreatorId.
              */
             public Builder creatorId(Long creatorId) {
                 this.creatorId = creatorId;
@@ -329,7 +323,7 @@ public class ListAuthorityTemplateResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The description of the permission template.</p>
+             * Description.
              */
             public Builder description(String description) {
                 this.description = description;
@@ -337,7 +331,7 @@ public class ListAuthorityTemplateResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the permission template.</p>
+             * Name.
              */
             public Builder name(String name) {
                 this.name = name;
@@ -345,10 +339,7 @@ public class ListAuthorityTemplateResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the permission template.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>2592</p>
+             * TemplateId.
              */
             public Builder templateId(Long templateId) {
                 this.templateId = templateId;

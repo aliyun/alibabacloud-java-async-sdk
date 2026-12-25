@@ -208,7 +208,7 @@ public class ListOrdersRequest extends Request {
         }
 
         /**
-         * <p>The end of the time range to query.</p>
+         * <p>The end time.</p>
          * 
          * <strong>example:</strong>
          * <p>2022-04-09 11:00:00</p>
@@ -220,17 +220,22 @@ public class ListOrdersRequest extends Request {
         }
 
         /**
-         * <p>The scope of the tickets that you want to query. Valid values:</p>
+         * <p>The search type. If you do not specify this parameter, the system queries the tickets that you initiated (AS_COMMITTER) by default. Valid values:</p>
          * <ul>
-         * <li><strong>AS_ADMIN</strong>: all tickets.</li>
-         * <li><strong>AS_COMMITTER</strong>: the tickets that are submitted by the current user.</li>
-         * <li><strong>AS_HANDLER</strong>: the tickets to be processed by the current user.</li>
-         * <li><strong>AS_OWNER</strong>: the tickets that are processed by the current user.</li>
-         * <li><strong>AS_Related</strong>: the tickets that are related to the current user.</li>
+         * <li><strong>AS_ADMIN</strong>: The ticket dashboard. This value requires the administrator role.</li>
+         * <li><strong>AS_COMMITTER</strong>: the tickets that you initiated</li>
+         * <li><strong>AS_HANDLER</strong>: the tickets pending your processing</li>
+         * <li><strong>AS_OWNER</strong>: the tickets that you have processed</li>
+         * <li><strong>AS_Related</strong>: the tickets related to you<blockquote>
+         * <ul>
+         * <li>Set this parameter to AS_ADMIN.</li>
+         * </ul>
+         * </blockquote>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
-         * <p>AS_ADMIN</p>
+         * <p>AS_COMMITTER</p>
          */
         public Builder orderResultType(String orderResultType) {
             this.putQueryParameter("OrderResultType", orderResultType);
@@ -239,11 +244,11 @@ public class ListOrdersRequest extends Request {
         }
 
         /**
-         * <p>The status of the tickets that you want to query. Valid values:</p>
+         * <p>The ticket status. Valid values:</p>
          * <ul>
-         * <li><strong>ALL</strong>: queries the tickets of all statuses.</li>
-         * <li><strong>FINISHED</strong>: queries the tickets that are completed.</li>
-         * <li><strong>RUNNING</strong>: queries the tickets that are being processed.</li>
+         * <li><strong>ALL</strong>: all statuses</li>
+         * <li><strong>FINISHED</strong>: finished</li>
+         * <li><strong>RUNNING</strong>: running</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -256,7 +261,7 @@ public class ListOrdersRequest extends Request {
         }
 
         /**
-         * <p>The number of the page to return.</p>
+         * <p>The starting page number.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -268,7 +273,7 @@ public class ListOrdersRequest extends Request {
         }
 
         /**
-         * <p>The number of entries to return on each page.</p>
+         * <p>The number of entries per page.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -280,7 +285,7 @@ public class ListOrdersRequest extends Request {
         }
 
         /**
-         * <p>The type of the tickets that you want to query. For more information, see <a href="https://help.aliyun.com/document_detail/429109.html">PluginType parameter</a>.</p>
+         * <p>The ticket type. For valid values, see <a href="https://help.aliyun.com/document_detail/429109.html">PluginType parameter description</a>.</p>
          * 
          * <strong>example:</strong>
          * <p>DC_COMMON</p>
@@ -292,7 +297,7 @@ public class ListOrdersRequest extends Request {
         }
 
         /**
-         * <p>The keyword that is used to query tickets.</p>
+         * <p>The search content.</p>
          * 
          * <strong>example:</strong>
          * <p>test</p>
@@ -304,10 +309,10 @@ public class ListOrdersRequest extends Request {
         }
 
         /**
-         * <p>The time condition based on which you want to query tickets. Valid values:</p>
+         * <p>The time search condition. Valid values:</p>
          * <ul>
-         * <li><strong>CREATE_TIME</strong>: the time when a ticket was created.</li>
-         * <li><strong>MODIFY_TIME</strong>: the time when a ticket was last modified.</li>
+         * <li><strong>CREATE_TIME</strong>: the creation time</li>
+         * <li><strong>MODIFY_TIME</strong>: the modification time</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -320,7 +325,7 @@ public class ListOrdersRequest extends Request {
         }
 
         /**
-         * <p>The beginning of the time range to query.</p>
+         * <p>The start time.</p>
          * 
          * <strong>example:</strong>
          * <p>2022-04-08 11:00:00</p>
@@ -332,10 +337,10 @@ public class ListOrdersRequest extends Request {
         }
 
         /**
-         * <p>The ID of the tenant. You can call the <a href="https://help.aliyun.com/document_detail/198073.html">GetUserActiveTenant</a> or <a href="https://help.aliyun.com/document_detail/198074.html">ListUserTenants</a> operation to obtain the tenant ID.</p>
+         * <p>The tenant ID. You can call the <a href="https://help.aliyun.com/document_detail/198073.html">GetUserActiveTenant</a> or <a href="https://help.aliyun.com/document_detail/198074.html">ListUserTenants</a> operation to obtain the value of this parameter.</p>
          * 
          * <strong>example:</strong>
-         * <p>3000</p>
+         * <p>3***</p>
          */
         public Builder tid(Long tid) {
             this.putQueryParameter("Tid", tid);

@@ -128,7 +128,7 @@ public class CreateScenarioRequest extends Request {
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>Business scenario - test</p>
+         * <p>Business scenario-test</p>
          */
         public Builder scenarioName(String scenarioName) {
             this.putQueryParameter("ScenarioName", scenarioName);

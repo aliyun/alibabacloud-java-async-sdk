@@ -132,7 +132,7 @@ public class ListDataLakePartitionNameResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The error code that is returned if the request failed.</p>
+         * <p>The error code returned when an exception occurs.</p>
          * 
          * <strong>example:</strong>
          * <p>UnknownError</p>
@@ -143,7 +143,7 @@ public class ListDataLakePartitionNameResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The error message that is returned if the request failed.</p>
+         * <p>The error message returned when the call fails.</p>
          * 
          * <strong>example:</strong>
          * <p>UnknownError</p>
@@ -154,7 +154,7 @@ public class ListDataLakePartitionNameResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The number of records per page.</p>
+         * <p>The number of entries per page.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -165,7 +165,7 @@ public class ListDataLakePartitionNameResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The information about the token.</p>
+         * <p>The token information.</p>
          * 
          * <strong>example:</strong>
          * <p>NesLoKLEdIZrKhDT7I2gS****</p>
@@ -176,7 +176,7 @@ public class ListDataLakePartitionNameResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The partition names.</p>
+         * <p>The list of partition names.</p>
          */
         public Builder partitionNameList(java.util.List<String> partitionNameList) {
             this.partitionNameList = partitionNameList;
@@ -184,7 +184,7 @@ public class ListDataLakePartitionNameResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID. You can use the request ID to locate logs and troubleshoot issues.</p>
+         * <p>The request ID, which is used to locate logs and troubleshoot issues.</p>
          * 
          * <strong>example:</strong>
          * <p>0C1CB646-1DE4-4AD0-B4A4-7D47DD52E931</p>
@@ -195,9 +195,9 @@ public class ListDataLakePartitionNameResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the request was successful. Valid values:</p>
+         * <p>Indicates whether the request is successful. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: The request was successful.</li>
+         * <li><strong>true</strong>: The request is successful.</li>
          * <li><strong>false</strong>: The request failed.</li>
          * </ul>
          * 

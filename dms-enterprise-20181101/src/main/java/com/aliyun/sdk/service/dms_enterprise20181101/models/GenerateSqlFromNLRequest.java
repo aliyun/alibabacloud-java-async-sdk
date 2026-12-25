@@ -182,6 +182,8 @@ public class GenerateSqlFromNLRequest extends Request {
         }
 
         /**
+         * <p>The database ID. You can call the <a href="https://help.aliyun.com/document_detail/141873.html">ListDatabases</a> operation to obtain this ID.</p>
+         * <p>The API operation uses the schema from this database to generate the SQL statement.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -194,7 +196,10 @@ public class GenerateSqlFromNLRequest extends Request {
         }
 
         /**
-         * Dialect.
+         * <p>The SQL dialect. If unspecified, the system defaults to <code>MySQL</code> and generates a standard SQL statement.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>MySQL</p>
          */
         public Builder dialect(String dialect) {
             this.putQueryParameter("Dialect", dialect);
@@ -203,7 +208,10 @@ public class GenerateSqlFromNLRequest extends Request {
         }
 
         /**
-         * Knowledge.
+         * <p>Supplementary business information to help the model better understand the question.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>state&gt;0 indicates success</p>
          */
         public Builder knowledge(String knowledge) {
             this.putQueryParameter("Knowledge", knowledge);
@@ -212,7 +220,10 @@ public class GenerateSqlFromNLRequest extends Request {
         }
 
         /**
-         * Level.
+         * <p>The processing level. The default value is <code>base</code>.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>base</p>
          */
         public Builder level(String level) {
             this.putQueryParameter("Level", level);
@@ -221,7 +232,10 @@ public class GenerateSqlFromNLRequest extends Request {
         }
 
         /**
-         * Model.
+         * <p>The Qwen series model to use.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>qwen-plus</p>
          */
         public Builder model(String model) {
             this.putQueryParameter("Model", model);
@@ -230,7 +244,11 @@ public class GenerateSqlFromNLRequest extends Request {
         }
 
         /**
+         * <p>The natural language question to convert into an SQL statement.</p>
          * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Query the number of user visits today</p>
          */
         public Builder question(String question) {
             this.putQueryParameter("Question", question);
@@ -239,7 +257,10 @@ public class GenerateSqlFromNLRequest extends Request {
         }
 
         /**
-         * RealLoginUserUid.
+         * <p>The Alibaba Cloud account ID of the user who calls the operation.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>21400447956867****</p>
          */
         public Builder realLoginUserUid(String realLoginUserUid) {
             this.putQueryParameter("RealLoginUserUid", realLoginUserUid);
@@ -248,7 +269,10 @@ public class GenerateSqlFromNLRequest extends Request {
         }
 
         /**
-         * TableNames.
+         * <p>A comma-separated list of table names. If specified, the model uses only these tables to generate the SQL statement.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>users,orders</p>
          */
         public Builder tableNames(String tableNames) {
             this.putQueryParameter("TableNames", tableNames);

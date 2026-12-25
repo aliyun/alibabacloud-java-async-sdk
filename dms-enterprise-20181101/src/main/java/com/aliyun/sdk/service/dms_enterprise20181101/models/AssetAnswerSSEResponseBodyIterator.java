@@ -8,18 +8,18 @@ import darabonba.core.utils.CommonUtil;
 
 import java.util.*;
 
-public class ChatWithDesensitizeSSEResponseBodyIterator extends SSEResponseIterator<ChatWithDesensitizeSSEResponseBody> {
+public class AssetAnswerSSEResponseBodyIterator extends SSEResponseIterator<AssetAnswerSSEResponseBody> {
 
-    ChatWithDesensitizeSSEResponseBodyIterator() {
+    AssetAnswerSSEResponseBodyIterator() {
     }
 
-    public static ChatWithDesensitizeSSEResponseBodyIterator create() {
-        return new ChatWithDesensitizeSSEResponseBodyIterator();
+    public static AssetAnswerSSEResponseBodyIterator create() {
+        return new AssetAnswerSSEResponseBodyIterator();
     }
 
     @Override
-    protected ChatWithDesensitizeSSEResponseBody toModel(String data) {
-        ChatWithDesensitizeSSEResponseBody result = ChatWithDesensitizeSSEResponseBody.create();
+    protected AssetAnswerSSEResponseBody toModel(String data) {
+        AssetAnswerSSEResponseBody result = AssetAnswerSSEResponseBody.create();
         Map<String, Object> object = CommonUtil.assertAsMap(ParseUtil.parseJSON(data));
         TeaModel.toModel(object, result);
         return result;

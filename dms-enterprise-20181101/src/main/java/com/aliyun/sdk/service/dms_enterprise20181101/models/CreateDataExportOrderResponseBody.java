@@ -106,7 +106,7 @@ public class CreateDataExportOrderResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The content of the ticket.</p>
+         * CreateOrderResult.
          */
         public Builder createOrderResult(CreateOrderResult createOrderResult) {
             this.createOrderResult = createOrderResult;
@@ -207,7 +207,7 @@ public class CreateDataExportOrderResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The content of the ticket.</p>
+             * CreateOrderResult.
              */
             public Builder createOrderResult(java.util.List<Long> createOrderResult) {
                 this.createOrderResult = createOrderResult;

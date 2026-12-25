@@ -155,6 +155,9 @@ public class ListAuthorityTemplateRequest extends Request {
 
         /**
          * <p>The keyword that is used to search for permission templates.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Test template</p>
          */
         public Builder searchKey(String searchKey) {
             this.putQueryParameter("SearchKey", searchKey);

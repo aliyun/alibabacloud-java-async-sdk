@@ -140,7 +140,10 @@ public class SkipDataCorrectRowCheckRequest extends Request {
         }
 
         /**
-         * RealLoginUserUid.
+         * <p>The UID of the Alibaba Cloud account of the user who actually invokes the API.&lt;props=&quot;china&quot;&gt;For more information, see <a href="https://help.aliyun.com/document_detail/2835451.html">Specify an API caller</a>.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>21400447956867****</p>
          */
         public Builder realLoginUserUid(String realLoginUserUid) {
             this.putQueryParameter("RealLoginUserUid", realLoginUserUid);
@@ -153,7 +156,7 @@ public class SkipDataCorrectRowCheckRequest extends Request {
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>save test time</p>
+         * <p>Save testing time</p>
          */
         public Builder reason(String reason) {
             this.putQueryParameter("Reason", reason);

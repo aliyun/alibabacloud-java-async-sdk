@@ -197,7 +197,7 @@ public class CreateDataLakeDatabaseRequest extends Request {
         }
 
         /**
-         * <p>The region where the data lake resides.</p>
+         * <p>The region to which the data lake belongs.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -210,7 +210,7 @@ public class CreateDataLakeDatabaseRequest extends Request {
         }
 
         /**
-         * <p>The name of the database that you want to query.</p>
+         * <p>The name of the database.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -248,7 +248,7 @@ public class CreateDataLakeDatabaseRequest extends Request {
         }
 
         /**
-         * <p>The key-value pairs of the database attributes.</p>
+         * <p>The key-value pairs of the database properties.</p>
          */
         public Builder parameters(java.util.Map<String, String> parameters) {
             String parametersShrink = shrink(parameters, "Parameters", "json");
@@ -260,7 +260,7 @@ public class CreateDataLakeDatabaseRequest extends Request {
         /**
          * <p>The ID of the tenant.</p>
          * <blockquote>
-         * <p>To view the ID of the tenant, go to the Data Management (DMS) console and move the pointer over the profile picture in the upper-right corner. For more information, see the <a href="https://help.aliyun.com/document_detail/181330.html">View information about the current tenant</a> section of the &quot;Manage DMS tenants&quot; topic.</p>
+         * <p>You can obtain the tenant ID by moving the pointer over the profile picture in the upper-right corner of the console. For more information, see <a href="https://help.aliyun.com/document_detail/181330.html">View tenant information</a>.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -273,7 +273,7 @@ public class CreateDataLakeDatabaseRequest extends Request {
         }
 
         /**
-         * <p>The workspace ID.</p>
+         * <p>The ID of the workspace.</p>
          * 
          * <strong>example:</strong>
          * <p>12****</p>

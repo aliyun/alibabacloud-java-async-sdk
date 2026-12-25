@@ -106,7 +106,7 @@ public class GetMetaTableDetailInfoResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The details of the table.</p>
+         * <p>The table details.</p>
          */
         public Builder detailInfo(DetailInfo detailInfo) {
             this.detailInfo = detailInfo;
@@ -114,7 +114,7 @@ public class GetMetaTableDetailInfoResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The error code returned.</p>
+         * <p>The error code that is returned when an error occurs.</p>
          * 
          * <strong>example:</strong>
          * <p>UnknownError</p>
@@ -125,7 +125,7 @@ public class GetMetaTableDetailInfoResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The error message returned.</p>
+         * <p>The error message that is returned when an error occurs.</p>
          * 
          * <strong>example:</strong>
          * <p>UnknownError</p>
@@ -136,7 +136,7 @@ public class GetMetaTableDetailInfoResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the request.</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>E881CB2F-DE42-42E5-90EB-8B3173DCB9B9</p>
@@ -147,7 +147,7 @@ public class GetMetaTableDetailInfoResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the request was successful.</p>
+         * <p>Specifies whether the request was successful.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -320,10 +320,12 @@ public class GetMetaTableDetailInfoResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Indicates whether the column is an auto-increment column. Valid values:</p>
+             * <p>Specifies whether the column auto-increments. Valid values:</p>
              * <ul>
-             * <li>true: The column is an auto-increment column.</li>
-             * <li>false: The column is not an auto-increment column.</li>
+             * <li><p><code>true</code>: The column auto-increments.</p>
+             * </li>
+             * <li><p><code>false</code>: The column does not auto-increment.</p>
+             * </li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -335,7 +337,7 @@ public class GetMetaTableDetailInfoResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the column.</p>
+             * <p>The column ID.</p>
              * 
              * <strong>example:</strong>
              * <p>191234849</p>
@@ -346,7 +348,7 @@ public class GetMetaTableDetailInfoResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the column.</p>
+             * <p>The column name.</p>
              * 
              * <strong>example:</strong>
              * <p>id</p>
@@ -357,7 +359,7 @@ public class GetMetaTableDetailInfoResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The data type of the column. Examples: Bigint, Int, and Varchar.</p>
+             * <p>The data type of the column, such as <code>Bigint</code>, <code>Int</code>, or <code>Varchar</code>.</p>
              * 
              * <strong>example:</strong>
              * <p>bigint(20) unsigned</p>
@@ -368,7 +370,7 @@ public class GetMetaTableDetailInfoResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The length of the field.</p>
+             * <p>The length of the data in the column.</p>
              * 
              * <strong>example:</strong>
              * <p>0</p>
@@ -379,7 +381,7 @@ public class GetMetaTableDetailInfoResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The precision of the field.</p>
+             * <p>The precision of the column, which is the total number of digits in a numeric value.</p>
              * 
              * <strong>example:</strong>
              * <p>0</p>
@@ -390,7 +392,7 @@ public class GetMetaTableDetailInfoResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The scale of the column.</p>
+             * <p>The scale of the column, which is the number of digits to the right of the decimal point.</p>
              * 
              * <strong>example:</strong>
              * <p>0</p>
@@ -401,7 +403,7 @@ public class GetMetaTableDetailInfoResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The description of the column.</p>
+             * <p>The column description.</p>
              * 
              * <strong>example:</strong>
              * <p>test</p>
@@ -412,10 +414,12 @@ public class GetMetaTableDetailInfoResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the column is nullable. Valid values:</p>
+             * <p>Specifies whether the column can contain null values. Valid values:</p>
              * <ul>
-             * <li>true: The column is nullable.</li>
-             * <li>false: The column is not nullable.</li>
+             * <li><p><code>true</code>: The column can contain null values.</p>
+             * </li>
+             * <li><p><code>false</code>: The column cannot contain null values.</p>
+             * </li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -427,7 +431,7 @@ public class GetMetaTableDetailInfoResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The position of the field in the table.</p>
+             * <p>The position of the column in the table.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -536,7 +540,7 @@ public class GetMetaTableDetailInfoResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The index column.</p>
+             * <p>A list of index columns.</p>
              */
             public Builder indexColumns(java.util.List<String> indexColumns) {
                 this.indexColumns = indexColumns;
@@ -544,7 +548,7 @@ public class GetMetaTableDetailInfoResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the index.</p>
+             * <p>The index ID.</p>
              * 
              * <strong>example:</strong>
              * <p>123</p>
@@ -555,7 +559,7 @@ public class GetMetaTableDetailInfoResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the index.</p>
+             * <p>The index name.</p>
              * 
              * <strong>example:</strong>
              * <p>PRIMARY</p>
@@ -566,7 +570,7 @@ public class GetMetaTableDetailInfoResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the index. Examples: Primary, Unique, and Normal.</p>
+             * <p>The type of index, such as <code>Primary</code>, <code>Unique</code>, or <code>Normal</code>.</p>
              * 
              * <strong>example:</strong>
              * <p>Primary</p>
@@ -577,10 +581,12 @@ public class GetMetaTableDetailInfoResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the index is unique. Valid values:</p>
+             * <p>Specifies whether the index is unique. Valid values:</p>
              * <ul>
-             * <li>true: The index is unique.</li>
-             * <li>false: The index is not unique.</li>
+             * <li><p><code>true</code>: The index is unique.</p>
+             * </li>
+             * <li><p><code>false</code>: The index is not unique.</p>
+             * </li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -651,7 +657,7 @@ public class GetMetaTableDetailInfoResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The columns in the table.</p>
+             * <p>The column list.</p>
              */
             public Builder columnList(java.util.List<ColumnList> columnList) {
                 this.columnList = columnList;
@@ -659,7 +665,7 @@ public class GetMetaTableDetailInfoResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The list of indexes.</p>
+             * <p>The index list.</p>
              */
             public Builder indexList(java.util.List<IndexList> indexList) {
                 this.indexList = indexList;

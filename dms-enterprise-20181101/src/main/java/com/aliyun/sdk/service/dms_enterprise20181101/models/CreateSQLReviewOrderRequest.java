@@ -276,7 +276,7 @@ public class CreateSQLReviewOrderRequest extends Request {
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
-             * <p>SQL review for xxx</p>
+             * <p>xxx business SQL review</p>
              */
             public Builder projectName(String projectName) {
                 this.projectName = projectName;

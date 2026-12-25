@@ -220,10 +220,7 @@ public class GetDataExportPreCheckDetailResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The estimated number of data rows to be affected.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>1</p>
+             * AffectRows.
              */
             public Builder affectRows(Long affectRows) {
                 this.affectRows = affectRows;
@@ -231,10 +228,7 @@ public class GetDataExportPreCheckDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The SQL statement.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>SELECT * FROM tmp_table LIMIT 1</p>
+             * SQL.
              */
             public Builder SQL(String SQL) {
                 this.SQL = SQL;
@@ -370,7 +364,7 @@ public class GetDataExportPreCheckDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The list of pre-check details.</p>
+             * PreCheckDetailList.
              */
             public Builder preCheckDetailList(PreCheckResultPreCheckDetailList preCheckDetailList) {
                 this.preCheckDetailList = preCheckDetailList;

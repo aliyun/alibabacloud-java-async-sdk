@@ -152,7 +152,7 @@ public class ListSensitiveColumnsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The sensitive fields.</p>
+         * SensitiveColumnList.
          */
         public Builder sensitiveColumnList(SensitiveColumnList sensitiveColumnList) {
             this.sensitiveColumnList = sensitiveColumnList;
@@ -296,10 +296,7 @@ public class ListSensitiveColumnsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The number of sensitive fields.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>1</p>
+             * ColumnCount.
              */
             public Builder columnCount(Long columnCount) {
                 this.columnCount = columnCount;
@@ -307,10 +304,7 @@ public class ListSensitiveColumnsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the field.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>test_column</p>
+             * ColumnName.
              */
             public Builder columnName(String columnName) {
                 this.columnName = columnName;
@@ -318,15 +312,7 @@ public class ListSensitiveColumnsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the de-identification algorithm. Valid values:</p>
-             * <ul>
-             * <li>DEFAULT: All characters are masked. This is the default value.</li>
-             * <li>FIX_POS: The characters at specific positions are masked.</li>
-             * <li>FIX_CHAR: Specific characters are masked.</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>DEFAULT</p>
+             * FunctionType.
              */
             public Builder functionType(String functionType) {
                 this.functionType = functionType;
@@ -334,10 +320,7 @@ public class ListSensitiveColumnsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the database.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>test_schema</p>
+             * SchemaName.
              */
             public Builder schemaName(String schemaName) {
                 this.schemaName = schemaName;
@@ -345,14 +328,7 @@ public class ListSensitiveColumnsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The sensitivity level of the field. Valid values:</p>
-             * <ul>
-             * <li>SENSITIVE</li>
-             * <li>CONFIDENTIAL</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>SENSITIVE</p>
+             * SecurityLevel.
              */
             public Builder securityLevel(String securityLevel) {
                 this.securityLevel = securityLevel;
@@ -360,10 +336,7 @@ public class ListSensitiveColumnsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the table.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>test_table</p>
+             * TableName.
              */
             public Builder tableName(String tableName) {
                 this.tableName = tableName;

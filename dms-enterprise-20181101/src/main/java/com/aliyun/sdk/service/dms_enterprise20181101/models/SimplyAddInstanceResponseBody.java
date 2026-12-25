@@ -106,7 +106,14 @@ public class SimplyAddInstanceResponseBody extends TeaModel {
         } 
 
         /**
-         * ErrorCode.
+         * <p>The error code. Take note of the following items:</p>
+         * <ul>
+         * <li>If the request is successful, the <strong>ErrorCode</strong> parameter is not returned.</li>
+         * <li>If the request fails, the <strong>ErrorCode</strong> parameter is returned. For more information, see <strong>Error codes</strong> below the sample response.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>403</p>
          */
         public Builder errorCode(String errorCode) {
             this.errorCode = errorCode;
@@ -114,7 +121,10 @@ public class SimplyAddInstanceResponseBody extends TeaModel {
         }
 
         /**
-         * ErrorMessage.
+         * <p>The error message.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>UnknownError</p>
          */
         public Builder errorMessage(String errorMessage) {
             this.errorMessage = errorMessage;
@@ -122,7 +132,7 @@ public class SimplyAddInstanceResponseBody extends TeaModel {
         }
 
         /**
-         * Instance.
+         * <p>The instance details.</p>
          */
         public Builder instance(Instance instance) {
             this.instance = instance;
@@ -130,7 +140,10 @@ public class SimplyAddInstanceResponseBody extends TeaModel {
         }
 
         /**
-         * RequestId.
+         * <p>The request ID. It is the unique identifier of the request and is used to locate logs and troubleshoot issues.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>7FAD400F-7A5C-4193-8F9A-39D86C4F0231</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -138,7 +151,16 @@ public class SimplyAddInstanceResponseBody extends TeaModel {
         }
 
         /**
-         * Success.
+         * <p>Indicates whether the request was successful. Valid values:</p>
+         * <ul>
+         * <li><p><strong>true</strong>: The request was successful.</p>
+         * </li>
+         * <li><p><strong>false</strong>: The request failed.</p>
+         * </li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder success(Boolean success) {
             this.success = success;
@@ -217,7 +239,10 @@ public class SimplyAddInstanceResponseBody extends TeaModel {
             } 
 
             /**
-             * Host.
+             * <p>The connection endpoint of the instance.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>192.168.XXX.XXX</p>
              */
             public Builder host(String host) {
                 this.host = host;
@@ -225,7 +250,10 @@ public class SimplyAddInstanceResponseBody extends TeaModel {
             }
 
             /**
-             * InstanceId.
+             * <p>The instance ID in DMS.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>188****</p>
              */
             public Builder instanceId(String instanceId) {
                 this.instanceId = instanceId;
@@ -233,7 +261,10 @@ public class SimplyAddInstanceResponseBody extends TeaModel {
             }
 
             /**
-             * Port.
+             * <p>The connection port of the instance.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>5432</p>
              */
             public Builder port(String port) {
                 this.port = port;

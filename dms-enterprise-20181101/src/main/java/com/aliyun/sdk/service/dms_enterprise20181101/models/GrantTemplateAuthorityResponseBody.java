@@ -117,7 +117,7 @@ public class GrantTemplateAuthorityResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The error message returned if the request failed.</p>
+         * <p>The error message.</p>
          * 
          * <strong>example:</strong>
          * <p>UnknownError</p>
@@ -139,7 +139,7 @@ public class GrantTemplateAuthorityResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the permissions on resources were granted to the users by using the permission template.</p>
+         * <p>Indicates whether the permissions were granted successfully.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>

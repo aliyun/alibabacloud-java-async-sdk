@@ -106,7 +106,7 @@ public class ListTaskFlowConstantsResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>A list of constant key-value pairs for the task flow.</p>
+         * DagConstants.
          */
         public Builder dagConstants(DagConstants dagConstants) {
             this.dagConstants = dagConstants;
@@ -220,10 +220,7 @@ public class ListTaskFlowConstantsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The constant key.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>example</p>
+             * Key.
              */
             public Builder key(String key) {
                 this.key = key;
@@ -231,10 +228,7 @@ public class ListTaskFlowConstantsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The constant value.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>0</p>
+             * Value.
              */
             public Builder value(String value) {
                 this.value = value;

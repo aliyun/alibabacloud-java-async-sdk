@@ -132,7 +132,10 @@ public class ColumnKnowledgeInfo extends TeaModel {
         } 
 
         /**
-         * AssetDescription.
+         * <p>The business knowledge content of the field, which can be edited by calling EditMetaKnowledgeAsset.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Uniquely identifies an order</p>
          */
         public Builder assetDescription(String assetDescription) {
             this.assetDescription = assetDescription;
@@ -140,7 +143,10 @@ public class ColumnKnowledgeInfo extends TeaModel {
         }
 
         /**
-         * AssetModifiedGmt.
+         * <p>The time when the business knowledge was last modified, in the yyyy-MM-dd HH:mm:ss format.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2026-10-22 10:30:00</p>
          */
         public Builder assetModifiedGmt(String assetModifiedGmt) {
             this.assetModifiedGmt = assetModifiedGmt;
@@ -148,7 +154,10 @@ public class ColumnKnowledgeInfo extends TeaModel {
         }
 
         /**
-         * ColumnName.
+         * <p>The name of the field.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>order_id</p>
          */
         public Builder columnName(String columnName) {
             this.columnName = columnName;
@@ -156,7 +165,10 @@ public class ColumnKnowledgeInfo extends TeaModel {
         }
 
         /**
-         * ColumnType.
+         * <p>The data type of the field, including its length or precision.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>bigint</p>
          */
         public Builder columnType(String columnType) {
             this.columnType = columnType;
@@ -164,7 +176,10 @@ public class ColumnKnowledgeInfo extends TeaModel {
         }
 
         /**
-         * Description.
+         * <p>The field description in the table creation statement.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Order ID</p>
          */
         public Builder description(String description) {
             this.description = description;
@@ -172,7 +187,10 @@ public class ColumnKnowledgeInfo extends TeaModel {
         }
 
         /**
-         * Level.
+         * <p>The knowledge level, which is used to distinguish the generation, confirmation, and lock statuses of the knowledge. A value greater than 3 indicates the locked status.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>5</p>
          */
         public Builder level(Integer level) {
             this.level = level;
@@ -180,7 +198,10 @@ public class ColumnKnowledgeInfo extends TeaModel {
         }
 
         /**
-         * Position.
+         * <p>The ordinal position of the field in the table definition.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
          */
         public Builder position(Integer position) {
             this.position = position;

@@ -233,10 +233,7 @@ public class PreviewWorkflowResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The nickname of the approver.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>Owner</p>
+             * NickName.
              */
             public Builder nickName(String nickName) {
                 this.nickName = nickName;
@@ -244,10 +241,7 @@ public class PreviewWorkflowResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the approver.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>db_test</p>
+             * RealName.
              */
             public Builder realName(String realName) {
                 this.realName = realName;
@@ -255,10 +249,7 @@ public class PreviewWorkflowResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the approver.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>16***</p>
+             * UserId.
              */
             public Builder userId(Long userId) {
                 this.userId = userId;
@@ -405,7 +396,7 @@ public class PreviewWorkflowResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The approvers.</p>
+             * AuditUserList.
              */
             public Builder auditUserList(AuditUserList auditUserList) {
                 this.auditUserList = auditUserList;
@@ -413,7 +404,7 @@ public class PreviewWorkflowResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The remarks of the approval node.</p>
+             * Comment.
              */
             public Builder comment(String comment) {
                 this.comment = comment;
@@ -421,10 +412,7 @@ public class PreviewWorkflowResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the approval node.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>Owner</p>
+             * NodeName.
              */
             public Builder nodeName(String nodeName) {
                 this.nodeName = nodeName;
@@ -432,16 +420,7 @@ public class PreviewWorkflowResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the approval node.</p>
-             * <p>Valid values:</p>
-             * <ul>
-             * <li>USER_LIST: The approval node is created by a user.</li>
-             * <li>UNKNOWN: The source of the approval node is unknown.</li>
-             * <li>SYS: The approval node is predefined by the system.</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>SYS</p>
+             * NodeType.
              */
             public Builder nodeType(String nodeType) {
                 this.nodeType = nodeType;
@@ -576,6 +555,9 @@ public class PreviewWorkflowResponseBody extends TeaModel {
 
             /**
              * <p>The remarks of the approval template.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>System-defined approval line: the data owner approves first, and then the DBA approves.</p>
              */
             public Builder comment(String comment) {
                 this.comment = comment;
@@ -584,6 +566,9 @@ public class PreviewWorkflowResponseBody extends TeaModel {
 
             /**
              * <p>The name of the approval template.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Owner and DBA</p>
              */
             public Builder wfCateName(String wfCateName) {
                 this.wfCateName = wfCateName;
@@ -591,7 +576,7 @@ public class PreviewWorkflowResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The approval nodes.</p>
+             * WorkflowNodeList.
              */
             public Builder workflowNodeList(WorkflowNodeList workflowNodeList) {
                 this.workflowNodeList = workflowNodeList;

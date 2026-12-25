@@ -80,7 +80,7 @@ public class CreateWorkspaceResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The request ID. You can use the request ID to locate logs and troubleshoot issues.</p>
+         * <p>The ID of the request. You can use the request ID to locate logs and troubleshoot issues.</p>
          * 
          * <strong>example:</strong>
          * <p>4AC23904-55DE-550B-9676-E8946F07****</p>
@@ -91,10 +91,10 @@ public class CreateWorkspaceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the request was successful. Valid values:</p>
+         * <p>Indicates whether the request is successful. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: The request was successful.</li>
-         * <li><strong>false</strong>: The request failed.</li>
+         * <li><strong>true</strong>: The request is successful.</li>
+         * <li><strong>false</strong>: The request fails.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -106,7 +106,7 @@ public class CreateWorkspaceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The workspace ID.</p>
+         * <p>The ID of the workspace.</p>
          * 
          * <strong>example:</strong>
          * <p>12****</p>

@@ -443,7 +443,7 @@ public class ListEffectiveOrdersResponseBody extends TeaModel {
              * </ul>
              * 
              * <strong>example:</strong>
-             * <p>dms_pre_public_cn</p>
+             * <p>Subscription</p>
              */
             public Builder commodityCode(String commodityCode) {
                 this.commodityCode = commodityCode;

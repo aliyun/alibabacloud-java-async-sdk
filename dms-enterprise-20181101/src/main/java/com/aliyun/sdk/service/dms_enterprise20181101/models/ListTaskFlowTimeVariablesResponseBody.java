@@ -106,7 +106,7 @@ public class ListTaskFlowTimeVariablesResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The error code returned if the request failed.</p>
+         * <p>The error code.</p>
          * 
          * <strong>example:</strong>
          * <p>UnknownError</p>
@@ -117,7 +117,7 @@ public class ListTaskFlowTimeVariablesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The error message returned if the request failed.</p>
+         * <p>The error message returned if the request fails.</p>
          * 
          * <strong>example:</strong>
          * <p>UnknownError</p>
@@ -128,7 +128,7 @@ public class ListTaskFlowTimeVariablesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the request.</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>EC12A3BE-149F-5365-AF33-12CC8C963923</p>
@@ -141,8 +141,10 @@ public class ListTaskFlowTimeVariablesResponseBody extends TeaModel {
         /**
          * <p>Indicates whether the request was successful. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: The request was successful.</li>
-         * <li><strong>false</strong>: The request failed.</li>
+         * <li><p><strong>true</strong>: The request was successful.</p>
+         * </li>
+         * <li><p><strong>false</strong>: The request failed.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -154,7 +156,7 @@ public class ListTaskFlowTimeVariablesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The time variables for the task flow.</p>
+         * <p>The collection of time variables.</p>
          */
         public Builder timeVariables(TimeVariables timeVariables) {
             this.timeVariables = timeVariables;
@@ -220,10 +222,7 @@ public class ListTaskFlowTimeVariablesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The name of the time variable.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>time_test</p>
+             * Name.
              */
             public Builder name(String name) {
                 this.name = name;
@@ -231,10 +230,7 @@ public class ListTaskFlowTimeVariablesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The format of the time variable.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>2018-09-26|+7h</p>
+             * Pattern.
              */
             public Builder pattern(String pattern) {
                 this.pattern = pattern;

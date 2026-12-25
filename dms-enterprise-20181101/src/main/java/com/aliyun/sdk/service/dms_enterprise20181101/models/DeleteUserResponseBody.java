@@ -93,7 +93,7 @@ public class DeleteUserResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The error code.</p>
+         * <p>The error code returned if the request fails.</p>
          * 
          * <strong>example:</strong>
          * <p>403</p>
@@ -104,7 +104,7 @@ public class DeleteUserResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The error message.</p>
+         * <p>The error message returned if the call fails.</p>
          * 
          * <strong>example:</strong>
          * <p>The specified user not exists.</p>
@@ -115,10 +115,10 @@ public class DeleteUserResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the request.</p>
+         * <p>The ID of the request. You can use the request ID to locate logs and troubleshoot issues.</p>
          * 
          * <strong>example:</strong>
-         * <p>34E01EDD-6A16-4CF0-9541-C644D1BE01AA</p>
+         * <p>EF402235-C6CB-52B7-953A-33C100078D15</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -128,8 +128,10 @@ public class DeleteUserResponseBody extends TeaModel {
         /**
          * <p>Indicates whether the request was successful. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: The request was successful.</li>
-         * <li><strong>false</strong>: The request failed.</li>
+         * <li><p><strong>true</strong>: The deletion succeeded.</p>
+         * </li>
+         * <li><p><strong>false</strong>: The deletion failed.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>

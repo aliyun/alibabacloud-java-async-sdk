@@ -141,7 +141,7 @@ public class ListProxySQLExecAuditLogResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The audit information about the database instance that is provided by the secure access proxy feature.</p>
+         * ProxySQLExecAuditLogList.
          */
         public Builder proxySQLExecAuditLogList(ProxySQLExecAuditLogList proxySQLExecAuditLogList) {
             this.proxySQLExecAuditLogList = proxySQLExecAuditLogList;
@@ -374,10 +374,7 @@ public class ListProxySQLExecAuditLogResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Indicates the total number of rows returned after the SQL statement was executed. If an SELECT SQL statement is executed, the return value of this parameter indicates the total number of the queried data rows.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>1</p>
+             * AffectRows.
              */
             public Builder affectRows(Long affectRows) {
                 this.affectRows = affectRows;
@@ -385,10 +382,7 @@ public class ListProxySQLExecAuditLogResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The amount of time that is consumed to execute the SQL statement. Unit: milliseconds.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>1324</p>
+             * ElapsedTime.
              */
             public Builder elapsedTime(Long elapsedTime) {
                 this.elapsedTime = elapsedTime;
@@ -396,15 +390,7 @@ public class ListProxySQLExecAuditLogResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The execution status of the SQL statement. Valid values:</p>
-             * <ul>
-             * <li><strong>FAIL</strong>: The execution of the SQL statement fails.</li>
-             * <li><strong>CANCEL</strong>: The execution of the SQL statement is canceled.</li>
-             * <li><strong>SUCCESS</strong>: The SQL statement is executed.</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>SUCCESS</p>
+             * ExecState.
              */
             public Builder execState(String execState) {
                 this.execState = execState;
@@ -412,10 +398,7 @@ public class ListProxySQLExecAuditLogResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the database instance.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>4***</p>
+             * InstanceId.
              */
             public Builder instanceId(Long instanceId) {
                 this.instanceId = instanceId;
@@ -423,10 +406,7 @@ public class ListProxySQLExecAuditLogResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the database instance.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>pc-uf662nrg017c6****.mysql.polardb.rds.aliyuncs.com:3306【test】</p>
+             * InstanceName.
              */
             public Builder instanceName(String instanceName) {
                 this.instanceName = instanceName;
@@ -434,10 +414,7 @@ public class ListProxySQLExecAuditLogResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time at which the user executes the SQL statement on the database instance. The value of this parameter must be a timestamp that follows the UNIX time format.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>1636876446000</p>
+             * OpTime.
              */
             public Builder opTime(String opTime) {
                 this.opTime = opTime;
@@ -445,10 +422,7 @@ public class ListProxySQLExecAuditLogResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The description.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>success</p>
+             * Remark.
              */
             public Builder remark(String remark) {
                 this.remark = remark;
@@ -456,10 +430,7 @@ public class ListProxySQLExecAuditLogResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The SQL statement that was executed.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>select 1;</p>
+             * SQL.
              */
             public Builder SQL(String SQL) {
                 this.SQL = SQL;
@@ -467,19 +438,7 @@ public class ListProxySQLExecAuditLogResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the SQL statement. Valid values:</p>
-             * <ul>
-             * <li><strong>SELECT</strong></li>
-             * <li><strong>INSERT</strong></li>
-             * <li><strong>DELETE</strong></li>
-             * <li><strong>CREATE_TABLE</strong></li>
-             * </ul>
-             * <blockquote>
-             * <p> You can choose Operation Audit &gt; Secure Access Proxy in the top navigation bar of the DMS console to view more types of SQL statements.</p>
-             * </blockquote>
-             * 
-             * <strong>example:</strong>
-             * <p>SELECT</p>
+             * SQLType.
              */
             public Builder SQLType(String SQLType) {
                 this.SQLType = SQLType;
@@ -487,10 +446,7 @@ public class ListProxySQLExecAuditLogResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the database.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>test_db</p>
+             * SchemaName.
              */
             public Builder schemaName(String schemaName) {
                 this.schemaName = schemaName;
@@ -498,10 +454,7 @@ public class ListProxySQLExecAuditLogResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the user.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>4****</p>
+             * UserId.
              */
             public Builder userId(Long userId) {
                 this.userId = userId;
@@ -509,10 +462,7 @@ public class ListProxySQLExecAuditLogResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The nickname of the user.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>testNickName</p>
+             * UserName.
              */
             public Builder userName(String userName) {
                 this.userName = userName;

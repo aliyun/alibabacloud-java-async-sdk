@@ -284,6 +284,9 @@ public class GetStandardGroupResponseBody extends TeaModel {
 
             /**
              * <p>The description of the security rule set.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Production environment test rule</p>
              */
             public Builder description(String description) {
                 this.description = description;

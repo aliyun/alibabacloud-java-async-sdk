@@ -119,7 +119,7 @@ public class BackFillResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The ID of the execution record of the task flow.</p>
+         * <p>The ID of the task flow execution record. You can obtain this parameter by calling the <a href="https://help.aliyun.com/document_detail/424689.html">ListTaskFlowInstance</a> operation.</p>
          * 
          * <strong>example:</strong>
          * <p>47****</p>
@@ -130,7 +130,7 @@ public class BackFillResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The error code returned if the request failed.</p>
+         * <p>The error code.</p>
          * 
          * <strong>example:</strong>
          * <p>UnknownError</p>
@@ -141,7 +141,7 @@ public class BackFillResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The error message returned if the request failed.</p>
+         * <p>The error message returned if the call failed.</p>
          * 
          * <strong>example:</strong>
          * <p>UnknownError</p>
@@ -152,10 +152,10 @@ public class BackFillResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the node.</p>
+         * <p>Same as DagInstanceId.</p>
          * 
          * <strong>example:</strong>
-         * <p>43****</p>
+         * <p>47****</p>
          */
         public Builder nodeId(Long nodeId) {
             this.nodeId = nodeId;
@@ -163,7 +163,7 @@ public class BackFillResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the request.</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>7FAD400F-7A5C-4193-8F9A-39D86C4F0231</p>

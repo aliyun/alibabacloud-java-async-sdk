@@ -132,7 +132,7 @@ public class UpdateStandardGroupRequest extends Request {
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>Production Environment test rules</p>
+         * <p>Production environment test rule</p>
          */
         public Builder description(String description) {
             this.putQueryParameter("Description", description);
@@ -141,7 +141,7 @@ public class UpdateStandardGroupRequest extends Request {
         }
 
         /**
-         * <p>The security rule set ID. You can call the <a href="https://help.aliyun.com/document_detail/465940.html">ListStandardGroups</a> operation to obtain the ID of the security rule set.</p>
+         * <p>The ID of the security rule set. You can call the <a href="https://help.aliyun.com/document_detail/465940.html">ListStandardGroups</a> operation to obtain the ID of the security rule set.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -167,10 +167,7 @@ public class UpdateStandardGroupRequest extends Request {
         }
 
         /**
-         * <p>The tenant ID.</p>
-         * <blockquote>
-         * <p> To view the tenant ID, go to the Data Management (DMS) console and move the pointer over the profile picture in the upper-right corner. For more information, see the <a href="https://help.aliyun.com/document_detail/181330.html">View information about the current tenant</a> section of the &quot;Manage DMS tenants&quot; topic.</p>
-         * </blockquote>
+         * <p>The tenant ID. You can obtain the tenant ID by moving the pointer over the profile picture in the upper-right corner of the console. For more information, see <a href="https://help.aliyun.com/document_detail/181330.html">View tenant information</a>.</p>
          * 
          * <strong>example:</strong>
          * <p>23****</p>

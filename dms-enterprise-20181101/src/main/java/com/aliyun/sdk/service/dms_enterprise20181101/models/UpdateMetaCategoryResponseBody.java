@@ -106,7 +106,7 @@ public class UpdateMetaCategoryResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The information about the category.</p>
+         * <p>The category information.</p>
          */
         public Builder category(MetaCategory category) {
             this.category = category;
@@ -114,7 +114,7 @@ public class UpdateMetaCategoryResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The error code returned if the request failed.</p>
+         * <p>The error code returned when a request exception occurs.</p>
          * 
          * <strong>example:</strong>
          * <p>UnknownError</p>
@@ -125,7 +125,7 @@ public class UpdateMetaCategoryResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The error message that is returned if the request failed.</p>
+         * <p>The error message returned when the call fails.</p>
          * 
          * <strong>example:</strong>
          * <p>UnknownError</p>
@@ -147,10 +147,12 @@ public class UpdateMetaCategoryResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the request was successful. Valid values:</p>
+         * <p>Indicates whether the request is successful. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: The request was successful.</li>
-         * <li><strong>false</strong>: The request failed.</li>
+         * <li><p><strong>true</strong>: The request is successful.</p>
+         * </li>
+         * <li><p><strong>false</strong>: The request fails.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>

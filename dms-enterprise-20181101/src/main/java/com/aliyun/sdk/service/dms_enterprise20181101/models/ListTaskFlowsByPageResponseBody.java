@@ -167,7 +167,7 @@ public class ListTaskFlowsByPageResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The details of the returned task flows.</p>
+         * TaskFlowList.
          */
         public Builder taskFlowList(TaskFlowList taskFlowList) {
             this.taskFlowList = taskFlowList;
@@ -478,10 +478,7 @@ public class ListTaskFlowsByPageResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The ID of the user who created the task flow.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>51****</p>
+             * CreatorId.
              */
             public Builder creatorId(String creatorId) {
                 this.creatorId = creatorId;
@@ -489,10 +486,7 @@ public class ListTaskFlowsByPageResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The username of the user who created the task flow.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>Creator_NickName</p>
+             * CreatorNickName.
              */
             public Builder creatorNickName(String creatorNickName) {
                 this.creatorNickName = creatorNickName;
@@ -500,10 +494,7 @@ public class ListTaskFlowsByPageResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The start time of scheduled scheduling. The task flow is not scheduled before this point in time.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>1970-01-01</p>
+             * CronBeginDate.
              */
             public Builder cronBeginDate(String cronBeginDate) {
                 this.cronBeginDate = cronBeginDate;
@@ -511,10 +502,7 @@ public class ListTaskFlowsByPageResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The end time of scheduled scheduling. The task flow is not scheduled after this point in time.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>2023-01-01</p>
+             * CronEndDate.
              */
             public Builder cronEndDate(String cronEndDate) {
                 this.cronEndDate = cronEndDate;
@@ -522,10 +510,7 @@ public class ListTaskFlowsByPageResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Scheduled Cron.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>0 0 1 * * ? *</p>
+             * CronStr.
              */
             public Builder cronStr(String cronStr) {
                 this.cronStr = cronStr;
@@ -533,10 +518,7 @@ public class ListTaskFlowsByPageResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Whether to enable scheduled scheduling.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>false</p>
+             * CronSwitch.
              */
             public Builder cronSwitch(Boolean cronSwitch) {
                 this.cronSwitch = cronSwitch;
@@ -544,16 +526,7 @@ public class ListTaskFlowsByPageResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Scheduling cycle type. Valid values:</p>
-             * <ul>
-             * <li><strong>2</strong>: Hourly scheduling</li>
-             * <li><strong>3</strong>: Daily scheduling</li>
-             * <li><strong>4</strong>: Weekly scheduling</li>
-             * <li><strong>5</strong>: Monthly scheduling</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>2</p>
+             * CronType.
              */
             public Builder cronType(Integer cronType) {
                 this.cronType = cronType;
@@ -561,10 +534,7 @@ public class ListTaskFlowsByPageResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the task flow.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>poc_task_test</p>
+             * DagName.
              */
             public Builder dagName(String dagName) {
                 this.dagName = dagName;
@@ -572,10 +542,7 @@ public class ListTaskFlowsByPageResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The user ID of the task flow owner.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>12***89</p>
+             * DagOwnerId.
              */
             public Builder dagOwnerId(String dagOwnerId) {
                 this.dagOwnerId = dagOwnerId;
@@ -583,10 +550,7 @@ public class ListTaskFlowsByPageResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The username of the owner of the task flow.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>Owner_NickName</p>
+             * DagOwnerNickName.
              */
             public Builder dagOwnerNickName(String dagOwnerNickName) {
                 this.dagOwnerNickName = dagOwnerNickName;
@@ -594,10 +558,7 @@ public class ListTaskFlowsByPageResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the last deployment record of the task flow.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>65***</p>
+             * DeployId.
              */
             public Builder deployId(Long deployId) {
                 this.deployId = deployId;
@@ -605,10 +566,7 @@ public class ListTaskFlowsByPageResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The description of the task flow.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>test</p>
+             * Description.
              */
             public Builder description(String description) {
                 this.description = description;
@@ -616,10 +574,7 @@ public class ListTaskFlowsByPageResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the task flow.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>7***</p>
+             * Id.
              */
             public Builder id(Long id) {
                 this.id = id;
@@ -627,15 +582,7 @@ public class ListTaskFlowsByPageResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The status of the last execution of the task flow. Valid values:</p>
-             * <ul>
-             * <li><strong>0</strong>: invalid</li>
-             * <li><strong>1</strong>: scheduling disabled</li>
-             * <li><strong>2</strong>: waiting to be scheduled</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>0</p>
+             * LatestInstanceStatus.
              */
             public Builder latestInstanceStatus(Integer latestInstanceStatus) {
                 this.latestInstanceStatus = latestInstanceStatus;
@@ -643,10 +590,7 @@ public class ListTaskFlowsByPageResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the last execution record was created.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>2022-04-13</p>
+             * LatestInstanceTime.
              */
             public Builder latestInstanceTime(String latestInstanceTime) {
                 this.latestInstanceTime = latestInstanceTime;
@@ -654,10 +598,7 @@ public class ListTaskFlowsByPageResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the application scenario.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>1245</p>
+             * ScenarioId.
              */
             public Builder scenarioId(String scenarioId) {
                 this.scenarioId = scenarioId;
@@ -665,10 +606,7 @@ public class ListTaskFlowsByPageResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Event scheduling configuration, JSON string format.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>{&quot;triggerType&quot;:&quot;1&quot;,&quot;specificTime&quot;:&quot;2022-11-15 11:59&quot;}</p>
+             * ScheduleParam.
              */
             public Builder scheduleParam(String scheduleParam) {
                 this.scheduleParam = scheduleParam;
@@ -676,15 +614,7 @@ public class ListTaskFlowsByPageResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The status of the task flow. Valid values:</p>
-             * <ul>
-             * <li><strong>0</strong>: invalid</li>
-             * <li><strong>1</strong>: scheduling disabled</li>
-             * <li><strong>2</strong>: waiting to be scheduled</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>1</p>
+             * Status.
              */
             public Builder status(Integer status) {
                 this.status = status;
@@ -692,10 +622,7 @@ public class ListTaskFlowsByPageResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Time zone setting. Default value: East 8(Asia/Shanghai).</p>
-             * 
-             * <strong>example:</strong>
-             * <p>Asia/Shanghai</p>
+             * TimeZoneId.
              */
             public Builder timeZoneId(String timeZoneId) {
                 this.timeZoneId = timeZoneId;
@@ -703,14 +630,7 @@ public class ListTaskFlowsByPageResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The trigger type. Valid values:</p>
-             * <ul>
-             * <li><strong>0</strong>: Periodic scheduling</li>
-             * <li><strong>1</strong>: Run manually</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>0</p>
+             * TriggerType.
              */
             public Builder triggerType(Integer triggerType) {
                 this.triggerType = triggerType;

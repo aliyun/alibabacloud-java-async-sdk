@@ -203,6 +203,12 @@ public class CreateDifyInstanceResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("AppUuid")
         private String appUuid;
 
+        @com.aliyun.core.annotation.NameInMap("DbManageType")
+        private String dbManageType;
+
+        @com.aliyun.core.annotation.NameInMap("DbResourceQuota")
+        private String dbResourceQuota;
+
         @com.aliyun.core.annotation.NameInMap("DifyInstanceId")
         private String difyInstanceId;
 
@@ -241,6 +247,8 @@ public class CreateDifyInstanceResponseBody extends TeaModel {
 
         private Data(Builder builder) {
             this.appUuid = builder.appUuid;
+            this.dbManageType = builder.dbManageType;
+            this.dbResourceQuota = builder.dbResourceQuota;
             this.difyInstanceId = builder.difyInstanceId;
             this.difyInstanceName = builder.difyInstanceName;
             this.instanceId = builder.instanceId;
@@ -268,6 +276,20 @@ public class CreateDifyInstanceResponseBody extends TeaModel {
          */
         public String getAppUuid() {
             return this.appUuid;
+        }
+
+        /**
+         * @return dbManageType
+         */
+        public String getDbManageType() {
+            return this.dbManageType;
+        }
+
+        /**
+         * @return dbResourceQuota
+         */
+        public String getDbResourceQuota() {
+            return this.dbResourceQuota;
         }
 
         /**
@@ -356,6 +378,8 @@ public class CreateDifyInstanceResponseBody extends TeaModel {
 
         public static final class Builder {
             private String appUuid; 
+            private String dbManageType; 
+            private String dbResourceQuota; 
             private String difyInstanceId; 
             private String difyInstanceName; 
             private String instanceId; 
@@ -374,6 +398,8 @@ public class CreateDifyInstanceResponseBody extends TeaModel {
 
             private Builder(Data model) {
                 this.appUuid = model.appUuid;
+                this.dbManageType = model.dbManageType;
+                this.dbResourceQuota = model.dbResourceQuota;
                 this.difyInstanceId = model.difyInstanceId;
                 this.difyInstanceName = model.difyInstanceName;
                 this.instanceId = model.instanceId;
@@ -393,6 +419,22 @@ public class CreateDifyInstanceResponseBody extends TeaModel {
              */
             public Builder appUuid(String appUuid) {
                 this.appUuid = appUuid;
+                return this;
+            }
+
+            /**
+             * DbManageType.
+             */
+            public Builder dbManageType(String dbManageType) {
+                this.dbManageType = dbManageType;
+                return this;
+            }
+
+            /**
+             * DbResourceQuota.
+             */
+            public Builder dbResourceQuota(String dbResourceQuota) {
+                this.dbResourceQuota = dbResourceQuota;
                 return this;
             }
 

@@ -508,7 +508,7 @@ public class GetLogicDatabaseResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The IDs of database shards of the logical database.</p>
+             * DatabaseIds.
              */
             public Builder databaseIds(DatabaseIds databaseIds) {
                 this.databaseIds = databaseIds;
@@ -559,7 +559,7 @@ public class GetLogicDatabaseResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The IDs of the owners of the logical database.</p>
+             * OwnerIdList.
              */
             public Builder ownerIdList(OwnerIdList ownerIdList) {
                 this.ownerIdList = ownerIdList;
@@ -567,7 +567,7 @@ public class GetLogicDatabaseResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The names of the owners of the logical database.</p>
+             * OwnerNameList.
              */
             public Builder ownerNameList(OwnerNameList ownerNameList) {
                 this.ownerNameList = ownerNameList;

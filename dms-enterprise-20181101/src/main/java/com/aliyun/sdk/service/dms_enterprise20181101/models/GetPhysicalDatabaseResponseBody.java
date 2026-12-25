@@ -632,7 +632,7 @@ public class GetPhysicalDatabaseResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The user IDs of the database owners.</p>
+             * OwnerIdList.
              */
             public Builder ownerIdList(OwnerIdList ownerIdList) {
                 this.ownerIdList = ownerIdList;
@@ -640,7 +640,7 @@ public class GetPhysicalDatabaseResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The nicknames of the database owners.</p>
+             * OwnerNameList.
              */
             public Builder ownerNameList(OwnerNameList ownerNameList) {
                 this.ownerNameList = ownerNameList;

@@ -120,7 +120,7 @@ public class ListTasksInTaskFlowResponseBody extends TeaModel {
          * <p>The error message returned if the request failed.</p>
          * 
          * <strong>example:</strong>
-         * <p>UnknownError</p>
+         * <p>The task flow does not exist or you do not have the required permissions.</p>
          */
         public Builder errorMessage(String errorMessage) {
             this.errorMessage = errorMessage;
@@ -154,7 +154,7 @@ public class ListTasksInTaskFlowResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The tasks in the task flow.</p>
+         * Tasks.
          */
         public Builder tasks(Tasks tasks) {
             this.tasks = tasks;
@@ -298,10 +298,7 @@ public class ListTasksInTaskFlowResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The position of the node on the Directed Acyclic Graph (DAG).</p>
-             * 
-             * <strong>example:</strong>
-             * <p>{&quot;x&quot;:435,&quot;y&quot;:192,&quot;layoutType&quot;:&quot;Horizontal&quot;}</p>
+             * GraphParam.
              */
             public Builder graphParam(String graphParam) {
                 this.graphParam = graphParam;
@@ -309,10 +306,7 @@ public class ListTasksInTaskFlowResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The advanced configuration for the node.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>{     &quot;rerun&quot;:{    &quot;rerunEnable&quot;:true,      &quot;rerunCount&quot;:1,   &quot;rerunInterval&quot;:10 //  }}</p>
+             * NodeConfig.
              */
             public Builder nodeConfig(String nodeConfig) {
                 this.nodeConfig = nodeConfig;
@@ -320,10 +314,7 @@ public class ListTasksInTaskFlowResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The configuration for the node.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>{     &quot;dbId&quot;:123***,  &quot;sql&quot;:&quot;&quot;,    &quot;dbType&quot;:&quot;polardb&quot; }</p>
+             * NodeContent.
              */
             public Builder nodeContent(String nodeContent) {
                 this.nodeContent = nodeContent;
@@ -331,10 +322,7 @@ public class ListTasksInTaskFlowResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the node.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>92***</p>
+             * NodeId.
              */
             public Builder nodeId(String nodeId) {
                 this.nodeId = nodeId;
@@ -342,10 +330,7 @@ public class ListTasksInTaskFlowResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the node.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>Cross-Database Spark SQL-1</p>
+             * NodeName.
              */
             public Builder nodeName(String nodeName) {
                 this.nodeName = nodeName;
@@ -353,10 +338,7 @@ public class ListTasksInTaskFlowResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The output variables for the task.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>{  &quot;outputs&quot;:[{ { &quot;row&quot;:0, &quot;column&quot;:-1,                  &quot;combiner&quot;:&quot;,&quot; }            &quot;extractMethod&quot;:&quot;{&quot;row&quot;:0,&quot;column&quot;:-1,&quot;combiner&quot;:&quot;,&quot;}&quot;,         &quot;variableName&quot;:&quot;var&quot;,    &quot;description&quot;:&quot;For demo&quot;} ] }</p>
+             * NodeOutput.
              */
             public Builder nodeOutput(String nodeOutput) {
                 this.nodeOutput = nodeOutput;
@@ -364,10 +346,7 @@ public class ListTasksInTaskFlowResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the node. For more information about the valid values for this parameter, see <a href="https://help.aliyun.com/document_detail/424705.html">NodeType parameter</a>.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>SPARK_SQL</p>
+             * NodeType.
              */
             public Builder nodeType(String nodeType) {
                 this.nodeType = nodeType;
@@ -375,10 +354,7 @@ public class ListTasksInTaskFlowResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time variables configured for the node.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>{&quot;variables&quot;:[{&quot;name&quot;:&quot;test1&quot;,&quot;pattern&quot;:&quot;yyyy-MM-dd</p>
+             * TimeVariables.
              */
             public Builder timeVariables(String timeVariables) {
                 this.timeVariables = timeVariables;

@@ -375,7 +375,7 @@ public class GetProxyAccessResponseBody extends TeaModel {
              * </ul>
              * 
              * <strong>example:</strong>
-             * <p>Authorization by the Alibaba Cloud account (29490401597700****)</p>
+             * <p>Owner authorization (29490401597700****)</p>
              */
             public Builder originInfo(String originInfo) {
                 this.originInfo = originInfo;

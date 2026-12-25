@@ -437,7 +437,7 @@ public class GetMetaTableColumnResponseBody extends TeaModel {
              * <p>The description of the column.</p>
              * 
              * <strong>example:</strong>
-             * <p>Whether discounts are provided</p>
+             * <p>Are there any promotions?</p>
              */
             public Builder description(String description) {
                 this.description = description;

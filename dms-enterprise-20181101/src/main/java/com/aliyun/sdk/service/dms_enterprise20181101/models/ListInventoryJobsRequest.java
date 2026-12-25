@@ -152,7 +152,10 @@ public class ListInventoryJobsRequest extends Request {
         }
 
         /**
-         * Offset.
+         * <p>The pagination offset. Default value: 0.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>0</p>
          */
         public Builder offset(Integer offset) {
             this.putQueryParameter("Offset", offset);
@@ -161,7 +164,10 @@ public class ListInventoryJobsRequest extends Request {
         }
 
         /**
-         * Query.
+         * <p>The search keyword. Supports fuzzy match by task ID (numeric or with the task_ prefix) or creator name.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>task_1001</p>
          */
         public Builder query(String query) {
             this.putQueryParameter("Query", query);
@@ -170,7 +176,10 @@ public class ListInventoryJobsRequest extends Request {
         }
 
         /**
-         * Size.
+         * <p>The number of entries to return per page. Default value: 20. Maximum value: 100.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>20</p>
          */
         public Builder size(Integer size) {
             this.putQueryParameter("Size", size);
@@ -179,7 +188,10 @@ public class ListInventoryJobsRequest extends Request {
         }
 
         /**
-         * SortBy.
+         * <p>The field used for sorting.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>confidence</p>
          */
         public Builder sortBy(String sortBy) {
             this.putQueryParameter("SortBy", sortBy);
@@ -188,7 +200,15 @@ public class ListInventoryJobsRequest extends Request {
         }
 
         /**
-         * SortOrder.
+         * <p>The sort order. Valid values:</p>
+         * <ul>
+         * <li>asc: ascending order</li>
+         * <li>desc: descending order
+         * Default value: desc.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>desc</p>
          */
         public Builder sortOrder(String sortOrder) {
             this.putQueryParameter("SortOrder", sortOrder);
@@ -197,7 +217,10 @@ public class ListInventoryJobsRequest extends Request {
         }
 
         /**
-         * Status.
+         * <p>The task status filter.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
          */
         public Builder status(Integer status) {
             this.putQueryParameter("Status", status);

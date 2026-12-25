@@ -117,7 +117,10 @@ public class SearchWorkspaceRolesRequest extends Request {
         } 
 
         /**
-         * ClientToken.
+         * <p>The idempotency token.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>123</p>
          */
         public Builder clientToken(String clientToken) {
             this.putBodyParameter("ClientToken", clientToken);
@@ -126,7 +129,10 @@ public class SearchWorkspaceRolesRequest extends Request {
         }
 
         /**
-         * MaxResults.
+         * <p>The total number of workspaces that meet the specified conditions. This parameter is the same as TotalCount.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>20</p>
          */
         public Builder maxResults(Integer maxResults) {
             this.putQueryParameter("MaxResults", maxResults);
@@ -135,7 +141,10 @@ public class SearchWorkspaceRolesRequest extends Request {
         }
 
         /**
-         * NextToken.
+         * <p>The next token.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>f056501ada12c1cc</p>
          */
         public Builder nextToken(String nextToken) {
             this.putQueryParameter("NextToken", nextToken);
@@ -144,7 +153,10 @@ public class SearchWorkspaceRolesRequest extends Request {
         }
 
         /**
-         * SearchKey.
+         * <p>The search keyword. Fuzzy match is supported.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>test</p>
          */
         public Builder searchKey(String searchKey) {
             this.putQueryParameter("SearchKey", searchKey);
@@ -153,6 +165,7 @@ public class SearchWorkspaceRolesRequest extends Request {
         }
 
         /**
+         * <p>The workspace ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

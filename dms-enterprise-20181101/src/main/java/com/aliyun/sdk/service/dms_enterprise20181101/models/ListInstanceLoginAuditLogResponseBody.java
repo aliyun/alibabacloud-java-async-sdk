@@ -141,7 +141,7 @@ public class ListInstanceLoginAuditLogResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The logon records of the instance.</p>
+         * InstanceLoginAuditLogList.
          */
         public Builder instanceLoginAuditLogList(InstanceLoginAuditLogList instanceLoginAuditLogList) {
             this.instanceLoginAuditLogList = instanceLoginAuditLogList;
@@ -309,10 +309,7 @@ public class ListInstanceLoginAuditLogResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The database account that is used to log on to the instance.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>test_User</p>
+             * DbUser.
              */
             public Builder dbUser(String dbUser) {
                 this.dbUser = dbUser;
@@ -320,10 +317,7 @@ public class ListInstanceLoginAuditLogResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the instance.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>177****</p>
+             * InstanceId.
              */
             public Builder instanceId(Long instanceId) {
                 this.instanceId = instanceId;
@@ -331,10 +325,7 @@ public class ListInstanceLoginAuditLogResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the instance.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>rm-bp144d5ky4l4rli0417****.mysql.rds.aliyuncs.com:3306[rm-bp144d5ky4l4r****]</p>
+             * InstanceName.
              */
             public Builder instanceName(String instanceName) {
                 this.instanceName = instanceName;
@@ -342,10 +333,7 @@ public class ListInstanceLoginAuditLogResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the user performed an operation on the instance.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>2021-11-18 11:13:26</p>
+             * OpTime.
              */
             public Builder opTime(String opTime) {
                 this.opTime = opTime;
@@ -353,10 +341,7 @@ public class ListInstanceLoginAuditLogResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The source IP address of the request.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>117.36.XX.XX,100.104.XX.XX</p>
+             * RequestIp.
              */
             public Builder requestIp(String requestIp) {
                 this.requestIp = requestIp;
@@ -364,10 +349,7 @@ public class ListInstanceLoginAuditLogResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the user.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>12****</p>
+             * UserId.
              */
             public Builder userId(Long userId) {
                 this.userId = userId;
@@ -375,10 +357,7 @@ public class ListInstanceLoginAuditLogResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The alias of the user.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>test_UserName</p>
+             * UserName.
              */
             public Builder userName(String userName) {
                 this.userName = userName;

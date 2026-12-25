@@ -106,7 +106,7 @@ public class BuyPayAsYouGoOrderResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The error code returned if the request failed.</p>
+         * <p>The error code.</p>
          * 
          * <strong>example:</strong>
          * <p>UnknownError</p>
@@ -117,7 +117,7 @@ public class BuyPayAsYouGoOrderResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The error message returned if the request failed.</p>
+         * <p>The error message.</p>
          * 
          * <strong>example:</strong>
          * <p>UnknownError</p>
@@ -128,7 +128,7 @@ public class BuyPayAsYouGoOrderResponseBody extends TeaModel {
         }
 
         /**
-         * <p>If the purchase is successful, the ID of the purchased instance is returned.</p>
+         * <p>The instance ID of the order returned after a successful purchase.</p>
          * 
          * <strong>example:</strong>
          * <p>dms_pre_public_cn-nif23l****</p>
@@ -139,7 +139,7 @@ public class BuyPayAsYouGoOrderResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the request.</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>C51420E3-144A-4A94-B473-8662FCF4AD10</p>

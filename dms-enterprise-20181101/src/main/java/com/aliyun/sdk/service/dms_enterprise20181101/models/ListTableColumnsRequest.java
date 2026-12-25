@@ -126,7 +126,7 @@ public class ListTableColumnsRequest extends Request {
         }
 
         /**
-         * <p>The ID of a physical database: You can call the <a href="https://help.aliyun.com/document_detail/141873.html">ListDatabases</a> or <a href="https://help.aliyun.com/document_detail/141876.html">SearchDatabase</a> operation to obtain the physical database ID.</p>
+         * <p>The physical database ID. You can call the <a href="https://help.aliyun.com/document_detail/141873.html">ListDatabases</a> or <a href="https://help.aliyun.com/document_detail/141876.html">SearchDatabase</a> operation to obtain the value of this parameter.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -141,7 +141,7 @@ public class ListTableColumnsRequest extends Request {
         /**
          * <p>The table name.</p>
          * <blockquote>
-         * <p> You can also call the <a href="https://help.aliyun.com/document_detail/141878.html">ListTables</a> operation to query the table name.</p>
+         * <p>You can call the <a href="https://help.aliyun.com/document_detail/141878.html">ListTables</a> operation to obtain the value of this parameter.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -155,7 +155,7 @@ public class ListTableColumnsRequest extends Request {
         }
 
         /**
-         * <p>The schema name of the table, which is required only for SQL Server instances.</p>
+         * <p>The table schema name. This parameter is required only for SQL Server and must be set to the schema name.</p>
          * 
          * <strong>example:</strong>
          * <p>dbo</p>
@@ -167,7 +167,7 @@ public class ListTableColumnsRequest extends Request {
         }
 
         /**
-         * <p>The tenant ID. You can call the <a href="https://help.aliyun.com/document_detail/198073.html">GetUserActiveTenant</a> or <a href="https://help.aliyun.com/document_detail/198074.html">ListUserTenants</a> operation to obtain the tenant ID.</p>
+         * <p>The tenant ID. You can call the <a href="https://help.aliyun.com/document_detail/198073.html">GetUserActiveTenant</a> or <a href="https://help.aliyun.com/document_detail/198074.html">ListUserTenants</a> operation to obtain the value of this parameter.</p>
          * 
          * <strong>example:</strong>
          * <p>3***</p>

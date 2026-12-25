@@ -142,13 +142,13 @@ public class GetStructSyncJobAnalyzeResultRequest extends Request {
         }
 
         /**
-         * <p>The type of the comparison. Valid values:</p>
+         * <p>The comparison type. Valid values:</p>
          * <ul>
-         * <li><strong>CREATE_TABLE</strong>: compares the created tables.</li>
-         * <li><strong>ALTER_TABLE</strong>: compares the modified tables.</li>
-         * <li><strong>EQUAL_TABLE</strong>: compares the identical tables.</li>
-         * <li><strong>PASS_TABLE</strong>: compares the tables that are skipped during schema synchronization.</li>
-         * <li><strong>NOT_COMPARE</strong>: does not compare tables.</li>
+         * <li><strong>CREATE_TABLE</strong>: Create a table.</li>
+         * <li><strong>ALTER_TABLE</strong>: Modify a table.</li>
+         * <li><strong>EQUAL_TABLE</strong>: Identical tables.</li>
+         * <li><strong>PASS_TABLE</strong>: Skipped tables.</li>
+         * <li><strong>NOT_COMPARE</strong>: Tables to be analyzed.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -161,7 +161,7 @@ public class GetStructSyncJobAnalyzeResultRequest extends Request {
         }
 
         /**
-         * <p>The ID of the ticket.</p>
+         * <p>The ticket ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -174,7 +174,7 @@ public class GetStructSyncJobAnalyzeResultRequest extends Request {
         }
 
         /**
-         * <p>The number of the page to return.</p>
+         * <p>The page number.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -186,7 +186,7 @@ public class GetStructSyncJobAnalyzeResultRequest extends Request {
         }
 
         /**
-         * <p>The number of entries to return on each page.</p>
+         * <p>The number of entries per page.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -198,9 +198,9 @@ public class GetStructSyncJobAnalyzeResultRequest extends Request {
         }
 
         /**
-         * <p>The ID of the tenant.</p>
+         * <p>The tenant ID.</p>
          * <blockquote>
-         * <p>To view the tenant ID, move the pointer over the profile picture in the upper-right corner of the Data Management (DMS) console. For more information, see <a href="https://help.aliyun.com/document_detail/181330.html">Manage DMS tenants</a>.</p>
+         * <p>You can obtain the tenant ID by moving the pointer over the profile picture in the upper-right corner of the console. For more information, see <a href="https://help.aliyun.com/document_detail/181330.html">View tenant information</a>.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>

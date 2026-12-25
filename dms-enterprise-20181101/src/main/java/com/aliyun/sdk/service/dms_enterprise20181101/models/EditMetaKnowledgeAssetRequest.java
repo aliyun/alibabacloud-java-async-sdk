@@ -141,7 +141,7 @@ public class EditMetaKnowledgeAssetRequest extends Request {
         }
 
         /**
-         * <p>Business knowledge content edited by users.</p>
+         * <p>The business knowledge content edited by the user.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -154,7 +154,7 @@ public class EditMetaKnowledgeAssetRequest extends Request {
         }
 
         /**
-         * <p>The name of the field. This parameter is used when the edited content is a field.</p>
+         * <p>The column name. This parameter is used when the content to be edited is a column.</p>
          * 
          * <strong>example:</strong>
          * <p>test_column</p>
@@ -166,7 +166,7 @@ public class EditMetaKnowledgeAssetRequest extends Request {
         }
 
         /**
-         * <p>The ID of the physical database. You can call the <a href="https://help.aliyun.com/document_detail/141876.html">SearchDatabase</a> operation to obtain the ID.</p>
+         * <p>The physical database ID. You can call the <a href="https://help.aliyun.com/document_detail/141876.html">SearchDatabase</a> operation to obtain this value.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -179,7 +179,7 @@ public class EditMetaKnowledgeAssetRequest extends Request {
         }
 
         /**
-         * <p>The name of the table.</p>
+         * <p>The table name.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -192,7 +192,7 @@ public class EditMetaKnowledgeAssetRequest extends Request {
         }
 
         /**
-         * <p>The schema name of the table, which is required only for SQL Server instances.</p>
+         * <p>The table schema name. This parameter is passed as the schema name only for SQL Server.</p>
          * 
          * <strong>example:</strong>
          * <p>dbo</p>

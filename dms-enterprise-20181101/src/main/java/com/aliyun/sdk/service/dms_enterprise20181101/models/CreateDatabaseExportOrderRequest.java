@@ -170,7 +170,7 @@ public class CreateDatabaseExportOrderRequest extends Request {
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>document_test</p>
+         * <p>Document test</p>
          */
         public Builder comment(String comment) {
             this.putQueryParameter("Comment", comment);
@@ -552,7 +552,7 @@ public class CreateDatabaseExportOrderRequest extends Request {
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
-             * <p>document_test</p>
+             * <p>Document test</p>
              */
             public Builder classify(String classify) {
                 this.classify = classify;
@@ -601,7 +601,7 @@ public class CreateDatabaseExportOrderRequest extends Request {
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
-             * <p>true</p>
+             * <p>false</p>
              */
             public Builder logic(Boolean logic) {
                 this.logic = logic;

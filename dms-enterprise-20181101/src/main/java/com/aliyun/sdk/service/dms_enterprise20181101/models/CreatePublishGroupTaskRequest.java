@@ -160,7 +160,7 @@ public class CreatePublishGroupTaskRequest extends Request {
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>12345</p>
+         * <p>1860****</p>
          */
         public Builder dbId(Integer dbId) {
             this.putQueryParameter("DbId", dbId);
@@ -189,7 +189,7 @@ public class CreatePublishGroupTaskRequest extends Request {
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>142435</p>
+         * <p>34****</p>
          */
         public Builder orderId(Long orderId) {
             this.putQueryParameter("OrderId", orderId);
@@ -201,7 +201,7 @@ public class CreatePublishGroupTaskRequest extends Request {
          * <p>The time to execute the schema design ticket.</p>
          * 
          * <strong>example:</strong>
-         * <p>2019-10-10 00:00:00</p>
+         * <p>2023-10-09 15:24:11</p>
          */
         public Builder planTime(String planTime) {
             this.putQueryParameter("PlanTime", planTime);
@@ -233,7 +233,7 @@ public class CreatePublishGroupTaskRequest extends Request {
          * </blockquote>
          * 
          * <strong>example:</strong>
-         * <p>-1</p>
+         * <p>10****</p>
          */
         public Builder tid(Long tid) {
             this.putQueryParameter("Tid", tid);

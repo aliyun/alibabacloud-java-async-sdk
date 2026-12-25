@@ -106,7 +106,7 @@ public class CreateOrderResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The ID of the ticket.</p>
+         * CreateOrderResult.
          */
         public Builder createOrderResult(CreateOrderResult createOrderResult) {
             this.createOrderResult = createOrderResult;
@@ -136,7 +136,7 @@ public class CreateOrderResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the request.</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>427688B8-ADFB-4C4E-9D45-EF5C1FD6****</p>
@@ -147,10 +147,10 @@ public class CreateOrderResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the request was successful. Valid values:</p>
+         * <p>Indicates whether the request is successful. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: The request was successful.</li>
-         * <li><strong>false</strong>: The request failed.</li>
+         * <li><strong>true</strong>: The request is successful.</li>
+         * <li><strong>false</strong>: The request fails.</li>
          * </ul>
          * 
          * <strong>example:</strong>

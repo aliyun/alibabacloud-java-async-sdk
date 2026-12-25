@@ -224,10 +224,10 @@ public class BackFillRequest extends Request {
         }
 
         /**
-         * <p>The running sequence of task flows for data backfill. Valid values:</p>
+         * <p>The execution order of the data backfill task flow. Valid values:</p>
          * <ul>
-         * <li><strong>0</strong>: reverse chronological order.</li>
-         * <li><strong>1</strong>: chronological order. This is the default value.</li>
+         * <li><strong>0</strong>: descending order. Runs from the latest date to the earliest date.</li>
+         * <li><strong>1</strong>: default value. Ascending order. Runs from the earliest date to the latest date.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -240,7 +240,7 @@ public class BackFillRequest extends Request {
         }
 
         /**
-         * <p>The date for the data to be backfilled. This parameter is required if you specify a date for data backfill.</p>
+         * <p>The business time for data backfill. This parameter is required when you backfill data for a specified date.</p>
          * 
          * <strong>example:</strong>
          * <p>2022-01-14</p>
@@ -252,7 +252,7 @@ public class BackFillRequest extends Request {
         }
 
         /**
-         * <p>The start date of the date range for the data to be backfilled. This parameter is required if you specify a date range for data backfill.</p>
+         * <p>The start business time for data backfill. This parameter is required when you backfill data for a specified date range.</p>
          * 
          * <strong>example:</strong>
          * <p>2022-01-14</p>
@@ -264,7 +264,7 @@ public class BackFillRequest extends Request {
         }
 
         /**
-         * <p>The end date of the date range for the data to be backfilled. This parameter is required if you specify a date range for data backfill.</p>
+         * <p>The end business time for data backfill. This parameter is required when you backfill data for a specified date range.</p>
          * 
          * <strong>example:</strong>
          * <p>2022-09-29</p>
@@ -276,7 +276,7 @@ public class BackFillRequest extends Request {
         }
 
         /**
-         * <p>The ID of the task flow. You can call the <a href="https://help.aliyun.com/document_detail/424565.html">ListTaskFlow</a> or <a href="https://help.aliyun.com/document_detail/426672.html">ListLhTaskFlowAndScenario</a> operation to query the task flow ID.</p>
+         * <p>The ID of the task flow. You can obtain this parameter by calling the <a href="https://help.aliyun.com/document_detail/424565.html">ListTaskFlow</a> or <a href="https://help.aliyun.com/document_detail/426672.html">ListLhTaskFlowAndScenario</a> operation.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -289,7 +289,7 @@ public class BackFillRequest extends Request {
         }
 
         /**
-         * <p>Filter condition, which specifies the list of node IDs in the task flow that do not need to supplement data.</p>
+         * <p>The filter condition. Specifies the list of node IDs in the task flow that do not require data backfill.</p>
          */
         public Builder filterNodeIds(java.util.List<Long> filterNodeIds) {
             String filterNodeIdsShrink = shrink(filterNodeIds, "FilterNodeIds", "json");
@@ -300,6 +300,9 @@ public class BackFillRequest extends Request {
 
         /**
          * <p>The ID of the historical task flow.</p>
+         * <blockquote>
+         * <p>If you do not specify this parameter, the system automatically retrieves the ID of the most recently published task flow version. If no task flow has been published, the system cannot retrieve the task flow version ID, and the call fails.</p>
+         * </blockquote>
          * 
          * <strong>example:</strong>
          * <p>16***</p>
@@ -311,7 +314,7 @@ public class BackFillRequest extends Request {
         }
 
         /**
-         * <p>The interval at which data backfill is performed. Unit: hours. Minimum value: 1. Default value: 24.</p>
+         * <p>The data timestamp interval for data backfill. Unit: hours. Minimum value: 1. Default value: 24.</p>
          * 
          * <strong>example:</strong>
          * <p>24</p>
@@ -323,7 +326,7 @@ public class BackFillRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to run descendant nodes. Default value: true.</p>
+         * <p>Specifies whether to run downstream nodes. Default value: true.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -335,7 +338,10 @@ public class BackFillRequest extends Request {
         }
 
         /**
-         * <p>The number of nodes for which you want to backfill data.</p>
+         * <p>The list of start node IDs for data backfill.</p>
+         * <blockquote>
+         * <p>If this parameter is not specified, the entire task flow is run.</p>
+         * </blockquote>
          */
         public Builder startNodeIds(java.util.List<Long> startNodeIds) {
             String startNodeIdsShrink = shrink(startNodeIds, "StartNodeIds", "json");
@@ -345,9 +351,9 @@ public class BackFillRequest extends Request {
         }
 
         /**
-         * <p>The ID of the tenant.</p>
+         * <p>The tenant ID.</p>
          * <blockquote>
-         * <p> To view the ID of the tenant, go to the Data Management (DMS) console and move the pointer over the profile picture in the upper-right corner. For more information, see <a href="https://help.aliyun.com/document_detail/181330.html">View information about the current tenant</a>.</p>
+         * <p>You can find the tenant ID by hovering over the profile picture in the upper-right corner of the console. For more information, see <a href="https://help.aliyun.com/document_detail/181330.html">View tenant information</a>.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>

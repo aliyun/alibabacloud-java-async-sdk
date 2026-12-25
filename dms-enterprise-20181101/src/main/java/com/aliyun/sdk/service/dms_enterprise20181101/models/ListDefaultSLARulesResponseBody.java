@@ -139,7 +139,7 @@ public class ListDefaultSLARulesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The list of SLA rules.</p>
+         * SLARuleList.
          */
         public Builder SLARuleList(SLARuleList SLARuleList) {
             this.SLARuleList = SLARuleList;
@@ -259,10 +259,7 @@ public class ListDefaultSLARulesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The ID of the task flow.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>0</p>
+             * DagId.
              */
             public Builder dagId(Long dagId) {
                 this.dagId = dagId;
@@ -270,10 +267,7 @@ public class ListDefaultSLARulesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the SLA rule.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>1</p>
+             * Id.
              */
             public Builder id(Long id) {
                 this.id = id;
@@ -281,10 +275,7 @@ public class ListDefaultSLARulesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The timeout period. Unit: minutes.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>1080</p>
+             * IntervalMinutes.
              */
             public Builder intervalMinutes(Integer intervalMinutes) {
                 this.intervalMinutes = intervalMinutes;
@@ -292,10 +283,7 @@ public class ListDefaultSLARulesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the task node.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>0</p>
+             * NodeId.
              */
             public Builder nodeId(Long nodeId) {
                 this.nodeId = nodeId;
@@ -303,14 +291,7 @@ public class ListDefaultSLARulesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the rule. Valid values:</p>
-             * <ul>
-             * <li><strong>0</strong>: an SLA rule for a task flow</li>
-             * <li><strong>1</strong>: an SLA rule for a task node</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>0</p>
+             * RuleType.
              */
             public Builder ruleType(Integer ruleType) {
                 this.ruleType = ruleType;

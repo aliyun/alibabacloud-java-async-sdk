@@ -178,7 +178,7 @@ public class ListUserPermissionsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The details of the permissions that the user has.</p>
+         * UserPermissions.
          */
         public Builder userPermissions(UserPermissions userPermissions) {
             this.userPermissions = userPermissions;
@@ -296,10 +296,7 @@ public class ListUserPermissionsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The time when the permissions were granted.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>2019-12-12 00:00:00</p>
+             * CreateDate.
              */
             public Builder createDate(String createDate) {
                 this.createDate = createDate;
@@ -307,10 +304,7 @@ public class ListUserPermissionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the permissions expire.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>2020-12-12 00:00:00</p>
+             * ExpireDate.
              */
             public Builder expireDate(String expireDate) {
                 this.expireDate = expireDate;
@@ -318,10 +312,7 @@ public class ListUserPermissionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>This parameter is reserved.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>xxx</p>
+             * ExtraData.
              */
             public Builder extraData(String extraData) {
                 this.extraData = extraData;
@@ -329,10 +320,7 @@ public class ListUserPermissionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The user who grants the permissions.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>xxx authorization</p>
+             * OriginFrom.
              */
             public Builder originFrom(String originFrom) {
                 this.originFrom = originFrom;
@@ -340,15 +328,7 @@ public class ListUserPermissionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the permissions. Valid values:</p>
-             * <ul>
-             * <li>QUERY: the query permissions</li>
-             * <li>EXPORT: the export permissions</li>
-             * <li>CORRECT: the change permissions</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>QUERY</p>
+             * PermType.
              */
             public Builder permType(String permType) {
                 this.permType = permType;
@@ -356,10 +336,7 @@ public class ListUserPermissionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the authorization record.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>758****</p>
+             * UserAccessId.
              */
             public Builder userAccessId(String userAccessId) {
                 this.userAccessId = userAccessId;
@@ -675,10 +652,7 @@ public class ListUserPermissionsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The alias of the instance.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>instance_alias</p>
+             * Alias.
              */
             public Builder alias(String alias) {
                 this.alias = alias;
@@ -686,10 +660,7 @@ public class ListUserPermissionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the field.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>column_name</p>
+             * ColumnName.
              */
             public Builder columnName(String columnName) {
                 this.columnName = columnName;
@@ -697,10 +668,7 @@ public class ListUserPermissionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the database.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>1860****</p>
+             * DbId.
              */
             public Builder dbId(String dbId) {
                 this.dbId = dbId;
@@ -708,10 +676,7 @@ public class ListUserPermissionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the database. For more information about the valid values of this parameter, see <a href="https://www.alibabacloud.com/help/en/data-management-service/latest/dbtype-parameter">DbType parameter</a>.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>polardb</p>
+             * DbType.
              */
             public Builder dbType(String dbType) {
                 this.dbType = dbType;
@@ -719,16 +684,7 @@ public class ListUserPermissionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The permissions on a specific type of objects that are granted to the user. Valid values: </p>
-             * <ul>
-             * <li>DATABASE: permissions on physical databases</li>
-             * <li>LOGIC_DATABASE: permissions on logical databases</li>
-             * <li>TABLE: permissions on physical tables</li>
-             * <li>LOGIC_TABLE: permissions on logical tables</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>DATABASE</p>
+             * DsType.
              */
             public Builder dsType(String dsType) {
                 this.dsType = dsType;
@@ -736,20 +692,7 @@ public class ListUserPermissionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the environment to which the database belongs. Valid values:</p>
-             * <ul>
-             * <li>product: production environment</li>
-             * <li>dev: development environment</li>
-             * <li>pre: staging environment</li>
-             * <li>test: test environment</li>
-             * <li>sit: SIT environment</li>
-             * <li>uat: UAT environment</li>
-             * <li>pet: stress testing environment</li>
-             * <li>stag: STAG environment</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>dev</p>
+             * EnvType.
              */
             public Builder envType(String envType) {
                 this.envType = envType;
@@ -757,10 +700,7 @@ public class ListUserPermissionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The endpoint that is used to connect the database.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>rm-bp144d5ky4l4r****</p>
+             * Host.
              */
             public Builder host(String host) {
                 this.host = host;
@@ -768,10 +708,7 @@ public class ListUserPermissionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the instance.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>174****</p>
+             * InstanceId.
              */
             public Builder instanceId(String instanceId) {
                 this.instanceId = instanceId;
@@ -779,14 +716,7 @@ public class ListUserPermissionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the database is a logical database. Valid values:</p>
-             * <ul>
-             * <li>true: The database is a logical database.</li>
-             * <li>false: The database is a physical database.</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>false</p>
+             * Logic.
              */
             public Builder logic(Boolean logic) {
                 this.logic = logic;
@@ -794,7 +724,7 @@ public class ListUserPermissionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The details of permissions.</p>
+             * PermDetails.
              */
             public Builder permDetails(PermDetails permDetails) {
                 this.permDetails = permDetails;
@@ -802,10 +732,7 @@ public class ListUserPermissionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The port that is used to connect to the instance.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>3306</p>
+             * Port.
              */
             public Builder port(Long port) {
                 this.port = port;
@@ -813,10 +740,7 @@ public class ListUserPermissionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the database.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>test_db</p>
+             * SchemaName.
              */
             public Builder schemaName(String schemaName) {
                 this.schemaName = schemaName;
@@ -824,10 +748,7 @@ public class ListUserPermissionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name that is used to search for the database.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>test_db@xxx:3306</p>
+             * SearchName.
              */
             public Builder searchName(String searchName) {
                 this.searchName = searchName;
@@ -835,10 +756,7 @@ public class ListUserPermissionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the table.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>13434</p>
+             * TableId.
              */
             public Builder tableId(String tableId) {
                 this.tableId = tableId;
@@ -846,10 +764,7 @@ public class ListUserPermissionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the table.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>test_table</p>
+             * TableName.
              */
             public Builder tableName(String tableName) {
                 this.tableName = tableName;
@@ -857,10 +772,7 @@ public class ListUserPermissionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the user.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>51****</p>
+             * UserId.
              */
             public Builder userId(String userId) {
                 this.userId = userId;
@@ -868,10 +780,7 @@ public class ListUserPermissionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The nickname of the user.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>nick_name</p>
+             * UserNickName.
              */
             public Builder userNickName(String userNickName) {
                 this.userNickName = userNickName;

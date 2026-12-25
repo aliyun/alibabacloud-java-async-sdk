@@ -141,7 +141,7 @@ public class ListLogicDatabasesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The details of logical databases.</p>
+         * LogicDatabaseList.
          */
         public Builder logicDatabaseList(LogicDatabaseList logicDatabaseList) {
             this.logicDatabaseList = logicDatabaseList;
@@ -510,10 +510,7 @@ public class ListLogicDatabasesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The alias of the logical database.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>logic_db_alias</p>
+             * Alias.
              */
             public Builder alias(String alias) {
                 this.alias = alias;
@@ -521,10 +518,7 @@ public class ListLogicDatabasesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the logical database.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>1***</p>
+             * DatabaseId.
              */
             public Builder databaseId(String databaseId) {
                 this.databaseId = databaseId;
@@ -532,7 +526,7 @@ public class ListLogicDatabasesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Logical database sub-ID list.</p>
+             * DatabaseIds.
              */
             public Builder databaseIds(DatabaseIds databaseIds) {
                 this.databaseIds = databaseIds;
@@ -540,10 +534,7 @@ public class ListLogicDatabasesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the logical database. For more information about the valid values of this parameter, see <a href="https://www.alibabacloud.com/help/en/data-management-service/latest/dbtype-parameter">DbType parameter</a>.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>polardb</p>
+             * DbType.
              */
             public Builder dbType(String dbType) {
                 this.dbType = dbType;
@@ -551,20 +542,7 @@ public class ListLogicDatabasesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the environment to which the logical database belongs. Valid values:</p>
-             * <ul>
-             * <li><strong>product</strong>: production environment</li>
-             * <li><strong>dev</strong>: development environment</li>
-             * <li><strong>pre</strong>: staging environment</li>
-             * <li><strong>test</strong>: test environment</li>
-             * <li><strong>sit</strong>: system integration testing (SIT) environment</li>
-             * <li><strong>uat</strong>: user acceptance testing (UAT) environment</li>
-             * <li><strong>pet</strong>: stress testing environment</li>
-             * <li><strong>stag</strong>: STAG environment</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>test</p>
+             * EnvType.
              */
             public Builder envType(String envType) {
                 this.envType = envType;
@@ -572,10 +550,7 @@ public class ListLogicDatabasesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the database is a logical database. The return value is true.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>true</p>
+             * Logic.
              */
             public Builder logic(Boolean logic) {
                 this.logic = logic;
@@ -583,7 +558,7 @@ public class ListLogicDatabasesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The IDs of the owners of the logical database.</p>
+             * OwnerIdList.
              */
             public Builder ownerIdList(OwnerIdList ownerIdList) {
                 this.ownerIdList = ownerIdList;
@@ -591,7 +566,7 @@ public class ListLogicDatabasesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The names of the owners of the logical database.</p>
+             * OwnerNameList.
              */
             public Builder ownerNameList(OwnerNameList ownerNameList) {
                 this.ownerNameList = ownerNameList;
@@ -599,10 +574,7 @@ public class ListLogicDatabasesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the logical database.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>logic_db</p>
+             * SchemaName.
              */
             public Builder schemaName(String schemaName) {
                 this.schemaName = schemaName;
@@ -610,13 +582,7 @@ public class ListLogicDatabasesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name that is used to search for the logical database.</p>
-             * <blockquote>
-             * <p>We recommend that you do not use this parameter for business development. The format of the parameter value may be modified in later versions.</p>
-             * </blockquote>
-             * 
-             * <strong>example:</strong>
-             * <p>logic_db[logic_db_alias]</p>
+             * SearchName.
              */
             public Builder searchName(String searchName) {
                 this.searchName = searchName;

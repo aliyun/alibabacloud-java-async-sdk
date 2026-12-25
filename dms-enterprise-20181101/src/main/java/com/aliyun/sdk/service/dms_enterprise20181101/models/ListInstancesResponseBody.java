@@ -119,7 +119,7 @@ public class ListInstancesResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The error code that is returned.</p>
+         * <p>The error code.</p>
          * 
          * <strong>example:</strong>
          * <p>UnknownError</p>
@@ -130,7 +130,7 @@ public class ListInstancesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The error message that is returned.</p>
+         * <p>The error message.</p>
          * 
          * <strong>example:</strong>
          * <p>UnknownError</p>
@@ -141,7 +141,7 @@ public class ListInstancesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The information about the database instances that are returned.</p>
+         * InstanceList.
          */
         public Builder instanceList(InstanceList instanceList) {
             this.instanceList = instanceList;
@@ -160,10 +160,10 @@ public class ListInstancesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the request was successful. Valid values:</p>
+         * <p>Indicates whether the request is successful. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong></li>
-         * <li><strong>false</strong></li>
+         * <li><strong>true</strong>: The request is successful.</li>
+         * <li><strong>false</strong>: The request fails.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -175,7 +175,7 @@ public class ListInstancesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of database instances that are returned.</p>
+         * <p>The total number of instances that meet the specified conditions.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -352,15 +352,7 @@ public class ListInstancesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The type of the control mode. Valid values:</p>
-             * <ul>
-             * <li><strong>COMMON</strong>: Security Collaboration</li>
-             * <li><strong>NONE_CONTROL</strong>: Flexible Management</li>
-             * <li><strong>STABLE</strong>: Stable Change</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>COMMON</p>
+             * GroupMode.
              */
             public Builder groupMode(String groupMode) {
                 this.groupMode = groupMode;
@@ -368,10 +360,7 @@ public class ListInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the security rule corresponding to the control mode.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>test</p>
+             * GroupName.
              */
             public Builder groupName(String groupName) {
                 this.groupName = groupName;
@@ -470,6 +459,9 @@ public class ListInstancesResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("UseDsql")
         private Integer useDsql;
 
+        @com.aliyun.core.annotation.NameInMap("UseSsl")
+        private Integer useSsl;
+
         @com.aliyun.core.annotation.NameInMap("VpcId")
         private String vpcId;
 
@@ -500,6 +492,7 @@ public class ListInstancesResponseBody extends TeaModel {
             this.standardGroup = builder.standardGroup;
             this.state = builder.state;
             this.useDsql = builder.useDsql;
+            this.useSsl = builder.useSsl;
             this.vpcId = builder.vpcId;
         }
 
@@ -694,6 +687,13 @@ public class ListInstancesResponseBody extends TeaModel {
         }
 
         /**
+         * @return useSsl
+         */
+        public Integer getUseSsl() {
+            return this.useSsl;
+        }
+
+        /**
          * @return vpcId
          */
         public String getVpcId() {
@@ -727,6 +727,7 @@ public class ListInstancesResponseBody extends TeaModel {
             private StandardGroup standardGroup; 
             private String state; 
             private Integer useDsql; 
+            private Integer useSsl; 
             private String vpcId; 
 
             private Builder() {
@@ -759,14 +760,12 @@ public class ListInstancesResponseBody extends TeaModel {
                 this.standardGroup = model.standardGroup;
                 this.state = model.state;
                 this.useDsql = model.useDsql;
+                this.useSsl = model.useSsl;
                 this.vpcId = model.vpcId;
             } 
 
             /**
-             * <p>The name of the database link for the database instance.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>dblink_test</p>
+             * DataLinkName.
              */
             public Builder dataLinkName(String dataLinkName) {
                 this.dataLinkName = dataLinkName;
@@ -774,10 +773,7 @@ public class ListInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The password that is used to log on to the database instance.</p>
-             * 
-             * <strong>example:</strong>
-             * <hr>
+             * DatabasePassword.
              */
             public Builder databasePassword(String databasePassword) {
                 this.databasePassword = databasePassword;
@@ -785,10 +781,7 @@ public class ListInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The account that is used to log on to the database.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>dbUser</p>
+             * DatabaseUser.
              */
             public Builder databaseUser(String databaseUser) {
                 this.databaseUser = databaseUser;
@@ -796,10 +789,7 @@ public class ListInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the database administrator (DBA) of the database instance.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>31****</p>
+             * DbaId.
              */
             public Builder dbaId(String dbaId) {
                 this.dbaId = dbaId;
@@ -807,10 +797,7 @@ public class ListInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The nickname of the DBA of the instance.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>dbaName</p>
+             * DbaNickName.
              */
             public Builder dbaNickName(String dbaNickName) {
                 this.dbaNickName = dbaNickName;
@@ -818,10 +805,7 @@ public class ListInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the lock-free schema change feature is enabled for the database instance.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>1</p>
+             * DdlOnline.
              */
             public Builder ddlOnline(Integer ddlOnline) {
                 this.ddlOnline = ddlOnline;
@@ -829,10 +813,7 @@ public class ListInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the ECS instance on which the database instance is deployed.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>150****</p>
+             * EcsInstanceId.
              */
             public Builder ecsInstanceId(String ecsInstanceId) {
                 this.ecsInstanceId = ecsInstanceId;
@@ -840,10 +821,7 @@ public class ListInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the region in which the database instance resides.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>cn-hangzhou</p>
+             * EcsRegion.
              */
             public Builder ecsRegion(String ecsRegion) {
                 this.ecsRegion = ecsRegion;
@@ -851,20 +829,7 @@ public class ListInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the environment to which the database instance belongs. Valid values:</p>
-             * <ul>
-             * <li><strong>product:</strong> production environment</li>
-             * <li><strong>dev</strong>: development environment</li>
-             * <li><strong>pre</strong>: pre-release environment</li>
-             * <li><strong>test</strong>: test environment</li>
-             * <li><strong>sit</strong>: SIT environment</li>
-             * <li><strong>uat</strong>: UAT environment</li>
-             * <li><strong>pet</strong>: stress testing environment</li>
-             * <li><strong>stag:</strong> staging environment</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>product</p>
+             * EnvType.
              */
             public Builder envType(String envType) {
                 this.envType = envType;
@@ -872,10 +837,7 @@ public class ListInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The timeout period for exporting data from the database instance.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>86400</p>
+             * ExportTimeout.
              */
             public Builder exportTimeout(Integer exportTimeout) {
                 this.exportTimeout = exportTimeout;
@@ -883,10 +845,7 @@ public class ListInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The host address that is used to connect to the database instance.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>****.mysql.rds.aliyuncs.com</p>
+             * Host.
              */
             public Builder host(String host) {
                 this.host = host;
@@ -894,10 +853,7 @@ public class ListInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The alias of the database instance.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>test</p>
+             * InstanceAlias.
              */
             public Builder instanceAlias(String instanceAlias) {
                 this.instanceAlias = instanceAlias;
@@ -905,10 +861,7 @@ public class ListInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the instance.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>150***</p>
+             * InstanceId.
              */
             public Builder instanceId(String instanceId) {
                 this.instanceId = instanceId;
@@ -916,10 +869,7 @@ public class ListInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The source of the database instance.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>RDS</p>
+             * InstanceSource.
              */
             public Builder instanceSource(String instanceSource) {
                 this.instanceSource = instanceSource;
@@ -927,10 +877,7 @@ public class ListInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the database instance.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>mysql</p>
+             * InstanceType.
              */
             public Builder instanceType(String instanceType) {
                 this.instanceType = instanceType;
@@ -938,7 +885,7 @@ public class ListInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The IDs of the owners of the database instance.</p>
+             * OwnerIdList.
              */
             public Builder ownerIdList(OwnerIdList ownerIdList) {
                 this.ownerIdList = ownerIdList;
@@ -946,7 +893,7 @@ public class ListInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The nicknames of the owners of the database instance.</p>
+             * OwnerNameList.
              */
             public Builder ownerNameList(OwnerNameList ownerNameList) {
                 this.ownerNameList = ownerNameList;
@@ -954,10 +901,7 @@ public class ListInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The port number that is used to connect to the database instance.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>3306</p>
+             * Port.
              */
             public Builder port(Integer port) {
                 this.port = port;
@@ -965,10 +909,7 @@ public class ListInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The timeout period for querying data in the database instance.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>60</p>
+             * QueryTimeout.
              */
             public Builder queryTimeout(Integer queryTimeout) {
                 this.queryTimeout = queryTimeout;
@@ -976,10 +917,7 @@ public class ListInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the security rule set of the database instance.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>1</p>
+             * SafeRuleId.
              */
             public Builder safeRuleId(String safeRuleId) {
                 this.safeRuleId = safeRuleId;
@@ -987,14 +925,7 @@ public class ListInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the sensitive data protection feature is enabled. Valid values:</p>
-             * <ul>
-             * <li><strong>true</strong></li>
-             * <li><strong>false</strong></li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>true</p>
+             * SellSitd.
              */
             public Builder sellSitd(Boolean sellSitd) {
                 this.sellSitd = sellSitd;
@@ -1010,10 +941,7 @@ public class ListInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The system ID (SID) of the database instance.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>test</p>
+             * Sid.
              */
             public Builder sid(String sid) {
                 this.sid = sid;
@@ -1021,7 +949,7 @@ public class ListInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The control mode of the database instance.</p>
+             * StandardGroup.
              */
             public Builder standardGroup(StandardGroup standardGroup) {
                 this.standardGroup = standardGroup;
@@ -1029,10 +957,7 @@ public class ListInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The status of the database instance.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>NORMAL</p>
+             * State.
              */
             public Builder state(String state) {
                 this.state = state;
@@ -1040,14 +965,7 @@ public class ListInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the cross-database query feature is enabled for the database instance. Valid values:</p>
-             * <ul>
-             * <li><strong>0</strong>: disabled</li>
-             * <li><strong>1:</strong>: enabled</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>1</p>
+             * UseDsql.
              */
             public Builder useDsql(Integer useDsql) {
                 this.useDsql = useDsql;
@@ -1055,10 +973,15 @@ public class ListInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the VPC to which the database instance belongs.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>vpc-o6wrloqsdqc9io3mg****</p>
+             * UseSsl.
+             */
+            public Builder useSsl(Integer useSsl) {
+                this.useSsl = useSsl;
+                return this;
+            }
+
+            /**
+             * VpcId.
              */
             public Builder vpcId(String vpcId) {
                 this.vpcId = vpcId;

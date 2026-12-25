@@ -119,7 +119,7 @@ public class ListDAGVersionsResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The information about the published versions.</p>
+         * DagVersionList.
          */
         public Builder dagVersionList(DagVersionList dagVersionList) {
             this.dagVersionList = dagVersionList;
@@ -296,10 +296,7 @@ public class ListDAGVersionsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The name of the task flow.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>Spark SQL</p>
+             * DagName.
              */
             public Builder dagName(String dagName) {
                 this.dagName = dagName;
@@ -307,10 +304,7 @@ public class ListDAGVersionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the task flow owner.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>51****</p>
+             * DagOwnerId.
              */
             public Builder dagOwnerId(String dagOwnerId) {
                 this.dagOwnerId = dagOwnerId;
@@ -318,10 +312,7 @@ public class ListDAGVersionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the task flow owner.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>name</p>
+             * DagOwnerNickName.
              */
             public Builder dagOwnerNickName(String dagOwnerNickName) {
                 this.dagOwnerNickName = dagOwnerNickName;
@@ -329,10 +320,7 @@ public class ListDAGVersionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the previously published version.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>2****</p>
+             * LastVersionId.
              */
             public Builder lastVersionId(Long lastVersionId) {
                 this.lastVersionId = lastVersionId;
@@ -340,10 +328,7 @@ public class ListDAGVersionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The description of the version.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>test_OSS</p>
+             * VersionComments.
              */
             public Builder versionComments(String versionComments) {
                 this.versionComments = versionComments;
@@ -351,10 +336,7 @@ public class ListDAGVersionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the version.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>2****</p>
+             * VersionId.
              */
             public Builder versionId(Long versionId) {
                 this.versionId = versionId;

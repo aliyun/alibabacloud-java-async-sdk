@@ -461,7 +461,7 @@ public class GetDatabaseExportOrderDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of schema that was exported.</p>
+             * ExportTypes.
              */
             public Builder exportTypes(ExportTypes exportTypes) {
                 this.exportTypes = exportTypes;
@@ -469,7 +469,7 @@ public class GetDatabaseExportOrderDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The extension options of the SQL script.</p>
+             * SQLExtOption.
              */
             public Builder SQLExtOption(SQLExtOption SQLExtOption) {
                 this.SQLExtOption = SQLExtOption;
@@ -477,7 +477,7 @@ public class GetDatabaseExportOrderDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The tables that were exported from the database.</p>
+             * SelectedTables.
              */
             public Builder selectedTables(SelectedTables selectedTables) {
                 this.selectedTables = selectedTables;
@@ -780,7 +780,7 @@ public class GetDatabaseExportOrderDetailResponseBody extends TeaModel {
              * <p>The business background information of the database export ticket.</p>
              * 
              * <strong>example:</strong>
-             * <p>test</p>
+             * <p>Test</p>
              */
             public Builder comment(String comment) {
                 this.comment = comment;
@@ -866,7 +866,7 @@ public class GetDatabaseExportOrderDetailResponseBody extends TeaModel {
              * <p>The status description of the workflow.</p>
              * 
              * <strong>example:</strong>
-             * <p>ticket approval</p>
+             * <p>Ticket approval in progress.</p>
              */
             public Builder workflowStatusDesc(String workflowStatusDesc) {
                 this.workflowStatusDesc = workflowStatusDesc;

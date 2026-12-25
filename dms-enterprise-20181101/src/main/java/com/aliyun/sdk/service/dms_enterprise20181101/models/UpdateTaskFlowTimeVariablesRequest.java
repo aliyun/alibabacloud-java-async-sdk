@@ -113,7 +113,7 @@ public class UpdateTaskFlowTimeVariablesRequest extends Request {
         }
 
         /**
-         * <p>The ID of the task node. You can call the <a href="https://help.aliyun.com/document_detail/424711.html">GetTaskInstanceRelation</a> operation to query the node ID.</p>
+         * <p>The task flow ID. You can call the <a href="https://help.aliyun.com/document_detail/424711.html">GetTaskInstanceRelation</a> operation to obtain this parameter.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -126,9 +126,9 @@ public class UpdateTaskFlowTimeVariablesRequest extends Request {
         }
 
         /**
-         * <p>The ID of the tenant.</p>
+         * <p>The tenant ID.</p>
          * <blockquote>
-         * <p>:To view the ID of the tenant, go to the Data Management (DMS) console and move the pointer over the profile picture in the upper-right corner. For more information, see <a href="https://help.aliyun.com/document_detail/181330.html">View information about the current tenant</a>.</p>
+         * <p>Move the pointer over the profile picture in the upper-right corner of the console to view the tenant ID. For more information, see <a href="https://help.aliyun.com/document_detail/181330.html">View tenant information</a>.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -141,7 +141,7 @@ public class UpdateTaskFlowTimeVariablesRequest extends Request {
         }
 
         /**
-         * <p>The time variables for the task flow.</p>
+         * <p>The time variables of the task flow.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

@@ -111,7 +111,7 @@ public class AnswerSqlSyntaxByMetaAgentRequest extends Request {
         }
 
         /**
-         * <p>The ID of the database. You can call the <a href="https://help.aliyun.com/document_detail/141873.html">ListDatabases</a> operation to obtain the ID.</p>
+         * <p>The ID of the database. You can call the <a href="https://help.aliyun.com/document_detail/141873.html">ListDatabases</a> operation to obtain the database ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -124,7 +124,7 @@ public class AnswerSqlSyntaxByMetaAgentRequest extends Request {
         }
 
         /**
-         * <p>The name of the selected model. You can use only Qwen series models.</p>
+         * <p>The name of the model to use. Only Qwen series models are supported.</p>
          * 
          * <strong>example:</strong>
          * <p>qwen-plus</p>
@@ -139,7 +139,7 @@ public class AnswerSqlSyntaxByMetaAgentRequest extends Request {
          * <p>The syntax question.</p>
          * 
          * <strong>example:</strong>
-         * <p>怎么获取当前时间的字符串</p>
+         * <p>How to obtain the current time as a string</p>
          */
         public Builder query(String query) {
             this.putQueryParameter("Query", query);

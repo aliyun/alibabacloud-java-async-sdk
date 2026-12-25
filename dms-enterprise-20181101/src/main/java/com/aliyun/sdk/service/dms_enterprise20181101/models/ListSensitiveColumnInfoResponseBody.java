@@ -152,7 +152,7 @@ public class ListSensitiveColumnInfoResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The details of the sensitive field.</p>
+         * SensitiveColumnList.
          */
         public Builder sensitiveColumnList(SensitiveColumnList sensitiveColumnList) {
             this.sensitiveColumnList = sensitiveColumnList;
@@ -244,10 +244,7 @@ public class ListSensitiveColumnInfoResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The masking algorithm ID.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>101**</p>
+             * RuleId.
              */
             public Builder ruleId(Long ruleId) {
                 this.ruleId = ruleId;
@@ -255,10 +252,7 @@ public class ListSensitiveColumnInfoResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The masking algorithm name.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>test</p>
+             * RuleName.
              */
             public Builder ruleName(String ruleName) {
                 this.ruleName = ruleName;
@@ -325,10 +319,7 @@ public class ListSensitiveColumnInfoResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The ID of the partial masking algorithm.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>10***</p>
+             * RuleId.
              */
             public Builder ruleId(Long ruleId) {
                 this.ruleId = ruleId;
@@ -336,10 +327,7 @@ public class ListSensitiveColumnInfoResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The partial masking algorithm name.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>test01</p>
+             * RuleName.
              */
             public Builder ruleName(String ruleName) {
                 this.ruleName = ruleName;
@@ -577,7 +565,7 @@ public class ListSensitiveColumnInfoResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The name of the category.</p>
+             * CategoryName.
              */
             public Builder categoryName(String categoryName) {
                 this.categoryName = categoryName;
@@ -585,10 +573,7 @@ public class ListSensitiveColumnInfoResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the sensitive field.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>test_column</p>
+             * ColumnName.
              */
             public Builder columnName(String columnName) {
                 this.columnName = columnName;
@@ -596,7 +581,7 @@ public class ListSensitiveColumnInfoResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The information about the default masking algorithm.</p>
+             * DefaultDesensitizationRule.
              */
             public Builder defaultDesensitizationRule(DefaultDesensitizationRule defaultDesensitizationRule) {
                 this.defaultDesensitizationRule = defaultDesensitizationRule;
@@ -604,10 +589,7 @@ public class ListSensitiveColumnInfoResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the instance.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>183****</p>
+             * InstanceId.
              */
             public Builder instanceId(Integer instanceId) {
                 this.instanceId = instanceId;
@@ -615,10 +597,7 @@ public class ListSensitiveColumnInfoResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the sensitive field is displayed in plaintext.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>False</p>
+             * IsPlain.
              */
             public Builder isPlain(Boolean isPlain) {
                 this.isPlain = isPlain;
@@ -626,7 +605,7 @@ public class ListSensitiveColumnInfoResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The sample data.</p>
+             * SampleData.
              */
             public Builder sampleData(String sampleData) {
                 this.sampleData = sampleData;
@@ -634,10 +613,7 @@ public class ListSensitiveColumnInfoResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the database.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>test_schema</p>
+             * SchemaName.
              */
             public Builder schemaName(String schemaName) {
                 this.schemaName = schemaName;
@@ -645,12 +621,7 @@ public class ListSensitiveColumnInfoResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The sensitivity level of the field. Valid values:</p>
-             * <ul>
-             * <li>Low</li>
-             * <li>Medium</li>
-             * <li>High</li>
-             * </ul>
+             * SecurityLevel.
              */
             public Builder securityLevel(String securityLevel) {
                 this.securityLevel = securityLevel;
@@ -658,7 +629,7 @@ public class ListSensitiveColumnInfoResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The list of partial masking algorithms.</p>
+             * SemiDesensitizationRuleList.
              */
             public Builder semiDesensitizationRuleList(SemiDesensitizationRuleList semiDesensitizationRuleList) {
                 this.semiDesensitizationRuleList = semiDesensitizationRuleList;
@@ -666,10 +637,7 @@ public class ListSensitiveColumnInfoResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the table.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>test_table</p>
+             * TableName.
              */
             public Builder tableName(String tableName) {
                 this.tableName = tableName;
@@ -677,10 +645,7 @@ public class ListSensitiveColumnInfoResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The user-defined sensitivity level.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>S1</p>
+             * UserSensitivityLevel.
              */
             public Builder userSensitivityLevel(String userSensitivityLevel) {
                 this.userSensitivityLevel = userSensitivityLevel;

@@ -119,7 +119,7 @@ public class ListTablesInCategoryResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>List of table information associated with the asset category.</p>
+         * EntityList.
          */
         public Builder entityList(EntityList entityList) {
             this.entityList = entityList;

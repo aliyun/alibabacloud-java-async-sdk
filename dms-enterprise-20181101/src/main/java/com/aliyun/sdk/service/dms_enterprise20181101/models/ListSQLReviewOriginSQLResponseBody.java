@@ -119,7 +119,7 @@ public class ListSQLReviewOriginSQLResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The error code that is returned.</p>
+         * <p>The error code.</p>
          * 
          * <strong>example:</strong>
          * <p>UnknownError</p>
@@ -130,7 +130,7 @@ public class ListSQLReviewOriginSQLResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The error message that is returned if the request failed.</p>
+         * <p>The error message returned if the API call fails.</p>
          * 
          * <strong>example:</strong>
          * <p>UnknownError</p>
@@ -141,7 +141,7 @@ public class ListSQLReviewOriginSQLResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The information about the parsed SQL statements.</p>
+         * <p>The list of parsed SQL statements.</p>
          */
         public Builder originSQLList(java.util.List<OriginSQLList> originSQLList) {
             this.originSQLList = originSQLList;
@@ -149,10 +149,10 @@ public class ListSQLReviewOriginSQLResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID.</p>
+         * <p>The request ID, which is used to locate logs and troubleshoot issues.</p>
          * 
          * <strong>example:</strong>
-         * <p>0C1CB646-1DE4-4AD0-B4A4-7D47DD52E931</p>
+         * <p>0A00863F-6366-5583-9B96-891DC8D8F88A</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -160,10 +160,10 @@ public class ListSQLReviewOriginSQLResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the request was successful. Valid values: Valid values:</p>
+         * <p>Indicates whether the request is successful. Valid values:</p>
          * <ul>
-         * <li>true</li>
-         * <li>false</li>
+         * <li>true: The request is successful.</li>
+         * <li>false: The request fails.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -175,10 +175,10 @@ public class ListSQLReviewOriginSQLResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The number of SQL statements in the file.</p>
+         * <p>The number of SQL statements contained in the file.</p>
          * 
          * <strong>example:</strong>
-         * <p>10</p>
+         * <p>1</p>
          */
         public Builder totalCount(Integer totalCount) {
             this.totalCount = totalCount;
@@ -361,14 +361,14 @@ public class ListSQLReviewOriginSQLResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The review status of the SQL statement. Valid values:</p>
+             * <p>The check result. Valid values:</p>
              * <ul>
-             * <li><strong>new</strong>: The SQL statement was waiting to be reviewed.</li>
-             * <li><strong>unknown</strong>: The SQL statement cannot be parsed.</li>
-             * <li><strong>check_not_pass</strong>: The SQL statement failed to pass the review.</li>
-             * <li><strong>check_pass</strong>: The SQL statement passed the review.</li>
-             * <li><strong>force_pass</strong>: The SQL statement passed the manual review.</li>
-             * <li><strong>force_not_pass</strong>: The SQL statement failed to pass the manual review.</li>
+             * <li><strong>new</strong>: waiting for analysis</li>
+             * <li><strong>unknown</strong>: parsing exception</li>
+             * <li><strong>check_not_pass</strong>: check failed</li>
+             * <li><strong>check_pass</strong>: check passed</li>
+             * <li><strong>force_pass</strong>: manually approved</li>
+             * <li><strong>force_not_pass</strong>: manually rejected</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -380,7 +380,7 @@ public class ListSQLReviewOriginSQLResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the SQL statement was reviewed.</p>
+             * <p>The time when the SQL statement was checked.</p>
              * 
              * <strong>example:</strong>
              * <p>2021-06-09 21:07:00</p>
@@ -391,10 +391,10 @@ public class ListSQLReviewOriginSQLResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The file ID.</p>
+             * <p>The ID of the file.</p>
              * 
              * <strong>example:</strong>
-             * <p>123321</p>
+             * <p>858***</p>
              */
             public Builder fileId(Long fileId) {
                 this.fileId = fileId;
@@ -413,18 +413,18 @@ public class ListSQLReviewOriginSQLResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The statistics on the optimization suggestions for SQL statements. The value is a JSON string. Valid values:</p>
+             * <p>The statistics on SQL review optimization suggestions (JSON character string). Valid values:</p>
              * <ul>
-             * <li><strong>MUST_IMPROVE</strong>: The SQL statements must be optimized.</li>
-             * <li><strong>POTENTIAL_ISSUE</strong>: The SQL statements contain potential issues.</li>
-             * <li><strong>SUGGEST_IMPROVE</strong>: We recommend that you optimize the SQL statements.</li>
-             * <li><strong>USEDMSTOOLKIT</strong>: We recommend that you change schemas without locking tables.</li>
-             * <li><strong>USEDMSDML_UNLOCK</strong>: We recommend that you change data without locking tables.</li>
-             * <li><strong>TABLEINDEXSUGGEST</strong>: We recommend that you optimize indexes for the SQL statements.</li>
+             * <li><strong>MUST_IMPROVE</strong>: must be improved</li>
+             * <li><strong>POTENTIAL_ISSUE</strong>: potential issue</li>
+             * <li><strong>SUGGEST_IMPROVE</strong>: suggested improvement</li>
+             * <li><strong>USEDMSTOOLKIT</strong>: use lock-free structure change</li>
+             * <li><strong>USEDMSDML_UNLOCK</strong>: use lock-free data change</li>
+             * <li><strong>TABLEINDEXSUGGEST</strong>: index recommendation</li>
              * </ul>
              * 
              * <strong>example:</strong>
-             * <p>{&quot;POTENTIAL_ISSUE&quot;:1,&quot;SUGGEST_IMPROVE&quot;:1}</p>
+             * <p>{&quot;SUGGEST_IMPROVE&quot;:2,&quot;POTENTIAL_ISSUE&quot;:1}</p>
              */
             public Builder reviewSummary(String reviewSummary) {
                 this.reviewSummary = reviewSummary;
@@ -432,10 +432,14 @@ public class ListSQLReviewOriginSQLResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The SQL statement in the file.</p>
+             * <p>The SQL content in the file.</p>
              * 
              * <strong>example:</strong>
-             * <p>select id from table_name</p>
+             * <p>CREATE TABLE <code>test_sql_review_table</code> (
+             *   <code>id</code> bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+             *   <code>gmt_create</code> datetime NOT NULL,
+             *   <code>name</code> varchar(256) DEFAULT NULL
+             * ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;</p>
              */
             public Builder SQLContent(String SQLContent) {
                 this.SQLContent = SQLContent;
@@ -465,10 +469,10 @@ public class ListSQLReviewOriginSQLResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The key that is used to query the information about optimization suggestions. You can call the <a href="https://help.aliyun.com/document_detail/465919.html">GetSQLReviewOptimizeDetail</a> operation to query the details based on this key.</p>
+             * <p>The key used to query the information about SQL review optimization suggestions. You can call the <a href="https://help.aliyun.com/document_detail/465919.html">GetSQLReviewOptimizeDetail</a> operation based on this key to obtain the details.</p>
              * 
              * <strong>example:</strong>
-             * <p>a57e54ec5433475ea3082d882fdb89c5</p>
+             * <p>6e9a4bc6867a4174a96b23c8b48b****</p>
              */
             public Builder SQLReviewQueryKey(String SQLReviewQueryKey) {
                 this.SQLReviewQueryKey = SQLReviewQueryKey;
@@ -476,10 +480,10 @@ public class ListSQLReviewOriginSQLResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The MD5 hash value that is obtained after the SQL statement is calculated by using a hash algorithm.</p>
+             * <p>The value obtained by applying the MD5 hash algorithm to the SQL content.</p>
              * 
              * <strong>example:</strong>
-             * <p>95adb6e77a0884d9e50232cb8c5c969d</p>
+             * <p>c7992dc1b681c6733894aded7834f423</p>
              */
             public Builder sqlHash(String sqlHash) {
                 this.sqlHash = sqlHash;
@@ -487,10 +491,10 @@ public class ListSQLReviewOriginSQLResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The description of the review status.</p>
+             * <p>The description of the check result.</p>
              * 
              * <strong>example:</strong>
-             * <p>passed the test</p>
+             * <p>Check passed</p>
              */
             public Builder statusDesc(String statusDesc) {
                 this.statusDesc = statusDesc;

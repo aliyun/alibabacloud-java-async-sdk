@@ -368,6 +368,9 @@ public class GetAbacPolicyResponseBody extends TeaModel {
 
             /**
              * <p>The source of the policy. Valid values:</p>
+             * 
+             * <strong>example:</strong>
+             * <p>custom</p>
              */
             public Builder policySource(String policySource) {
                 this.policySource = policySource;

@@ -111,6 +111,7 @@ public class SearchTableKnowledgeRequest extends Request {
         }
 
         /**
+         * <p>The database ID. You can call the <a href="https://help.aliyun.com/document_detail/141873.html">ListDatabases</a> operation to obtain the database ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -123,7 +124,10 @@ public class SearchTableKnowledgeRequest extends Request {
         }
 
         /**
-         * Model.
+         * <p>The name of the selected model. Only Qwen series models are supported.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>qwen-plus</p>
          */
         public Builder model(String model) {
             this.putQueryParameter("Model", model);
@@ -132,7 +136,10 @@ public class SearchTableKnowledgeRequest extends Request {
         }
 
         /**
-         * Query.
+         * <p>The user query information.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Check the current canary release status</p>
          */
         public Builder query(String query) {
             this.putQueryParameter("Query", query);

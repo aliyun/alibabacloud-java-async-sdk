@@ -171,7 +171,14 @@ public class ListTagMetaAssetRequest extends Request {
         }
 
         /**
-         * MetaParentId.
+         * <p>The parent MetaId of the asset.</p>
+         * <ul>
+         * <li>To retrieve the database list on the left side of the DataAgent data center, you do not need to specify this parameter.</li>
+         * <li>To retrieve the table list of a specific database, set this parameter to the corresponding dbId.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>123456</p>
          */
         public Builder metaParentId(String metaParentId) {
             this.putQueryParameter("MetaParentId", metaParentId);
@@ -180,6 +187,11 @@ public class ListTagMetaAssetRequest extends Request {
         }
 
         /**
+         * <p>The metadata type.</p>
+         * <ul>
+         * <li>To retrieve the database list, set this parameter to META_DATABASE.</li>
+         * <li>To retrieve the table list of a specific database, set this parameter to META_TABLE.</li>
+         * </ul>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -192,6 +204,7 @@ public class ListTagMetaAssetRequest extends Request {
         }
 
         /**
+         * <p>The page number.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -204,6 +217,7 @@ public class ListTagMetaAssetRequest extends Request {
         }
 
         /**
+         * <p>The number of entries per page.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -216,7 +230,10 @@ public class ListTagMetaAssetRequest extends Request {
         }
 
         /**
-         * SearchKey.
+         * <p>The search keyword. Fuzzy search is supported.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>test</p>
          */
         public Builder searchKey(String searchKey) {
             this.putQueryParameter("SearchKey", searchKey);
@@ -225,6 +242,7 @@ public class ListTagMetaAssetRequest extends Request {
         }
 
         /**
+         * <p>The tag name. To retrieve the database and table information in a DataAgent workspace, pass the value in the following format: <code>sys::DMS-DA::${DataAgentRegionId}::space:${DataAgentWorkspaceId}</code>.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -237,7 +255,13 @@ public class ListTagMetaAssetRequest extends Request {
         }
 
         /**
-         * Tid.
+         * <p>The tenant ID.</p>
+         * <blockquote>
+         * <p>You can obtain the tenant ID by hovering over the profile picture in the upper-right corner of the system. For more information, see <a href="https://help.aliyun.com/document_detail/181330.html">View tenant information</a>.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>3***</p>
          */
         public Builder tid(Long tid) {
             this.putQueryParameter("Tid", tid);

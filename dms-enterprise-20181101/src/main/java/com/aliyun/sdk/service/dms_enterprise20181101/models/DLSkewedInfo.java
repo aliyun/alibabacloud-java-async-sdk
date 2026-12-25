@@ -80,7 +80,7 @@ public class DLSkewedInfo extends TeaModel {
         } 
 
         /**
-         * SkewedColNames.
+         * <p>The list of skewed column names.</p>
          */
         public Builder skewedColNames(java.util.List<String> skewedColNames) {
             this.skewedColNames = skewedColNames;
@@ -88,7 +88,10 @@ public class DLSkewedInfo extends TeaModel {
         }
 
         /**
-         * SkewedColValueLocationMaps.
+         * <p>The mapping between skewed column values and their locations.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;col1&quot;:&quot;val1&quot;}</p>
          */
         public Builder skewedColValueLocationMaps(java.util.Map<String, ?> skewedColValueLocationMaps) {
             this.skewedColValueLocationMaps = skewedColValueLocationMaps;
@@ -96,7 +99,7 @@ public class DLSkewedInfo extends TeaModel {
         }
 
         /**
-         * SkewedColValues.
+         * <p>The list of skewed column values, where each list provides a set of associated values.</p>
          */
         public Builder skewedColValues(java.util.List<java.util.List<String>> skewedColValues) {
             this.skewedColValues = skewedColValues;
