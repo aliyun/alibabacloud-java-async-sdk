@@ -130,10 +130,10 @@ public class CreateBusinessResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The error code. Valid values:</p>
+         * <p>The error code.</p>
          * <ul>
-         * <li>If the request is successful, the ErrorCode parameter is not returned.</li>
-         * <li>If the request fails, the ErrorCode parameter is returned.</li>
+         * <li>If the request succeeds, the ErrorCode field is omitted.</li>
+         * <li>If the request fails, the ErrorCode field is returned.</li>
          * </ul>
          * <p>For more information, see the error code list in this topic.</p>
          * 
@@ -179,7 +179,7 @@ public class CreateBusinessResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Specifies whether the call was successful. Valid values:</p>
+         * <p>Indicates whether the call was successful. Valid values:</p>
          * <ul>
          * <li>true: The call was successful.</li>
          * <li>false: The call failed.</li>

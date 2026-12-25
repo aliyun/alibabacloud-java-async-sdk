@@ -145,7 +145,7 @@ public class DataQualityRuleTemplate extends TeaModel {
         } 
 
         /**
-         * <p>The sample check settings.</p>
+         * CheckingConfig.
          */
         public Builder checkingConfig(CheckingConfig checkingConfig) {
             this.checkingConfig = checkingConfig;
@@ -153,10 +153,7 @@ public class DataQualityRuleTemplate extends TeaModel {
         }
 
         /**
-         * <p>The globally unique code of the rule template.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>USER_DEFINED:123</p>
+         * Code.
          */
         public Builder code(String code) {
             this.code = code;
@@ -164,10 +161,7 @@ public class DataQualityRuleTemplate extends TeaModel {
         }
 
         /**
-         * <p>The category directory where the custom template is stored. Levels are separated by forward slashes.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>/ods/OrderData</p>
+         * DirectoryPath.
          */
         public Builder directoryPath(String directoryPath) {
             this.directoryPath = directoryPath;
@@ -175,10 +169,7 @@ public class DataQualityRuleTemplate extends TeaModel {
         }
 
         /**
-         * <p>The name of the rule template.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>Table row count check</p>
+         * Name.
          */
         public Builder name(String name) {
             this.name = name;
@@ -186,10 +177,7 @@ public class DataQualityRuleTemplate extends TeaModel {
         }
 
         /**
-         * <p>The DataWorks workspace ID.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>2043</p>
+         * ProjectId.
          */
         public Builder projectId(Long projectId) {
             this.projectId = projectId;
@@ -197,7 +185,7 @@ public class DataQualityRuleTemplate extends TeaModel {
         }
 
         /**
-         * <p>The sample collection settings.</p>
+         * SamplingConfig.
          */
         public Builder samplingConfig(SamplingConfig samplingConfig) {
             this.samplingConfig = samplingConfig;
@@ -205,10 +193,7 @@ public class DataQualityRuleTemplate extends TeaModel {
         }
 
         /**
-         * <p>The DataWorks tenant ID.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>1</p>
+         * TenantId.
          */
         public Builder tenantId(Long tenantId) {
             this.tenantId = tenantId;
@@ -216,10 +201,7 @@ public class DataQualityRuleTemplate extends TeaModel {
         }
 
         /**
-         * <p>The visibility scope of the template.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>Project</p>
+         * VisibleScope.
          */
         public Builder visibleScope(String visibleScope) {
             this.visibleScope = visibleScope;
@@ -285,10 +267,7 @@ public class DataQualityRuleTemplate extends TeaModel {
             } 
 
             /**
-             * <p>The expression used to query referenced samples. Some threshold types require querying referenced samples and aggregating their values to derive the comparison threshold.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>{ &quot;bizdate&quot;: [ &quot;-1&quot;, &quot;-7&quot;, &quot;-1m&quot; ] }</p>
+             * ReferencedSamplesFilter.
              */
             public Builder referencedSamplesFilter(String referencedSamplesFilter) {
                 this.referencedSamplesFilter = referencedSamplesFilter;
@@ -296,10 +275,7 @@ public class DataQualityRuleTemplate extends TeaModel {
             }
 
             /**
-             * <p>The threshold calculation method.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>Fixed</p>
+             * Type.
              */
             public Builder type(String type) {
                 this.type = type;
@@ -379,10 +355,7 @@ public class DataQualityRuleTemplate extends TeaModel {
             } 
 
             /**
-             * <p>The name of the sampled metric.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>Min</p>
+             * Metric.
              */
             public Builder metric(String metric) {
                 this.metric = metric;
@@ -390,10 +363,7 @@ public class DataQualityRuleTemplate extends TeaModel {
             }
 
             /**
-             * <p>The parameters required for sample collection.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>{ &quot;SQL&quot;: &quot;SELECT min(id) from table;&quot; }</p>
+             * MetricParameters.
              */
             public Builder metricParameters(String metricParameters) {
                 this.metricParameters = metricParameters;
@@ -401,10 +371,7 @@ public class DataQualityRuleTemplate extends TeaModel {
             }
 
             /**
-             * <p>The runtime parameter setting statements inserted before the execution of the sampling statement. The maximum length is 1,000 characters. Currently, only MaxCompute is supported.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>SET odps.sql.udf.timeout=600s;</p>
+             * SettingConfig.
              */
             public Builder settingConfig(String settingConfig) {
                 this.settingConfig = settingConfig;

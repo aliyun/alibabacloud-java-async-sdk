@@ -712,7 +712,7 @@ public class GetAgentResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Specifies whether to use streaming output.</p>
+             * <p>Indicates whether streaming output is enabled.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -1107,7 +1107,7 @@ public class GetAgentResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The list of visible project IDs.</p>
+             * <p>The list of IDs of projects to which the agent is visible.</p>
              */
             public Builder projectIds(java.util.List<String> projectIds) {
                 this.projectIds = projectIds;
@@ -1115,7 +1115,7 @@ public class GetAgentResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The list of visible user IDs.</p>
+             * <p>The list of IDs of users to whom the agent is visible.</p>
              */
             public Builder userIds(java.util.List<String> userIds) {
                 this.userIds = userIds;

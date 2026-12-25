@@ -106,10 +106,7 @@ public class DataQualityEvaluationTaskInstance extends TeaModel {
         } 
 
         /**
-         * <p>The creation time of the task instance.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>1710239005403</p>
+         * CreateTime.
          */
         public Builder createTime(Long createTime) {
             this.createTime = createTime;
@@ -117,10 +114,7 @@ public class DataQualityEvaluationTaskInstance extends TeaModel {
         }
 
         /**
-         * <p>The end time of the task instance.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>1710239005403</p>
+         * FinishTime.
          */
         public Builder finishTime(Long finishTime) {
             this.finishTime = finishTime;
@@ -128,10 +122,7 @@ public class DataQualityEvaluationTaskInstance extends TeaModel {
         }
 
         /**
-         * <p>The task instance ID.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>10001</p>
+         * Id.
          */
         public Builder id(Long id) {
             this.id = id;
@@ -139,10 +130,7 @@ public class DataQualityEvaluationTaskInstance extends TeaModel {
         }
 
         /**
-         * <p>The current running status.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>Passed</p>
+         * Status.
          */
         public Builder status(String status) {
             this.status = status;
@@ -150,7 +138,7 @@ public class DataQualityEvaluationTaskInstance extends TeaModel {
         }
 
         /**
-         * <p>The snapshot of the data quality check task at the start of the check.</p>
+         * Task.
          */
         public Builder task(Task task) {
             this.task = task;
@@ -216,10 +204,7 @@ public class DataQualityEvaluationTaskInstance extends TeaModel {
             } 
 
             /**
-             * <p>The trigger condition of the hook.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>${severity} == &quot;High&quot; AND ${status} == &quot;Critical&quot;</p>
+             * Condition.
              */
             public Builder condition(String condition) {
                 this.condition = condition;
@@ -227,13 +212,7 @@ public class DataQualityEvaluationTaskInstance extends TeaModel {
             }
 
             /**
-             * <p>The type of the subsequent action. Valid values:</p>
-             * <ul>
-             * <li>BlockTaskInstance: Blocks the execution of the DataWorks task instance.</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>BlockTaskInstance</p>
+             * Type.
              */
             public Builder type(String type) {
                 this.type = type;
@@ -287,10 +266,7 @@ public class DataQualityEvaluationTaskInstance extends TeaModel {
             } 
 
             /**
-             * <p>The notification channel.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>[&quot;Mail&quot;]</p>
+             * Channels.
              */
             public Builder channels(java.util.List<String> channels) {
                 this.channels = channels;
@@ -370,10 +346,7 @@ public class DataQualityEvaluationTaskInstance extends TeaModel {
             } 
 
             /**
-             * <p>The extension information in JSON format. For example, DingTalk chatbots support mentioning all users.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>{&quot;atAll&quot;:&quot;true&quot;}</p>
+             * Extension.
              */
             public Builder extension(String extension) {
                 this.extension = extension;
@@ -381,10 +354,7 @@ public class DataQualityEvaluationTaskInstance extends TeaModel {
             }
 
             /**
-             * <p>The notification recipient type.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>AliUid</p>
+             * ReceiverType.
              */
             public Builder receiverType(String receiverType) {
                 this.receiverType = receiverType;
@@ -392,7 +362,7 @@ public class DataQualityEvaluationTaskInstance extends TeaModel {
             }
 
             /**
-             * <p>The notification recipient values.</p>
+             * ReceiverValues.
              */
             public Builder receiverValues(java.util.List<String> receiverValues) {
                 this.receiverValues = receiverValues;
@@ -459,7 +429,7 @@ public class DataQualityEvaluationTaskInstance extends TeaModel {
             } 
 
             /**
-             * <p>The notification channel.</p>
+             * NotificationChannels.
              */
             public Builder notificationChannels(java.util.List<NotificationChannels> notificationChannels) {
                 this.notificationChannels = notificationChannels;
@@ -467,7 +437,7 @@ public class DataQualityEvaluationTaskInstance extends TeaModel {
             }
 
             /**
-             * <p>The notification recipient configuration.</p>
+             * NotificationReceivers.
              */
             public Builder notificationReceivers(java.util.List<NotificationReceivers> notificationReceivers) {
                 this.notificationReceivers = notificationReceivers;
@@ -534,10 +504,7 @@ public class DataQualityEvaluationTaskInstance extends TeaModel {
             } 
 
             /**
-             * <p>The alert trigger condition.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>${blockType} == &quot;Strong&quot;</p>
+             * Condition.
              */
             public Builder condition(String condition) {
                 this.condition = condition;
@@ -545,7 +512,7 @@ public class DataQualityEvaluationTaskInstance extends TeaModel {
             }
 
             /**
-             * <p>The specific message notification settings.</p>
+             * Notifications.
              */
             public Builder notifications(java.util.List<Notifications> notifications) {
                 this.notifications = notifications;
@@ -638,19 +605,7 @@ public class DataQualityEvaluationTaskInstance extends TeaModel {
             } 
 
             /**
-             * <p>The database type to which the table belongs, applicable when the dataset is of the table type. Valid values:</p>
-             * <ul>
-             * <li>maxcompute</li>
-             * <li>emr</li>
-             * <li>cdh</li>
-             * <li>hologres</li>
-             * <li>analyticdb_for_postgresql</li>
-             * <li>analyticdb_for_mysql</li>
-             * <li>starrocks</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>maxcompute</p>
+             * DatabaseType.
              */
             public Builder databaseType(String databaseType) {
                 this.databaseType = databaseType;
@@ -658,10 +613,7 @@ public class DataQualityEvaluationTaskInstance extends TeaModel {
             }
 
             /**
-             * <p>The partition settings of the partitioned table.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>ds=$[yyyymmdd-1]</p>
+             * PartitionSpec.
              */
             public Builder partitionSpec(String partitionSpec) {
                 this.partitionSpec = partitionSpec;
@@ -669,10 +621,7 @@ public class DataQualityEvaluationTaskInstance extends TeaModel {
             }
 
             /**
-             * <p>The unique ID of the table in DataWorks Data Map.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>odps.unit_test.tb_unit_test</p>
+             * TableGuid.
              */
             public Builder tableGuid(String tableGuid) {
                 this.tableGuid = tableGuid;
@@ -680,13 +629,7 @@ public class DataQualityEvaluationTaskInstance extends TeaModel {
             }
 
             /**
-             * <p>The monitored object type.</p>
-             * <ul>
-             * <li>Table</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>Table</p>
+             * Type.
              */
             public Builder type(String type) {
                 this.type = type;
@@ -753,7 +696,7 @@ public class DataQualityEvaluationTaskInstance extends TeaModel {
             } 
 
             /**
-             * <p>The IDs of the scheduled nodes whose successful instance execution triggers the check. This parameter takes effect only when Type is set to ByScheduledTaskInstance.</p>
+             * TaskIds.
              */
             public Builder taskIds(java.util.List<Long> taskIds) {
                 this.taskIds = taskIds;
@@ -761,13 +704,7 @@ public class DataQualityEvaluationTaskInstance extends TeaModel {
             }
 
             /**
-             * <p>The type of event that triggers the execution of the quality check task. Valid values:</p>
-             * <ul>
-             * <li>ByScheduledTaskInstance: A scheduled instance completes successfully.</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>ByScheduledTaskInstance</p>
+             * Type.
              */
             public Builder type(String type) {
                 this.type = type;
@@ -938,10 +875,7 @@ public class DataQualityEvaluationTaskInstance extends TeaModel {
             } 
 
             /**
-             * <p>The ID of the data source used to execute the data quality check task.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>201</p>
+             * DataSourceId.
              */
             public Builder dataSourceId(Long dataSourceId) {
                 this.dataSourceId = dataSourceId;
@@ -949,7 +883,7 @@ public class DataQualityEvaluationTaskInstance extends TeaModel {
             }
 
             /**
-             * <p>The callback settings for the lifecycle of the data quality check task instance. Currently, only one hook that blocks the scheduled task is supported.</p>
+             * Hooks.
              */
             public Builder hooks(java.util.List<Hooks> hooks) {
                 this.hooks = hooks;
@@ -957,10 +891,7 @@ public class DataQualityEvaluationTaskInstance extends TeaModel {
             }
 
             /**
-             * <p>The ID of the data quality check task.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>10001</p>
+             * Id.
              */
             public Builder id(Long id) {
                 this.id = id;
@@ -968,10 +899,7 @@ public class DataQualityEvaluationTaskInstance extends TeaModel {
             }
 
             /**
-             * <p>The name of the data quality check task. The name can contain digits, letters, Chinese characters, and half-width or full-width punctuation marks, and can be up to 255 characters in length.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>Quality check task</p>
+             * Name.
              */
             public Builder name(String name) {
                 this.name = name;
@@ -979,7 +907,7 @@ public class DataQualityEvaluationTaskInstance extends TeaModel {
             }
 
             /**
-             * <p>The alert subscription configuration of the data quality check task.</p>
+             * Notifications.
              */
             public Builder notifications(java.util.List<TaskNotifications> notifications) {
                 this.notifications = notifications;
@@ -987,10 +915,7 @@ public class DataQualityEvaluationTaskInstance extends TeaModel {
             }
 
             /**
-             * <p>The ID of the DataWorks workspace.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>2626</p>
+             * ProjectId.
              */
             public Builder projectId(Long projectId) {
                 this.projectId = projectId;
@@ -998,10 +923,7 @@ public class DataQualityEvaluationTaskInstance extends TeaModel {
             }
 
             /**
-             * <p>The settings used when the data source is accessed. Currently, you can only specify the YARN queue for EMR and set the SQL engine to SPARK_SQL, KYUUBI, PRESTO_SQL, or HIVE_SQL when collecting EMR tables.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>{ &quot;queue&quot;: &quot;default&quot;, &quot;sqlEngine&quot;: &quot;SPARK_SQL&quot; }</p>
+             * RuntimeConf.
              */
             public Builder runtimeConf(String runtimeConf) {
                 this.runtimeConf = runtimeConf;
@@ -1009,7 +931,7 @@ public class DataQualityEvaluationTaskInstance extends TeaModel {
             }
 
             /**
-             * <p>The monitored object of the data quality check task.</p>
+             * Target.
              */
             public Builder target(Target target) {
                 this.target = target;
@@ -1017,10 +939,7 @@ public class DataQualityEvaluationTaskInstance extends TeaModel {
             }
 
             /**
-             * <p>The ID of the DataWorks tenant.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>195820716552192</p>
+             * TenantId.
              */
             public Builder tenantId(Long tenantId) {
                 this.tenantId = tenantId;
@@ -1028,7 +947,7 @@ public class DataQualityEvaluationTaskInstance extends TeaModel {
             }
 
             /**
-             * <p>The trigger configuration of the data quality check task.</p>
+             * Trigger.
              */
             public Builder trigger(Trigger trigger) {
                 this.trigger = trigger;

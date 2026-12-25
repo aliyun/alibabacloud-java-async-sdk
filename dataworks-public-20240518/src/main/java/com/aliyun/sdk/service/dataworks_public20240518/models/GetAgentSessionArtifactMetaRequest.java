@@ -137,11 +137,19 @@ public class GetAgentSessionArtifactMetaRequest extends Request {
         @com.aliyun.core.annotation.NameInMap("ArtifactPath")
         private String artifactPath;
 
+        @com.aliyun.core.annotation.NameInMap("IncludeContent")
+        private Boolean includeContent;
+
+        @com.aliyun.core.annotation.NameInMap("IncludeDownloadUrl")
+        private Boolean includeDownloadUrl;
+
         @com.aliyun.core.annotation.NameInMap("SessionId")
         private String sessionId;
 
         private Params(Builder builder) {
             this.artifactPath = builder.artifactPath;
+            this.includeContent = builder.includeContent;
+            this.includeDownloadUrl = builder.includeDownloadUrl;
             this.sessionId = builder.sessionId;
         }
 
@@ -161,6 +169,20 @@ public class GetAgentSessionArtifactMetaRequest extends Request {
         }
 
         /**
+         * @return includeContent
+         */
+        public Boolean getIncludeContent() {
+            return this.includeContent;
+        }
+
+        /**
+         * @return includeDownloadUrl
+         */
+        public Boolean getIncludeDownloadUrl() {
+            return this.includeDownloadUrl;
+        }
+
+        /**
          * @return sessionId
          */
         public String getSessionId() {
@@ -169,6 +191,8 @@ public class GetAgentSessionArtifactMetaRequest extends Request {
 
         public static final class Builder {
             private String artifactPath; 
+            private Boolean includeContent; 
+            private Boolean includeDownloadUrl; 
             private String sessionId; 
 
             private Builder() {
@@ -176,6 +200,8 @@ public class GetAgentSessionArtifactMetaRequest extends Request {
 
             private Builder(Params model) {
                 this.artifactPath = model.artifactPath;
+                this.includeContent = model.includeContent;
+                this.includeDownloadUrl = model.includeDownloadUrl;
                 this.sessionId = model.sessionId;
             } 
 
@@ -187,6 +213,28 @@ public class GetAgentSessionArtifactMetaRequest extends Request {
              */
             public Builder artifactPath(String artifactPath) {
                 this.artifactPath = artifactPath;
+                return this;
+            }
+
+            /**
+             * <p>Specifies whether to include the content. Default value: true. If both optional parameters are omitted, the original content reading method is retained. Set this parameter to false and omit IncludeDownloadUrl when only metadata is required.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>false</p>
+             */
+            public Builder includeContent(Boolean includeContent) {
+                this.includeContent = includeContent;
+                return this;
+            }
+
+            /**
+             * <p>Specifies whether to issue a temporary download URL for the current file. Default value: false. Set this parameter to true and set IncludeContent to false when downloading binary files.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>true</p>
+             */
+            public Builder includeDownloadUrl(Boolean includeDownloadUrl) {
+                this.includeDownloadUrl = includeDownloadUrl;
                 return this;
             }
 

@@ -99,6 +99,7 @@ public class UpdateSkillResponseBody extends TeaModel {
      */
     public static class VisibilityScope extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("ProjectIds")
+        @Deprecated
         private java.util.List<String> projectIds;
 
         @com.aliyun.core.annotation.NameInMap("UserIds")
@@ -395,7 +396,7 @@ public class UpdateSkillResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The creation time as a timestamp in milliseconds.</p>
+             * <p>The creation time in milliseconds.</p>
              * <p>Use the UTC time format: yyyy-MM-ddTHH:mmZ</p>
              * 
              * <strong>example:</strong>
@@ -407,7 +408,7 @@ public class UpdateSkillResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The last modification time as a timestamp in milliseconds.</p>
+             * <p>The last modification time in milliseconds.</p>
              * <p>Use the UTC time format: yyyy-MM-ddTHH:mmZ</p>
              * 
              * <strong>example:</strong>
@@ -441,7 +442,7 @@ public class UpdateSkillResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The integer version number of the currently published skill. This field is empty if the skill has not been published. If <code>PublishImmediately</code> is <code>true</code> and publishing succeeds, this field contains the version saved by this request.</p>
+             * <p>The integer version pointed to by the current publish pointer. This parameter is empty if the skill has not been published. If PublishImmediately is set to true and the operation succeeds, this parameter points to the version saved in this request.</p>
              * 
              * <strong>example:</strong>
              * <p>2</p>

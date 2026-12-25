@@ -99,7 +99,7 @@ public class LoadAgentSessionRequest extends Request {
         }
 
         /**
-         * <p>The JSON-RPC version. The value is always <code>2.0</code>.</p>
+         * <p>The JSON-RPC version. Set the value to 2.0.</p>
          * 
          * <strong>example:</strong>
          * <p>2.0</p>
@@ -137,11 +137,15 @@ public class LoadAgentSessionRequest extends Request {
         @com.aliyun.core.annotation.NameInMap("BeginLogOffset")
         private Long beginLogOffset;
 
+        @com.aliyun.core.annotation.NameInMap("IncludePendingInteractions")
+        private Boolean includePendingInteractions;
+
         @com.aliyun.core.annotation.NameInMap("IsReload")
         private Boolean isReload;
 
         private Meta(Builder builder) {
             this.beginLogOffset = builder.beginLogOffset;
+            this.includePendingInteractions = builder.includePendingInteractions;
             this.isReload = builder.isReload;
         }
 
@@ -161,6 +165,13 @@ public class LoadAgentSessionRequest extends Request {
         }
 
         /**
+         * @return includePendingInteractions
+         */
+        public Boolean getIncludePendingInteractions() {
+            return this.includePendingInteractions;
+        }
+
+        /**
          * @return isReload
          */
         public Boolean getIsReload() {
@@ -169,6 +180,7 @@ public class LoadAgentSessionRequest extends Request {
 
         public static final class Builder {
             private Long beginLogOffset; 
+            private Boolean includePendingInteractions; 
             private Boolean isReload; 
 
             private Builder() {
@@ -176,11 +188,12 @@ public class LoadAgentSessionRequest extends Request {
 
             private Builder(Meta model) {
                 this.beginLogOffset = model.beginLogOffset;
+                this.includePendingInteractions = model.includePendingInteractions;
                 this.isReload = model.isReload;
             } 
 
             /**
-             * <p>The offset from which to retrieve subsequent SSE output when resuming an interrupted stream.</p>
+             * <p>In a resumable transfer scenario, pulls subsequent SSE output from the specified position.</p>
              * 
              * <strong>example:</strong>
              * <p>10000</p>
@@ -191,7 +204,18 @@ public class LoadAgentSessionRequest extends Request {
             }
 
             /**
-             * <p>Specifies whether to resume an interrupted SSE stream. For example, if an unstable network connection interrupts the stream, use this flag to retrieve the remaining data from the saved offset.</p>
+             * <p>Specifies whether to query the pending interaction status. If you set this parameter to true, the system attempts to return hasActivePrompt and pendingInteractions in the Result._meta of the final history frame to verify unanswered questions or pending approval requests when resuming a session. If this parameter is omitted or set to false, the original loading behavior applies. The history can still be returned when the status query is unavailable. The absence of status fields indicates that the status is unknown. An empty list in an archived snapshot does not indicate that there are no pending interaction requests.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>true</p>
+             */
+            public Builder includePendingInteractions(Boolean includePendingInteractions) {
+                this.includePendingInteractions = includePendingInteractions;
+                return this;
+            }
+
+            /**
+             * <p>Specifies whether the scenario is a resumable transfer. In scenarios where the SSE stream is unstable, such as network instability causing the SSE stream to be interrupted, you can use this flag to indicate that SSE return data should be repulled from the breakpoint position.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>

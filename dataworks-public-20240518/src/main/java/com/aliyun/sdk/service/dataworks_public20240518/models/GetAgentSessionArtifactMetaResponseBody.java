@@ -101,16 +101,36 @@ public class GetAgentSessionArtifactMetaResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("ArtifactContent")
         private String artifactContent;
 
+        @com.aliyun.core.annotation.NameInMap("ArtifactId")
+        private String artifactId;
+
         @com.aliyun.core.annotation.NameInMap("ArtifactName")
         private String artifactName;
 
         @com.aliyun.core.annotation.NameInMap("ArtifactPath")
         private String artifactPath;
 
+        @com.aliyun.core.annotation.NameInMap("ArtifactType")
+        private String artifactType;
+
+        @com.aliyun.core.annotation.NameInMap("DownloadUrl")
+        private String downloadUrl;
+
+        @com.aliyun.core.annotation.NameInMap("DownloadUrlExpireTime")
+        private String downloadUrlExpireTime;
+
+        @com.aliyun.core.annotation.NameInMap("FileSize")
+        private Long fileSize;
+
         private Result(Builder builder) {
             this.artifactContent = builder.artifactContent;
+            this.artifactId = builder.artifactId;
             this.artifactName = builder.artifactName;
             this.artifactPath = builder.artifactPath;
+            this.artifactType = builder.artifactType;
+            this.downloadUrl = builder.downloadUrl;
+            this.downloadUrlExpireTime = builder.downloadUrlExpireTime;
+            this.fileSize = builder.fileSize;
         }
 
         public static Builder builder() {
@@ -129,6 +149,13 @@ public class GetAgentSessionArtifactMetaResponseBody extends TeaModel {
         }
 
         /**
+         * @return artifactId
+         */
+        public String getArtifactId() {
+            return this.artifactId;
+        }
+
+        /**
          * @return artifactName
          */
         public String getArtifactName() {
@@ -142,18 +169,56 @@ public class GetAgentSessionArtifactMetaResponseBody extends TeaModel {
             return this.artifactPath;
         }
 
+        /**
+         * @return artifactType
+         */
+        public String getArtifactType() {
+            return this.artifactType;
+        }
+
+        /**
+         * @return downloadUrl
+         */
+        public String getDownloadUrl() {
+            return this.downloadUrl;
+        }
+
+        /**
+         * @return downloadUrlExpireTime
+         */
+        public String getDownloadUrlExpireTime() {
+            return this.downloadUrlExpireTime;
+        }
+
+        /**
+         * @return fileSize
+         */
+        public Long getFileSize() {
+            return this.fileSize;
+        }
+
         public static final class Builder {
             private String artifactContent; 
+            private String artifactId; 
             private String artifactName; 
             private String artifactPath; 
+            private String artifactType; 
+            private String downloadUrl; 
+            private String downloadUrlExpireTime; 
+            private Long fileSize; 
 
             private Builder() {
             } 
 
             private Builder(Result model) {
                 this.artifactContent = model.artifactContent;
+                this.artifactId = model.artifactId;
                 this.artifactName = model.artifactName;
                 this.artifactPath = model.artifactPath;
+                this.artifactType = model.artifactType;
+                this.downloadUrl = model.downloadUrl;
+                this.downloadUrlExpireTime = model.downloadUrlExpireTime;
+                this.fileSize = model.fileSize;
             } 
 
             /**
@@ -164,6 +229,17 @@ public class GetAgentSessionArtifactMetaResponseBody extends TeaModel {
              */
             public Builder artifactContent(String artifactContent) {
                 this.artifactContent = artifactContent;
+                return this;
+            }
+
+            /**
+             * <p>The artifact ID, which is consistent with the artifact ID returned by ListAgentSessionArtifacts.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>artifact-example-id</p>
+             */
+            public Builder artifactId(String artifactId) {
+                this.artifactId = artifactId;
                 return this;
             }
 
@@ -186,6 +262,50 @@ public class GetAgentSessionArtifactMetaResponseBody extends TeaModel {
              */
             public Builder artifactPath(String artifactPath) {
                 this.artifactPath = artifactPath;
+                return this;
+            }
+
+            /**
+             * <p>The artifact type, which is usually the file name extension.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>csv</p>
+             */
+            public Builder artifactType(String artifactType) {
+                this.artifactType = artifactType;
+                return this;
+            }
+
+            /**
+             * <p>The temporary HTTPS download URL issued only when IncludeDownloadUrl is set to true. The URL is valid for 10 minutes. Request a new URL after it expires. Use the URL as is. Do not log or forward it.</p>
+             * 
+             * <strong>example:</strong>
+             * <p><a href="https://example-bucket.oss-cn-hangzhou.aliyuncs.com/example.csv?signature=example">https://example-bucket.oss-cn-hangzhou.aliyuncs.com/example.csv?signature=example</a></p>
+             */
+            public Builder downloadUrl(String downloadUrl) {
+                this.downloadUrl = downloadUrl;
+                return this;
+            }
+
+            /**
+             * <p>The expiration time of the download URL in ISO 8601 format in UTC. This parameter is provided only when a download URL is returned.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>2026-12-22T02:30:00Z</p>
+             */
+            public Builder downloadUrlExpireTime(String downloadUrlExpireTime) {
+                this.downloadUrlExpireTime = downloadUrlExpireTime;
+                return this;
+            }
+
+            /**
+             * <p>The size of the original file, in bytes.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>71</p>
+             */
+            public Builder fileSize(Long fileSize) {
+                this.fileSize = fileSize;
                 return this;
             }
 

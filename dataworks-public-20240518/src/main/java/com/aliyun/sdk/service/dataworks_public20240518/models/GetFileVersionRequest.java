@@ -152,7 +152,7 @@ public class GetFileVersionRequest extends Request {
         }
 
         /**
-         * <p>The ID of the DataWorks workspace. You can click the Settings icon in the upper-right corner to go to the storage management page and view the ID.</p>
+         * <p>The ID of the DataWorks workspace. You can click the Settings icon in the upper-right corner to go to the workspace management page and view the ID.</p>
          * 
          * <strong>example:</strong>
          * <p>1000011</p>

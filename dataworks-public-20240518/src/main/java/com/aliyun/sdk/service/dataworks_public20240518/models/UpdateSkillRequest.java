@@ -317,6 +317,7 @@ public class UpdateSkillRequest extends Request {
      */
     public static class VisibilityScope extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("ProjectIds")
+        @Deprecated
         private java.util.List<String> projectIds;
 
         @com.aliyun.core.annotation.NameInMap("UserIds")

@@ -158,7 +158,7 @@ public class ListExtensionsResponseBody extends TeaModel {
              * <p>The name of the extension point event.</p>
              * 
              * <strong>example:</strong>
-             * <p>File submission pre-event</p>
+             * <p>Pre-submission event for a file</p>
              */
             public Builder eventName(String eventName) {
                 this.eventName = eventName;
@@ -335,10 +335,10 @@ public class ListExtensionsResponseBody extends TeaModel {
              * <li>1: online.</li>
              * <li>2: disabled.</li>
              * <li>3: invalid.</li>
-             * <li>4: under approval.</li>
+             * <li>4: pending approval.</li>
              * <li>5: approved.</li>
              * <li>6: rejected.
-             * To query the effective status in a workspace, call ListEnabledExtensionsForProject.</li>
+             * To check whether the extension is enabled in a workspace, call the ListEnabledExtensionsForProject operation.</li>
              * </ul>
              * 
              * <strong>example:</strong>

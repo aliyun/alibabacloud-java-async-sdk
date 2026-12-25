@@ -117,7 +117,7 @@ public class LineageRelationship extends TeaModel {
         }
 
         /**
-         * <p>The target entity.</p>
+         * <p>The destination entity.</p>
          */
         public Builder dstEntity(LineageEntity dstEntity) {
             this.dstEntity = dstEntity;
@@ -125,10 +125,10 @@ public class LineageRelationship extends TeaModel {
         }
 
         /**
-         * <p>ID</p>
+         * <p>The ID.</p>
          * 
          * <strong>example:</strong>
-         * <p>as78d756asd</p>
+         * <p>maxcompute-table.p.table:custom-table.xxx:custom-sql.123</p>
          */
         public Builder id(String id) {
             this.id = id;

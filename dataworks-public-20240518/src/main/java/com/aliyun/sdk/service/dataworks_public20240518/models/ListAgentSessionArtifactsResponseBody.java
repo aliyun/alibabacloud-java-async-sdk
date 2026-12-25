@@ -98,6 +98,9 @@ public class ListAgentSessionArtifactsResponseBody extends TeaModel {
      * <p>ListAgentSessionArtifactsResponseBody</p>
      */
     public static class Artifacts extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("ArtifactId")
+        private String artifactId;
+
         @com.aliyun.core.annotation.NameInMap("ArtifactName")
         private String artifactName;
 
@@ -107,10 +110,15 @@ public class ListAgentSessionArtifactsResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("ArtifactType")
         private String artifactType;
 
+        @com.aliyun.core.annotation.NameInMap("FileSize")
+        private Long fileSize;
+
         private Artifacts(Builder builder) {
+            this.artifactId = builder.artifactId;
             this.artifactName = builder.artifactName;
             this.artifactPath = builder.artifactPath;
             this.artifactType = builder.artifactType;
+            this.fileSize = builder.fileSize;
         }
 
         public static Builder builder() {
@@ -119,6 +127,13 @@ public class ListAgentSessionArtifactsResponseBody extends TeaModel {
 
         public static Artifacts create() {
             return builder().build();
+        }
+
+        /**
+         * @return artifactId
+         */
+        public String getArtifactId() {
+            return this.artifactId;
         }
 
         /**
@@ -142,19 +157,41 @@ public class ListAgentSessionArtifactsResponseBody extends TeaModel {
             return this.artifactType;
         }
 
+        /**
+         * @return fileSize
+         */
+        public Long getFileSize() {
+            return this.fileSize;
+        }
+
         public static final class Builder {
+            private String artifactId; 
             private String artifactName; 
             private String artifactPath; 
             private String artifactType; 
+            private Long fileSize; 
 
             private Builder() {
             } 
 
             private Builder(Artifacts model) {
+                this.artifactId = model.artifactId;
                 this.artifactName = model.artifactName;
                 this.artifactPath = model.artifactPath;
                 this.artifactType = model.artifactType;
+                this.fileSize = model.fileSize;
             } 
+
+            /**
+             * <p>The stable artifact identifier, which remains unchanged for the same session and path. To download an artifact, pass SessionId and ArtifactPath to GetAgentSessionArtifactMeta and set IncludeDownloadUrl to true.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>artifact-example-id</p>
+             */
+            public Builder artifactId(String artifactId) {
+                this.artifactId = artifactId;
+                return this;
+            }
 
             /**
              * <p>The name of the model artifact.</p>
@@ -186,6 +223,17 @@ public class ListAgentSessionArtifactsResponseBody extends TeaModel {
              */
             public Builder artifactType(String artifactType) {
                 this.artifactType = artifactType;
+                return this;
+            }
+
+            /**
+             * <p>The size of the original file in bytes.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>71</p>
+             */
+            public Builder fileSize(Long fileSize) {
+                this.fileSize = fileSize;
                 return this;
             }
 

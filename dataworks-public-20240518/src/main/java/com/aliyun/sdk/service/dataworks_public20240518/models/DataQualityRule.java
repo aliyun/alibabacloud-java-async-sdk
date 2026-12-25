@@ -197,7 +197,7 @@ public class DataQualityRule extends TeaModel {
         } 
 
         /**
-         * <p>The sample verification settings.</p>
+         * CheckingConfig.
          */
         public Builder checkingConfig(CheckingConfig checkingConfig) {
             this.checkingConfig = checkingConfig;
@@ -205,10 +205,7 @@ public class DataQualityRule extends TeaModel {
         }
 
         /**
-         * <p>The rule description. The description can be up to 500 characters in length.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>this is a odps _sql task</p>
+         * Description.
          */
         public Builder description(String description) {
             this.description = description;
@@ -216,10 +213,7 @@ public class DataQualityRule extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the rule is enabled.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>true</p>
+         * Enabled.
          */
         public Builder enabled(Boolean enabled) {
             this.enabled = enabled;
@@ -227,7 +221,7 @@ public class DataQualityRule extends TeaModel {
         }
 
         /**
-         * <p>The quality rule check issue handlers.</p>
+         * ErrorHandlers.
          */
         public Builder errorHandlers(java.util.List<ErrorHandlers> errorHandlers) {
             this.errorHandlers = errorHandlers;
@@ -235,10 +229,7 @@ public class DataQualityRule extends TeaModel {
         }
 
         /**
-         * <p>The rule ID.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>1</p>
+         * Id.
          */
         public Builder id(Long id) {
             this.id = id;
@@ -246,10 +237,7 @@ public class DataQualityRule extends TeaModel {
         }
 
         /**
-         * <p>The rule name. The name can contain digits, English letters, Chinese characters, and half-width or full-width punctuation marks. The name can be up to 255 characters in length.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>Table cannot be empty</p>
+         * Name.
          */
         public Builder name(String name) {
             this.name = name;
@@ -257,10 +245,7 @@ public class DataQualityRule extends TeaModel {
         }
 
         /**
-         * <p>The DataWorks workspace ID.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>100</p>
+         * ProjectId.
          */
         public Builder projectId(Long projectId) {
             this.projectId = projectId;
@@ -268,7 +253,7 @@ public class DataQualityRule extends TeaModel {
         }
 
         /**
-         * <p>The settings required for sample collection.</p>
+         * SamplingConfig.
          */
         public Builder samplingConfig(SamplingConfig samplingConfig) {
             this.samplingConfig = samplingConfig;
@@ -276,14 +261,7 @@ public class DataQualityRule extends TeaModel {
         }
 
         /**
-         * <p>The severity level of the rule for business, which corresponds to strong and weak rules on the page. Valid values:</p>
-         * <ul>
-         * <li>Normal</li>
-         * <li>High</li>
-         * </ul>
-         * 
-         * <strong>example:</strong>
-         * <p>High</p>
+         * Severity.
          */
         public Builder severity(String severity) {
             this.severity = severity;
@@ -291,7 +269,7 @@ public class DataQualityRule extends TeaModel {
         }
 
         /**
-         * <p>The object monitored by the rule.</p>
+         * Target.
          */
         public Builder target(Target target) {
             this.target = target;
@@ -299,10 +277,7 @@ public class DataQualityRule extends TeaModel {
         }
 
         /**
-         * <p>The rule template referenced when creating the rule.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>SYSTEM:user_defined_sql</p>
+         * TemplateCode.
          */
         public Builder templateCode(String templateCode) {
             this.templateCode = templateCode;
@@ -310,10 +285,7 @@ public class DataQualityRule extends TeaModel {
         }
 
         /**
-         * <p>The DataWorks tenant ID.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>1</p>
+         * TenantId.
          */
         public Builder tenantId(Long tenantId) {
             this.tenantId = tenantId;
@@ -392,10 +364,7 @@ public class DataQualityRule extends TeaModel {
             } 
 
             /**
-             * <p>The verification expression.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>Used for fluctuation-type rules. The threshold is expressed through an expression. For example, fluctuation increase greater than 0.01: $checkValue &gt; 0.01. Fluctuation decrease greater than 0.01: $checkValue &lt; -0.01. Absolute value of fluctuation rate: abs($checkValue) &gt; 0.01</p>
+             * Expression.
              */
             public Builder expression(String expression) {
                 this.expression = expression;
@@ -403,19 +372,7 @@ public class DataQualityRule extends TeaModel {
             }
 
             /**
-             * <p>The comparison operator. Valid values:</p>
-             * <ul>
-             * <li>/&gt;</li>
-             * <li>/&gt;=</li>
-             * <li>&lt;</li>
-             * <li>&lt;=</li>
-             * <li>!=</li>
-             * <li>=</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <blockquote>
-             * </blockquote>
+             * Operator.
              */
             public Builder operator(String operator) {
                 this.operator = operator;
@@ -423,10 +380,7 @@ public class DataQualityRule extends TeaModel {
             }
 
             /**
-             * <p>The threshold value.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>100.0</p>
+             * Value.
              */
             public Builder value(String value) {
                 this.value = value;
@@ -506,10 +460,7 @@ public class DataQualityRule extends TeaModel {
             } 
 
             /**
-             * <p>The threshold expression.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>Used for fluctuation-type rules. The threshold is expressed through an expression. For example, fluctuation increase greater than 0.01: $checkValue &gt; 0.01. Fluctuation decrease greater than 0.01: $checkValue &lt; -0.01. Absolute value of fluctuation rate: abs($checkValue) &gt; 0.01</p>
+             * Expression.
              */
             public Builder expression(String expression) {
                 this.expression = expression;
@@ -517,19 +468,7 @@ public class DataQualityRule extends TeaModel {
             }
 
             /**
-             * <p>The comparison operator. Valid values:</p>
-             * <ul>
-             * <li>/&gt;</li>
-             * <li>/&gt;=</li>
-             * <li>&lt;</li>
-             * <li>&lt;=</li>
-             * <li>!=</li>
-             * <li>=</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <blockquote>
-             * </blockquote>
+             * Operator.
              */
             public Builder operator(String operator) {
                 this.operator = operator;
@@ -537,10 +476,7 @@ public class DataQualityRule extends TeaModel {
             }
 
             /**
-             * <p>The threshold value.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>100.0</p>
+             * Value.
              */
             public Builder value(String value) {
                 this.value = value;
@@ -620,10 +556,7 @@ public class DataQualityRule extends TeaModel {
             } 
 
             /**
-             * <p>The threshold expression.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>Used for fluctuation-type rules. The threshold is expressed through an expression. For example, fluctuation increase greater than 0.01: $checkValue &gt; 0.01. Fluctuation decrease greater than 0.01: $checkValue &lt; -0.01. Absolute value of fluctuation rate: abs($checkValue) &gt; 0.01</p>
+             * Expression.
              */
             public Builder expression(String expression) {
                 this.expression = expression;
@@ -631,19 +564,7 @@ public class DataQualityRule extends TeaModel {
             }
 
             /**
-             * <p>The comparison operator. Valid values:</p>
-             * <ul>
-             * <li>/&gt;</li>
-             * <li>/&gt;=</li>
-             * <li>&lt;</li>
-             * <li>&lt;=</li>
-             * <li>!=</li>
-             * <li>=</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <blockquote>
-             * </blockquote>
+             * Operator.
              */
             public Builder operator(String operator) {
                 this.operator = operator;
@@ -651,10 +572,7 @@ public class DataQualityRule extends TeaModel {
             }
 
             /**
-             * <p>The threshold value.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>100.0</p>
+             * Value.
              */
             public Builder value(String value) {
                 this.value = value;
@@ -734,7 +652,7 @@ public class DataQualityRule extends TeaModel {
             } 
 
             /**
-             * <p>The critical warning threshold settings.</p>
+             * Critical.
              */
             public Builder critical(Critical critical) {
                 this.critical = critical;
@@ -742,7 +660,7 @@ public class DataQualityRule extends TeaModel {
             }
 
             /**
-             * <p>The expected threshold settings.</p>
+             * Expected.
              */
             public Builder expected(Expected expected) {
                 this.expected = expected;
@@ -750,7 +668,7 @@ public class DataQualityRule extends TeaModel {
             }
 
             /**
-             * <p>The warning threshold settings.</p>
+             * Warned.
              */
             public Builder warned(Warned warned) {
                 this.warned = warned;
@@ -830,10 +748,7 @@ public class DataQualityRule extends TeaModel {
             } 
 
             /**
-             * <p>Some threshold types require querying reference samples and then aggregating the values of these samples to derive the comparison threshold. This parameter uses an expression to specify how to query the reference samples.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>{ &quot;bizdate&quot;: [ &quot;-1&quot;, &quot;-7&quot;, &quot;-1m&quot; ] }</p>
+             * ReferencedSamplesFilter.
              */
             public Builder referencedSamplesFilter(String referencedSamplesFilter) {
                 this.referencedSamplesFilter = referencedSamplesFilter;
@@ -841,7 +756,7 @@ public class DataQualityRule extends TeaModel {
             }
 
             /**
-             * <p>The threshold settings.</p>
+             * Thresholds.
              */
             public Builder thresholds(Thresholds thresholds) {
                 this.thresholds = thresholds;
@@ -849,18 +764,7 @@ public class DataQualityRule extends TeaModel {
             }
 
             /**
-             * <p>The threshold calculation method. Valid values:</p>
-             * <ul>
-             * <li>Fixed</li>
-             * <li>Fluctation</li>
-             * <li>FluctationDiscreate</li>
-             * <li>Auto</li>
-             * <li>Average</li>
-             * <li>Variance</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>Fixed</p>
+             * Type.
              */
             public Builder type(String type) {
                 this.type = type;
@@ -927,10 +831,7 @@ public class DataQualityRule extends TeaModel {
             } 
 
             /**
-             * <p>The SQL statement specified by the user to filter problematic data. This parameter is required for custom SQL rules.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>SELECT * FROM tb_api_log WHERE id IS NULL</p>
+             * ErrorDataFilter.
              */
             public Builder errorDataFilter(String errorDataFilter) {
                 this.errorDataFilter = errorDataFilter;
@@ -938,13 +839,7 @@ public class DataQualityRule extends TeaModel {
             }
 
             /**
-             * <p>The handler type. Valid values:</p>
-             * <ul>
-             * <li>SaveErrorData</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>SaveErrorData</p>
+             * Type.
              */
             public Builder type(String type) {
                 this.type = type;
@@ -1037,27 +932,7 @@ public class DataQualityRule extends TeaModel {
             } 
 
             /**
-             * <p>The sampling metric name. Valid values:</p>
-             * <ul>
-             * <li>Count: the number of table rows.</li>
-             * <li>Min: the minimum value of the field.</li>
-             * <li>Max: the maximum value of the field.</li>
-             * <li>Avg: the average value of the field.</li>
-             * <li>DistinctCount: the number of unique values in the field.</li>
-             * <li>DistinctPercent: the ratio of unique values to the total number of rows.</li>
-             * <li>DuplicatedCount: the number of duplicate values in the field.</li>
-             * <li>DuplicatedPercent: the ratio of duplicate values to the total number of rows.</li>
-             * <li>TableSize: the table size.</li>
-             * <li>NullValueCount: the number of rows where the field is null.</li>
-             * <li>NullValuePercent: the percentage of rows where the field is null.</li>
-             * <li>GroupCount: the number of rows for each value after aggregation by field value.</li>
-             * <li>CountNotIn: the number of rows that do not match the enumerated values.</li>
-             * <li>CountDistinctNotIn: the number of unique values that do not match the enumerated values.</li>
-             * <li>UserDefinedSql: sample collection through a custom SQL statement.</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>Min</p>
+             * Metric.
              */
             public Builder metric(String metric) {
                 this.metric = metric;
@@ -1065,10 +940,7 @@ public class DataQualityRule extends TeaModel {
             }
 
             /**
-             * <p>The parameters required for sample collection.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>{ &quot;Columns&quot;: [ &quot;id&quot;, &quot;name&quot; ] }</p>
+             * MetricParameters.
              */
             public Builder metricParameters(String metricParameters) {
                 this.metricParameters = metricParameters;
@@ -1076,10 +948,7 @@ public class DataQualityRule extends TeaModel {
             }
 
             /**
-             * <p>The filter condition for secondary filtering of irrelevant data during sampling. The value can be up to 16,777,215 characters in length.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>id IS NULL</p>
+             * SamplingFilter.
              */
             public Builder samplingFilter(String samplingFilter) {
                 this.samplingFilter = samplingFilter;
@@ -1087,10 +956,7 @@ public class DataQualityRule extends TeaModel {
             }
 
             /**
-             * <p>The runtime parameter setting statements to be executed before the sampling statement. The value can be up to 1000 characters in length. Currently, only MaxCompute is supported.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>SET odps.sql.udf.timeout=600s;</p>
+             * SettingConfig.
              */
             public Builder settingConfig(String settingConfig) {
                 this.settingConfig = settingConfig;
@@ -1183,19 +1049,7 @@ public class DataQualityRule extends TeaModel {
             } 
 
             /**
-             * <p>The database type of the table for a table-type dataset. Valid values:</p>
-             * <ul>
-             * <li>maxcompute</li>
-             * <li>emr</li>
-             * <li>cdh</li>
-             * <li>hologres</li>
-             * <li>analyticdb_for_postgresql</li>
-             * <li>analyticdb_for_mysql</li>
-             * <li>starrocks</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>maxcompute</p>
+             * DatabaseType.
              */
             public Builder databaseType(String databaseType) {
                 this.databaseType = databaseType;
@@ -1203,10 +1057,7 @@ public class DataQualityRule extends TeaModel {
             }
 
             /**
-             * <p>The partition settings of the partitioned table.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>ds=$[yyyymmdd-1]</p>
+             * PartitionSpec.
              */
             public Builder partitionSpec(String partitionSpec) {
                 this.partitionSpec = partitionSpec;
@@ -1214,10 +1065,7 @@ public class DataQualityRule extends TeaModel {
             }
 
             /**
-             * <p>The unique ID of the table in Data Map.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>odps.unit_test.tb_unit_test</p>
+             * TableGuid.
              */
             public Builder tableGuid(String tableGuid) {
                 this.tableGuid = tableGuid;
@@ -1225,13 +1073,7 @@ public class DataQualityRule extends TeaModel {
             }
 
             /**
-             * <p>The monitored object type. Valid values:</p>
-             * <ul>
-             * <li>Table</li>
-             * </ul>
-             * 
-             * <strong>example:</strong>
-             * <p>Table</p>
+             * Type.
              */
             public Builder type(String type) {
                 this.type = type;

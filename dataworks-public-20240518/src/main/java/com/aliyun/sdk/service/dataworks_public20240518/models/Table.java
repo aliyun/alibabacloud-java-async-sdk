@@ -184,7 +184,7 @@ public class Table extends TeaModel {
         } 
 
         /**
-         * <p>The business metadata related to DataWorks, including the instructions, tags, categories, upstream tasks that produce the table, and extension information.</p>
+         * <p>The information about the business metadata that is related to DataWorks, including the usage notes, tags, categories, ancestor tasks, and extended information.</p>
          */
         public Builder businessMetadata(BusinessMetadata businessMetadata) {
             this.businessMetadata = businessMetadata;
@@ -192,10 +192,10 @@ public class Table extends TeaModel {
         }
 
         /**
-         * <p>The comment.</p>
+         * <p>The comments.</p>
          * 
          * <strong>example:</strong>
-         * <p>Test table</p>
+         * <p>测试表</p>
          */
         public Builder comment(String comment) {
             this.comment = comment;
@@ -203,7 +203,7 @@ public class Table extends TeaModel {
         }
 
         /**
-         * <p>The creation time (millisecond timestamp).</p>
+         * <p>The creation time. This value is a UNIX timestamp. Unit: milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1736852168000</p>
@@ -214,26 +214,29 @@ public class Table extends TeaModel {
         }
 
         /**
-         * <p>The ID. For more information, see <a href="https://help.aliyun.com/document_detail/2880092.html">Metadata entity concepts</a>.</p>
-         * <p>The format is <code>${EntityType}:${Instance ID or URL-encoded JDBC URL}:${Data catalog identifier}:${Database name}:${Schema name}:${Table name}</code>. Use an empty string as a placeholder for non-existent levels.</p>
+         * <p>The table ID. For more information, see <a href="https://help.aliyun.com/document_detail/2880092.html">Concepts related to metadata entities</a>.</p>
+         * <p>The common format of this parameter is <code>${Entity type}:${Instance ID or escaped URL}:${Catalog identifier}:${Database name}:${Schema name}:${Table name}</code>. If a level does not exist, specify an empty string as a placeholder.</p>
          * <blockquote>
-         * <p>For MaxCompute and DLF types, use an empty string as a placeholder for the instance ID. For the MaxCompute type, the database name is the MaxCompute project name. If the three-tier model is enabled for the project, the schema name must be provided. Otherwise, use an empty string as a placeholder for the schema name.</p>
+         * <p> For MaxCompute and DLF tables, specify an empty string at the Instance ID level as a placeholder. For MaxCompute tables, specify a MaxCompute project name at the Database name level. If the three-layer model is enabled for your MaxCompute project, you must specify a schema name at the Schema name level. Otherwise, you can specify an empty string at the Schema name level as a placeholder.</p>
          * </blockquote>
          * <blockquote>
-         * <p>For the StarRocks type, the data catalog identifier is the catalog name. For the DLF type, the data catalog identifier is the catalog ID. Other types do not support the catalog level, so you can use an empty string as a placeholder. </p>
+         * <p> For StarRocks tables, specify a catalog name at the Catalog identifier level. For DLF tables, specify a catalog ID at the Catalog identifier level. Other types of tables do not support the Catalog identifier level, and you can specify an empty string as a placeholder.</p>
          * </blockquote>
-         * <p>The ID formats for several common types are as follows: </p>
+         * <p>You can configure this parameter in one of the following formats based on your table type:</p>
          * <p><code>maxcompute-table:::project_name:[schema_name]:table_name</code></p>
          * <p><code>dlf-table::catalog_id:database_name::table_name</code></p>
          * <p><code>hms-table:instance_id::database_name::table_name</code></p>
          * <p><code>holo-table:instance_id::database_name:schema_name:table_name</code></p>
          * <p><code>mysql-table:(instance_id|encoded_jdbc_url)::database_name::table_name</code></p>
          * <blockquote>
-         * <p>Where:<br><code>instance_id</code>: the instance ID, which is required when the data source is registered in instance mode.<br><code>encoded_jdbc_url</code>: the URL-encoded JDBC connection string, which is required when the data source is registered in connection string mode.<br><code>catalog_id</code>: the DLF catalog ID.<br><code>project_name</code>: the MaxCompute project name.<br><code>database_name</code>: the database name.<br><code>schema_name</code>: the schema name. For the MaxCompute type, this is required only when the three-tier model is enabled for the project. Otherwise, use an empty string as a placeholder.<br><code>table_name</code>: the table name.</p>
+         * <p><br><code>instance_id</code>: the ID of an instance. If the related data source is added to DataWorks in Alibaba Cloud instance mode, you must configure this parameter.<br><code>encoded_jdbc_url</code>: the JDBC connection string that is URL-encoded. If the related data source is added to DataWorks in connection string mode, you must configure this parameter.<br><code>catalog_id</code>: the ID of a DLF catalog.<br><code>project_name</code>: the name of a MaxCompute project.<br><code>database_name</code>: the name of a database.<br><code>schema_name</code>: the name of a schema. For a MaxCompute table, this parameter is required only if the three-layer model is enabled for the MaxCompute project to which the table belongs. If the schema feature is not enabled for the MaxCompute project, specify an empty string for this parameter as a placeholder.<br><code>table_name</code>: the name of a table.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
-         * <p>dlf-table::catalog_id:database_name::table_name</p>
+         * <p>maxcompute-table:123456XXX::test_project::test_tbl
+         * dlf-table:123456XXX:test_catalog:test_db::test_tbl
+         * hms-table:c-abc123xxx::test_db::test_tbl
+         * holo-table:h-abc123xxx::test_db:test_schema:test_tbl</p>
          */
         public Builder id(String id) {
             this.id = id;
@@ -241,7 +244,7 @@ public class Table extends TeaModel {
         }
 
         /**
-         * <p>The modification time (millisecond timestamp).</p>
+         * <p>The modification time. This value is a UNIX timestamp. Unit: milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1736852168000</p>
@@ -252,10 +255,10 @@ public class Table extends TeaModel {
         }
 
         /**
-         * <p>The name.</p>
+         * <p>The table name.</p>
          * 
          * <strong>example:</strong>
-         * <p>table_name</p>
+         * <p>test_tbl</p>
          */
         public Builder name(String name) {
             this.name = name;
@@ -263,32 +266,34 @@ public class Table extends TeaModel {
         }
 
         /**
-         * <p>The ID of the parent metadata entity. For more information, see <a href="https://help.aliyun.com/document_detail/2880092.html">Metadata entity concepts</a>.</p>
+         * <p>The ID of a parent metadata entity. For more information, see <a href="https://help.aliyun.com/document_detail/2880092.html">Concepts related to metadata entities</a>.</p>
          * <ul>
-         * <li><p>For types that support schemas (<code>maxcompute/holo/postgresql/sqlserver/hybriddb_for_postgresql/oracle</code>, where the MaxCompute type requires the three-tier model to be enabled for the project), <code>ParentMetaEntityId</code> is the database schema to which the table belongs. The format is <code>${EntityType}:${Instance ID or URL-encoded JDBC URL}:${Data catalog identifier}:${Database name}:${Schema name}</code>. Use an empty string as a placeholder for non-existent levels.</p>
-         * </li>
-         * <li><p>For other types, <code>ParentMetaEntityId</code> is the database to which the table belongs. The format is <code>${EntityType}:${Instance ID or URL-encoded JDBC URL}:${Data catalog identifier}:${Database name}</code>. Use an empty string as a placeholder for non-existent levels.</p>
-         * </li>
+         * <li>For data source types that support schemas, such as <code>MaxCompute, Hologres, PostgreSQL, SQL Server, HybridDB for PostgreSQL, and Oracle</code>, the <code>ParentMetaEntityId</code> parameter specifies the schema of the database to which the table belongs. In this case, the common format of this parameter is <code>${Entity type}:${Instance ID or escaped URL}:${Catalog identifier}:${Database name}:${Schema name}</code>. If a level does not exist, leave the level empty. For a MaxCompute data table, you must make sure that the three-layer model is enabled for the MaxCompute project to which the table belongs.</li>
+         * <li>For other data source types that do not support schemas, the <code>ParentMetaEntityId</code> parameter specifies the database to which the table belongs. In this case, the common format of this parameter is <code>${Entity type}:${Instance ID or escaped URL}:${Catalog identifier}:${Database name}</code>. If a level does not exist, leave the level empty.</li>
          * </ul>
          * <blockquote>
-         * <p>For MaxCompute and DLF types, use an empty string as a placeholder for the instance ID. For the MaxCompute type, the database name is the MaxCompute project name.</p>
+         * <p> For MaxCompute and DLF tables, specify an empty string at the Instance ID level as a placeholder. For MaxCompute tables, specify a MaxCompute project name at the Database name level.</p>
          * </blockquote>
          * <blockquote>
-         * <p>For the StarRocks type, the data catalog identifier is the catalog name. For the DLF type, the data catalog identifier is the catalog ID. Other types do not support the catalog level, so you can use an empty string as a placeholder.</p>
+         * <p> For StarRocks tables, specify a catalog name at the Catalog identifier level. For DLF tables, specify a catalog ID at the Catalog identifier level. Other types of tables do not support the Catalog identifier level, and you can specify an empty string as a placeholder.</p>
          * </blockquote>
-         * <p>The <code>ParentMetaEntityId</code> formats for several common types are as follows:</p>
+         * <p>You can configure this parameter in one of the following formats based on your table type:</p>
          * <p><code>maxcompute-project:::project_name</code></p>
-         * <p><code>maxcompute-schema:::project_name:schema_name</code> (only when the three-tier model is enabled for the project)</p>
+         * <p><code>maxcompute-schema:::project_name:schema_name</code> (Three-layer model enabled for the MaxCompute project)</p>
          * <p><code>dlf-database::catalog_id:database_name</code></p>
          * <p><code>hms-database:instance_id::database_name</code></p>
          * <p><code>holo-schema:instance_id::database_name:schema_name</code></p>
          * <p><code>mysql-database:(instance_id|encoded_jdbc_url)::database_name</code></p>
          * <blockquote>
-         * <p>Where:<br><code>instance_id</code>: the instance ID, which is required when the data source is registered in instance mode.<br><code>encoded_jdbc_url</code>: the URL-encoded JDBC connection string, which is required when the data source is registered in connection string mode.<br><code>catalog_id</code>: the DLF catalog ID.<br><code>project_name</code>: the MaxCompute project name.<br><code>database_name</code>: the database name.<br><code>schema_name</code>: the schema name.</p>
+         * <p><br><code>instance_id</code>: the ID of an instance. If the related data source is added to DataWorks in Alibaba Cloud instance mode, you must configure this parameter.<br><code>encoded_jdbc_url</code>: the JDBC connection string that is URL-encoded. If the related data source is added to DataWorks in connection string mode, you must configure this parameter.<br><code>catalog_id</code>: the ID of a DLF catalog.<br><code>project_name</code>: the name of a MaxCompute project.<br><code>database_name</code>: the name of a database.<br><code>schema_name</code>: the name of a schema.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
-         * <p>dlf-database::catalog_id:database_name</p>
+         * <p>maxcompute-schema:123456XXX::test_project_with_schema:default
+         * maxcompute-project:123456XXX::test_project_without_schema
+         * dlf-database:123456XXX:test_catalog:test_db
+         * hms-database:c-abc123xxx::test_db
+         * holo-schema:h-abc123xxx::test_db:test_schema</p>
          */
         public Builder parentMetaEntityId(String parentMetaEntityId) {
             this.parentMetaEntityId = parentMetaEntityId;
@@ -296,7 +301,7 @@ public class Table extends TeaModel {
         }
 
         /**
-         * <p>The list of partition keys. This parameter is empty for non-partitioned tables.</p>
+         * <p>The partition keys. If the table is a non-partitioned table, leave this parameter empty.</p>
          */
         public Builder partitionKeys(java.util.List<String> partitionKeys) {
             this.partitionKeys = partitionKeys;
@@ -304,10 +309,7 @@ public class Table extends TeaModel {
         }
 
         /**
-         * <p>The statistical metrics of the table. The key is the metric name, and the value is the statistical value in string format. Currently, the metrics include the number of production runs in the last 30 days (prodRunCount30d), the number of ad hoc queries in the last 30 days (adhocQueryCount30d), the number of downstream tasks that depended on the table in the last 30 days (downstreamTaskCount30d), and the number of downstream tables that depended on it in the last 30 days (downstreamTableCount30d). Metrics without statistical values are not returned.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>{&quot;prodRunCount30d&quot;: &quot;128&quot;}</p>
+         * StatisticsInfos.
          */
         public Builder statisticsInfos(java.util.Map<String, String> statisticsInfos) {
             this.statisticsInfos = statisticsInfos;
@@ -315,7 +317,7 @@ public class Table extends TeaModel {
         }
 
         /**
-         * <p>The table type. The valid values depend on the metadata collector type.</p>
+         * <p>The table type. The value of this parameter is related to the type of metadata crawler.</p>
          * 
          * <strong>example:</strong>
          * <p>TABLE</p>
@@ -416,10 +418,10 @@ public class Table extends TeaModel {
             }
 
             /**
-             * <p>The name.</p>
+             * <p>The category name.</p>
              * 
              * <strong>example:</strong>
-             * <p>Test category</p>
+             * <p>测试类目</p>
              */
             public Builder name(String name) {
                 this.name = name;
@@ -427,7 +429,7 @@ public class Table extends TeaModel {
             }
 
             /**
-             * <p>The parent category ID, which can be empty.</p>
+             * <p>The parent category ID. You can leave this parameter empty.</p>
              * 
              * <strong>example:</strong>
              * <p>CATEGORY.123</p>
@@ -536,10 +538,10 @@ public class Table extends TeaModel {
             } 
 
             /**
-             * <p>The environment type. Valid values:</p>
+             * <p>The type of the environment. Valid values:</p>
              * <ul>
-             * <li>Prod: production environment.</li>
-             * <li>Dev: development environment.</li>
+             * <li>Prod</li>
+             * <li>Dev</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -551,7 +553,7 @@ public class Table extends TeaModel {
             }
 
             /**
-             * <p>The favorite count.</p>
+             * <p>The number of times the table is added to favorites.</p>
              * 
              * <strong>example:</strong>
              * <p>0</p>
@@ -562,7 +564,7 @@ public class Table extends TeaModel {
             }
 
             /**
-             * <p>The workspace ID.</p>
+             * <p>The DataWorks workspace ID.</p>
              * 
              * <strong>example:</strong>
              * <p>234</p>
@@ -573,7 +575,7 @@ public class Table extends TeaModel {
             }
 
             /**
-             * <p>The read count.</p>
+             * <p>The number of times the table is read.</p>
              * 
              * <strong>example:</strong>
              * <p>0</p>
@@ -584,7 +586,7 @@ public class Table extends TeaModel {
             }
 
             /**
-             * <p>The view count.</p>
+             * <p>The number of times the table is viewed.</p>
              * 
              * <strong>example:</strong>
              * <p>0</p>
@@ -654,7 +656,7 @@ public class Table extends TeaModel {
             } 
 
             /**
-             * <p>The tag key. This parameter cannot be empty.</p>
+             * <p>The tag key. You cannot leave this parameter empty.</p>
              * 
              * <strong>example:</strong>
              * <p>tag_key</p>
@@ -665,7 +667,7 @@ public class Table extends TeaModel {
             }
 
             /**
-             * <p>The tag value. This parameter can be empty.</p>
+             * <p>The tag value. You can leave this parameter empty.</p>
              * 
              * <strong>example:</strong>
              * <p>tag_value</p>
@@ -735,7 +737,7 @@ public class Table extends TeaModel {
             } 
 
             /**
-             * <p>The task ID.</p>
+             * <p>The ancestor task ID.</p>
              * 
              * <strong>example:</strong>
              * <p>123456</p>
@@ -746,7 +748,7 @@ public class Table extends TeaModel {
             }
 
             /**
-             * <p>The task name.</p>
+             * <p>The ancestor task name.</p>
              * 
              * <strong>example:</strong>
              * <p>test_task</p>
@@ -868,7 +870,7 @@ public class Table extends TeaModel {
             } 
 
             /**
-             * <p>The list of categories.</p>
+             * <p>The categories.</p>
              */
             public Builder categories(java.util.List<java.util.List<Categories>> categories) {
                 this.categories = categories;
@@ -876,10 +878,7 @@ public class Table extends TeaModel {
             }
 
             /**
-             * <p>The custom attribute values. The key is the custom attribute identifier, and the value is the list of attribute values.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>{&quot;owner_name&quot;:[&quot;Zhang San&quot;]}</p>
+             * CustomAttributes.
              */
             public Builder customAttributes(java.util.Map<String, java.util.List<String>> customAttributes) {
                 this.customAttributes = customAttributes;
@@ -887,7 +886,7 @@ public class Table extends TeaModel {
             }
 
             /**
-             * <p>The extension information. Currently, only the MaxCompute type is supported.</p>
+             * <p>The extended information. Only MaxCompute tables supports this parameter.</p>
              */
             public Builder extension(Extension extension) {
                 this.extension = extension;
@@ -895,10 +894,10 @@ public class Table extends TeaModel {
             }
 
             /**
-             * <p>The instructions.</p>
+             * <p>The usage notes.</p>
              * 
              * <strong>example:</strong>
-             * <h2>Instructions</h2>
+             * <h2>使用说明</h2>
              */
             public Builder readme(String readme) {
                 this.readme = readme;
@@ -906,7 +905,7 @@ public class Table extends TeaModel {
             }
 
             /**
-             * <p>The list of tags.</p>
+             * <p>The tags.</p>
              */
             public Builder tags(java.util.List<Tags> tags) {
                 this.tags = tags;
@@ -914,7 +913,7 @@ public class Table extends TeaModel {
             }
 
             /**
-             * <p>The list of upstream tasks that produce the table.</p>
+             * <p>The ancestor tasks.</p>
              */
             public Builder upstreamTasks(java.util.List<UpstreamTasks> upstreamTasks) {
                 this.upstreamTasks = upstreamTasks;
@@ -1046,7 +1045,7 @@ public class Table extends TeaModel {
             } 
 
             /**
-             * <p>Specifies whether the table is compressed.</p>
+             * <p>Specifies whether the table is a compressed table. Valid values: true and false.</p>
              * 
              * <strong>example:</strong>
              * <p>false</p>
@@ -1068,7 +1067,7 @@ public class Table extends TeaModel {
             }
 
             /**
-             * <p>The storage location.</p>
+             * <p>The storage location of the table.</p>
              * 
              * <strong>example:</strong>
              * <p>oss://test-bucket/test_tbl</p>
@@ -1090,7 +1089,7 @@ public class Table extends TeaModel {
             }
 
             /**
-             * <p>The owner.</p>
+             * <p>The table owner.</p>
              * 
              * <strong>example:</strong>
              * <p>test_user</p>
@@ -1101,10 +1100,7 @@ public class Table extends TeaModel {
             }
 
             /**
-             * <p>The parameter information.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>{&quot;key1&quot;:&quot;value&quot;}</p>
+             * <p>The information about parameters.</p>
              */
             public Builder parameters(java.util.Map<String, String> parameters) {
                 this.parameters = parameters;
@@ -1112,7 +1108,7 @@ public class Table extends TeaModel {
             }
 
             /**
-             * <p>The SerDe class.</p>
+             * <p>The implementation class of SerDe.</p>
              * 
              * <strong>example:</strong>
              * <p>org.apache.hadoop.hive.ql.io.parquet.serde.ParquetHiveSerDe</p>

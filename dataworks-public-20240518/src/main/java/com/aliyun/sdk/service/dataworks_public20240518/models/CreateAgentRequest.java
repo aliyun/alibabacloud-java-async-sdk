@@ -313,7 +313,7 @@ public class CreateAgentRequest extends Request {
         }
 
         /**
-         * <p>The optional workspace environment variables. They take effect on newly created managed sessions after being published. Both keys and values are strings. Variables are stored in plaintext. Do not store secrets or other sensitive information.</p>
+         * <p>The optional workspace environment variables. They take effect for new managed sessions after the agent is published. Both keys and values are strings. Variables are stored in plaintext. Do not store secrets or other sensitive information.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;reportMode&quot;:&quot;compact&quot;}</p>
@@ -739,7 +739,7 @@ public class CreateAgentRequest extends Request {
             }
 
             /**
-             * <p>Saves the identifier of the default model used by the agent. The actual model selection is subject to the available models in the directory at execution time.</p>
+             * <p>The identifier of the model used by default by the agent. The actual model selection is based on the available models in the catalog at execution time.</p>
              * 
              * <strong>example:</strong>
              * <p>qwen4-max</p>
@@ -1034,7 +1034,7 @@ public class CreateAgentRequest extends Request {
             }
 
             /**
-             * <p>The list of selected MCP tool names. If omitted or an empty array, no filtering by tool name is applied. Each item must be a tool name that actually exists in the target service.</p>
+             * <p>The list of selected MCP tool names. If this parameter is omitted or an empty array is passed, no filtering by tool name is performed. Each item must be the name of a tool that actually exists in the target service.</p>
              * 
              * <strong>example:</strong>
              * <p>[&quot;only-this-tool&quot;]</p>
@@ -1045,7 +1045,7 @@ public class CreateAgentRequest extends Request {
             }
 
             /**
-             * <p>The MCP service name. Required when Kind is MCP_TOOLSET. Must be a service that the current user has permission to invoke and that has an active published version.</p>
+             * <p>The MCP service name. This parameter is required when Kind is MCP_TOOLSET. The service must be one that the current caller has permission to reference and that has an available published version.</p>
              * 
              * <strong>example:</strong>
              * <p>mcp-a</p>
@@ -1126,7 +1126,7 @@ public class CreateAgentRequest extends Request {
             } 
 
             /**
-             * <p>The list of visible project IDs. Takes effect when Visibility is <code>PROJECT</code>.</p>
+             * <p>The list of IDs of projects to which the agent is visible. This parameter takes effect when Visibility is <code>PROJECT</code>.</p>
              */
             public Builder projectIds(java.util.List<String> projectIds) {
                 this.projectIds = projectIds;
@@ -1134,7 +1134,7 @@ public class CreateAgentRequest extends Request {
             }
 
             /**
-             * <p>The list of visible user IDs. Takes effect when Visibility is <code>USER</code>.</p>
+             * <p>The list of IDs of users to whom the agent is visible. This parameter takes effect when Visibility is <code>USER</code>.</p>
              */
             public Builder userIds(java.util.List<String> userIds) {
                 this.userIds = userIds;

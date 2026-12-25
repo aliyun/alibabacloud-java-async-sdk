@@ -80,10 +80,7 @@ public class LineageTask extends TeaModel {
         } 
 
         /**
-         * <p>The task properties.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>{&quot;key1&quot;: &quot;value&quot;}</p>
+         * <p>The properties of the task.</p>
          */
         public Builder attributes(java.util.Map<String, String> attributes) {
             this.attributes = attributes;
@@ -102,7 +99,7 @@ public class LineageTask extends TeaModel {
         }
 
         /**
-         * <p>The task type.</p>
+         * <p>The type of the task.</p>
          * 
          * <strong>example:</strong>
          * <p>custom-sql</p>
