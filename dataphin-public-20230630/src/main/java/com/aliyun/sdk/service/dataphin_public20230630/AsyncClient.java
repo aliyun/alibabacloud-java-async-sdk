@@ -866,6 +866,24 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<GetAssetTypeAttributeCodesResponse> getAssetTypeAttributeCodes(GetAssetTypeAttributeCodesRequest request);
 
     /**
+     * <b>description</b> :
+     * <p>Queries an atomic metric by using the object ID returned by ListAtomicIndex. Set QueryDraft to true to query a newly created and unsubmitted metric. If this parameter is omitted, the submitted content in the current environment is queried. Use AtomIndexType to distinguish between common and derived atomic metrics, and view the calculation logic for each period based on AtomicIndexLogics. To query historical versions, first call GetObjectVersions to obtain the version number, and then call GetAtomicIndexVersion.</p>
+     * 
+     * @param request the request parameters of GetAtomicIndex  GetAtomicIndexRequest
+     * @return GetAtomicIndexResponse
+     */
+    CompletableFuture<GetAtomicIndexResponse> getAtomicIndex(GetAtomicIndexRequest request);
+
+    /**
+     * <b>description</b> :
+     * <p>Retrieves the snapshot of an atomic metric saved in a commit. First, call GetObjectVersions and set Type to ATOM_INDEX. After selecting a record, populate Id and ModelVersion with ModelId and Version respectively, and keep ProjectId and Env consistent. To view the current draft, use GetAtomicIndex and set QueryDraft to true instead.</p>
+     * 
+     * @param request the request parameters of GetAtomicIndexVersion  GetAtomicIndexVersionRequest
+     * @return GetAtomicIndexVersionResponse
+     */
+    CompletableFuture<GetAtomicIndexVersionResponse> getAtomicIndexVersion(GetAtomicIndexVersionRequest request);
+
+    /**
      * @param request the request parameters of GetBatchTaskInfo  GetBatchTaskInfoRequest
      * @return GetBatchTaskInfoResponse
      */
@@ -900,6 +918,24 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return GetBelongAssetMappingResponse
      */
     CompletableFuture<GetBelongAssetMappingResponse> getBelongAssetMapping(GetBelongAssetMappingRequest request);
+
+    /**
+     * <b>description</b> :
+     * <p>Queries a business filter by using the object ID returned by ListBizCondition. Set QueryDraft to true to query an object that is created but not submitted. If this parameter is omitted, the submitted content in the current environment is queried. Use BizConditionType to distinguish between basic and composite filters, and view filter expressions or composite relationships in BizConditionLogics. To query a historical version, call GetObjectVersions to obtain the version number, and then call GetBizConditionVersion.</p>
+     * 
+     * @param request the request parameters of GetBizCondition  GetBizConditionRequest
+     * @return GetBizConditionResponse
+     */
+    CompletableFuture<GetBizConditionResponse> getBizCondition(GetBizConditionRequest request);
+
+    /**
+     * <b>description</b> :
+     * <p>Retrieves the snapshot of a business condition saved in a commit. First, call GetObjectVersions with Type=BIZ_CONDITION. After selecting a record, set Id and ModelVersion to the values of ModelId and Version respectively, and keep ProjectId and Env consistent. To view the current draft, use GetBizCondition and pass QueryDraft=true instead.</p>
+     * 
+     * @param request the request parameters of GetBizConditionVersion  GetBizConditionVersionRequest
+     * @return GetBizConditionVersionResponse
+     */
+    CompletableFuture<GetBizConditionVersionResponse> getBizConditionVersion(GetBizConditionVersionRequest request);
 
     /**
      * @param request the request parameters of GetBizEntityInfo  GetBizEntityInfoRequest
@@ -1086,6 +1122,15 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
+     * <p>Queries a derived metric by using the object ID returned by ListDerivedIndex. To query an unsubmitted newly created metric, set QueryDraft to true. If this parameter is omitted, the submitted content in the current environment is queried. Verify the parent atomic metric, business filter, statistical period, granularity, and path. To obtain the optional paths required for creation, call GetDerivedIndexOptions. To query a historical version, first call GetObjectVersions to obtain the version number, and then call GetDerivedIndexVersion.</p>
+     * 
+     * @param request the request parameters of GetDerivedIndex  GetDerivedIndexRequest
+     * @return GetDerivedIndexResponse
+     */
+    CompletableFuture<GetDerivedIndexResponse> getDerivedIndex(GetDerivedIndexRequest request);
+
+    /**
+     * <b>description</b> :
      * <p>Before creating a derived metric, query the available sources, business conditions, and dimension paths based on a submitted atomic metric and a statistical period. A native atomic metric returns itself, while a derived atomic metric can return multiple deduplicated sources. Place the input parameters AtomicIndexId and StatPeriodId in each Items element of BatchCreateDerivedIndexes, and then configure the conditions and dimensions by using the AtomicIndexId of each source in Data.Parents. Re-query after changing the statistical period or atomic metric.</p>
      * 
      * @param request the request parameters of GetDerivedIndexOptions  GetDerivedIndexOptionsRequest
@@ -1094,16 +1139,43 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<GetDerivedIndexOptionsResponse> getDerivedIndexOptions(GetDerivedIndexOptionsRequest request);
 
     /**
+     * <b>description</b> :
+     * <p>Reads the snapshot of a derived metric saved in a commit. First, call GetObjectVersions with Type set to DERIVED_INDEX. After selecting a record, set Id to ModelId and ModelVersion to Version, and keep ProjectId and Env consistent. To view the current draft, use GetDerivedIndex and set QueryDraft to true.</p>
+     * 
+     * @param request the request parameters of GetDerivedIndexVersion  GetDerivedIndexVersionRequest
+     * @return GetDerivedIndexVersionResponse
+     */
+    CompletableFuture<GetDerivedIndexVersionResponse> getDerivedIndexVersion(GetDerivedIndexVersionRequest request);
+
+    /**
      * @param request the request parameters of GetDevObjectDependency  GetDevObjectDependencyRequest
      * @return GetDevObjectDependencyResponse
      */
     CompletableFuture<GetDevObjectDependencyResponse> getDevObjectDependency(GetDevObjectDependencyRequest request);
 
     /**
+     * <b>description</b> :
+     * <p>Obtain the ModelId from CreateDimTable or ListLogicalTables. Check the dimension type and primary key in DimDTO. For enum values, see EnumDimensionValueList. Specify QueryDraft=true when querying a newly created but unsubmitted table. Retain the existing field IDs in AttributeList when calling UpdateDimTable to save the structure in full. For tables with primary keys, specify RefMainSourceFieldName for each source instead of directly passing back the entire details.</p>
+     * 
+     * @param request the request parameters of GetDimTable  GetDimTableRequest
+     * @return GetDimTableResponse
+     */
+    CompletableFuture<GetDimTableResponse> getDimTable(GetDimTableRequest request);
+
+    /**
      * @param request the request parameters of GetDirectoryTree  GetDirectoryTreeRequest
      * @return GetDirectoryTreeResponse
      */
     CompletableFuture<GetDirectoryTreeResponse> getDirectoryTree(GetDirectoryTreeRequest request);
+
+    /**
+     * <b>description</b> :
+     * <p>Obtain the ModelId from CreateFactTable or ListLogicalTables. Check the business activity, main table, and primary key in FactTableDTO. Set QueryDraft to true when querying an unsubmitted newly created table. When calling UpdateFactTable to save the full structure, retain the existing field IDs in AttributeList. For tables with a primary key, you must also specify RefMainSourceFieldName for each source, and you cannot directly pass back the entire details.</p>
+     * 
+     * @param request the request parameters of GetFactTable  GetFactTableRequest
+     * @return GetFactTableResponse
+     */
+    CompletableFuture<GetFactTableResponse> getFactTable(GetFactTableRequest request);
 
     /**
      * @param request the request parameters of GetFileStorageCredential  GetFileStorageCredentialRequest
@@ -1128,6 +1200,24 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return GetGranularityBySummaryIdResponse
      */
     CompletableFuture<GetGranularityBySummaryIdResponse> getGranularityBySummaryId(GetGranularityBySummaryIdRequest request);
+
+    /**
+     * <b>description</b> :
+     * <p>Retrieves groups of homologous atomic metrics based on source logical tables, starting from a specified atomic metric. Uses the GroupKey in Data.DerivedAtomicIndexGroups to identify the source table, and calls GetAtomicIndex for each ID to view details. The group may be empty if no available source logic exists.</p>
+     * 
+     * @param request the request parameters of GetHomoAtomicIndex  GetHomoAtomicIndexRequest
+     * @return GetHomoAtomicIndexResponse
+     */
+    CompletableFuture<GetHomoAtomicIndexResponse> getHomoAtomicIndex(GetHomoAtomicIndexRequest request);
+
+    /**
+     * <b>description</b> :
+     * <p>Returns homogenous business condition groups by source logical table based on a specified business condition. Uses the GroupKey in Data.DerivedBizConditionGroups to identify the source table and invokes GetBizCondition for each ID in Ids to view details. The groups may be empty if no source logic is active.</p>
+     * 
+     * @param request the request parameters of GetHomoBizCondition  GetHomoBizConditionRequest
+     * @return GetHomoBizConditionResponse
+     */
+    CompletableFuture<GetHomoBizConditionResponse> getHomoBizCondition(GetHomoBizConditionRequest request);
 
     /**
      * @param request the request parameters of GetInstanceDownStream  GetInstanceDownStreamRequest
@@ -1215,6 +1305,15 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return GetNodeUpDownStreamResponse
      */
     CompletableFuture<GetNodeUpDownStreamResponse> getNodeUpDownStream(GetNodeUpDownStreamRequest request);
+
+    /**
+     * <b>description</b> :
+     * <p>Queries the submitted versions of a single object in a specified project and environment. The Type parameter only supports ATOM_INDEX, BIZ_CONDITION, and DERIVED_INDEX. After you select a record, use ModelId as Id and Version as ModelVersion, and then call GetAtomicIndexVersion, GetBizConditionVersion, or GetDerivedIndexVersion. Querying logical table versions is not supported.</p>
+     * 
+     * @param request the request parameters of GetObjectVersions  GetObjectVersionsRequest
+     * @return GetObjectVersionsResponse
+     */
+    CompletableFuture<GetObjectVersionsResponse> getObjectVersions(GetObjectVersionsRequest request);
 
     /**
      * @param request the request parameters of GetOperationRecordById  GetOperationRecordByIdRequest
@@ -1698,6 +1797,15 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
+     * <p>Performs a paging query for the atomic metrics that you have permissions to view by business unit, and returns the results in descending order of modification time. You can specify a project, filter criteria, and keywords. Use the Id and ProjectId of each item in Data.Data[] as the Id and ProjectId for GetAtomicIndex, and use the same Env. To view uncommitted content, set QueryDraft to true.</p>
+     * 
+     * @param request the request parameters of ListAtomicIndex  ListAtomicIndexRequest
+     * @return ListAtomicIndexResponse
+     */
+    CompletableFuture<ListAtomicIndexResponse> listAtomicIndex(ListAtomicIndexRequest request);
+
+    /**
+     * <b>description</b> :
      * <h2>Request description</h2>
      * <p>This API allows you to query APIs authorized to an application by providing the tenant ID, AppKey, or keywords of the application name. Paged queries are supported. The returned data includes the API ID, name, associated project, authorization validity periods for the development and production environments, permission type, and field lists for the production and development environments (including field or parameter name, parameter type, description, example value, and authorization status). Note that paging parameters are required.</p>
      * 
@@ -1717,6 +1825,15 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return ListBatchTemplatesResponse
      */
     CompletableFuture<ListBatchTemplatesResponse> listBatchTemplates(ListBatchTemplatesRequest request);
+
+    /**
+     * <b>description</b> :
+     * <p>Performs a paging query for business conditions that you have permissions to view by business unit, and returns the results in descending order of modification time. You can specify a project, filter criteria, and keywords. Use the Id and ProjectId of each item in Data.Data[] as the Id and ProjectId for GetBizCondition, and use the same Env. To view uncommitted content, set QueryDraft to true.</p>
+     * 
+     * @param request the request parameters of ListBizCondition  ListBizConditionRequest
+     * @return ListBizConditionResponse
+     */
+    CompletableFuture<ListBizConditionResponse> listBizCondition(ListBizConditionRequest request);
 
     /**
      * @param request the request parameters of ListBizEntities  ListBizEntitiesRequest
@@ -1820,6 +1937,15 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return ListDatasetsResponse
      */
     CompletableFuture<ListDatasetsResponse> listDatasets(ListDatasetsRequest request);
+
+    /**
+     * <b>description</b> :
+     * <p>Performs a paging query for derived metrics that you have permissions to view by business unit, and returns the results in descending order of modification time. You can specify the project, filter criteria, and keywords. Use the Id and Project.Id of each item in Data.Data[] as the Id and ProjectId for GetDerivedIndex, and keep the same Env. To view uncommitted content, set QueryDraft to true.</p>
+     * 
+     * @param request the request parameters of ListDerivedIndex  ListDerivedIndexRequest
+     * @return ListDerivedIndexResponse
+     */
+    CompletableFuture<ListDerivedIndexResponse> listDerivedIndex(ListDerivedIndexRequest request);
 
     /**
      * @param request the request parameters of ListFiles  ListFilesRequest
@@ -2203,7 +2329,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>下线已提交的事实表。仅有草稿时不能下线。适用于事实逻辑表。调用成功只表示已受理。用同一租户、操作用户和 ProjectId，将 Data.SubmissionId 原样传给 GetModelAsyncResult 查询结果。RUNNING 时稍后重查，不要重复发起操作。</p>
+     * <p>Takes a submitted fact table offline. A fact table cannot be taken offline if it only has a draft. This operation applies to logical fact tables. A successful call only indicates that the request is accepted. To query the result, pass the original Data.SubmissionId to GetModelAsyncResult by using the same tenant, operation user, and ProjectId. If the status is RUNNING, query the result later. Do not initiate the operation repeatedly.</p>
      * 
      * @param request the request parameters of OfflineFactTable  OfflineFactTableRequest
      * @return OfflineFactTableResponse
