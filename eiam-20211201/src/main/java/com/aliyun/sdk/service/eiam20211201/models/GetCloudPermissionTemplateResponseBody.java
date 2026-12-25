@@ -170,7 +170,7 @@ public class GetCloudPermissionTemplateResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The list of specified group IDs. This field has a value only when ScopeType is set to custom.</p>
+             * <p>The list of specified group IDs. This parameter has a value only when ScopeType is set to custom.</p>
              */
             public Builder groupIds(java.util.List<String> groupIds) {
                 this.groupIds = groupIds;
@@ -178,7 +178,7 @@ public class GetCloudPermissionTemplateResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The list of specified organizational unit IDs. This field has a value only when ScopeType is set to custom.</p>
+             * <p>The list of specified organizational unit IDs. This parameter has a value only when ScopeType is set to custom.</p>
              */
             public Builder organizationalUnitIds(java.util.List<String> organizationalUnitIds) {
                 this.organizationalUnitIds = organizationalUnitIds;
@@ -197,7 +197,7 @@ public class GetCloudPermissionTemplateResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The list of specified user IDs. This field has a value only when ScopeType is set to custom.</p>
+             * <p>The list of specified user IDs. This parameter has a value only when ScopeType is set to custom.</p>
              */
             public Builder userIds(java.util.List<String> userIds) {
                 this.userIds = userIds;
@@ -299,7 +299,11 @@ public class GetCloudPermissionTemplateResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the creator. Valid values: idaas_admin and idaas_user.</p>
+             * <p>The type of the creator. Valid values:</p>
+             * <ul>
+             * <li>idaas_admin: Created by an administrator.</li>
+             * <li>idaas_user: Created by a user.</li>
+             * </ul>
              * 
              * <strong>example:</strong>
              * <p>idaas_user</p>
@@ -382,7 +386,7 @@ public class GetCloudPermissionTemplateResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The error code returned when initialization fails.</p>
+             * <p>The error code returned when the initialization fails.</p>
              * 
              * <strong>example:</strong>
              * <p>CloudPermissionTemplate.AsyncInitError</p>
@@ -393,7 +397,7 @@ public class GetCloudPermissionTemplateResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The error message returned when initialization fails.</p>
+             * <p>The error message returned when the initialization fails.</p>
              * 
              * <strong>example:</strong>
              * <p>server error</p>
@@ -482,8 +486,14 @@ public class GetCloudPermissionTemplateResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("PermissionEntityType")
         private String permissionEntityType;
 
+        @com.aliyun.core.annotation.NameInMap("RoleMaxSessionDurationSeconds")
+        private Integer roleMaxSessionDurationSeconds;
+
         @com.aliyun.core.annotation.NameInMap("Status")
         private String status;
+
+        @com.aliyun.core.annotation.NameInMap("StsTokenDefaultDurationSeconds")
+        private Integer stsTokenDefaultDurationSeconds;
 
         @com.aliyun.core.annotation.NameInMap("UpdateTime")
         private Long updateTime;
@@ -507,7 +517,9 @@ public class GetCloudPermissionTemplateResponseBody extends TeaModel {
             this.permissionEntityExternalId = builder.permissionEntityExternalId;
             this.permissionEntityId = builder.permissionEntityId;
             this.permissionEntityType = builder.permissionEntityType;
+            this.roleMaxSessionDurationSeconds = builder.roleMaxSessionDurationSeconds;
             this.status = builder.status;
+            this.stsTokenDefaultDurationSeconds = builder.stsTokenDefaultDurationSeconds;
             this.updateTime = builder.updateTime;
         }
 
@@ -646,10 +658,24 @@ public class GetCloudPermissionTemplateResponseBody extends TeaModel {
         }
 
         /**
+         * @return roleMaxSessionDurationSeconds
+         */
+        public Integer getRoleMaxSessionDurationSeconds() {
+            return this.roleMaxSessionDurationSeconds;
+        }
+
+        /**
          * @return status
          */
         public String getStatus() {
             return this.status;
+        }
+
+        /**
+         * @return stsTokenDefaultDurationSeconds
+         */
+        public Integer getStsTokenDefaultDurationSeconds() {
+            return this.stsTokenDefaultDurationSeconds;
         }
 
         /**
@@ -678,7 +704,9 @@ public class GetCloudPermissionTemplateResponseBody extends TeaModel {
             private String permissionEntityExternalId; 
             private String permissionEntityId; 
             private String permissionEntityType; 
+            private Integer roleMaxSessionDurationSeconds; 
             private String status; 
+            private Integer stsTokenDefaultDurationSeconds; 
             private Long updateTime; 
 
             private Builder() {
@@ -703,12 +731,14 @@ public class GetCloudPermissionTemplateResponseBody extends TeaModel {
                 this.permissionEntityExternalId = model.permissionEntityExternalId;
                 this.permissionEntityId = model.permissionEntityId;
                 this.permissionEntityType = model.permissionEntityType;
+                this.roleMaxSessionDurationSeconds = model.roleMaxSessionDurationSeconds;
                 this.status = model.status;
+                this.stsTokenDefaultDurationSeconds = model.stsTokenDefaultDurationSeconds;
                 this.updateTime = model.updateTime;
             } 
 
             /**
-             * <p>Specifies whether users are allowed to apply.</p>
+             * <p>Specifies whether users are allowed to apply for the permission template.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -727,7 +757,7 @@ public class GetCloudPermissionTemplateResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The approval exemption switch for the template. Valid values: enabled and disabled. Default value: disabled.</p>
+             * <p>The approval exemption status for the template. Valid values: enabled and disabled. Default value: disabled.</p>
              * 
              * <strong>example:</strong>
              * <p>disabled</p>
@@ -768,7 +798,7 @@ public class GetCloudPermissionTemplateResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The initialization result. This field is returned only when the status is init_failed.</p>
+             * <p>The initialization result. This parameter is returned only when the status is init_failed.</p>
              */
             public Builder cloudPermissionTemplateInitResult(CloudPermissionTemplateInitResult cloudPermissionTemplateInitResult) {
                 this.cloudPermissionTemplateInitResult = cloudPermissionTemplateInitResult;
@@ -787,7 +817,7 @@ public class GetCloudPermissionTemplateResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the application to which the exclusive template belongs. This field is empty for shared templates.</p>
+             * <p>The ID of the application to which the exclusive template belongs. This parameter is empty for shared templates.</p>
              * 
              * <strong>example:</strong>
              * <p>user_01kexamplexxxx</p>
@@ -798,7 +828,12 @@ public class GetCloudPermissionTemplateResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The owner type of the exclusive template. Valid values: application (M2M application) and user (human user). This field is empty for shared templates.</p>
+             * <p>The owner type of the exclusive template. Valid values:</p>
+             * <ul>
+             * <li>application: M2M application.</li>
+             * <li>user: Human user.
+             * This parameter is empty for shared templates.</li>
+             * </ul>
              * 
              * <strong>example:</strong>
              * <p>user</p>
@@ -809,7 +844,11 @@ public class GetCloudPermissionTemplateResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The sharing mode of the permission template. Valid values: shared and exclusive.</p>
+             * <p>The sharing mode of the permission template. Valid values:</p>
+             * <ul>
+             * <li>shared: Shared.</li>
+             * <li>exclusive: Exclusive.</li>
+             * </ul>
              * 
              * <strong>example:</strong>
              * <p>shared</p>
@@ -820,7 +859,11 @@ public class GetCloudPermissionTemplateResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The usage type of the permission template. Valid values: user (privilege escalation for human users) and application (privilege escalation for M2M applications).</p>
+             * <p>The usage type of the permission template. Valid values:</p>
+             * <ul>
+             * <li>user: Privilege escalation for human users.</li>
+             * <li>application: Privilege escalation for M2M applications.</li>
+             * </ul>
              * 
              * <strong>example:</strong>
              * <p>user</p>
@@ -886,13 +929,24 @@ public class GetCloudPermissionTemplateResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the permission entity. Fixed value: cloud_account_role.</p>
+             * <p>The type of the permission entity. Valid value: cloud_account_role.</p>
              * 
              * <strong>example:</strong>
              * <p>cloud_account_role</p>
              */
             public Builder permissionEntityType(String permissionEntityType) {
                 this.permissionEntityType = permissionEntityType;
+                return this;
+            }
+
+            /**
+             * <p>The maximum session duration of the role, in seconds. For human users, it specifies the upper limit for the role SSO session duration and the cloud role session duration. For machine users, it specifies the upper limit for the STS role session duration. This parameter may not be returned if it is not configured.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>43200</p>
+             */
+            public Builder roleMaxSessionDurationSeconds(Integer roleMaxSessionDurationSeconds) {
+                this.roleMaxSessionDurationSeconds = roleMaxSessionDurationSeconds;
                 return this;
             }
 
@@ -904,6 +958,17 @@ public class GetCloudPermissionTemplateResponseBody extends TeaModel {
              */
             public Builder status(String status) {
                 this.status = status;
+                return this;
+            }
+
+            /**
+             * <p>The default validity duration of the STS token for machine users, in seconds. This parameter applies only to machine user templates and must not exceed the maximum role session duration. This parameter may not be returned if it is not configured.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>7200</p>
+             */
+            public Builder stsTokenDefaultDurationSeconds(Integer stsTokenDefaultDurationSeconds) {
+                this.stsTokenDefaultDurationSeconds = stsTokenDefaultDurationSeconds;
                 return this;
             }
 

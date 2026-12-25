@@ -67,6 +67,14 @@ public class UpdateCloudPermissionTemplateRequest extends Request {
     @com.aliyun.core.annotation.Validation(required = true, maxLength = 64)
     private String instanceId;
 
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("RoleMaxSessionDurationSeconds")
+    private Integer roleMaxSessionDurationSeconds;
+
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("StsTokenDefaultDurationSeconds")
+    private Integer stsTokenDefaultDurationSeconds;
+
     private UpdateCloudPermissionTemplateRequest(Builder builder) {
         super(builder);
         this.regionId = builder.regionId;
@@ -80,6 +88,8 @@ public class UpdateCloudPermissionTemplateRequest extends Request {
         this.cloudPermissionTemplateName = builder.cloudPermissionTemplateName;
         this.description = builder.description;
         this.instanceId = builder.instanceId;
+        this.roleMaxSessionDurationSeconds = builder.roleMaxSessionDurationSeconds;
+        this.stsTokenDefaultDurationSeconds = builder.stsTokenDefaultDurationSeconds;
     }
 
     public static Builder builder() {
@@ -172,6 +182,20 @@ public class UpdateCloudPermissionTemplateRequest extends Request {
         return this.instanceId;
     }
 
+    /**
+     * @return roleMaxSessionDurationSeconds
+     */
+    public Integer getRoleMaxSessionDurationSeconds() {
+        return this.roleMaxSessionDurationSeconds;
+    }
+
+    /**
+     * @return stsTokenDefaultDurationSeconds
+     */
+    public Integer getStsTokenDefaultDurationSeconds() {
+        return this.stsTokenDefaultDurationSeconds;
+    }
+
     public static final class Builder extends Request.Builder<UpdateCloudPermissionTemplateRequest, Builder> {
         private String regionId; 
         private Boolean allowRequest; 
@@ -184,6 +208,8 @@ public class UpdateCloudPermissionTemplateRequest extends Request {
         private String cloudPermissionTemplateName; 
         private String description; 
         private String instanceId; 
+        private Integer roleMaxSessionDurationSeconds; 
+        private Integer stsTokenDefaultDurationSeconds; 
 
         private Builder() {
             super();
@@ -202,6 +228,8 @@ public class UpdateCloudPermissionTemplateRequest extends Request {
             this.cloudPermissionTemplateName = request.cloudPermissionTemplateName;
             this.description = request.description;
             this.instanceId = request.instanceId;
+            this.roleMaxSessionDurationSeconds = request.roleMaxSessionDurationSeconds;
+            this.stsTokenDefaultDurationSeconds = request.stsTokenDefaultDurationSeconds;
         } 
 
         /**
@@ -214,7 +242,7 @@ public class UpdateCloudPermissionTemplateRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether users are allowed to apply.</p>
+         * <p>Specifies whether users are allowed to apply for the permission template.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -235,7 +263,7 @@ public class UpdateCloudPermissionTemplateRequest extends Request {
         }
 
         /**
-         * <p>The approval exemption switch for the template. Valid values: enabled and disabled. If this parameter is not specified, the original value is retained. Only templates created by administrators can have this feature enabled. Disabling this feature does not restrict the creator type. When you enable or maintain the approval exemption and replace policies, the target policies cannot contain confirmed high-risk policies.</p>
+         * <p>Specifies whether to exempt the template from approval. Valid values: enabled and disabled. If this parameter is not specified, the original value is retained. Only templates created by administrators can be exempted from approval. Disabling this feature does not restrict the creator type. When you enable or maintain the approval exemption and replace policies, the target policies cannot contain confirmed high-risk policies.</p>
          * 
          * <strong>example:</strong>
          * <p>disabled</p>
@@ -281,7 +309,7 @@ public class UpdateCloudPermissionTemplateRequest extends Request {
         }
 
         /**
-         * <p>The permission template ID.</p>
+         * <p>The ID of the permission template.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -327,6 +355,30 @@ public class UpdateCloudPermissionTemplateRequest extends Request {
         public Builder instanceId(String instanceId) {
             this.putQueryParameter("InstanceId", instanceId);
             this.instanceId = instanceId;
+            return this;
+        }
+
+        /**
+         * <p>The maximum session duration of the role, in seconds. For human users, this is the upper limit for role SSO session duration and cloud role session duration. For machine users, this is the upper limit for Security Token Service (STS) role session duration. Valid values: 3600 to 43200. The value must be a multiple of 60. If this parameter is not specified, the original value is retained.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>43200</p>
+         */
+        public Builder roleMaxSessionDurationSeconds(Integer roleMaxSessionDurationSeconds) {
+            this.putQueryParameter("RoleMaxSessionDurationSeconds", roleMaxSessionDurationSeconds);
+            this.roleMaxSessionDurationSeconds = roleMaxSessionDurationSeconds;
+            return this;
+        }
+
+        /**
+         * <p>The default validity period of STS tokens for machine users, in seconds. This parameter applies only to machine user templates and cannot be greater than the maximum role session duration. Valid values: 3600 to 43200. The value must be a multiple of 60. If this parameter is not specified, the original value is retained.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>7200</p>
+         */
+        public Builder stsTokenDefaultDurationSeconds(Integer stsTokenDefaultDurationSeconds) {
+            this.putQueryParameter("StsTokenDefaultDurationSeconds", stsTokenDefaultDurationSeconds);
+            this.stsTokenDefaultDurationSeconds = stsTokenDefaultDurationSeconds;
             return this;
         }
 
@@ -449,7 +501,7 @@ public class UpdateCloudPermissionTemplateRequest extends Request {
             }
 
             /**
-             * <p>The list of account IDs.</p>
+             * <p>The list of user IDs.</p>
              * 
              * <strong>example:</strong>
              * <p>[&quot;user_d6sbsuumeta4h66ec3il7yxxxx&quot;]</p>
@@ -506,7 +558,7 @@ public class UpdateCloudPermissionTemplateRequest extends Request {
             } 
 
             /**
-             * <p>The cloud account resource ID.</p>
+             * <p>The ID of the cloud account resource.</p>
              * 
              * <strong>example:</strong>
              * <p>car_01lap4os3aaerckla05vftnsl8edo</p>

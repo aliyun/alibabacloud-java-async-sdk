@@ -67,6 +67,14 @@ public class CreateCloudPermissionTemplateRequest extends Request {
     @com.aliyun.core.annotation.Validation(required = true, maxLength = 64)
     private String instanceId;
 
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("RoleMaxSessionDurationSeconds")
+    private Integer roleMaxSessionDurationSeconds;
+
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("StsTokenDefaultDurationSeconds")
+    private Integer stsTokenDefaultDurationSeconds;
+
     private CreateCloudPermissionTemplateRequest(Builder builder) {
         super(builder);
         this.regionId = builder.regionId;
@@ -80,6 +88,8 @@ public class CreateCloudPermissionTemplateRequest extends Request {
         this.cloudPermissionTemplateUsageType = builder.cloudPermissionTemplateUsageType;
         this.description = builder.description;
         this.instanceId = builder.instanceId;
+        this.roleMaxSessionDurationSeconds = builder.roleMaxSessionDurationSeconds;
+        this.stsTokenDefaultDurationSeconds = builder.stsTokenDefaultDurationSeconds;
     }
 
     public static Builder builder() {
@@ -172,6 +182,20 @@ public class CreateCloudPermissionTemplateRequest extends Request {
         return this.instanceId;
     }
 
+    /**
+     * @return roleMaxSessionDurationSeconds
+     */
+    public Integer getRoleMaxSessionDurationSeconds() {
+        return this.roleMaxSessionDurationSeconds;
+    }
+
+    /**
+     * @return stsTokenDefaultDurationSeconds
+     */
+    public Integer getStsTokenDefaultDurationSeconds() {
+        return this.stsTokenDefaultDurationSeconds;
+    }
+
     public static final class Builder extends Request.Builder<CreateCloudPermissionTemplateRequest, Builder> {
         private String regionId; 
         private Boolean allowRequest; 
@@ -184,6 +208,8 @@ public class CreateCloudPermissionTemplateRequest extends Request {
         private String cloudPermissionTemplateUsageType; 
         private String description; 
         private String instanceId; 
+        private Integer roleMaxSessionDurationSeconds; 
+        private Integer stsTokenDefaultDurationSeconds; 
 
         private Builder() {
             super();
@@ -202,6 +228,8 @@ public class CreateCloudPermissionTemplateRequest extends Request {
             this.cloudPermissionTemplateUsageType = request.cloudPermissionTemplateUsageType;
             this.description = request.description;
             this.instanceId = request.instanceId;
+            this.roleMaxSessionDurationSeconds = request.roleMaxSessionDurationSeconds;
+            this.stsTokenDefaultDurationSeconds = request.stsTokenDefaultDurationSeconds;
         } 
 
         /**
@@ -214,7 +242,7 @@ public class CreateCloudPermissionTemplateRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether users can apply for the template. Default value: true.</p>
+         * <p>Specifies whether users are allowed to apply for the permission template. Default value: true.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -235,7 +263,7 @@ public class CreateCloudPermissionTemplateRequest extends Request {
         }
 
         /**
-         * <p>The approval exemption configuration of the template. Valid values: enabled and disabled. Default value: disabled. When this feature is enabled, confirmed high-risk policies are rejected.</p>
+         * <p>The approval exemption configuration for the template. Valid values: enabled and disabled. Default value: disabled. When this feature is enabled, confirmed high-risk policies are rejected.</p>
          * 
          * <strong>example:</strong>
          * <p>disabled</p>
@@ -247,7 +275,7 @@ public class CreateCloudPermissionTemplateRequest extends Request {
         }
 
         /**
-         * <p>The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must ensure that the value is unique among different requests. The client token can contain only ASCII characters and cannot exceed 64 characters in length.</p>
+         * <p>The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must ensure that it is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.</p>
          * 
          * <strong>example:</strong>
          * <p>client-token-example</p>
@@ -327,6 +355,30 @@ public class CreateCloudPermissionTemplateRequest extends Request {
         public Builder instanceId(String instanceId) {
             this.putQueryParameter("InstanceId", instanceId);
             this.instanceId = instanceId;
+            return this;
+        }
+
+        /**
+         * <p>The maximum session duration of the role, in seconds. For human users, this parameter specifies the SSO session duration and the upper limit of the cloud role. For machine users, this parameter specifies the upper limit of the STS role. Valid values: 3600 to 43200. The value must be a multiple of 60. Default value for human users: 7200. Default value for machine users: 43200.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>43200</p>
+         */
+        public Builder roleMaxSessionDurationSeconds(Integer roleMaxSessionDurationSeconds) {
+            this.putQueryParameter("RoleMaxSessionDurationSeconds", roleMaxSessionDurationSeconds);
+            this.roleMaxSessionDurationSeconds = roleMaxSessionDurationSeconds;
+            return this;
+        }
+
+        /**
+         * <p>The default validity period of STS tokens for machine users, in seconds. This parameter applies only to machine user templates and cannot be greater than the maximum role session duration. Valid values: 3600 to 43200. The value must be a multiple of 60. Default value: 7200.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>7200</p>
+         */
+        public Builder stsTokenDefaultDurationSeconds(Integer stsTokenDefaultDurationSeconds) {
+            this.putQueryParameter("StsTokenDefaultDurationSeconds", stsTokenDefaultDurationSeconds);
+            this.stsTokenDefaultDurationSeconds = stsTokenDefaultDurationSeconds;
             return this;
         }
 

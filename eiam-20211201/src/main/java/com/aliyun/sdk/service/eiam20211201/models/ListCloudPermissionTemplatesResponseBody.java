@@ -106,7 +106,7 @@ public class ListCloudPermissionTemplatesResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The list of permission templates.</p>
+         * <p>The list of cloud permission templates.</p>
          */
         public Builder cloudPermissionTemplates(java.util.List<CloudPermissionTemplates> cloudPermissionTemplates) {
             this.cloudPermissionTemplates = cloudPermissionTemplates;
@@ -114,7 +114,7 @@ public class ListCloudPermissionTemplatesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The maximum number of entries per page for a paged query.</p>
+         * <p>The maximum number of entries per page in a paged query.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -125,7 +125,7 @@ public class ListCloudPermissionTemplatesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The pagination token returned by the current request for the next paged query.</p>
+         * <p>The pagination token returned by the current call for the next paged query.</p>
          * 
          * <strong>example:</strong>
          * <p>NTxxxexample</p>
@@ -363,7 +363,7 @@ public class ListCloudPermissionTemplatesResponseBody extends TeaModel {
              * <p>The name of the creator.</p>
              * 
              * <strong>example:</strong>
-             * <p>Zhang San</p>
+             * <p>John Doe</p>
              */
             public Builder creatorName(String creatorName) {
                 this.creatorName = creatorName;
@@ -454,7 +454,7 @@ public class ListCloudPermissionTemplatesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The error code returned when the initialization fails.</p>
+             * <p>The error code returned when initialization fails.</p>
              * 
              * <strong>example:</strong>
              * <p>CloudPermissionTemplate.AsyncInitError</p>
@@ -465,7 +465,7 @@ public class ListCloudPermissionTemplatesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The error message returned when the initialization fails.</p>
+             * <p>The error message returned when initialization fails.</p>
              * 
              * <strong>example:</strong>
              * <p>Failed to initialize the permission template. Try again later</p>
@@ -554,8 +554,14 @@ public class ListCloudPermissionTemplatesResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("PermissionEntityType")
         private String permissionEntityType;
 
+        @com.aliyun.core.annotation.NameInMap("RoleMaxSessionDurationSeconds")
+        private Integer roleMaxSessionDurationSeconds;
+
         @com.aliyun.core.annotation.NameInMap("Status")
         private String status;
+
+        @com.aliyun.core.annotation.NameInMap("StsTokenDefaultDurationSeconds")
+        private Integer stsTokenDefaultDurationSeconds;
 
         @com.aliyun.core.annotation.NameInMap("UpdateTime")
         private Long updateTime;
@@ -579,7 +585,9 @@ public class ListCloudPermissionTemplatesResponseBody extends TeaModel {
             this.permissionEntityExternalId = builder.permissionEntityExternalId;
             this.permissionEntityId = builder.permissionEntityId;
             this.permissionEntityType = builder.permissionEntityType;
+            this.roleMaxSessionDurationSeconds = builder.roleMaxSessionDurationSeconds;
             this.status = builder.status;
+            this.stsTokenDefaultDurationSeconds = builder.stsTokenDefaultDurationSeconds;
             this.updateTime = builder.updateTime;
         }
 
@@ -718,10 +726,24 @@ public class ListCloudPermissionTemplatesResponseBody extends TeaModel {
         }
 
         /**
+         * @return roleMaxSessionDurationSeconds
+         */
+        public Integer getRoleMaxSessionDurationSeconds() {
+            return this.roleMaxSessionDurationSeconds;
+        }
+
+        /**
          * @return status
          */
         public String getStatus() {
             return this.status;
+        }
+
+        /**
+         * @return stsTokenDefaultDurationSeconds
+         */
+        public Integer getStsTokenDefaultDurationSeconds() {
+            return this.stsTokenDefaultDurationSeconds;
         }
 
         /**
@@ -750,7 +772,9 @@ public class ListCloudPermissionTemplatesResponseBody extends TeaModel {
             private String permissionEntityExternalId; 
             private String permissionEntityId; 
             private String permissionEntityType; 
+            private Integer roleMaxSessionDurationSeconds; 
             private String status; 
+            private Integer stsTokenDefaultDurationSeconds; 
             private Long updateTime; 
 
             private Builder() {
@@ -775,7 +799,9 @@ public class ListCloudPermissionTemplatesResponseBody extends TeaModel {
                 this.permissionEntityExternalId = model.permissionEntityExternalId;
                 this.permissionEntityId = model.permissionEntityId;
                 this.permissionEntityType = model.permissionEntityType;
+                this.roleMaxSessionDurationSeconds = model.roleMaxSessionDurationSeconds;
                 this.status = model.status;
+                this.stsTokenDefaultDurationSeconds = model.stsTokenDefaultDurationSeconds;
                 this.updateTime = model.updateTime;
             } 
 
@@ -796,7 +822,7 @@ public class ListCloudPermissionTemplatesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The approval exemption status of the saved template. Valid values: enabled and disabled. For existing templates that are not configured, disabled is returned to maintain consistency with the details.</p>
+             * <p>The approval exemption configuration of the saved template. Valid values: enabled and disabled. For existing templates that are not configured, disabled is returned to maintain consistency with the details.</p>
              * 
              * <strong>example:</strong>
              * <p>disabled</p>
@@ -807,7 +833,7 @@ public class ListCloudPermissionTemplatesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the cloud account to which the template belongs.</p>
+             * <p>The ID of the associated cloud account.</p>
              * 
              * <strong>example:</strong>
              * <p>ca_01kmegjc11qa1txxxxx</p>
@@ -955,13 +981,24 @@ public class ListCloudPermissionTemplatesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the permission entity. Valid value: cloud_account_role.</p>
+             * <p>The type of the permission entity. Fixed value: cloud_account_role.</p>
              * 
              * <strong>example:</strong>
              * <p>cloud_account_role</p>
              */
             public Builder permissionEntityType(String permissionEntityType) {
                 this.permissionEntityType = permissionEntityType;
+                return this;
+            }
+
+            /**
+             * <p>The maximum session duration of the role, in seconds. For human users, it is the SSO session duration and the cloud role limit. For machine users, it is the STS role limit. This parameter may not be returned if it is not configured.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>43200</p>
+             */
+            public Builder roleMaxSessionDurationSeconds(Integer roleMaxSessionDurationSeconds) {
+                this.roleMaxSessionDurationSeconds = roleMaxSessionDurationSeconds;
                 return this;
             }
 
@@ -977,7 +1014,18 @@ public class ListCloudPermissionTemplatesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The last update time in UNIX timestamp format, in milliseconds.</p>
+             * <p>The default validity duration of the STS token for machine users, in seconds. This parameter applies only to machine user templates and must not exceed the maximum role session duration. This parameter may not be returned if it is not configured.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>7200</p>
+             */
+            public Builder stsTokenDefaultDurationSeconds(Integer stsTokenDefaultDurationSeconds) {
+                this.stsTokenDefaultDurationSeconds = stsTokenDefaultDurationSeconds;
+                return this;
+            }
+
+            /**
+             * <p>The last update time. The value is a UNIX timestamp in milliseconds.</p>
              * 
              * <strong>example:</strong>
              * <p>1649830227000</p>
