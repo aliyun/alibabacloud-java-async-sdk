@@ -429,7 +429,7 @@ public class ListUserDevicesRequest extends Request {
         }
 
         /**
-         * <p>Filters the results by the automatic logon status of the user terminal devices.</p>
+         * <p>The passwordless logon statuses of user endpoint devices.</p>
          */
         public Builder autoLoginStatuses(java.util.List<String> autoLoginStatuses) {
             this.putQueryParameter("AutoLoginStatuses", autoLoginStatuses);
@@ -438,7 +438,7 @@ public class ListUserDevicesRequest extends Request {
         }
 
         /**
-         * <p>The page number of the current page for paging in a paged query. Valid values: 1 to 10000.</p>
+         * <p>The page number of the current page for paging. Valid values: 1 to 10000.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -463,7 +463,7 @@ public class ListUserDevicesRequest extends Request {
         }
 
         /**
-         * <p>The ownership of the terminal device. Valid values:</p>
+         * <p>The ownership of the endpoint device. Valid values:</p>
          * <ul>
          * <li><strong>Personal</strong>: Personal device.</li>
          * <li><strong>Company</strong>: Corporate device.</li>
@@ -491,7 +491,7 @@ public class ListUserDevicesRequest extends Request {
         }
 
         /**
-         * <p>The terminal device statuses.</p>
+         * <p>The endpoint device statuses.</p>
          */
         public Builder deviceStatuses(java.util.List<String> deviceStatuses) {
             this.putQueryParameter("DeviceStatuses", deviceStatuses);
@@ -500,7 +500,7 @@ public class ListUserDevicesRequest extends Request {
         }
 
         /**
-         * <p>The terminal device IDs.</p>
+         * <p>The endpoint device IDs.</p>
          */
         public Builder deviceTags(java.util.List<String> deviceTags) {
             this.putQueryParameter("DeviceTags", deviceTags);
@@ -509,7 +509,7 @@ public class ListUserDevicesRequest extends Request {
         }
 
         /**
-         * <p>The terminal device operating system types.</p>
+         * <p>The operating system types of the endpoint devices.</p>
          */
         public Builder deviceTypes(java.util.List<String> deviceTypes) {
             this.putQueryParameter("DeviceTypes", deviceTypes);
@@ -518,7 +518,7 @@ public class ListUserDevicesRequest extends Request {
         }
 
         /**
-         * <p>Filters the results by the disk encryption status of the user terminal devices. You can select multiple statuses, which are evaluated with an OR logical operator. If you select Unencrypted, the result includes user terminal devices that have not reported their disk encryption status.</p>
+         * <p>Filters user endpoint devices by disk encryption status. You can select multiple statuses, which are evaluated with an OR logical operator. If you select Unencrypted, the result includes user endpoint devices that have not reported their disk encryption status.</p>
          */
         public Builder diskEncryptStatuses(java.util.List<String> diskEncryptStatuses) {
             this.putQueryParameter("DiskEncryptStatuses", diskEncryptStatuses);
@@ -536,7 +536,7 @@ public class ListUserDevicesRequest extends Request {
         }
 
         /**
-         * <p>The name of the terminal device. The value must be 1 to 128 characters in length, and can contain Chinese characters, uppercase and lowercase letters, digits, periods (.), commas (,), semicolons (;), hyphens (-), underscores (<em>), forward slashes (/), at signs (@), and spaces. If you enter only an underscore (</em>), the system also queries all terminal devices whose names contain 4-byte UTF-8 characters.</p>
+         * <p>The name of the endpoint device. The value must be 1 to 128 characters in length, and can contain Chinese characters, uppercase and lowercase letters, digits, periods (.), commas (,), semicolons (;), hyphens (-), underscores (<em>), forward slashes (/), at signs (@), and spaces. If you enter only an underscore (</em>), the system also queries all endpoint devices whose names contain 4-byte UTF-8 characters.</p>
          * 
          * <strong>example:</strong>
          * <p>win10-64bit</p>
@@ -557,7 +557,7 @@ public class ListUserDevicesRequest extends Request {
         }
 
         /**
-         * <p>The internal IP address of the terminal device.</p>
+         * <p>The internal IP address of the endpoint device.</p>
          * 
          * <strong>example:</strong>
          * <p>192.168.XX.XX</p>
@@ -569,7 +569,7 @@ public class ListUserDevicesRequest extends Request {
         }
 
         /**
-         * <p>The MAC address of the terminal device.</p>
+         * <p>The MAC address of the endpoint device.</p>
          * 
          * <strong>example:</strong>
          * <p>00:16:XX:XX:7c:46</p>
@@ -599,7 +599,7 @@ public class ListUserDevicesRequest extends Request {
         }
 
         /**
-         * <p>The number of entries per page in a paged query. Valid values: 1 to 500.</p>
+         * <p>The number of entries per page for paging. Valid values: 1 to 500.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -614,8 +614,8 @@ public class ListUserDevicesRequest extends Request {
         /**
          * <p>The user ID. You can obtain the value from the following operations:</p>
          * <ul>
-         * <li><a href="~~GetUserDevice~~">GetUserDevice</a>: Queries the details of a user terminal device.</li>
-         * <li><a href="~~ListUserDevices~~">ListUserDevices</a>: Lists user terminal devices.</li>
+         * <li><a href="~~GetUserDevice~~">GetUserDevice</a>: Queries the details of a user endpoint device.</li>
+         * <li><a href="~~ListUserDevices~~">ListUserDevices</a>: Queries user endpoint devices in batches.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -630,8 +630,8 @@ public class ListUserDevicesRequest extends Request {
         /**
          * <p>Specifies whether sharing is enabled for the device. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: Sharing is enabled.</li>
-         * <li><strong>false</strong>: Sharing is disabled.</li>
+         * <li><strong>true</strong>: Enabled.</li>
+         * <li><strong>false</strong>: Disabled.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -668,7 +668,7 @@ public class ListUserDevicesRequest extends Request {
         }
 
         /**
-         * <p>The sorting parameter. Valid values:</p>
+         * <p>The sort parameter. Valid values:</p>
          * <ul>
          * <li><strong>Username</strong>: Sorts by Username in ascending order.</li>
          * <li><strong>AppVersion</strong>: Sorts by AppVersion in descending order.</li>
@@ -698,10 +698,10 @@ public class ListUserDevicesRequest extends Request {
         }
 
         /**
-         * <p>The name of the office area.</p>
+         * <p>The name of the office zone.</p>
          * 
          * <strong>example:</strong>
-         * <p>Test office area</p>
+         * <p>Test Office Zone</p>
          */
         public Builder workshop(String workshop) {
             this.putQueryParameter("Workshop", workshop);

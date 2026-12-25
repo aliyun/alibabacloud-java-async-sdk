@@ -238,7 +238,7 @@ public class ListPrivateAccessApplicationsRequest extends Request {
         }
 
         /**
-         * <p>The ID of the connector. You can obtain the value from the <a href="~~ListConnectors~~">ListConnectors</a> operation, which queries connectors.</p>
+         * <p>The ID of the connector. You can obtain the value from the <a href="~~ListConnectors~~">ListConnectors</a> operation.</p>
          * 
          * <strong>example:</strong>
          * <p>connector-94db94e06b98****</p>
@@ -250,7 +250,7 @@ public class ListPrivateAccessApplicationsRequest extends Request {
         }
 
         /**
-         * <p>The page number for a paging query. Valid values: 1 to 10000.</p>
+         * <p>The page number of the current page for paging in a paged query. Valid values: 1 to 10000.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -263,11 +263,11 @@ public class ListPrivateAccessApplicationsRequest extends Request {
         }
 
         /**
-         * <p>Filters applications by health check status. Valid values:</p>
+         * <p>Filters the applications by health check status. Valid values:</p>
          * <ul>
-         * <li>normal: The success rate of the most recent check is greater than or equal to 95%.</li>
-         * <li>partialError: The success rate of the most recent check is greater than 0 and less than 95%.</li>
-         * <li>error: The success rate of the most recent check is 0.</li>
+         * <li>normal: The success rate of the last check is greater than or equal to 95%.</li>
+         * <li>partialError: The success rate of the last check is greater than 0 and less than 95%.</li>
+         * <li>error: The success rate of the last check is 0.</li>
          * <li>uncompleted: No check results are available.</li>
          * </ul>
          * 
@@ -293,7 +293,7 @@ public class ListPrivateAccessApplicationsRequest extends Request {
         }
 
         /**
-         * <p>The Settings for the number of entries per page in a paging query. Valid values: 1 to 1000.</p>
+         * <p>The settings for the number of entries to return on each page for paging in a paged query. Valid values: 1 to 1000.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -324,8 +324,8 @@ public class ListPrivateAccessApplicationsRequest extends Request {
         /**
          * <p>The status of the private access application. Valid values:</p>
          * <ul>
-         * <li><strong>Enabled</strong>: enabled</li>
-         * <li><strong>Disabled</strong>: disabled</li>
+         * <li><strong>Enabled</strong>: Enabled.</li>
+         * <li><strong>Disabled</strong>: Disabled.</li>
          * </ul>
          * 
          * <strong>example:</strong>

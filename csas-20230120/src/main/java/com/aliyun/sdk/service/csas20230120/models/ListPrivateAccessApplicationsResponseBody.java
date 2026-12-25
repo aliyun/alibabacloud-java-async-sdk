@@ -326,6 +326,9 @@ public class ListPrivateAccessApplicationsResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("Description")
         private String description;
 
+        @com.aliyun.core.annotation.NameInMap("DownloadControlPolicyIds")
+        private java.util.List<String> downloadControlPolicyIds;
+
         @com.aliyun.core.annotation.NameInMap("HealthCheckConfig")
         private HealthCheckConfig healthCheckConfig;
 
@@ -369,6 +372,7 @@ public class ListPrivateAccessApplicationsResponseBody extends TeaModel {
             this.connectorIds = builder.connectorIds;
             this.createTime = builder.createTime;
             this.description = builder.description;
+            this.downloadControlPolicyIds = builder.downloadControlPolicyIds;
             this.healthCheckConfig = builder.healthCheckConfig;
             this.healthCheckMode = builder.healthCheckMode;
             this.l7ProxyDomainAutomatic = builder.l7ProxyDomainAutomatic;
@@ -451,6 +455,13 @@ public class ListPrivateAccessApplicationsResponseBody extends TeaModel {
          */
         public String getDescription() {
             return this.description;
+        }
+
+        /**
+         * @return downloadControlPolicyIds
+         */
+        public java.util.List<String> getDownloadControlPolicyIds() {
+            return this.downloadControlPolicyIds;
         }
 
         /**
@@ -540,6 +551,7 @@ public class ListPrivateAccessApplicationsResponseBody extends TeaModel {
             private java.util.List<String> connectorIds; 
             private String createTime; 
             private String description; 
+            private java.util.List<String> downloadControlPolicyIds; 
             private HealthCheckConfig healthCheckConfig; 
             private String healthCheckMode; 
             private String l7ProxyDomainAutomatic; 
@@ -565,6 +577,7 @@ public class ListPrivateAccessApplicationsResponseBody extends TeaModel {
                 this.connectorIds = model.connectorIds;
                 this.createTime = model.createTime;
                 this.description = model.description;
+                this.downloadControlPolicyIds = model.downloadControlPolicyIds;
                 this.healthCheckConfig = model.healthCheckConfig;
                 this.healthCheckMode = model.healthCheckMode;
                 this.l7ProxyDomainAutomatic = model.l7ProxyDomainAutomatic;
@@ -606,10 +619,10 @@ public class ListPrivateAccessApplicationsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Specifies whether the application is automatically created. Valid values:</p>
+             * <p>Specifies whether the application is created by automatic creation. Valid values:</p>
              * <ul>
-             * <li>0: Manual creation.</li>
-             * <li>1: Automatic creation.</li>
+             * <li>0: The application is manually created.</li>
+             * <li>1: The application is automatically created.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -623,8 +636,8 @@ public class ListPrivateAccessApplicationsResponseBody extends TeaModel {
             /**
              * <p>The browser access mode. Valid values:</p>
              * <ul>
-             * <li><strong>Enabled</strong>: enabled.</li>
-             * <li><strong>Disabled</strong>: disabled.</li>
+             * <li><strong>Enabled</strong>: Enabled.</li>
+             * <li><strong>Disabled</strong>: Disabled.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -638,8 +651,8 @@ public class ListPrivateAccessApplicationsResponseBody extends TeaModel {
             /**
              * <p>The configuration mode. Valid values:</p>
              * <ul>
-             * <li>Empty string: default mode.</li>
-             * <li>Precise: precise mode.</li>
+             * <li>Empty string: The default mode.</li>
+             * <li>Precise: The precise mode.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -681,7 +694,15 @@ public class ListPrivateAccessApplicationsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The health check configuration. This parameter contains valid configurations only when the health check mode is set to Continuous.</p>
+             * <p>The list of download control policy IDs associated with the application.</p>
+             */
+            public Builder downloadControlPolicyIds(java.util.List<String> downloadControlPolicyIds) {
+                this.downloadControlPolicyIds = downloadControlPolicyIds;
+                return this;
+            }
+
+            /**
+             * <p>The health check configuration. This parameter contains valid configurations only when the health check mode is Continuous.</p>
              */
             public Builder healthCheckConfig(HealthCheckConfig healthCheckConfig) {
                 this.healthCheckConfig = healthCheckConfig;
@@ -691,8 +712,8 @@ public class ListPrivateAccessApplicationsResponseBody extends TeaModel {
             /**
              * <p>The health check mode. Valid values:</p>
              * <ul>
-             * <li>OnAccess: check upon access.</li>
-             * <li>Continuous: continuous check.</li>
+             * <li>OnAccess: checks upon access.</li>
+             * <li>Continuous: continuous checks.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -745,7 +766,7 @@ public class ListPrivateAccessApplicationsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The port ranges of the private access application. Multiple port ranges cannot be duplicate or overlap.</p>
+             * <p>The port ranges of the private access application. Multiple port ranges cannot overlap or be duplicates.</p>
              */
             public Builder portRanges(java.util.List<PortRanges> portRanges) {
                 this.portRanges = portRanges;
@@ -779,8 +800,8 @@ public class ListPrivateAccessApplicationsResponseBody extends TeaModel {
             /**
              * <p>The status of the private access application. Valid values:</p>
              * <ul>
-             * <li><strong>Enabled</strong>: enabled</li>
-             * <li><strong>Disabled</strong>: disabled</li>
+             * <li><strong>Enabled</strong>: Enabled.</li>
+             * <li><strong>Disabled</strong>: Disabled.</li>
              * </ul>
              * 
              * <strong>example:</strong>

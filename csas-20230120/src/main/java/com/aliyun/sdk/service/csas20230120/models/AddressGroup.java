@@ -142,9 +142,6 @@ public class AddressGroup extends TeaModel {
 
             /**
              * <p>Start port. Must be less than or equal to the end port.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>123</p>
              */
             public Builder begin(Integer begin) {
                 this.begin = begin;
@@ -153,9 +150,6 @@ public class AddressGroup extends TeaModel {
 
             /**
              * <p>End port. Must be greater than or equal to the start port.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>1234</p>
              */
             public Builder end(Integer end) {
                 this.end = end;

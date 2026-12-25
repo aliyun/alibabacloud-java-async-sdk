@@ -93,10 +93,7 @@ public class ProcessItem extends TeaModel {
         } 
 
         /**
-         * <p>The bundle identifier of the application to which the process belongs. For example, com.apple.Terminal is the bundle identifier of the macOS Terminal application.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>com.apple.Terminal</p>
+         * BundleId.
          */
         public Builder bundleId(String bundleId) {
             this.bundleId = bundleId;
@@ -104,15 +101,7 @@ public class ProcessItem extends TeaModel {
         }
 
         /**
-         * <p>The operating system type of the user terminal device to which the process belongs. Valid values:</p>
-         * <ul>
-         * <li>windows: Windows.</li>
-         * <li>macOS: macOS.</li>
-         * <li>linux: Linux.</li>
-         * </ul>
-         * 
-         * <strong>example:</strong>
-         * <p>macOS</p>
+         * DevType.
          */
         public Builder devType(String devType) {
             this.devType = devType;
@@ -120,10 +109,7 @@ public class ProcessItem extends TeaModel {
         }
 
         /**
-         * <p>The process directory path.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>/System/Applications/Utilities/Terminal.app/Contents/MacOS</p>
+         * Directory.
          */
         public Builder directory(String directory) {
             this.directory = directory;
@@ -131,10 +117,7 @@ public class ProcessItem extends TeaModel {
         }
 
         /**
-         * <p>The process name.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>Terminal</p>
+         * Process.
          */
         public Builder process(String process) {
             this.process = process;

@@ -158,10 +158,7 @@ public class UserCertificate extends TeaModel {
         } 
 
         /**
-         * <p>The certificate ID.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>cert-aabbccdd</p>
+         * CertId.
          */
         public Builder certId(String certId) {
             this.certId = certId;
@@ -169,12 +166,7 @@ public class UserCertificate extends TeaModel {
         }
 
         /**
-         * <p>The certificate content in PEM format.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>-----BEGIN CERTIFICATE-----
-         * MIID...****
-         * -----END CERTIFICATE-----</p>
+         * Certificate.
          */
         public Builder certificate(String certificate) {
             this.certificate = certificate;
@@ -182,10 +174,7 @@ public class UserCertificate extends TeaModel {
         }
 
         /**
-         * <p>The certificate description.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>Internal network application access certificate</p>
+         * Description.
          */
         public Builder description(String description) {
             this.description = description;
@@ -193,7 +182,7 @@ public class UserCertificate extends TeaModel {
         }
 
         /**
-         * <p>The domain names for which the certificate is valid.</p>
+         * DnsNames.
          */
         public Builder dnsNames(java.util.List<String> dnsNames) {
             this.dnsNames = dnsNames;
@@ -201,10 +190,7 @@ public class UserCertificate extends TeaModel {
         }
 
         /**
-         * <p>The expiration time.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>1734492686</p>
+         * ExpTimeUnix.
          */
         public Builder expTimeUnix(Long expTimeUnix) {
             this.expTimeUnix = expTimeUnix;
@@ -212,10 +198,7 @@ public class UserCertificate extends TeaModel {
         }
 
         /**
-         * <p>The creation timestamp.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>1734523812</p>
+         * GmtCreateUnix.
          */
         public Builder gmtCreateUnix(Long gmtCreateUnix) {
             this.gmtCreateUnix = gmtCreateUnix;
@@ -223,10 +206,7 @@ public class UserCertificate extends TeaModel {
         }
 
         /**
-         * <p>The update timestamp.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>1734523812</p>
+         * GmtModifiedUnix.
          */
         public Builder gmtModifiedUnix(Long gmtModifiedUnix) {
             this.gmtModifiedUnix = gmtModifiedUnix;
@@ -234,10 +214,7 @@ public class UserCertificate extends TeaModel {
         }
 
         /**
-         * <p>The certificate name.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>Certificate 1</p>
+         * Name.
          */
         public Builder name(String name) {
             this.name = name;
@@ -245,12 +222,7 @@ public class UserCertificate extends TeaModel {
         }
 
         /**
-         * <p>The PEM private key.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>-----BEGIN PRIVATE KEY-----
-         * MIIE...****
-         * -----END PRIVATE KEY-----</p>
+         * PrivateKey.
          */
         public Builder privateKey(String privateKey) {
             this.privateKey = privateKey;
