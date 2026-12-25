@@ -95,7 +95,7 @@ public class DeleteExporterRuleResponseBody extends TeaModel {
         /**
          * <p>The status code.</p>
          * <blockquote>
-         * <p>A status code of 200 indicates success, and other values indicate failure.</p>
+         * <p>A status code of 200 indicates success. Other values indicate failure.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -129,9 +129,9 @@ public class DeleteExporterRuleResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the request is successful. Valid values:  </p>
+         * <p>Indicates whether the request was successful. Valid values:  </p>
          * <ul>
-         * <li><code>true</code>: The request is successful.</li>
+         * <li><code>true</code>: The request was successful.</li>
          * <li><code>false</code>: The request failed.</li>
          * </ul>
          * 
