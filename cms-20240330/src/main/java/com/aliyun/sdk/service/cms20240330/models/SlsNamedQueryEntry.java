@@ -106,10 +106,7 @@ public class SlsNamedQueryEntry extends TeaModel {
         } 
 
         /**
-         * <p>The end offset of the time range. This parameter is mutually exclusive with window.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>1700000300000</p>
+         * end.
          */
         public Builder end(Long end) {
             this.end = end;
@@ -117,10 +114,7 @@ public class SlsNamedQueryEntry extends TeaModel {
         }
 
         /**
-         * <p>The SPL query expression.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>logLevel: error</p>
+         * expr.
          */
         public Builder expr(String expr) {
             this.expr = expr;
@@ -128,10 +122,7 @@ public class SlsNamedQueryEntry extends TeaModel {
         }
 
         /**
-         * <p>The start offset of the time range. This parameter is mutually exclusive with window.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>1700000000000</p>
+         * start.
          */
         public Builder start(Long start) {
             this.start = start;
@@ -139,10 +130,7 @@ public class SlsNamedQueryEntry extends TeaModel {
         }
 
         /**
-         * <p>The time unit. Valid values: day, hour, minute, and second.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>second</p>
+         * timeUnit.
          */
         public Builder timeUnit(String timeUnit) {
             this.timeUnit = timeUnit;
@@ -150,10 +138,7 @@ public class SlsNamedQueryEntry extends TeaModel {
         }
 
         /**
-         * <p>The snap window size. This parameter is mutually exclusive with start and end.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>300</p>
+         * window.
          */
         public Builder window(Long window) {
             this.window = window;

@@ -93,9 +93,6 @@ public class SubscriptionConfig extends TeaModel {
          * <li>true: Subscribe.</li>
          * <li>false/null: Do not subscribe.</li>
          * </ul>
-         * 
-         * <strong>example:</strong>
-         * <p>false</p>
          */
         public Builder subscribeLegacyEvent(Boolean subscribeLegacyEvent) {
             this.subscribeLegacyEvent = subscribeLegacyEvent;

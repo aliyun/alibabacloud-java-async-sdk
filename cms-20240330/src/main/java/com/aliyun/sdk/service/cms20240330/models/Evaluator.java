@@ -119,10 +119,7 @@ public class Evaluator extends TeaModel {
         } 
 
         /**
-         * <p>The evaluator configuration parameters.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>{&quot;size&quot;:7}</p>
+         * config.
          */
         public Builder config(java.util.Map<String, ?> config) {
             this.config = config;
@@ -130,7 +127,7 @@ public class Evaluator extends TeaModel {
         }
 
         /**
-         * <p>The evaluation filters.</p>
+         * filters.
          */
         public Builder filters(java.util.Map<String, String> filters) {
             this.filters = filters;
@@ -138,10 +135,7 @@ public class Evaluator extends TeaModel {
         }
 
         /**
-         * <p>The evaluator name.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>agent_task_completion</p>
+         * name.
          */
         public Builder name(String name) {
             this.name = name;
@@ -149,10 +143,7 @@ public class Evaluator extends TeaModel {
         }
 
         /**
-         * <p>The evaluation result name.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>agent_task_completion</p>
+         * resultName.
          */
         public Builder resultName(String resultName) {
             this.resultName = resultName;
@@ -160,10 +151,7 @@ public class Evaluator extends TeaModel {
         }
 
         /**
-         * <p>The evaluation result type.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>score</p>
+         * resultType.
          */
         public Builder resultType(String resultType) {
             this.resultType = resultType;
@@ -171,7 +159,7 @@ public class Evaluator extends TeaModel {
         }
 
         /**
-         * <p>The evaluation variable mappings.</p>
+         * variableMapping.
          */
         public Builder variableMapping(java.util.Map<String, String> variableMapping) {
             this.variableMapping = variableMapping;

@@ -80,10 +80,7 @@ public class MetricSetTriggerCompositeExpression extends TeaModel {
         } 
 
         /**
-         * <p>The list of sub-conditions, where each item is a simple comparison expression.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>[{&quot;expressionType&quot;:&quot;SIMPLE&quot;,&quot;queryName&quot;:&quot;cpuQuery&quot;,&quot;operator&quot;:&quot;GT&quot;,&quot;threshold&quot;:80}]</p>
+         * conditions.
          */
         public Builder conditions(java.util.List<MetricSetTriggerSimpleExpression> conditions) {
             this.conditions = conditions;
@@ -91,10 +88,7 @@ public class MetricSetTriggerCompositeExpression extends TeaModel {
         }
 
         /**
-         * <p>The expression type, which is fixed to COMPOSITE.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>COMPOSITE</p>
+         * expressionType.
          */
         public Builder expressionType(String expressionType) {
             this.expressionType = expressionType;
@@ -102,10 +96,7 @@ public class MetricSetTriggerCompositeExpression extends TeaModel {
         }
 
         /**
-         * <p>The logical operator. Valid values: AND (all conditions are met), OR (any condition is met), and UNLESS (the first condition is met and none of the others are met).</p>
-         * 
-         * <strong>example:</strong>
-         * <p>AND</p>
+         * logicOperator.
          */
         public Builder logicOperator(String logicOperator) {
             this.logicOperator = logicOperator;

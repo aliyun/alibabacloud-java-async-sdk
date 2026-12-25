@@ -119,7 +119,7 @@ public class ObserveGroupEntitySummary extends TeaModel {
         } 
 
         /**
-         * <p>The entity category.</p>
+         * <p>实体分类。</p>
          * 
          * <strong>example:</strong>
          * <p>acs</p>
@@ -130,7 +130,7 @@ public class ObserveGroupEntitySummary extends TeaModel {
         }
 
         /**
-         * <p>The total count of entities of this type.</p>
+         * <p>该类型实体总数。</p>
          * 
          * <strong>example:</strong>
          * <p>9</p>
@@ -141,7 +141,7 @@ public class ObserveGroupEntitySummary extends TeaModel {
         }
 
         /**
-         * <p>The entity domain.</p>
+         * <p>实体域。</p>
          * 
          * <strong>example:</strong>
          * <p>acs</p>
@@ -152,7 +152,7 @@ public class ObserveGroupEntitySummary extends TeaModel {
         }
 
         /**
-         * <p>The entity type.</p>
+         * <p>实体类型。</p>
          * 
          * <strong>example:</strong>
          * <p>acs.rocketmq.topic</p>
@@ -163,7 +163,7 @@ public class ObserveGroupEntitySummary extends TeaModel {
         }
 
         /**
-         * <p>The count of primary entities of this type.</p>
+         * <p>该类型主实体数量。</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -174,7 +174,7 @@ public class ObserveGroupEntitySummary extends TeaModel {
         }
 
         /**
-         * <p>The count of associated child entities of this type.</p>
+         * <p>该类型关联子实体数量。</p>
          * 
          * <strong>example:</strong>
          * <p>9</p>

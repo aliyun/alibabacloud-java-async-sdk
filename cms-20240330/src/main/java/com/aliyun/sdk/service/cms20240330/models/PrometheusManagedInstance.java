@@ -132,10 +132,7 @@ public class PrometheusManagedInstance extends TeaModel {
         } 
 
         /**
-         * <p>The time when the instance was created.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>2025-03-11T08:21:58Z</p>
+         * createTime.
          */
         public Builder createTime(String createTime) {
             this.createTime = createTime;
@@ -143,10 +140,7 @@ public class PrometheusManagedInstance extends TeaModel {
         }
 
         /**
-         * <p>The type of the instance.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>test</p>
+         * instanceType.
          */
         public Builder instanceType(String instanceType) {
             this.instanceType = instanceType;
@@ -154,10 +148,7 @@ public class PrometheusManagedInstance extends TeaModel {
         }
 
         /**
-         * <p>The ID of the Prometheus instance that is associated with Real User Monitoring (RUM).</p>
-         * 
-         * <strong>example:</strong>
-         * <p>rum-xxx</p>
+         * prometheusInstanceId.
          */
         public Builder prometheusInstanceId(String prometheusInstanceId) {
             this.prometheusInstanceId = prometheusInstanceId;
@@ -165,10 +156,7 @@ public class PrometheusManagedInstance extends TeaModel {
         }
 
         /**
-         * <p>The name of the Prometheus instance that is associated with RUM.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>rum-xxx</p>
+         * prometheusInstanceName.
          */
         public Builder prometheusInstanceName(String prometheusInstanceName) {
             this.prometheusInstanceName = prometheusInstanceName;
@@ -176,10 +164,7 @@ public class PrometheusManagedInstance extends TeaModel {
         }
 
         /**
-         * <p>The ID of the Alibaba Cloud region.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>cn-hangzhou</p>
+         * regionId.
          */
         public Builder regionId(String regionId) {
             this.regionId = regionId;
@@ -187,10 +172,7 @@ public class PrometheusManagedInstance extends TeaModel {
         }
 
         /**
-         * <p>The status of the instance.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>Running</p>
+         * status.
          */
         public Builder status(String status) {
             this.status = status;
@@ -198,10 +180,7 @@ public class PrometheusManagedInstance extends TeaModel {
         }
 
         /**
-         * <p>The Cloud Monitor 2.0 workspace.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>workspace-test</p>
+         * workspace.
          */
         public Builder workspace(String workspace) {
             this.workspace = workspace;

@@ -67,10 +67,7 @@ public class AlertTargetConflictFailure extends TeaModel {
         } 
 
         /**
-         * <p>The security failure code during the detection phase, which is not an API call error code.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>DETECTION_READ_TIMEOUT</p>
+         * <p>检测阶段的安全失败码，不是接口调用错误码。</p>
          */
         public Builder code(String code) {
             this.code = code;
@@ -78,10 +75,7 @@ public class AlertTargetConflictFailure extends TeaModel {
         }
 
         /**
-         * <p>The general security failure description, which does not contain customer configurations, SQL statements, URLs, or credentials.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>The detection timed out while reading source data. Try again later</p>
+         * <p>安全通用失败说明，不包含客户配置、SQL、URL 或凭证。</p>
          */
         public Builder message(String message) {
             this.message = message;

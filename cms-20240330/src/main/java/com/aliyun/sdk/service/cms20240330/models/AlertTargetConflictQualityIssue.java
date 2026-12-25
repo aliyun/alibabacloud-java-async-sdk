@@ -197,10 +197,7 @@ public class AlertTargetConflictQualityIssue extends TeaModel {
         } 
 
         /**
-         * <p>The security candidate reference where the configuration quality issue occurs.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>opaque-obs-1</p>
+         * <p>发生配置质量问题的安全候选引用。</p>
          */
         public Builder candidateRef(String candidateRef) {
             this.candidateRef = candidateRef;
@@ -208,10 +205,7 @@ public class AlertTargetConflictQualityIssue extends TeaModel {
         }
 
         /**
-         * <p>The secure opaque reference to the associated field, which can be empty.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>name</p>
+         * <p>关联字段的安全不透明引用，可为空。</p>
          */
         public Builder fieldRef(String fieldRef) {
             this.fieldRef = fieldRef;
@@ -219,10 +213,7 @@ public class AlertTargetConflictQualityIssue extends TeaModel {
         }
 
         /**
-         * <p>The business identifier saved and returned as-is by the new detection without masking.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>obs-contact-2002</p>
+         * <p>新检测原样保存并返回业务标识，不脱敏。</p>
          */
         public Builder identifier(String identifier) {
             this.identifier = identifier;
@@ -230,10 +221,7 @@ public class AlertTargetConflictQualityIssue extends TeaModel {
         }
 
         /**
-         * <p>The security configuration quality rule code, which does not include the original configuration or parsing exceptions.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>MISSING_NAME</p>
+         * <p>安全配置质量规则码，不包含原始配置或解析异常。</p>
          */
         public Builder issueCode(String issueCode) {
             this.issueCode = issueCode;
@@ -241,10 +229,7 @@ public class AlertTargetConflictQualityIssue extends TeaModel {
         }
 
         /**
-         * <p>The opaque quality prompt key bound to the current version.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>qi-0001</p>
+         * <p>绑定当前版本的不透明质量提示键。</p>
          */
         public Builder issueKey(String issueKey) {
             this.issueKey = issueKey;
@@ -252,10 +237,7 @@ public class AlertTargetConflictQualityIssue extends TeaModel {
         }
 
         /**
-         * <p>The general security description, which does not include URLs, dynamic sensitive keys, credentials, or original configurations.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>The candidate is missing a name, which may affect O&amp;M identification if retained</p>
+         * <p>安全通用说明，不包含 URL、动态敏感键、凭证或原始配置。</p>
          */
         public Builder message(String message) {
             this.message = message;
@@ -263,10 +245,7 @@ public class AlertTargetConflictQualityIssue extends TeaModel {
         }
 
         /**
-         * <p>The object name saved and returned as-is by the new detection without masking and displayed in plain text.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>oncall-backup</p>
+         * <p>新检测原样保存并返回对象名称，不脱敏；按纯文本展示。</p>
          */
         public Builder name(String name) {
             this.name = name;
@@ -274,10 +253,7 @@ public class AlertTargetConflictQualityIssue extends TeaModel {
         }
 
         /**
-         * <p>The opaque key associated with the target identity, which does not prove that this object simultaneously has content conflicts.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>opaque-example-contact-key</p>
+         * <p>关联目标身份的不透明键，不证明本对象同时有内容冲突。</p>
          */
         public Builder objectKey(String objectKey) {
             this.objectKey = objectKey;
@@ -285,10 +261,7 @@ public class AlertTargetConflictQualityIssue extends TeaModel {
         }
 
         /**
-         * <p>The object type. Valid values: CONTACT, CONTACT_GROUP, ALERT_ROBOT, and WEBHOOK.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>CONTACT</p>
+         * <p>CONTACT、CONTACT_GROUP、ALERT_ROBOT 或 WEBHOOK。</p>
          */
         public Builder objectType(String objectType) {
             this.objectType = objectType;
@@ -296,10 +269,7 @@ public class AlertTargetConflictQualityIssue extends TeaModel {
         }
 
         /**
-         * <p>The complete observation time when this prompt is generated, in ISO 8601 format including the time zone.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>2026-11-17T17:00:02+08:00</p>
+         * <p>ISO 8601 格式，包含时区；生成本提示的完整观察时间。</p>
          */
         public Builder observedAt(String observedAt) {
             this.observedAt = observedAt;
@@ -307,10 +277,7 @@ public class AlertTargetConflictQualityIssue extends TeaModel {
         }
 
         /**
-         * <p>The security origin type that distinguishes independent objects from contact derivatives.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>OBS_CONTACT</p>
+         * <p>区分独立对象和联系人派生产物的安全原点类型。</p>
          */
         public Builder originKind(String originKind) {
             this.originKind = originKind;
@@ -318,10 +285,7 @@ public class AlertTargetConflictQualityIssue extends TeaModel {
         }
 
         /**
-         * <p>The CMS or ARMS source read in the current round or its derivatives, which does not drive OBS-only quality scans.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>OBS</p>
+         * <p>本轮读取的 CMS/ARMS 来源或其派生产物；不驱动 OBS-only 质量扫描。</p>
          */
         public Builder source(String source) {
             this.source = source;

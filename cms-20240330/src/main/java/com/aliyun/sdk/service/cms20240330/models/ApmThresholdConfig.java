@@ -94,10 +94,7 @@ public class ApmThresholdConfig extends TeaModel {
         } 
 
         /**
-         * <p>The upper bound of the range.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>100</p>
+         * max.
          */
         public Builder max(Double max) {
             this.max = max;
@@ -105,10 +102,7 @@ public class ApmThresholdConfig extends TeaModel {
         }
 
         /**
-         * <p>The lower bound of the range.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>0</p>
+         * min.
          */
         public Builder min(Double min) {
             this.min = min;
@@ -116,11 +110,7 @@ public class ApmThresholdConfig extends TeaModel {
         }
 
         /**
-         * <p>The warning level.</p>
          * <p>This parameter is required.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>INFO</p>
          */
         public Builder severity(String severity) {
             this.severity = severity;
@@ -128,10 +118,7 @@ public class ApmThresholdConfig extends TeaModel {
         }
 
         /**
-         * <p>The threshold.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>30</p>
+         * threshold.
          */
         public Builder threshold(Float threshold) {
             this.threshold = threshold;

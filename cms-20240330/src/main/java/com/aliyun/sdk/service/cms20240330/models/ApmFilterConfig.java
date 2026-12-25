@@ -82,11 +82,7 @@ public class ApmFilterConfig extends TeaModel {
         } 
 
         /**
-         * <p>The name of the dimension key for the APM query filter condition, which specifies the dimension to filter by, such as the hostname or service name.</p>
          * <p>This parameter is required.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>host.name</p>
          */
         public Builder key(String key) {
             this.key = key;
@@ -94,17 +90,7 @@ public class ApmFilterConfig extends TeaModel {
         }
 
         /**
-         * <p>The match type of the APM query filter condition. Valid values:</p>
-         * <ul>
-         * <li>ALL: Matches all values.</li>
-         * <li>EQ: Matches the exact value.</li>
-         * <li>NE: Does not match the value.</li>
-         * <li>DISABLED: Disables the filter condition.</li>
-         * </ul>
          * <p>This parameter is required.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>EQ</p>
          */
         public Builder type(String type) {
             this.type = type;
@@ -112,10 +98,7 @@ public class ApmFilterConfig extends TeaModel {
         }
 
         /**
-         * <p>The filter value. This parameter can be empty when the type is ALL or DISABLED.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>cn-hangzhou</p>
+         * value.
          */
         public Builder value(String value) {
             this.value = value;

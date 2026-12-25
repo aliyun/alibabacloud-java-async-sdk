@@ -80,10 +80,7 @@ public class TagCondition extends TeaModel {
         } 
 
         /**
-         * <p>The tag key.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>env</p>
+         * key.
          */
         public Builder key(String key) {
             this.key = key;
@@ -91,10 +88,7 @@ public class TagCondition extends TeaModel {
         }
 
         /**
-         * <p>The operator.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>EQ</p>
+         * op.
          */
         public Builder op(String op) {
             this.op = op;
@@ -102,10 +96,7 @@ public class TagCondition extends TeaModel {
         }
 
         /**
-         * <p>The tag value.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>prod</p>
+         * value.
          */
         public Builder value(String value) {
             this.value = value;

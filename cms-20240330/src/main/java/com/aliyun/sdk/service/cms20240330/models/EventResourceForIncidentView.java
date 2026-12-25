@@ -106,7 +106,7 @@ public class EventResourceForIncidentView extends TeaModel {
         } 
 
         /**
-         * <p>The domain of the resource type.</p>
+         * <p>The resource type domain.</p>
          * 
          * <strong>example:</strong>
          * <p>rum</p>
@@ -139,7 +139,7 @@ public class EventResourceForIncidentView extends TeaModel {
         }
 
         /**
-         * <p>The string that describes the properties of the resource.</p>
+         * <p>The property description string of the resource.</p>
          * 
          * <strong>example:</strong>
          * <p>&quot;{&quot;name&quot;:&quot;web-server-01&quot;,&quot;ip&quot;:&quot;10.0.0.1&quot;}&quot;</p>
@@ -153,7 +153,7 @@ public class EventResourceForIncidentView extends TeaModel {
          * <p>The tags.</p>
          * 
          * <strong>example:</strong>
-         * <p>[{&quot;value&quot;:&quot;测试&quot;,&quot;key&quot;:&quot;环境&quot;}]</p>
+         * <p>[{&quot;value&quot;:&quot;Test&quot;,&quot;key&quot;:&quot;Environment&quot;}]</p>
          */
         public Builder tags(String tags) {
             this.tags = tags;

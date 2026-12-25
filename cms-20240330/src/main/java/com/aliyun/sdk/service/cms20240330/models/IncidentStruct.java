@@ -171,10 +171,7 @@ public class IncidentStruct extends TeaModel {
         } 
 
         /**
-         * <p>The content of the event.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>Detected that the connection count of RDS instance rds-bp1234567890abcdef has reached 1000, triggering an alert.</p>
+         * content.
          */
         public Builder content(String content) {
             this.content = content;
@@ -182,7 +179,7 @@ public class IncidentStruct extends TeaModel {
         }
 
         /**
-         * <p>The list of escalation policies.</p>
+         * escalations.
          */
         public Builder escalations(java.util.List<IncidentEscalationStruct> escalations) {
             this.escalations = escalations;
@@ -190,10 +187,7 @@ public class IncidentStruct extends TeaModel {
         }
 
         /**
-         * <p>The unique ID of the event.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>incident-001</p>
+         * incidentId.
          */
         public Builder incidentId(String incidentId) {
             this.incidentId = incidentId;
@@ -201,7 +195,7 @@ public class IncidentStruct extends TeaModel {
         }
 
         /**
-         * <p>The associated incident plan.</p>
+         * incidentPlan.
          */
         public Builder incidentPlan(IncidentPlanStruct incidentPlan) {
             this.incidentPlan = incidentPlan;
@@ -209,7 +203,7 @@ public class IncidentStruct extends TeaModel {
         }
 
         /**
-         * <p>The details of the associated resource.</p>
+         * resource.
          */
         public Builder resource(IncidentResourceDetail resource) {
             this.resource = resource;
@@ -217,10 +211,7 @@ public class IncidentStruct extends TeaModel {
         }
 
         /**
-         * <p>The severity level of the event.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>P1</p>
+         * severity.
          */
         public Builder severity(String severity) {
             this.severity = severity;
@@ -228,10 +219,7 @@ public class IncidentStruct extends TeaModel {
         }
 
         /**
-         * <p>The current status.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>OPEN</p>
+         * status.
          */
         public Builder status(String status) {
             this.status = status;
@@ -239,10 +227,7 @@ public class IncidentStruct extends TeaModel {
         }
 
         /**
-         * <p>The timestamp.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>1741234567890</p>
+         * time.
          */
         public Builder time(Long time) {
             this.time = time;
@@ -250,10 +235,7 @@ public class IncidentStruct extends TeaModel {
         }
 
         /**
-         * <p>The title of the event.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>Excessively high database connection count.</p>
+         * title.
          */
         public Builder title(String title) {
             this.title = title;
@@ -261,10 +243,7 @@ public class IncidentStruct extends TeaModel {
         }
 
         /**
-         * <p>The user ID.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>user-12345</p>
+         * userId.
          */
         public Builder userId(String userId) {
             this.userId = userId;

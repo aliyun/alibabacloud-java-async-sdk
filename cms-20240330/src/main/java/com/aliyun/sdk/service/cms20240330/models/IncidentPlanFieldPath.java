@@ -67,10 +67,7 @@ public class IncidentPlanFieldPath extends TeaModel {
         } 
 
         /**
-         * <p>The field alias.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>Service name.</p>
+         * fieldAlias.
          */
         public Builder fieldAlias(String fieldAlias) {
             this.fieldAlias = fieldAlias;
@@ -78,7 +75,7 @@ public class IncidentPlanFieldPath extends TeaModel {
         }
 
         /**
-         * <p>A list of field paths.</p>
+         * fieldPath.
          */
         public Builder fieldPath(java.util.List<String> fieldPath) {
             this.fieldPath = fieldPath;

@@ -80,10 +80,7 @@ public class PrometheusSimpleExpression extends TeaModel {
         } 
 
         /**
-         * <p>The comparison operator. Valid values: GT (greater than), GE (greater than or equal to), LT (less than), LE (less than or equal to), EQ (equal to), and NE (not equal to).</p>
-         * 
-         * <strong>example:</strong>
-         * <p>GT</p>
+         * operator.
          */
         public Builder operator(String operator) {
             this.operator = operator;
@@ -91,10 +88,7 @@ public class PrometheusSimpleExpression extends TeaModel {
         }
 
         /**
-         * <p>The referenced query name, corresponding to QueryConfigUnified.queries[].name.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>cpuQuery</p>
+         * queryName.
          */
         public Builder queryName(String queryName) {
             this.queryName = queryName;
@@ -102,10 +96,7 @@ public class PrometheusSimpleExpression extends TeaModel {
         }
 
         /**
-         * <p>The comparison threshold.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>80</p>
+         * threshold.
          */
         public Builder threshold(Double threshold) {
             this.threshold = threshold;

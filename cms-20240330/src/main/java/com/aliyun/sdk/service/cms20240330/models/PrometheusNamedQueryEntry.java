@@ -67,10 +67,7 @@ public class PrometheusNamedQueryEntry extends TeaModel {
         } 
 
         /**
-         * <p>The PromQL query expression.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>avg(cpu_usage) &gt; 80</p>
+         * expr.
          */
         public Builder expr(String expr) {
             this.expr = expr;
@@ -78,10 +75,7 @@ public class PrometheusNamedQueryEntry extends TeaModel {
         }
 
         /**
-         * <p>The query name, such as $A or $B, referenced by the condition trigger.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>cpuQuery</p>
+         * name.
          */
         public Builder name(String name) {
             this.name = name;

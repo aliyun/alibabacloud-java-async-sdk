@@ -80,10 +80,7 @@ public class SlsJoinCondition extends TeaModel {
         } 
 
         /**
-         * <p>The left field in the format $<query_idx>.<field>, such as $0.hostIp.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>request_id</p>
+         * lhsField.
          */
         public Builder lhsField(String lhsField) {
             this.lhsField = lhsField;
@@ -91,10 +88,7 @@ public class SlsJoinCondition extends TeaModel {
         }
 
         /**
-         * <p>The comparison operator. Valid values: ==, !=, &lt;, &gt;, &lt;=, and &gt;=.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>=</p>
+         * operator.
          */
         public Builder operator(String operator) {
             this.operator = operator;
@@ -102,10 +96,7 @@ public class SlsJoinCondition extends TeaModel {
         }
 
         /**
-         * <p>The right field in the format $<query_idx>.<field>, such as $1.hostIp.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>trace_id</p>
+         * rhsField.
          */
         public Builder rhsField(String rhsField) {
             this.rhsField = rhsField;

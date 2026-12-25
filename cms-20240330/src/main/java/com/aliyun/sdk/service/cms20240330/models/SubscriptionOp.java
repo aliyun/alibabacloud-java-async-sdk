@@ -80,10 +80,7 @@ public class SubscriptionOp extends TeaModel {
         } 
 
         /**
-         * <p>The operation type.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>create</p>
+         * op.
          */
         public Builder op(String op) {
             this.op = op;
@@ -91,7 +88,7 @@ public class SubscriptionOp extends TeaModel {
         }
 
         /**
-         * <p>Required for create and update operations.</p>
+         * <p>create/update 必填</p>
          */
         public Builder payload(SubscriptionForModify payload) {
             this.payload = payload;
@@ -99,10 +96,7 @@ public class SubscriptionOp extends TeaModel {
         }
 
         /**
-         * <p>Required for update and remove operations.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>7076c75c-c804-461e-975f-c6f9ed5af745</p>
+         * <p>update/remove 必填</p>
          */
         public Builder uuid(String uuid) {
             this.uuid = uuid;

@@ -223,10 +223,7 @@ public class IncidentEventStruct extends TeaModel {
         } 
 
         /**
-         * <p>The automatic recovery time.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>1741234567890</p>
+         * autoRecoverTime.
          */
         public Builder autoRecoverTime(Long autoRecoverTime) {
             this.autoRecoverTime = autoRecoverTime;
@@ -234,10 +231,7 @@ public class IncidentEventStruct extends TeaModel {
         }
 
         /**
-         * <p>The content.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>The CPU usage of the user-service instance i-abc123 reached 95%, triggering an alert</p>
+         * content.
          */
         public Builder content(String content) {
             this.content = content;
@@ -245,10 +239,7 @@ public class IncidentEventStruct extends TeaModel {
         }
 
         /**
-         * <p>The count.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>6</p>
+         * count.
          */
         public Builder count(Integer count) {
             this.count = count;
@@ -256,10 +247,7 @@ public class IncidentEventStruct extends TeaModel {
         }
 
         /**
-         * <p>The dimension.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>{&quot;regionId&quot;:&quot;cn-hangzhou&quot;}</p>
+         * dimension.
          */
         public Builder dimension(java.util.Map<String, String> dimension) {
             this.dimension = dimension;
@@ -267,10 +255,7 @@ public class IncidentEventStruct extends TeaModel {
         }
 
         /**
-         * <p>The dimension used for grouping.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>{&quot;severity&quot;:&quot;Critical&quot;}</p>
+         * groupBy.
          */
         public Builder groupBy(java.util.Map<String, String> groupBy) {
             this.groupBy = groupBy;
@@ -278,10 +263,7 @@ public class IncidentEventStruct extends TeaModel {
         }
 
         /**
-         * <p>The incident event ID.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>event-001</p>
+         * incidentEventId.
          */
         public Builder incidentEventId(String incidentEventId) {
             this.incidentEventId = incidentEventId;
@@ -289,10 +271,7 @@ public class IncidentEventStruct extends TeaModel {
         }
 
         /**
-         * <p>The incident ID.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>incident-001</p>
+         * incidentId.
          */
         public Builder incidentId(String incidentId) {
             this.incidentId = incidentId;
@@ -300,10 +279,7 @@ public class IncidentEventStruct extends TeaModel {
         }
 
         /**
-         * <p>The last time.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>1741234567890</p>
+         * lastTime.
          */
         public Builder lastTime(Long lastTime) {
             this.lastTime = lastTime;
@@ -311,10 +287,7 @@ public class IncidentEventStruct extends TeaModel {
         }
 
         /**
-         * <p>The manual recovery time.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>1741234567890</p>
+         * recoverTime.
          */
         public Builder recoverTime(Long recoverTime) {
             this.recoverTime = recoverTime;
@@ -322,10 +295,7 @@ public class IncidentEventStruct extends TeaModel {
         }
 
         /**
-         * <p>The resource information associated with the event.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>{&quot;resourceId&quot;:&quot;i-example001&quot;}</p>
+         * resource.
          */
         public Builder resource(java.util.Map<String, String> resource) {
             this.resource = resource;
@@ -333,10 +303,7 @@ public class IncidentEventStruct extends TeaModel {
         }
 
         /**
-         * <p>The status.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>1</p>
+         * status.
          */
         public Builder status(Long status) {
             this.status = status;
@@ -344,10 +311,7 @@ public class IncidentEventStruct extends TeaModel {
         }
 
         /**
-         * <p>The time.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>2025-03-11T08:21:58Z</p>
+         * time.
          */
         public Builder time(String time) {
             this.time = time;
@@ -355,10 +319,7 @@ public class IncidentEventStruct extends TeaModel {
         }
 
         /**
-         * <p>The title.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>High CPU usage in the user service</p>
+         * title.
          */
         public Builder title(String title) {
             this.title = title;
@@ -366,10 +327,7 @@ public class IncidentEventStruct extends TeaModel {
         }
 
         /**
-         * <p>The user ID.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>user-12345</p>
+         * userId.
          */
         public Builder userId(String userId) {
             this.userId = userId;

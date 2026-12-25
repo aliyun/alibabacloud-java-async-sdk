@@ -95,10 +95,7 @@ public class RumDnsResponse extends Response {
         } 
 
         /**
-         * <p>The domain name for RUM reporting.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>rum</p>
+         * domain.
          */
         @Override
         public Builder domain(String domain) {
@@ -107,10 +104,7 @@ public class RumDnsResponse extends Response {
         }
 
         /**
-         * <p>The message returned if initialization fails.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>&quot;&quot;</p>
+         * message.
          */
         @Override
         public Builder message(String message) {
@@ -119,10 +113,7 @@ public class RumDnsResponse extends Response {
         }
 
         /**
-         * <p>The DNS initialization status of the domain name.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>true</p>
+         * result.
          */
         @Override
         public Builder result(Boolean result) {

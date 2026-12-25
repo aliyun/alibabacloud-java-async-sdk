@@ -67,10 +67,7 @@ public class IncidentPlanCorporationStruct extends TeaModel {
         } 
 
         /**
-         * <p>The channel name.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>ecs</p>
+         * channel.
          */
         public Builder channel(String channel) {
             this.channel = channel;
@@ -78,10 +75,7 @@ public class IncidentPlanCorporationStruct extends TeaModel {
         }
 
         /**
-         * <p>The unique ID of the robot.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>robotId-cs-api-test</p>
+         * robotId.
          */
         public Builder robotId(String robotId) {
             this.robotId = robotId;

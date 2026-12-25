@@ -106,7 +106,7 @@ public class CustomExtractionStrategy extends TeaModel {
         } 
 
         /**
-         * <p>Description</p>
+         * <p>The description.</p>
          * 
          * <strong>example:</strong>
          * <p>test</p>
@@ -117,7 +117,7 @@ public class CustomExtractionStrategy extends TeaModel {
         }
 
         /**
-         * <p>Extraction prompt</p>
+         * <p>The extraction prompt.</p>
          * 
          * <strong>example:</strong>
          * <p>test</p>
@@ -128,7 +128,7 @@ public class CustomExtractionStrategy extends TeaModel {
         }
 
         /**
-         * <p>Policy Name</p>
+         * <p>The policy name.</p>
          * 
          * <strong>example:</strong>
          * <p>test1</p>
@@ -139,7 +139,7 @@ public class CustomExtractionStrategy extends TeaModel {
         }
 
         /**
-         * <p>Policy type. Supports &quot;Episodic&quot;, &quot;Summary&quot;, and &quot;Fact&quot;.</p>
+         * <p>The policy type. Valid values: Episodic, Summary, and Fact.</p>
          * 
          * <strong>example:</strong>
          * <p>Fact</p>
@@ -150,7 +150,7 @@ public class CustomExtractionStrategy extends TeaModel {
         }
 
         /**
-         * <p>Update prompt</p>
+         * <p>The update prompt.</p>
          * 
          * <strong>example:</strong>
          * <p>test</p>

@@ -158,10 +158,7 @@ public class IncidentTimeline extends TeaModel {
         } 
 
         /**
-         * <p>The child type.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>comment</p>
+         * childType.
          */
         public Builder childType(String childType) {
             this.childType = childType;
@@ -169,10 +166,7 @@ public class IncidentTimeline extends TeaModel {
         }
 
         /**
-         * <p>The content.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>The operations team has been notified to investigate.</p>
+         * content.
          */
         public Builder content(String content) {
             this.content = content;
@@ -180,10 +174,7 @@ public class IncidentTimeline extends TeaModel {
         }
 
         /**
-         * <p>The ID of the event.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>incident-001</p>
+         * incidentId.
          */
         public Builder incidentId(String incidentId) {
             this.incidentId = incidentId;
@@ -191,10 +182,7 @@ public class IncidentTimeline extends TeaModel {
         }
 
         /**
-         * <p>The unique ID of the timeline node.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>timeline-001</p>
+         * incidentTimelineId.
          */
         public Builder incidentTimelineId(String incidentTimelineId) {
             this.incidentTimelineId = incidentTimelineId;
@@ -202,10 +190,7 @@ public class IncidentTimeline extends TeaModel {
         }
 
         /**
-         * <p>The timestamp.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>1741234567890</p>
+         * time.
          */
         public Builder time(Long time) {
             this.time = time;
@@ -213,10 +198,7 @@ public class IncidentTimeline extends TeaModel {
         }
 
         /**
-         * <p>The ID of the timeline.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>timeline-main-001</p>
+         * timelineId.
          */
         public Builder timelineId(String timelineId) {
             this.timelineId = timelineId;
@@ -224,10 +206,7 @@ public class IncidentTimeline extends TeaModel {
         }
 
         /**
-         * <p>The timeline title.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>The operations team has been contacted.</p>
+         * title.
          */
         public Builder title(String title) {
             this.title = title;
@@ -235,10 +214,7 @@ public class IncidentTimeline extends TeaModel {
         }
 
         /**
-         * <p>The type.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>ACTION</p>
+         * type.
          */
         public Builder type(String type) {
             this.type = type;
@@ -246,10 +222,7 @@ public class IncidentTimeline extends TeaModel {
         }
 
         /**
-         * <p>The user ID.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>user-12345</p>
+         * userId.
          */
         public Builder userId(String userId) {
             this.userId = userId;

@@ -82,10 +82,7 @@ public class ApmMeasureConfig extends TeaModel {
         } 
 
         /**
-         * <p>The list of grouping dimensions for the APM metric. This parameter specifies the dimension keys by which to perform grouping and aggregation on metric data.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>[&quot;host.name&quot;, &quot;service.name&quot;]</p>
+         * groupBy.
          */
         public Builder groupBy(java.util.List<String> groupBy) {
             this.groupBy = groupBy;
@@ -93,11 +90,7 @@ public class ApmMeasureConfig extends TeaModel {
         }
 
         /**
-         * <p>The code identifier of the APM metric. This parameter specifies the metric type to collect and query.</p>
          * <p>This parameter is required.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>CPU</p>
          */
         public Builder measureCode(String measureCode) {
             this.measureCode = measureCode;
@@ -105,11 +98,7 @@ public class ApmMeasureConfig extends TeaModel {
         }
 
         /**
-         * <p>The query time window, in seconds.</p>
          * <p>This parameter is required.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>10</p>
          */
         public Builder windowSecs(Integer windowSecs) {
             this.windowSecs = windowSecs;

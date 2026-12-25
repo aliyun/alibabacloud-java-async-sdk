@@ -67,7 +67,7 @@ public class ContactForIncidentView extends TeaModel {
         } 
 
         /**
-         * <p>The contact ID.</p>
+         * <p>The ID of the contact.</p>
          * 
          * <strong>example:</strong>
          * <p>&quot;contact-123456&quot;</p>
@@ -78,10 +78,10 @@ public class ContactForIncidentView extends TeaModel {
         }
 
         /**
-         * <p>The contact name.</p>
+         * <p>The name of the contact.</p>
          * 
          * <strong>example:</strong>
-         * <p>&quot;张三&quot;</p>
+         * <p>&quot;Zhang San&quot;</p>
          */
         public Builder name(String name) {
             this.name = name;

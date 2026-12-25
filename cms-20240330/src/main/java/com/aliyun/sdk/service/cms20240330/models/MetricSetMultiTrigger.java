@@ -210,10 +210,7 @@ public class MetricSetMultiTrigger extends TeaModel {
         } 
 
         /**
-         * <p>The dynamic baseline minimum deviation or absolute deviation dead zone. Effective only for baseline operators. The unit is the same as the metric. The value must be greater than or equal to 0. A value of 0 means no restriction.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>0.0</p>
+         * absDeviation.
          */
         public Builder absDeviation(Double absDeviation) {
             this.absDeviation = absDeviation;
@@ -221,10 +218,7 @@ public class MetricSetMultiTrigger extends TeaModel {
         }
 
         /**
-         * <p>The baseline period. Effective only for baseline operators. Valid values: AUTO (automatic detection), DAILY (daily), WEEKLY (weekly), and NONE (no period). When set to WEEKLY, the backend automatically expands the historical training window to at least 14 days.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>AUTO</p>
+         * baselinePeriod.
          */
         public Builder baselinePeriod(String baselinePeriod) {
             this.baselinePeriod = baselinePeriod;
@@ -232,7 +226,7 @@ public class MetricSetMultiTrigger extends TeaModel {
         }
 
         /**
-         * <p>The list of sub-conditions. Used when expressionType is COMPOSITE. Each item contains queryName, operator, and threshold.</p>
+         * conditions.
          */
         public Builder conditions(java.util.List<MetricSetTriggerSimpleExpression> conditions) {
             this.conditions = conditions;
@@ -240,10 +234,7 @@ public class MetricSetMultiTrigger extends TeaModel {
         }
 
         /**
-         * <p>The duration in seconds that data must continuously meet the condition before an alert is triggered. If not specified, the value is inherited from conditionConfig.durationSecs.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>1</p>
+         * durationSecs.
          */
         public Builder durationSecs(Integer durationSecs) {
             this.durationSecs = durationSecs;
@@ -251,10 +242,7 @@ public class MetricSetMultiTrigger extends TeaModel {
         }
 
         /**
-         * <p>The expression type. Valid values: SIMPLE (single-metric threshold) and COMPOSITE (multi-metric AND/OR/UNLESS combination).</p>
-         * 
-         * <strong>example:</strong>
-         * <p>SIMPLE</p>
+         * expressionType.
          */
         public Builder expressionType(String expressionType) {
             this.expressionType = expressionType;
@@ -262,10 +250,7 @@ public class MetricSetMultiTrigger extends TeaModel {
         }
 
         /**
-         * <p>The logical operator. Used when expressionType is COMPOSITE. Valid values: AND (all conditions met), OR (any condition met), and UNLESS (first condition met and all others not met).</p>
-         * 
-         * <strong>example:</strong>
-         * <p>AND</p>
+         * logicOperator.
          */
         public Builder logicOperator(String logicOperator) {
             this.logicOperator = logicOperator;
@@ -273,10 +258,7 @@ public class MetricSetMultiTrigger extends TeaModel {
         }
 
         /**
-         * <p>The upper bound of the range. Required when expressionType is SIMPLE and operator is IN_RANGE/OUT_OF_RANGE. The value must be greater than or equal to min.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>1.0</p>
+         * max.
          */
         public Builder max(Double max) {
             this.max = max;
@@ -284,10 +266,7 @@ public class MetricSetMultiTrigger extends TeaModel {
         }
 
         /**
-         * <p>The lower bound of the range. Required when expressionType is SIMPLE and operator is IN_RANGE/OUT_OF_RANGE.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>1.0</p>
+         * min.
          */
         public Builder min(Double min) {
             this.min = min;
@@ -295,10 +274,7 @@ public class MetricSetMultiTrigger extends TeaModel {
         }
 
         /**
-         * <p>The comparison operator (used when expressionType is SIMPLE). Valid values: GT (greater than), GE (greater than or equal to), LT (less than), LE (less than or equal to), EQ (equal to), NE (not equal to), IN_RANGE (within range, requires min/max), OUT_OF_RANGE (outside range, requires min/max), PRESENT (field exists, no threshold/min/max required), NOT_PRESENT (field does not exist, no threshold/min/max required), ABOVE_UPPER/BELOW_LOWER/OUT_OF_BAND (dynamic baseline spike/drop/bidirectional, requires sensitivity, no threshold/min/max).</p>
-         * 
-         * <strong>example:</strong>
-         * <p>OUT_OF_BAND</p>
+         * operator.
          */
         public Builder operator(String operator) {
             this.operator = operator;
@@ -306,10 +282,7 @@ public class MetricSetMultiTrigger extends TeaModel {
         }
 
         /**
-         * <p>The referenced query name (used when expressionType is SIMPLE), corresponding to QueryConfigUnified.queries[].name.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>SampleName</p>
+         * queryName.
          */
         public Builder queryName(String queryName) {
             this.queryName = queryName;
@@ -317,10 +290,7 @@ public class MetricSetMultiTrigger extends TeaModel {
         }
 
         /**
-         * <p>The dynamic baseline sensitivity. Effective when expressionType is SIMPLE and a baseline operator is used. Valid values: HIGH (narrowest band, most sensitive), MEDIUM, and LOW (widest band, least sensitive).</p>
-         * 
-         * <strong>example:</strong>
-         * <p>MEDIUM</p>
+         * sensitivity.
          */
         public Builder sensitivity(String sensitivity) {
             this.sensitivity = sensitivity;
@@ -328,10 +298,7 @@ public class MetricSetMultiTrigger extends TeaModel {
         }
 
         /**
-         * <p>The alert severity level: CRITICAL &gt; ERROR &gt; WARN / WARNING &gt; INFO. Multiple triggers are sorted by this priority, and the first match fires.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>INFO</p>
+         * severity.
          */
         public Builder severity(String severity) {
             this.severity = severity;
@@ -339,10 +306,7 @@ public class MetricSetMultiTrigger extends TeaModel {
         }
 
         /**
-         * <p>The comparison threshold. Used when expressionType is SIMPLE and operator is GT/GE/LT/LE/EQ/NE. For IN_RANGE/OUT_OF_RANGE, use min/max instead. Not required for PRESENT/NOT_PRESENT.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>1.0</p>
+         * threshold.
          */
         public Builder threshold(Double threshold) {
             this.threshold = threshold;

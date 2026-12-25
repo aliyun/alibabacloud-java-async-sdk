@@ -67,7 +67,7 @@ public class RepeatNotifySetting extends TeaModel {
         } 
 
         /**
-         * <p>The state that ends the management event.</p>
+         * <p>The end incident state.</p>
          * 
          * <strong>example:</strong>
          * <p>&quot;Resolved&quot;</p>
@@ -78,7 +78,7 @@ public class RepeatNotifySetting extends TeaModel {
         }
 
         /**
-         * <p>The interval between repeated notifications.</p>
+         * <p>The interval for recurring notifications.</p>
          * 
          * <strong>example:</strong>
          * <p>5</p>

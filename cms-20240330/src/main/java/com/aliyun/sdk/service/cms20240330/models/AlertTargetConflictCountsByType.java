@@ -93,10 +93,7 @@ public class AlertTargetConflictCountsByType extends TeaModel {
         } 
 
         /**
-         * <p>The number of conflicting objects of the ALERT_ROBOT type.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>1</p>
+         * <p>ALERT_ROBOT 类型的冲突对象数。</p>
          */
         public Builder alertRobot(Long alertRobot) {
             this.alertRobot = alertRobot;
@@ -104,10 +101,7 @@ public class AlertTargetConflictCountsByType extends TeaModel {
         }
 
         /**
-         * <p>The number of conflicting objects of the CONTACT type.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>3</p>
+         * <p>CONTACT 类型的冲突对象数。</p>
          */
         public Builder contact(Long contact) {
             this.contact = contact;
@@ -115,10 +109,7 @@ public class AlertTargetConflictCountsByType extends TeaModel {
         }
 
         /**
-         * <p>The number of conflicting objects of the CONTACT_GROUP type.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>2</p>
+         * <p>CONTACT_GROUP 类型的冲突对象数。</p>
          */
         public Builder contactGroup(Long contactGroup) {
             this.contactGroup = contactGroup;
@@ -126,10 +117,7 @@ public class AlertTargetConflictCountsByType extends TeaModel {
         }
 
         /**
-         * <p>The number of conflicting objects of the WEBHOOK type.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>4</p>
+         * <p>WEBHOOK 类型的冲突对象数。</p>
          */
         public Builder webhook(Long webhook) {
             this.webhook = webhook;

@@ -80,10 +80,7 @@ public class IncidentResourceDetail extends TeaModel {
         } 
 
         /**
-         * <p>An additional resource identifier.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>app-prod-web-01</p>
+         * extraId.
          */
         public Builder extraId(String extraId) {
             this.extraId = extraId;
@@ -91,10 +88,7 @@ public class IncidentResourceDetail extends TeaModel {
         }
 
         /**
-         * <p>The resource ID object.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>{ &quot;type&quot;: &quot;ecs&quot;, &quot;id&quot;: &quot;i-bp1234567890abcdef&quot; }</p>
+         * resourceId.
          */
         public Builder resourceId(java.util.Map<String, ?> resourceId) {
             this.resourceId = resourceId;
@@ -102,10 +96,7 @@ public class IncidentResourceDetail extends TeaModel {
         }
 
         /**
-         * <p>The resource type. This indicates the cloud product to which the resource belongs.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>ecs</p>
+         * type.
          */
         public Builder type(String type) {
             this.type = type;

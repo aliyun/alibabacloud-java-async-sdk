@@ -94,9 +94,6 @@ public class ResponsePlanDetail extends TeaModel {
 
         /**
          * <p>The number of seconds for automatic recovery. If no new trigger occurs within this duration, the event is automatically recovered.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>300</p>
          */
         public Builder autoRecoverSeconds(Long autoRecoverSeconds) {
             this.autoRecoverSeconds = autoRecoverSeconds;
@@ -271,9 +268,6 @@ public class ResponsePlanDetail extends TeaModel {
 
             /**
              * <p>The target event status at which repeated notifications stop.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>RECOVERED</p>
              */
             public Builder endIncidentState(String endIncidentState) {
                 this.endIncidentState = endIncidentState;
@@ -282,9 +276,6 @@ public class ResponsePlanDetail extends TeaModel {
 
             /**
              * <p>The interval for repeated notifications, in seconds.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>300</p>
              */
             public Builder repeatInterval(Integer repeatInterval) {
                 this.repeatInterval = repeatInterval;

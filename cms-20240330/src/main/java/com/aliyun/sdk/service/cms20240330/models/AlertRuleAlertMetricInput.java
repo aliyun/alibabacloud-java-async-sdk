@@ -93,7 +93,7 @@ public class AlertRuleAlertMetricInput extends TeaModel {
         } 
 
         /**
-         * <p>The list of filter conditions entered by the user. You can call ListAlertMetrics to query the parameters and filter conditions supported by the metric.</p>
+         * filterValues.
          */
         public Builder filterValues(java.util.List<AlertRuleAlertMetricInputFilterValue> filterValues) {
             this.filterValues = filterValues;
@@ -101,10 +101,7 @@ public class AlertRuleAlertMetricInput extends TeaModel {
         }
 
         /**
-         * <p>The key of the metric group selected by the user.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>apm.jvm</p>
+         * groupId.
          */
         public Builder groupId(String groupId) {
             this.groupId = groupId;
@@ -112,10 +109,7 @@ public class AlertRuleAlertMetricInput extends TeaModel {
         }
 
         /**
-         * <p>The key of the predefined metric selected by the user.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>appstat.jvm.GcPsMarkSweepCount</p>
+         * metricId.
          */
         public Builder metricId(String metricId) {
             this.metricId = metricId;
@@ -123,7 +117,7 @@ public class AlertRuleAlertMetricInput extends TeaModel {
         }
 
         /**
-         * <p>The list of input parameters. You can call ListAlertMetrics to query the parameters and filter conditions supported by the metric.</p>
+         * paramValues.
          */
         public Builder paramValues(java.util.List<AlertRuleAlertMetricInputParamValue> paramValues) {
             this.paramValues = paramValues;

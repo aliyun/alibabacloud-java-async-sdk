@@ -132,10 +132,7 @@ public class IncidentResourceStruct extends TeaModel {
         } 
 
         /**
-         * <p>The description.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>Production web server</p>
+         * description.
          */
         public Builder description(String description) {
             this.description = description;
@@ -143,10 +140,7 @@ public class IncidentResourceStruct extends TeaModel {
         }
 
         /**
-         * <p>The incident ID.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>incident-001</p>
+         * incidentId.
          */
         public Builder incidentId(String incidentId) {
             this.incidentId = incidentId;
@@ -154,10 +148,7 @@ public class IncidentResourceStruct extends TeaModel {
         }
 
         /**
-         * <p>The unique ID of the resource in the incident.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>res-001</p>
+         * incidentResourceId.
          */
         public Builder incidentResourceId(String incidentResourceId) {
             this.incidentResourceId = incidentResourceId;
@@ -165,7 +156,7 @@ public class IncidentResourceStruct extends TeaModel {
         }
 
         /**
-         * <p>The incident resource details object.</p>
+         * resource.
          */
         public Builder resource(IncidentResourceDetail resource) {
             this.resource = resource;
@@ -173,10 +164,7 @@ public class IncidentResourceStruct extends TeaModel {
         }
 
         /**
-         * <p>The source.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>cloudmonitor</p>
+         * source.
          */
         public Builder source(String source) {
             this.source = source;
@@ -184,10 +172,7 @@ public class IncidentResourceStruct extends TeaModel {
         }
 
         /**
-         * <p>The timestamp.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>1741234567890</p>
+         * time.
          */
         public Builder time(Long time) {
             this.time = time;
@@ -195,10 +180,7 @@ public class IncidentResourceStruct extends TeaModel {
         }
 
         /**
-         * <p>The user ID.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>123456</p>
+         * userId.
          */
         public Builder userId(Long userId) {
             this.userId = userId;

@@ -145,10 +145,7 @@ public class IncidentEscalationStruct extends TeaModel {
         } 
 
         /**
-         * <p>The creation time.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>1794984055029</p>
+         * createTime.
          */
         public Builder createTime(Long createTime) {
             this.createTime = createTime;
@@ -156,10 +153,7 @@ public class IncidentEscalationStruct extends TeaModel {
         }
 
         /**
-         * <p>The description.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>Notify the O&amp;M team, on-call manager, and CTO sequentially when an alert is not responded to</p>
+         * description.
          */
         public Builder description(String description) {
             this.description = description;
@@ -167,10 +161,7 @@ public class IncidentEscalationStruct extends TeaModel {
         }
 
         /**
-         * <p>The incident escalation ID.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>52631388567</p>
+         * incidentEscalationId.
          */
         public Builder incidentEscalationId(String incidentEscalationId) {
             this.incidentEscalationId = incidentEscalationId;
@@ -178,10 +169,7 @@ public class IncidentEscalationStruct extends TeaModel {
         }
 
         /**
-         * <p>The modification time.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>1794984055029</p>
+         * modifyTime.
          */
         public Builder modifyTime(Long modifyTime) {
             this.modifyTime = modifyTime;
@@ -189,10 +177,7 @@ public class IncidentEscalationStruct extends TeaModel {
         }
 
         /**
-         * <p>The name.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>Production environment alert escalation policy</p>
+         * name.
          */
         public Builder name(String name) {
             this.name = name;
@@ -200,10 +185,7 @@ public class IncidentEscalationStruct extends TeaModel {
         }
 
         /**
-         * <p>The region ID.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>cn-hangzhou</p>
+         * regionId.
          */
         public Builder regionId(String regionId) {
             this.regionId = regionId;
@@ -211,7 +193,7 @@ public class IncidentEscalationStruct extends TeaModel {
         }
 
         /**
-         * <p>The stage.</p>
+         * stage.
          */
         public Builder stage(java.util.List<IncidentEscalationStageStruct> stage) {
             this.stage = stage;
@@ -219,10 +201,7 @@ public class IncidentEscalationStruct extends TeaModel {
         }
 
         /**
-         * <p>The workspace.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>workspace-test</p>
+         * workspace.
          */
         public Builder workspace(String workspace) {
             this.workspace = workspace;

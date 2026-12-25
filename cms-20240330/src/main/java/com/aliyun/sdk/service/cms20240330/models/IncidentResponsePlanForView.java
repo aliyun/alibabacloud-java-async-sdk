@@ -261,7 +261,7 @@ public class IncidentResponsePlanForView extends TeaModel {
          * <p>The description of the response plan.</p>
          * 
          * <strong>example:</strong>
-         * <p>&quot;针对支付服务不可用的紧急响应流程&quot;</p>
+         * <p>&quot;Emergency response process for payment service unavailability.&quot;</p>
          */
         public Builder description(String description) {
             this.description = description;
@@ -269,7 +269,7 @@ public class IncidentResponsePlanForView extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the response plan is enabled.</p>
+         * <p>Specifies whether the response plan is enabled.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -280,7 +280,7 @@ public class IncidentResponsePlanForView extends TeaModel {
         }
 
         /**
-         * <p>A list of the IDs of associated escalation policies.</p>
+         * <p>The list of associated escalation policy IDs.</p>
          */
         public Builder escalationId(java.util.List<String> escalationId) {
             this.escalationId = escalationId;
@@ -288,7 +288,7 @@ public class IncidentResponsePlanForView extends TeaModel {
         }
 
         /**
-         * <p>The response pattern.</p>
+         * <p>The response mode.</p>
          * 
          * <strong>example:</strong>
          * <p>&quot;Manual&quot;</p>
@@ -310,7 +310,7 @@ public class IncidentResponsePlanForView extends TeaModel {
         }
 
         /**
-         * <p>The push notification settings.</p>
+         * <p>The push settings.</p>
          */
         public Builder pushingSetting(PushingSetting pushingSetting) {
             this.pushingSetting = pushingSetting;
@@ -318,7 +318,7 @@ public class IncidentResponsePlanForView extends TeaModel {
         }
 
         /**
-         * <p>The settings for repeated notifications.</p>
+         * <p>The recurring notification settings.</p>
          */
         public Builder repeatNotifySetting(RepeatNotifySetting repeatNotifySetting) {
             this.repeatNotifySetting = repeatNotifySetting;
@@ -348,7 +348,7 @@ public class IncidentResponsePlanForView extends TeaModel {
         }
 
         /**
-         * <p>The type of the response plan.</p>
+         * <p>The response plan type.</p>
          * 
          * <strong>example:</strong>
          * <p>&quot;Standard&quot;</p>

@@ -80,7 +80,7 @@ public class TagSelector extends TeaModel {
         } 
 
         /**
-         * <p>The list of label filter conditions.</p>
+         * conditions.
          */
         public Builder conditions(java.util.List<TagCondition> conditions) {
             this.conditions = conditions;
@@ -88,10 +88,7 @@ public class TagSelector extends TeaModel {
         }
 
         /**
-         * <p>The custom expression in advanced mode. This overrides the conditions and relation settings.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>env=prod AND region=cn-hangzhou</p>
+         * expression.
          */
         public Builder expression(String expression) {
             this.expression = expression;
@@ -99,10 +96,7 @@ public class TagSelector extends TeaModel {
         }
 
         /**
-         * <p>The relationship between conditions.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>AND</p>
+         * relation.
          */
         public Builder relation(String relation) {
             this.relation = relation;

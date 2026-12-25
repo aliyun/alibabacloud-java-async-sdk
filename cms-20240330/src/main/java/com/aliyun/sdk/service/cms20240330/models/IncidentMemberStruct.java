@@ -158,7 +158,7 @@ public class IncidentMemberStruct extends TeaModel {
         } 
 
         /**
-         * <p>The acknowledgment information struct.</p>
+         * acknowledge.
          */
         public Builder acknowledge(Acknowledge acknowledge) {
             this.acknowledge = acknowledge;
@@ -166,10 +166,7 @@ public class IncidentMemberStruct extends TeaModel {
         }
 
         /**
-         * <p>The contact ID.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>user-12345</p>
+         * contactId.
          */
         public Builder contactId(String contactId) {
             this.contactId = contactId;
@@ -177,7 +174,7 @@ public class IncidentMemberStruct extends TeaModel {
         }
 
         /**
-         * <p>The contact list.</p>
+         * contacts.
          */
         public Builder contacts(java.util.List<Contacts> contacts) {
             this.contacts = contacts;
@@ -185,7 +182,7 @@ public class IncidentMemberStruct extends TeaModel {
         }
 
         /**
-         * <p>The escalation stage information.</p>
+         * escalation.
          */
         public Builder escalation(Escalation escalation) {
             this.escalation = escalation;
@@ -193,10 +190,7 @@ public class IncidentMemberStruct extends TeaModel {
         }
 
         /**
-         * <p>The incident ID.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>incident-001</p>
+         * incidentId.
          */
         public Builder incidentId(String incidentId) {
             this.incidentId = incidentId;
@@ -204,10 +198,7 @@ public class IncidentMemberStruct extends TeaModel {
         }
 
         /**
-         * <p>The incident member ID.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>member-001</p>
+         * incidentMemberId.
          */
         public Builder incidentMemberId(String incidentMemberId) {
             this.incidentMemberId = incidentMemberId;
@@ -215,7 +206,7 @@ public class IncidentMemberStruct extends TeaModel {
         }
 
         /**
-         * <p>The scheduling group.</p>
+         * scheduleGroup.
          */
         public Builder scheduleGroup(ScheduleGroup scheduleGroup) {
             this.scheduleGroup = scheduleGroup;
@@ -223,10 +214,7 @@ public class IncidentMemberStruct extends TeaModel {
         }
 
         /**
-         * <p>The time.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>1794984221885</p>
+         * time.
          */
         public Builder time(Long time) {
             this.time = time;
@@ -234,10 +222,7 @@ public class IncidentMemberStruct extends TeaModel {
         }
 
         /**
-         * <p>The user ID.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>4123456</p>
+         * userId.
          */
         public Builder userId(Long userId) {
             this.userId = userId;
@@ -303,10 +288,7 @@ public class IncidentMemberStruct extends TeaModel {
             } 
 
             /**
-             * <p>The acknowledgment level.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>2</p>
+             * breakLevel.
              */
             public Builder breakLevel(String breakLevel) {
                 this.breakLevel = breakLevel;
@@ -314,10 +296,7 @@ public class IncidentMemberStruct extends TeaModel {
             }
 
             /**
-             * <p>The verification time.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>1741234567890</p>
+             * verifyTime.
              */
             public Builder verifyTime(Long verifyTime) {
                 this.verifyTime = verifyTime;
@@ -384,10 +363,7 @@ public class IncidentMemberStruct extends TeaModel {
             } 
 
             /**
-             * <p>The channel.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>dingtalk</p>
+             * channel.
              */
             public Builder channel(String channel) {
                 this.channel = channel;
@@ -395,10 +371,7 @@ public class IncidentMemberStruct extends TeaModel {
             }
 
             /**
-             * <p>The contact ID (masked).</p>
-             * 
-             * <strong>example:</strong>
-             * <p>user-12345</p>
+             * contactMask.
              */
             public Builder contactMask(String contactMask) {
                 this.contactMask = contactMask;
@@ -504,10 +477,7 @@ public class IncidentMemberStruct extends TeaModel {
             } 
 
             /**
-             * <p>The description.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>Notify the O&amp;M team</p>
+             * description.
              */
             public Builder description(String description) {
                 this.description = description;
@@ -515,10 +485,7 @@ public class IncidentMemberStruct extends TeaModel {
             }
 
             /**
-             * <p>The incident escalation ID.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>escalation-001</p>
+             * incidentEscalationId.
              */
             public Builder incidentEscalationId(String incidentEscalationId) {
                 this.incidentEscalationId = incidentEscalationId;
@@ -526,10 +493,7 @@ public class IncidentMemberStruct extends TeaModel {
             }
 
             /**
-             * <p>The name.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>Stage 1</p>
+             * name.
              */
             public Builder name(String name) {
                 this.name = name;
@@ -537,10 +501,7 @@ public class IncidentMemberStruct extends TeaModel {
             }
 
             /**
-             * <p>The escalation stage index.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>1</p>
+             * stageIndex.
              */
             public Builder stageIndex(String stageIndex) {
                 this.stageIndex = stageIndex;
@@ -548,10 +509,7 @@ public class IncidentMemberStruct extends TeaModel {
             }
 
             /**
-             * <p>The title.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>Alert escalated to the O&amp;M team</p>
+             * title.
              */
             public Builder title(String title) {
                 this.title = title;
@@ -618,10 +576,7 @@ public class IncidentMemberStruct extends TeaModel {
             } 
 
             /**
-             * <p>The contact ID.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>group-001</p>
+             * contactId.
              */
             public Builder contactId(String contactId) {
                 this.contactId = contactId;
@@ -629,10 +584,7 @@ public class IncidentMemberStruct extends TeaModel {
             }
 
             /**
-             * <p>The name.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>Night on-call group</p>
+             * name.
              */
             public Builder name(String name) {
                 this.name = name;

@@ -121,7 +121,7 @@ public class NotifyStrategyForSNSModify extends TeaModel {
         } 
 
         /**
-         * <p>The notification channel templates.</p>
+         * customTemplateEntries.
          */
         public Builder customTemplateEntries(java.util.List<CustomTemplateEntries> customTemplateEntries) {
             this.customTemplateEntries = customTemplateEntries;
@@ -129,10 +129,7 @@ public class NotifyStrategyForSNSModify extends TeaModel {
         }
 
         /**
-         * <p>The description.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>test</p>
+         * description.
          */
         public Builder description(String description) {
             this.description = description;
@@ -140,10 +137,7 @@ public class NotifyStrategyForSNSModify extends TeaModel {
         }
 
         /**
-         * <p>Specifies whether to enable incident management.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>true</p>
+         * enableIncidentManagement.
          */
         public Builder enableIncidentManagement(Boolean enableIncidentManagement) {
             this.enableIncidentManagement = enableIncidentManagement;
@@ -151,7 +145,6 @@ public class NotifyStrategyForSNSModify extends TeaModel {
         }
 
         /**
-         * <p>The grouping settings.</p>
          * <p>This parameter is required.</p>
          */
         public Builder groupingSetting(GroupingSetting groupingSetting) {
@@ -160,10 +153,7 @@ public class NotifyStrategyForSNSModify extends TeaModel {
         }
 
         /**
-         * <p>Specifies whether to send a notification when the alert is restored.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>true</p>
+         * ignoreRestoredNotification.
          */
         public Builder ignoreRestoredNotification(Boolean ignoreRestoredNotification) {
             this.ignoreRestoredNotification = ignoreRestoredNotification;
@@ -171,7 +161,6 @@ public class NotifyStrategyForSNSModify extends TeaModel {
         }
 
         /**
-         * <p>The notification channel routing settings.</p>
          * <p>This parameter is required.</p>
          */
         public Builder routes(java.util.List<Routes> routes) {
@@ -238,10 +227,7 @@ public class NotifyStrategyForSNSModify extends TeaModel {
             } 
 
             /**
-             * <p><strong>[Deprecated]</strong> This parameter is deprecated and does not take effect. The actual purpose of the template is determined by the type of the template object referenced by templateUuid.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>DING</p>
+             * targetType.
              */
             public Builder targetType(String targetType) {
                 this.targetType = targetType;
@@ -249,10 +235,7 @@ public class NotifyStrategyForSNSModify extends TeaModel {
             }
 
             /**
-             * <p>The UUID of the template.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>adef12efca3f-8728-1928-eeaac12ef9ad92</p>
+             * templateUuid.
              */
             public Builder templateUuid(String templateUuid) {
                 this.templateUuid = templateUuid;
@@ -345,7 +328,7 @@ public class NotifyStrategyForSNSModify extends TeaModel {
             } 
 
             /**
-             * <p>The grouping keys.</p>
+             * groupingKeys.
              */
             public Builder groupingKeys(java.util.List<String> groupingKeys) {
                 this.groupingKeys = groupingKeys;
@@ -353,10 +336,7 @@ public class NotifyStrategyForSNSModify extends TeaModel {
             }
 
             /**
-             * <p>The check period in minutes.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>1</p>
+             * periodMin.
              */
             public Builder periodMin(Integer periodMin) {
                 this.periodMin = periodMin;
@@ -364,10 +344,7 @@ public class NotifyStrategyForSNSModify extends TeaModel {
             }
 
             /**
-             * <p>The silence duration in seconds.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>300</p>
+             * silenceSec.
              */
             public Builder silenceSec(Integer silenceSec) {
                 this.silenceSec = silenceSec;
@@ -375,10 +352,7 @@ public class NotifyStrategyForSNSModify extends TeaModel {
             }
 
             /**
-             * <p>The number of times the condition is triggered.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>10</p>
+             * times.
              */
             public Builder times(Integer times) {
                 this.times = times;
@@ -460,11 +434,11 @@ public class NotifyStrategyForSNSModify extends TeaModel {
             } 
 
             /**
-             * <p>The channel type.</p>
+             * <p>通知渠道类型，必须为以下大写枚举值之一：DING（钉钉机器人）、WEIXIN（企业微信机器人）、FEISHU（飞书机器人）、SLACK、TEAMS、WEBHOOK（自定义 Webhook）、CONTACT（联系人，需配合 enabledSubChannels 指定子渠道）、GROUP（联系人组）、DUTY（值班表）、DING_COOL_APP（钉钉酷应用）。注意：不支持 EMAIL/SMS 等小写值，邮件/短信/电话通知请使用 channelType=CONTACT 并在 enabledSubChannels 中指定 EMAIL/SMS/VOICE。</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
-             * <p>DING</p>
+             * <p>WEBHOOK</p>
              */
             public Builder channelType(String channelType) {
                 this.channelType = channelType;
@@ -472,7 +446,7 @@ public class NotifyStrategyForSNSModify extends TeaModel {
             }
 
             /**
-             * <p>The enabled notification types.</p>
+             * <p>仅当 channelType 为 CONTACT/GROUP/DUTY 时必填。可选值：EMAIL（邮件）、SMS（短信）、VOICE（电话）、DING（钉钉工作通知）、WEIXIN（企微消息）、FEISHU（飞书消息）、WEBHOOK。例如要邮件+短信通知联系人，设 channelType=CONTACT, enabledSubChannels=[&quot;EMAIL&quot;,&quot;SMS&quot;]。其他 channelType（如 WEBHOOK/DING）无需设置此字段。</p>
              * 
              * <strong>example:</strong>
              * <p>[&quot;EMAIL&quot;,&quot;SMS&quot;]</p>
@@ -483,7 +457,7 @@ public class NotifyStrategyForSNSModify extends TeaModel {
             }
 
             /**
-             * <p>The channel receivers.</p>
+             * <p>接收方标识列表。WEBHOOK 类型填 webhook uuid；DING/WEIXIN/FEISHU 填机器人 uuid；CONTACT 填联系人 ID；GROUP 填联系人组 ID；DUTY 填排班 uuid。至少一个元素。</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -580,7 +554,7 @@ public class NotifyStrategyForSNSModify extends TeaModel {
             } 
 
             /**
-             * <p>The effective days of the week (Monday through Sunday).</p>
+             * <p>一周中哪几天生效，数组元素取值范围 0-6（0=周日，1=周一，2=周二...6=周六）。注意：不支持 7，最大值为 6。全周生效示例：[0,1,2,3,4,5,6]；仅工作日：[1,2,3,4,5]</p>
              * 
              * <strong>example:</strong>
              * <p>[0,1,2,3,4,5,6]</p>
@@ -591,10 +565,10 @@ public class NotifyStrategyForSNSModify extends TeaModel {
             }
 
             /**
-             * <p>The end time in minutes.</p>
+             * <p>当天结束时间，从00:00起的分钟数，范围 0-1439（23*60+59=1439 表示 23:59）</p>
              * 
              * <strong>example:</strong>
-             * <p>1</p>
+             * <p>1439</p>
              */
             public Builder endTimeInMinute(Integer endTimeInMinute) {
                 this.endTimeInMinute = endTimeInMinute;
@@ -602,10 +576,10 @@ public class NotifyStrategyForSNSModify extends TeaModel {
             }
 
             /**
-             * <p>The start time in minutes.</p>
+             * <p>当天开始时间，从00:00起的分钟数，范围 0-1439（0 表示 00:00）</p>
              * 
              * <strong>example:</strong>
-             * <p>59</p>
+             * <p>0</p>
              */
             public Builder startTimeInMinute(Integer startTimeInMinute) {
                 this.startTimeInMinute = startTimeInMinute;
@@ -613,7 +587,7 @@ public class NotifyStrategyForSNSModify extends TeaModel {
             }
 
             /**
-             * <p>The time zone.</p>
+             * <p>IANA 时区标识，如 Asia/Shanghai、America/Los_Angeles</p>
              * 
              * <strong>example:</strong>
              * <p>Asia/Shanghai</p>
@@ -696,10 +670,7 @@ public class NotifyStrategyForSNSModify extends TeaModel {
             } 
 
             /**
-             * <p>The JSON path of the field, such as labels._cms_rule_name.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>subject</p>
+             * field.
              */
             public Builder field(String field) {
                 this.field = field;
@@ -707,10 +678,7 @@ public class NotifyStrategyForSNSModify extends TeaModel {
             }
 
             /**
-             * <p>The comparison operator.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>EQ</p>
+             * op.
              */
             public Builder op(String op) {
                 this.op = op;
@@ -718,10 +686,7 @@ public class NotifyStrategyForSNSModify extends TeaModel {
             }
 
             /**
-             * <p>The value.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>Pod OOM</p>
+             * value.
              */
             public Builder value(String value) {
                 this.value = value;
@@ -801,7 +766,7 @@ public class NotifyStrategyForSNSModify extends TeaModel {
             } 
 
             /**
-             * <p>The subscription conditions.</p>
+             * conditions.
              */
             public Builder conditions(java.util.List<Conditions> conditions) {
                 this.conditions = conditions;
@@ -809,10 +774,7 @@ public class NotifyStrategyForSNSModify extends TeaModel {
             }
 
             /**
-             * <p>If expression is not empty, it takes precedence and relation is ignored. If expression is empty or not specified, the relation (AND or OR) is used to perform a simple AND/OR operation on all conditions. Condition numbers correspond to the indexes of the conditions array (starting from 1). Each condition evaluates whether a single event field matches by using field (the event field path, which supports dot-separated nesting such as resource.tags.pod), op (the operator, such as CONTAIN, EQ, or IN), and value (the match value).</p>
-             * 
-             * <strong>example:</strong>
-             * <p>(1 AND 2 )OR 3</p>
+             * expression.
              */
             public Builder expression(String expression) {
                 this.expression = expression;
@@ -820,10 +782,7 @@ public class NotifyStrategyForSNSModify extends TeaModel {
             }
 
             /**
-             * <p>The relationship between conditions. If an expression is configured, the expression takes higher precedence.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>AND</p>
+             * relation.
              */
             public Builder relation(String relation) {
                 this.relation = relation;
@@ -942,7 +901,7 @@ public class NotifyStrategyForSNSModify extends TeaModel {
             } 
 
             /**
-             * <p>The notification channels.</p>
+             * channels.
              */
             public Builder channels(java.util.List<Channels> channels) {
                 this.channels = channels;
@@ -950,10 +909,7 @@ public class NotifyStrategyForSNSModify extends TeaModel {
             }
 
             /**
-             * <p>The digital employee name.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>apsara-ops</p>
+             * digitalEmployeeName.
              */
             public Builder digitalEmployeeName(String digitalEmployeeName) {
                 this.digitalEmployeeName = digitalEmployeeName;
@@ -961,7 +917,7 @@ public class NotifyStrategyForSNSModify extends TeaModel {
             }
 
             /**
-             * <p>The effective time range.</p>
+             * <p>通知生效时间段设置，定义在哪些天的哪个时间范围内发送通知</p>
              */
             public Builder effectTimeRange(EffectTimeRange effectTimeRange) {
                 this.effectTimeRange = effectTimeRange;
@@ -969,7 +925,7 @@ public class NotifyStrategyForSNSModify extends TeaModel {
             }
 
             /**
-             * <p>Specifies whether to enable Root Cause Analysis (RCA).</p>
+             * enableRca.
              */
             public Builder enableRca(Boolean enableRca) {
                 this.enableRca = enableRca;
@@ -977,7 +933,7 @@ public class NotifyStrategyForSNSModify extends TeaModel {
             }
 
             /**
-             * <p>The route-level filter. This is at a different level from the top-level subscription.filterSetting.</p>
+             * filterSetting.
              */
             public Builder filterSetting(FilterSetting filterSetting) {
                 this.filterSetting = filterSetting;
@@ -985,7 +941,7 @@ public class NotifyStrategyForSNSModify extends TeaModel {
             }
 
             /**
-             * <p><strong>[Deprecated]</strong> This parameter is deprecated and does not take effect. Route matching only checks filterSetting and effectTimeRange.</p>
+             * severities.
              */
             public Builder severities(java.util.List<String> severities) {
                 this.severities = severities;

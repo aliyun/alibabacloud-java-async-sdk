@@ -119,10 +119,7 @@ public class AlertTargetConflictFieldRow extends TeaModel {
         } 
 
         /**
-         * <p>Indicates whether the actual content differs based on the comparison at the time of detection. For legacy results, this field may still be true even if the masked values on both sides are identical.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>true</p>
+         * <p>按检测时的真实内容比较；旧结果即使两侧遮罩值相同，本字段仍可能为 true。</p>
          */
         public Builder different(Boolean different) {
             this.different = different;
@@ -130,10 +127,7 @@ public class AlertTargetConflictFieldRow extends TeaModel {
         }
 
         /**
-         * <p>The opaque reference used to locate the saved field row. It is separate from the original field path text in pathSegments and is not a business value.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>config.url</p>
+         * <p>用于定位保存字段行的不透明引用；与 pathSegments 中的字段路径原文分开，不是业务值。</p>
          */
         public Builder fieldRef(String fieldRef) {
             this.fieldRef = fieldRef;
@@ -141,10 +135,7 @@ public class AlertTargetConflictFieldRow extends TeaModel {
         }
 
         /**
-         * <p>The field label saved during detection. New detections are not masked and are used for plain text rendering.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>Webhook URL</p>
+         * <p>检测时保存的字段标签；新检测不脱敏，供纯文本渲染。</p>
          */
         public Builder label(String label) {
             this.label = label;
@@ -152,7 +143,7 @@ public class AlertTargetConflictFieldRow extends TeaModel {
         }
 
         /**
-         * <p>The saved existence, display value, and legacy-compatible masking flag of the left candidate field. New detections retain the original value and type, and the masked flag is fixed to false.</p>
+         * <p>保存的左侧候选字段存在性、显示值和历史兼容遮罩标志；新检测保留原值及类型，masked 固定为 false。</p>
          */
         public Builder left(AlertTargetConflictFieldValue left) {
             this.left = left;
@@ -160,7 +151,7 @@ public class AlertTargetConflictFieldRow extends TeaModel {
         }
 
         /**
-         * <p>The field path segments saved during detection, which include static field names and original dynamic keys. New detections are not masked or replaced with secure aliases.</p>
+         * <p>检测时保存的字段路径段，包含静态字段名与动态键原文；新检测不脱敏，不替换为安全别名。</p>
          */
         public Builder pathSegments(java.util.List<String> pathSegments) {
             this.pathSegments = pathSegments;
@@ -168,7 +159,7 @@ public class AlertTargetConflictFieldRow extends TeaModel {
         }
 
         /**
-         * <p>The saved existence, display value, and legacy-compatible masking flag of the right candidate field. New detections retain the original value and type, and the masked flag is fixed to false.</p>
+         * <p>保存的右侧候选字段存在性、显示值和历史兼容遮罩标志；新检测保留原值及类型，masked 固定为 false。</p>
          */
         public Builder right(AlertTargetConflictFieldValue right) {
             this.right = right;

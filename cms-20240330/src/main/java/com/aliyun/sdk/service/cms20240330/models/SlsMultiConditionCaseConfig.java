@@ -177,10 +177,7 @@ public class SlsMultiConditionCaseConfig extends TeaModel {
         } 
 
         /**
-         * <p>The match expression (corresponds to V1 condition, preserved as-is without structured parsing).</p>
-         * 
-         * <strong>example:</strong>
-         * <p>Sample value</p>
+         * condition.
          */
         public Builder condition(String condition) {
             this.condition = condition;
@@ -188,10 +185,7 @@ public class SlsMultiConditionCaseConfig extends TeaModel {
         }
 
         /**
-         * <p>The count match expression (corresponds to V1 countCondition, preserved as-is without structured parsing).</p>
-         * 
-         * <strong>example:</strong>
-         * <p>Sample value</p>
+         * countCondition.
          */
         public Builder countCondition(String countCondition) {
             this.countCondition = countCondition;
@@ -199,10 +193,7 @@ public class SlsMultiConditionCaseConfig extends TeaModel {
         }
 
         /**
-         * <p><strong>[Deprecated]</strong> The write path is disabled. Use countCondition instead.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>GTE</p>
+         * countOperator.
          */
         public Builder countOperator(String countOperator) {
             this.countOperator = countOperator;
@@ -210,10 +201,7 @@ public class SlsMultiConditionCaseConfig extends TeaModel {
         }
 
         /**
-         * <p><strong>[Deprecated]</strong> The write path is disabled. Use countCondition instead.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>100</p>
+         * countThreshold.
          */
         public Builder countThreshold(Long countThreshold) {
             this.countThreshold = countThreshold;
@@ -221,10 +209,7 @@ public class SlsMultiConditionCaseConfig extends TeaModel {
         }
 
         /**
-         * <p><strong>[Deprecated]</strong> The write path is disabled. Use condition instead.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>Sample value</p>
+         * matchField.
          */
         public Builder matchField(String matchField) {
             this.matchField = matchField;
@@ -232,10 +217,7 @@ public class SlsMultiConditionCaseConfig extends TeaModel {
         }
 
         /**
-         * <p><strong>[Deprecated]</strong> The write path is disabled. Use condition instead.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>PRESENT</p>
+         * matchOperator.
          */
         public Builder matchOperator(String matchOperator) {
             this.matchOperator = matchOperator;
@@ -243,10 +225,7 @@ public class SlsMultiConditionCaseConfig extends TeaModel {
         }
 
         /**
-         * <p><strong>[Deprecated]</strong> The write path is disabled. Use condition instead.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>Sample value</p>
+         * matchValue.
          */
         public Builder matchValue(String matchValue) {
             this.matchValue = matchValue;
@@ -254,10 +233,7 @@ public class SlsMultiConditionCaseConfig extends TeaModel {
         }
 
         /**
-         * <p>The detection operator (aligned with V1 caseList.type): HAS_DATA / HAS_DATA_COUNT / HAS_DATA_MATCH / HAS_DATA_MATCH_COUNT.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>HAS_DATA</p>
+         * operator.
          */
         public Builder operator(String operator) {
             this.operator = operator;
@@ -265,10 +241,7 @@ public class SlsMultiConditionCaseConfig extends TeaModel {
         }
 
         /**
-         * <p><strong>[Deprecated]</strong> The write path is disabled. Use condition instead.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>Sample value</p>
+         * rawCondition.
          */
         public Builder rawCondition(String rawCondition) {
             this.rawCondition = rawCondition;
@@ -276,10 +249,7 @@ public class SlsMultiConditionCaseConfig extends TeaModel {
         }
 
         /**
-         * <p>The severity level (corresponds to V1 level).</p>
-         * 
-         * <strong>example:</strong>
-         * <p>INFO</p>
+         * severity.
          */
         public Builder severity(String severity) {
             this.severity = severity;

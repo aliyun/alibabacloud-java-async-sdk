@@ -88,7 +88,7 @@ public class PushingSetting extends TeaModel {
         }
 
         /**
-         * <p>The list of restore action IDs.</p>
+         * <p>The list of recovery action IDs.</p>
          */
         public Builder restoreActionIds(java.util.List<String> restoreActionIds) {
             this.restoreActionIds = restoreActionIds;

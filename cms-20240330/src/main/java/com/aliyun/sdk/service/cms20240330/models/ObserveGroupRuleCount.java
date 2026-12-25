@@ -93,7 +93,7 @@ public class ObserveGroupRuleCount extends TeaModel {
         } 
 
         /**
-         * <p>The number of deduplicated primary entities.</p>
+         * <p>去重后的主实体数量。</p>
          * 
          * <strong>example:</strong>
          * <p>3</p>
@@ -104,7 +104,7 @@ public class ObserveGroupRuleCount extends TeaModel {
         }
 
         /**
-         * <p>The number of deduplicated associated child entities.</p>
+         * <p>去重后的关联子实体数量。</p>
          * 
          * <strong>example:</strong>
          * <p>9</p>
@@ -115,7 +115,7 @@ public class ObserveGroupRuleCount extends TeaModel {
         }
 
         /**
-         * <p>The stable ID of the managed rule.</p>
+         * <p>纳管规则稳定 ID。</p>
          * 
          * <strong>example:</strong>
          * <p>rule-rocketmq-prod</p>
@@ -126,7 +126,7 @@ public class ObserveGroupRuleCount extends TeaModel {
         }
 
         /**
-         * <p>The total number of deduplicated entities.</p>
+         * <p>去重后的实体总数。</p>
          * 
          * <strong>example:</strong>
          * <p>12</p>

@@ -67,10 +67,7 @@ public class SlsQueryJoin extends TeaModel {
         } 
 
         /**
-         * <p>The list of join conditions for SLS query result sets, which defines the matching rules between multiple SLS query results for cross-logstore data association analysis.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>[{&quot;lhsField&quot;:&quot;$0.hostIp&quot;,&quot;operator&quot;:&quot;==&quot;,&quot;rhsField&quot;:&quot;$1.hostIp&quot;}]</p>
+         * conditions.
          */
         public Builder conditions(java.util.List<SlsJoinCondition> conditions) {
             this.conditions = conditions;
@@ -78,10 +75,7 @@ public class SlsQueryJoin extends TeaModel {
         }
 
         /**
-         * <p>The set operation type: InnerJoin / LeftJoin / RightJoin / FullJoin / LeftExclude / RightExclude / CrossJoin / NoJoin / Concat.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>LEFT</p>
+         * type.
          */
         public Builder type(String type) {
             this.type = type;

@@ -158,10 +158,7 @@ public class MetricSetTriggerSimpleExpression extends TeaModel {
         } 
 
         /**
-         * <p>The minimum deviation or absolute deviation dead zone for the dynamic baseline. Takes effect only for baseline operators. The unit is the same as the metric. The value must be greater than or equal to 0. A value of 0 indicates no restriction.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>0.0</p>
+         * absDeviation.
          */
         public Builder absDeviation(Double absDeviation) {
             this.absDeviation = absDeviation;
@@ -169,16 +166,7 @@ public class MetricSetTriggerSimpleExpression extends TeaModel {
         }
 
         /**
-         * <p>The baseline period. Takes effect only for baseline operators. Valid values:</p>
-         * <ul>
-         * <li>AUTO: Automatically identifies the period.</li>
-         * <li>DAILY: Daily period.</li>
-         * <li>WEEKLY: Weekly period. The backend automatically expands the historical training window to at least 14 days.</li>
-         * <li>NONE: No period.</li>
-         * </ul>
-         * 
-         * <strong>example:</strong>
-         * <p>AUTO</p>
+         * baselinePeriod.
          */
         public Builder baselinePeriod(String baselinePeriod) {
             this.baselinePeriod = baselinePeriod;
@@ -186,10 +174,7 @@ public class MetricSetTriggerSimpleExpression extends TeaModel {
         }
 
         /**
-         * <p>The expression type. Fixed value: SIMPLE.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>SIMPLE</p>
+         * expressionType.
          */
         public Builder expressionType(String expressionType) {
             this.expressionType = expressionType;
@@ -197,10 +182,7 @@ public class MetricSetTriggerSimpleExpression extends TeaModel {
         }
 
         /**
-         * <p>The upper bound of the range. Required when operator is set to IN_RANGE or OUT_OF_RANGE. The value must be greater than or equal to min.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>100</p>
+         * max.
          */
         public Builder max(Double max) {
             this.max = max;
@@ -208,10 +190,7 @@ public class MetricSetTriggerSimpleExpression extends TeaModel {
         }
 
         /**
-         * <p>The lower bound of the range. Required when operator is set to IN_RANGE or OUT_OF_RANGE.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>0</p>
+         * min.
          */
         public Builder min(Double min) {
             this.min = min;
@@ -219,25 +198,7 @@ public class MetricSetTriggerSimpleExpression extends TeaModel {
         }
 
         /**
-         * <p>The comparison operator. Valid values:</p>
-         * <ul>
-         * <li>GT: Greater than.</li>
-         * <li>GE: Greater than or equal to.</li>
-         * <li>LT: Less than.</li>
-         * <li>LE: Less than or equal to.</li>
-         * <li>EQ: Equal to.</li>
-         * <li>NE: Not equal to.</li>
-         * <li>IN_RANGE: Within the range. Both min and max must be specified.</li>
-         * <li>OUT_OF_RANGE: Outside the range. Both min and max must be specified.</li>
-         * <li>PRESENT: The field exists. The threshold, min, and max parameters are not required.</li>
-         * <li>NOT_PRESENT: The field does not exist. The threshold, min, and max parameters are not required.</li>
-         * <li>ABOVE_UPPER: Dynamic baseline spike. The sensitivity parameter is required. The threshold, min, and max parameters are not required.</li>
-         * <li>BELOW_LOWER: Dynamic baseline drop. The sensitivity parameter is required. The threshold, min, and max parameters are not required.</li>
-         * <li>OUT_OF_BAND: Dynamic baseline bidirectional deviation. The sensitivity parameter is required. The threshold, min, and max parameters are not required.</li>
-         * </ul>
-         * 
-         * <strong>example:</strong>
-         * <p>OUT_OF_BAND</p>
+         * operator.
          */
         public Builder operator(String operator) {
             this.operator = operator;
@@ -245,10 +206,7 @@ public class MetricSetTriggerSimpleExpression extends TeaModel {
         }
 
         /**
-         * <p>The referenced query name, corresponding to QueryConfigUnified.queries[].name.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>cpuQuery</p>
+         * queryName.
          */
         public Builder queryName(String queryName) {
             this.queryName = queryName;
@@ -256,15 +214,7 @@ public class MetricSetTriggerSimpleExpression extends TeaModel {
         }
 
         /**
-         * <p>The dynamic baseline sensitivity. Takes effect only for baseline operators. Valid values:</p>
-         * <ul>
-         * <li>HIGH: The narrowest band and highest sensitivity.</li>
-         * <li>MEDIUM: Medium sensitivity.</li>
-         * <li>LOW: The widest band and lowest sensitivity.</li>
-         * </ul>
-         * 
-         * <strong>example:</strong>
-         * <p>MEDIUM</p>
+         * sensitivity.
          */
         public Builder sensitivity(String sensitivity) {
             this.sensitivity = sensitivity;
@@ -272,10 +222,7 @@ public class MetricSetTriggerSimpleExpression extends TeaModel {
         }
 
         /**
-         * <p>The comparison threshold. Used when operator is set to GT, GE, LT, LE, EQ, or NE. For IN_RANGE or OUT_OF_RANGE, use min and max instead. Not required for PRESENT or NOT_PRESENT.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>80</p>
+         * threshold.
          */
         public Builder threshold(Double threshold) {
             this.threshold = threshold;

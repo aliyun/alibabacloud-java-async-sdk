@@ -93,10 +93,7 @@ public class MetricSetNamedQueryEntry extends TeaModel {
         } 
 
         /**
-         * <p>The optional label filter conditions, which are independent for each query.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>[{&quot;name&quot;:&quot;env&quot;,&quot;operator&quot;:&quot;=&quot;,&quot;value&quot;:&quot;prod&quot;}]</p>
+         * labelFilters.
          */
         public Builder labelFilters(java.util.List<LabelFilters> labelFilters) {
             this.labelFilters = labelFilters;
@@ -104,10 +101,7 @@ public class MetricSetNamedQueryEntry extends TeaModel {
         }
 
         /**
-         * <p>The metric name.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>cpuUsage</p>
+         * metric.
          */
         public Builder metric(String metric) {
             this.metric = metric;
@@ -115,10 +109,7 @@ public class MetricSetNamedQueryEntry extends TeaModel {
         }
 
         /**
-         * <p>The metric set name.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>ecs_metrics</p>
+         * metricSet.
          */
         public Builder metricSet(String metricSet) {
             this.metricSet = metricSet;
@@ -126,10 +117,7 @@ public class MetricSetNamedQueryEntry extends TeaModel {
         }
 
         /**
-         * <p>The query name, such as $A or $B, referenced by the condition trigger.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>cpuQuery</p>
+         * name.
          */
         public Builder name(String name) {
             this.name = name;

@@ -223,10 +223,7 @@ public class IncidentPlanStruct extends TeaModel {
         } 
 
         /**
-         * <p>The wait time for automatic recovery.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>3600</p>
+         * autoRecoverSeconds.
          */
         public Builder autoRecoverSeconds(Integer autoRecoverSeconds) {
             this.autoRecoverSeconds = autoRecoverSeconds;
@@ -234,10 +231,7 @@ public class IncidentPlanStruct extends TeaModel {
         }
 
         /**
-         * <p>The timeout period for closing the incident.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>86400000</p>
+         * closeExpire.
          */
         public Builder closeExpire(Long closeExpire) {
             this.closeExpire = closeExpire;
@@ -245,7 +239,7 @@ public class IncidentPlanStruct extends TeaModel {
         }
 
         /**
-         * <p>The list of teams or roles involved in the collaboration.</p>
+         * corporation.
          */
         public Builder corporation(java.util.List<IncidentPlanCorporationStruct> corporation) {
             this.corporation = corporation;
@@ -253,10 +247,7 @@ public class IncidentPlanStruct extends TeaModel {
         }
 
         /**
-         * <p>The plan description.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>Emergency response plan for excessive database connections</p>
+         * description.
          */
         public Builder description(String description) {
             this.description = description;
@@ -264,7 +255,7 @@ public class IncidentPlanStruct extends TeaModel {
         }
 
         /**
-         * <p>The list of escalation policy IDs.</p>
+         * escalationId.
          */
         public Builder escalationId(java.util.List<String> escalationId) {
             this.escalationId = escalationId;
@@ -272,10 +263,7 @@ public class IncidentPlanStruct extends TeaModel {
         }
 
         /**
-         * <p>The creation time.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>1741234567890</p>
+         * gmtCreate.
          */
         public Builder gmtCreate(Long gmtCreate) {
             this.gmtCreate = gmtCreate;
@@ -283,10 +271,7 @@ public class IncidentPlanStruct extends TeaModel {
         }
 
         /**
-         * <p>The last modification time.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>1741234567890</p>
+         * gmtModified.
          */
         public Builder gmtModified(Long gmtModified) {
             this.gmtModified = gmtModified;
@@ -294,7 +279,7 @@ public class IncidentPlanStruct extends TeaModel {
         }
 
         /**
-         * <p>The grouping field path.</p>
+         * groupBy.
          */
         public Builder groupBy(java.util.List<IncidentPlanFieldPath> groupBy) {
             this.groupBy = groupBy;
@@ -302,10 +287,7 @@ public class IncidentPlanStruct extends TeaModel {
         }
 
         /**
-         * <p>The incident plan ID.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>plan-001</p>
+         * incidentPlanId.
          */
         public Builder incidentPlanId(String incidentPlanId) {
             this.incidentPlanId = incidentPlanId;
@@ -313,10 +295,7 @@ public class IncidentPlanStruct extends TeaModel {
         }
 
         /**
-         * <p>The plan name.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>Incident plan for database connection alerts</p>
+         * name.
          */
         public Builder name(String name) {
             this.name = name;
@@ -324,7 +303,7 @@ public class IncidentPlanStruct extends TeaModel {
         }
 
         /**
-         * <p>The list of resource field mapping paths.</p>
+         * resourceFiled.
          */
         public Builder resourceFiled(java.util.List<IncidentPlanFieldPath> resourceFiled) {
             this.resourceFiled = resourceFiled;
@@ -332,10 +311,7 @@ public class IncidentPlanStruct extends TeaModel {
         }
 
         /**
-         * <p>The status.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>Running</p>
+         * status.
          */
         public Builder status(String status) {
             this.status = status;
@@ -343,10 +319,7 @@ public class IncidentPlanStruct extends TeaModel {
         }
 
         /**
-         * <p>The user ID.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>123456</p>
+         * userId.
          */
         public Builder userId(Long userId) {
             this.userId = userId;
@@ -354,10 +327,7 @@ public class IncidentPlanStruct extends TeaModel {
         }
 
         /**
-         * <p>The workspace name.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>workspace-test</p>
+         * workspace.
          */
         public Builder workspace(String workspace) {
             this.workspace = workspace;

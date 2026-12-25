@@ -38,6 +38,12 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<AddMemoriesResponse> addMemories(AddMemoriesRequest request);
 
     /**
+     * @param request the request parameters of ApplyAlertRuleTemplate  ApplyAlertRuleTemplateRequest
+     * @return ApplyAlertRuleTemplateResponse
+     */
+    CompletableFuture<ApplyAlertRuleTemplateResponse> applyAlertRuleTemplate(ApplyAlertRuleTemplateRequest request);
+
+    /**
      * @param request the request parameters of ChangeResourceGroup  ChangeResourceGroupRequest
      * @return ChangeResourceGroupResponse
      */
@@ -48,6 +54,24 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return CountAlertHistoriesByFieldsResponse
      */
     CompletableFuture<CountAlertHistoriesByFieldsResponse> countAlertHistoriesByFields(CountAlertHistoriesByFieldsRequest request);
+
+    /**
+     * @param request the request parameters of CountAlertHistoriesByTime  CountAlertHistoriesByTimeRequest
+     * @return CountAlertHistoriesByTimeResponse
+     */
+    CompletableFuture<CountAlertHistoriesByTimeResponse> countAlertHistoriesByTime(CountAlertHistoriesByTimeRequest request);
+
+    /**
+     * @param request the request parameters of CountAlertRulesByFields  CountAlertRulesByFieldsRequest
+     * @return CountAlertRulesByFieldsResponse
+     */
+    CompletableFuture<CountAlertRulesByFieldsResponse> countAlertRulesByFields(CountAlertRulesByFieldsRequest request);
+
+    /**
+     * @param request the request parameters of CountIntegrationEvent  CountIntegrationEventRequest
+     * @return CountIntegrationEventResponse
+     */
+    CompletableFuture<CountIntegrationEventResponse> countIntegrationEvent(CountIntegrationEventRequest request);
 
     /**
      * <b>description</b> :
@@ -90,6 +114,12 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return CreateAlertRobotResponse
      */
     CompletableFuture<CreateAlertRobotResponse> createAlertRobot(CreateAlertRobotRequest request);
+
+    /**
+     * @param request the request parameters of CreateAlertRule  CreateAlertRuleRequest
+     * @return CreateAlertRuleResponse
+     */
+    CompletableFuture<CreateAlertRuleResponse> createAlertRule(CreateAlertRuleRequest request);
 
     /**
      * <b>description</b> :
@@ -279,6 +309,12 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<CreatePrometheusVirtualInstanceResponse> createPrometheusVirtualInstance(CreatePrometheusVirtualInstanceRequest request);
 
     /**
+     * @param request the request parameters of CreateRcaTask  CreateRcaTaskRequest
+     * @return CreateRcaTaskResponse
+     */
+    CompletableFuture<CreateRcaTaskResponse> createRcaTask(CreateRcaTaskRequest request);
+
+    /**
      * @param request the request parameters of CreateService  CreateServiceRequest
      * @return CreateServiceResponse
      */
@@ -318,6 +354,15 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return CreateSubscriptionResponse
      */
     CompletableFuture<CreateSubscriptionResponse> createSubscription(CreateSubscriptionRequest request);
+
+    /**
+     * <b>description</b> :
+     * <p>Creates a session.</p>
+     * 
+     * @param request the request parameters of CreateThread  CreateThreadRequest
+     * @return CreateThreadResponse
+     */
+    CompletableFuture<CreateThreadResponse> createThread(CreateThreadRequest request);
 
     /**
      * @param request the request parameters of CreateTicket  CreateTicketRequest
@@ -381,6 +426,12 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return DeleteAlertRobotsResponse
      */
     CompletableFuture<DeleteAlertRobotsResponse> deleteAlertRobots(DeleteAlertRobotsRequest request);
+
+    /**
+     * @param request the request parameters of DeleteAlertRules  DeleteAlertRulesRequest
+     * @return DeleteAlertRulesResponse
+     */
+    CompletableFuture<DeleteAlertRulesResponse> deleteAlertRules(DeleteAlertRulesRequest request);
 
     /**
      * @param request the request parameters of DeleteAlertWebhooks  DeleteAlertWebhooksRequest
@@ -491,6 +542,12 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<DeleteEntityStoreResponse> deleteEntityStore(DeleteEntityStoreRequest request);
 
     /**
+     * @param request the request parameters of DeleteEscalationPolicy  DeleteEscalationPolicyRequest
+     * @return DeleteEscalationPolicyResponse
+     */
+    CompletableFuture<DeleteEscalationPolicyResponse> deleteEscalationPolicy(DeleteEscalationPolicyRequest request);
+
+    /**
      * @param request the request parameters of DeleteIntegrationPolicy  DeleteIntegrationPolicyRequest
      * @return DeleteIntegrationPolicyResponse
      */
@@ -533,6 +590,12 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<DeleteMemoryStoreResponse> deleteMemoryStore(DeleteMemoryStoreRequest request);
 
     /**
+     * @param request the request parameters of DeleteMission  DeleteMissionRequest
+     * @return DeleteMissionResponse
+     */
+    CompletableFuture<DeleteMissionResponse> deleteMission(DeleteMissionRequest request);
+
+    /**
      * <b>description</b> :
      * <p>Deletes a notification policy by specifying the workspace and UUID. Returns a success flag to indicate the deletion result and the UUID of the deleted policy.</p>
      * 
@@ -540,6 +603,12 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return DeleteNotifyPolicyResponse
      */
     CompletableFuture<DeleteNotifyPolicyResponse> deleteNotifyPolicy(DeleteNotifyPolicyRequest request);
+
+    /**
+     * @param request the request parameters of DeleteNotifyStrategy  DeleteNotifyStrategyRequest
+     * @return DeleteNotifyStrategyResponse
+     */
+    CompletableFuture<DeleteNotifyStrategyResponse> deleteNotifyStrategy(DeleteNotifyStrategyRequest request);
 
     /**
      * <b>description</b> :
@@ -593,6 +662,12 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<DeleteServiceResponse> deleteService(DeleteServiceRequest request);
 
     /**
+     * @param request the request parameters of DeleteServiceObservability  DeleteServiceObservabilityRequest
+     * @return DeleteServiceObservabilityResponse
+     */
+    CompletableFuture<DeleteServiceObservabilityResponse> deleteServiceObservability(DeleteServiceObservabilityRequest request);
+
+    /**
      * <b>description</b> :
      * <p>Deletes an existing service association entry.</p>
      * 
@@ -617,6 +692,12 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return DeleteSubscriptionResponse
      */
     CompletableFuture<DeleteSubscriptionResponse> deleteSubscription(DeleteSubscriptionRequest request);
+
+    /**
+     * @param request the request parameters of DeleteSubscriptionAndNotifyStrategy  DeleteSubscriptionAndNotifyStrategyRequest
+     * @return DeleteSubscriptionAndNotifyStrategyResponse
+     */
+    CompletableFuture<DeleteSubscriptionAndNotifyStrategyResponse> deleteSubscriptionAndNotifyStrategy(DeleteSubscriptionAndNotifyStrategyRequest request);
 
     /**
      * <b>description</b> :
@@ -667,6 +748,12 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<DeleteWorkspaceResponse> deleteWorkspace(DeleteWorkspaceRequest request);
 
     /**
+     * @param request the request parameters of DescribeIntranetRegions  DescribeIntranetRegionsRequest
+     * @return DescribeIntranetRegionsResponse
+     */
+    CompletableFuture<DescribeIntranetRegionsResponse> describeIntranetRegions(DescribeIntranetRegionsRequest request);
+
+    /**
      * @param request the request parameters of DescribeMetricDataForAlertPreview  DescribeMetricDataForAlertPreviewRequest
      * @return DescribeMetricDataForAlertPreviewResponse
      */
@@ -682,10 +769,22 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<DescribeMetricMetaListResponse> describeMetricMetaList(DescribeMetricMetaListRequest request);
 
     /**
+     * @param request the request parameters of DescribeNotificationTargets  DescribeNotificationTargetsRequest
+     * @return DescribeNotificationTargetsResponse
+     */
+    CompletableFuture<DescribeNotificationTargetsResponse> describeNotificationTargets(DescribeNotificationTargetsRequest request);
+
+    /**
      * @param request the request parameters of DescribeRegions  DescribeRegionsRequest
      * @return DescribeRegionsResponse
      */
     CompletableFuture<DescribeRegionsResponse> describeRegions(DescribeRegionsRequest request);
+
+    /**
+     * @param request the request parameters of DescribeVswitchForIntranetSynthetic  DescribeVswitchForIntranetSyntheticRequest
+     * @return DescribeVswitchForIntranetSyntheticResponse
+     */
+    CompletableFuture<DescribeVswitchForIntranetSyntheticResponse> describeVswitchForIntranetSynthetic(DescribeVswitchForIntranetSyntheticRequest request);
 
     /**
      * <b>description</b> :
@@ -695,6 +794,18 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return DisableAlertEventIntegrationPolicyResponse
      */
     CompletableFuture<DisableAlertEventIntegrationPolicyResponse> disableAlertEventIntegrationPolicy(DisableAlertEventIntegrationPolicyRequest request);
+
+    /**
+     * @param request the request parameters of DisableAlertRules  DisableAlertRulesRequest
+     * @return DisableAlertRulesResponse
+     */
+    CompletableFuture<DisableAlertRulesResponse> disableAlertRules(DisableAlertRulesRequest request);
+
+    /**
+     * @param request the request parameters of DisableEscalationPolicy  DisableEscalationPolicyRequest
+     * @return DisableEscalationPolicyResponse
+     */
+    CompletableFuture<DisableEscalationPolicyResponse> disableEscalationPolicy(DisableEscalationPolicyRequest request);
 
     /**
      * <b>description</b> :
@@ -727,6 +838,12 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<DisableSubscriptionResponse> disableSubscription(DisableSubscriptionRequest request);
 
     /**
+     * @param request the request parameters of DisableSubscriptionAndNotifyStrategy  DisableSubscriptionAndNotifyStrategyRequest
+     * @return DisableSubscriptionAndNotifyStrategyResponse
+     */
+    CompletableFuture<DisableSubscriptionAndNotifyStrategyResponse> disableSubscriptionAndNotifyStrategy(DisableSubscriptionAndNotifyStrategyRequest request);
+
+    /**
      * @param request the request parameters of DisableTransformer  DisableTransformerRequest
      * @return DisableTransformerResponse
      */
@@ -740,6 +857,18 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return EnableAlertEventIntegrationPolicyResponse
      */
     CompletableFuture<EnableAlertEventIntegrationPolicyResponse> enableAlertEventIntegrationPolicy(EnableAlertEventIntegrationPolicyRequest request);
+
+    /**
+     * @param request the request parameters of EnableAlertRules  EnableAlertRulesRequest
+     * @return EnableAlertRulesResponse
+     */
+    CompletableFuture<EnableAlertRulesResponse> enableAlertRules(EnableAlertRulesRequest request);
+
+    /**
+     * @param request the request parameters of EnableEscalationPolicy  EnableEscalationPolicyRequest
+     * @return EnableEscalationPolicyResponse
+     */
+    CompletableFuture<EnableEscalationPolicyResponse> enableEscalationPolicy(EnableEscalationPolicyRequest request);
 
     /**
      * <b>description</b> :
@@ -772,6 +901,18 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<EnableSubscriptionResponse> enableSubscription(EnableSubscriptionRequest request);
 
     /**
+     * @param request the request parameters of EnableSubscriptionAndNotifyStrategy  EnableSubscriptionAndNotifyStrategyRequest
+     * @return EnableSubscriptionAndNotifyStrategyResponse
+     */
+    CompletableFuture<EnableSubscriptionAndNotifyStrategyResponse> enableSubscriptionAndNotifyStrategy(EnableSubscriptionAndNotifyStrategyRequest request);
+
+    /**
+     * @param request the request parameters of EnqueueCustomEvent  EnqueueCustomEventRequest
+     * @return EnqueueCustomEventResponse
+     */
+    CompletableFuture<EnqueueCustomEventResponse> enqueueCustomEvent(EnqueueCustomEventRequest request);
+
+    /**
      * <b>description</b> :
      * <p>Retrieves or creates a shared Prometheus instance for a workspace. If the instance does not exist, it is created. If it already exists, the existing instance is returned. Currently, only shareScope=Workspace is supported. A workspace corresponds to only one shared instance in the requested region, and the instance name is generated by the server. The caller identity is the user. If the workspace does not exist, a 404 error is returned.</p>
      * 
@@ -787,6 +928,12 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<ExecuteQueryResponse> executeQuery(ExecuteQueryRequest request);
 
     /**
+     * @param request the request parameters of ExportAlertRules  ExportAlertRulesRequest
+     * @return ExportAlertRulesResponse
+     */
+    CompletableFuture<ExportAlertRulesResponse> exportAlertRules(ExportAlertRulesRequest request);
+
+    /**
      * <b>description</b> :
      * <p>Retrieves the details of an add-on.</p>
      * 
@@ -794,6 +941,12 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return GetAddonResponse
      */
     CompletableFuture<GetAddonResponse> getAddon(GetAddonRequest request);
+
+    /**
+     * @param request the request parameters of GetAddonAlertTemplates  GetAddonAlertTemplatesRequest
+     * @return GetAddonAlertTemplatesResponse
+     */
+    CompletableFuture<GetAddonAlertTemplatesResponse> getAddonAlertTemplates(GetAddonAlertTemplatesRequest request);
 
     /**
      * <b>description</b> :
@@ -839,6 +992,24 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return GetAlertEventIntegrationPolicyResponse
      */
     CompletableFuture<GetAlertEventIntegrationPolicyResponse> getAlertEventIntegrationPolicy(GetAlertEventIntegrationPolicyRequest request);
+
+    /**
+     * @param request the request parameters of GetAlertRuleTemplate  GetAlertRuleTemplateRequest
+     * @return GetAlertRuleTemplateResponse
+     */
+    CompletableFuture<GetAlertRuleTemplateResponse> getAlertRuleTemplate(GetAlertRuleTemplateRequest request);
+
+    /**
+     * @param request the request parameters of GetAlertRuleTemplateArmsCount  GetAlertRuleTemplateArmsCountRequest
+     * @return GetAlertRuleTemplateArmsCountResponse
+     */
+    CompletableFuture<GetAlertRuleTemplateArmsCountResponse> getAlertRuleTemplateArmsCount(GetAlertRuleTemplateArmsCountRequest request);
+
+    /**
+     * @param request the request parameters of GetArtifact  GetArtifactRequest
+     * @return GetArtifactResponse
+     */
+    CompletableFuture<GetArtifactResponse> getArtifact(GetArtifactRequest request);
 
     /**
      * @param request the request parameters of GetBizTrace  GetBizTraceRequest
@@ -966,6 +1137,12 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<GetEntityStoreDataResponse> getEntityStoreData(GetEntityStoreDataRequest request);
 
     /**
+     * @param request the request parameters of GetEscalationPolicy  GetEscalationPolicyRequest
+     * @return GetEscalationPolicyResponse
+     */
+    CompletableFuture<GetEscalationPolicyResponse> getEscalationPolicy(GetEscalationPolicyRequest request);
+
+    /**
      * <b>description</b> :
      * <p>Retrieves the details of a specified incident.</p>
      * 
@@ -1035,6 +1212,12 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return GetMemoryStoreResponse
      */
     CompletableFuture<GetMemoryStoreResponse> getMemoryStore(GetMemoryStoreRequest request);
+
+    /**
+     * @param request the request parameters of GetMission  GetMissionRequest
+     * @return GetMissionResponse
+     */
+    CompletableFuture<GetMissionResponse> getMission(GetMissionRequest request);
 
     /**
      * <b>description</b> :
@@ -1145,10 +1328,31 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<GetServiceTaskResponse> getServiceTask(GetServiceTaskRequest request);
 
     /**
+     * @param request the request parameters of GetSiteMonitor  GetSiteMonitorRequest
+     * @return GetSiteMonitorResponse
+     */
+    CompletableFuture<GetSiteMonitorResponse> getSiteMonitor(GetSiteMonitorRequest request);
+
+    /**
      * @param request the request parameters of GetSubscription  GetSubscriptionRequest
      * @return GetSubscriptionResponse
      */
     CompletableFuture<GetSubscriptionResponse> getSubscription(GetSubscriptionRequest request);
+
+    /**
+     * @param request the request parameters of GetSubscriptionAndNotifyStrategy  GetSubscriptionAndNotifyStrategyRequest
+     * @return GetSubscriptionAndNotifyStrategyResponse
+     */
+    CompletableFuture<GetSubscriptionAndNotifyStrategyResponse> getSubscriptionAndNotifyStrategy(GetSubscriptionAndNotifyStrategyRequest request);
+
+    /**
+     * <b>description</b> :
+     * <p>Retrieves a session.</p>
+     * 
+     * @param request the request parameters of GetThread  GetThreadRequest
+     * @return GetThreadResponse
+     */
+    CompletableFuture<GetThreadResponse> getThread(GetThreadRequest request);
 
     /**
      * <b>description</b> :
@@ -1190,6 +1394,12 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<GetWorkspaceResponse> getWorkspace(GetWorkspaceRequest request);
 
     /**
+     * @param request the request parameters of InitializeSyntheticsResources  InitializeSyntheticsResourcesRequest
+     * @return InitializeSyntheticsResourcesResponse
+     */
+    CompletableFuture<InitializeSyntheticsResourcesResponse> initializeSyntheticsResources(InitializeSyntheticsResourcesRequest request);
+
+    /**
      * <b>description</b> :
      * <p>Queries the list of integration configurations.</p>
      * 
@@ -1212,6 +1422,12 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return ListAggTaskGroupsResponse
      */
     CompletableFuture<ListAggTaskGroupsResponse> listAggTaskGroups(ListAggTaskGroupsRequest request);
+
+    /**
+     * @param request the request parameters of ListAiAgentRegistrations  ListAiAgentRegistrationsRequest
+     * @return ListAiAgentRegistrationsResponse
+     */
+    CompletableFuture<ListAiAgentRegistrationsResponse> listAiAgentRegistrations(ListAiAgentRegistrationsRequest request);
 
     /**
      * @param request the request parameters of ListAlertActions  ListAlertActionsRequest
@@ -1263,6 +1479,18 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return ListAlertRobotsResponse
      */
     CompletableFuture<ListAlertRobotsResponse> listAlertRobots(ListAlertRobotsRequest request);
+
+    /**
+     * @param request the request parameters of ListAlertRuleTemplates  ListAlertRuleTemplatesRequest
+     * @return ListAlertRuleTemplatesResponse
+     */
+    CompletableFuture<ListAlertRuleTemplatesResponse> listAlertRuleTemplates(ListAlertRuleTemplatesRequest request);
+
+    /**
+     * @param request the request parameters of ListAlertRules  ListAlertRulesRequest
+     * @return ListAlertRulesResponse
+     */
+    CompletableFuture<ListAlertRulesResponse> listAlertRules(ListAlertRulesRequest request);
 
     /**
      * @param request the request parameters of ListAlertWebhooks  ListAlertWebhooksRequest
@@ -1319,6 +1547,12 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<ListContextStoresResponse> listContextStores(ListContextStoresRequest request);
 
     /**
+     * @param request the request parameters of ListCustomRawEventTopN  ListCustomRawEventTopNRequest
+     * @return ListCustomRawEventTopNResponse
+     */
+    CompletableFuture<ListCustomRawEventTopNResponse> listCustomRawEventTopN(ListCustomRawEventTopNRequest request);
+
+    /**
      * <b>description</b> :
      * <p>Queries data pipelines in a specified workspace by using paging.</p>
      * 
@@ -1358,6 +1592,12 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<ListDigitalEmployeeSkillsResponse> listDigitalEmployeeSkills(ListDigitalEmployeeSkillsRequest request);
 
     /**
+     * @param request the request parameters of ListEscalationPolicies  ListEscalationPoliciesRequest
+     * @return ListEscalationPoliciesResponse
+     */
+    CompletableFuture<ListEscalationPoliciesResponse> listEscalationPolicies(ListEscalationPoliciesRequest request);
+
+    /**
      * @param request the request parameters of ListEventLabelCacheKeys  ListEventLabelCacheKeysRequest
      * @return ListEventLabelCacheKeysResponse
      */
@@ -1368,6 +1608,42 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return ListEventLabelCacheValuesResponse
      */
     CompletableFuture<ListEventLabelCacheValuesResponse> listEventLabelCacheValues(ListEventLabelCacheValuesRequest request);
+
+    /**
+     * <b>description</b> :
+     * <p>Returns the lists of keys for all field types (label, annotation, and resource.tag) at once, grouped by type. This is suitable for loading all autocomplete options on the frontend.</p>
+     * 
+     * @param request the request parameters of ListEventMetaCacheAllKeys  ListEventMetaCacheAllKeysRequest
+     * @return ListEventMetaCacheAllKeysResponse
+     */
+    CompletableFuture<ListEventMetaCacheAllKeysResponse> listEventMetaCacheAllKeys(ListEventMetaCacheAllKeysRequest request);
+
+    /**
+     * <b>description</b> :
+     * <p>Queries the values for a specified key in user event metadata by field type and key, with support for pagination and fuzzy search.</p>
+     * 
+     * @param request the request parameters of ListEventMetaCacheValues  ListEventMetaCacheValuesRequest
+     * @return ListEventMetaCacheValuesResponse
+     */
+    CompletableFuture<ListEventMetaCacheValuesResponse> listEventMetaCacheValues(ListEventMetaCacheValuesRequest request);
+
+    /**
+     * <b>description</b> :
+     * <p>Queries the events associated with a specified incident.</p>
+     * 
+     * @param request the request parameters of ListIncidentEvents  ListIncidentEventsRequest
+     * @return ListIncidentEventsResponse
+     */
+    CompletableFuture<ListIncidentEventsResponse> listIncidentEvents(ListIncidentEventsRequest request);
+
+    /**
+     * <b>description</b> :
+     * <p>Queries the timeline of a specified incident. If no time range is specified, the timeline of the last 30 days is queried by default.</p>
+     * 
+     * @param request the request parameters of ListIncidentTimelines  ListIncidentTimelinesRequest
+     * @return ListIncidentTimelinesResponse
+     */
+    CompletableFuture<ListIncidentTimelinesResponse> listIncidentTimelines(ListIncidentTimelinesRequest request);
 
     /**
      * <b>description</b> :
@@ -1482,6 +1758,12 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<ListMemoryStoresResponse> listMemoryStores(ListMemoryStoresRequest request);
 
     /**
+     * @param request the request parameters of ListMissions  ListMissionsRequest
+     * @return ListMissionsResponse
+     */
+    CompletableFuture<ListMissionsResponse> listMissions(ListMissionsRequest request);
+
+    /**
      * <b>description</b> :
      * <p>Queries notification policies in a specified workspace by using paging and supports fuzzy filtering by name. The response contains a list of NotifyPolicySummary lightweight views.</p>
      * 
@@ -1513,6 +1795,15 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
+     * <p>Retrieves a list of Prometheus view instances.</p>
+     * 
+     * @param request the request parameters of ListPrometheusClusters  ListPrometheusClustersRequest
+     * @return ListPrometheusClustersResponse
+     */
+    CompletableFuture<ListPrometheusClustersResponse> listPrometheusClusters(ListPrometheusClustersRequest request);
+
+    /**
+     * <b>description</b> :
      * <p>Retrieves the list of dashboards for a Managed Service for Prometheus instance.</p>
      * 
      * @param request the request parameters of ListPrometheusDashboards  ListPrometheusDashboardsRequest
@@ -1531,6 +1822,15 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
+     * <p>Creates a site monitoring task.</p>
+     * 
+     * @param request the request parameters of ListPrometheusMetrics  ListPrometheusMetricsRequest
+     * @return ListPrometheusMetricsResponse
+     */
+    CompletableFuture<ListPrometheusMetricsResponse> listPrometheusMetrics(ListPrometheusMetricsRequest request);
+
+    /**
+     * <b>description</b> :
      * <p>Retrieves a list of Prometheus view instances.</p>
      * 
      * @param request the request parameters of ListPrometheusViews  ListPrometheusViewsRequest
@@ -1543,6 +1843,12 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return ListPrometheusVirtualInstancesResponse
      */
     CompletableFuture<ListPrometheusVirtualInstancesResponse> listPrometheusVirtualInstances(ListPrometheusVirtualInstancesRequest request);
+
+    /**
+     * @param request the request parameters of ListRcaTasks  ListRcaTasksRequest
+     * @return ListRcaTasksResponse
+     */
+    CompletableFuture<ListRcaTasksResponse> listRcaTasks(ListRcaTasksRequest request);
 
     /**
      * <b>description</b> :
@@ -1587,10 +1893,31 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<ListSubscriptionsResponse> listSubscriptions(ListSubscriptionsRequest request);
 
     /**
+     * @param request the request parameters of ListTagKeys  ListTagKeysRequest
+     * @return ListTagKeysResponse
+     */
+    CompletableFuture<ListTagKeysResponse> listTagKeys(ListTagKeysRequest request);
+
+    /**
      * @param request the request parameters of ListTagResources  ListTagResourcesRequest
      * @return ListTagResourcesResponse
      */
     CompletableFuture<ListTagResourcesResponse> listTagResources(ListTagResourcesRequest request);
+
+    /**
+     * @param request the request parameters of ListTagValues  ListTagValuesRequest
+     * @return ListTagValuesResponse
+     */
+    CompletableFuture<ListTagValuesResponse> listTagValues(ListTagValuesRequest request);
+
+    /**
+     * <b>description</b> :
+     * <p>Lists sessions.</p>
+     * 
+     * @param request the request parameters of ListThreads  ListThreadsRequest
+     * @return ListThreadsResponse
+     */
+    CompletableFuture<ListThreadsResponse> listThreads(ListThreadsRequest request);
 
     /**
      * @param request the request parameters of ListTransformers  ListTransformersRequest
@@ -1626,10 +1953,22 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<ManageAlertRulesResponse> manageAlertRules(ManageAlertRulesRequest request);
 
     /**
+     * @param request the request parameters of MockSystemEvent  MockSystemEventRequest
+     * @return MockSystemEventResponse
+     */
+    CompletableFuture<MockSystemEventResponse> mockSystemEvent(MockSystemEventRequest request);
+
+    /**
      * @param request the request parameters of OpenCmsService  OpenCmsServiceRequest
      * @return OpenCmsServiceResponse
      */
     CompletableFuture<OpenCmsServiceResponse> openCmsService(OpenCmsServiceRequest request);
+
+    /**
+     * @param request the request parameters of PatchAlertRule  PatchAlertRuleRequest
+     * @return PatchAlertRuleResponse
+     */
+    CompletableFuture<PatchAlertRuleResponse> patchAlertRule(PatchAlertRuleRequest request);
 
     /**
      * <b>description</b> :
@@ -1648,6 +1987,18 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return PreviewNotifyTemplateResponse
      */
     CompletableFuture<PreviewNotifyTemplateResponse> previewNotifyTemplate(PreviewNotifyTemplateRequest request);
+
+    /**
+     * @param request the request parameters of ProxyApiForMemberAccount  ProxyApiForMemberAccountRequest
+     * @return ProxyApiForMemberAccountResponse
+     */
+    CompletableFuture<ProxyApiForMemberAccountResponse> proxyApiForMemberAccount(ProxyApiForMemberAccountRequest request);
+
+    /**
+     * @param request the request parameters of PutIncidentCommand  PutIncidentCommandRequest
+     * @return PutIncidentCommandResponse
+     */
+    CompletableFuture<PutIncidentCommandResponse> putIncidentCommand(PutIncidentCommandRequest request);
 
     /**
      * @param request the request parameters of PutWorkspace  PutWorkspaceRequest
@@ -1722,6 +2073,24 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<SearchMemoriesResponse> searchMemories(SearchMemoriesRequest request);
 
     /**
+     * @param request the request parameters of SendItsmVerifyCode  SendItsmVerifyCodeRequest
+     * @return SendItsmVerifyCodeResponse
+     */
+    CompletableFuture<SendItsmVerifyCodeResponse> sendItsmVerifyCode(SendItsmVerifyCodeRequest request);
+
+    /**
+     * @param request the request parameters of SyncAlertRulesByGroup  SyncAlertRulesByGroupRequest
+     * @return SyncAlertRulesByGroupResponse
+     */
+    CompletableFuture<SyncAlertRulesByGroupResponse> syncAlertRulesByGroup(SyncAlertRulesByGroupRequest request);
+
+    /**
+     * @param request the request parameters of SyncNotifyTargetFromV1Manually  SyncNotifyTargetFromV1ManuallyRequest
+     * @return SyncNotifyTargetFromV1ManuallyResponse
+     */
+    CompletableFuture<SyncNotifyTargetFromV1ManuallyResponse> syncNotifyTargetFromV1Manually(SyncNotifyTargetFromV1ManuallyRequest request);
+
+    /**
      * @param request the request parameters of TagResources  TagResourcesRequest
      * @return TagResourcesResponse
      */
@@ -1786,6 +2155,12 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return UpdateAlertRobotResponse
      */
     CompletableFuture<UpdateAlertRobotResponse> updateAlertRobot(UpdateAlertRobotRequest request);
+
+    /**
+     * @param request the request parameters of UpdateAlertRule  UpdateAlertRuleRequest
+     * @return UpdateAlertRuleResponse
+     */
+    CompletableFuture<UpdateAlertRuleResponse> updateAlertRule(UpdateAlertRuleRequest request);
 
     /**
      * @param request the request parameters of UpdateAlertWebhook  UpdateAlertWebhookRequest
@@ -1895,6 +2270,12 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<UpdateMemoryStoreResponse> updateMemoryStore(UpdateMemoryStoreRequest request);
 
     /**
+     * @param request the request parameters of UpdateMission  UpdateMissionRequest
+     * @return UpdateMissionResponse
+     */
+    CompletableFuture<UpdateMissionResponse> updateMission(UpdateMissionRequest request);
+
+    /**
      * <b>description</b> :
      * <p>Updates a notification policy by using the workspace and the request body that includes the UUID and version. The version is an optimistic lock version number and must match the current record in the backend. Otherwise, an OptimisticLockFailed error is returned. After the update succeeds, the latest policy details are returned.</p>
      * 
@@ -1968,6 +2349,15 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return UpdateSubscriptionResponse
      */
     CompletableFuture<UpdateSubscriptionResponse> updateSubscription(UpdateSubscriptionRequest request);
+
+    /**
+     * <b>description</b> :
+     * <p>Updates a session.</p>
+     * 
+     * @param request the request parameters of UpdateThread  UpdateThreadRequest
+     * @return UpdateThreadResponse
+     */
+    CompletableFuture<UpdateThreadResponse> updateThread(UpdateThreadRequest request);
 
     /**
      * @param request the request parameters of UpdateTransformer  UpdateTransformerRequest

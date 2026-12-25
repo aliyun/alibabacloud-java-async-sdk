@@ -158,10 +158,7 @@ public class AlertRuleTemplateApplyRecord extends TeaModel {
         } 
 
         /**
-         * <p>The effective configuration for the rule application.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>{&quot;workspace&quot;:&quot;ws-1&quot;,&quot;displayName&quot;:&quot;CPU alert&quot;}</p>
+         * applyConfig.
          */
         public Builder applyConfig(String applyConfig) {
             this.applyConfig = applyConfig;
@@ -169,10 +166,7 @@ public class AlertRuleTemplateApplyRecord extends TeaModel {
         }
 
         /**
-         * <p>The time when the record was created.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>1680861352600</p>
+         * gmtCreate.
          */
         public Builder gmtCreate(Long gmtCreate) {
             this.gmtCreate = gmtCreate;
@@ -180,10 +174,7 @@ public class AlertRuleTemplateApplyRecord extends TeaModel {
         }
 
         /**
-         * <p>The time when the record was updated.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>1680861352600</p>
+         * gmtModified.
          */
         public Builder gmtModified(Long gmtModified) {
             this.gmtModified = gmtModified;
@@ -191,10 +182,7 @@ public class AlertRuleTemplateApplyRecord extends TeaModel {
         }
 
         /**
-         * <p>The record ID.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>1</p>
+         * id.
          */
         public Builder id(Long id) {
             this.id = id;
@@ -202,10 +190,7 @@ public class AlertRuleTemplateApplyRecord extends TeaModel {
         }
 
         /**
-         * <p>The region ID.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>cn-hangzhou</p>
+         * regionId.
          */
         public Builder regionId(String regionId) {
             this.regionId = regionId;
@@ -213,10 +198,7 @@ public class AlertRuleTemplateApplyRecord extends TeaModel {
         }
 
         /**
-         * <p>The rule ID.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>12345</p>
+         * ruleId.
          */
         public Builder ruleId(String ruleId) {
             this.ruleId = ruleId;
@@ -224,10 +206,7 @@ public class AlertRuleTemplateApplyRecord extends TeaModel {
         }
 
         /**
-         * <p>The status.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>SUCCESS</p>
+         * status.
          */
         public Builder status(String status) {
             this.status = status;
@@ -235,10 +214,7 @@ public class AlertRuleTemplateApplyRecord extends TeaModel {
         }
 
         /**
-         * <p>The UUID of the alert rule template.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>template-prometheus-ack-node-cpu-usage-exceeds-85</p>
+         * templateUuid.
          */
         public Builder templateUuid(String templateUuid) {
             this.templateUuid = templateUuid;
@@ -246,10 +222,7 @@ public class AlertRuleTemplateApplyRecord extends TeaModel {
         }
 
         /**
-         * <p>The user ID.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>1654218965343050</p>
+         * userId.
          */
         public Builder userId(String userId) {
             this.userId = userId;

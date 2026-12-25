@@ -80,7 +80,7 @@ public class IncidentContactStruct extends TeaModel {
         } 
 
         /**
-         * <p>The channel list.</p>
+         * channel.
          */
         public Builder channel(java.util.List<String> channel) {
             this.channel = channel;
@@ -88,10 +88,7 @@ public class IncidentContactStruct extends TeaModel {
         }
 
         /**
-         * <p>The contact ID.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>627415</p>
+         * contactId.
          */
         public Builder contactId(String contactId) {
             this.contactId = contactId;
@@ -99,10 +96,7 @@ public class IncidentContactStruct extends TeaModel {
         }
 
         /**
-         * <p>The contact type.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>GROUP</p>
+         * contactType.
          */
         public Builder contactType(String contactType) {
             this.contactType = contactType;

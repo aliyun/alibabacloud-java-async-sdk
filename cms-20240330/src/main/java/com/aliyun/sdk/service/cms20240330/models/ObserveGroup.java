@@ -41,6 +41,9 @@ public class ObserveGroup extends TeaModel {
     @com.aliyun.core.annotation.NameInMap("groupId")
     private String groupId;
 
+    @com.aliyun.core.annotation.NameInMap("groupKind")
+    private String groupKind;
+
     @com.aliyun.core.annotation.NameInMap("groupName")
     private String groupName;
 
@@ -89,6 +92,7 @@ public class ObserveGroup extends TeaModel {
         this.extraInfo = builder.extraInfo;
         this.favorited = builder.favorited;
         this.groupId = builder.groupId;
+        this.groupKind = builder.groupKind;
         this.groupName = builder.groupName;
         this.groupType = builder.groupType;
         this.health = builder.health;
@@ -170,6 +174,13 @@ public class ObserveGroup extends TeaModel {
      */
     public String getGroupId() {
         return this.groupId;
+    }
+
+    /**
+     * @return groupKind
+     */
+    public String getGroupKind() {
+        return this.groupKind;
     }
 
     /**
@@ -272,6 +283,7 @@ public class ObserveGroup extends TeaModel {
         private String extraInfo; 
         private Boolean favorited; 
         private String groupId; 
+        private String groupKind; 
         private String groupName; 
         private String groupType; 
         private Integer health; 
@@ -298,6 +310,7 @@ public class ObserveGroup extends TeaModel {
             this.extraInfo = model.extraInfo;
             this.favorited = model.favorited;
             this.groupId = model.groupId;
+            this.groupKind = model.groupKind;
             this.groupName = model.groupName;
             this.groupType = model.groupType;
             this.health = model.health;
@@ -374,6 +387,14 @@ public class ObserveGroup extends TeaModel {
          */
         public Builder groupId(String groupId) {
             this.groupId = groupId;
+            return this;
+        }
+
+        /**
+         * <p>og 为旧版观测分组（默认）；wog 为仅在所属 workspace Entity Store 内生效的观测分组。创建后不可变。</p>
+         */
+        public Builder groupKind(String groupKind) {
+            this.groupKind = groupKind;
             return this;
         }
 

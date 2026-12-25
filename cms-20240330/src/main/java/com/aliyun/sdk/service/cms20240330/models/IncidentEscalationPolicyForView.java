@@ -233,7 +233,7 @@ public class IncidentEscalationPolicyForView extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the policy is enabled.</p>
+         * <p>Specifies whether it is enabled.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -244,7 +244,7 @@ public class IncidentEscalationPolicyForView extends TeaModel {
         }
 
         /**
-         * <p>The list of escalation stages.</p>
+         * <p>The list of upgrade stages.</p>
          */
         public Builder escalationStageList(java.util.List<IncidentEscalationStageForView> escalationStageList) {
             this.escalationStageList = escalationStageList;
@@ -264,11 +264,11 @@ public class IncidentEscalationPolicyForView extends TeaModel {
         }
 
         /**
-         * <p>The owner type.</p>
+         * <p>The owner type. Valid values:</p>
          * <ul>
-         * <li><p><strong>USER</strong>: User. This is the default value.</p>
+         * <li><p><strong>USER</strong>: user type. This is the default value.</p>
          * </li>
-         * <li><p><strong>APP</strong>: Application.</p>
+         * <li><p><strong>APP</strong>: app type.</p>
          * </li>
          * </ul>
          * 
@@ -303,7 +303,7 @@ public class IncidentEscalationPolicyForView extends TeaModel {
         }
 
         /**
-         * <p>The source type of the synchronization policy.</p>
+         * <p>The synchronization policy, which indicates the source type.</p>
          * 
          * <strong>example:</strong>
          * <p>&quot;ARMS&quot;</p>
@@ -347,7 +347,7 @@ public class IncidentEscalationPolicyForView extends TeaModel {
         }
 
         /**
-         * <p>The workspace.</p>
+         * <p>The workspace to which it belongs.</p>
          * 
          * <strong>example:</strong>
          * <p>&quot;ws-xyz789&quot;</p>

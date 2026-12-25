@@ -72,7 +72,7 @@ public class Tag extends TeaModel {
          * <p>The tag key.</p>
          * 
          * <strong>example:</strong>
-         * <p>env</p>
+         * <p>test-key</p>
          */
         public Builder key(String key) {
             this.key = key;
@@ -83,7 +83,7 @@ public class Tag extends TeaModel {
          * <p>The tag value.</p>
          * 
          * <strong>example:</strong>
-         * <p>test</p>
+         * <p>test-value</p>
          */
         public Builder value(String value) {
             this.value = value;

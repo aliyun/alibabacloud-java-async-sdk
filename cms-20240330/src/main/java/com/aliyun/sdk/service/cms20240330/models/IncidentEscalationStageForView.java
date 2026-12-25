@@ -134,9 +134,6 @@ public class IncidentEscalationStageForView extends TeaModel {
 
         /**
          * <p>The number of loop notifications.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>3</p>
          */
         public Builder cycleNotifyCount(Integer cycleNotifyCount) {
             this.cycleNotifyCount = cycleNotifyCount;
@@ -145,9 +142,6 @@ public class IncidentEscalationStageForView extends TeaModel {
 
         /**
          * <p>The loop notification interval.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>5</p>
          */
         public Builder cycleNotifyInterval(Integer cycleNotifyInterval) {
             this.cycleNotifyInterval = cycleNotifyInterval;
@@ -165,9 +159,6 @@ public class IncidentEscalationStageForView extends TeaModel {
         /**
          * <p>The stage index.</p>
          * <p>This parameter is required.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>1</p>
          */
         public Builder index(Integer index) {
             this.index = index;
@@ -184,9 +175,6 @@ public class IncidentEscalationStageForView extends TeaModel {
 
         /**
          * <p>The target event state.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>&quot;Open&quot;</p>
          */
         public Builder targetIncidentState(String targetIncidentState) {
             this.targetIncidentState = targetIncidentState;
@@ -195,9 +183,6 @@ public class IncidentEscalationStageForView extends TeaModel {
 
         /**
          * <p>The trigger delay time.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>30</p>
          */
         public Builder triggerDelay(Integer triggerDelay) {
             this.triggerDelay = triggerDelay;
