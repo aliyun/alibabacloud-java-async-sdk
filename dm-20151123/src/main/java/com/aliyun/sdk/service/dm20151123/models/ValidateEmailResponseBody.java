@@ -20,6 +20,9 @@ public class ValidateEmailResponseBody extends TeaModel {
     @com.aliyun.core.annotation.NameInMap("DomainPart")
     private String domainPart;
 
+    @com.aliyun.core.annotation.NameInMap("IsAsync")
+    private Boolean isAsync;
+
     @com.aliyun.core.annotation.NameInMap("IsFreeMail")
     private Boolean isFreeMail;
 
@@ -42,6 +45,7 @@ public class ValidateEmailResponseBody extends TeaModel {
 
     private ValidateEmailResponseBody(Builder builder) {
         this.domainPart = builder.domainPart;
+        this.isAsync = builder.isAsync;
         this.isFreeMail = builder.isFreeMail;
         this.localPart = builder.localPart;
         this.provider = builder.provider;
@@ -67,6 +71,13 @@ public class ValidateEmailResponseBody extends TeaModel {
      */
     public String getDomainPart() {
         return this.domainPart;
+    }
+
+    /**
+     * @return isAsync
+     */
+    public Boolean getIsAsync() {
+        return this.isAsync;
     }
 
     /**
@@ -113,6 +124,7 @@ public class ValidateEmailResponseBody extends TeaModel {
 
     public static final class Builder {
         private String domainPart; 
+        private Boolean isAsync; 
         private Boolean isFreeMail; 
         private String localPart; 
         private String provider; 
@@ -125,6 +137,7 @@ public class ValidateEmailResponseBody extends TeaModel {
 
         private Builder(ValidateEmailResponseBody model) {
             this.domainPart = model.domainPart;
+            this.isAsync = model.isAsync;
             this.isFreeMail = model.isFreeMail;
             this.localPart = model.localPart;
             this.provider = model.provider;
@@ -145,6 +158,17 @@ public class ValidateEmailResponseBody extends TeaModel {
         }
 
         /**
+         * <p>Indicates whether the request has been transferred to the server-side asynchronous processing workflow.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>false</p>
+         */
+        public Builder isAsync(Boolean isAsync) {
+            this.isAsync = isAsync;
+            return this;
+        }
+
+        /**
          * <p>Indicates whether the address is a free email address.</p>
          * 
          * <strong>example:</strong>
@@ -159,7 +183,7 @@ public class ValidateEmailResponseBody extends TeaModel {
          * <p>The local part of the email address parsed through syntax validation. The value is converted to lowercase and the plus sign part is removed.</p>
          * 
          * <strong>example:</strong>
-         * <p>xxx</p>
+         * <p>bsldzpdfugo734</p>
          */
         public Builder localPart(String localPart) {
             this.localPart = localPart;

@@ -216,7 +216,7 @@ public class CreateTemplateRequest extends Request {
         } 
 
         /**
-         * <p><strong>[Deprecated]</strong> This parameter is deprecated and retained for backward compatibility.</p>
+         * <p><strong>[Deprecated]</strong> This parameter is retained for backward compatibility.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -237,7 +237,7 @@ public class CreateTemplateRequest extends Request {
         }
 
         /**
-         * <p><strong>[Deprecated]</strong> This parameter is deprecated and retained for backward compatibility.</p>
+         * <p><strong>[Deprecated]</strong> This parameter is retained for backward compatibility.</p>
          * 
          * <strong>example:</strong>
          * <p>Abandoned, historical reasons for compatibility</p>
@@ -267,7 +267,7 @@ public class CreateTemplateRequest extends Request {
         }
 
         /**
-         * <p><strong>[Deprecated]</strong> This parameter is deprecated and retained for backward compatibility.</p>
+         * <p><strong>[Deprecated]</strong> This parameter is retained for backward compatibility.</p>
          * 
          * <strong>example:</strong>
          * <p>Abandoned, historical reasons for compatibility</p>
@@ -279,7 +279,7 @@ public class CreateTemplateRequest extends Request {
         }
 
         /**
-         * <p><strong>[Deprecated]</strong> This parameter is deprecated and retained for backward compatibility.</p>
+         * <p><strong>[Deprecated]</strong> This parameter is retained for backward compatibility.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>

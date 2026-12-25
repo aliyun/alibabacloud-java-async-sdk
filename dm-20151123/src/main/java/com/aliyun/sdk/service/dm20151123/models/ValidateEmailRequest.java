@@ -26,6 +26,10 @@ public class ValidateEmailRequest extends Request {
     private String region;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("AsyncOnRateLimit")
+    private Boolean asyncOnRateLimit;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("CheckGraylist")
     private Boolean checkGraylist;
 
@@ -46,6 +50,7 @@ public class ValidateEmailRequest extends Request {
         super(builder);
         this.regionId = builder.regionId;
         this.region = builder.region;
+        this.asyncOnRateLimit = builder.asyncOnRateLimit;
         this.checkGraylist = builder.checkGraylist;
         this.email = builder.email;
         this.probeType = builder.probeType;
@@ -80,6 +85,13 @@ public class ValidateEmailRequest extends Request {
     }
 
     /**
+     * @return asyncOnRateLimit
+     */
+    public Boolean getAsyncOnRateLimit() {
+        return this.asyncOnRateLimit;
+    }
+
+    /**
      * @return checkGraylist
      */
     public Boolean getCheckGraylist() {
@@ -110,6 +122,7 @@ public class ValidateEmailRequest extends Request {
     public static final class Builder extends Request.Builder<ValidateEmailRequest, Builder> {
         private String regionId; 
         private String region; 
+        private Boolean asyncOnRateLimit; 
         private Boolean checkGraylist; 
         private String email; 
         private String probeType; 
@@ -123,6 +136,7 @@ public class ValidateEmailRequest extends Request {
             super(request);
             this.regionId = request.regionId;
             this.region = request.region;
+            this.asyncOnRateLimit = request.asyncOnRateLimit;
             this.checkGraylist = request.checkGraylist;
             this.email = request.email;
             this.probeType = request.probeType;
@@ -144,6 +158,18 @@ public class ValidateEmailRequest extends Request {
         public Builder region(String region) {
             this.putHostParameter("Region", region);
             this.region = region;
+            return this;
+        }
+
+        /**
+         * <p>Specifies whether to allow requests to be transferred to an asynchronous queue for delayed processing when the IP pool rate limit is reached.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>false</p>
+         */
+        public Builder asyncOnRateLimit(Boolean asyncOnRateLimit) {
+            this.putQueryParameter("AsyncOnRateLimit", asyncOnRateLimit);
+            this.asyncOnRateLimit = asyncOnRateLimit;
             return this;
         }
 
