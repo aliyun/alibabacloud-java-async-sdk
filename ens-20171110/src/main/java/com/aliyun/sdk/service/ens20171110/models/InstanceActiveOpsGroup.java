@@ -54,7 +54,7 @@ public class InstanceActiveOpsGroup extends TeaModel {
         } 
 
         /**
-         * <p>the instance list of instance active group</p>
+         * InstanceIds.
          */
         public Builder instanceIds(java.util.List<String> instanceIds) {
             this.instanceIds = instanceIds;

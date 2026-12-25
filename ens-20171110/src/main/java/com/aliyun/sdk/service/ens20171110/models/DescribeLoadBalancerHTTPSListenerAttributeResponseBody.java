@@ -17,6 +17,18 @@ import com.aliyun.sdk.gateway.pop.models.*;
  * <p>DescribeLoadBalancerHTTPSListenerAttributeResponseBody</p>
  */
 public class DescribeLoadBalancerHTTPSListenerAttributeResponseBody extends TeaModel {
+    @com.aliyun.core.annotation.NameInMap("AclIds")
+    private java.util.List<String> aclIds;
+
+    @com.aliyun.core.annotation.NameInMap("AclOpStatus")
+    private String aclOpStatus;
+
+    @com.aliyun.core.annotation.NameInMap("AclStatus")
+    private String aclStatus;
+
+    @com.aliyun.core.annotation.NameInMap("AclType")
+    private String aclType;
+
     @com.aliyun.core.annotation.NameInMap("BackendServerPort")
     private Integer backendServerPort;
 
@@ -84,6 +96,10 @@ public class DescribeLoadBalancerHTTPSListenerAttributeResponseBody extends TeaM
     private Integer unhealthyThreshold;
 
     private DescribeLoadBalancerHTTPSListenerAttributeResponseBody(Builder builder) {
+        this.aclIds = builder.aclIds;
+        this.aclOpStatus = builder.aclOpStatus;
+        this.aclStatus = builder.aclStatus;
+        this.aclType = builder.aclType;
         this.backendServerPort = builder.backendServerPort;
         this.bandwidth = builder.bandwidth;
         this.description = builder.description;
@@ -118,6 +134,34 @@ public class DescribeLoadBalancerHTTPSListenerAttributeResponseBody extends TeaM
 
     public Builder toBuilder() {
         return new Builder(this);
+    }
+
+    /**
+     * @return aclIds
+     */
+    public java.util.List<String> getAclIds() {
+        return this.aclIds;
+    }
+
+    /**
+     * @return aclOpStatus
+     */
+    public String getAclOpStatus() {
+        return this.aclOpStatus;
+    }
+
+    /**
+     * @return aclStatus
+     */
+    public String getAclStatus() {
+        return this.aclStatus;
+    }
+
+    /**
+     * @return aclType
+     */
+    public String getAclType() {
+        return this.aclType;
     }
 
     /**
@@ -275,6 +319,10 @@ public class DescribeLoadBalancerHTTPSListenerAttributeResponseBody extends TeaM
     }
 
     public static final class Builder {
+        private java.util.List<String> aclIds; 
+        private String aclOpStatus; 
+        private String aclStatus; 
+        private String aclType; 
         private Integer backendServerPort; 
         private Integer bandwidth; 
         private String description; 
@@ -302,6 +350,10 @@ public class DescribeLoadBalancerHTTPSListenerAttributeResponseBody extends TeaM
         } 
 
         private Builder(DescribeLoadBalancerHTTPSListenerAttributeResponseBody model) {
+            this.aclIds = model.aclIds;
+            this.aclOpStatus = model.aclOpStatus;
+            this.aclStatus = model.aclStatus;
+            this.aclType = model.aclType;
             this.backendServerPort = model.backendServerPort;
             this.bandwidth = model.bandwidth;
             this.description = model.description;
@@ -325,6 +377,50 @@ public class DescribeLoadBalancerHTTPSListenerAttributeResponseBody extends TeaM
             this.status = model.status;
             this.unhealthyThreshold = model.unhealthyThreshold;
         } 
+
+        /**
+         * <p>The list of access control policy group IDs associated with the listener. Each element is a policy group ID that starts with <code>lbacl-</code>.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>[&quot;lbacl-5l6z7htcvy5hjrrfap2gt9vxb&quot;]</p>
+         */
+        public Builder aclIds(java.util.List<String> aclIds) {
+            this.aclIds = aclIds;
+            return this;
+        }
+
+        /**
+         * <p>The synchronization status of the ACL entries associated with the listener. Valid values: <code>success</code>: synchronized. <code>pending</code>: pending synchronization. <code>failed</code>: synchronization failed. This field does not indicate the result of starting or stopping the listener or enabling or disabling access control.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>success</p>
+         */
+        public Builder aclOpStatus(String aclOpStatus) {
+            this.aclOpStatus = aclOpStatus;
+            return this;
+        }
+
+        /**
+         * <p>Indicates whether access control is enabled for the listener. Valid values: <code>on</code>: enabled. <code>off</code>: disabled.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>on</p>
+         */
+        public Builder aclStatus(String aclStatus) {
+            this.aclStatus = aclStatus;
+            return this;
+        }
+
+        /**
+         * <p>The access control type. Valid values: <code>white</code>: whitelist. Only access from sources that match the policy group entries is allowed. <code>black</code>: blacklist. Access from sources that match the policy group entries is denied. This field is empty if not configured.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>white</p>
+         */
+        public Builder aclType(String aclType) {
+            this.aclType = aclType;
+            return this;
+        }
 
         /**
          * <p>The port used by the backend server of the load balancer instance. Valid values: <strong>1</strong> to <strong>65535</strong>.</p>

@@ -18,6 +18,18 @@ import com.aliyun.sdk.gateway.pop.models.*;
  */
 public class SetLoadBalancerHTTPListenerAttributeRequest extends Request {
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("AclIds")
+    private java.util.List<String> aclIds;
+
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("AclStatus")
+    private String aclStatus;
+
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("AclType")
+    private String aclType;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("Description")
     @com.aliyun.core.annotation.Validation(maxLength = 80, minLength = 1)
     private String description;
@@ -99,6 +111,9 @@ public class SetLoadBalancerHTTPListenerAttributeRequest extends Request {
 
     private SetLoadBalancerHTTPListenerAttributeRequest(Builder builder) {
         super(builder);
+        this.aclIds = builder.aclIds;
+        this.aclStatus = builder.aclStatus;
+        this.aclType = builder.aclType;
         this.description = builder.description;
         this.healthCheck = builder.healthCheck;
         this.healthCheckConnectPort = builder.healthCheckConnectPort;
@@ -129,6 +144,27 @@ public class SetLoadBalancerHTTPListenerAttributeRequest extends Request {
 @Override
     public Builder toBuilder() {
         return new Builder(this);
+    }
+
+    /**
+     * @return aclIds
+     */
+    public java.util.List<String> getAclIds() {
+        return this.aclIds;
+    }
+
+    /**
+     * @return aclStatus
+     */
+    public String getAclStatus() {
+        return this.aclStatus;
+    }
+
+    /**
+     * @return aclType
+     */
+    public String getAclType() {
+        return this.aclType;
     }
 
     /**
@@ -251,6 +287,9 @@ public class SetLoadBalancerHTTPListenerAttributeRequest extends Request {
     }
 
     public static final class Builder extends Request.Builder<SetLoadBalancerHTTPListenerAttributeRequest, Builder> {
+        private java.util.List<String> aclIds; 
+        private String aclStatus; 
+        private String aclType; 
         private String description; 
         private String healthCheck; 
         private Integer healthCheckConnectPort; 
@@ -275,6 +314,9 @@ public class SetLoadBalancerHTTPListenerAttributeRequest extends Request {
 
         private Builder(SetLoadBalancerHTTPListenerAttributeRequest request) {
             super(request);
+            this.aclIds = request.aclIds;
+            this.aclStatus = request.aclStatus;
+            this.aclType = request.aclType;
             this.description = request.description;
             this.healthCheck = request.healthCheck;
             this.healthCheckConnectPort = request.healthCheckConnectPort;
@@ -293,6 +335,43 @@ public class SetLoadBalancerHTTPListenerAttributeRequest extends Request {
             this.unhealthyThreshold = request.unhealthyThreshold;
             this.xForwardedFor = request.xForwardedFor;
         } 
+
+        /**
+         * <p>The complete list of access control policy group IDs to associate. Specify this parameter only when <code>AclStatus</code> is set to <code>on</code>. You must specify 1 to 3 different policy group IDs. This list replaces the original associations instead of appending to them.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>[&quot;lbacl-5l6z7htcvy5hjrrfap2gt9vxb&quot;]</p>
+         */
+        public Builder aclIds(java.util.List<String> aclIds) {
+            String aclIdsShrink = shrink(aclIds, "AclIds", "json");
+            this.putQueryParameter("AclIds", aclIdsShrink);
+            this.aclIds = aclIds;
+            return this;
+        }
+
+        /**
+         * <p>The access control status. <code>on</code>: enables or updates access control. You must specify both <code>AclType</code> and <code>AclIds</code>. <code>off</code>: disables access control and dissociates all policy groups. Do not specify <code>AclType</code> or <code>AclIds</code>. If none of the three parameters are specified, the original access control configuration remains unchanged.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>on</p>
+         */
+        public Builder aclStatus(String aclStatus) {
+            this.putQueryParameter("AclStatus", aclStatus);
+            this.aclStatus = aclStatus;
+            return this;
+        }
+
+        /**
+         * <p>The access control type. <code>white</code>: whitelist, which allows only access from sources that match the policy group entries. <code>black</code>: blacklist, which denies access from sources that match the policy group entries. Specify this parameter only when <code>AclStatus</code> is set to <code>on</code>. This parameter is required when <code>AclStatus</code> is set to <code>on</code>.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>white</p>
+         */
+        public Builder aclType(String aclType) {
+            this.putQueryParameter("AclType", aclType);
+            this.aclType = aclType;
+            return this;
+        }
 
         /**
          * <p>The listener name. The name must be <strong>1</strong> to <strong>80</strong> characters in length.</p>

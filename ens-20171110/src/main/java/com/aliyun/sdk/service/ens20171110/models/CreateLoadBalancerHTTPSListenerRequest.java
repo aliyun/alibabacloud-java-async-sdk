@@ -18,6 +18,18 @@ import com.aliyun.sdk.gateway.pop.models.*;
  */
 public class CreateLoadBalancerHTTPSListenerRequest extends Request {
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("AclIds")
+    private java.util.List<String> aclIds;
+
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("AclStatus")
+    private String aclStatus;
+
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("AclType")
+    private String aclType;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("BackendServerPort")
     @com.aliyun.core.annotation.Validation(maximum = 65535, minimum = 1)
     private Integer backendServerPort;
@@ -128,6 +140,9 @@ public class CreateLoadBalancerHTTPSListenerRequest extends Request {
 
     private CreateLoadBalancerHTTPSListenerRequest(Builder builder) {
         super(builder);
+        this.aclIds = builder.aclIds;
+        this.aclStatus = builder.aclStatus;
+        this.aclType = builder.aclType;
         this.backendServerPort = builder.backendServerPort;
         this.cookie = builder.cookie;
         this.cookieTimeout = builder.cookieTimeout;
@@ -164,6 +179,27 @@ public class CreateLoadBalancerHTTPSListenerRequest extends Request {
 @Override
     public Builder toBuilder() {
         return new Builder(this);
+    }
+
+    /**
+     * @return aclIds
+     */
+    public java.util.List<String> getAclIds() {
+        return this.aclIds;
+    }
+
+    /**
+     * @return aclStatus
+     */
+    public String getAclStatus() {
+        return this.aclStatus;
+    }
+
+    /**
+     * @return aclType
+     */
+    public String getAclType() {
+        return this.aclType;
     }
 
     /**
@@ -328,6 +364,9 @@ public class CreateLoadBalancerHTTPSListenerRequest extends Request {
     }
 
     public static final class Builder extends Request.Builder<CreateLoadBalancerHTTPSListenerRequest, Builder> {
+        private java.util.List<String> aclIds; 
+        private String aclStatus; 
+        private String aclType; 
         private Integer backendServerPort; 
         private String cookie; 
         private Integer cookieTimeout; 
@@ -358,6 +397,9 @@ public class CreateLoadBalancerHTTPSListenerRequest extends Request {
 
         private Builder(CreateLoadBalancerHTTPSListenerRequest request) {
             super(request);
+            this.aclIds = request.aclIds;
+            this.aclStatus = request.aclStatus;
+            this.aclType = request.aclType;
             this.backendServerPort = request.backendServerPort;
             this.cookie = request.cookie;
             this.cookieTimeout = request.cookieTimeout;
@@ -384,7 +426,44 @@ public class CreateLoadBalancerHTTPSListenerRequest extends Request {
         } 
 
         /**
-         * <p>The backend port that is used by the ELB instance. Valid values: <strong>1</strong> to <strong>65535</strong>.</p>
+         * <p>The IDs of the access control policy groups to be associated. This parameter is required when AclStatus is set to on. You must specify 1 to 3 different policy group IDs.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>[&quot;lbacl-5l6z7htcvy5hjrrfap2gt9vxb&quot;]</p>
+         */
+        public Builder aclIds(java.util.List<String> aclIds) {
+            String aclIdsShrink = shrink(aclIds, "AclIds", "json");
+            this.putQueryParameter("AclIds", aclIdsShrink);
+            this.aclIds = aclIds;
+            return this;
+        }
+
+        /**
+         * <p>Specifies whether to enable access control. Valid values: on: enables access control. You must also specify AclType and AclIds. off: disables access control. This is the default value.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>on</p>
+         */
+        public Builder aclStatus(String aclStatus) {
+            this.putQueryParameter("AclStatus", aclStatus);
+            this.aclStatus = aclStatus;
+            return this;
+        }
+
+        /**
+         * <p>The type of access control. Valid values: white: whitelist. Only requests from sources that match the entries in the policy group are allowed. black: blacklist. Requests from sources that match the entries in the policy group are denied. This parameter is required when AclStatus is set to on.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>white</p>
+         */
+        public Builder aclType(String aclType) {
+            this.putQueryParameter("AclType", aclType);
+            this.aclType = aclType;
+            return this;
+        }
+
+        /**
+         * <p>The backend port used by the load balancing instance. Valid values: <strong>1</strong> to <strong>65535</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>8080</p>
@@ -396,9 +475,9 @@ public class CreateLoadBalancerHTTPSListenerRequest extends Request {
         }
 
         /**
-         * <p>The cookie that is configured on the server. The cookie must be <strong>1</strong> to <strong>200</strong> characters in length and contain only ASCII characters and digits.</p>
+         * <p>The cookie configured on the server. The cookie must be <strong>1</strong> to <strong>200</strong> characters in length and can contain only ASCII letters and digits.</p>
          * <blockquote>
-         * <p>This parameter is required if you set StickySession to on and StickySessionType to server.</p>
+         * <p>This parameter is required when StickySession is set to on and StickySessionType is set to server.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -411,9 +490,9 @@ public class CreateLoadBalancerHTTPSListenerRequest extends Request {
         }
 
         /**
-         * <p>The timeout period of a cookie. Valid values: <strong>1</strong> to <strong>86400</strong>. Unit: seconds.</p>
+         * <p>The timeout period of the cookie. Valid values: <strong>1</strong> to <strong>86400</strong>. Unit: seconds.</p>
          * <blockquote>
-         * <p>This parameter is required if you set StickySession to on and StickySessionType to insert.</p>
+         * <p>This parameter is required when StickySession is set to on and StickySessionType is set to insert.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -428,7 +507,7 @@ public class CreateLoadBalancerHTTPSListenerRequest extends Request {
         /**
          * <p>The description of the listener. The description must be <strong>1</strong> to <strong>80</strong> characters in length.</p>
          * <blockquote>
-         * <p>The value cannot start with <code>http://</code> or <code>https://</code>.</p>
+         * <p>The description cannot start with <code>http://</code> or <code>https://</code>.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -441,7 +520,7 @@ public class CreateLoadBalancerHTTPSListenerRequest extends Request {
         }
 
         /**
-         * <p>The listener port that is used to redirect HTTP requests to HTTPS.</p>
+         * <p>The redirection port used to forward HTTP requests to HTTPS.</p>
          * 
          * <strong>example:</strong>
          * <p>443</p>
@@ -453,12 +532,10 @@ public class CreateLoadBalancerHTTPSListenerRequest extends Request {
         }
 
         /**
-         * <p>Indicates whether the health check feature is enabled. Valid values:</p>
+         * <p>Specifies whether to enable the health check. Valid values:</p>
          * <ul>
-         * <li><p><strong>on</strong></p>
-         * </li>
-         * <li><p><strong>off</strong></p>
-         * </li>
+         * <li><strong>on</strong>: enables the health check.</li>
+         * <li><strong>off</strong>: disables the health check.</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 
@@ -472,9 +549,9 @@ public class CreateLoadBalancerHTTPSListenerRequest extends Request {
         }
 
         /**
-         * <p>The port that is used for health checks. Valid values: <strong>1</strong> to <strong>65535</strong>. If you leave this parameter empty, the port specified by BackendServerPort is used for health checks.</p>
+         * <p>The port used for the health check. Valid values: <strong>1</strong> to <strong>65535</strong>. If you do not set this parameter, the backend service port (BackendServerPort) is used.</p>
          * <blockquote>
-         * <p>This parameter takes effect only if you set HealthCheck to on.</p>
+         * <p>This parameter takes effect only when HealthCheck is set to on.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -487,9 +564,9 @@ public class CreateLoadBalancerHTTPSListenerRequest extends Request {
         }
 
         /**
-         * <p>The domain name that you want to use for health checks.</p>
+         * <p>The domain name used for the health check.</p>
          * <blockquote>
-         * <p>This parameter takes effect only if you set HealthCheck to on.</p>
+         * <p>This parameter takes effect only when HealthCheck is set to on.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -502,19 +579,15 @@ public class CreateLoadBalancerHTTPSListenerRequest extends Request {
         }
 
         /**
-         * <p>The HTTP status code for a successful health check. Valid values:</p>
+         * <p>The HTTP status codes that indicate a successful health check. Valid values:</p>
          * <ul>
-         * <li><p><strong>http_2xx</strong> (default)</p>
-         * </li>
-         * <li><p><strong>http_3xx</strong></p>
-         * </li>
-         * <li><p><strong>http_4xx</strong></p>
-         * </li>
-         * <li><p><strong>http_5xx</strong></p>
-         * </li>
+         * <li><strong>http_2xx</strong> (default).</li>
+         * <li><strong>http_3xx</strong>.</li>
+         * <li><strong>http_4xx</strong>.</li>
+         * <li><strong>http_5xx</strong>.</li>
          * </ul>
          * <blockquote>
-         * <p>This parameter takes effect only if you set HealthCheck to on.</p>
+         * <p>This parameter takes effect only when HealthCheck is set to on.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -527,9 +600,9 @@ public class CreateLoadBalancerHTTPSListenerRequest extends Request {
         }
 
         /**
-         * <p>The interval at which health checks are performed. Valid values: <strong>1</strong> to <strong>50</strong>. Default value: <strong>2</strong>. Unit: seconds.</p>
+         * <p>The interval between two consecutive health checks. Valid values: <strong>1</strong> to <strong>50</strong>. Default value: <strong>2</strong>. Unit: seconds.</p>
          * <blockquote>
-         * <p>This parameter takes effect only if you set HealthCheck to on.</p>
+         * <p>This parameter takes effect only when HealthCheck is set to on.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -542,15 +615,13 @@ public class CreateLoadBalancerHTTPSListenerRequest extends Request {
         }
 
         /**
-         * <p>The HTTP request method for health checks. Valid values:</p>
+         * <p>The health check method used for HTTP health checks. Valid values:</p>
          * <ul>
-         * <li><p><strong>head</strong> (default): requests the head of the page.</p>
-         * </li>
-         * <li><p><strong>get</strong>: requests the specified part of the page and returns the entity body.</p>
-         * </li>
+         * <li><strong>head</strong>: requests only the header of the page. This is the default value.</li>
+         * <li><strong>get</strong>: requests the specified page information and returns the entity body.</li>
          * </ul>
          * <blockquote>
-         * <p>This parameter takes effect only if the HealthCheck parameter is set to on.</p>
+         * <p>This parameter takes effect only when HealthCheck is set to on.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -563,21 +634,16 @@ public class CreateLoadBalancerHTTPSListenerRequest extends Request {
         }
 
         /**
-         * <p>The timeout period of a health check response. If a backend server does not respond within the specified timeout period, the server fails to pass the health check.</p>
+         * <p>The timeout period for receiving a response from a health check. If a backend ENS instance does not respond within the specified timeout period, the health check fails.</p>
          * <ul>
-         * <li><p>Default value: 5.</p>
-         * </li>
-         * <li><p>Valid values: <strong>1</strong> to <strong>300</strong>.</p>
-         * </li>
-         * <li><p>Unit: seconds.</p>
-         * </li>
+         * <li>Default value: 5 seconds.</li>
+         * <li>Valid values: <strong>1</strong> to <strong>300</strong>.</li>
+         * <li>Unit: seconds.<blockquote>
+         * <ul>
+         * <li>This parameter takes effect only when HealthCheck is set to on.</li>
+         * <li>If the value of HealthCheckTimeout is less than the value of HealthCheckInterval, HealthCheckTimeout is invalid and the timeout period is the value of HealthCheckInterval.</li>
          * </ul>
-         * <blockquote>
          * </blockquote>
-         * <ul>
-         * <li><p>This parameter takes effect only if the HealthCheck parameter is set to on.</p>
-         * </li>
-         * <li><p>If the value of HealthCheckTimeout is smaller than the value of HealthCheckInterval, the timeout period specified by HealthCheckTimeout becomes invalid, and the value of HealthCheckInterval is used as the timeout period.</p>
          * </li>
          * </ul>
          * 
@@ -591,9 +657,9 @@ public class CreateLoadBalancerHTTPSListenerRequest extends Request {
         }
 
         /**
-         * <p>The URI used for health checks. The URI must be <strong>1</strong> to <strong>80</strong> characters in length.</p>
+         * <p>The URI used for the health check. The URI must be <strong>1</strong> to <strong>80</strong> characters in length.</p>
          * <blockquote>
-         * <p>A URL must start with a forward slash (<code>/</code>) but cannot contain only forward slashes (<code>/</code>).</p>
+         * <p>The URI cannot be only <code>/</code>, but must start with <code>/</code>.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -606,9 +672,9 @@ public class CreateLoadBalancerHTTPSListenerRequest extends Request {
         }
 
         /**
-         * <p>The number of consecutive successful health checks that must occur before an unhealthy and inaccessible backend server is declared healthy and accessible. Valid values: <strong>2</strong> to <strong>10</strong>. Default value: <strong>3</strong>.</p>
+         * <p>The number of consecutive successful health checks required to change the health check status of a backend server from fail (unreachable) to success (reachable). Valid values: <strong>2</strong> to <strong>10</strong>. Default value: <strong>3</strong>.</p>
          * <blockquote>
-         * <p>This parameter takes effect only if you set HealthCheck to on.</p>
+         * <p>This parameter takes effect only when HealthCheck is set to on.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -621,9 +687,9 @@ public class CreateLoadBalancerHTTPSListenerRequest extends Request {
         }
 
         /**
-         * <p>The timeout period for idle connections. Default value: 15. Valid values: <strong>1</strong> to <strong>60</strong>. Unit: seconds.</p>
+         * <p>The idle connection timeout period. Default value: 15 seconds. Valid values: <strong>1</strong> to <strong>60</strong>. Unit: seconds.</p>
          * <blockquote>
-         * <p>If no request is received within the specified timeout period, ELB closes the connection. When another request is received, ELB establishes a new connection.</p>
+         * <p>If there is no access request within the timeout period, load balancing temporarily breaks the current connection and establishes a new connection when the next request arrives.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -636,12 +702,10 @@ public class CreateLoadBalancerHTTPSListenerRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to enable redirection from HTTP to HTTPS. Valid values:</p>
+         * <p>Specifies whether to enable HTTP-to-HTTPS forwarding. Valid values:</p>
          * <ul>
-         * <li><p><strong>on</strong></p>
-         * </li>
-         * <li><p><strong>off</strong> (default)</p>
-         * </li>
+         * <li><strong>on</strong>: enables HTTP-to-HTTPS forwarding.</li>
+         * <li><strong>off</strong>: disables HTTP-to-HTTPS forwarding. This is the default value.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -654,9 +718,9 @@ public class CreateLoadBalancerHTTPSListenerRequest extends Request {
         }
 
         /**
-         * <p>The listening port that is used by Edge Load Balancer (ELB) to receive requests and forward the requests to backend servers. Valid values: <strong>1</strong> to <strong>65535</strong>.</p>
+         * <p>The listening port that receives requests and forwards them to backend servers. Valid values: <strong>1</strong> to <strong>65535</strong>.</p>
          * <blockquote>
-         * <p>We recommend that you use port 443 for HTTPS.</p>
+         * <p>Port 443 is recommended for HTTPS.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -670,7 +734,7 @@ public class CreateLoadBalancerHTTPSListenerRequest extends Request {
         }
 
         /**
-         * <p>The ID of the Edge Load Balancer (ELB) instance.</p>
+         * <p>The ID of the load balancing instance.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -683,9 +747,9 @@ public class CreateLoadBalancerHTTPSListenerRequest extends Request {
         }
 
         /**
-         * <p>The timeout period of requests. Default value: 60. Valid values: <strong>1</strong> to <strong>180</strong>. Unit: seconds.</p>
+         * <p>The request timeout period. Default value: 60 seconds. Valid values: <strong>1</strong> to <strong>180</strong>. Unit: seconds.</p>
          * <blockquote>
-         * <p>If no response is received from the backend server within the specified timeout period, ELB returns an HTTP 504 error code to the client.</p>
+         * <p>If there is no response from the backend server within the timeout period, load balancing stops waiting and returns an HTTP 504 error code to the client.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -700,18 +764,12 @@ public class CreateLoadBalancerHTTPSListenerRequest extends Request {
         /**
          * <p>The scheduling algorithm. Valid values:</p>
          * <ul>
-         * <li><p><strong>wrr</strong> (default): Backend servers with higher weights receive more requests than backend servers with lower weights.</p>
-         * </li>
-         * <li><p><strong>wlc</strong>: Requests are distributed based on the weight and load of each backend server. The load refers to the number of connections on a backend server. If two backend servers have the same weight, the backend server that has fewer connections receives more requests.</p>
-         * </li>
-         * <li><p><strong>rr</strong>: Requests are distributed to backend servers in sequence.</p>
-         * </li>
-         * <li><p><strong>sch</strong>: consistent hashing based on source IP addresses. Requests from the same source IP address are distributed to the same backend server.</p>
-         * </li>
-         * <li><p><strong>qch</strong>: consistent hashing based on QUIC connection IDs (CIDs). Requests that contain the same QUIC CID are distributed to the same backend server.</p>
-         * </li>
-         * <li><p><strong>iqch</strong>: consistent hashing based on three specific bytes of iQUIC CIDs. Requests with the same second, third, and fourth bytes are distributed to the same backend server.</p>
-         * </li>
+         * <li><strong>wrr</strong> (default): Backend servers with higher weights receive more requests.</li>
+         * <li><strong>wlc</strong>: Requests are distributed based on the weights and actual loads (connections) of backend servers. If weights are the same, backend servers with fewer connections receive more requests.</li>
+         * <li><strong>rr</strong>: Requests are evenly and sequentially distributed to backend servers.</li>
+         * <li><strong>sch</strong>: Consistent hashing based on source IP addresses. Requests from the same source IP address are distributed to the same backend server.</li>
+         * <li><strong>qch</strong>: Consistent hashing based on QUIC Connection IDs. Requests with the same QUIC Connection ID are distributed to the same backend server.</li>
+         * <li><strong>iqch</strong>: Consistent hashing based on specific three bytes of the iQUIC CID. Requests with the same second to fourth bytes are distributed to the same backend server.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -725,6 +783,7 @@ public class CreateLoadBalancerHTTPSListenerRequest extends Request {
 
         /**
          * <p>The ID of the server certificate.</p>
+         * <p>The certificate must be uploaded to a service that supports certificate management to obtain the ID. You can upload the server certificate by calling UploadServerCertificate in the load balancing (SLB) console, or upload the certificate in Certificate Management Service (CAS) to obtain the CertId. ENS does not provide certificate management operations.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -737,15 +796,13 @@ public class CreateLoadBalancerHTTPSListenerRequest extends Request {
         }
 
         /**
-         * <p>The method that is used to handle cookies. Valid values:</p>
+         * <p>The method used to handle cookies. Valid values:</p>
          * <ul>
-         * <li><p><strong>insert</strong>: inserts a cookie. ELB inserts a session cookie (SERVERID) into the first HTTP or HTTPS response that is sent to a client. Subsequent requests to ELB carry this cookie, and ELB determines the destination servers of the requests based on the cookies.</p>
-         * </li>
-         * <li><p><strong>server</strong>: rewrites the original cookie. SLB rewrites the custom cookies in requests from a client. Subsequent requests from the client that carry the new cookie are forwarded to the same backend server as the first request.</p>
-         * </li>
+         * <li><strong>insert</strong>: inserts a cookie. When a client accesses load balancing for the first time, load balancing inserts a cookie (SERVERID) into the HTTP or HTTPS response. When the client accesses load balancing again with this cookie, load balancing forwards the request to the previously recorded backend server.</li>
+         * <li><strong>server</strong>: rewrites a cookie. When load balancing detects a user-defined cookie, it rewrites the original cookie. When the client accesses load balancing again with the new cookie, load balancing forwards the request to the previously recorded backend server.</li>
          * </ul>
          * <blockquote>
-         * <p>This parameter is required when the StickySession parameter is set to on.</p>
+         * <p>This parameter is required when StickySession is set to on.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -758,9 +815,9 @@ public class CreateLoadBalancerHTTPSListenerRequest extends Request {
         }
 
         /**
-         * <p>The number of consecutive failed health checks that must occur before a healthy and accessible backend server is declared unhealthy and inaccessible. Valid values: <strong>2</strong> to <strong>10</strong>. Default value: <strong>3</strong>.</p>
+         * <p>The number of consecutive failed health checks required to change the health check status of a backend server from success (reachable) to fail (unreachable). Valid values: <strong>2</strong> to <strong>10</strong>. Default value: <strong>3</strong>.</p>
          * <blockquote>
-         * <p>This parameter takes effect only if you set HealthCheck to on.</p>
+         * <p>This parameter takes effect only when HealthCheck is set to on.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>

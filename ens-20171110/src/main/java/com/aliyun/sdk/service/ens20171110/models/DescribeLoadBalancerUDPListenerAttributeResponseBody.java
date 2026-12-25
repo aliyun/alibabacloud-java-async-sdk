@@ -17,6 +17,18 @@ import com.aliyun.sdk.gateway.pop.models.*;
  * <p>DescribeLoadBalancerUDPListenerAttributeResponseBody</p>
  */
 public class DescribeLoadBalancerUDPListenerAttributeResponseBody extends TeaModel {
+    @com.aliyun.core.annotation.NameInMap("AclIds")
+    private java.util.List<String> aclIds;
+
+    @com.aliyun.core.annotation.NameInMap("AclOpStatus")
+    private String aclOpStatus;
+
+    @com.aliyun.core.annotation.NameInMap("AclStatus")
+    private String aclStatus;
+
+    @com.aliyun.core.annotation.NameInMap("AclType")
+    private String aclType;
+
     @com.aliyun.core.annotation.NameInMap("BackendServerPort")
     private Integer backendServerPort;
 
@@ -69,6 +81,10 @@ public class DescribeLoadBalancerUDPListenerAttributeResponseBody extends TeaMod
     private Integer unhealthyThreshold;
 
     private DescribeLoadBalancerUDPListenerAttributeResponseBody(Builder builder) {
+        this.aclIds = builder.aclIds;
+        this.aclOpStatus = builder.aclOpStatus;
+        this.aclStatus = builder.aclStatus;
+        this.aclType = builder.aclType;
         this.backendServerPort = builder.backendServerPort;
         this.bandwidth = builder.bandwidth;
         this.description = builder.description;
@@ -98,6 +114,34 @@ public class DescribeLoadBalancerUDPListenerAttributeResponseBody extends TeaMod
 
     public Builder toBuilder() {
         return new Builder(this);
+    }
+
+    /**
+     * @return aclIds
+     */
+    public java.util.List<String> getAclIds() {
+        return this.aclIds;
+    }
+
+    /**
+     * @return aclOpStatus
+     */
+    public String getAclOpStatus() {
+        return this.aclOpStatus;
+    }
+
+    /**
+     * @return aclStatus
+     */
+    public String getAclStatus() {
+        return this.aclStatus;
+    }
+
+    /**
+     * @return aclType
+     */
+    public String getAclType() {
+        return this.aclType;
     }
 
     /**
@@ -220,6 +264,10 @@ public class DescribeLoadBalancerUDPListenerAttributeResponseBody extends TeaMod
     }
 
     public static final class Builder {
+        private java.util.List<String> aclIds; 
+        private String aclOpStatus; 
+        private String aclStatus; 
+        private String aclType; 
         private Integer backendServerPort; 
         private Integer bandwidth; 
         private String description; 
@@ -242,6 +290,10 @@ public class DescribeLoadBalancerUDPListenerAttributeResponseBody extends TeaMod
         } 
 
         private Builder(DescribeLoadBalancerUDPListenerAttributeResponseBody model) {
+            this.aclIds = model.aclIds;
+            this.aclOpStatus = model.aclOpStatus;
+            this.aclStatus = model.aclStatus;
+            this.aclType = model.aclType;
             this.backendServerPort = model.backendServerPort;
             this.bandwidth = model.bandwidth;
             this.description = model.description;
@@ -262,7 +314,51 @@ public class DescribeLoadBalancerUDPListenerAttributeResponseBody extends TeaMod
         } 
 
         /**
-         * <p>The port used by the backend servers. Valid values: <strong>1</strong> to <strong>65535</strong>.</p>
+         * <p>The list of access control policy group IDs associated with the listener. Each element is a policy group ID that starts with <code>lbacl-</code>.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>[&quot;lbacl-5l6z7htcvy5hjrrfap2gt9vxb&quot;]</p>
+         */
+        public Builder aclIds(java.util.List<String> aclIds) {
+            this.aclIds = aclIds;
+            return this;
+        }
+
+        /**
+         * <p>The synchronization status of the ACL entries associated with the listener. <code>success</code>: synchronized. <code>pending</code>: pending synchronization. <code>failed</code>: synchronization failed. This field does not indicate the result of starting or stopping the listener, or enabling or disabling access control.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>success</p>
+         */
+        public Builder aclOpStatus(String aclOpStatus) {
+            this.aclOpStatus = aclOpStatus;
+            return this;
+        }
+
+        /**
+         * <p>Specifies whether access control is enabled for the listener. <code>on</code>: enabled. <code>off</code>: disabled.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>on</p>
+         */
+        public Builder aclStatus(String aclStatus) {
+            this.aclStatus = aclStatus;
+            return this;
+        }
+
+        /**
+         * <p>The access control type. <code>white</code>: whitelist, which allows only access from sources that match the ACL entries. <code>black</code>: blacklist, which denies access from sources that match the ACL entries. This parameter is empty if access control is not configured.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>white</p>
+         */
+        public Builder aclType(String aclType) {
+            this.aclType = aclType;
+            return this;
+        }
+
+        /**
+         * <p>The port used by the backend server of the load balancing instance. Valid values: <strong>1</strong> to <strong>65535</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>8080</p>
@@ -273,7 +369,7 @@ public class DescribeLoadBalancerUDPListenerAttributeResponseBody extends TeaMod
         }
 
         /**
-         * <p>The peak bandwidth of the load balancer. A value of -1 indicates that no rate limit is applied.</p>
+         * <p>The peak bandwidth of the load balancing instance. Default value: -1, which indicates that no bandwidth limit is applied.</p>
          * 
          * <strong>example:</strong>
          * <p>5</p>
@@ -284,7 +380,7 @@ public class DescribeLoadBalancerUDPListenerAttributeResponseBody extends TeaMod
         }
 
         /**
-         * <p>The listener name.</p>
+         * <p>The name of the listener.</p>
          * 
          * <strong>example:</strong>
          * <p>example</p>
@@ -295,12 +391,10 @@ public class DescribeLoadBalancerUDPListenerAttributeResponseBody extends TeaMod
         }
 
         /**
-         * <p>Specifies whether to enable EIP passthrough. Valid values:</p>
+         * <p>Specifies whether to enable EIP pass-through. Valid values:</p>
          * <ul>
-         * <li><p><strong>on</strong>: Enabled.</p>
-         * </li>
-         * <li><p><strong>off</strong> (default): Disabled.</p>
-         * </li>
+         * <li><strong>on</strong>: enabled.</li>
+         * <li><strong>off</strong> (default): disabled.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -323,12 +417,10 @@ public class DescribeLoadBalancerUDPListenerAttributeResponseBody extends TeaMod
         }
 
         /**
-         * <p>Specifies whether to enable health checks. Valid values:</p>
+         * <p>Specifies whether to enable the health check. Valid values:</p>
          * <ul>
-         * <li><p><strong>on</strong>: Enabled.</p>
-         * </li>
-         * <li><p><strong>off</strong>: Disabled.</p>
-         * </li>
+         * <li><strong>on</strong>: enabled.</li>
+         * <li><strong>off</strong>: disabled.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -340,7 +432,7 @@ public class DescribeLoadBalancerUDPListenerAttributeResponseBody extends TeaMod
         }
 
         /**
-         * <p>The port used for health checks. Valid values: <strong>1</strong> to <strong>65535</strong>. If you do not specify this parameter, the value of <code>BackendServerPort</code> is used.</p>
+         * <p>The port used for health checks. Valid values: <strong>1</strong> to <strong>65535</strong>. If this parameter is not specified in Settings, the backend service port (BackendServerPort) is used.</p>
          * 
          * <strong>example:</strong>
          * <p>8000</p>
@@ -351,23 +443,18 @@ public class DescribeLoadBalancerUDPListenerAttributeResponseBody extends TeaMod
         }
 
         /**
-         * <p>The timeout period for a health check response. If a backend ENS instance does not respond within the specified timeout period, the health check fails.</p>
+         * <p>The timeout period for a health check response. If a backend server does not respond within the specified timeout period, the health check fails.</p>
          * <ul>
-         * <li><p>Default value: 5.</p>
-         * </li>
-         * <li><p>Valid values: <strong>1</strong> to <strong>300</strong>.</p>
-         * </li>
-         * <li><p>Unit: seconds.</p>
-         * </li>
-         * </ul>
-         * <blockquote>
+         * <li>Default value: 5.</li>
+         * <li>Valid values: <strong>1</strong> to <strong>300</strong>.</li>
+         * <li>Unit: seconds.<blockquote>
          * <ul>
-         * <li><p>This parameter takes effect only when <code>HealthCheck</code> is set to <code>on</code>.</p>
-         * </li>
-         * <li><p>If the value of <code>HealthCheckConnectTimeout</code> is less than the value of <code>HealthCheckInterval</code>, the value of <code>HealthCheckInterval</code> is used as the timeout period.</p>
-         * </li>
+         * <li>This parameter takes effect only when HealthCheck is set to on.</li>
+         * <li>If the value of HealthCheckConnectTimeout is less than the value of HealthCheckInterval, HealthCheckConnectTimeout is ignored and the timeout period is the value of HealthCheckInterval.</li>
          * </ul>
          * </blockquote>
+         * </li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>100</p>
@@ -378,7 +465,7 @@ public class DescribeLoadBalancerUDPListenerAttributeResponseBody extends TeaMod
         }
 
         /**
-         * <p>The response string for UDP health checks. The string can contain only letters and digits and can be up to 64 characters in length.</p>
+         * <p>The response string for UDP listener health checks. The string can contain only letters and digits, and can be up to 64 characters in length.</p>
          * 
          * <strong>example:</strong>
          * <p>ok</p>
@@ -389,9 +476,9 @@ public class DescribeLoadBalancerUDPListenerAttributeResponseBody extends TeaMod
         }
 
         /**
-         * <p>The interval between health checks. Valid values: <strong>1</strong> to <strong>50</strong>. Unit: seconds.</p>
+         * <p>The interval between two consecutive health checks. Valid values: <strong>1</strong> to <strong>50</strong>. Unit: seconds.</p>
          * <blockquote>
-         * <p>This parameter takes effect only when <code>HealthCheck</code> is set to <code>on</code>.</p>
+         * <p>This parameter takes effect only when HealthCheck is set to on.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -403,7 +490,7 @@ public class DescribeLoadBalancerUDPListenerAttributeResponseBody extends TeaMod
         }
 
         /**
-         * <p>The request string for UDP health checks. The string can contain only letters and digits and can be up to 64 characters in length.</p>
+         * <p>The request string for UDP listener health checks. The string can contain only letters and digits, and can be up to 64 characters in length.</p>
          * 
          * <strong>example:</strong>
          * <p>hello</p>
@@ -414,9 +501,9 @@ public class DescribeLoadBalancerUDPListenerAttributeResponseBody extends TeaMod
         }
 
         /**
-         * <p>The number of consecutive successful health checks that must occur before a backend server can be declared healthy. Valid values: <strong>2</strong> to <strong>10</strong>.</p>
+         * <p>The number of consecutive successful health checks that must occur before the health check status of a backend server changes from fail to success. Valid values: <strong>2</strong> to <strong>10</strong>.</p>
          * <blockquote>
-         * <p>This parameter takes effect only when <code>HealthCheck</code> is set to <code>on</code>.</p>
+         * <p>This parameter takes effect only when HealthCheck is set to on.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -452,20 +539,13 @@ public class DescribeLoadBalancerUDPListenerAttributeResponseBody extends TeaMod
         /**
          * <p>The scheduling algorithm. Valid values:</p>
          * <ul>
-         * <li><p><strong>wrr</strong> (Weighted Round Robin): Backend servers with higher weights receive a larger proportion of requests.</p>
-         * </li>
-         * <li><p><strong>wlc</strong> (Weighted Least Connections): Requests are distributed based on both the weight and the current connection count of each backend server. If backend servers have the same weight, the server with the fewest connections receives more new requests.</p>
-         * </li>
-         * <li><p><strong>rr</strong> (Round Robin): Requests are distributed to backend servers sequentially.</p>
-         * </li>
-         * <li><p><strong>sch</strong> (Source IP Hash): Routes requests from the same source IP address to the same backend server by using a consistent hash of the source IP address.</p>
-         * </li>
-         * <li><p><strong>tch</strong> (4-tuple Hash): Routes packets from the same flow to the same backend server by using a consistent hash of the 4-tuple (source IP address, destination IP address, source port, and destination port).</p>
-         * </li>
-         * <li><p><strong>qch</strong> (QUIC Connection ID Hash): Uses a consistent hashing algorithm on the QUIC Connection ID to ensure that requests with the same connection ID are always routed to the same backend server.</p>
-         * </li>
-         * <li><p><strong>iqch</strong> (iQUIC CID Hash): Uses a consistent hashing algorithm on bytes 2, 3, and 4 of the iQUIC CID. Requests where these three bytes are the same are routed to the same backend server.</p>
-         * </li>
+         * <li><strong>wrr</strong>: Backend servers with higher weights receive more requests.</li>
+         * <li><strong>wlc</strong>: Requests are distributed based on the weights and actual loads (connections) of backend servers. If the weights are the same, backend servers with fewer connections receive more requests.</li>
+         * <li><strong>rr</strong>: Requests are evenly and sequentially distributed to backend servers.</li>
+         * <li><strong>sch</strong>: Consistent hashing based on source IP addresses. Requests from the same source IP address are distributed to the same backend server.</li>
+         * <li><strong>tch</strong>: Consistent hashing based on a 4-tuple (source IP address, destination IP address, source port, and destination port). Requests from the same stream are distributed to the same backend server.</li>
+         * <li><strong>qch</strong>: Consistent hashing based on QUIC connection IDs. Requests with the same QUIC connection ID are distributed to the same backend server.</li>
+         * <li><strong>iqch</strong>: Consistent hashing based on specific three bytes of the iQUIC connection ID. Requests with the same second to fourth bytes are distributed to the same backend server.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -479,16 +559,11 @@ public class DescribeLoadBalancerUDPListenerAttributeResponseBody extends TeaMod
         /**
          * <p>The status of the listener. Valid values:</p>
          * <ul>
-         * <li><p><strong>Running</strong>: The listener is running.</p>
-         * </li>
-         * <li><p><strong>Stopped</strong>: The listener is stopped.</p>
-         * </li>
-         * <li><p><strong>Starting</strong>: The listener is starting.</p>
-         * </li>
-         * <li><p><strong>Configuring</strong>: The listener is being configured.</p>
-         * </li>
-         * <li><p><strong>Stopping</strong>: The listener is being stopped.</p>
-         * </li>
+         * <li><strong>Running</strong>: The listener is running.</li>
+         * <li><strong>Stopped</strong>: The listener is stopped.</li>
+         * <li><strong>Starting</strong>: The listener is starting.</li>
+         * <li><strong>Configuring</strong>: The listener is being configured.</li>
+         * <li><strong>Stopping</strong>: The listener is being stopped.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -500,9 +575,9 @@ public class DescribeLoadBalancerUDPListenerAttributeResponseBody extends TeaMod
         }
 
         /**
-         * <p>The number of consecutive failed health checks that must occur before a backend server can be declared unhealthy. Valid values: <strong>2</strong> to <strong>10</strong>.</p>
+         * <p>The number of consecutive failed health checks that must occur before the health check status of a backend server changes from success to fail. Valid values: <strong>2</strong> to <strong>10</strong>.</p>
          * <blockquote>
-         * <p>This parameter takes effect only when <code>HealthCheck</code> is set to <code>on</code>.</p>
+         * <p>This parameter takes effect only when HealthCheck is set to on.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>

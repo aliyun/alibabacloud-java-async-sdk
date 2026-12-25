@@ -18,6 +18,18 @@ import com.aliyun.sdk.gateway.pop.models.*;
  */
 public class CreateLoadBalancerUDPListenerRequest extends Request {
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("AclIds")
+    private java.util.List<String> aclIds;
+
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("AclStatus")
+    private String aclStatus;
+
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("AclType")
+    private String aclType;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("BackendServerPort")
     @com.aliyun.core.annotation.Validation(maximum = 65535, minimum = 1)
     private Integer backendServerPort;
@@ -87,6 +99,9 @@ public class CreateLoadBalancerUDPListenerRequest extends Request {
 
     private CreateLoadBalancerUDPListenerRequest(Builder builder) {
         super(builder);
+        this.aclIds = builder.aclIds;
+        this.aclStatus = builder.aclStatus;
+        this.aclType = builder.aclType;
         this.backendServerPort = builder.backendServerPort;
         this.description = builder.description;
         this.eipTransmit = builder.eipTransmit;
@@ -114,6 +129,27 @@ public class CreateLoadBalancerUDPListenerRequest extends Request {
 @Override
     public Builder toBuilder() {
         return new Builder(this);
+    }
+
+    /**
+     * @return aclIds
+     */
+    public java.util.List<String> getAclIds() {
+        return this.aclIds;
+    }
+
+    /**
+     * @return aclStatus
+     */
+    public String getAclStatus() {
+        return this.aclStatus;
+    }
+
+    /**
+     * @return aclType
+     */
+    public String getAclType() {
+        return this.aclType;
     }
 
     /**
@@ -215,6 +251,9 @@ public class CreateLoadBalancerUDPListenerRequest extends Request {
     }
 
     public static final class Builder extends Request.Builder<CreateLoadBalancerUDPListenerRequest, Builder> {
+        private java.util.List<String> aclIds; 
+        private String aclStatus; 
+        private String aclType; 
         private Integer backendServerPort; 
         private String description; 
         private String eipTransmit; 
@@ -236,6 +275,9 @@ public class CreateLoadBalancerUDPListenerRequest extends Request {
 
         private Builder(CreateLoadBalancerUDPListenerRequest request) {
             super(request);
+            this.aclIds = request.aclIds;
+            this.aclStatus = request.aclStatus;
+            this.aclType = request.aclType;
             this.backendServerPort = request.backendServerPort;
             this.description = request.description;
             this.eipTransmit = request.eipTransmit;
@@ -251,6 +293,34 @@ public class CreateLoadBalancerUDPListenerRequest extends Request {
             this.scheduler = request.scheduler;
             this.unhealthyThreshold = request.unhealthyThreshold;
         } 
+
+        /**
+         * AclIds.
+         */
+        public Builder aclIds(java.util.List<String> aclIds) {
+            String aclIdsShrink = shrink(aclIds, "AclIds", "json");
+            this.putQueryParameter("AclIds", aclIdsShrink);
+            this.aclIds = aclIds;
+            return this;
+        }
+
+        /**
+         * AclStatus.
+         */
+        public Builder aclStatus(String aclStatus) {
+            this.putQueryParameter("AclStatus", aclStatus);
+            this.aclStatus = aclStatus;
+            return this;
+        }
+
+        /**
+         * AclType.
+         */
+        public Builder aclType(String aclType) {
+            this.putQueryParameter("AclType", aclType);
+            this.aclType = aclType;
+            return this;
+        }
 
         /**
          * <p>The port used by the backend servers. Valid values: <strong>1</strong> to <strong>65535</strong>.</p>

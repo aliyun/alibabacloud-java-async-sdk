@@ -169,7 +169,73 @@ public class DescribeLoadBalancerListenersResponseBody extends TeaModel {
      *
      * <p>DescribeLoadBalancerListenersResponseBody</p>
      */
+    public static class AclIds extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("AclId")
+        private java.util.List<String> aclId;
+
+        private AclIds(Builder builder) {
+            this.aclId = builder.aclId;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static AclIds create() {
+            return builder().build();
+        }
+
+        /**
+         * @return aclId
+         */
+        public java.util.List<String> getAclId() {
+            return this.aclId;
+        }
+
+        public static final class Builder {
+            private java.util.List<String> aclId; 
+
+            private Builder() {
+            } 
+
+            private Builder(AclIds model) {
+                this.aclId = model.aclId;
+            } 
+
+            /**
+             * AclId.
+             */
+            public Builder aclId(java.util.List<String> aclId) {
+                this.aclId = aclId;
+                return this;
+            }
+
+            public AclIds build() {
+                return new AclIds(this);
+            } 
+
+        } 
+
+    }
+    /**
+     * 
+     * {@link DescribeLoadBalancerListenersResponseBody} extends {@link TeaModel}
+     *
+     * <p>DescribeLoadBalancerListenersResponseBody</p>
+     */
     public static class Listener extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("AclIds")
+        private AclIds aclIds;
+
+        @com.aliyun.core.annotation.NameInMap("AclOpStatus")
+        private String aclOpStatus;
+
+        @com.aliyun.core.annotation.NameInMap("AclStatus")
+        private String aclStatus;
+
+        @com.aliyun.core.annotation.NameInMap("AclType")
+        private String aclType;
+
         @com.aliyun.core.annotation.NameInMap("BackendServerPort")
         private Integer backendServerPort;
 
@@ -198,6 +264,10 @@ public class DescribeLoadBalancerListenersResponseBody extends TeaModel {
         private String status;
 
         private Listener(Builder builder) {
+            this.aclIds = builder.aclIds;
+            this.aclOpStatus = builder.aclOpStatus;
+            this.aclStatus = builder.aclStatus;
+            this.aclType = builder.aclType;
             this.backendServerPort = builder.backendServerPort;
             this.createTime = builder.createTime;
             this.description = builder.description;
@@ -215,6 +285,34 @@ public class DescribeLoadBalancerListenersResponseBody extends TeaModel {
 
         public static Listener create() {
             return builder().build();
+        }
+
+        /**
+         * @return aclIds
+         */
+        public AclIds getAclIds() {
+            return this.aclIds;
+        }
+
+        /**
+         * @return aclOpStatus
+         */
+        public String getAclOpStatus() {
+            return this.aclOpStatus;
+        }
+
+        /**
+         * @return aclStatus
+         */
+        public String getAclStatus() {
+            return this.aclStatus;
+        }
+
+        /**
+         * @return aclType
+         */
+        public String getAclType() {
+            return this.aclType;
         }
 
         /**
@@ -281,6 +379,10 @@ public class DescribeLoadBalancerListenersResponseBody extends TeaModel {
         }
 
         public static final class Builder {
+            private AclIds aclIds; 
+            private String aclOpStatus; 
+            private String aclStatus; 
+            private String aclType; 
             private Integer backendServerPort; 
             private String createTime; 
             private String description; 
@@ -295,6 +397,10 @@ public class DescribeLoadBalancerListenersResponseBody extends TeaModel {
             } 
 
             private Builder(Listener model) {
+                this.aclIds = model.aclIds;
+                this.aclOpStatus = model.aclOpStatus;
+                this.aclStatus = model.aclStatus;
+                this.aclType = model.aclType;
                 this.backendServerPort = model.backendServerPort;
                 this.createTime = model.createTime;
                 this.description = model.description;
@@ -305,6 +411,38 @@ public class DescribeLoadBalancerListenersResponseBody extends TeaModel {
                 this.protocol = model.protocol;
                 this.status = model.status;
             } 
+
+            /**
+             * AclIds.
+             */
+            public Builder aclIds(AclIds aclIds) {
+                this.aclIds = aclIds;
+                return this;
+            }
+
+            /**
+             * AclOpStatus.
+             */
+            public Builder aclOpStatus(String aclOpStatus) {
+                this.aclOpStatus = aclOpStatus;
+                return this;
+            }
+
+            /**
+             * AclStatus.
+             */
+            public Builder aclStatus(String aclStatus) {
+                this.aclStatus = aclStatus;
+                return this;
+            }
+
+            /**
+             * AclType.
+             */
+            public Builder aclType(String aclType) {
+                this.aclType = aclType;
+                return this;
+            }
 
             /**
              * BackendServerPort.

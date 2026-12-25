@@ -95,10 +95,7 @@ public class InstanceOperateResponse extends Response {
         } 
 
         /**
-         * <p>code</p>
-         * 
-         * <strong>example:</strong>
-         * <p>0</p>
+         * Code.
          */
         @Override
         public Builder code(Long code) {
@@ -107,10 +104,7 @@ public class InstanceOperateResponse extends Response {
         }
 
         /**
-         * <p>instance id</p>
-         * 
-         * <strong>example:</strong>
-         * <p>i-5p67acfmxazb4p****</p>
+         * InstanceId.
          */
         @Override
         public Builder instanceId(String instanceId) {
@@ -119,10 +113,7 @@ public class InstanceOperateResponse extends Response {
         }
 
         /**
-         * <p>message</p>
-         * 
-         * <strong>example:</strong>
-         * <p>Description of the instance operation result</p>
+         * Message.
          */
         @Override
         public Builder message(String message) {

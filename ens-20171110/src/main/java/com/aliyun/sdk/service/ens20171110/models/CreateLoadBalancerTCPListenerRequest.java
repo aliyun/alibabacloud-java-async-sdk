@@ -18,6 +18,18 @@ import com.aliyun.sdk.gateway.pop.models.*;
  */
 public class CreateLoadBalancerTCPListenerRequest extends Request {
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("AclIds")
+    private java.util.List<String> aclIds;
+
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("AclStatus")
+    private String aclStatus;
+
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("AclType")
+    private String aclType;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("BackendServerPort")
     @com.aliyun.core.annotation.Validation(maximum = 65535, minimum = 1)
     private Integer backendServerPort;
@@ -100,6 +112,9 @@ public class CreateLoadBalancerTCPListenerRequest extends Request {
 
     private CreateLoadBalancerTCPListenerRequest(Builder builder) {
         super(builder);
+        this.aclIds = builder.aclIds;
+        this.aclStatus = builder.aclStatus;
+        this.aclType = builder.aclType;
         this.backendServerPort = builder.backendServerPort;
         this.description = builder.description;
         this.eipTransmit = builder.eipTransmit;
@@ -130,6 +145,27 @@ public class CreateLoadBalancerTCPListenerRequest extends Request {
 @Override
     public Builder toBuilder() {
         return new Builder(this);
+    }
+
+    /**
+     * @return aclIds
+     */
+    public java.util.List<String> getAclIds() {
+        return this.aclIds;
+    }
+
+    /**
+     * @return aclStatus
+     */
+    public String getAclStatus() {
+        return this.aclStatus;
+    }
+
+    /**
+     * @return aclType
+     */
+    public String getAclType() {
+        return this.aclType;
     }
 
     /**
@@ -252,6 +288,9 @@ public class CreateLoadBalancerTCPListenerRequest extends Request {
     }
 
     public static final class Builder extends Request.Builder<CreateLoadBalancerTCPListenerRequest, Builder> {
+        private java.util.List<String> aclIds; 
+        private String aclStatus; 
+        private String aclType; 
         private Integer backendServerPort; 
         private String description; 
         private String eipTransmit; 
@@ -276,6 +315,9 @@ public class CreateLoadBalancerTCPListenerRequest extends Request {
 
         private Builder(CreateLoadBalancerTCPListenerRequest request) {
             super(request);
+            this.aclIds = request.aclIds;
+            this.aclStatus = request.aclStatus;
+            this.aclType = request.aclType;
             this.backendServerPort = request.backendServerPort;
             this.description = request.description;
             this.eipTransmit = request.eipTransmit;
@@ -296,7 +338,44 @@ public class CreateLoadBalancerTCPListenerRequest extends Request {
         } 
 
         /**
-         * <p>The port used by backend servers. Valid values: <strong>1</strong> to <strong>65535</strong>.</p>
+         * <p>The IDs of the access control policy groups to be associated. This parameter is required when <code>AclStatus</code> is set to <code>on</code>. You must specify 1 to 3 different policy group IDs.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>[&quot;lbacl-5l6z7htcvy5hjrrfap2gt9vxb&quot;]</p>
+         */
+        public Builder aclIds(java.util.List<String> aclIds) {
+            String aclIdsShrink = shrink(aclIds, "AclIds", "json");
+            this.putQueryParameter("AclIds", aclIdsShrink);
+            this.aclIds = aclIds;
+            return this;
+        }
+
+        /**
+         * <p>Specifies whether to enable access control. <code>on</code>: enables access control. You must also specify <code>AclType</code> and <code>AclIds</code>. <code>off</code>: disables access control. This is the default value.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>on</p>
+         */
+        public Builder aclStatus(String aclStatus) {
+            this.putQueryParameter("AclStatus", aclStatus);
+            this.aclStatus = aclStatus;
+            return this;
+        }
+
+        /**
+         * <p>The access control type. <code>white</code>: whitelist. Only requests from sources that match the policy group entries are allowed. <code>black</code>: blacklist. Requests from sources that match the policy group entries are denied. This parameter is required when <code>AclStatus</code> is set to <code>on</code>.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>white</p>
+         */
+        public Builder aclType(String aclType) {
+            this.putQueryParameter("AclType", aclType);
+            this.aclType = aclType;
+            return this;
+        }
+
+        /**
+         * <p>The port used by the backend servers of the load balancing instance. Valid values: <strong>1</strong> to <strong>65535</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>8080</p>
@@ -308,9 +387,9 @@ public class CreateLoadBalancerTCPListenerRequest extends Request {
         }
 
         /**
-         * <p>The description of the listener. The description must be <strong>1</strong> to <strong>80</strong> characters in length.</p>
+         * <p>The name of the listener. The name must be <strong>1</strong> to <strong>80</strong> characters in length.</p>
          * <blockquote>
-         * <p>The description cannot start with <code>http://</code> or <code>https://</code>.</p>
+         * <p>It cannot start with <code>http://</code> or <code>https://</code>.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -323,12 +402,10 @@ public class CreateLoadBalancerTCPListenerRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to enable EIP passthrough. Valid values:</p>
+         * <p>Specifies whether to enable EIP pass-through. Valid values:</p>
          * <ul>
-         * <li><p><strong>on</strong>: Enables EIP passthrough.</p>
-         * </li>
-         * <li><p><strong>off</strong> (default): Disables EIP passthrough.</p>
-         * </li>
+         * <li><strong>on</strong>: enables EIP pass-through.</li>
+         * <li><strong>off</strong> (default): disables EIP pass-through.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -341,7 +418,7 @@ public class CreateLoadBalancerTCPListenerRequest extends Request {
         }
 
         /**
-         * <p>The timeout period for established connections, in seconds. Valid values: <strong>10</strong> to <strong>900</strong>. Default value: <strong>900</strong>.</p>
+         * <p>The connection timeout period. Valid values: <strong>10</strong> to <strong>900</strong>. Default value: <strong>900</strong>. Unit: seconds.</p>
          * 
          * <strong>example:</strong>
          * <p>500</p>
@@ -353,7 +430,7 @@ public class CreateLoadBalancerTCPListenerRequest extends Request {
         }
 
         /**
-         * <p>The port used for health checks. Valid values: <strong>1</strong> to <strong>65535</strong>. If you do not specify this parameter, the port specified by <code>BackendServerPort</code> is used by default.</p>
+         * <p>The port used for health checks. Valid values: <strong>1</strong> to <strong>65535</strong>. If Settings for this parameter are not specified, the backend service port (BackendServerPort) is used.</p>
          * 
          * <strong>example:</strong>
          * <p>8080</p>
@@ -365,17 +442,14 @@ public class CreateLoadBalancerTCPListenerRequest extends Request {
         }
 
         /**
-         * <p>The maximum time to wait for a health check response. If a backend ENS instance does not respond within this timeout period, the health check fails.</p>
+         * <p>The maximum timeout period for a health check response. If a backend ENS instance does not respond within the specified time, the health check fails.</p>
          * <ul>
-         * <li><p>Default value: 5.</p>
-         * </li>
-         * <li><p>Valid values: <strong>1</strong> to <strong>300</strong>.</p>
-         * </li>
-         * <li><p>Unit: seconds.</p>
-         * </li>
+         * <li>Default value: 5.</li>
+         * <li>Valid values: <strong>1</strong> to <strong>300</strong>.</li>
+         * <li>Unit: seconds.</li>
          * </ul>
          * <blockquote>
-         * <p>If the value of this parameter is less than the value of <code>HealthCheckInterval</code>, this parameter is ignored and the value of <code>HealthCheckInterval</code> is used as the timeout period.</p>
+         * <p>If the value of HealthCheckConnectTimeout is less than the value of HealthCheckInterval, HealthCheckConnectTimeout becomes invalid and the timeout period equals the value of HealthCheckInterval.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -402,14 +476,10 @@ public class CreateLoadBalancerTCPListenerRequest extends Request {
         /**
          * <p>The HTTP status codes that indicate a successful health check. Valid values:</p>
          * <ul>
-         * <li><p><strong>http_2xx</strong> (default)</p>
-         * </li>
-         * <li><p><strong>http_3xx</strong></p>
-         * </li>
-         * <li><p><strong>http_4xx</strong></p>
-         * </li>
-         * <li><p><strong>http_5xx</strong></p>
-         * </li>
+         * <li><strong>http_2xx</strong> (default).</li>
+         * <li><strong>http_3xx</strong>.</li>
+         * <li><strong>http_4xx</strong>.</li>
+         * <li><strong>http_5xx</strong>.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -422,7 +492,7 @@ public class CreateLoadBalancerTCPListenerRequest extends Request {
         }
 
         /**
-         * <p>The interval between health checks, in seconds. Valid values: <strong>1</strong> to <strong>50</strong>. Default value: <strong>2</strong>.</p>
+         * <p>The interval between two consecutive health checks. Valid values: <strong>1</strong> to <strong>50</strong>. Default value: <strong>2</strong>. Unit: seconds.</p>
          * 
          * <strong>example:</strong>
          * <p>3</p>
@@ -436,10 +506,8 @@ public class CreateLoadBalancerTCPListenerRequest extends Request {
         /**
          * <p>The health check type. Valid values:</p>
          * <ul>
-         * <li><p><strong>tcp</strong> (default)</p>
-         * </li>
-         * <li><p><strong>http</strong></p>
-         * </li>
+         * <li><strong>tcp</strong> (default).</li>
+         * <li><strong>http</strong>.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -452,9 +520,9 @@ public class CreateLoadBalancerTCPListenerRequest extends Request {
         }
 
         /**
-         * <p>The URI for health checks. The URI must be <strong>1</strong> to <strong>80</strong> characters in length.</p>
+         * <p>The URI used for health checks. The URI must be <strong>1</strong> to <strong>80</strong> characters in length.</p>
          * <blockquote>
-         * <p>The URI must start with a forward slash (/) but cannot be only a forward slash (/).</p>
+         * <p>The URI must start with a forward slash (<code>/</code>) but cannot be only a forward slash (<code>/</code>).</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -467,7 +535,7 @@ public class CreateLoadBalancerTCPListenerRequest extends Request {
         }
 
         /**
-         * <p>The number of consecutive successful health checks required for a backend server to be considered healthy (from a <code>fail</code> to <code>success</code> state). Valid values: <strong>2</strong> to <strong>10</strong>. Default value: <strong>3</strong>.</p>
+         * <p>The number of consecutive successful health checks required to change the health status of a backend server from fail (unreachable) to success (reachable). Valid values: <strong>2</strong> to <strong>10</strong>. Default value: <strong>3</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>4</p>
@@ -479,7 +547,7 @@ public class CreateLoadBalancerTCPListenerRequest extends Request {
         }
 
         /**
-         * <p>The listener port that receives and forwards requests to backend servers. Valid values: <strong>1</strong> to <strong>65535</strong>.</p>
+         * <p>The frontend port used by the load balancing instance to accept requests and forward them to backend servers. Valid values: <strong>1</strong> to <strong>65535</strong>.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -492,7 +560,7 @@ public class CreateLoadBalancerTCPListenerRequest extends Request {
         }
 
         /**
-         * <p>The ID of the load balancer instance.</p>
+         * <p>The ID of the load balancing instance.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -507,12 +575,9 @@ public class CreateLoadBalancerTCPListenerRequest extends Request {
         /**
          * <p>The timeout period for session persistence.</p>
          * <ul>
-         * <li><p>Default value: <strong>0</strong>, which indicates that session persistence is disabled.</p>
-         * </li>
-         * <li><p>Valid values: <strong>0</strong> to <strong>3600</strong>.</p>
-         * </li>
-         * <li><p>Unit: seconds.</p>
-         * </li>
+         * <li>Default value: 0, which indicates that session persistence is disabled.</li>
+         * <li>Valid values: <strong>0</strong> to <strong>3600</strong>.</li>
+         * <li>Unit: seconds.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -527,16 +592,11 @@ public class CreateLoadBalancerTCPListenerRequest extends Request {
         /**
          * <p>The scheduling algorithm. Valid values:</p>
          * <ul>
-         * <li><p><strong>wrr</strong> (default): Weighted Round Robin. Requests are distributed to backend servers based on their weights. Backend servers with higher weights receive more requests.</p>
-         * </li>
-         * <li><p><strong>wlc</strong>: Weighted Least Connections. Requests are distributed to backend servers based on both their weights and the number of connections. If multiple backend servers have the same weight, the one with the fewest connections receives more requests.</p>
-         * </li>
-         * <li><p><strong>rr</strong>: Round Robin. Requests are distributed to backend servers in sequential order.</p>
-         * </li>
-         * <li><p><strong>sch</strong>: Source IP Hash. Requests are routed based on a consistent hash of the source IP address, ensuring that requests from the same source IP address are sent to the same backend server.</p>
-         * </li>
-         * <li><p><strong>tch</strong>: Four-tuple Hash. Requests are routed based on a consistent hash of a four-tuple (source IP address, destination IP address, source port, and destination port), ensuring that requests from the same flow are sent to the same backend server.</p>
-         * </li>
+         * <li><strong>wrr</strong> (default): Backend servers with higher weights receive more requests.</li>
+         * <li><strong>wlc</strong>: Requests are distributed based on the weights and actual loads (number of connections) of backend servers. If the weights are the same, backend servers with fewer connections receive more requests.</li>
+         * <li><strong>rr</strong>: Requests are distributed to backend servers in sequence.</li>
+         * <li><strong>sch</strong>: Consistent hashing based on source IP addresses. Requests from the same source IP address are scheduled to the same backend server.</li>
+         * <li><strong>tch</strong>: Consistent hashing based on 4-tuples (source IP address + destination IP address + source port + destination port). Requests from the same flow are scheduled to the same backend server.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -549,7 +609,7 @@ public class CreateLoadBalancerTCPListenerRequest extends Request {
         }
 
         /**
-         * <p>The number of consecutive failed health checks required for a backend server to be considered unhealthy (from a <code>success</code> to <code>fail</code> state). Valid values: <strong>2</strong> to <strong>10</strong>. Default value: <strong>3</strong>.</p>
+         * <p>The number of consecutive failed health checks required to change the health status of a backend server from success (reachable) to fail (unreachable). Valid values: <strong>2</strong> to <strong>10</strong>. Default value: <strong>3</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>4</p>
