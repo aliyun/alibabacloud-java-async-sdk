@@ -384,7 +384,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>The JsonConfig request parameter involves complex JSON configurations. A supporting utility class is provided to assist with specific configuration examples. For more information, see <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</p>
+     * <p>The JsonConfig request parameter is a complex JSON configuration. To help you configure it, a utility class with specific configuration examples is provided. For more information, refer to <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</p>
      * 
      * @param request the request parameters of CreateResponseRule  CreateResponseRuleRequest
      * @return CreateResponseRuleResponse
@@ -1030,7 +1030,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>To modify the configuration, read the current configuration values, confirm the fields to modify, and then call UpdateGlobalConfig.</p>
+     * <p>To modify a configuration, first read the current configuration value, confirm the fields to modify, and then call UpdateGlobalConfig.</p>
      * 
      * @param request the request parameters of GetGlobalConfig  GetGlobalConfigRequest
      * @return GetGlobalConfigResponse
@@ -1185,7 +1185,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>For example, set RemoteConfigType to oss_regions to obtain the list of OSS regions, then set it to oss_buckets and specify the target region in RemoteConfigParameter to query the buckets in that region.</p>
+     * <p>For example, set RemoteConfigType to oss_regions to retrieve the list of OSS regions, and then set it to oss_buckets and specify the target region in RemoteConfigParameter to query the buckets in that region.</p>
      * 
      * @param request the request parameters of GetRemoteConfig  GetRemoteConfigRequest
      * @return GetRemoteConfigResponse
@@ -1814,8 +1814,8 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Notifications are subject to frequency and time restrictions.
-     * Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent outside this time range.</p>
+     * <p>Notifications are subject to frequency and time limits.
+     * Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent outside this time frame.</p>
      * 
      * @param request the request parameters of ListResponseRuleFields  ListResponseRuleFieldsRequest
      * @return ListResponseRuleFieldsResponse
@@ -2346,7 +2346,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>When updating the observability configuration, call GetGlobalConfig first to retrieve the original values and retain the fields that do not require modification. You cannot change the configured storage region by using this operation. After the update, query the configuration again to verify the changes.</p>
+     * <p>When updating the observability configuration, first call GetGlobalConfig to retrieve the original values and retain the fields that do not require modification. You cannot change a configured storage region by using this operation. After the update, query the configuration again to verify the changes.</p>
      * 
      * @param request the request parameters of UpdateGlobalConfig  UpdateGlobalConfigRequest
      * @return UpdateGlobalConfigResponse
@@ -2430,7 +2430,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>The JsonConfig request parameter is a complex JSON configuration. We provide a utility class to help you with specific configuration examples. For more information, refer to <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</p>
+     * <p>The JsonConfig request parameter is a complex JSON configuration. A supporting utility class with specific configuration examples is provided to help you configure it. For more information, see <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</p>
      * 
      * @param request the request parameters of UpdateResponseRule  UpdateResponseRuleRequest
      * @return UpdateResponseRuleResponse
@@ -2536,7 +2536,7 @@ public final class DefaultAsyncClient implements AsyncClient {
     /**
      * <b>description</b> :
      * <p>You can simulate a new rule or temporarily adjust a saved rule. Simulation does not save the rule or execute actions.
-     * When simulating by source ID, only the current snapshot is read. Therefore, the result for event update rules is UNKNOWN. To query historical match records, call ListResponseRuleExecutionLogs.</p>
+     * When you simulate by source ID, only the current snapshot is read. Therefore, the result for event update rules is UNKNOWN. To query historical match records, call ListResponseRuleExecutionLogs.</p>
      * 
      * @param request the request parameters of ValidateResponseRule  ValidateResponseRuleRequest
      * @return ValidateResponseRuleResponse

@@ -399,7 +399,7 @@ public class ListResponseRuleExecutionLogsRequest extends Request {
          * <p>The view type. Valid values:</p>
          * <ul>
          * <li><strong>0</strong>: The current Alibaba Cloud account.</li>
-         * <li><strong>1</strong>: All accounts in the enterprise.</li>
+         * <li><strong>1</strong>: All accounts under the enterprise.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -412,7 +412,7 @@ public class ListResponseRuleExecutionLogsRequest extends Request {
         }
 
         /**
-         * <p>The alert ID or event ID. The maximum length is 256 characters.</p>
+         * <p>The alert ID or event ID. Maximum length: 256 characters.</p>
          * 
          * <strong>example:</strong>
          * <p>siem_0123456789abcdef0123456789abcdef</p>

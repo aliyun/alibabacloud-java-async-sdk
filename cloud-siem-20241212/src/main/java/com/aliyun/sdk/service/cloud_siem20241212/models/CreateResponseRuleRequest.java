@@ -257,7 +257,7 @@ public class CreateResponseRuleRequest extends Request {
         }
 
         /**
-         * <p>The maximum number of data records to return in the current request.</p>
+         * <p>The maximum number of entries to return in the current request.</p>
          * 
          * <strong>example:</strong>
          * <p>50</p>
@@ -269,7 +269,7 @@ public class CreateResponseRuleRequest extends Request {
         }
 
         /**
-         * <p>The token that marks the position from which to start reading. If this parameter is left empty, the reading starts from the beginning.</p>
+         * <p>The pagination token that specifies the position from which to start reading data. If this parameter is left empty, the reading starts from the beginning.</p>
          * 
          * <strong>example:</strong>
          * <p>AAAAAUqcj6VO4E3ECWIrFczs****</p>
@@ -281,10 +281,10 @@ public class CreateResponseRuleRequest extends Request {
         }
 
         /**
-         * <p>The region where the data management center of Threat Analysis is located. You must select the region of the management center based on the region where your assets are located. Valid values:</p>
+         * <p>The region where the data management center of Threat Analysis is deployed. Select the region based on the region where your assets are deployed. Valid values:</p>
          * <ul>
-         * <li>cn-hangzhou: Assets are located in the Chinese mainland and Hong Kong (China).</li>
-         * <li>ap-southeast-1: Assets are located outside China.</li>
+         * <li>cn-hangzhou: Assets are deployed in the Chinese mainland and Hong Kong (China).</li>
+         * <li>ap-southeast-1: Assets are deployed outside China.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -297,7 +297,7 @@ public class CreateResponseRuleRequest extends Request {
         }
 
         /**
-         * <p>The action configuration of the automated response rule.</p>
+         * <p>The action configuration of the automated response rule. For the changeOwner action, the owner is the numeric user ID of the RAM user. For the addEventTag and deleteEventTag actions, the eventTag is a JSON array string.</p>
          * 
          * <strong>example:</strong>
          * <p>[{&quot;actionType&quot;:&quot;doPlaybook&quot;,&quot;playbookName&quot;:&quot;block waf IP&quot;,&quot;playbookUuid&quot;:&quot;system_aliyun_waf_whole_process_book&quot;,&quot;disposeParam&quot;:{&quot;period&quot;:&quot;7d&quot;}}]</p>
@@ -317,6 +317,7 @@ public class CreateResponseRuleRequest extends Request {
          * <li>addEventTag: Adds an event tag.</li>
          * <li>deleteEventTag: Deletes an event tag.</li>
          * <li>alertWhitelist: Adds an alert to the whitelist.</li>
+         * <li>changeOwner: Changes the owner of the event.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -341,7 +342,11 @@ public class CreateResponseRuleRequest extends Request {
         }
 
         /**
-         * <p>The execution mode of the response rule. EXECUTE (default) indicates formal execution, where the configured action is performed when a match occurs after the rule is enabled. WATCH indicates observation only, where match results are recorded without performing any action.</p>
+         * <p>The execution mode of the response rule. Valid values:</p>
+         * <ul>
+         * <li>EXECUTE (default): Formal execution. After the rule is enabled, the configured actions are executed when the rule is matched.</li>
+         * <li>WATCH: Observation only. Matching results are recorded, but no actions are executed.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>WATCH</p>
@@ -377,7 +382,7 @@ public class CreateResponseRuleRequest extends Request {
         }
 
         /**
-         * <p>The remarks of the response rule.</p>
+         * <p>The remark of the response rule.</p>
          * 
          * <strong>example:</strong>
          * <p>Automatic notification rule for high-risk alerts</p>

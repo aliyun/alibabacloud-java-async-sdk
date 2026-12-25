@@ -101,7 +101,7 @@ public class ListResponseRuleFieldsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The maximum number of entries to return in this request.</p>
+         * <p>The maximum number of entries to return for this request.</p>
          * 
          * <strong>example:</strong>
          * <p>50</p>
@@ -112,7 +112,7 @@ public class ListResponseRuleFieldsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The pagination token for the next query. You do not need to specify this parameter for the first query or if no more results exist. If a next query exists, set this parameter to the NextToken value returned by the previous API call.</p>
+         * <p>The token for the next query. If this is the first query or no subsequent query is required, you do not need to specify this parameter. If a subsequent query is required, set this parameter to the NextToken value returned by the previous API call.</p>
          * 
          * <strong>example:</strong>
          * <p>AAAAAUqcj6VO4E3ECWIrFczs****</p>
@@ -192,7 +192,7 @@ public class ListResponseRuleFieldsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The right-side value.</p>
+             * <p>The right value.</p>
              * 
              * <strong>example:</strong>
              * <p>dev_selectdb_cluster</p>
@@ -312,7 +312,7 @@ public class ListResponseRuleFieldsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Indicates whether a right-side value is required. Valid values:</p>
+             * <p>Specifies whether a right value is required. Valid values:</p>
              * <ul>
              * <li>true: Required.</li>
              * <li>false: Not required.</li>
@@ -338,14 +338,14 @@ public class ListResponseRuleFieldsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The aggregation method for the dispatch rule condition. Valid values:</p>
+             * <p>The aggregation method for the dispatch rule condition.</p>
              * <ul>
-             * <li><code>=</code>: Equal to.</li>
-             * <li><code>&lt;&gt;</code>: Not equal to.</li>
-             * <li><code>in</code>: Contains.</li>
-             * <li><code>not in</code>: Does not contain.</li>
-             * <li><code>REGEXP</code>: Matches the regular expression.</li>
-             * <li><code>NOT REGEXP</code>: Does not match the regular expression.</li>
+             * <li><code>=</code>: Equal to</li>
+             * <li><code>&lt;&gt;</code>: Not equal to</li>
+             * <li><code>in</code>: Contains</li>
+             * <li><code>not in</code>: Does not contain</li>
+             * <li><code>REGEXP</code>: Matches the regular expression</li>
+             * <li><code>NOT REGEXP</code>: Does not match the regular expression</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -490,7 +490,7 @@ public class ListResponseRuleFieldsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The data type of the automated response rule condition field.</p>
+             * <p>The data type of the condition field for the automated response rule.</p>
              * 
              * <strong>example:</strong>
              * <p>ip</p>
@@ -501,7 +501,7 @@ public class ListResponseRuleFieldsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The whitelisted field.</p>
+             * <p>The allowlisted field.</p>
              * 
              * <strong>example:</strong>
              * <p>appname</p>
@@ -542,7 +542,7 @@ public class ListResponseRuleFieldsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The English descriptions of the operators.</p>
+             * <p>The English description of the operators.</p>
              */
             public Builder supportOperators(java.util.List<SupportOperators> supportOperators) {
                 this.supportOperators = supportOperators;

@@ -101,7 +101,7 @@ public class ListIncidentInvestigationsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The reserved field for the number of entries per page. The current operation does not paginate based on this field, and the returned value may be empty.</p>
+         * <p>The reserved field for the number of records per page. The current operation does not paginate based on this field, and the return value may be empty.</p>
          * 
          * <strong>example:</strong>
          * <p>100</p>
@@ -112,7 +112,7 @@ public class ListIncidentInvestigationsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The reserved token for the next page. The current operation does not support pagination based on this token, and the returned value may be empty.</p>
+         * <p>The reserved token for the next page. The current operation does not support pagination based on this token, and the return value may be empty.</p>
          * 
          * <strong>example:</strong>
          * <p>AAAAASLVeIxed4466E0LVmGkzwS6hJKd9DGVGMDRM6Lu****</p>
@@ -349,7 +349,7 @@ public class ListIncidentInvestigationsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The evaluation category of the investigation report. Valid values: real_attack: real attack. blocked: blocked risk. false_positive: suspected false positive. insufficient_information_to_evaluate: insufficient information to evaluate.</p>
+             * <p>The evaluation category of the investigation report. Valid values: real_attack: Real attack. blocked: Risk blocked. false_positive: Suspected false positive. insufficient_information_to_evaluate: Insufficient information to evaluate.</p>
              * 
              * <strong>example:</strong>
              * <p>insufficient_information_to_evaluate</p>
