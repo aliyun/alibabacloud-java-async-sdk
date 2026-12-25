@@ -22,8 +22,16 @@ public class ProductVideoGenerationRequest extends Request {
     private String aspectRatio;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("audio_mode")
+    private String audioMode;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("duration")
     private Long duration;
+
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("model")
+    private String model;
 
     @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("product_images")
@@ -46,7 +54,9 @@ public class ProductVideoGenerationRequest extends Request {
     private ProductVideoGenerationRequest(Builder builder) {
         super(builder);
         this.aspectRatio = builder.aspectRatio;
+        this.audioMode = builder.audioMode;
         this.duration = builder.duration;
+        this.model = builder.model;
         this.productImages = builder.productImages;
         this.productTitle = builder.productTitle;
         this.resolution = builder.resolution;
@@ -74,10 +84,24 @@ public class ProductVideoGenerationRequest extends Request {
     }
 
     /**
+     * @return audioMode
+     */
+    public String getAudioMode() {
+        return this.audioMode;
+    }
+
+    /**
      * @return duration
      */
     public Long getDuration() {
         return this.duration;
+    }
+
+    /**
+     * @return model
+     */
+    public String getModel() {
+        return this.model;
     }
 
     /**
@@ -110,7 +134,9 @@ public class ProductVideoGenerationRequest extends Request {
 
     public static final class Builder extends Request.Builder<ProductVideoGenerationRequest, Builder> {
         private String aspectRatio; 
+        private String audioMode; 
         private Long duration; 
+        private String model; 
         private java.util.List<String> productImages; 
         private String productTitle; 
         private String resolution; 
@@ -123,7 +149,9 @@ public class ProductVideoGenerationRequest extends Request {
         private Builder(ProductVideoGenerationRequest request) {
             super(request);
             this.aspectRatio = request.aspectRatio;
+            this.audioMode = request.audioMode;
             this.duration = request.duration;
+            this.model = request.model;
             this.productImages = request.productImages;
             this.productTitle = request.productTitle;
             this.resolution = request.resolution;
@@ -140,11 +168,29 @@ public class ProductVideoGenerationRequest extends Request {
         }
 
         /**
+         * audio_mode.
+         */
+        public Builder audioMode(String audioMode) {
+            this.putQueryParameter("audio_mode", audioMode);
+            this.audioMode = audioMode;
+            return this;
+        }
+
+        /**
          * duration.
          */
         public Builder duration(Long duration) {
             this.putQueryParameter("duration", duration);
             this.duration = duration;
+            return this;
+        }
+
+        /**
+         * model.
+         */
+        public Builder model(String model) {
+            this.putQueryParameter("model", model);
+            this.model = model;
             return this;
         }
 
