@@ -570,8 +570,8 @@ public class ListJobsRequest extends Request {
         /**
          * <p>The visibility of the job. Valid values:</p>
          * <ul>
-         * <li>PUBLIC: The job is visible to all users in the workspace.</li>
-         * <li>PRIVATE: The job is visible only to you and administrators in the workspace. This is the default value.</li>
+         * <li>PUBLIC: visible to all users in the workspace.</li>
+         * <li>PRIVATE: visible only to you and administrators in the workspace. This is the default value.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -608,7 +608,7 @@ public class ListJobsRequest extends Request {
         }
 
         /**
-         * <p>The keyword used for the full text search of the node description.</p>
+         * <p>The keyword used for full text search in the node description.</p>
          * 
          * <strong>example:</strong>
          * <p>This is a training job</p>
@@ -620,7 +620,7 @@ public class ListJobsRequest extends Request {
         }
 
         /**
-         * <p>The job name. Fuzzy match is supported. The match is case-insensitive and does not support wildcards. For example, if you enter test, the system can match test-job1, job-test, job-test2, or job-Test, but cannot match job-t1. Default value: empty, which indicates all job names.</p>
+         * <p>The name of the job. Supports fuzzy match. The match is case-insensitive and does not support wildcards. For example, if you enter test, it matches test-job1, job-test, job-test2, or job-Test, but does not match job-t1. Default value: empty, which indicates any job name.</p>
          * 
          * <strong>example:</strong>
          * <p>tf-mnist-test</p>
@@ -656,7 +656,7 @@ public class ListJobsRequest extends Request {
         }
 
         /**
-         * <p>The end time of the query interval. The system filters jobs based on their creation time. Default value: the current time.</p>
+         * <p>The end time of the query interval. The creation time of the job is used for filtering. Default value: the current time.</p>
          * 
          * <strong>example:</strong>
          * <p>2025-04-16T07:26:41Z</p>
@@ -668,7 +668,7 @@ public class ListJobsRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to query jobs across workspaces. This parameter must be used together with the ShowOwn=true parameter to query the jobs recently submitted by the current user.</p>
+         * <p>Specifies whether to retrieve the job list across workspaces. This parameter must be used together with the <code>ShowOwn=true</code> parameter to query the jobs recently submitted by the current user.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -680,7 +680,7 @@ public class ListJobsRequest extends Request {
         }
 
         /**
-         * <p>Uses the full-text index to retrieve the images field. Chinese and English tokenization are supported.</p>
+         * <p>Retrieves by using a full-text index in the image (images) field. Supports Chinese and English tokenization.</p>
          * 
          * <strong>example:</strong>
          * <p>pytorch</p>
@@ -692,7 +692,7 @@ public class ListJobsRequest extends Request {
         }
 
         /**
-         * <p>The job ID. Fuzzy match is not supported. The match is case-insensitive and does not support wildcards. Default value: empty, which indicates all job IDs.</p>
+         * <p>The job ID. Fuzzy match is not supported. The match is case-insensitive and does not support wildcards. Default value: empty, which indicates any job ID.</p>
          * 
          * <strong>example:</strong>
          * <p>dlc********</p>
@@ -716,7 +716,7 @@ public class ListJobsRequest extends Request {
         }
 
         /**
-         * <p>The job type. Default value: empty, which indicates all types. Valid values:</p>
+         * <p>The type of the job. Default value: empty, which indicates all types. Valid values:</p>
          * <ul>
          * <li>TFJob</li>
          * <li>PyTorchJob</li>
@@ -735,7 +735,7 @@ public class ListJobsRequest extends Request {
         }
 
         /**
-         * <p>The field name for numeric range filtering. This parameter must be used together with NumericRangeMin and NumericRangeMax.</p>
+         * <p>The name of the field used for numeric range filtering. This parameter must be used together with NumericRangeMin and NumericRangeMax.</p>
          * 
          * <strong>example:</strong>
          * <p>RequestGPU</p>
@@ -787,7 +787,7 @@ public class ListJobsRequest extends Request {
         }
 
         /**
-         * <p>The off-peak resource information. Valid values:</p>
+         * <p>The information about off-peak resources. Valid values:</p>
          * <ul>
          * <li>ForbiddenQuotaOverSold</li>
          * <li>ForceQuotaOverSold</li>
@@ -805,7 +805,7 @@ public class ListJobsRequest extends Request {
         }
 
         /**
-         * <p>The page number for the paged query. Paging starts from 1. Default value: 1.</p>
+         * <p>The page number to return in a paged query. Pages start from 1. Default value: 1.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -831,9 +831,9 @@ public class ListJobsRequest extends Request {
         /**
          * <p>The resource type. Valid values:</p>
          * <ul>
-         * <li>PrePaid: resource quota</li>
-         * <li>Spot: preemptible resources</li>
-         * <li>PostPaid: public resources</li>
+         * <li>PrePaid: resource quota.</li>
+         * <li>Spot: preemptible resources.</li>
+         * <li>PostPaid: public resources.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -858,7 +858,7 @@ public class ListJobsRequest extends Request {
         }
 
         /**
-         * <p>Uses the full-text index to retrieve the reason field of the failed node. Chinese and English tokenization are supported.</p>
+         * <p>Retrieves by using a full-text index in the node failed reason (reason) field. Supports Chinese and English tokenization.</p>
          * 
          * <strong>example:</strong>
          * <p>OOM</p>
@@ -894,7 +894,7 @@ public class ListJobsRequest extends Request {
         }
 
         /**
-         * <p>The name of the resource quota used to filter the query results. Fuzzy match is supported, but wildcards are not supported. Default value: empty, which indicates that the resource quota is not filtered.</p>
+         * <p>The name of the resource quota used to filter the job list. Supports fuzzy match. Wildcards are not supported. Default value: empty, which indicates that the resource quota is not filtered.</p>
          * 
          * <strong>example:</strong>
          * <p>quota***</p>
@@ -918,7 +918,7 @@ public class ListJobsRequest extends Request {
         }
 
         /**
-         * <p>The field by which to sort the results. Valid values:</p>
+         * <p>The field used for sorting. Valid values:</p>
          * <ul>
          * <li>DisplayName</li>
          * <li>JobType</li>
@@ -937,7 +937,7 @@ public class ListJobsRequest extends Request {
         }
 
         /**
-         * <p>The start time of the query interval. The system filters jobs based on their creation time. Default value: the current time minus 7 days. If neither StartTime nor EndTime is specified, the system queries jobs created in the last 7 days by default.</p>
+         * <p>The start time of the query interval. The creation time of the job is used for filtering. Default value: the current time minus 7 days. If neither StartTime nor EndTime is configured, the jobs created in the last 7 days are queried by default.</p>
          * 
          * <strong>example:</strong>
          * <p>2025-04-16T07:25:34Z</p>
@@ -989,7 +989,7 @@ public class ListJobsRequest extends Request {
         }
 
         /**
-         * <p>The template ID used to filter jobs created from a specific template.</p>
+         * <p>The template ID used to filter jobs created by the specified template.</p>
          * 
          * <strong>example:</strong>
          * <p>tmlabc123</p>
@@ -1001,7 +1001,7 @@ public class ListJobsRequest extends Request {
         }
 
         /**
-         * <p>The time field used for StartTime and EndTime filtering. Default value: creation time.</p>
+         * <p>The time field used for StartTime and EndTime filtering. Default value: the creation time.</p>
          * 
          * <strong>example:</strong>
          * <p>GmtFinishTime</p>
@@ -1013,7 +1013,7 @@ public class ListJobsRequest extends Request {
         }
 
         /**
-         * <p>Uses the full-text index to retrieve the user_command field. Chinese and English tokenization are supported.</p>
+         * <p>Retrieves by using a full-text index in the user command (user_command) field. Supports Chinese and English tokenization.</p>
          * 
          * <strong>example:</strong>
          * <p>python train.py</p>
@@ -1025,7 +1025,7 @@ public class ListJobsRequest extends Request {
         }
 
         /**
-         * <p>The ID of the user who submitted the job, used to filter the query results.</p>
+         * <p>The user ID of the job submitter used to filter the job list.</p>
          * 
          * <strong>example:</strong>
          * <p>20**************</p>
@@ -1037,7 +1037,7 @@ public class ListJobsRequest extends Request {
         }
 
         /**
-         * <p>The username of the user who submitted the job, used to filter the query results. Fuzzy match is supported, but wildcards are not supported. Default value: empty, which indicates that the username is not filtered.</p>
+         * <p>The username of the job submitter used to filter the job list. Supports fuzzy match. Wildcards are not supported. Default value: empty, which indicates that the username is not filtered.</p>
          * 
          * <strong>example:</strong>
          * <p>test***</p>

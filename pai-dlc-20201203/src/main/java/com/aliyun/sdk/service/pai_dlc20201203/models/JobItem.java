@@ -931,7 +931,7 @@ public class JobItem extends TeaModel {
         }
 
         /**
-         * <p>The job runtime in seconds.</p>
+         * <p>The runtime of the job, in seconds.</p>
          * 
          * <strong>example:</strong>
          * <p>243</p>
@@ -972,7 +972,7 @@ public class JobItem extends TeaModel {
         }
 
         /**
-         * <p>The environment variables injected when the job runs.</p>
+         * <p>The environment variables injected during job execution.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;ENABLE_DEBUG_MODE&quot;:&quot;true&quot;}</p>
@@ -994,7 +994,7 @@ public class JobItem extends TeaModel {
         }
 
         /**
-         * <p>The job failure time (UTC).</p>
+         * <p>The time when the job failed (UTC).</p>
          * 
          * <strong>example:</strong>
          * <p>null</p>
@@ -1005,7 +1005,7 @@ public class JobItem extends TeaModel {
         }
 
         /**
-         * <p>The job completion time (UTC).</p>
+         * <p>The time when the job was completed (UTC).</p>
          * 
          * <strong>example:</strong>
          * <p>2025-04-16T07:28:20Z</p>
@@ -1016,7 +1016,7 @@ public class JobItem extends TeaModel {
         }
 
         /**
-         * <p>The job modification time (UTC).</p>
+         * <p>The time when the job was modified (UTC).</p>
          * 
          * <strong>example:</strong>
          * <p>2025-04-16T07:28:22Z</p>
@@ -1027,7 +1027,7 @@ public class JobItem extends TeaModel {
         }
 
         /**
-         * <p>The time when the job started to run, in UTC.</p>
+         * <p>The time when the job started running, in UTC.</p>
          * 
          * <strong>example:</strong>
          * <p>2025-04-16T07:26:41Z</p>
@@ -1038,7 +1038,7 @@ public class JobItem extends TeaModel {
         }
 
         /**
-         * <p>The job stop time (UTC).</p>
+         * <p>The time when the job was stopped (UTC).</p>
          * 
          * <strong>example:</strong>
          * <p>null</p>
@@ -1093,7 +1093,7 @@ public class JobItem extends TeaModel {
         }
 
         /**
-         * <p>The maximum job runtime.</p>
+         * <p>The maximum runtime of the job.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -1104,7 +1104,7 @@ public class JobItem extends TeaModel {
         }
 
         /**
-         * <p>The running statuses of replicas for each job role.</p>
+         * <p>The list of replica running statuses for each job role.</p>
          */
         public Builder jobReplicaStatuses(java.util.List<JobReplicaStatus> jobReplicaStatuses) {
             this.jobReplicaStatuses = jobReplicaStatuses;
@@ -1112,7 +1112,7 @@ public class JobItem extends TeaModel {
         }
 
         /**
-         * <p>The node configurations when the job runs.</p>
+         * <p>The node configurations during job execution.</p>
          */
         public Builder jobSpecs(java.util.List<JobSpec> jobSpecs) {
             this.jobSpecs = jobSpecs;
@@ -1168,7 +1168,7 @@ public class JobItem extends TeaModel {
         }
 
         /**
-         * <p>The job priority.</p>
+         * <p>The priority of the job.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -1250,7 +1250,7 @@ public class JobItem extends TeaModel {
         }
 
         /**
-         * <p>The resource level when the job runs.</p>
+         * <p>The resource level during job execution.</p>
          * 
          * <strong>example:</strong>
          * <p>L0</p>
@@ -1261,7 +1261,7 @@ public class JobItem extends TeaModel {
         }
 
         /**
-         * <p>The name of the resource where the job runs.</p>
+         * <p>The name of the resource on which the job runs.</p>
          * 
          * <strong>example:</strong>
          * <p>my_resource_group</p>
@@ -1283,7 +1283,7 @@ public class JobItem extends TeaModel {
         }
 
         /**
-         * <p>The resource type. Valid values include ECS, Lingjun, and ACS.</p>
+         * <p>The type of the resource. Valid values include ECS, Lingjun, and ACS.</p>
          * 
          * <strong>example:</strong>
          * <p>ECS</p>
@@ -1294,7 +1294,7 @@ public class JobItem extends TeaModel {
         }
 
         /**
-         * <p>The number of job restarts.</p>
+         * <p>The number of times the job is restarted.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -1305,7 +1305,7 @@ public class JobItem extends TeaModel {
         }
 
         /**
-         * <p>The number of retries configured for the job.</p>
+         * <p>The configured number of retries for the job.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -1316,7 +1316,7 @@ public class JobItem extends TeaModel {
         }
 
         /**
-         * <p>按作业状态历史累计运行（Running）和扩缩容（Scaling）时长，单位为秒，可包含小数。排队和环境准备时间不计入。0 表示累计时长为零，-1 表示无法计算或已关闭计算。</p>
+         * <p>The cumulative running and scaling duration of the job based on its status history, in seconds. The value can contain decimals. Queuing and environment preparation time are not included. A value of 0 indicates that the cumulative duration is zero. A value of -1 indicates that the duration cannot be calculated or the calculation is disabled.</p>
          * 
          * <strong>example:</strong>
          * <p>473.5</p>
@@ -1327,7 +1327,7 @@ public class JobItem extends TeaModel {
         }
 
         /**
-         * <p>The scheduling strategy for the job.</p>
+         * <p>The scheduling strategy of the job.</p>
          * 
          * <strong>example:</strong>
          * <p>Auto</p>
@@ -1338,7 +1338,7 @@ public class JobItem extends TeaModel {
         }
 
         /**
-         * <p>The additional job parameters.</p>
+         * <p>The additional parameters of the job.</p>
          */
         public Builder settings(JobSettings settings) {
             this.settings = settings;
@@ -1361,7 +1361,7 @@ public class JobItem extends TeaModel {
         }
 
         /**
-         * <p>The status history of the job.</p>
+         * <p>The status transition information of the job.</p>
          */
         public Builder statusHistory(java.util.List<StatusTransitionItem> statusHistory) {
             this.statusHistory = statusHistory;
@@ -1369,7 +1369,7 @@ public class JobItem extends TeaModel {
         }
 
         /**
-         * <p>The sub-status of the job, such as the preemption retry status.</p>
+         * <p>The substatus of the job, such as the preemption retry status.</p>
          * 
          * <strong>example:</strong>
          * <p>Restarting</p>
@@ -1380,7 +1380,7 @@ public class JobItem extends TeaModel {
         }
 
         /**
-         * <p>The job success policy.</p>
+         * <p>The success policy of the job.</p>
          * 
          * <strong>example:</strong>
          * <p>AllWorkers</p>
@@ -1435,7 +1435,7 @@ public class JobItem extends TeaModel {
         }
 
         /**
-         * <p>The directory where the requirements.txt file is located.</p>
+         * <p>The directory where the requirements.txt file for third-party libraries is located.</p>
          * 
          * <strong>example:</strong>
          * <p>/root/code/</p>
@@ -1509,7 +1509,7 @@ public class JobItem extends TeaModel {
         }
 
         /**
-         * <p>The username of the job submitter.</p>
+         * <p>The username of the user who submitted the job.</p>
          * 
          * <strong>example:</strong>
          * <p>pai-dlc-role</p>
@@ -1874,7 +1874,7 @@ public class JobItem extends TeaModel {
              * <p>The default routing. Valid values:</p>
              * <ul>
              * <li>eth0: Uses the default network interface controller (NIC) to access external networks through the public gateway.</li>
-             * <li>eth1: Uses the user elastic network interfaces (ENIs) to access external networks through the private gateway.</li>
+             * <li>eth1: Uses user elastic network interfaces (ENIs) to access external networks through the private gateway.</li>
              * </ul>
              * 
              * <strong>example:</strong>
