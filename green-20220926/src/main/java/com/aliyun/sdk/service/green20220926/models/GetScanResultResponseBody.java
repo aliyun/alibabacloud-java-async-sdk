@@ -253,7 +253,7 @@ public class GetScanResultResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The confidence score. The value ranges from 0 to 100 and is accurate to two decimal places.</p>
+             * <p>The confidence score. The value ranges from 0 to 100 and is rounded to two decimal places.</p>
              * 
              * <strong>example:</strong>
              * <p>50.0</p>
@@ -328,6 +328,12 @@ public class GetScanResultResponseBody extends TeaModel {
 
         @com.aliyun.core.annotation.NameInMap("Content")
         private String content;
+
+        @com.aliyun.core.annotation.NameInMap("CoverLabels")
+        private String coverLabels;
+
+        @com.aliyun.core.annotation.NameInMap("CoverRiskLevel")
+        private String coverRiskLevel;
 
         @com.aliyun.core.annotation.NameInMap("DataId")
         private String dataId;
@@ -461,6 +467,12 @@ public class GetScanResultResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("TimeStamp")
         private String timeStamp;
 
+        @com.aliyun.core.annotation.NameInMap("TitleLabels")
+        private String titleLabels;
+
+        @com.aliyun.core.annotation.NameInMap("TitleRiskLevel")
+        private String titleRiskLevel;
+
         @com.aliyun.core.annotation.NameInMap("Url")
         private String url;
 
@@ -484,6 +496,8 @@ public class GetScanResultResponseBody extends TeaModel {
             this.attackLevel = builder.attackLevel;
             this.bailianRequestId = builder.bailianRequestId;
             this.content = builder.content;
+            this.coverLabels = builder.coverLabels;
+            this.coverRiskLevel = builder.coverRiskLevel;
             this.dataId = builder.dataId;
             this.endTime = builder.endTime;
             this.ext = builder.ext;
@@ -528,6 +542,8 @@ public class GetScanResultResponseBody extends TeaModel {
             this.textLabels = builder.textLabels;
             this.thumbnail = builder.thumbnail;
             this.timeStamp = builder.timeStamp;
+            this.titleLabels = builder.titleLabels;
+            this.titleRiskLevel = builder.titleRiskLevel;
             this.url = builder.url;
             this.voiceLabels = builder.voiceLabels;
             this.voiceScanOpened = builder.voiceScanOpened;
@@ -610,6 +626,20 @@ public class GetScanResultResponseBody extends TeaModel {
          */
         public String getContent() {
             return this.content;
+        }
+
+        /**
+         * @return coverLabels
+         */
+        public String getCoverLabels() {
+            return this.coverLabels;
+        }
+
+        /**
+         * @return coverRiskLevel
+         */
+        public String getCoverRiskLevel() {
+            return this.coverRiskLevel;
         }
 
         /**
@@ -921,6 +951,20 @@ public class GetScanResultResponseBody extends TeaModel {
         }
 
         /**
+         * @return titleLabels
+         */
+        public String getTitleLabels() {
+            return this.titleLabels;
+        }
+
+        /**
+         * @return titleRiskLevel
+         */
+        public String getTitleRiskLevel() {
+            return this.titleRiskLevel;
+        }
+
+        /**
          * @return url
          */
         public String getUrl() {
@@ -959,6 +1003,8 @@ public class GetScanResultResponseBody extends TeaModel {
             private String attackLevel; 
             private String bailianRequestId; 
             private String content; 
+            private String coverLabels; 
+            private String coverRiskLevel; 
             private String dataId; 
             private String endTime; 
             private String ext; 
@@ -1003,6 +1049,8 @@ public class GetScanResultResponseBody extends TeaModel {
             private java.util.List<java.util.Map<String, ?>> textLabels; 
             private String thumbnail; 
             private String timeStamp; 
+            private String titleLabels; 
+            private String titleRiskLevel; 
             private String url; 
             private java.util.List<java.util.Map<String, ?>> voiceLabels; 
             private Boolean voiceScanOpened; 
@@ -1022,6 +1070,8 @@ public class GetScanResultResponseBody extends TeaModel {
                 this.attackLevel = model.attackLevel;
                 this.bailianRequestId = model.bailianRequestId;
                 this.content = model.content;
+                this.coverLabels = model.coverLabels;
+                this.coverRiskLevel = model.coverRiskLevel;
                 this.dataId = model.dataId;
                 this.endTime = model.endTime;
                 this.ext = model.ext;
@@ -1066,6 +1116,8 @@ public class GetScanResultResponseBody extends TeaModel {
                 this.textLabels = model.textLabels;
                 this.thumbnail = model.thumbnail;
                 this.timeStamp = model.timeStamp;
+                this.titleLabels = model.titleLabels;
+                this.titleRiskLevel = model.titleRiskLevel;
                 this.url = model.url;
                 this.voiceLabels = model.voiceLabels;
                 this.voiceScanOpened = model.voiceScanOpened;
@@ -1073,7 +1125,7 @@ public class GetScanResultResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The AccountId input parameter.</p>
+             * <p>The AccountId parameter provided by the customer.</p>
              * 
              * <strong>example:</strong>
              * <p>accountIdtest123</p>
@@ -1095,7 +1147,7 @@ public class GetScanResultResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The machine-assisted moderation time. The value is a UNIX timestamp in milliseconds.</p>
+             * <p>The machine-assisted moderation time. The value is a UNIX/POSIX timestamp in milliseconds.</p>
              * 
              * <strong>example:</strong>
              * <p>1755501226</p>
@@ -1150,12 +1202,16 @@ public class GetScanResultResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The attack level, which is returned based on the configured risk score thresholds. Valid values:</p>
+             * <p>The attack level. The value is returned based on the configured high and low risk scores. Valid values:</p>
              * <ul>
-             * <li>high: High risk.</li>
-             * <li>medium: Medium risk.</li>
-             * <li>low: Low risk.</li>
-             * <li>none: No risk detected.</li>
+             * <li><p>high: High risk.</p>
+             * </li>
+             * <li><p>medium: Medium risk.</p>
+             * </li>
+             * <li><p>low: Low risk.</p>
+             * </li>
+             * <li><p>none: No risk detected.</p>
+             * </li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1167,7 +1223,7 @@ public class GetScanResultResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The Model Studio RequestId.</p>
+             * <p>The Model Studio request ID.</p>
              * 
              * <strong>example:</strong>
              * <p>93a2f484-ac61-9b2e-9765-88600c83c1ea</p>
@@ -1181,10 +1237,32 @@ public class GetScanResultResponseBody extends TeaModel {
              * <p>The content.</p>
              * 
              * <strong>example:</strong>
-             * <p>This is sample text content to be moderated</p>
+             * <p>This is a sample text content for detection</p>
              */
             public Builder content(String content) {
                 this.content = content;
+                return this;
+            }
+
+            /**
+             * <p>The cover labels.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>nonLabel</p>
+             */
+            public Builder coverLabels(String coverLabels) {
+                this.coverLabels = coverLabels;
+                return this;
+            }
+
+            /**
+             * <p>The risk level of the cover.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>none</p>
+             */
+            public Builder coverRiskLevel(String coverRiskLevel) {
+                this.coverRiskLevel = coverRiskLevel;
                 return this;
             }
 
@@ -1200,7 +1278,7 @@ public class GetScanResultResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The end time of the segment, in seconds.</p>
+             * <p>The end time of the segment in seconds.</p>
              * 
              * <strong>example:</strong>
              * <p>22</p>
@@ -1225,7 +1303,7 @@ public class GetScanResultResponseBody extends TeaModel {
              * <p>The feedback information.</p>
              * 
              * <strong>example:</strong>
-             * <p>The scan detected violating content, and the manual review conclusion is a violation</p>
+             * <p>Violating content was detected, and the review conclusion is a violation</p>
              */
             public Builder extFeedback(String extFeedback) {
                 this.extFeedback = extFeedback;
@@ -1233,7 +1311,7 @@ public class GetScanResultResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The reserved parameters.</p>
+             * <p>The reserved parameter.</p>
              * 
              * <strong>example:</strong>
              * <p>{}</p>
@@ -1331,7 +1409,7 @@ public class GetScanResultResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The LiveId input parameter.</p>
+             * <p>The LiveId parameter provided by the customer.</p>
              * 
              * <strong>example:</strong>
              * <p>liveIdtest123</p>
@@ -1364,7 +1442,7 @@ public class GetScanResultResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Specifies whether the moderation is exclusively manual.</p>
+             * <p>Specifies whether only manual review is performed.</p>
              * 
              * <strong>example:</strong>
              * <p>false</p>
@@ -1449,7 +1527,7 @@ public class GetScanResultResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The returned result set.</p>
+             * <p>The returned collection.</p>
              */
             public Builder result(java.util.List<Result> result) {
                 this.result = result;
@@ -1457,7 +1535,7 @@ public class GetScanResultResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The manual review labels.</p>
+             * <p>The review labels.</p>
              * 
              * <strong>example:</strong>
              * <p>porn</p>
@@ -1468,7 +1546,7 @@ public class GetScanResultResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The manual review status.</p>
+             * <p>The review status.</p>
              * 
              * <strong>example:</strong>
              * <p>high</p>
@@ -1479,7 +1557,7 @@ public class GetScanResultResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The manual review time. The value is a UNIX timestamp in milliseconds.</p>
+             * <p>The review time. The value is a UNIX/POSIX timestamp in milliseconds.</p>
              * 
              * <strong>example:</strong>
              * <p>1755501226</p>
@@ -1490,7 +1568,7 @@ public class GetScanResultResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The manual reviewer.</p>
+             * <p>The reviewer.</p>
              * 
              * <strong>example:</strong>
              * <p>1234567890123456</p>
@@ -1501,7 +1579,7 @@ public class GetScanResultResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Specifies whether the task has been manually reviewed.</p>
+             * <p>Specifies whether the task has been reviewed.</p>
              * 
              * <strong>example:</strong>
              * <p>false</p>
@@ -1512,12 +1590,16 @@ public class GetScanResultResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The risk level, which is returned based on the configured risk score thresholds. Valid values:</p>
+             * <p>The risk level. The value is returned based on the configured high and low risk scores. Valid values:</p>
              * <ul>
-             * <li>high: High risk.</li>
-             * <li>medium: Medium risk.</li>
-             * <li>low: Low risk.</li>
-             * <li>none: No risk detected.</li>
+             * <li><p>high: High risk.</p>
+             * </li>
+             * <li><p>medium: Medium risk.</p>
+             * </li>
+             * <li><p>low: Low risk.</p>
+             * </li>
+             * <li><p>none: No risk detected.</p>
+             * </li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1529,7 +1611,7 @@ public class GetScanResultResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The details of the matched risk.</p>
+             * <p>The details of the hit risk.</p>
              * 
              * <strong>example:</strong>
              * <p>Pornographic services</p>
@@ -1540,7 +1622,7 @@ public class GetScanResultResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The matched risk keywords.</p>
+             * <p>The hit risk keywords.</p>
              * 
              * <strong>example:</strong>
              * <p>Pornography_vulgar words</p>
@@ -1573,7 +1655,7 @@ public class GetScanResultResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The sensitivity level, which is returned based on the configured risk score thresholds. Valid values:</p>
+             * <p>The sensitivity level. The value is returned based on the configured high and low risk scores. Valid values:</p>
              * <ul>
              * <li><strong>S1</strong>: Low sensitivity.</li>
              * <li><strong>S2</strong>: Medium sensitivity.</li>
@@ -1602,7 +1684,7 @@ public class GetScanResultResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The start time of the segment, in seconds.</p>
+             * <p>The start time of the segment in seconds.</p>
              * 
              * <strong>example:</strong>
              * <p>11</p>
@@ -1665,6 +1747,28 @@ public class GetScanResultResponseBody extends TeaModel {
             }
 
             /**
+             * <p>The title labels.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>nonLabel</p>
+             */
+            public Builder titleLabels(String titleLabels) {
+                this.titleLabels = titleLabels;
+                return this;
+            }
+
+            /**
+             * <p>The risk level of the title.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>none</p>
+             */
+            public Builder titleRiskLevel(String titleRiskLevel) {
+                this.titleRiskLevel = titleRiskLevel;
+                return this;
+            }
+
+            /**
              * <p>The task URL.</p>
              * 
              * <strong>example:</strong>
@@ -1684,7 +1788,7 @@ public class GetScanResultResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Specifies whether audio scanning is enabled.</p>
+             * <p>Specifies whether audio detection is enabled.</p>
              * 
              * <strong>example:</strong>
              * <p>True</p>
@@ -1810,7 +1914,7 @@ public class GetScanResultResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of entries per page.</p>
+             * <p>The page size.</p>
              * 
              * <strong>example:</strong>
              * <p>10</p>
