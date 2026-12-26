@@ -146,6 +146,9 @@ public class ListModelCardsResponseBody extends TeaModel {
      * <p>ListModelCardsResponseBody</p>
      */
     public static class AvailablePaths extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("convertTo")
+        private String convertTo;
+
         @com.aliyun.core.annotation.NameInMap("path")
         private String path;
 
@@ -153,6 +156,7 @@ public class ListModelCardsResponseBody extends TeaModel {
         private String type;
 
         private AvailablePaths(Builder builder) {
+            this.convertTo = builder.convertTo;
             this.path = builder.path;
             this.type = builder.type;
         }
@@ -163,6 +167,13 @@ public class ListModelCardsResponseBody extends TeaModel {
 
         public static AvailablePaths create() {
             return builder().build();
+        }
+
+        /**
+         * @return convertTo
+         */
+        public String getConvertTo() {
+            return this.convertTo;
         }
 
         /**
@@ -180,6 +191,7 @@ public class ListModelCardsResponseBody extends TeaModel {
         }
 
         public static final class Builder {
+            private String convertTo; 
             private String path; 
             private String type; 
 
@@ -187,9 +199,21 @@ public class ListModelCardsResponseBody extends TeaModel {
             } 
 
             private Builder(AvailablePaths model) {
+                this.convertTo = model.convertTo;
                 this.path = model.path;
                 this.type = model.type;
             } 
+
+            /**
+             * <p>Specifies /v1/chat/completions only when converting new Messages.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>/v1/chat/completions</p>
+             */
+            public Builder convertTo(String convertTo) {
+                this.convertTo = convertTo;
+                return this;
+            }
 
             /**
              * <p>The request path of the API.</p>
@@ -203,7 +227,7 @@ public class ListModelCardsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type identifier of the available path record. The set of valid values is not declared in the API definition.</p>
+             * <p>The type identifier of the available paths record. The set of valid values is not declared in the API definition.</p>
              * 
              * <strong>example:</strong>
              * <p>type-xxxxxxxx</p>
@@ -263,7 +287,7 @@ public class ListModelCardsResponseBody extends TeaModel {
              * <p>The description text of the model card.</p>
              * 
              * <strong>example:</strong>
-             * <p>Sample description text for the model card</p>
+             * <p>The sample description text of the model card</p>
              */
             public Builder description(String description) {
                 this.description = description;
@@ -286,6 +310,9 @@ public class ListModelCardsResponseBody extends TeaModel {
     public static class Data extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("availablePaths")
         private java.util.List<AvailablePaths> availablePaths;
+
+        @com.aliyun.core.annotation.NameInMap("endpointSchemaVersion")
+        private Integer endpointSchemaVersion;
 
         @com.aliyun.core.annotation.NameInMap("features")
         private java.util.Map<String, ?> features;
@@ -314,6 +341,7 @@ public class ListModelCardsResponseBody extends TeaModel {
 
         private Data(Builder builder) {
             this.availablePaths = builder.availablePaths;
+            this.endpointSchemaVersion = builder.endpointSchemaVersion;
             this.features = builder.features;
             this.meta = builder.meta;
             this.modelName = builder.modelName;
@@ -337,6 +365,13 @@ public class ListModelCardsResponseBody extends TeaModel {
          */
         public java.util.List<AvailablePaths> getAvailablePaths() {
             return this.availablePaths;
+        }
+
+        /**
+         * @return endpointSchemaVersion
+         */
+        public Integer getEndpointSchemaVersion() {
+            return this.endpointSchemaVersion;
         }
 
         /**
@@ -397,6 +432,7 @@ public class ListModelCardsResponseBody extends TeaModel {
 
         public static final class Builder {
             private java.util.List<AvailablePaths> availablePaths; 
+            private Integer endpointSchemaVersion; 
             private java.util.Map<String, ?> features; 
             private Meta meta; 
             private String modelName; 
@@ -411,6 +447,7 @@ public class ListModelCardsResponseBody extends TeaModel {
 
             private Builder(Data model) {
                 this.availablePaths = model.availablePaths;
+                this.endpointSchemaVersion = model.endpointSchemaVersion;
                 this.features = model.features;
                 this.meta = model.meta;
                 this.modelName = model.modelName;
@@ -430,7 +467,18 @@ public class ListModelCardsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The feature configuration of the model card. This is a key-value pair map structure. The set of keys is not declared in the API definition.</p>
+             * <p>The endpoint declaration version. The default value or 1 follows the original rules, and 2 uses the confirmed invocation method.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>2</p>
+             */
+            public Builder endpointSchemaVersion(Integer endpointSchemaVersion) {
+                this.endpointSchemaVersion = endpointSchemaVersion;
+                return this;
+            }
+
+            /**
+             * <p>The feature configuration of the model card. This is a key-value pair mapping structure. The set of keys is not declared in the API definition.</p>
              * 
              * <strong>example:</strong>
              * <p>{&quot;functionCall&quot;:true}</p>
@@ -460,7 +508,7 @@ public class ListModelCardsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The pricing information of the model card. This is a key-value pair map structure. The set of keys and billing criteria are not declared in the API definition.</p>
+             * <p>The pricing information of the model card. This is a key-value pair mapping structure. The set of keys and the billing criteria are not declared in the API definition.</p>
              * 
              * <strong>example:</strong>
              * <p>{&quot;input&quot;:0.004,&quot;output&quot;:0.012}</p>
@@ -490,7 +538,7 @@ public class ListModelCardsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The list of snapshots for the model card. Array items are map structures with undeclared members. The API definition does not specify the snapshot content or generation rules.</p>
+             * <p>The list of snapshots for the model card. The array items are mapping structures with undeclared members. The API definition does not specify the snapshot content and generation rules.</p>
              */
             public Builder snapshots(java.util.List<java.util.Map<String, ?>> snapshots) {
                 this.snapshots = snapshots;

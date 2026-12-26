@@ -93,7 +93,7 @@ public class GetAiModelSourceModelResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The response status code. Ok indicates success, and a specific business error code indicates failure.</p>
+         * <p>The response status code. Returns Ok upon success or a specific business error code upon failure.</p>
          * 
          * <strong>example:</strong>
          * <p>Ok</p>
@@ -104,7 +104,7 @@ public class GetAiModelSourceModelResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The business result returned for the AI model in the model source.</p>
+         * <p>The business result returned by the model source operation.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -112,7 +112,7 @@ public class GetAiModelSourceModelResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The response message that describes the result of the request.</p>
+         * <p>The response message that describes the request processing result.</p>
          * 
          * <strong>example:</strong>
          * <p>success</p>
@@ -146,6 +146,9 @@ public class GetAiModelSourceModelResponseBody extends TeaModel {
      * <p>GetAiModelSourceModelResponseBody</p>
      */
     public static class AvailablePaths extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("convertTo")
+        private String convertTo;
+
         @com.aliyun.core.annotation.NameInMap("path")
         private String path;
 
@@ -153,6 +156,7 @@ public class GetAiModelSourceModelResponseBody extends TeaModel {
         private String type;
 
         private AvailablePaths(Builder builder) {
+            this.convertTo = builder.convertTo;
             this.path = builder.path;
             this.type = builder.type;
         }
@@ -163,6 +167,13 @@ public class GetAiModelSourceModelResponseBody extends TeaModel {
 
         public static AvailablePaths create() {
             return builder().build();
+        }
+
+        /**
+         * @return convertTo
+         */
+        public String getConvertTo() {
+            return this.convertTo;
         }
 
         /**
@@ -180,6 +191,7 @@ public class GetAiModelSourceModelResponseBody extends TeaModel {
         }
 
         public static final class Builder {
+            private String convertTo; 
             private String path; 
             private String type; 
 
@@ -187,12 +199,24 @@ public class GetAiModelSourceModelResponseBody extends TeaModel {
             } 
 
             private Builder(AvailablePaths model) {
+                this.convertTo = model.convertTo;
                 this.path = model.path;
                 this.type = model.type;
             } 
 
             /**
-             * <p>The call path of the model.</p>
+             * <p>Specify /v1/chat/completions only for new Messages conversion.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>/v1/chat/completions</p>
+             */
+            public Builder convertTo(String convertTo) {
+                this.convertTo = convertTo;
+                return this;
+            }
+
+            /**
+             * <p>The invocation path of the model.</p>
              * 
              * <strong>example:</strong>
              * <p>/v1/chat/completions</p>
@@ -203,7 +227,7 @@ public class GetAiModelSourceModelResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The protocol type used for the call path.</p>
+             * <p>The protocol type used by the invocation path.</p>
              * 
              * <strong>example:</strong>
              * <p>OpenAI/v1</p>
@@ -299,7 +323,7 @@ public class GetAiModelSourceModelResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The number of credits per million cache-hit input tokens. The value must be a non-negative number. A value of 0 indicates that the cached input is free of charge.</p>
+             * <p>The number of credits per million cached input tokens. This is a non-negative number. A value of 0 indicates that it is free of charge.</p>
              * 
              * <strong>example:</strong>
              * <p>0.1</p>
@@ -310,7 +334,7 @@ public class GetAiModelSourceModelResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of credits per million input tokens. The value must be a non-negative number. A value of 0 indicates that the input is free of charge.</p>
+             * <p>The number of credits per million input tokens. This is a non-negative number. A value of 0 indicates that it is free of charge.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -321,7 +345,7 @@ public class GetAiModelSourceModelResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of credits per million output tokens. The value must be a non-negative number. A value of 0 indicates that the output is free of charge.</p>
+             * <p>The number of credits per million output tokens. This is a non-negative number. A value of 0 indicates that it is free of charge.</p>
              * 
              * <strong>example:</strong>
              * <p>2</p>
@@ -332,7 +356,7 @@ public class GetAiModelSourceModelResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The pricing method. Valid values: fixed: Fixed credit pricing.</p>
+             * <p>The pricing method. Valid values: fixed (fixed credit pricing).</p>
              * 
              * <strong>example:</strong>
              * <p>fixed</p>
@@ -512,6 +536,9 @@ public class GetAiModelSourceModelResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("credit")
         private Credit credit;
 
+        @com.aliyun.core.annotation.NameInMap("endpointSchemaVersion")
+        private Integer endpointSchemaVersion;
+
         @com.aliyun.core.annotation.NameInMap("features")
         private java.util.Map<String, ?> features;
 
@@ -558,6 +585,7 @@ public class GetAiModelSourceModelResponseBody extends TeaModel {
             this.availablePaths = builder.availablePaths;
             this.callName = builder.callName;
             this.credit = builder.credit;
+            this.endpointSchemaVersion = builder.endpointSchemaVersion;
             this.features = builder.features;
             this.gatewayId = builder.gatewayId;
             this.meta = builder.meta;
@@ -601,6 +629,13 @@ public class GetAiModelSourceModelResponseBody extends TeaModel {
          */
         public Credit getCredit() {
             return this.credit;
+        }
+
+        /**
+         * @return endpointSchemaVersion
+         */
+        public Integer getEndpointSchemaVersion() {
+            return this.endpointSchemaVersion;
         }
 
         /**
@@ -705,6 +740,7 @@ public class GetAiModelSourceModelResponseBody extends TeaModel {
             private java.util.List<AvailablePaths> availablePaths; 
             private String callName; 
             private Credit credit; 
+            private Integer endpointSchemaVersion; 
             private java.util.Map<String, ?> features; 
             private String gatewayId; 
             private Meta meta; 
@@ -727,6 +763,7 @@ public class GetAiModelSourceModelResponseBody extends TeaModel {
                 this.availablePaths = model.availablePaths;
                 this.callName = model.callName;
                 this.credit = model.credit;
+                this.endpointSchemaVersion = model.endpointSchemaVersion;
                 this.features = model.features;
                 this.gatewayId = model.gatewayId;
                 this.meta = model.meta;
@@ -744,7 +781,7 @@ public class GetAiModelSourceModelResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The protocols and call paths supported by the model.</p>
+             * <p>The protocols and invocation paths supported by the model.</p>
              */
             public Builder availablePaths(java.util.List<AvailablePaths> availablePaths) {
                 this.availablePaths = availablePaths;
@@ -752,7 +789,7 @@ public class GetAiModelSourceModelResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The full name used to call the model, in the format of valid call name prefix of the model source/model name. If the model source uses the default prefix, the prefix is the provider identifier.</p>
+             * <p>The full name used to call this model, in the format of model source valid invocation name prefix/model name. If the model source uses the default prefix, the prefix is the provider identifier.</p>
              * 
              * <strong>example:</strong>
              * <p>qwen-prod/qwen-plus</p>
@@ -763,10 +800,21 @@ public class GetAiModelSourceModelResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The credit pricing configuration for the model.</p>
+             * <p>The credit pricing configuration of the model.</p>
              */
             public Builder credit(Credit credit) {
                 this.credit = credit;
+                return this;
+            }
+
+            /**
+             * <p>The endpoint declaration version. A default value or 1 follows the original rules, while 2 uses the confirmed invocation method.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>2</p>
+             */
+            public Builder endpointSchemaVersion(Integer endpointSchemaVersion) {
+                this.endpointSchemaVersion = endpointSchemaVersion;
                 return this;
             }
 
@@ -793,7 +841,7 @@ public class GetAiModelSourceModelResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The token limits and the input and output modality information of the model.</p>
+             * <p>The token limits and input and output modality information of the model.</p>
              */
             public Builder meta(Meta meta) {
                 this.meta = meta;
@@ -801,7 +849,7 @@ public class GetAiModelSourceModelResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The model identifier. For standard models, use the source model card ID. For logical model entries, use the vm- identifier.</p>
+             * <p>The model identifier. For standard models, use the source model card ID. For logical model entries, use the vm- prefix.</p>
              * 
              * <strong>example:</strong>
              * <p>msc-d00000000000000000000</p>
@@ -823,7 +871,7 @@ public class GetAiModelSourceModelResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The stable identifier of the model provider.</p>
+             * <p>The stable identifier of the provider to which the model belongs.</p>
              * 
              * <strong>example:</strong>
              * <p>qwen</p>
@@ -834,7 +882,7 @@ public class GetAiModelSourceModelResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The model source ID, which is the modelSourceId returned by CreateAiModelSource.</p>
+             * <p>The model source ID. Use the modelSourceId returned by CreateAiModelSource.</p>
              * 
              * <strong>example:</strong>
              * <p>ms-d00000000000000000000</p>
@@ -856,7 +904,7 @@ public class GetAiModelSourceModelResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The current version of the model source to which the model belongs.</p>
+             * <p>The current version of the associated model source.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -867,7 +915,7 @@ public class GetAiModelSourceModelResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The synchronization status of the model pricing configuration. A value of Pending indicates that the current version is not synchronized. A value of Ready indicates that the current version is synchronized.</p>
+             * <p>The synchronization status of the model pricing configuration. A value of Pending indicates that the current version is not synchronized, and Ready indicates that it is synchronized.</p>
              * 
              * <strong>example:</strong>
              * <p>Ready</p>
@@ -878,7 +926,7 @@ public class GetAiModelSourceModelResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the actual AI service bound to the model source.</p>
+             * <p>The actual AI service ID bound to the model source.</p>
              * 
              * <strong>example:</strong>
              * <p>svc-d00000000000000000000</p>
@@ -889,7 +937,7 @@ public class GetAiModelSourceModelResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The source of the model asset. A value of user indicates a user-defined model, and builtin indicates a system built-in model.</p>
+             * <p>The source of the model asset. A value of user indicates a user model, and builtin indicates a system built-in model.</p>
              * 
              * <strong>example:</strong>
              * <p>user</p>
@@ -900,7 +948,7 @@ public class GetAiModelSourceModelResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time of the last business update, in RFC 3339 format and UTC time zone.</p>
+             * <p>The last business update time in RFC 3339 format and UTC time zone.</p>
              * 
              * <strong>example:</strong>
              * <p>2026-11-12T00:00:00Z</p>
@@ -911,7 +959,7 @@ public class GetAiModelSourceModelResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The current version of the object, which is used for conditional validation during updates or deletions.</p>
+             * <p>The current version of the object, used for conditional validation during updates or deletions.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>

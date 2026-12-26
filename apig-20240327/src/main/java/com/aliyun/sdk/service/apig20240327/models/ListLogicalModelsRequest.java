@@ -141,7 +141,7 @@ public class ListLogicalModelsRequest extends Request {
         }
 
         /**
-         * <p>The nextToken value returned in the response of the previous page. Omit this parameter for the first page. The last page does not return a nextToken value.</p>
+         * <p>The nextToken value returned in the response of the previous page. Do not specify this parameter for the first page. The nextToken value is not returned on the last page.</p>
          * 
          * <strong>example:</strong>
          * <p>next-token-xxxxxxxx</p>

@@ -411,7 +411,7 @@ public class ModelApiApiInfo extends TeaModel {
         }
 
         /**
-         * <p>The read-only association identifier for creation requests. It is returned only within approximately 24 hours after the first persistence upon successful authentication and when the association with the same instance is unique. It is omitted for historical, expired, or ambiguous cases. This identifier cannot be used to determine the success of publishing or authorization, nor does it replace the creation of idempotent records.</p>
+         * <p>The read-only association identifier for creation requests. Returned only within approximately 24 hours after the first persistence upon successful authentication and when uniquely associated with the same instance. Omitted for historical, expired, or ambiguous cases. Do not use this to determine whether publishing or authorization succeeded, and it does not replace idempotent creation records.</p>
          * 
          * <strong>example:</strong>
          * <p>b1907ca4-952c-4c5f-8d1f-0aa6ae339c96</p>
@@ -422,7 +422,7 @@ public class ModelApiApiInfo extends TeaModel {
         }
 
         /**
-         * <p>The deletion status of the new model API. This field is read-only and optional. Deleting indicates that the deletion request is accepted but not yet completed. DeleteFailed indicates that the background deletion failed, and you can use the original clientToken to retry the DeleteModelApi operation. This field is not returned for normal publishing and historical offlining. The absence of this field does not indicate that the deletion is complete.</p>
+         * <p>The read-only and optional deletion status of the new model API. Deleting indicates that the deletion request is accepted but not yet completed. DeleteFailed indicates that the background deletion failed, and you can retry the DeleteModelApi operation with the original clientToken. This field is not returned for normal publishing and historical offlining. The absence of this field does not indicate that the deletion is complete.</p>
          * 
          * <strong>example:</strong>
          * <p>Deleting</p>
@@ -444,7 +444,7 @@ public class ModelApiApiInfo extends TeaModel {
         }
 
         /**
-         * <p>The reason for the publishing or deletion failure. This field is read-only.</p>
+         * <p>The read-only reason for publishing or deletion failure.</p>
          * 
          * <strong>example:</strong>
          * <p>The model configuration is unavailable</p>
@@ -474,7 +474,7 @@ public class ModelApiApiInfo extends TeaModel {
         }
 
         /**
-         * <p>The read-only details and default domain flag of the domain.</p>
+         * <p>The read-only domain name details and default domain name flag.</p>
          */
         public Builder domainInfos(java.util.List<ModelApiDomainInfo> domainInfos) {
             this.domainInfos = domainInfos;
@@ -493,7 +493,7 @@ public class ModelApiApiInfo extends TeaModel {
         }
 
         /**
-         * <p>The default environment ID of the bound instance. This field is read-only.</p>
+         * <p>The read-only default environment ID of the bound instance.</p>
          * 
          * <strong>example:</strong>
          * <p>env-d00000000000000000000</p>
@@ -550,7 +550,7 @@ public class ModelApiApiInfo extends TeaModel {
         }
 
         /**
-         * <p>The read-only runtime diagnostics of the model card, derived from the original markers of the deployment configuration. This is used only for the readability and diagnosability of abnormal drafts.</p>
+         * <p>The read-only runtime diagnostics information of the model card, derived from the original markers of the deployment configuration. This is used only for the readability and diagnosability of abnormal drafts.</p>
          */
         public Builder modelCardRuntimeDiagnostics(java.util.List<ModelCardRuntimeDiagnostics> modelCardRuntimeDiagnostics) {
             this.modelCardRuntimeDiagnostics = modelCardRuntimeDiagnostics;
@@ -580,7 +580,7 @@ public class ModelApiApiInfo extends TeaModel {
         }
 
         /**
-         * <p>The inline configuration for AI request logs and AI security protection.</p>
+         * <p>The inline configurations for AI request logs and AI security protection.</p>
          */
         public Builder policyConfigs(java.util.List<ModelApiPolicyConfig> policyConfigs) {
             this.policyConfigs = policyConfigs;
@@ -596,7 +596,7 @@ public class ModelApiApiInfo extends TeaModel {
         }
 
         /**
-         * <p>The read-only collection of successfully published per-path executable models. This collection is empty when a snapshot is missing and does not represent consumer permissions.</p>
+         * <p>The read-only collection of successfully published path-specific executable models. This collection is empty when the snapshot is missing and does not represent consumer permissions.</p>
          */
         public Builder publishedEndpoints(java.util.List<PublishedEndpoints> publishedEndpoints) {
             this.publishedEndpoints = publishedEndpoints;
@@ -604,7 +604,7 @@ public class ModelApiApiInfo extends TeaModel {
         }
 
         /**
-         * <p>The execution rules of the most recent successful publish. This field is read-only. No fallback order is inferred when historical evidence is missing.</p>
+         * <p>The read-only execution rules of the most recent successful publishing. Fallback order is not inferred when historical evidence is missing.</p>
          */
         public Builder publishedExecution(PublishedExecution publishedExecution) {
             this.publishedExecution = publishedExecution;
@@ -623,7 +623,7 @@ public class ModelApiApiInfo extends TeaModel {
         }
 
         /**
-         * <p>The publish status on the bound instance. In the new version, the status is Undeploying when a deletion is in progress, and UndeployFailed when the deletion fails. To determine whether an operation is a deletion, refer to the deleteStatus field.</p>
+         * <p>The publishing status on the bound instance. In the new version, Undeploying indicates that deletion is in progress, and UndeployFailed indicates that deletion failed. Refer to deleteStatus to determine whether the operation is a deletion.</p>
          * 
          * <strong>example:</strong>
          * <p>Deployed</p>
@@ -885,7 +885,7 @@ public class ModelApiApiInfo extends TeaModel {
             }
 
             /**
-             * <p>The listened ingress class.</p>
+             * <p>The ingress class to listen on.</p>
              * 
              * <strong>example:</strong>
              * <p>apig</p>
@@ -904,7 +904,7 @@ public class ModelApiApiInfo extends TeaModel {
             }
 
             /**
-             * <p>Specifies whether to update the address in the ingress status.</p>
+             * <p>Specifies whether to update the IP address in the ingress status.</p>
              * 
              * <strong>example:</strong>
              * <p>false</p>
@@ -926,7 +926,7 @@ public class ModelApiApiInfo extends TeaModel {
             }
 
             /**
-             * <p>The watched namespace.</p>
+             * <p>The namespace to watch.</p>
              * 
              * <strong>example:</strong>
              * <p>default</p>
@@ -996,7 +996,7 @@ public class ModelApiApiInfo extends TeaModel {
             } 
 
             /**
-             * <p>Specifies whether the expanded collection of the currently configured group is completely read. A complete empty group is true with an empty array. Missing, illegal groups, or read failures result in false. This does not represent the online publication or consumer permission status.</p>
+             * <p>Specifies whether the group expansion collection of the current configuration is completely read. The value is true and the array is empty for a completely empty group. The value is false for missing, illegal groups, or read failures. This does not represent the online publication or consumer permission status.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -1007,7 +1007,7 @@ public class ModelApiApiInfo extends TeaModel {
             }
 
             /**
-             * <p>The publicly selected model identities for the current configuration, stably sorted and deduplicated. Logical models retain their own IDs and do not include fallback-only targets or underlying execution cards of logical models. It is an empty array when complete=false, which cannot be interpreted as zero models.</p>
+             * <p>The model identities publicly selected in the current configuration, stably sorted and deduplicated. Logical models retain their own IDs and do not include fallback-only targets or underlying execution cards of logical models. This is an empty array when complete is false, which cannot be interpreted as zero models.</p>
              */
             public Builder modelCardIds(java.util.List<String> modelCardIds) {
                 this.modelCardIds = modelCardIds;
@@ -1113,7 +1113,7 @@ public class ModelApiApiInfo extends TeaModel {
             } 
 
             /**
-             * <p>The saved state of the direct supply fallback. A value of false indicates that it is disabled. This only reflects the saved configuration and does not indicate successful publication or activation.</p>
+             * <p>The save state of the direct supply fallback. A value of false indicates that it is disabled. This only reflects the saved configuration and does not indicate successful publication or activation.</p>
              * 
              * <strong>example:</strong>
              * <p>false</p>
@@ -1143,7 +1143,7 @@ public class ModelApiApiInfo extends TeaModel {
             }
 
             /**
-             * <p>The read-only collection of public models for the current configuration. It retains the modelSelection edit source, and the online successful collection is still subject to publishedEndpoints.</p>
+             * <p>The read-only collection of public models in the current configuration. The edit source of modelSelection is retained, and the successful online collection is still subject to publishedEndpoints.</p>
              */
             public Builder resolvedModelSelection(ResolvedModelSelection resolvedModelSelection) {
                 this.resolvedModelSelection = resolvedModelSelection;
@@ -1358,7 +1358,7 @@ public class ModelApiApiInfo extends TeaModel {
             }
 
             /**
-             * <p>The collection of successfully published executable ModelCard IDs for the path.</p>
+             * <p>The collection of executable ModelCard IDs successfully published for the path.</p>
              */
             public Builder modelCardIds(java.util.List<String> modelCardIds) {
                 this.modelCardIds = modelCardIds;
@@ -1379,14 +1379,22 @@ public class ModelApiApiInfo extends TeaModel {
      * <p>ModelApiApiInfo</p>
      */
     public static class Fallbacks extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("convertTo")
+        private String convertTo;
+
         @com.aliyun.core.annotation.NameInMap("name")
         private String name;
+
+        @com.aliyun.core.annotation.NameInMap("protocolMode")
+        private String protocolMode;
 
         @com.aliyun.core.annotation.NameInMap("source")
         private String source;
 
         private Fallbacks(Builder builder) {
+            this.convertTo = builder.convertTo;
             this.name = builder.name;
+            this.protocolMode = builder.protocolMode;
             this.source = builder.source;
         }
 
@@ -1399,10 +1407,24 @@ public class ModelApiApiInfo extends TeaModel {
         }
 
         /**
+         * @return convertTo
+         */
+        public String getConvertTo() {
+            return this.convertTo;
+        }
+
+        /**
          * @return name
          */
         public String getName() {
             return this.name;
+        }
+
+        /**
+         * @return protocolMode
+         */
+        public String getProtocolMode() {
+            return this.protocolMode;
         }
 
         /**
@@ -1413,16 +1435,31 @@ public class ModelApiApiInfo extends TeaModel {
         }
 
         public static final class Builder {
+            private String convertTo; 
             private String name; 
+            private String protocolMode; 
             private String source; 
 
             private Builder() {
             } 
 
             private Builder(Fallbacks model) {
+                this.convertTo = model.convertTo;
                 this.name = model.name;
+                this.protocolMode = model.protocolMode;
                 this.source = model.source;
             } 
+
+            /**
+             * <p>The target path, which is set to /v1/chat/completions only when converting new Messages.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>/v1/chat/completions</p>
+             */
+            public Builder convertTo(String convertTo) {
+                this.convertTo = convertTo;
+                return this;
+            }
 
             /**
              * <p>The display name of the target.</p>
@@ -1436,7 +1473,18 @@ public class ModelApiApiInfo extends TeaModel {
             }
 
             /**
-             * <p>The source. Valid values: Explicit, Logical, and Platform.</p>
+             * <p>The invocation mode of the last successful publication. Valid values: native, convert. Omitted for legacy targets.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>convert</p>
+             */
+            public Builder protocolMode(String protocolMode) {
+                this.protocolMode = protocolMode;
+                return this;
+            }
+
+            /**
+             * <p>The source of the fallback target. Valid values: Explicit, Logical, or Platform.</p>
              * 
              * <strong>example:</strong>
              * <p>Explicit</p>
@@ -1460,8 +1508,14 @@ public class ModelApiApiInfo extends TeaModel {
      * <p>ModelApiApiInfo</p>
      */
     public static class PrimaryTargets extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("convertTo")
+        private String convertTo;
+
         @com.aliyun.core.annotation.NameInMap("name")
         private String name;
+
+        @com.aliyun.core.annotation.NameInMap("protocolMode")
+        private String protocolMode;
 
         @com.aliyun.core.annotation.NameInMap("slot")
         private String slot;
@@ -1470,7 +1524,9 @@ public class ModelApiApiInfo extends TeaModel {
         private Integer weight;
 
         private PrimaryTargets(Builder builder) {
+            this.convertTo = builder.convertTo;
             this.name = builder.name;
+            this.protocolMode = builder.protocolMode;
             this.slot = builder.slot;
             this.weight = builder.weight;
         }
@@ -1484,10 +1540,24 @@ public class ModelApiApiInfo extends TeaModel {
         }
 
         /**
+         * @return convertTo
+         */
+        public String getConvertTo() {
+            return this.convertTo;
+        }
+
+        /**
          * @return name
          */
         public String getName() {
             return this.name;
+        }
+
+        /**
+         * @return protocolMode
+         */
+        public String getProtocolMode() {
+            return this.protocolMode;
         }
 
         /**
@@ -1505,7 +1575,9 @@ public class ModelApiApiInfo extends TeaModel {
         }
 
         public static final class Builder {
+            private String convertTo; 
             private String name; 
+            private String protocolMode; 
             private String slot; 
             private Integer weight; 
 
@@ -1513,10 +1585,23 @@ public class ModelApiApiInfo extends TeaModel {
             } 
 
             private Builder(PrimaryTargets model) {
+                this.convertTo = model.convertTo;
                 this.name = model.name;
+                this.protocolMode = model.protocolMode;
                 this.slot = model.slot;
                 this.weight = model.weight;
             } 
+
+            /**
+             * <p>The target path, which is set to /v1/chat/completions only when converting new Messages.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>/v1/chat/completions</p>
+             */
+            public Builder convertTo(String convertTo) {
+                this.convertTo = convertTo;
+                return this;
+            }
 
             /**
              * <p>The display name of the target.</p>
@@ -1526,6 +1611,17 @@ public class ModelApiApiInfo extends TeaModel {
              */
             public Builder name(String name) {
                 this.name = name;
+                return this;
+            }
+
+            /**
+             * <p>The invocation mode of the last successful publication. Valid values: native, convert. Omitted for legacy targets.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>convert</p>
+             */
+            public Builder protocolMode(String protocolMode) {
+                this.protocolMode = protocolMode;
                 return this;
             }
 
@@ -1541,7 +1637,7 @@ public class ModelApiApiInfo extends TeaModel {
             }
 
             /**
-             * <p>The weight of the positive-weight target.</p>
+             * <p>The weight of the positive weight target.</p>
              * 
              * <strong>example:</strong>
              * <p>80</p>
@@ -1611,7 +1707,7 @@ public class ModelApiApiInfo extends TeaModel {
             } 
 
             /**
-             * <p>The reason. Valid values: NotConfigured, BackupFiltered, PrimaryUnavailable, and PolicyUnsupported.</p>
+             * <p>The reason code. Valid values: NotConfigured, BackupFiltered, PrimaryUnavailable, or PolicyUnsupported.</p>
              * 
              * <strong>example:</strong>
              * <p>BackupFiltered</p>
@@ -1770,7 +1866,7 @@ public class ModelApiApiInfo extends TeaModel {
             } 
 
             /**
-             * <p>The platform tail status. Valid values: Disabled, Unsupported, Appended, and Deduplicated.</p>
+             * <p>The platform tail status. Valid values: Disabled, Unsupported, Appended, or Deduplicated.</p>
              * 
              * <strong>example:</strong>
              * <p>Appended</p>
@@ -1781,7 +1877,7 @@ public class ModelApiApiInfo extends TeaModel {
             }
 
             /**
-             * <p>The public platform tier selected during the last successful publication.</p>
+             * <p>The public platform tier selected in the last successful publication.</p>
              * 
              * <strong>example:</strong>
              * <p>aigw/pro</p>
@@ -1792,7 +1888,7 @@ public class ModelApiApiInfo extends TeaModel {
             }
 
             /**
-             * <p>The fallback targets arranged in the order of attempts, where the platform tail is deduplicated based on existing execution rules.</p>
+             * <p>The fallback targets ordered by attempt sequence. The platform tail is deduplicated based on existing execution rules.</p>
              */
             public Builder fallbacks(java.util.List<Fallbacks> fallbacks) {
                 this.fallbacks = fallbacks;
@@ -1800,7 +1896,7 @@ public class ModelApiApiInfo extends TeaModel {
             }
 
             /**
-             * <p>The selected entry model ID. You cannot infer consumer permissions based on this ID.</p>
+             * <p>The ID of the selected entry model. Do not use this to infer consumer permissions.</p>
              * 
              * <strong>example:</strong>
              * <p>msc-d00000000000000000000</p>
@@ -1822,7 +1918,7 @@ public class ModelApiApiInfo extends TeaModel {
             }
 
             /**
-             * <p>The entry policy. Valid values: Direct, Mapping, Weighted, and Auto.</p>
+             * <p>The entry policy. Valid values: Direct, Mapping, Weighted, or Auto.</p>
              * 
              * <strong>example:</strong>
              * <p>Direct</p>
@@ -1932,7 +2028,7 @@ public class ModelApiApiInfo extends TeaModel {
             }
 
             /**
-             * <p>The built-in endpoint name.</p>
+             * <p>The name of the built-in endpoint.</p>
              * 
              * <strong>example:</strong>
              * <p>create-chat-completion</p>
@@ -2018,7 +2114,7 @@ public class ModelApiApiInfo extends TeaModel {
             }
 
             /**
-             * <p>The availability status of the most recent successful publish result. Valid values: Available, NeverPublished, Offline, and Unknown.</p>
+             * <p>The availability status of the most recent successful publishing result. Valid values: Available, NeverPublished, Offline, and Unknown.</p>
              * 
              * <strong>example:</strong>
              * <p>Available</p>

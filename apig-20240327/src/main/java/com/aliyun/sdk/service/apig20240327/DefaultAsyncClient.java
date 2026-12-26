@@ -4353,6 +4353,24 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * @param request the request parameters of PreviewAiModelSourceModelEndpoints  PreviewAiModelSourceModelEndpointsRequest
+     * @return PreviewAiModelSourceModelEndpointsResponse
+     */
+    @Override
+    public CompletableFuture<PreviewAiModelSourceModelEndpointsResponse> previewAiModelSourceModelEndpoints(PreviewAiModelSourceModelEndpointsRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("PreviewAiModelSourceModelEndpoints").setMethod(HttpMethod.POST).setPathRegex("/v1/ai-model-source-models/preview-endpoints").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(PreviewAiModelSourceModelEndpointsResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<PreviewAiModelSourceModelEndpointsResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
      * @param request the request parameters of PreviewLogicalModelUpdate  PreviewLogicalModelUpdateRequest
      * @return PreviewLogicalModelUpdateResponse
      */

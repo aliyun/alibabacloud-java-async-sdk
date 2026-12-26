@@ -26,6 +26,14 @@ public class CreateAiModelSourceModelRequest extends Request {
     private Credit credit;
 
     @com.aliyun.core.annotation.Body
+    @com.aliyun.core.annotation.NameInMap("endpointSchemaVersion")
+    private Integer endpointSchemaVersion;
+
+    @com.aliyun.core.annotation.Body
+    @com.aliyun.core.annotation.NameInMap("expectedEndpointBasis")
+    private String expectedEndpointBasis;
+
+    @com.aliyun.core.annotation.Body
     @com.aliyun.core.annotation.NameInMap("features")
     private java.util.Map<String, ?> features;
 
@@ -51,6 +59,8 @@ public class CreateAiModelSourceModelRequest extends Request {
         super(builder);
         this.availablePaths = builder.availablePaths;
         this.credit = builder.credit;
+        this.endpointSchemaVersion = builder.endpointSchemaVersion;
+        this.expectedEndpointBasis = builder.expectedEndpointBasis;
         this.features = builder.features;
         this.meta = builder.meta;
         this.modelName = builder.modelName;
@@ -83,6 +93,20 @@ public class CreateAiModelSourceModelRequest extends Request {
      */
     public Credit getCredit() {
         return this.credit;
+    }
+
+    /**
+     * @return endpointSchemaVersion
+     */
+    public Integer getEndpointSchemaVersion() {
+        return this.endpointSchemaVersion;
+    }
+
+    /**
+     * @return expectedEndpointBasis
+     */
+    public String getExpectedEndpointBasis() {
+        return this.expectedEndpointBasis;
     }
 
     /**
@@ -123,6 +147,8 @@ public class CreateAiModelSourceModelRequest extends Request {
     public static final class Builder extends Request.Builder<CreateAiModelSourceModelRequest, Builder> {
         private java.util.List<AvailablePaths> availablePaths; 
         private Credit credit; 
+        private Integer endpointSchemaVersion; 
+        private String expectedEndpointBasis; 
         private java.util.Map<String, ?> features; 
         private Meta meta; 
         private String modelName; 
@@ -137,6 +163,8 @@ public class CreateAiModelSourceModelRequest extends Request {
             super(request);
             this.availablePaths = request.availablePaths;
             this.credit = request.credit;
+            this.endpointSchemaVersion = request.endpointSchemaVersion;
+            this.expectedEndpointBasis = request.expectedEndpointBasis;
             this.features = request.features;
             this.meta = request.meta;
             this.modelName = request.modelName;
@@ -163,7 +191,31 @@ public class CreateAiModelSourceModelRequest extends Request {
         }
 
         /**
-         * <p>The set of capabilities declared by the model. The key is the capability name, and the value indicates whether the capability is supported.</p>
+         * <p>The endpoint declaration version. A value of 1 or the default value follows the legacy rules. A value of 2 uses the confirmed invocation method.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2</p>
+         */
+        public Builder endpointSchemaVersion(Integer endpointSchemaVersion) {
+            this.putBodyParameter("endpointSchemaVersion", endpointSchemaVersion);
+            this.endpointSchemaVersion = endpointSchemaVersion;
+            return this;
+        }
+
+        /**
+         * <p>The confirmation basis returned in the preview after you bind the model source. Submit this value along with the complete endpoint list when you use the new declaration version.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>c3a9ef417bd28e6081f502db7a3649eaf2b804cd93a16f7e48d5b03cb7926ef1</p>
+         */
+        public Builder expectedEndpointBasis(String expectedEndpointBasis) {
+            this.putBodyParameter("expectedEndpointBasis", expectedEndpointBasis);
+            this.expectedEndpointBasis = expectedEndpointBasis;
+            return this;
+        }
+
+        /**
+         * <p>The set of capabilities declared for the model. The key is the capability name, and the value indicates whether the capability is supported.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;nativeStreaming&quot;:true}</p>
@@ -175,7 +227,7 @@ public class CreateAiModelSourceModelRequest extends Request {
         }
 
         /**
-         * <p>The token limits and input and output modality information of the model.</p>
+         * <p>The token limits and input and output modality information for the model.</p>
          */
         public Builder meta(Meta meta) {
             this.putBodyParameter("meta", meta);
@@ -197,7 +249,7 @@ public class CreateAiModelSourceModelRequest extends Request {
         }
 
         /**
-         * <p>The ID of the model source. Use the modelSourceId returned by CreateAiModelSource.</p>
+         * <p>The ID of the model source. Use the modelSourceId returned by the CreateAiModelSource operation.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -235,6 +287,9 @@ public class CreateAiModelSourceModelRequest extends Request {
      * <p>CreateAiModelSourceModelRequest</p>
      */
     public static class AvailablePaths extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("convertTo")
+        private String convertTo;
+
         @com.aliyun.core.annotation.NameInMap("path")
         private String path;
 
@@ -242,6 +297,7 @@ public class CreateAiModelSourceModelRequest extends Request {
         private String type;
 
         private AvailablePaths(Builder builder) {
+            this.convertTo = builder.convertTo;
             this.path = builder.path;
             this.type = builder.type;
         }
@@ -252,6 +308,13 @@ public class CreateAiModelSourceModelRequest extends Request {
 
         public static AvailablePaths create() {
             return builder().build();
+        }
+
+        /**
+         * @return convertTo
+         */
+        public String getConvertTo() {
+            return this.convertTo;
         }
 
         /**
@@ -269,6 +332,7 @@ public class CreateAiModelSourceModelRequest extends Request {
         }
 
         public static final class Builder {
+            private String convertTo; 
             private String path; 
             private String type; 
 
@@ -276,9 +340,21 @@ public class CreateAiModelSourceModelRequest extends Request {
             } 
 
             private Builder(AvailablePaths model) {
+                this.convertTo = model.convertTo;
                 this.path = model.path;
                 this.type = model.type;
             } 
+
+            /**
+             * <p>Specify /v1/chat/completions only when you convert messages in the new version.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>/v1/chat/completions</p>
+             */
+            public Builder convertTo(String convertTo) {
+                this.convertTo = convertTo;
+                return this;
+            }
 
             /**
              * <p>The invocation path of the model.</p>
@@ -292,7 +368,7 @@ public class CreateAiModelSourceModelRequest extends Request {
             }
 
             /**
-             * <p>The protocol type used by the invocation path.</p>
+             * <p>The protocol type used for the invocation path.</p>
              * 
              * <strong>example:</strong>
              * <p>OpenAI/v1</p>
@@ -388,7 +464,7 @@ public class CreateAiModelSourceModelRequest extends Request {
             } 
 
             /**
-             * <p>The number of credits per million cached input tokens. The value must be a non-negative number. A value of 0 indicates that cached input is free of charge.</p>
+             * <p>The number of credits per million cached input tokens. Must be a non-negative number. A value of 0 indicates that cached input is free of charge.</p>
              * 
              * <strong>example:</strong>
              * <p>0.1</p>
@@ -399,7 +475,7 @@ public class CreateAiModelSourceModelRequest extends Request {
             }
 
             /**
-             * <p>The number of credits per million input tokens. The value must be a non-negative number. A value of 0 indicates that the input is free of charge.</p>
+             * <p>The number of credits per million input tokens. Must be a non-negative number. A value of 0 indicates that the input is free of charge.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -410,7 +486,7 @@ public class CreateAiModelSourceModelRequest extends Request {
             }
 
             /**
-             * <p>The number of credits per million output tokens. The value must be a non-negative number. A value of 0 indicates that the output is free of charge.</p>
+             * <p>The number of credits per million output tokens. Must be a non-negative number. A value of 0 indicates that the output is free of charge.</p>
              * 
              * <strong>example:</strong>
              * <p>2</p>
@@ -421,7 +497,7 @@ public class CreateAiModelSourceModelRequest extends Request {
             }
 
             /**
-             * <p>The pricing method. Valid values: fixed (fixed credit pricing).</p>
+             * <p>The pricing method. Valid value: fixed (fixed credit pricing).</p>
              * 
              * <strong>example:</strong>
              * <p>fixed</p>

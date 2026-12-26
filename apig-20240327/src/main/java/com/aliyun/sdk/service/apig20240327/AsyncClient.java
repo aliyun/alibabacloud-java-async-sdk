@@ -1624,6 +1624,12 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<LogoutDeveloperResponse> logoutDeveloper(LogoutDeveloperRequest request);
 
     /**
+     * @param request the request parameters of PreviewAiModelSourceModelEndpoints  PreviewAiModelSourceModelEndpointsRequest
+     * @return PreviewAiModelSourceModelEndpointsResponse
+     */
+    CompletableFuture<PreviewAiModelSourceModelEndpointsResponse> previewAiModelSourceModelEndpoints(PreviewAiModelSourceModelEndpointsRequest request);
+
+    /**
      * @param request the request parameters of PreviewLogicalModelUpdate  PreviewLogicalModelUpdateRequest
      * @return PreviewLogicalModelUpdateResponse
      */
