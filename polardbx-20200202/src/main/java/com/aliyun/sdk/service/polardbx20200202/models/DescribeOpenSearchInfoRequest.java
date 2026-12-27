@@ -75,11 +75,11 @@ public class DescribeOpenSearchInfoRequest extends Request {
         } 
 
         /**
-         * <p>The name of the instance.</p>
+         * <p>The ID of the Search instance.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>pxc-xxx</p>
+         * <p>pxs-bjr1a2b3c4d5e6</p>
          */
         public Builder DBInstanceName(String DBInstanceName) {
             this.putQueryParameter("DBInstanceName", DBInstanceName);
@@ -88,11 +88,11 @@ public class DescribeOpenSearchInfoRequest extends Request {
         }
 
         /**
-         * <p>The region where the instance resides. &gt; You can call the <a href="https://help.aliyun.com/document_detail/196841.html">DescribeRegions</a> operation to query the details of regions supported by PolarDB-X, including region IDs.</p>
+         * <p>The region ID of the Search instance.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>cn-hangzhou</p>
+         * <p>cn-beijing</p>
          */
         public Builder regionId(String regionId) {
             this.putQueryParameter("RegionId", regionId);
