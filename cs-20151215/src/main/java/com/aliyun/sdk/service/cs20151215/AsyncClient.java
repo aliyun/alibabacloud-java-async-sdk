@@ -279,6 +279,12 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<DeletePolicyInstanceResponse> deletePolicyInstance(DeletePolicyInstanceRequest request);
 
     /**
+     * @param request the request parameters of DeleteSession  DeleteSessionRequest
+     * @return DeleteSessionResponse
+     */
+    CompletableFuture<DeleteSessionResponse> deleteSession(DeleteSessionRequest request);
+
+    /**
      * @param request the request parameters of DeleteTemplate  DeleteTemplateRequest
      * @return DeleteTemplateResponse
      */
@@ -540,6 +546,18 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return DescribeResourcesDeleteProtectionResponse
      */
     CompletableFuture<DescribeResourcesDeleteProtectionResponse> describeResourcesDeleteProtection(DescribeResourcesDeleteProtectionRequest request);
+
+    /**
+     * @param request the request parameters of DescribeSession  DescribeSessionRequest
+     * @return DescribeSessionResponse
+     */
+    CompletableFuture<DescribeSessionResponse> describeSession(DescribeSessionRequest request);
+
+    /**
+     * @param request the request parameters of DescribeSessionMessages  DescribeSessionMessagesRequest
+     * @return DescribeSessionMessagesResponse
+     */
+    CompletableFuture<DescribeSessionMessagesResponse> describeSessionMessages(DescribeSessionMessagesRequest request);
 
     /**
      * <b>description</b> :
