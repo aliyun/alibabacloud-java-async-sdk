@@ -89,6 +89,7 @@ public class UpdateEscalationPolicyRequest extends Request {
         } 
 
         /**
+         * <p>The ID of the incident escalation policy to be updated in the specified workspace.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -101,7 +102,7 @@ public class UpdateEscalationPolicyRequest extends Request {
         }
 
         /**
-         * body.
+         * <p>The update configuration for the incident escalation policy. For field definitions, see <code>IncidentEscalationPolicyForModify</code>.</p>
          */
         public Builder body(IncidentEscalationPolicyForModify body) {
             this.putBodyParameter("body", body);
@@ -110,6 +111,7 @@ public class UpdateEscalationPolicyRequest extends Request {
         }
 
         /**
+         * <p>The name of the workspace to which the incident escalation policy to be updated belongs.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

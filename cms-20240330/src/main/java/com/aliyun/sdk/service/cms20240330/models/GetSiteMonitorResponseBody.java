@@ -67,7 +67,7 @@ public class GetSiteMonitorResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The unique identifier of the API request, which can be used to locate the call.</p>
+         * <p>The unique identifier of the API request. You can use it to trace the call.</p>
          * 
          * <strong>example:</strong>
          * <p>69AA0000-0012-4ED1-8100-0123456789AB</p>
@@ -170,7 +170,7 @@ public class GetSiteMonitorResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The list of day numbers of the week when probing is executed.</p>
+             * <p>The list of day numbers in a week when probes are executed.</p>
              */
             public Builder days(java.util.List<Integer> days) {
                 this.days = days;
@@ -178,7 +178,7 @@ public class GetSiteMonitorResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The end hour of the daily probing period, interpreted in the time zone specified by <code>timeZone</code>.</p>
+             * <p>The end hour of the daily probing period, interpreted in the time zone specified by timeZone.</p>
              * 
              * <strong>example:</strong>
              * <p>9</p>
@@ -189,7 +189,7 @@ public class GetSiteMonitorResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The start hour of the daily probing period, interpreted in the time zone specified by <code>timeZone</code>.</p>
+             * <p>The start hour of the daily probing period, interpreted in the time zone specified by timeZone.</p>
              * 
              * <strong>example:</strong>
              * <p>8</p>
@@ -353,7 +353,7 @@ public class GetSiteMonitorResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The node type of the detection point. For example, <code>IDC</code> indicates a data center detection node.</p>
+             * <p>The node type of the detection point. For example, IDC indicates a data center detection node.</p>
              * 
              * <strong>example:</strong>
              * <p>IDC</p>
@@ -802,7 +802,7 @@ public class GetSiteMonitorResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The target address for task probing. HTTP(S) probing uses a URL, and PING probing uses a domain name or an IP address.</p>
+             * <p>The target address for task probing. HTTP(S) probes use URLs, and PING probes use domain names or IP addresses.</p>
              * 
              * <strong>example:</strong>
              * <p><a href="http://www.aliyun.com">www.aliyun.com</a></p>
@@ -813,7 +813,7 @@ public class GetSiteMonitorResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of detection points used by the task. For example, <code>PC</code> indicates PC-based detection.</p>
+             * <p>The type of detection points used by the task. For example, PC indicates PC-based detection.</p>
              * 
              * <strong>example:</strong>
              * <p>PC</p>
@@ -824,7 +824,7 @@ public class GetSiteMonitorResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The scheduling configuration for executing probing on specified days of the week and daily time periods.</p>
+             * <p>The scheduling configuration for executing probes on specified days of the week and daily time slots.</p>
              */
             public Builder customSchedule(CustomSchedule customSchedule) {
                 this.customSchedule = customSchedule;
@@ -832,7 +832,7 @@ public class GetSiteMonitorResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The probing interval value configured for the task. The <code>intervalUnit</code> parameter returns the unit marker.</p>
+             * <p>The probing interval value configured for the task. The intervalUnit field returns the unit marker.</p>
              * 
              * <strong>example:</strong>
              * <p>5</p>
@@ -843,7 +843,7 @@ public class GetSiteMonitorResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The unit marker of the probing interval returned by the API operation. <code>min</code> indicates minutes, and <code>ms</code> indicates milliseconds.</p>
+             * <p>The unit marker of the probing interval returned by the API. min indicates minutes, and ms indicates milliseconds.</p>
              * 
              * <strong>example:</strong>
              * <p>min</p>
@@ -873,7 +873,7 @@ public class GetSiteMonitorResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The region of the resource.</p>
+             * <p>The resource region.</p>
              * 
              * <strong>example:</strong>
              * <p>cn-beijing</p>
@@ -903,7 +903,7 @@ public class GetSiteMonitorResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The returned ID of the site monitoring task, which corresponds to the <code>taskId</code> in the request path.</p>
+             * <p>The returned ID of the site monitoring task, which corresponds to the taskId in the request path.</p>
              * 
              * <strong>example:</strong>
              * <p>3a64aa01-02bc-4e6d-8f00-0123456789ab</p>
@@ -925,7 +925,7 @@ public class GetSiteMonitorResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The status code of the site monitoring task. For example, <code>1</code> indicates that the task is enabled.</p>
+             * <p>The status code of the site monitoring task. For example, 1 indicates that the task is enabled.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -936,7 +936,7 @@ public class GetSiteMonitorResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The probing type of the site monitoring task. For example, <code>PING</code> indicates Ping probing.</p>
+             * <p>The probe type of the site monitoring task. For example, PING indicates a Ping probe.</p>
              * 
              * <strong>example:</strong>
              * <p>PING</p>
@@ -947,7 +947,7 @@ public class GetSiteMonitorResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The internal network probing configuration in a VPC, including the VPC, vSwitch, security group, and region.</p>
+             * <p>The internal network probing configuration for the VPC, including the VPC, vSwitch, security group, and region.</p>
              */
             public Builder vpcConfig(VpcConfig vpcConfig) {
                 this.vpcConfig = vpcConfig;

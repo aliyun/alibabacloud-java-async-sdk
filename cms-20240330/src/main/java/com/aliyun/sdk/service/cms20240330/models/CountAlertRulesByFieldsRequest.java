@@ -250,7 +250,7 @@ public class CountAlertRulesByFieldsRequest extends Request {
         }
 
         /**
-         * <p>The business source, which is the monitoring type. The valid values are the same as the app codes in CloudMonitor 2.0.</p>
+         * <p>The business source (monitoring type). The valid values are the same as the app codes of CloudMonitor 2.0.</p>
          * 
          * <strong>example:</strong>
          * <p>CMS_ENT</p>
@@ -286,7 +286,7 @@ public class CountAlertRulesByFieldsRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether the rule is enabled.</p>
+         * <p>The enabled status of the rule.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -308,7 +308,7 @@ public class CountAlertRulesByFieldsRequest extends Request {
         }
 
         /**
-         * <p>The filter condition for rule tags.</p>
+         * <p>The tag filter conditions for rules.</p>
          */
         public Builder labelFilter(AlertRuleLabelFilter labelFilter) {
             String labelFilterShrink = shrink(labelFilter, "labelFilter", "json");
@@ -328,7 +328,7 @@ public class CountAlertRulesByFieldsRequest extends Request {
         }
 
         /**
-         * <p>Filters alert rules by the scope of monitored resources. A value of <code>true</code> includes only rules that monitor all resources. A value of <code>false</code> includes only rules that monitor specific resources, and you must also specify observeResourceInstanceId. If observeResourceInstanceId is specified, this parameter is processed as <code>false</code>.</p>
+         * <p>Filters alert rules by the scope of monitored resources. A value of <code>true</code> includes only rules that monitor all resources. A value of <code>false</code> includes only rules that monitor specified resources, and you must also specify <code>observeResourceInstanceId</code>. If <code>observeResourceInstanceId</code> is specified, this parameter is processed as <code>false</code>.</p>
          */
         public Builder observeResourceGlobalScope(Boolean observeResourceGlobalScope) {
             this.putQueryParameter("observeResourceGlobalScope", observeResourceGlobalScope);

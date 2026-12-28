@@ -97,6 +97,7 @@ public class DisableEscalationPolicyRequest extends Request {
         }
 
         /**
+         * <p>The ID of the upgrade policy to disable.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -109,7 +110,10 @@ public class DisableEscalationPolicyRequest extends Request {
         }
 
         /**
-         * workspace.
+         * <p>The name of the workspace where the upgrade policy is located.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>default-cms-1234567890123456-cn-hangzhou</p>
          */
         public Builder workspace(String workspace) {
             this.putQueryParameter("workspace", workspace);

@@ -182,7 +182,7 @@ public class CreateRcaTaskRequest extends Request {
         }
 
         /**
-         * <p>The name of the digital employee corresponding to <code>threadId</code>.</p>
+         * <p>The name of the digital employee corresponding to threadId.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -207,7 +207,7 @@ public class CreateRcaTaskRequest extends Request {
         }
 
         /**
-         * <p>The region ID of the root cause analysis task. When initiating analysis by alert, the operation queries alert rules in this region.</p>
+         * <p>The region ID of the root cause analysis task. When initiating analysis based on an alert, the operation queries alert rules in this region.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -220,7 +220,7 @@ public class CreateRcaTaskRequest extends Request {
         }
 
         /**
-         * <p>The ID of the digital employee conversation. Initiate a digital employee conversation first, and then pass the obtained conversation ID to this operation.</p>
+         * <p>The ID of the digital employee session. Initiate a digital employee session first, and then pass the obtained session ID to this operation.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

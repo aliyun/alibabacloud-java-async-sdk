@@ -209,7 +209,10 @@ public class UpdateDigitalEmployeeRequest extends Request {
         }
 
         /**
-         * attributes.
+         * <p>The attributes.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;department&quot;:&quot;support&quot;}</p>
          */
         public Builder attributes(java.util.Map<String, String> attributes) {
             this.putBodyParameter("attributes", attributes);
@@ -275,7 +278,7 @@ public class UpdateDigitalEmployeeRequest extends Request {
         }
 
         /**
-         * <p>数字员工沙箱网络 ACL 策略配置。</p>
+         * <p>The sandbox network ACL policy configuration for the digital employee.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;allowFqdns&quot;:[&quot;api.example.com&quot;],&quot;allowCidrs&quot;:[&quot;1.2.3.0/24&quot;,&quot;8.8.8.8&quot;],&quot;enableAcl&quot;:false}</p>
@@ -287,7 +290,7 @@ public class UpdateDigitalEmployeeRequest extends Request {
         }
 
         /**
-         * <p>数字员工工具调用安全策略配置。</p>
+         * <p>The security policy configuration for tool invocation by the digital employee.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;aliyun&quot;:{&quot;enable&quot;:true,&quot;denyPolicy&quot;:[&quot;ecs:RunCommand&quot;,&quot;ecs:Delete*&quot;],&quot;autoPassPolicy&quot;:[&quot;log:Get*&quot;,&quot;log:List*&quot;],&quot;statements&quot;:[{&quot;decision&quot;:&quot;user_ack&quot;,&quot;product&quot;:&quot;Sls&quot;,&quot;apiVersion&quot;:&quot;2020-12-30&quot;,&quot;actions&quot;:[&quot;log:GetProject&quot;,&quot;log:CreateDashboard&quot;]}]}}</p>
@@ -384,7 +387,7 @@ public class UpdateDigitalEmployeeRequest extends Request {
             } 
 
             /**
-             * <p>The knowledge base attributes.</p>
+             * <p>The attributes of the knowledge base.</p>
              * 
              * <strong>example:</strong>
              * <p>test</p>
@@ -395,7 +398,7 @@ public class UpdateDigitalEmployeeRequest extends Request {
             }
 
             /**
-             * <p>The Model Studio index ID.</p>
+             * <p>The ID of the Model Studio index.</p>
              * 
              * <strong>example:</strong>
              * <p>index-xxxx</p>
@@ -417,7 +420,7 @@ public class UpdateDigitalEmployeeRequest extends Request {
             }
 
             /**
-             * <p>The Model Studio workspace ID.</p>
+             * <p>The ID of the Model Studio workspace.</p>
              * 
              * <strong>example:</strong>
              * <p>llm-xxxx</p>
@@ -575,7 +578,7 @@ public class UpdateDigitalEmployeeRequest extends Request {
             } 
 
             /**
-             * <p>允许访问的 CIDR 或 IP 列表，最多 50 个。</p>
+             * <p>The list of allowed CIDR blocks or IP addresses. A maximum of 50 entries are supported.</p>
              */
             public Builder allowCidrs(java.util.List<String> allowCidrs) {
                 this.allowCidrs = allowCidrs;
@@ -583,7 +586,7 @@ public class UpdateDigitalEmployeeRequest extends Request {
             }
 
             /**
-             * <p>允许访问的 FQDN 列表，最多 50 个。</p>
+             * <p>The list of allowed FQDNs. A maximum of 50 FQDNs are supported.</p>
              */
             public Builder allowFqdns(java.util.List<String> allowFqdns) {
                 this.allowFqdns = allowFqdns;
@@ -591,7 +594,7 @@ public class UpdateDigitalEmployeeRequest extends Request {
             }
 
             /**
-             * <p>是否启用沙箱网络 ACL。</p>
+             * <p>Specifies whether to enable the sandbox network ACL.</p>
              * 
              * <strong>example:</strong>
              * <p>false</p>
@@ -688,7 +691,7 @@ public class UpdateDigitalEmployeeRequest extends Request {
             } 
 
             /**
-             * <p>Aliyun OpenAPI Action 列表，格式为 product:ApiName、product:Prefix* 或 product:*。</p>
+             * <p>The list of Aliyun OpenAPI actions. The format is product:ApiName, product:Prefix*, or product:*.</p>
              * 
              * <strong>example:</strong>
              * <p>[&quot;log:GetProject&quot;,&quot;log:CreateDashboard&quot;]</p>
@@ -699,7 +702,7 @@ public class UpdateDigitalEmployeeRequest extends Request {
             }
 
             /**
-             * <p>本条语句对应的 Aliyun OpenAPI API 版本。</p>
+             * <p>The Aliyun OpenAPI version corresponding to this statement.</p>
              * 
              * <strong>example:</strong>
              * <p>2020-12-30</p>
@@ -710,7 +713,7 @@ public class UpdateDigitalEmployeeRequest extends Request {
             }
 
             /**
-             * <p>命中该 API 后的执行策略。</p>
+             * <p>The execution policy.</p>
              * 
              * <strong>example:</strong>
              * <p>user_ack</p>
@@ -721,7 +724,7 @@ public class UpdateDigitalEmployeeRequest extends Request {
             }
 
             /**
-             * <p>本条语句对应的 Aliyun OpenAPI 产品名。</p>
+             * <p>The Aliyun OpenAPI product name corresponding to this statement.</p>
              * 
              * <strong>example:</strong>
              * <p>Sls</p>
@@ -818,7 +821,7 @@ public class UpdateDigitalEmployeeRequest extends Request {
             } 
 
             /**
-             * <p>自动放行策略。条目为 RAM Action 字符串，格式为 product:ApiName、product:Prefix* 或 product:<em>。命中则自动放行，不走人工确认。为空或不配置时内置只读（Get</em>、List*、Describe*）自动放行；未命中一律走人工确认（HIL）。</p>
+             * <p>The auto-pass policy. Each entry is a RAM action string in the format of product:ApiName, product:Prefix*, or product:<em>. Matched actions are automatically allowed without manual confirmation. If this parameter is empty or not configured, built-in read-only actions (Get</em>, List*, and Describe*) are automatically allowed. Unmatched actions require human-in-the-loop (HIL) confirmation.</p>
              * 
              * <strong>example:</strong>
              * <p>[&quot;log:Get*&quot;,&quot;log:List*&quot;]</p>
@@ -829,7 +832,7 @@ public class UpdateDigitalEmployeeRequest extends Request {
             }
 
             /**
-             * <p>显式拒绝策略，优先级最高。条目为 RAM Action 字符串，格式为 product:ApiName、product:Prefix* 或 product:*。为空或不配置时不主动拒绝任何操作。STAROps 命中直接拒绝；Pop 侧再做二次兜底。</p>
+             * <p>The explicit deny policy, which has the highest priority. Each entry is a RAM action string in the format of product:ApiName, product:Prefix*, or product:*. If this parameter is empty or not configured, no operations are explicitly denied. If a STAROps operation matches the policy, it is directly denied. The POP side provides a secondary fallback mechanism.</p>
              * 
              * <strong>example:</strong>
              * <p>[&quot;ecs:RunCommand&quot;,&quot;ecs:Delete*&quot;]</p>
@@ -840,7 +843,7 @@ public class UpdateDigitalEmployeeRequest extends Request {
             }
 
             /**
-             * <p>是否启用 Aliyun MCP 工具策略。缺省为启用，仅显式设置为 false 时关闭。</p>
+             * <p>Specifies whether to enable the Aliyun MCP tool policy. Default value: true. The policy is disabled only when this parameter is explicitly set to false.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -851,7 +854,7 @@ public class UpdateDigitalEmployeeRequest extends Request {
             }
 
             /**
-             * <p>已废弃，请改用 denyPolicy 与 autoPassPolicy。过渡期仍会回读。 原说明：Aliyun OpenAPI 工具策略语句列表。</p>
+             * <p><strong>[Deprecated]</strong> Use denyPolicy and autoPassPolicy instead. This parameter is still read during the transition period. Original description: The list of Aliyun OpenAPI tool policy statements.</p>
              * 
              * <strong>example:</strong>
              * <p>[{&quot;decision&quot;:&quot;user_ack&quot;,&quot;product&quot;:&quot;Sls&quot;,&quot;apiVersion&quot;:&quot;2020-12-30&quot;,&quot;actions&quot;:[&quot;log:GetProject&quot;,&quot;log:CreateDashboard&quot;]}]</p>
@@ -908,7 +911,7 @@ public class UpdateDigitalEmployeeRequest extends Request {
             } 
 
             /**
-             * <p>自动放行规则列表。每项对应 SessionApprovalOptions 的一个选择：version 必填，fullCommand 与 commandPrefix 必须且只能选择一个；commandPrefix 仅包含一个选中的命令前缀。</p>
+             * <p>The CLI operation commands that are automatically allowed.</p>
              * 
              * <strong>example:</strong>
              * <p>[{&quot;version&quot;:&quot;v1.0.0&quot;,&quot;fullCommand&quot;:&quot;starops tool list&quot;},{&quot;version&quot;:&quot;v1.0.0&quot;,&quot;commandPrefix&quot;:[&quot;starops sls&quot;]}]</p>
@@ -991,7 +994,7 @@ public class UpdateDigitalEmployeeRequest extends Request {
             } 
 
             /**
-             * <p>Aliyun MCP 工具调用安全策略配置。</p>
+             * <p>The security policy configuration for Aliyun MCP tool invocation.</p>
              * 
              * <strong>example:</strong>
              * <p>{&quot;enable&quot;:true,&quot;denyPolicy&quot;:[&quot;ecs:RunCommand&quot;,&quot;ecs:Delete*&quot;],&quot;autoPassPolicy&quot;:[&quot;log:Get*&quot;,&quot;log:List*&quot;],&quot;statements&quot;:[{&quot;decision&quot;:&quot;user_ack&quot;,&quot;product&quot;:&quot;Sls&quot;,&quot;apiVersion&quot;:&quot;2020-12-30&quot;,&quot;actions&quot;:[&quot;log:GetProject&quot;,&quot;log:CreateDashboard&quot;]}]}</p>
@@ -1002,7 +1005,7 @@ public class UpdateDigitalEmployeeRequest extends Request {
             }
 
             /**
-             * <p>数字员工全局工具自动放行策略配置。</p>
+             * <p>The global auto-pass configuration.</p>
              */
             public Builder global(Global global) {
                 this.global = global;
@@ -1010,7 +1013,7 @@ public class UpdateDigitalEmployeeRequest extends Request {
             }
 
             /**
-             * <p>完整的 Hook 配置列表，按数组顺序加载和执行；每个 Hook 配置一个处理器和一个事件，仅启用且匹配 scope、event 和工具名称时执行。同名 Hook 独立执行。空数组表示不加载数字员工 Hook。</p>
+             * <p>The hook configuration.</p>
              */
             public Builder hooks(java.util.List<Hook> hooks) {
                 this.hooks = hooks;

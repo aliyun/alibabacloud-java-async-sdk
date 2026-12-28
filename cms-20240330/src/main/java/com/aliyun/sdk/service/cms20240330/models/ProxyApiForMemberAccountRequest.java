@@ -89,7 +89,7 @@ public class ProxyApiForMemberAccountRequest extends Request {
         } 
 
         /**
-         * <p>The name of the proxy API. Valid values:
+         * <p>The name of the proxy API:
          * <br/>cms20240330_CreateCloudResource
          * <br/>cms20240330_DeleteCloudResource
          * <br/>cms20240330_GetCloudResource
@@ -108,7 +108,7 @@ public class ProxyApiForMemberAccountRequest extends Request {
         }
 
         /**
-         * <p>The ID of the target member accounts in the resource folder to invoke for this proxy.</p>
+         * <p>The ID of the target member accounts in the resource folder to invoke.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -121,7 +121,7 @@ public class ProxyApiForMemberAccountRequest extends Request {
         }
 
         /**
-         * <p>The request parameters passed to the proxied API. The request body uses a JSON object. The fields depend on the API specified by proxyApi.</p>
+         * <p>The request parameters passed to the proxied API. The request body is a JSON object, and its fields depend on the API specified by proxyApi.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;MaxResults&quot;:10}</p>

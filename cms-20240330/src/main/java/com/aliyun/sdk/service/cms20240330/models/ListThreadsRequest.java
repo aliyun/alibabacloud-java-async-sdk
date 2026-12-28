@@ -157,7 +157,7 @@ public class ListThreadsRequest extends Request {
         }
 
         /**
-         * <p>The filter conditions for the query. If this parameter is not specified, all threads under the instance are queried.</p>
+         * <p>The filter conditions for the query. If this parameter is not specified, all topics under the instance are queried.</p>
          */
         public Builder filter(java.util.List<Filter> filter) {
             String filterShrink = shrink(filter, "filter", "json");

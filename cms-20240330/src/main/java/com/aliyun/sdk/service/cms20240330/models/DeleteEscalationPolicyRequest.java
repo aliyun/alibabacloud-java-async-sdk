@@ -74,7 +74,7 @@ public class DeleteEscalationPolicyRequest extends Request {
         } 
 
         /**
-         * <p>The ID of the escalation policy to delete. Specify the <code>uuid</code> returned when the policy was created.</p>
+         * <p>The ID of the escalation policy to delete. Specify the uuid returned when the policy was created.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

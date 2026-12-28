@@ -141,7 +141,7 @@ public class PutIncidentCommandRequest extends Request {
         }
 
         /**
-         * <p>The event ID. When executing a handling or query command for a single event, specify the ID of the event (<code>incidentUuid</code>).</p>
+         * <p>The event ID. When executing a handling or query command for a single event, specify the ID of the event (incidentUuid).</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -154,7 +154,7 @@ public class PutIncidentCommandRequest extends Request {
         }
 
         /**
-         * <p>The event command passed as a JSON string. The <code>command</code> field specifies the operation to execute. For example, <code>CLAIM</code> indicates claiming an event. Other fields depend on the selected command. When constructing an HTTP query string directly, URL-encode this value.</p>
+         * <p>The event command passed as a JSON string. The command field specifies the operation to execute, such as CLAIM for claiming an event. Other fields depend on the selected command. When constructing an HTTP query string directly, URL-encode this value.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -167,7 +167,7 @@ public class PutIncidentCommandRequest extends Request {
         }
 
         /**
-         * <p>The session JWT of the event handling page. This value is obtained from the <code>sessionId</code> parameter in the page URL and is used to identify the calling user and the workspace.</p>
+         * <p>The session JWT of the event handling page. This value is obtained from the sessionId parameter in the page URL and is used to identify the calling user and the workspace.</p>
          * 
          * <strong>example:</strong>
          * <p>[REDACTED JWT]</p>
@@ -179,7 +179,7 @@ public class PutIncidentCommandRequest extends Request {
         }
 
         /**
-         * <p>The operation JWT used for event handling. When executing regular event commands, use an unexpired token that is issued after logon and matches the current calling identity.</p>
+         * <p>The operation JWT used for event handling. When executing standard event commands, use an unexpired token that is issued after logon and matches the current calling identity.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -192,7 +192,7 @@ public class PutIncidentCommandRequest extends Request {
         }
 
         /**
-         * <p>The CloudMonitor workspace ID. When calling this operation from the console, pass the ID of the workspace to which the target event belongs.</p>
+         * <p>The CloudMonitor workspace ID. When calling this operation from the console, specify the ID of the workspace to which the target event belongs.</p>
          * 
          * <strong>example:</strong>
          * <p>default-cms-1234567890123456-cn-hangzhou</p>

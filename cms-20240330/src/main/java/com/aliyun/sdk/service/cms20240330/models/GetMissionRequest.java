@@ -60,7 +60,7 @@ public class GetMissionRequest extends Request {
         } 
 
         /**
-         * <p>The name of the long-term task to query. The name can contain lowercase letters, digits, hyphens, and underscores, and must start with a lowercase letter or a digit.</p>
+         * <p>The name of the long-term mission to query. It must consist of lowercase letters, digits, hyphens, or underscores, and start with a lowercase letter or a digit.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

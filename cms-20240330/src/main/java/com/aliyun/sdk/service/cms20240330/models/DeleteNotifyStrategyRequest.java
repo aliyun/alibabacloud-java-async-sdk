@@ -110,7 +110,7 @@ public class DeleteNotifyStrategyRequest extends Request {
         }
 
         /**
-         * <p>The identifier of the workspace that contains the notification policy to delete.</p>
+         * <p>The identifier of the workspace to which the notification policy to be deleted belongs.</p>
          * 
          * <strong>example:</strong>
          * <p>test-workspace</p>

@@ -172,6 +172,9 @@ public class GetThreadResponseBody extends TeaModel {
 
         /**
          * <p>The attributes.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;missionName&quot;:&quot;m-apm&quot;}</p>
          */
         public Builder attributes(java.util.Map<String, String> attributes) {
             this.attributes = attributes;
@@ -256,7 +259,7 @@ public class GetThreadResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The session variables.</p>
+         * <p>The session properties.</p>
          */
         public Builder variables(Variables variables) {
             this.variables = variables;

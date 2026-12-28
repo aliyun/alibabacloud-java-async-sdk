@@ -67,7 +67,10 @@ public class CreateEscalationPolicyResponseBody extends TeaModel {
         } 
 
         /**
-         * requestId.
+         * <p>Id of the request</p>
+         * 
+         * <strong>example:</strong>
+         * <p>65bc0aeb-26e8-41c0-aaa2-a29ed69eb445</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -75,7 +78,10 @@ public class CreateEscalationPolicyResponseBody extends TeaModel {
         }
 
         /**
-         * uuid.
+         * <p>The unique identifier of the newly created event escalation policy.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>a3726fb9a9a84c7ebf09c5a034d12e86</p>
          */
         public Builder uuid(String uuid) {
             this.uuid = uuid;

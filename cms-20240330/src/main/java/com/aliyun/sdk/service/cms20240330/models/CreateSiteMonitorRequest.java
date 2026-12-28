@@ -253,7 +253,7 @@ public class CreateSiteMonitorRequest extends Request {
         }
 
         /**
-         * <p>The address of the monitored object. For HTTP probing, you can specify an HTTP or HTTPS URL.</p>
+         * <p>The address of the monitored object. For HTTP detection, specify an HTTP or HTTPS URL.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -266,7 +266,7 @@ public class CreateSiteMonitorRequest extends Request {
         }
 
         /**
-         * <p>The detection point group used by the probing task. For example, <code>PC</code> indicates the PC client, and <code>FC</code> indicates VPC internal network probing.</p>
+         * <p>The detection point group used by the detection task. For example, <code>PC</code> indicates the PC client, and <code>FC</code> indicates internal network detection in a VPC.</p>
          * 
          * <strong>example:</strong>
          * <p>PC</p>
@@ -278,7 +278,7 @@ public class CreateSiteMonitorRequest extends Request {
         }
 
         /**
-         * <p>The custom probing period. You can set when to execute probing by day of the week, start and end hours, and time zone.</p>
+         * <p>The custom detection period. You can set when to perform detection by day of the week, start and end hours, and time zone.</p>
          */
         public Builder customSchedule(CustomSchedule customSchedule) {
             this.putBodyParameter("customSchedule", customSchedule);
@@ -287,7 +287,7 @@ public class CreateSiteMonitorRequest extends Request {
         }
 
         /**
-         * <p>The polling interval. For scheduled probing, the unit is determined by the server based on the value. For example, <code>1</code> indicates probing once per minute. For one-time public network probing, you can set this parameter to <code>0</code>. For VPC internal network probing, the interval must be a non-zero value.</p>
+         * <p>The detection interval. For scheduled detection, the unit is determined based on the numeric value. For example, <code>1</code> indicates detection once per minute. For one-time detection over the public network, you can set this parameter to <code>0</code>. For internal network detection in a VPC, the interval must be a non-zero value.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -299,7 +299,7 @@ public class CreateSiteMonitorRequest extends Request {
         }
 
         /**
-         * <p>The unit of the polling interval. <code>min</code> indicates minutes, and <code>ms</code> indicates milliseconds. For scheduled probing, the actual unit is determined by the server based on the value of <code>interval</code>.</p>
+         * <p>The unit of the detection interval. <code>min</code> indicates minutes, and <code>ms</code> indicates milliseconds. For scheduled detection, the actual unit is determined by the server based on the value of interval.</p>
          * 
          * <strong>example:</strong>
          * <p>min</p>
@@ -311,7 +311,7 @@ public class CreateSiteMonitorRequest extends Request {
         }
 
         /**
-         * <p>The list of detection points used for probing. Each detection point can be specified by city, carrier, and network type.</p>
+         * <p>The list of detection points used for detection. Each detection point can be specified by city, carrier, and network type.</p>
          */
         public Builder ispCities(java.util.List<IspCities> ispCities) {
             this.putBodyParameter("ispCities", ispCities);
@@ -320,7 +320,7 @@ public class CreateSiteMonitorRequest extends Request {
         }
 
         /**
-         * <p>The advanced options corresponding to the probe type. Pass a JSON object string. The options vary depending on <code>taskType</code>.</p>
+         * <p>The advanced options corresponding to the detection type. Specify a JSON object string. The options vary depending on taskType.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;http_method&quot;:&quot;get&quot;}</p>
@@ -353,7 +353,7 @@ public class CreateSiteMonitorRequest extends Request {
         }
 
         /**
-         * <p>The labels of the site monitoring task. Pass a JSON object string consisting of string keys and values. When specifying a workspace, you must provide both <code>workspace</code> and <code>workspace_region</code>.</p>
+         * <p>The labels of the site monitoring task. Specify a JSON object string that consists of string keys and values. When you specify a workspace, you must provide both workspace and workspace_region.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;service&quot;:&quot;website&quot;}</p>
@@ -365,7 +365,7 @@ public class CreateSiteMonitorRequest extends Request {
         }
 
         /**
-         * <p>The name of the site monitoring task to be created.</p>
+         * <p>The name of the site monitoring task to create.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -378,7 +378,7 @@ public class CreateSiteMonitorRequest extends Request {
         }
 
         /**
-         * <p>The type of probe to execute, such as <code>HTTP</code>.</p>
+         * <p>The type of detection to perform, such as <code>HTTP</code>.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -391,7 +391,7 @@ public class CreateSiteMonitorRequest extends Request {
         }
 
         /**
-         * <p>The network configuration used for VPC internal network probing. When performing internal network probing, you must provide the region, VPC, vSwitch, and security group at the same time.</p>
+         * <p>The network configuration used for internal network detection in a VPC. When you perform internal network detection, you must specify the region, VPC, vSwitch, and security group.</p>
          */
         public Builder vpcConfig(VpcConfig vpcConfig) {
             this.putBodyParameter("vpcConfig", vpcConfig);
@@ -485,7 +485,7 @@ public class CreateSiteMonitorRequest extends Request {
             } 
 
             /**
-             * <p>The list of days of the week when probing is executed. Specify the days by using day-of-week codes.</p>
+             * <p>The list of days of the week to perform detection, specified by using day-of-week codes.</p>
              */
             public Builder days(java.util.List<Integer> days) {
                 this.days = days;
@@ -493,7 +493,7 @@ public class CreateSiteMonitorRequest extends Request {
             }
 
             /**
-             * <p>The end time of the custom probing period, in hours.</p>
+             * <p>The end time of the custom detection period, in hours.</p>
              * 
              * <strong>example:</strong>
              * <p>24</p>
@@ -504,7 +504,7 @@ public class CreateSiteMonitorRequest extends Request {
             }
 
             /**
-             * <p>The start time of the custom probing period, in hours.</p>
+             * <p>The start time of the custom detection period, in hours.</p>
              * 
              * <strong>example:</strong>
              * <p>0</p>
@@ -515,7 +515,7 @@ public class CreateSiteMonitorRequest extends Request {
             }
 
             /**
-             * <p>The time zone used for the custom probing period.</p>
+             * <p>The time zone used for the custom detection period.</p>
              * 
              * <strong>example:</strong>
              * <p>Local</p>
@@ -797,7 +797,7 @@ public class CreateSiteMonitorRequest extends Request {
             } 
 
             /**
-             * <p>The ID of the Alibaba Cloud region where the VPC resources used for internal network probing are located.</p>
+             * <p>The ID of the Alibaba Cloud region where the VPC resources used for internal network detection are located.</p>
              * 
              * <strong>example:</strong>
              * <p>cn-beijing</p>
@@ -808,7 +808,7 @@ public class CreateSiteMonitorRequest extends Request {
             }
 
             /**
-             * <p>The ID of the security group used when connecting to the VPC for internal network probing.</p>
+             * <p>The ID of the security group used when connecting to the VPC for internal network detection.</p>
              * 
              * <strong>example:</strong>
              * <p>sg-2ze9r5p8k3m7x4n6q2da</p>
@@ -819,7 +819,7 @@ public class CreateSiteMonitorRequest extends Request {
             }
 
             /**
-             * <p>The ID of the virtual private cloud (VPC) used for internal network probing.</p>
+             * <p>The ID of the virtual private cloud (VPC) used for internal network detection.</p>
              * 
              * <strong>example:</strong>
              * <p>vpc-2ze7m3q9k4n6r8x2p5da</p>
@@ -830,7 +830,7 @@ public class CreateSiteMonitorRequest extends Request {
             }
 
             /**
-             * <p>The ID of the vSwitch used when connecting to the VPC for internal network probing.</p>
+             * <p>The ID of the vSwitch used when connecting to the VPC for internal network detection.</p>
              * 
              * <strong>example:</strong>
              * <p>vsw-2ze8q4n7k2m9p5x6r3ca</p>

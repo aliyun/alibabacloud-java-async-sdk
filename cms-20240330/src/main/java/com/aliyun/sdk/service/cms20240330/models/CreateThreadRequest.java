@@ -102,7 +102,7 @@ public class CreateThreadRequest extends Request {
         } 
 
         /**
-         * <p>The name of the digital worker.</p>
+         * <p>The name of the digital employee.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -127,7 +127,7 @@ public class CreateThreadRequest extends Request {
         }
 
         /**
-         * <p>The session title.</p>
+         * <p>The title of the session.</p>
          * 
          * <strong>example:</strong>
          * <p>test</p>
@@ -139,7 +139,7 @@ public class CreateThreadRequest extends Request {
         }
 
         /**
-         * <p>The session properties.</p>
+         * <p>The session attributes.</p>
          */
         public Builder variables(Variables variables) {
             this.putBodyParameter("variables", variables);
@@ -207,7 +207,7 @@ public class CreateThreadRequest extends Request {
             } 
 
             /**
-             * <p>The Simple Log Service project name.</p>
+             * <p>The name of the Simple Log Service project.</p>
              * 
              * <strong>example:</strong>
              * <p>project</p>
@@ -218,7 +218,7 @@ public class CreateThreadRequest extends Request {
             }
 
             /**
-             * <p>The workspace name.</p>
+             * <p>The name of the workspace.</p>
              * 
              * <strong>example:</strong>
              * <p>workspace</p>

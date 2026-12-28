@@ -166,7 +166,7 @@ public class ApplyAlertRuleTemplateRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to execute the operation in the background. A value of <code>true</code> indicates that the operation is submitted for background execution and the initial processing result is immediately returned. A value of <code>false</code> indicates synchronous execution and returns the processing result of the current operation. Default value: <code>false</code>.</p>
+         * <p>Specifies whether to execute the task in the background. A value of <code>true</code> indicates that the task is submitted for background execution and the initial processing result is returned immediately. A value of <code>false</code> indicates synchronous execution and returns the current processing result. Default value: <code>false</code>.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -190,7 +190,7 @@ public class ApplyAlertRuleTemplateRequest extends Request {
         }
 
         /**
-         * <p>The positioning and filtering conditions for the Runbook template, specified as a JSON string. <code>runbookSetName</code> is the required name of the rule set, and <code>runbookDomain</code> is the domain to which the rule set belongs. You can use <code>runbookTemplateName</code> and <code>runbookRuleName</code> to filter templates or rules. When specifying multiple rules, you can use <code>runbookRuleNameList</code>, but a single rule name takes precedence.</p>
+         * <p>The location and filtering conditions for the Runbook template, provided as a JSON string. <code>runbookSetName</code> is the required rule set name, and <code>runbookDomain</code> is the domain of the rule set. You can use <code>runbookTemplateName</code> and <code>runbookRuleName</code> to filter templates or rules. To specify multiple rules, use <code>runbookRuleNameList</code>. A single rule name takes precedence over the list.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;runbookDomain&quot;:&quot;acs&quot;,&quot;runbookSetName&quot;:&quot;acs.cms.demo.health&quot;}</p>
@@ -202,7 +202,7 @@ public class ApplyAlertRuleTemplateRequest extends Request {
         }
 
         /**
-         * <p>Specifies the language for the display name, summary, and description of the alert rule. A value of <code>zh</code> indicates Chinese, and a value of <code>en</code> indicates English. Default value: <code>zh</code>.</p>
+         * <p>The language used for the display name, summary, and description of the alert rule. Valid values: <code>zh</code> for Chinese and <code>en</code> for English. Default value: <code>zh</code>.</p>
          * 
          * <strong>example:</strong>
          * <p>zh</p>

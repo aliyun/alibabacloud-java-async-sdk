@@ -75,7 +75,7 @@ public class GetEscalationPolicyRequest extends Request {
         } 
 
         /**
-         * <p>The ID of the upgrade policy to query. You can specify the <code>uuid</code> returned when the upgrade policy was created.</p>
+         * <p>The ID of the upgrade policy to query. You can specify the <code>uuid</code> returned when the upgrade policy is created.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

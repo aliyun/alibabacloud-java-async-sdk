@@ -108,7 +108,7 @@ public class ListCustomRawEventTopNRequest extends Request {
         }
 
         /**
-         * <p>The maximum number of raw events to return. Default value: 10. Values greater than 10 are treated as 10.</p>
+         * <p>The maximum number of raw events to return. Default value: 10. If the value exceeds 10, it is treated as 10.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>

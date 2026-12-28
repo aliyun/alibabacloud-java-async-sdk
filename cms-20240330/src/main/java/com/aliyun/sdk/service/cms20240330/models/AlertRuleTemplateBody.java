@@ -23,6 +23,9 @@ public class AlertRuleTemplateBody extends TeaModel {
     @com.aliyun.core.annotation.NameInMap("labels")
     private String labels;
 
+    @com.aliyun.core.annotation.NameInMap("resourceGroupId")
+    private String resourceGroupId;
+
     @com.aliyun.core.annotation.NameInMap("ruleConfigs")
     private String ruleConfigs;
 
@@ -35,16 +38,21 @@ public class AlertRuleTemplateBody extends TeaModel {
     @com.aliyun.core.annotation.NameInMap("status")
     private Integer status;
 
+    @com.aliyun.core.annotation.NameInMap("tags")
+    private java.util.List<Tag> tags;
+
     @com.aliyun.core.annotation.NameInMap("templateName")
     private String templateName;
 
     private AlertRuleTemplateBody(Builder builder) {
         this.description = builder.description;
         this.labels = builder.labels;
+        this.resourceGroupId = builder.resourceGroupId;
         this.ruleConfigs = builder.ruleConfigs;
         this.scenes = builder.scenes;
         this.schemaVersion = builder.schemaVersion;
         this.status = builder.status;
+        this.tags = builder.tags;
         this.templateName = builder.templateName;
     }
 
@@ -72,6 +80,13 @@ public class AlertRuleTemplateBody extends TeaModel {
      */
     public String getLabels() {
         return this.labels;
+    }
+
+    /**
+     * @return resourceGroupId
+     */
+    public String getResourceGroupId() {
+        return this.resourceGroupId;
     }
 
     /**
@@ -103,6 +118,13 @@ public class AlertRuleTemplateBody extends TeaModel {
     }
 
     /**
+     * @return tags
+     */
+    public java.util.List<Tag> getTags() {
+        return this.tags;
+    }
+
+    /**
      * @return templateName
      */
     public String getTemplateName() {
@@ -112,10 +134,12 @@ public class AlertRuleTemplateBody extends TeaModel {
     public static final class Builder {
         private String description; 
         private String labels; 
+        private String resourceGroupId; 
         private String ruleConfigs; 
         private String scenes; 
         private String schemaVersion; 
         private Integer status; 
+        private java.util.List<Tag> tags; 
         private String templateName; 
 
         private Builder() {
@@ -124,10 +148,12 @@ public class AlertRuleTemplateBody extends TeaModel {
         private Builder(AlertRuleTemplateBody model) {
             this.description = model.description;
             this.labels = model.labels;
+            this.resourceGroupId = model.resourceGroupId;
             this.ruleConfigs = model.ruleConfigs;
             this.scenes = model.scenes;
             this.schemaVersion = model.schemaVersion;
             this.status = model.status;
+            this.tags = model.tags;
             this.templateName = model.templateName;
         } 
 
@@ -150,6 +176,17 @@ public class AlertRuleTemplateBody extends TeaModel {
          */
         public Builder labels(String labels) {
             this.labels = labels;
+            return this;
+        }
+
+        /**
+         * <p>仅自定义 v2 模板支持。创建时可指定资源组，须通过前置鉴权确认；省略时由前置检查确定。更新已有模板时仅允许省略或传入原资源组，迁移资源组请使用 ChangeResourceGroup。不能通过 labels 设置或修改资源组。</p>
+         * 
+         * <strong>example:</strong>
+         * <p>rg-example</p>
+         */
+        public Builder resourceGroupId(String resourceGroupId) {
+            this.resourceGroupId = resourceGroupId;
             return this;
         }
 
@@ -194,6 +231,17 @@ public class AlertRuleTemplateBody extends TeaModel {
          */
         public Builder status(Integer status) {
             this.status = status;
+            return this;
+        }
+
+        /**
+         * <p>仅自定义 v2 模板支持。省略时不额外替换用户标签；空数组清空用户标签；非空数组替换整个用户标签集合。与 labels 同键不同值时返回参数错误。最多 20 个标签，key/value 最长 64 个字符；key 不得为空、重复、以 _ 开头或为 acs:rm:rgId。内部标签与资源组字段不作为用户标签返回。</p>
+         * 
+         * <strong>example:</strong>
+         * <p>[{&quot;key&quot;:&quot;env&quot;,&quot;value&quot;:&quot;prod&quot;}]</p>
+         */
+        public Builder tags(java.util.List<Tag> tags) {
+            this.tags = tags;
             return this;
         }
 

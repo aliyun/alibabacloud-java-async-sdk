@@ -143,7 +143,7 @@ public class DescribeVswitchForIntranetSyntheticResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The page number of the query result. If <code>queryAll=true</code> and pagination information is returned, the value is 1.</p>
+         * <p>The page number of the query result. When <code>queryAll=true</code> and pagination information is returned, this value is 1.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -154,7 +154,7 @@ public class DescribeVswitchForIntranetSyntheticResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The number of entries per page in a paged query. If <code>queryAll=true</code>, this value indicates the number of vSwitches returned in the current request.</p>
+         * <p>The number of entries per page in a paged query. When <code>queryAll=true</code>, this value is the number of vSwitches returned in the current response.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -184,7 +184,7 @@ public class DescribeVswitchForIntranetSyntheticResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of vSwitches that meet the query conditions. If <code>queryAll=true</code>, this value indicates the number of vSwitches returned in the current request.</p>
+         * <p>The total number of vSwitches that meet the query conditions. When <code>queryAll=true</code>, this value is the number of vSwitches returned in the current response.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -195,7 +195,7 @@ public class DescribeVswitchForIntranetSyntheticResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The list of vSwitches that meet the query conditions. Each item includes the vSwitch ID, name, zone, and internal network probing availability status.</p>
+         * <p>The list of vSwitches that meet the query conditions. Each item includes the vSwitch ID, name, zone, and availability status for internal network probing.</p>
          */
         public Builder vswitches(java.util.List<Vswitches> vswitches) {
             this.vswitches = vswitches;
@@ -287,7 +287,7 @@ public class DescribeVswitchForIntranetSyntheticResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Indicates whether the zone where the vSwitch resides supports internal network probing. A value of <code>true</code> indicates that internal network probing is supported, and a value of <code>false</code> indicates that internal network probing is not supported.</p>
+             * <p>Indicates whether the zone where the vSwitch resides supports internal network probing. A value of <code>true</code> indicates that internal network probing is supported. A value of <code>false</code> indicates that internal network probing is not supported.</p>
              */
             public Builder available(Boolean available) {
                 this.available = available;
@@ -317,7 +317,7 @@ public class DescribeVswitchForIntranetSyntheticResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the zone where the vSwitch resides.</p>
+             * <p>The zone ID of the vSwitch.</p>
              * 
              * <strong>example:</strong>
              * <p>cn-hangzhou-d</p>

@@ -80,7 +80,10 @@ public class DescribeNotificationTargetsResponseBody extends TeaModel {
         } 
 
         /**
-         * requestId.
+         * <p>Id of the request</p>
+         * 
+         * <strong>example:</strong>
+         * <p>81A7C20D-CED4-2B35-A518-6D7E92407483</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -88,7 +91,7 @@ public class DescribeNotificationTargetsResponseBody extends TeaModel {
         }
 
         /**
-         * targets.
+         * <p>The list of notification targets returned in this query. Each target includes an identifier, a display name, and a list of channels.</p>
          */
         public Builder targets(java.util.List<Targets> targets) {
             this.targets = targets;
@@ -96,7 +99,10 @@ public class DescribeNotificationTargetsResponseBody extends TeaModel {
         }
 
         /**
-         * totalCount.
+         * <p>The number of notification targets returned in this request, which is equal to the number of elements in <code>targets</code>.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2</p>
          */
         public Builder totalCount(Integer totalCount) {
             this.totalCount = totalCount;
@@ -175,7 +181,10 @@ public class DescribeNotificationTargetsResponseBody extends TeaModel {
             } 
 
             /**
-             * address.
+             * <p>The notification address of the channel. Email channels return email addresses, SMS and call channels return phone numbers, and webhook channels return webhook URLs.</p>
+             * 
+             * <strong>example:</strong>
+             * <p><a href="mailto:ops@example.com">ops@example.com</a></p>
              */
             public Builder address(String address) {
                 this.address = address;
@@ -183,7 +192,10 @@ public class DescribeNotificationTargetsResponseBody extends TeaModel {
             }
 
             /**
-             * channelType.
+             * <p>The type of the channel. The valid values are the same as the enum values of the <code>channelType</code> request parameter.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>EMAIL</p>
              */
             public Builder channelType(String channelType) {
                 this.channelType = channelType;
@@ -191,7 +203,7 @@ public class DescribeNotificationTargetsResponseBody extends TeaModel {
             }
 
             /**
-             * verified.
+             * <p>Indicates whether the channel address is verified. This field is returned only for email, SMS, and call channels. A value of <code>true</code> indicates that the address is verified. A value of <code>false</code> indicates that the address is not verified.</p>
              */
             public Builder verified(Boolean verified) {
                 this.verified = verified;
@@ -271,7 +283,7 @@ public class DescribeNotificationTargetsResponseBody extends TeaModel {
             } 
 
             /**
-             * channels.
+             * <p>The list of notification channels returned in this query. If <code>channelType</code> is specified, only channels of that type are returned for each target.</p>
              */
             public Builder channels(java.util.List<Channels> channels) {
                 this.channels = channels;
@@ -279,7 +291,10 @@ public class DescribeNotificationTargetsResponseBody extends TeaModel {
             }
 
             /**
-             * identifier.
+             * <p>The identifier of the notification target. You can use this value to specify the receiving target when sending notifications.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>opscontact</p>
              */
             public Builder identifier(String identifier) {
                 this.identifier = identifier;
@@ -287,7 +302,10 @@ public class DescribeNotificationTargetsResponseBody extends TeaModel {
             }
 
             /**
-             * name.
+             * <p>The display name of the notification target.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Operations Duty</p>
              */
             public Builder name(String name) {
                 this.name = name;

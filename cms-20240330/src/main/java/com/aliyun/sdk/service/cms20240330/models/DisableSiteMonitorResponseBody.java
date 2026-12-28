@@ -67,7 +67,7 @@ public class DisableSiteMonitorResponseBody extends TeaModel {
         } 
 
         /**
-         * data.
+         * <p>The result of disabling the site monitoring task, including the number of task records updated by this operation.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -75,7 +75,10 @@ public class DisableSiteMonitorResponseBody extends TeaModel {
         }
 
         /**
-         * requestId.
+         * <p>Id of the request</p>
+         * 
+         * <strong>example:</strong>
+         * <p>3B817A2E-6D54-4AC8-9D7B-2ACF5E71480C</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -128,7 +131,10 @@ public class DisableSiteMonitorResponseBody extends TeaModel {
             } 
 
             /**
-             * count.
+             * <p>The number of site monitoring task records updated by this disable operation.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1</p>
              */
             public Builder count(Integer count) {
                 this.count = count;

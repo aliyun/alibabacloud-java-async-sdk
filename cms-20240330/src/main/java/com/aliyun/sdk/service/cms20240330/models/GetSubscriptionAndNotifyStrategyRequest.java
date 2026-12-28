@@ -98,7 +98,7 @@ public class GetSubscriptionAndNotifyStrategyRequest extends Request {
         }
 
         /**
-         * <p>The ID of the subscription and notification policy to be queried, which corresponds to the <code>uuid</code> field of the policy object.</p>
+         * <p>The ID of the subscription and notification policy to query, which corresponds to the uuid field of the policy object.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -111,7 +111,7 @@ public class GetSubscriptionAndNotifyStrategyRequest extends Request {
         }
 
         /**
-         * <p>The identifier of the workspace where the policy resides.</p>
+         * <p>The identifier of the workspace where the policy is located.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

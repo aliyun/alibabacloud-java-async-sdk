@@ -96,7 +96,10 @@ public class CountIntegrationEventRequest extends Request {
         }
 
         /**
-         * alertEventIntegrationPolicyId.
+         * <p>The ID of the integration access policy to which the events belong.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>a1b2c3d4e5f64a7b8c9d0123456789ab</p>
          */
         public Builder alertEventIntegrationPolicyId(String alertEventIntegrationPolicyId) {
             this.putPathParameter("alertEventIntegrationPolicyId", alertEventIntegrationPolicyId);
@@ -105,7 +108,10 @@ public class CountIntegrationEventRequest extends Request {
         }
 
         /**
-         * workspace.
+         * <p>The name of the workspace where the integration access policy resides.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>default-cms-0000000000000000-cn-hangzhou</p>
          */
         public Builder workspace(String workspace) {
             this.putQueryParameter("workspace", workspace);

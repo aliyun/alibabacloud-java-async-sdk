@@ -67,7 +67,10 @@ public class CountIntegrationEventResponseBody extends TeaModel {
         } 
 
         /**
-         * data.
+         * <p>The number of access event records for the specified integration access policy over the last 24 hours. The value is <code>0</code> if no matching records are found or if the event count query fails.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>0</p>
          */
         public Builder data(Integer data) {
             this.data = data;
@@ -75,7 +78,10 @@ public class CountIntegrationEventResponseBody extends TeaModel {
         }
 
         /**
-         * requestId.
+         * <p>Id of the request</p>
+         * 
+         * <strong>example:</strong>
+         * <p>12AB34CD-56EF-4789-9ABC-0123456789AB</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;

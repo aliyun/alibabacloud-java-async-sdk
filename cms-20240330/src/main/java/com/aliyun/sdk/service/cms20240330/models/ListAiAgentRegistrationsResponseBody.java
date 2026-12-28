@@ -106,7 +106,7 @@ public class ListAiAgentRegistrationsResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The list of enabled AI Agent registration records returned on the current page.</p>
+         * <p>The list of enabled AI agent registration records returned on the current page.</p>
          */
         public Builder agentList(java.util.List<AgentList> agentList) {
             this.agentList = agentList;
@@ -125,7 +125,7 @@ public class ListAiAgentRegistrationsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The pagination token used to query the next page. If a non-empty value is returned, pass it as is to the nextToken parameter in the next request. An empty string indicates that no more pages are available.</p>
+         * <p>The pagination token used to query the next page. If a non-empty value is returned, pass it as is to the <code>nextToken</code> parameter in the next request. An empty string indicates that no more pages are available.</p>
          * 
          * <strong>example:</strong>
          * <p>c3lzOjIw</p>
@@ -147,7 +147,7 @@ public class ListAiAgentRegistrationsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of registration records that meet the query conditions, returned in the first query. Subsequent pages return -1. You can use the total count returned on the first page.</p>
+         * <p>The total number of registration records that meet the query conditions, returned in the first query. Subsequent pages return <code>-1</code>. You can use the total count returned on the first page.</p>
          * 
          * <strong>example:</strong>
          * <p>21</p>
@@ -294,7 +294,7 @@ public class ListAiAgentRegistrationsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The primary feature description of the AI Agent.</p>
+             * <p>The main feature description of the AI agent.</p>
              * 
              * <strong>example:</strong>
              * <p>Automatically performs root cause analysis on alerts, generates analysis reports, and sends notifications</p>
@@ -305,7 +305,7 @@ public class ListAiAgentRegistrationsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The English feature description of the AI Agent.</p>
+             * <p>The English feature description of the AI agent.</p>
              * 
              * <strong>example:</strong>
              * <p>Automatically performs root cause analysis on alerts, generates reports, and notifies.</p>
@@ -316,7 +316,7 @@ public class ListAiAgentRegistrationsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The primary display name of the AI Agent.</p>
+             * <p>The primary display name of the AI agent.</p>
              * 
              * <strong>example:</strong>
              * <p>Intelligent Root Cause Analysis Agent</p>
@@ -327,7 +327,7 @@ public class ListAiAgentRegistrationsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The English display name of the AI Agent.</p>
+             * <p>The English display name of the AI agent.</p>
              * 
              * <strong>example:</strong>
              * <p>RCA Agent</p>
@@ -338,7 +338,7 @@ public class ListAiAgentRegistrationsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The maximum rate for delivering events to the AI Agent, in events per minute.</p>
+             * <p>The maximum rate for delivering events to the AI agent, in events per minute.</p>
              * 
              * <strong>example:</strong>
              * <p>5000</p>
@@ -349,7 +349,7 @@ public class ListAiAgentRegistrationsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The source of the AI Agent registration record. SYSTEM indicates a system-level registration.</p>
+             * <p>The source of the AI agent registration record. <code>SYSTEM</code> indicates a system-level registration.</p>
              * 
              * <strong>example:</strong>
              * <p>SYSTEM</p>
@@ -360,7 +360,7 @@ public class ListAiAgentRegistrationsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The registration status of the AI Agent. ACTIVE indicates that the AI Agent is enabled.</p>
+             * <p>The registration status of the AI agent. <code>ACTIVE</code> indicates that the AI agent is enabled.</p>
              * 
              * <strong>example:</strong>
              * <p>ACTIVE</p>
@@ -371,7 +371,7 @@ public class ListAiAgentRegistrationsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The unique identifier of the AI Agent.</p>
+             * <p>The unique identifier of the AI agent.</p>
              * 
              * <strong>example:</strong>
              * <p>agent-rca-001</p>

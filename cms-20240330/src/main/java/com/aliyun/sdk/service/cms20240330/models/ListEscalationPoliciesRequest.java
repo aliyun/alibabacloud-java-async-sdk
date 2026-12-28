@@ -157,7 +157,7 @@ public class ListEscalationPoliciesRequest extends Request {
         } 
 
         /**
-         * <p>The sort order. Valid values: asc (ascending order) and desc (descending order). If this parameter is omitted, the results are sorted in descending order.</p>
+         * <p>The sort order. Valid values: asc for ascending order and desc for descending order. If this parameter is not specified, the results are sorted in descending order.</p>
          * 
          * <strong>example:</strong>
          * <p>desc</p>
@@ -169,12 +169,7 @@ public class ListEscalationPoliciesRequest extends Request {
         }
 
         /**
-         * <p>Filters policies by enabling status. Valid values:</p>
-         * <ul>
-         * <li>true: Enabled.</li>
-         * <li>false: Disabled.
-         * If this parameter is omitted, policies are not filtered by enabling status.</li>
-         * </ul>
+         * <p>Filters the results by the enabling status of the policy. A value of true indicates that the policy is enabled, and a value of false indicates that the policy is disabled. If this parameter is not specified, the policies are not filtered by enabling status.</p>
          */
         public Builder enable(Boolean enable) {
             this.putQueryParameter("enable", enable);
@@ -183,7 +178,7 @@ public class ListEscalationPoliciesRequest extends Request {
         }
 
         /**
-         * <p>The maximum number of entries to return per request. Default value: 20. If you specify a non-positive number, the value is treated as 20. If you specify a number greater than 100, the value is treated as 100.</p>
+         * <p>The maximum number of policies to return per request. Default value: 20. If you specify a non-positive number, the value 20 is used. If you specify a number greater than 100, the value 100 is used.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -195,7 +190,7 @@ public class ListEscalationPoliciesRequest extends Request {
         }
 
         /**
-         * <p>Filters alert escalation policies by name using fuzzy match.</p>
+         * <p>Filters the alert escalation policies by name using fuzzy match.</p>
          * 
          * <strong>example:</strong>
          * <p>Production alert</p>
@@ -207,7 +202,7 @@ public class ListEscalationPoliciesRequest extends Request {
         }
 
         /**
-         * <p>The pagination token. You can omit this parameter in the first request. To retrieve the next page, pass the nextToken value returned in the previous response.</p>
+         * <p>The pagination token. You can leave this parameter empty for the first query. To query the next page, pass the nextToken value returned in the previous response.</p>
          * 
          * <strong>example:</strong>
          * <p>ZXhhbXBsZS1jdXJzb3ItMQ==</p>
@@ -219,7 +214,7 @@ public class ListEscalationPoliciesRequest extends Request {
         }
 
         /**
-         * <p>The field by which to sort the results. Valid values: createTime (creation time), updateTime (update time), and enable (enabling status). If this parameter is omitted, the results are sorted by creation time.</p>
+         * <p>The field by which to sort the results. Valid values: createTime for creation time, updateTime for update time, and enable for enabling status. If this parameter is not specified, the results are sorted by creation time.</p>
          * 
          * <strong>example:</strong>
          * <p>updateTime</p>
@@ -231,7 +226,7 @@ public class ListEscalationPoliciesRequest extends Request {
         }
 
         /**
-         * <p>The ID of the alert escalation policy. Filters alert escalation policies by ID using exact match.</p>
+         * <p>The ID of the alert escalation policy. Filters the alert escalation policies by ID using exact match.</p>
          * 
          * <strong>example:</strong>
          * <p>8592ef6129ce4fd7acb03584b51c726e</p>

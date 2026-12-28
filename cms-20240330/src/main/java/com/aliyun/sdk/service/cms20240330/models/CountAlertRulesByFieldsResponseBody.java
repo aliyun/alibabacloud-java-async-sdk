@@ -80,7 +80,7 @@ public class CountAlertRulesByFieldsResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The key is the name of the field used for grouping.</p>
+         * <p>The key is the name of the group-by field.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;level&quot;:{&quot;CRITICAL&quot;:1}}</p>
@@ -102,7 +102,7 @@ public class CountAlertRulesByFieldsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of rules that meet the query conditions.</p>
+         * <p>The total number of rules that match the query conditions.</p>
          * 
          * <strong>example:</strong>
          * <p>66</p>

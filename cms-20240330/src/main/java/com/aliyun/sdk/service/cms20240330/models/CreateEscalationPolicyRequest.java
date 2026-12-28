@@ -74,7 +74,7 @@ public class CreateEscalationPolicyRequest extends Request {
         } 
 
         /**
-         * body.
+         * <p>The configuration of the escalation policy, passed as a JSON object that contains the policy name and a list of escalation stages.</p>
          */
         public Builder body(IncidentEscalationPolicyForModify body) {
             this.putBodyParameter("body", body);
@@ -83,6 +83,7 @@ public class CreateEscalationPolicyRequest extends Request {
         }
 
         /**
+         * <p>The name of the CloudMonitor workspace where the escalation policy is to be created. The workspace must belong to the current account.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

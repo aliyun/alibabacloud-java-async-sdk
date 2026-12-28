@@ -82,7 +82,10 @@ public class DisableSiteMonitorRequest extends Request {
         }
 
         /**
-         * taskId.
+         * <p>The ID of the site monitoring task to disable. You can obtain the ID from the response of the task creation operation.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>7e5a34cb-31bc-49bc-a846-0bac5c28d46e</p>
          */
         public Builder taskId(String taskId) {
             this.putPathParameter("taskId", taskId);

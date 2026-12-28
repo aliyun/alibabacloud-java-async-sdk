@@ -67,7 +67,7 @@ public class ListCustomRawEventTopNResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The list of the most recent raw events reported for the custom event integration, sorted by receive time in descending order.</p>
+         * <p>The list of most recent raw events reported for the custom event integration, sorted by receive time in descending order.</p>
          */
         public Builder eventList(java.util.List<String> eventList) {
             this.eventList = eventList;

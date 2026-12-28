@@ -93,7 +93,7 @@ public class ListEventMetaCacheAllKeysResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The lists of keys grouped by field type.</p>
+         * <p>The keys grouped by field type.</p>
          */
         public Builder data(ListEventMetaCacheAllKeysDataResult data) {
             this.data = data;

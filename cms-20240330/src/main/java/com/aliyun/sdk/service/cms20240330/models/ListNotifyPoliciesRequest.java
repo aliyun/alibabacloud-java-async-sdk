@@ -153,7 +153,7 @@ public class ListNotifyPoliciesRequest extends Request {
         }
 
         /**
-         * <p>The maximum number of entries to return for this request.</p>
+         * <p>The maximum number of entries to return for the request.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -165,7 +165,7 @@ public class ListNotifyPoliciesRequest extends Request {
         }
 
         /**
-         * <p>The keyword for fuzzy filtering by policy name.</p>
+         * <p>The keyword used to fuzzy filter policy names.</p>
          * 
          * <strong>example:</strong>
          * <p>prod-alert</p>
@@ -177,7 +177,7 @@ public class ListNotifyPoliciesRequest extends Request {
         }
 
         /**
-         * <p>The pagination token. Leave this parameter empty for the first request. For subsequent requests, pass the nextToken value returned from the previous response.</p>
+         * <p>The pagination token. Leave this parameter empty for the first page. For subsequent pages, pass the nextToken value returned from the previous page.</p>
          * 
          * <strong>example:</strong>
          * <p>eyJjdXJzb3IiOjEwfQ==</p>
@@ -189,7 +189,7 @@ public class ListNotifyPoliciesRequest extends Request {
         }
 
         /**
-         * <p>The field by which to sort the results. Valid values: createTime, updateTime, and name.</p>
+         * <p>The field by which to sort the results. Valid values include createTime, updateTime, and name.</p>
          * 
          * <strong>example:</strong>
          * <p>createTime</p>
@@ -201,10 +201,14 @@ public class ListNotifyPoliciesRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to sort the results in descending order. A value of true indicates descending order, and a value of false indicates ascending order.</p>
+         * <p>Specifies the sort order of the query results. Valid values:</p>
+         * <ul>
+         * <li><code>asc</code>: Ascending order.</li>
+         * <li><code>desc</code>: Descending order.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
-         * <p>true</p>
+         * <p>asc</p>
          */
         public Builder orderDesc(String orderDesc) {
             this.putQueryParameter("orderDesc", orderDesc);
@@ -213,7 +217,7 @@ public class ListNotifyPoliciesRequest extends Request {
         }
 
         /**
-         * <p>The workspace ID, which is used to isolate notification policy resources across different business workspaces.</p>
+         * <p>The workspace ID, which is used to isolate notification policy resources for different business workspaces.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

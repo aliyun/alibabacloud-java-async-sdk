@@ -143,7 +143,10 @@ public class UpdateThreadRequest extends Request {
         }
 
         /**
-         * attributes.
+         * <p>The properties.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;scenario&quot;:&quot;incident-review&quot;}</p>
          */
         public Builder attributes(java.util.Map<String, String> attributes) {
             this.putBodyParameter("attributes", attributes);
@@ -152,7 +155,7 @@ public class UpdateThreadRequest extends Request {
         }
 
         /**
-         * <p>The status of the session.</p>
+         * <p>The session status.</p>
          * 
          * <strong>example:</strong>
          * <p>active</p>
@@ -164,7 +167,7 @@ public class UpdateThreadRequest extends Request {
         }
 
         /**
-         * <p>The title of the session.</p>
+         * <p>The session title.</p>
          * 
          * <strong>example:</strong>
          * <p>title</p>

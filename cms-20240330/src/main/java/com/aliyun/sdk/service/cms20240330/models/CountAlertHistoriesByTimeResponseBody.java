@@ -67,7 +67,7 @@ public class CountAlertHistoriesByTimeResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The list of time series statistical data. Each element represents the data at a specific time point.</p>
+         * <p>The list of time series statistical data. Each element represents the data at a specific point in time.</p>
          */
         public Builder data(java.util.List<Data> data) {
             this.data = data;
@@ -157,7 +157,7 @@ public class CountAlertHistoriesByTimeResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The value of the sub-grouping query field. If the value is null, it represents the total count at the time point.</p>
+             * <p>The value of the sub-grouping query field. If the value is null, it represents the total count at this point in time.</p>
              * 
              * <strong>example:</strong>
              * <p>CRITICAL</p>

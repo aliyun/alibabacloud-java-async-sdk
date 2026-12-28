@@ -97,7 +97,7 @@ public class UpdateSubscriptionAndNotifyStrategyRequest extends Request {
         }
 
         /**
-         * <p>The update content of the subscription and notification policy. The uuid field specifies the target policy, and the version field is used to verify the policy version. You can specify the basic information, subscription configuration, or notification configuration to be modified.</p>
+         * <p>The update content for the subscription and notification policy. uuid specifies the target policy, and version is used to verify the policy version. You can specify the basic information, subscription configuration, or notification configuration of the policy to be modified.</p>
          */
         public Builder body(SubscriptionAndNotifyStrategyForModify body) {
             this.putBodyParameter("body", body);

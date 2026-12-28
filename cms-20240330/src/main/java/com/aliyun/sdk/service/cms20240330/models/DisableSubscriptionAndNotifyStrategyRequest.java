@@ -98,7 +98,7 @@ public class DisableSubscriptionAndNotifyStrategyRequest extends Request {
         }
 
         /**
-         * <p>The ID of the subscription and notification policy to disable. Specify the ID of an existing policy in the workspace specified by workspace.</p>
+         * <p>The ID of the subscription and notification policy to be disabled. Specify the ID of an existing policy in the workspace specified by workspace.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

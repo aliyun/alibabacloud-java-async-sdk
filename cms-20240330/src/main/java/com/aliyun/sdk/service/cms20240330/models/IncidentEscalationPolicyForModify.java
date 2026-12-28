@@ -95,6 +95,9 @@ public class IncidentEscalationPolicyForModify extends TeaModel {
 
         /**
          * <p>The description.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>workspace api monitor create test</p>
          */
         public Builder description(String description) {
             this.description = description;
@@ -102,7 +105,10 @@ public class IncidentEscalationPolicyForModify extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the policy is enabled.</p>
+         * <p>Specifies whether it is enabled.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>false</p>
          */
         public Builder enable(Boolean enable) {
             this.enable = enable;
@@ -110,7 +116,7 @@ public class IncidentEscalationPolicyForModify extends TeaModel {
         }
 
         /**
-         * <p>The list of escalation stages. This list defines multiple progressive escalation steps. Each stage contains trigger conditions and notification targets.</p>
+         * <p>The list of upgrade stages that defines multiple progressive upgrade steps. Each stage includes trigger conditions and notification targets.</p>
          */
         public Builder escalationStageList(java.util.List<IncidentEscalationStageForView> escalationStageList) {
             this.escalationStageList = escalationStageList;
@@ -120,6 +126,9 @@ public class IncidentEscalationPolicyForModify extends TeaModel {
         /**
          * <p>The name.</p>
          * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>&quot;Critical-Alert-Escalation&quot;</p>
          */
         public Builder name(String name) {
             this.name = name;

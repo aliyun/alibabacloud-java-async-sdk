@@ -67,7 +67,7 @@ public class VerifyItsmOperatorResponseBody extends TeaModel {
         } 
 
         /**
-         * data.
+         * <p>The operator information returned after the verification code is verified. The information includes the operator name and operation token.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -75,7 +75,10 @@ public class VerifyItsmOperatorResponseBody extends TeaModel {
         }
 
         /**
-         * requestId.
+         * <p>Id of the request</p>
+         * 
+         * <strong>example:</strong>
+         * <p>A1B2C3D4-E5F6-47A8-9B01-C2D3E4F56789</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -141,7 +144,10 @@ public class VerifyItsmOperatorResponseBody extends TeaModel {
             } 
 
             /**
-             * operator.
+             * <p>The name of the contact who passed the verification code check.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Li Ming</p>
              */
             public Builder operator(String operator) {
                 this.operator = operator;
@@ -149,7 +155,10 @@ public class VerifyItsmOperatorResponseBody extends TeaModel {
             }
 
             /**
-             * token.
+             * <p>The operation token issued after the verification code is verified. This token is used to identify the operator in subsequent event operations.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>[REDACTED JWT]</p>
              */
             public Builder token(String token) {
                 this.token = token;

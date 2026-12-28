@@ -236,6 +236,12 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<CreateEscalationPolicyResponse> createEscalationPolicy(CreateEscalationPolicyRequest request);
 
     /**
+     * @param request the request parameters of CreateEvaluationTask  CreateEvaluationTaskRequest
+     * @return CreateEvaluationTaskResponse
+     */
+    CompletableFuture<CreateEvaluationTaskResponse> createEvaluationTask(CreateEvaluationTaskRequest request);
+
+    /**
      * <b>description</b> :
      * <p>Creates an event integration.</p>
      * 
@@ -243,6 +249,16 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return CreateIntegrationPolicyResponse
      */
     CompletableFuture<CreateIntegrationPolicyResponse> createIntegrationPolicy(CreateIntegrationPolicyRequest request);
+
+    /**
+     * <b>description</b> :
+     * <p>A workspace can retain up to 10 valid collection credentials at the same time. When you use this feature for the first time, if no credential has ever been registered in the workspace, create <code>system_initial</code> first. If the initial credential has been deleted, you can still create credentials with other names.
+     * Only the request ID is returned after a successful creation. Call <code>GetLicenseKey</code> to obtain the credential value. If the request times out, call <code>ListLicenseKeys</code> to verify the creation result first to avoid duplicate creation.</p>
+     * 
+     * @param request the request parameters of CreateLicenseKey  CreateLicenseKeyRequest
+     * @return CreateLicenseKeyResponse
+     */
+    CompletableFuture<CreateLicenseKeyResponse> createLicenseKey(CreateLicenseKeyRequest request);
 
     /**
      * <b>description</b> :
@@ -268,6 +284,12 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return CreateMemoryStoreResponse
      */
     CompletableFuture<CreateMemoryStoreResponse> createMemoryStore(CreateMemoryStoreRequest request);
+
+    /**
+     * @param request the request parameters of CreateMission  CreateMissionRequest
+     * @return CreateMissionResponse
+     */
+    CompletableFuture<CreateMissionResponse> createMission(CreateMissionRequest request);
 
     /**
      * <b>description</b> :
@@ -575,10 +597,26 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<DeleteEscalationPolicyResponse> deleteEscalationPolicy(DeleteEscalationPolicyRequest request);
 
     /**
+     * @param request the request parameters of DeleteEvaluationTask  DeleteEvaluationTaskRequest
+     * @return DeleteEvaluationTaskResponse
+     */
+    CompletableFuture<DeleteEvaluationTaskResponse> deleteEvaluationTask(DeleteEvaluationTaskRequest request);
+
+    /**
      * @param request the request parameters of DeleteIntegrationPolicy  DeleteIntegrationPolicyRequest
      * @return DeleteIntegrationPolicyResponse
      */
     CompletableFuture<DeleteIntegrationPolicyResponse> deleteIntegrationPolicy(DeleteIntegrationPolicyRequest request);
+
+    /**
+     * <b>description</b> :
+     * <p><em>Before deleting the credential, switch all collection agents that use this credential to another valid credential and verify that data reporting is normal.</em>* After the deletion takes effect, collection agents that use the original credential fail authentication.
+     * A workspace must retain at least one valid credential. If the default credential is deleted, the system sets the earliest created valid credential among the remaining ones as the default credential. You can call <code>ListLicenseKeys</code> to check <code>isDefault</code>.</p>
+     * 
+     * @param request the request parameters of DeleteLicenseKey  DeleteLicenseKeyRequest
+     * @return DeleteLicenseKeyResponse
+     */
+    CompletableFuture<DeleteLicenseKeyResponse> deleteLicenseKey(DeleteLicenseKeyRequest request);
 
     /**
      * <b>description</b> :
@@ -808,10 +846,28 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<DescribeNotificationTargetsResponse> describeNotificationTargets(DescribeNotificationTargetsRequest request);
 
     /**
+     * @param request the request parameters of DescribeProductMeta  DescribeProductMetaRequest
+     * @return DescribeProductMetaResponse
+     */
+    CompletableFuture<DescribeProductMetaResponse> describeProductMeta(DescribeProductMetaRequest request);
+
+    /**
      * @param request the request parameters of DescribeRegions  DescribeRegionsRequest
      * @return DescribeRegionsResponse
      */
     CompletableFuture<DescribeRegionsResponse> describeRegions(DescribeRegionsRequest request);
+
+    /**
+     * @param request the request parameters of DescribeSecurityGroupForIntranetSynthetic  DescribeSecurityGroupForIntranetSyntheticRequest
+     * @return DescribeSecurityGroupForIntranetSyntheticResponse
+     */
+    CompletableFuture<DescribeSecurityGroupForIntranetSyntheticResponse> describeSecurityGroupForIntranetSynthetic(DescribeSecurityGroupForIntranetSyntheticRequest request);
+
+    /**
+     * @param request the request parameters of DescribeVpcForIntranetSynthetic  DescribeVpcForIntranetSyntheticRequest
+     * @return DescribeVpcForIntranetSyntheticResponse
+     */
+    CompletableFuture<DescribeVpcForIntranetSyntheticResponse> describeVpcForIntranetSynthetic(DescribeVpcForIntranetSyntheticRequest request);
 
     /**
      * @param request the request parameters of DescribeVswitchForIntranetSynthetic  DescribeVswitchForIntranetSyntheticRequest
@@ -1001,6 +1057,15 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return GetAddonCodeTemplateResponse
      */
     CompletableFuture<GetAddonCodeTemplateResponse> getAddonCodeTemplate(GetAddonCodeTemplateRequest request);
+
+    /**
+     * <b>description</b> :
+     * <p>获取Addon的指标信息。</p>
+     * 
+     * @param request the request parameters of GetAddonMetrics  GetAddonMetricsRequest
+     * @return GetAddonMetricsResponse
+     */
+    CompletableFuture<GetAddonMetricsResponse> getAddonMetrics(GetAddonMetricsRequest request);
 
     /**
      * @param request the request parameters of GetAddonRelease  GetAddonReleaseRequest
@@ -1197,6 +1262,12 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<GetEscalationPolicyResponse> getEscalationPolicy(GetEscalationPolicyRequest request);
 
     /**
+     * @param request the request parameters of GetEvaluationTask  GetEvaluationTaskRequest
+     * @return GetEvaluationTaskResponse
+     */
+    CompletableFuture<GetEvaluationTaskResponse> getEvaluationTask(GetEvaluationTaskRequest request);
+
+    /**
      * <b>description</b> :
      * <p>Retrieves the details of a specified incident.</p>
      * 
@@ -1219,6 +1290,16 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return GetIntegrationVersionForCSResponse
      */
     CompletableFuture<GetIntegrationVersionForCSResponse> getIntegrationVersionForCS(GetIntegrationVersionForCSRequest request);
+
+    /**
+     * <b>description</b> :
+     * <p>The credential name is case-sensitive. If the credential does not exist or has been deleted, the API operation returns <code>NotFound.LicenseKey</code>.
+     * <strong>The <code>licenseKey</code> in the response is the plaintext credential.</strong> Keep it secure and avoid exposing it in logs, screenshots, and tickets. To view only the credential name and default status, call <code>ListLicenseKeys</code>.</p>
+     * 
+     * @param request the request parameters of GetLicenseKey  GetLicenseKeyRequest
+     * @return GetLicenseKeyResponse
+     */
+    CompletableFuture<GetLicenseKeyResponse> getLicenseKey(GetLicenseKeyRequest request);
 
     /**
      * <b>description</b> :
@@ -1448,6 +1529,18 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<GetWorkspaceResponse> getWorkspace(GetWorkspaceRequest request);
 
     /**
+     * @param request the request parameters of ImportAlertRules  ImportAlertRulesRequest
+     * @return ImportAlertRulesResponse
+     */
+    CompletableFuture<ImportAlertRulesResponse> importAlertRules(ImportAlertRulesRequest request);
+
+    /**
+     * @param request the request parameters of InitCmsAlertResources  InitCmsAlertResourcesRequest
+     * @return InitCmsAlertResourcesResponse
+     */
+    CompletableFuture<InitCmsAlertResourcesResponse> initCmsAlertResources(InitCmsAlertResourcesRequest request);
+
+    /**
      * @param request the request parameters of InitializeSyntheticsResources  InitializeSyntheticsResourcesRequest
      * @return InitializeSyntheticsResourcesResponse
      */
@@ -1559,6 +1652,12 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<ListArtifactsResponse> listArtifacts(ListArtifactsRequest request);
 
     /**
+     * @param request the request parameters of ListAvailableRegionsForSynthetics  ListAvailableRegionsForSyntheticsRequest
+     * @return ListAvailableRegionsForSyntheticsResponse
+     */
+    CompletableFuture<ListAvailableRegionsForSyntheticsResponse> listAvailableRegionsForSynthetics(ListAvailableRegionsForSyntheticsRequest request);
+
+    /**
      * @param request the request parameters of ListBizTraces  ListBizTracesRequest
      * @return ListBizTracesResponse
      */
@@ -1646,10 +1745,31 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<ListDigitalEmployeeSkillsResponse> listDigitalEmployeeSkills(ListDigitalEmployeeSkillsRequest request);
 
     /**
+     * <b>description</b> :
+     * <p>Lists digital employees.</p>
+     * 
+     * @param request the request parameters of ListDigitalEmployees  ListDigitalEmployeesRequest
+     * @return ListDigitalEmployeesResponse
+     */
+    CompletableFuture<ListDigitalEmployeesResponse> listDigitalEmployees(ListDigitalEmployeesRequest request);
+
+    /**
+     * @param request the request parameters of ListEndpointConnectors  ListEndpointConnectorsRequest
+     * @return ListEndpointConnectorsResponse
+     */
+    CompletableFuture<ListEndpointConnectorsResponse> listEndpointConnectors(ListEndpointConnectorsRequest request);
+
+    /**
      * @param request the request parameters of ListEscalationPolicies  ListEscalationPoliciesRequest
      * @return ListEscalationPoliciesResponse
      */
     CompletableFuture<ListEscalationPoliciesResponse> listEscalationPolicies(ListEscalationPoliciesRequest request);
+
+    /**
+     * @param request the request parameters of ListEvaluationTasks  ListEvaluationTasksRequest
+     * @return ListEvaluationTasksResponse
+     */
+    CompletableFuture<ListEvaluationTasksResponse> listEvaluationTasks(ListEvaluationTasksRequest request);
 
     /**
      * @param request the request parameters of ListEventLabelCacheKeys  ListEventLabelCacheKeysRequest
@@ -1665,7 +1785,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Returns the lists of keys for all field types (label, annotation, and resource.tag) at once, grouped by type. This is suitable for loading all autocomplete options on the frontend.</p>
+     * <p>Returns lists of keys for all field types (label, annotation, and resource.tag) at once, grouped by type. This operation is suitable for loading all autocomplete options on the frontend.</p>
      * 
      * @param request the request parameters of ListEventMetaCacheAllKeys  ListEventMetaCacheAllKeysRequest
      * @return ListEventMetaCacheAllKeysResponse
@@ -1674,7 +1794,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Queries the key list of user event metadata by field type (label, annotation, or resource.tag), with support for pagination and fuzzy search.</p>
+     * <p>Queries the list of keys for user event metadata by field type (label, annotation, or resource.tag), with support for pagination and fuzzy search.</p>
      * 
      * @param request the request parameters of ListEventMetaCacheKeys  ListEventMetaCacheKeysRequest
      * @return ListEventMetaCacheKeysResponse
@@ -1683,7 +1803,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Queries the values for a specified key in user event metadata by field type and key, with support for pagination and fuzzy search.</p>
+     * <p>Queries a list of values for a specified key in user event metadata by field type and key. Pagination and fuzzy search are supported.</p>
      * 
      * @param request the request parameters of ListEventMetaCacheValues  ListEventMetaCacheValuesRequest
      * @return ListEventMetaCacheValuesResponse
@@ -1692,7 +1812,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Queries the events associated with a specified incident.</p>
+     * <p>Queries the list of events associated with a specified incident.</p>
      * 
      * @param request the request parameters of ListIncidentEvents  ListIncidentEventsRequest
      * @return ListIncidentEventsResponse
@@ -1701,7 +1821,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Queries the timeline of a specified incident. If no time range is specified, the timeline of the last 30 days is queried by default.</p>
+     * <p>Queries the timeline of a specified incident. If no time range is specified, the last 30 days are queried by default.</p>
      * 
      * @param request the request parameters of ListIncidentTimelines  ListIncidentTimelinesRequest
      * @return ListIncidentTimelinesResponse
@@ -1734,6 +1854,12 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return ListIntegrationPolicyAddonsResponse
      */
     CompletableFuture<ListIntegrationPolicyAddonsResponse> listIntegrationPolicyAddons(ListIntegrationPolicyAddonsRequest request);
+
+    /**
+     * @param request the request parameters of ListIntegrationPolicyCollectorJobTargets  ListIntegrationPolicyCollectorJobTargetsRequest
+     * @return ListIntegrationPolicyCollectorJobTargetsResponse
+     */
+    CompletableFuture<ListIntegrationPolicyCollectorJobTargetsResponse> listIntegrationPolicyCollectorJobTargets(ListIntegrationPolicyCollectorJobTargetsRequest request);
 
     /**
      * @param request the request parameters of ListIntegrationPolicyCollectors  ListIntegrationPolicyCollectorsRequest
@@ -1788,6 +1914,16 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
+     * <p>Returns valid credentials in ascending order of creation time. A credential with <code>isDefault</code> set to <code>true</code> is the current default credential.
+     * Omit <code>nextToken</code> for the first query. If the response contains a non-empty <code>nextToken</code>, pass the value as is in the next request and keep the workspace and region unchanged. An empty <code>nextToken</code> indicates that the last page has been returned.</p>
+     * 
+     * @param request the request parameters of ListLicenseKeys  ListLicenseKeysRequest
+     * @return ListLicenseKeysResponse
+     */
+    CompletableFuture<ListLicenseKeysResponse> listLicenseKeys(ListLicenseKeysRequest request);
+
+    /**
+     * <b>description</b> :
      * <p>Performs a paged query for the list of silence policies in a specified workspace. Supports fuzzy matching by policy name, exact matching by policy ID, and filtering by enabled status. Also supports sorting by creation time, update time, or enabled status. Returns an empty list normally if no matching item is found. List items do not include workspaceFilterSetting.
      * When the number of returned items reaches maxResults, the response may contain a non-empty nextToken. A non-empty nextToken only indicates that you can continue to query, but does not guarantee that the next page contains data. An empty nextToken indicates the end of paging.</p>
      * 
@@ -1828,12 +1964,18 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Queries notification policies in a specified workspace by using paging and supports fuzzy filtering by name. The response contains a list of NotifyPolicySummary lightweight views.</p>
+     * <p>Queries notification policies in a specified workspace with paging and supports fuzzy filtering by name. The response returns a list of NotifyPolicySummary lightweight views.</p>
      * 
      * @param request the request parameters of ListNotifyPolicies  ListNotifyPoliciesRequest
      * @return ListNotifyPoliciesResponse
      */
     CompletableFuture<ListNotifyPoliciesResponse> listNotifyPolicies(ListNotifyPoliciesRequest request);
+
+    /**
+     * @param request the request parameters of ListNotifyStrategies  ListNotifyStrategiesRequest
+     * @return ListNotifyStrategiesResponse
+     */
+    CompletableFuture<ListNotifyStrategiesResponse> listNotifyStrategies(ListNotifyStrategiesRequest request);
 
     /**
      * <b>description</b> :
@@ -1944,6 +2086,12 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<ListServicesResponse> listServices(ListServicesRequest request);
 
     /**
+     * @param request the request parameters of ListSiteMonitors  ListSiteMonitorsRequest
+     * @return ListSiteMonitorsResponse
+     */
+    CompletableFuture<ListSiteMonitorsResponse> listSiteMonitors(ListSiteMonitorsRequest request);
+
+    /**
      * @param request the request parameters of ListSubscriptionAndNotifyStrategies  ListSubscriptionAndNotifyStrategiesRequest
      * @return ListSubscriptionAndNotifyStrategiesResponse
      */
@@ -1972,6 +2120,12 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return ListTagValuesResponse
      */
     CompletableFuture<ListTagValuesResponse> listTagValues(ListTagValuesRequest request);
+
+    /**
+     * @param request the request parameters of ListTasks  ListTasksRequest
+     * @return ListTasksResponse
+     */
+    CompletableFuture<ListTasksResponse> listTasks(ListTasksRequest request);
 
     /**
      * <b>description</b> :
@@ -2166,6 +2320,12 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<TagResourcesResponse> tagResources(TagResourcesRequest request);
 
     /**
+     * @param request the request parameters of UnapplyAlertRuleTemplate  UnapplyAlertRuleTemplateRequest
+     * @return UnapplyAlertRuleTemplateResponse
+     */
+    CompletableFuture<UnapplyAlertRuleTemplateResponse> unapplyAlertRuleTemplate(UnapplyAlertRuleTemplateRequest request);
+
+    /**
      * @param request the request parameters of UntagResources  UntagResourcesRequest
      * @return UntagResourcesResponse
      */
@@ -2230,6 +2390,12 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return UpdateAlertRuleResponse
      */
     CompletableFuture<UpdateAlertRuleResponse> updateAlertRule(UpdateAlertRuleRequest request);
+
+    /**
+     * @param request the request parameters of UpdateAlertRuleTemplateArmsSync  UpdateAlertRuleTemplateArmsSyncRequest
+     * @return UpdateAlertRuleTemplateArmsSyncResponse
+     */
+    CompletableFuture<UpdateAlertRuleTemplateArmsSyncResponse> updateAlertRuleTemplateArmsSync(UpdateAlertRuleTemplateArmsSyncRequest request);
 
     /**
      * @param request the request parameters of UpdateAlertWebhook  UpdateAlertWebhookRequest
@@ -2315,6 +2481,12 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return UpdateEscalationPolicyResponse
      */
     CompletableFuture<UpdateEscalationPolicyResponse> updateEscalationPolicy(UpdateEscalationPolicyRequest request);
+
+    /**
+     * @param request the request parameters of UpdateEvaluationTask  UpdateEvaluationTaskRequest
+     * @return UpdateEvaluationTaskResponse
+     */
+    CompletableFuture<UpdateEvaluationTaskResponse> updateEvaluationTask(UpdateEvaluationTaskRequest request);
 
     /**
      * @param request the request parameters of UpdateIntegrationPolicy  UpdateIntegrationPolicyRequest

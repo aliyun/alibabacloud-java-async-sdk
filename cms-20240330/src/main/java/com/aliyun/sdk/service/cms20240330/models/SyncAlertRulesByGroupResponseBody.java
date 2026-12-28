@@ -67,7 +67,7 @@ public class SyncAlertRulesByGroupResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The list of alert rules that are created or updated in the current synchronization.</p>
+         * <p>The list of alert rules created or updated in this synchronization.</p>
          */
         public Builder data(java.util.List<Data> data) {
             this.data = data;
@@ -237,7 +237,7 @@ public class SyncAlertRulesByGroupResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The severity level of the alert rule. For example, <code>WARNING</code> indicates a warning alert.</p>
+             * <p>The severity level of the alert rule. For example, <code>WARNING</code> indicates a warning.</p>
              * 
              * <strong>example:</strong>
              * <p>WARNING</p>

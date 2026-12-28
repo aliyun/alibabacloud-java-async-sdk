@@ -97,7 +97,7 @@ public class CreateSubscriptionAndNotifyStrategyRequest extends Request {
         }
 
         /**
-         * <p>The JSON configuration for creating the subscription and notification policy. <code>notifyStrategy</code> is used to configure the notification policy, and <code>subscription</code> is used to configure the associated primary subscription.</p>
+         * <p>The JSON configuration for creating a subscription and notification policy. <code>notifyStrategy</code> is used to configure the notification policy, and <code>subscription</code> is used to configure the associated primary subscription.</p>
          */
         public Builder body(SubscriptionAndNotifyStrategyForModify body) {
             this.putBodyParameter("body", body);

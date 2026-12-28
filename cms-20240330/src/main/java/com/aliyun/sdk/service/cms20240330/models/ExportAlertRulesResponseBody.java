@@ -67,7 +67,7 @@ public class ExportAlertRulesResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The list of exported alert rules. Each element is a JSON object that represents a rule. If no rules are found, an empty array is returned.</p>
+         * <p>The list of exported alert rules. Each element is a JSON object of a rule. If no rules are matched, an empty array is returned.</p>
          */
         public Builder data(java.util.List<?> data) {
             this.data = data;

@@ -191,7 +191,7 @@ public class ListRcaTasksRequest extends Request {
         }
 
         /**
-         * <p>The maximum number of tasks to return per page in a paged query. Default value: 20.</p>
+         * <p>The maximum number of nodes to return per page when paging is used in a paged query. Default value: 20.</p>
          * 
          * <strong>example:</strong>
          * <p>2</p>
@@ -203,7 +203,7 @@ public class ListRcaTasksRequest extends Request {
         }
 
         /**
-         * <p>The cursor used in a paged query by event or alert. You can omit this parameter for the first query. To query the next page, pass the nextToken value from the previous response as is.</p>
+         * <p>The paging cursor used for a paged query by event or alert. You can omit this parameter for the first query. To query the next page, pass the nextToken value from the previous response.</p>
          * 
          * <strong>example:</strong>
          * <p>cmNhLXBhZ2UtMi1zYW1wbGU=</p>

@@ -53,6 +53,9 @@ public class AlertRuleTemplate extends TeaModel {
     @com.aliyun.core.annotation.NameInMap("productCategory")
     private String productCategory;
 
+    @com.aliyun.core.annotation.NameInMap("resourceGroupId")
+    private String resourceGroupId;
+
     @com.aliyun.core.annotation.NameInMap("ruleConfigs")
     private String ruleConfigs;
 
@@ -70,6 +73,9 @@ public class AlertRuleTemplate extends TeaModel {
 
     @com.aliyun.core.annotation.NameInMap("subType")
     private String subType;
+
+    @com.aliyun.core.annotation.NameInMap("tags")
+    private java.util.List<Tag> tags;
 
     @com.aliyun.core.annotation.NameInMap("templateName")
     private String templateName;
@@ -93,12 +99,14 @@ public class AlertRuleTemplate extends TeaModel {
         this.labels = builder.labels;
         this.namespace = builder.namespace;
         this.productCategory = builder.productCategory;
+        this.resourceGroupId = builder.resourceGroupId;
         this.ruleConfigs = builder.ruleConfigs;
         this.scenes = builder.scenes;
         this.schemaVersion = builder.schemaVersion;
         this.sourceType = builder.sourceType;
         this.status = builder.status;
         this.subType = builder.subType;
+        this.tags = builder.tags;
         this.templateName = builder.templateName;
         this.userId = builder.userId;
         this.uuid = builder.uuid;
@@ -201,6 +209,13 @@ public class AlertRuleTemplate extends TeaModel {
     }
 
     /**
+     * @return resourceGroupId
+     */
+    public String getResourceGroupId() {
+        return this.resourceGroupId;
+    }
+
+    /**
      * @return ruleConfigs
      */
     public String getRuleConfigs() {
@@ -243,6 +258,13 @@ public class AlertRuleTemplate extends TeaModel {
     }
 
     /**
+     * @return tags
+     */
+    public java.util.List<Tag> getTags() {
+        return this.tags;
+    }
+
+    /**
      * @return templateName
      */
     public String getTemplateName() {
@@ -276,12 +298,14 @@ public class AlertRuleTemplate extends TeaModel {
         private String labels; 
         private String namespace; 
         private String productCategory; 
+        private String resourceGroupId; 
         private String ruleConfigs; 
         private String scenes; 
         private String schemaVersion; 
         private String sourceType; 
         private Integer status; 
         private String subType; 
+        private java.util.List<Tag> tags; 
         private String templateName; 
         private String userId; 
         private String uuid; 
@@ -302,12 +326,14 @@ public class AlertRuleTemplate extends TeaModel {
             this.labels = model.labels;
             this.namespace = model.namespace;
             this.productCategory = model.productCategory;
+            this.resourceGroupId = model.resourceGroupId;
             this.ruleConfigs = model.ruleConfigs;
             this.scenes = model.scenes;
             this.schemaVersion = model.schemaVersion;
             this.sourceType = model.sourceType;
             this.status = model.status;
             this.subType = model.subType;
+            this.tags = model.tags;
             this.templateName = model.templateName;
             this.userId = model.userId;
             this.uuid = model.uuid;
@@ -325,7 +351,7 @@ public class AlertRuleTemplate extends TeaModel {
         }
 
         /**
-         * <p>The number of rules that have been applied from this template.</p>
+         * <p>The number of applied rules.</p>
          * 
          * <strong>example:</strong>
          * <p>5</p>
@@ -347,7 +373,7 @@ public class AlertRuleTemplate extends TeaModel {
         }
 
         /**
-         * <p>The data source, in JSON string format.</p>
+         * <p>The data source (JSON string).</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;type&quot;:&quot;SLS&quot;,&quot;project&quot;:&quot;my-project&quot;}</p>
@@ -361,7 +387,7 @@ public class AlertRuleTemplate extends TeaModel {
          * <p>The template description.</p>
          * 
          * <strong>example:</strong>
-         * <p>Triggers an alert when the CPU usage of an ECS instance exceeds the threshold</p>
+         * <p>Triggers an alert when the CPU utilization of an ECS instance exceeds the threshold</p>
          */
         public Builder description(String description) {
             this.description = description;
@@ -369,7 +395,7 @@ public class AlertRuleTemplate extends TeaModel {
         }
 
         /**
-         * <p>The creation time, in UNIX millisecond timestamp format.</p>
+         * <p>The creation time (UNIX timestamp in milliseconds).</p>
          * 
          * <strong>example:</strong>
          * <p>1700000000000</p>
@@ -380,7 +406,7 @@ public class AlertRuleTemplate extends TeaModel {
         }
 
         /**
-         * <p>The last modified time, in UNIX millisecond timestamp format.</p>
+         * <p>The last modification time (UNIX timestamp in milliseconds).</p>
          * 
          * <strong>example:</strong>
          * <p>1700000000000</p>
@@ -402,7 +428,7 @@ public class AlertRuleTemplate extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the template is a system template. Valid values: 1: yes. 0: no.</p>
+         * <p>Specifies whether the template is a system template. Valid values: 1: Yes. 0: No.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -413,7 +439,7 @@ public class AlertRuleTemplate extends TeaModel {
         }
 
         /**
-         * <p>The labels, in JSON string format.</p>
+         * <p>The labels (JSON string).</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;env&quot;:&quot;prod&quot;,&quot;team&quot;:&quot;ops&quot;}</p>
@@ -446,7 +472,18 @@ public class AlertRuleTemplate extends TeaModel {
         }
 
         /**
-         * <p>The rule configurations, in JSON string format.</p>
+         * <p>The resource group to which the custom v2 template belongs, projected from labels. This field is not returned for system or runbook templates.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>rg-example</p>
+         */
+        public Builder resourceGroupId(String resourceGroupId) {
+            this.resourceGroupId = resourceGroupId;
+            return this;
+        }
+
+        /**
+         * <p>The rule configurations (JSON string).</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;threshold&quot;:80,&quot;duration&quot;:60}</p>
@@ -490,7 +527,7 @@ public class AlertRuleTemplate extends TeaModel {
         }
 
         /**
-         * <p>The template status. Valid values: 1: enabled. 0: disabled.</p>
+         * <p>The template status. Valid values: 1: Enabled. 0: Disabled.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -512,10 +549,18 @@ public class AlertRuleTemplate extends TeaModel {
         }
 
         /**
+         * <p>The user tags for custom v2 templates, projected from labels. This field does not include tags with the _ prefix or acs:rm:rgId. This field is not returned for system or runbook templates.</p>
+         */
+        public Builder tags(java.util.List<Tag> tags) {
+            this.tags = tags;
+            return this;
+        }
+
+        /**
          * <p>The template name.</p>
          * 
          * <strong>example:</strong>
-         * <p>ECS CPU Usage Alert Template</p>
+         * <p>ECS CPU utilization alert template</p>
          */
         public Builder templateName(String templateName) {
             this.templateName = templateName;
@@ -523,7 +568,7 @@ public class AlertRuleTemplate extends TeaModel {
         }
 
         /**
-         * <p>The ID of the user to whom the template belongs.</p>
+         * <p>The ID of the owner user.</p>
          * 
          * <strong>example:</strong>
          * <p>1234567890</p>

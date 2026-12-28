@@ -98,7 +98,7 @@ public class DeleteSubscriptionAndNotifyStrategyRequest extends Request {
         }
 
         /**
-         * <p>The UUID of the subscription and notification policy to be deleted. The policy must belong to the workspace specified by workspace. The value cannot be empty and can be up to 64 characters in length. It can contain only letters, digits, underscores (_), and hyphens (-).</p>
+         * <p>The UUID of the subscription and notification policy to be deleted. The policy must belong to the workspace specified by <code>workspace</code>. The value cannot be empty, can be up to 64 characters in length, and can contain only letters, digits, underscores (_), and hyphens (-).</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
