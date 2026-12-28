@@ -135,7 +135,7 @@ public class PromptAgentSessionRequest extends Request {
         }
 
         /**
-         * <p>The structure of the business parameters. For core nested fields, refer to the supplementary instructions.</p>
+         * <p>The business parameter structure. For core nested fields, see the supplementary description.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

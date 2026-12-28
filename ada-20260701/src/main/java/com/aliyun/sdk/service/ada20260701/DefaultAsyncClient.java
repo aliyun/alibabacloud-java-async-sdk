@@ -42,6 +42,69 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
+     * <ul>
+     * <li>Saves or clears the business system user ID mappings for members under a specified data source permission integration in batches (used to bind execution RAM roles in MaxCompute or DLF scenarios), and automatically synchronizes the mappings incrementally to the managed identity mapping table of the target database.</li>
+     * <li>The request must provide either <code>IntegrationId</code> or <code>ConnectorId</code>. If <code>UserSourceId</code> is omitted, the mappings are written to the default business identity system of the current database by default.</li>
+     * <li><code>Bindings</code> supports 1 to 500 records per request. Each record must provide exactly one of <code>EmployeeId</code>, <code>Email</code>, or <code>PrincipalId</code> (none or multiple are not allowed). Different entries in the same batch can use different identification methods.</li>
+     * <li>When using <code>EmployeeId</code> or <code>Email</code> for identification, <code>PrincipalType</code> can be omitted (defaults to <code>User</code>). When using <code>RamRole</code>, it can only be used with <code>PrincipalId</code> for identification.</li>
+     * <li>The server performs identification and uniqueness checks on the entire batch of records before writing. If any entry fails identification or is ambiguous, the entire batch is rejected, and no partial writes occur.</li>
+     * <li>Omitting <code>CustomerUserId</code> or passing an empty string for a record clears the binding relationship of the member in the target business identity system.</li>
+     * </ul>
+     * <h2>Request example</h2>
+     * <pre><code class="language-json">{
+     *   &quot;IntegrationId&quot;: &quot;dpint_01j8example001&quot;,
+     *   &quot;UserSourceId&quot;: &quot;dpus_01j8example001&quot;,
+     *   &quot;Bindings&quot;: [
+     *     {
+     *       &quot;EmployeeId&quot;: &quot;084102&quot;,
+     *       &quot;CustomerUserId&quot;: &quot;emp_001&quot;
+     *     },
+     *     {
+     *       &quot;Email&quot;: &quot;lisi@example.com&quot;,
+     *       &quot;CustomerUserId&quot;: &quot;emp_002&quot;
+     *     },
+     *     {
+     *       &quot;PrincipalType&quot;: &quot;User&quot;,
+     *       &quot;PrincipalId&quot;: &quot;ada-1000000000000003&quot;,
+     *       &quot;CustomerUserId&quot;: &quot;&quot;
+     *     }
+     *   ]
+     * }
+     * </code></pre>
+     * <h2>Normal response example</h2>
+     * <pre><code class="language-json">{
+     *   &quot;Success&quot;: true,
+     *   &quot;UpdatedCount&quot;: 2,
+     *   &quot;ClearedCount&quot;: 1,
+     *   &quot;UnchangedCount&quot;: 0,
+     *   &quot;SyncResult&quot;: {
+     *     &quot;Synced&quot;: true,
+     *     &quot;EngineUser&quot;: &quot;&quot;,
+     *     &quot;Error&quot;: &quot;&quot;
+     *   },
+     *   &quot;RequestId&quot;: &quot;0A1B2C3D-4E5F-6789-ABCD-EF0123456789&quot;
+     * }
+     * </code></pre>
+     * 
+     * @param request the request parameters of BatchSaveDataPermissionCustomerIdentities  BatchSaveDataPermissionCustomerIdentitiesRequest
+     * @return BatchSaveDataPermissionCustomerIdentitiesResponse
+     */
+    @Override
+    public CompletableFuture<BatchSaveDataPermissionCustomerIdentitiesResponse> batchSaveDataPermissionCustomerIdentities(BatchSaveDataPermissionCustomerIdentitiesRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("BatchSaveDataPermissionCustomerIdentities").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(true).setReqBodyType(BodyType.FORM).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(BatchSaveDataPermissionCustomerIdentitiesResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<BatchSaveDataPermissionCustomerIdentitiesResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * <b>description</b> :
      * <p>If <code>Params._meta.promptId</code> is provided, only that turn is canceled. If omitted, the current execution of the session is canceled. To avoid affecting other turns, use the actual <code>promptId</code> obtained from the response stream instead of the request <code>Id</code>. A cancellation receipt does not mean the turn has ended, nor does it revoke external operations that have already occurred. After calling this operation, continue reading the original response stream or resume reading through <code>LoadAgentSession</code> to confirm the desired state of the target turn. Disconnecting the stream connection cannot replace a cancellation request.</p>
      * 
      * @param request the request parameters of CancelAgentSession  CancelAgentSessionRequest
@@ -354,6 +417,77 @@ public final class DefaultAsyncClient implements AsyncClient {
             return this.handler.execute(params);
         } catch (Exception e) {
             CompletableFuture<DeleteDashboardResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * <b>description</b> :
+     * <ul>
+     * <li>Deletes authorization data from the managed authorization table of a specified permission granularity. You can clear all authorization rows for specific users by specifying CustomerUserIds, or delete rows individually by specifying the exact composite key (CustomerUserId, Dimensions) in Rows.</li>
+     * <li>You must provide at least one of CustomerUserIds and Rows, and you can provide both. A single request supports up to 1,000 user IDs and 1,000 exact deletion rows.</li>
+     * <li>The delete operation is idempotent. If the records to be deleted do not exist, the operation returns a success response and the records are not counted in DeletedCount.</li>
+     * <li>If the optional parameter IntegrationId is provided, the server additionally verifies the ownership relationship between GranularityId and the permission integration.</li>
+     * </ul>
+     * <h2>Additional request parameter descriptions.</h2>
+     * <h3>Rows[].Dimensions</h3>
+     * <table>
+     * <thead>
+     * <tr>
+     * <th>Name</th>
+     * <th>Type</th>
+     * <th>Description</th>
+     * <th>Example</th>
+     * </tr>
+     * </thead>
+     * <tbody><tr>
+     * <td><code>&lt;Dimension code&gt;</code></td>
+     * <td>any</td>
+     * <td>Required. The key must correspond one-to-one with Slots[].Key in the permission granularity definition, and the value must match the target authorization row.</td>
+     * <td><code>&quot;East China&quot;</code></td>
+     * </tr>
+     * </tbody></table>
+     * <h2>Sample request</h2>
+     * <pre><code class="language-json">{
+     *   &quot;IntegrationId&quot;: &quot;dpint_01j8example001&quot;,
+     *   &quot;GranularityId&quot;: &quot;dpgran_01j8example001&quot;,
+     *   &quot;CustomerUserIds&quot;: [
+     *     &quot;emp_002&quot;
+     *   ],
+     *   &quot;Rows&quot;: [
+     *     {
+     *       &quot;CustomerUserId&quot;: &quot;emp_001&quot;,
+     *       &quot;Dimensions&quot;: {
+     *         &quot;region_code&quot;: &quot;East China&quot;,
+     *         &quot;brand_id&quot;: 1001
+     *       }
+     *     }
+     *   ]
+     * }
+     * </code></pre>
+     * <h2>Sample success response</h2>
+     * <pre><code class="language-json">{
+     *   &quot;Success&quot;: true,
+     *   &quot;GranularityId&quot;: &quot;dpgran_01j8example001&quot;,
+     *   &quot;DeletedCount&quot;: 2,
+     *   &quot;TotalCount&quot;: 23,
+     *   &quot;RequestId&quot;: &quot;0A1B2C3D-4E5F-6789-ABCD-EF0123456789&quot;
+     * }
+     * </code></pre>
+     * 
+     * @param request the request parameters of DeleteDataPermissionGranularityRows  DeleteDataPermissionGranularityRowsRequest
+     * @return DeleteDataPermissionGranularityRowsResponse
+     */
+    @Override
+    public CompletableFuture<DeleteDataPermissionGranularityRowsResponse> deleteDataPermissionGranularityRows(DeleteDataPermissionGranularityRowsRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("DeleteDataPermissionGranularityRows").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(true).setReqBodyType(BodyType.FORM).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(DeleteDataPermissionGranularityRowsResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<DeleteDataPermissionGranularityRowsResponse> future = new CompletableFuture<>();
             future.completeExceptionally(e);
             return future;
         }
@@ -702,9 +836,9 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>You can filter sessions by agent name. Omit Params.NextToken on the first page. When querying subsequent pages, keep the filter conditions and page size unchanged, and pass the JsonRpcResponse.Result.NextToken returned from the previous page as is to Params.NextToken. Pagination ends when the token is not returned or is empty.
-     * The list returns session summaries such as session ID, title, and time, but does not provide the final state of turn execution. After selecting a session, you can use GetAgentSession to query details or LoadAgentSession to load history.
-     * Params in the request, and JsonRpcResponse and Result in the response are explicit objects. The pagination field MaxResults is of type integer<int32>, and NextToken is of type string. SessionList retains the any type. For session summary fields, see the supplementary description.</p>
+     * <p>You can filter sessions by agent name. Omit <code>Params.NextToken</code> for the first page. To continue querying, keep the filter conditions and page size unchanged, and pass the <code>JsonRpcResponse.Result.NextToken</code> returned from the previous page as is to <code>Params.NextToken</code>. Pagination ends when it is not returned or is empty.
+     * The list returns session summaries such as session ID, title, and time, but does not provide the final state of turn execution. After selecting a session, you can use <code>GetAgentSession</code> to query details or <code>LoadAgentSession</code> to load history.
+     * <code>Params</code> in the request, and <code>JsonRpcResponse</code> and <code>Result</code> in the response are explicit objects. The pagination field <code>MaxResults</code> is of the <code>integer&lt;int32&gt;</code> type, and <code>NextToken</code> is of the <code>string</code> type. <code>SessionList</code> retains the <code>any</code> type. For session summary fields, see the supplementary description.</p>
      * 
      * @param request the request parameters of ListAgentSessions  ListAgentSessionsRequest
      * @return ListAgentSessionsResponse
@@ -793,6 +927,171 @@ public final class DefaultAsyncClient implements AsyncClient {
             return this.handler.execute(params);
         } catch (Exception e) {
             CompletableFuture<ListDashboardsResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * <b>description</b> :
+     * <ul>
+     * <li>Performs a paged query to retrieve the mapping records and statistical summary of members (including platform users and RAM roles) and business system user IDs under a specified data source permission integration.</li>
+     * <li>You must specify either IntegrationId or ConnectorId in the request. If UserSourceId is omitted, the default business identity system of the current database is queried.</li>
+     * <li>Supports combined filtering by organization group (GroupId), attach status (MappingStatus), and keyword (Keyword). The results also expose the associated employee ID (EmployeeId) and corporate mailbox (Email) of the members through synchronization to facilitate automated reconciliation.</li>
+     * <li>When paging, pass the NextToken returned from the previous page and keep the other filter conditions unchanged. An empty character string for the returned NextToken indicates the last page.</li>
+     * </ul>
+     * <h2>Request example</h2>
+     * <pre><code class="language-json">{
+     *   &quot;IntegrationId&quot;: &quot;dpint_01j8example001&quot;,
+     *   &quot;UserSourceId&quot;: &quot;dpus_01j8example001&quot;,
+     *   &quot;MappingStatus&quot;: &quot;mapped&quot;,
+     *   &quot;MaxResults&quot;: 20
+     * }
+     * </code></pre>
+     * <h2>Successful response example</h2>
+     * <pre><code class="language-json">{
+     *   &quot;Items&quot;: [
+     *     {
+     *       &quot;PrincipalType&quot;: &quot;User&quot;,
+     *       &quot;PrincipalId&quot;: &quot;ada-1000000000000001&quot;,
+     *       &quot;DisplayName&quot;: &quot;Zhang San&quot;,
+     *       &quot;EmployeeId&quot;: &quot;084102&quot;,
+     *       &quot;Email&quot;: &quot;zhangsan@example.com&quot;,
+     *       &quot;DepartmentNames&quot;: [
+     *         &quot;East China Sales Department&quot;,
+     *         &quot;Retail Operations Group&quot;
+     *       ],
+     *       &quot;EngineUser&quot;: &quot;ada_u_01j8example001&quot;,
+     *       &quot;UserSourceId&quot;: &quot;dpus_01j8example001&quot;,
+     *       &quot;CustomerUserId&quot;: &quot;emp_001&quot;,
+     *       &quot;UserSourceBindings&quot;: [
+     *         {
+     *           &quot;UserSourceId&quot;: &quot;dpus_01j8example001&quot;,
+     *           &quot;UserSourceName&quot;: &quot;Retail ERP Account System&quot;,
+     *           &quot;CustomerUserId&quot;: &quot;emp_001&quot;,
+     *           &quot;Revision&quot;: 3
+     *         }
+     *       ],
+     *       &quot;AuthorizedTableCount&quot;: 5,
+     *       &quot;Revision&quot;: 3
+     *     }
+     *   ],
+     *   &quot;Summary&quot;: {
+     *     &quot;TotalCount&quot;: 120,
+     *     &quot;MappedCount&quot;: 98,
+     *     &quot;UnmappedCount&quot;: 22
+     *   },
+     *   &quot;MaxResults&quot;: 20,
+     *   &quot;NextToken&quot;: &quot;&quot;,
+     *   &quot;RequestId&quot;: &quot;0A1B2C3D-4E5F-6789-ABCD-EF0123456789&quot;
+     * }
+     * </code></pre>
+     * 
+     * @param request the request parameters of ListDataPermissionCustomerIdentities  ListDataPermissionCustomerIdentitiesRequest
+     * @return ListDataPermissionCustomerIdentitiesResponse
+     */
+    @Override
+    public CompletableFuture<ListDataPermissionCustomerIdentitiesResponse> listDataPermissionCustomerIdentities(ListDataPermissionCustomerIdentitiesRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("ListDataPermissionCustomerIdentities").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(ListDataPermissionCustomerIdentitiesResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<ListDataPermissionCustomerIdentitiesResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * <b>description</b> :
+     * <ul>
+     * <li>Performs a paged query to retrieve the authorization data details for a specified permission granularity in the managed authorization table of the destination database, and returns the permission dimension definitions (<code>Slots</code>), managed table name (<code>ManagedTableName</code>), and total row count (<code>TotalCount</code>) for the granularity.</li>
+     * <li>Supports exact filtering by <code>CustomerUserId</code> or fuzzy search by <code>Keyword</code> across business system user IDs, dimension values, and remarks.</li>
+     * <li>When paginating, pass the <code>NextToken</code> returned from the previous page and keep the filter conditions unchanged. An empty string for <code>NextToken</code> indicates that the last page is reached.</li>
+     * </ul>
+     * <h2>Additional response parameter descriptions</h2>
+     * <h3><code>Rows[].Dimensions</code></h3>
+     * <table>
+     * <thead>
+     * <tr>
+     * <th>Name</th>
+     * <th>Type</th>
+     * <th>Description</th>
+     * <th>Example</th>
+     * </tr>
+     * </thead>
+     * <tbody><tr>
+     * <td><code>&lt;Dimension code&gt;</code></td>
+     * <td>any</td>
+     * <td>The key corresponds one-to-one with <code>Slots[].Key</code> of the current granularity. The value is text (<code>DataType=text</code>, which can be <code>*</code> when <code>AllowWildcard=true</code> is enabled) or a 64-bit integer (<code>DataType=bigint</code>).</td>
+     * <td><code>&quot;East China&quot;</code></td>
+     * </tr>
+     * </tbody></table>
+     * <h2>Request example</h2>
+     * <pre><code class="language-json">{
+     *   &quot;GranularityId&quot;: &quot;dpgran_01j8example001&quot;,
+     *   &quot;CustomerUserId&quot;: &quot;emp_001&quot;,
+     *   &quot;MaxResults&quot;: 20
+     * }
+     * </code></pre>
+     * <h2>Sample success response</h2>
+     * <pre><code class="language-json">{
+     *   &quot;GranularityId&quot;: &quot;dpgran_01j8example001&quot;,
+     *   &quot;ManagedTableName&quot;: &quot;ada_security.perm_dpgran_01j8example001&quot;,
+     *   &quot;Slots&quot;: [
+     *     {
+     *       &quot;Key&quot;: &quot;region_code&quot;,
+     *       &quot;Label&quot;: &quot;Sales region&quot;,
+     *       &quot;DataType&quot;: &quot;text&quot;,
+     *       &quot;AllowWildcard&quot;: true
+     *     },
+     *     {
+     *       &quot;Key&quot;: &quot;brand_id&quot;,
+     *       &quot;Label&quot;: &quot;Brand ID&quot;,
+     *       &quot;DataType&quot;: &quot;bigint&quot;,
+     *       &quot;AllowWildcard&quot;: false
+     *     }
+     *   ],
+     *   &quot;Rows&quot;: [
+     *     {
+     *       &quot;CustomerUserId&quot;: &quot;emp_001&quot;,
+     *       &quot;MatchedPrincipals&quot;: [
+     *         {
+     *           &quot;PrincipalType&quot;: &quot;User&quot;,
+     *           &quot;PrincipalId&quot;: &quot;ada-1000000000000001&quot;,
+     *           &quot;DisplayName&quot;: &quot;Zhang San&quot;
+     *         }
+     *       ],
+     *       &quot;Dimensions&quot;: {
+     *         &quot;region_code&quot;: &quot;East China&quot;,
+     *         &quot;brand_id&quot;: 1001
+     *       },
+     *       &quot;Remark&quot;: &quot;Store authorization for the East China region&quot;,
+     *       &quot;LastRequestId&quot;: &quot;0A1B2C3D-4E5F-6789-ABCD-EF0123456789&quot;,
+     *       &quot;UpdatedAtMs&quot;: 1788332400000
+     *     }
+     *   ],
+     *   &quot;TotalCount&quot;: 1,
+     *   &quot;MaxResults&quot;: 20,
+     *   &quot;NextToken&quot;: &quot;&quot;,
+     *   &quot;RequestId&quot;: &quot;0A1B2C3D-4E5F-6789-ABCD-EF0123456789&quot;
+     * }
+     * </code></pre>
+     * 
+     * @param request the request parameters of ListDataPermissionGranularityRows  ListDataPermissionGranularityRowsRequest
+     * @return ListDataPermissionGranularityRowsResponse
+     */
+    @Override
+    public CompletableFuture<ListDataPermissionGranularityRowsResponse> listDataPermissionGranularityRows(ListDataPermissionGranularityRowsRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("ListDataPermissionGranularityRows").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(ListDataPermissionGranularityRowsResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<ListDataPermissionGranularityRowsResponse> future = new CompletableFuture<>();
             future.completeExceptionally(e);
             return future;
         }
@@ -892,7 +1191,7 @@ public final class DefaultAsyncClient implements AsyncClient {
      * <b>description</b> :
      * <ul>
      * <li>A standard load requires only the session ID. It returns the configuration, history, and output to be continuously received. The response is SSE, not a standard JSON message list.</li>
-     * <li>When resuming from a stream interruption, pass back the actually received cursor, event epoch, and turn ID. History and incremental data may be returned simultaneously. Existing pages should be rebuilt or deduplicated based on the confirmed cursor. Do not directly append all returned data.</li>
+     * <li>When resuming from a disconnection, pass back the actually received cursor, event epoch, and turn ID. History and increments may be returned simultaneously. Existing pages should be rebuilt or deduplicated based on the confirmed cursor. Do not directly append all returned data.</li>
      * <li>During the load process, you may receive pending approvals or questions again. Use the interaction notification that is still valid for this session to call ReplyAgentSession.</li>
      * <li>For an idle session, <code>stopReason=end_turn</code> may only indicate the end of the current load. It cannot be used to determine the success of a previously interrupted turn. You must associate it with the actual desired state of the target turn. If it cannot be determined, keep the result for verification.</li>
      * </ul>
@@ -928,8 +1227,8 @@ public final class DefaultAsyncClient implements AsyncClient {
      * <b>description</b> :
      * <ul>
      * <li>Pass the session ID returned by CreateAgentSession to Params.sessionId and place the user text in Params.prompt.</li>
-     * <li>When an execution or pending interaction is already in progress, the default call path rejects new prompts. After receiving an approval or Q&amp;A notification, submit your choice or answer through ReplyAgentSession before continuing to read the original stream.</li>
-     * <li>A connection interruption does not cancel the execution. If the result is unknown, call LoadAgentSession to resume reading. Submitting duplicate prompts may generate new messages, and duplicate Id values are not deduplicated.</li>
+     * <li>If an execution or pending interaction is already in progress, the default call path rejects new prompts. After receiving an approval or Q&amp;A notification, submit the selection or answer through ReplyAgentSession before you continue reading the original stream.</li>
+     * <li>A connection interruption does not cancel the execution. If the result is unknown, call LoadAgentSession to resume reading. Submitting a prompt repeatedly may generate new messages. Duplicate Id values are not deduplicated.</li>
      * </ul>
      * 
      * @param request the request parameters of PromptAgentSession  PromptAgentSessionRequest
@@ -981,6 +1280,85 @@ public final class DefaultAsyncClient implements AsyncClient {
             return this.handler.execute(params);
         } catch (Exception e) {
             CompletableFuture<PublishDashboardVersionResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * <b>description</b> :
+     * <ul>
+     * <li>Overwrites all authorization data for a specified business system user ID (<code>CustomerUserId</code>) at the permission granularity with the target full set. This is applicable to scenarios such as employee transfers, permission changes, or permission revocation upon resignation.</li>
+     * <li><code>Rows</code> supports 0 to 2,000 rows per request. Passing an empty array <code>[]</code> clears all authorization data for the user at this permission granularity.</li>
+     * <li>The <code>Dimensions</code> of each row must contain all dimension codes defined for the permission granularity, and the value types and wildcard configurations must meet the granularity definition. If any row fails validation, the entire overwrite operation is rejected, and the original authorization data remains unchanged.</li>
+     * <li>If the optional parameter <code>IntegrationId</code> is provided, the server additionally verifies the ownership relationship between <code>GranularityId</code> and the permission integration.</li>
+     * </ul>
+     * <h2>Additional request parameter descriptions.</h2>
+     * <h3><code>Rows[].Dimensions</code></h3>
+     * <table>
+     * <thead>
+     * <tr>
+     * <th>Name</th>
+     * <th>Type</th>
+     * <th>Description</th>
+     * <th>Example</th>
+     * </tr>
+     * </thead>
+     * <tbody><tr>
+     * <td><code>&lt;Dimension code&gt;</code></td>
+     * <td>any</td>
+     * <td>Required. The key must correspond one-to-one with <code>Slots[].Key</code> in the permission granularity definition. For <code>text</code> dimensions, pass a non-empty string (pass <code>*</code> when wildcards are enabled). For <code>bigint</code> dimensions, pass a 64-bit integer.</td>
+     * <td><code>&quot;East China&quot;</code></td>
+     * </tr>
+     * </tbody></table>
+     * <h2>Sample request</h2>
+     * <pre><code class="language-json">{
+     *   &quot;IntegrationId&quot;: &quot;dpint_01j8example001&quot;,
+     *   &quot;GranularityId&quot;: &quot;dpgran_01j8example001&quot;,
+     *   &quot;CustomerUserId&quot;: &quot;emp_001&quot;,
+     *   &quot;Rows&quot;: [
+     *     {
+     *       &quot;Dimensions&quot;: {
+     *         &quot;region_code&quot;: &quot;East China&quot;,
+     *         &quot;brand_id&quot;: 1001
+     *       },
+     *       &quot;Remark&quot;: &quot;All brands in East China region&quot;
+     *     },
+     *     {
+     *       &quot;Dimensions&quot;: {
+     *         &quot;region_code&quot;: &quot;South China&quot;,
+     *         &quot;brand_id&quot;: 1002
+     *       },
+     *       &quot;Remark&quot;: &quot;South China region collaboration&quot;
+     *     }
+     *   ]
+     * }
+     * </code></pre>
+     * <h2>Sample success response</h2>
+     * <pre><code class="language-json">{
+     *   &quot;Success&quot;: true,
+     *   &quot;GranularityId&quot;: &quot;dpgran_01j8example001&quot;,
+     *   &quot;CustomerUserId&quot;: &quot;emp_001&quot;,
+     *   &quot;PreviousRowCount&quot;: 1,
+     *   &quot;CurrentRowCount&quot;: 2,
+     *   &quot;AddedCount&quot;: 1,
+     *   &quot;RemovedCount&quot;: 0,
+     *   &quot;RequestId&quot;: &quot;0A1B2C3D-4E5F-6789-ABCD-EF0123456789&quot;
+     * }
+     * </code></pre>
+     * 
+     * @param request the request parameters of ReplaceDataPermissionUserGranularityRows  ReplaceDataPermissionUserGranularityRowsRequest
+     * @return ReplaceDataPermissionUserGranularityRowsResponse
+     */
+    @Override
+    public CompletableFuture<ReplaceDataPermissionUserGranularityRowsResponse> replaceDataPermissionUserGranularityRows(ReplaceDataPermissionUserGranularityRowsRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("ReplaceDataPermissionUserGranularityRows").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(true).setReqBodyType(BodyType.FORM).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(ReplaceDataPermissionUserGranularityRowsResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<ReplaceDataPermissionUserGranularityRowsResponse> future = new CompletableFuture<>();
             future.completeExceptionally(e);
             return future;
         }
@@ -1200,6 +1578,83 @@ public final class DefaultAsyncClient implements AsyncClient {
             return this.handler.execute(params);
         } catch (Exception e) {
             CompletableFuture<UpdateSkillResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * <b>description</b> :
+     * <ul>
+     * <li>Incrementally inserts or updates authorization data rows in the managed authorization table for a specified permission granularity. The write operation is idempotent based on the composite key of <code>CustomerUserId</code> and all permission dimension values.</li>
+     * <li>The <code>Rows</code> parameter supports 1 to 1,000 rows per request. The <code>Dimensions</code> field in each row must contain all dimension codes defined for the permission granularity, and the value types must match the dimension definitions. Pass a string for <code>text</code> dimensions and a 64-bit integer for <code>bigint</code> dimensions. You can pass <code>*</code> only for <code>text</code> dimensions where <code>AllowWildcard</code> is set to <code>true</code>.</li>
+     * <li>If the optional <code>IntegrationId</code> parameter is provided, the server additionally verifies the ownership relationship between the <code>GranularityId</code> and the permission integration.</li>
+     * <li>If any row has a missing dimension, a type mismatch, or a <code>*</code> value for a dimension where wildcards are not enabled, the entire batch request returns a parameter error and no data is written to the database.</li>
+     * </ul>
+     * <h2>Additional request parameter descriptions.</h2>
+     * <h3><code>Rows[].Dimensions</code></h3>
+     * <table>
+     * <thead>
+     * <tr>
+     * <th>Name</th>
+     * <th>Type</th>
+     * <th>Description</th>
+     * <th>Example</th>
+     * </tr>
+     * </thead>
+     * <tbody><tr>
+     * <td><code>&lt;Dimension code&gt;</code></td>
+     * <td>any</td>
+     * <td>Required. The key must correspond one-to-one with <code>Slots[].Key</code> in the permission granularity definition. Pass a non-empty string for <code>text</code> dimensions (you can pass <code>*</code> if wildcards are enabled) and a 64-bit integer for <code>bigint</code> dimensions.</td>
+     * <td><code>&quot;East China&quot;</code></td>
+     * </tr>
+     * </tbody></table>
+     * <h2>Request example</h2>
+     * <pre><code class="language-json">{
+     *   &quot;IntegrationId&quot;: &quot;dpint_01j8example001&quot;,
+     *   &quot;GranularityId&quot;: &quot;dpgran_01j8example001&quot;,
+     *   &quot;Rows&quot;: [
+     *     {
+     *       &quot;CustomerUserId&quot;: &quot;emp_001&quot;,
+     *       &quot;Dimensions&quot;: {
+     *         &quot;region_code&quot;: &quot;East China&quot;,
+     *         &quot;brand_id&quot;: 1001
+     *       },
+     *       &quot;Remark&quot;: &quot;Store authorization for the East China region&quot;
+     *     },
+     *     {
+     *       &quot;CustomerUserId&quot;: &quot;emp_002&quot;,
+     *       &quot;Dimensions&quot;: {
+     *         &quot;region_code&quot;: &quot;*&quot;,
+     *         &quot;brand_id&quot;: 1002
+     *       },
+     *       &quot;Remark&quot;: &quot;Brand manager for all regions&quot;
+     *     }
+     *   ]
+     * }
+     * </code></pre>
+     * <h2>Success response example</h2>
+     * <pre><code class="language-json">{
+     *   &quot;Success&quot;: true,
+     *   &quot;GranularityId&quot;: &quot;dpgran_01j8example001&quot;,
+     *   &quot;UpsertedCount&quot;: 2,
+     *   &quot;TotalCount&quot;: 25,
+     *   &quot;RequestId&quot;: &quot;0A1B2C3D-4E5F-6789-ABCD-EF0123456789&quot;
+     * }
+     * </code></pre>
+     * 
+     * @param request the request parameters of UpsertDataPermissionGranularityRows  UpsertDataPermissionGranularityRowsRequest
+     * @return UpsertDataPermissionGranularityRowsResponse
+     */
+    @Override
+    public CompletableFuture<UpsertDataPermissionGranularityRowsResponse> upsertDataPermissionGranularityRows(UpsertDataPermissionGranularityRowsRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("UpsertDataPermissionGranularityRows").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(true).setReqBodyType(BodyType.FORM).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(UpsertDataPermissionGranularityRowsResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<UpsertDataPermissionGranularityRowsResponse> future = new CompletableFuture<>();
             future.completeExceptionally(e);
             return future;
         }

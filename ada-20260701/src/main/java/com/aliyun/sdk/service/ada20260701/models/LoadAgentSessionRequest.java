@@ -111,7 +111,7 @@ public class LoadAgentSessionRequest extends Request {
         }
 
         /**
-         * <p>The client call identifier used to associate the current response. It does not provide idempotency guarantees.</p>
+         * <p>The client call identifier used to associate the current response. It does not provide idempotence guarantees.</p>
          * 
          * <strong>example:</strong>
          * <p>request-001</p>
