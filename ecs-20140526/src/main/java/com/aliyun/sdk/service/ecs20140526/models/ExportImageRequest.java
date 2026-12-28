@@ -211,7 +211,11 @@ public class ExportImageRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to only precheck the request. A value of true indicates that only the request is prechecked and the image is not exported. A value of false indicates that the image is exported.</p>
+         * <p>Specifies whether to only precheck the request. Valid values:</p>
+         * <ul>
+         * <li>true: The system only checks the request and does not export the image.</li>
+         * <li>false: The system exports the image.</li>
+         * </ul>
          */
         public Builder dryRun(Boolean dryRun) {
             this.putQueryParameter("DryRun", dryRun);
@@ -220,7 +224,7 @@ public class ExportImageRequest extends Request {
         }
 
         /**
-         * <p>The export format of the image file. Valid values:</p>
+         * <p>The format of the exported image file. Valid values:</p>
          * <ul>
          * <li>raw</li>
          * <li>vhd</li>

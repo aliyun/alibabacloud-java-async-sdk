@@ -22,6 +22,10 @@ public class DeleteSnapshotRequest extends Request {
     private String sourceRegionId;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("DryRun")
+    private Boolean dryRun;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("Force")
     private Boolean force;
 
@@ -49,6 +53,7 @@ public class DeleteSnapshotRequest extends Request {
     private DeleteSnapshotRequest(Builder builder) {
         super(builder);
         this.sourceRegionId = builder.sourceRegionId;
+        this.dryRun = builder.dryRun;
         this.force = builder.force;
         this.ownerAccount = builder.ownerAccount;
         this.ownerId = builder.ownerId;
@@ -75,6 +80,13 @@ public class DeleteSnapshotRequest extends Request {
      */
     public String getSourceRegionId() {
         return this.sourceRegionId;
+    }
+
+    /**
+     * @return dryRun
+     */
+    public Boolean getDryRun() {
+        return this.dryRun;
     }
 
     /**
@@ -121,6 +133,7 @@ public class DeleteSnapshotRequest extends Request {
 
     public static final class Builder extends Request.Builder<DeleteSnapshotRequest, Builder> {
         private String sourceRegionId; 
+        private Boolean dryRun; 
         private Boolean force; 
         private String ownerAccount; 
         private Long ownerId; 
@@ -135,6 +148,7 @@ public class DeleteSnapshotRequest extends Request {
         private Builder(DeleteSnapshotRequest request) {
             super(request);
             this.sourceRegionId = request.sourceRegionId;
+            this.dryRun = request.dryRun;
             this.force = request.force;
             this.ownerAccount = request.ownerAccount;
             this.ownerId = request.ownerId;
@@ -153,11 +167,23 @@ public class DeleteSnapshotRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to force delete a snapshot that has been used to create a disk. Valid values:</p>
+         * <p>Specifies whether to only perform a dry run for this request. Valid values: - true: sends a check request, and the operation is not actually performed. Check items include whether required parameters are specified, the request format, and service limits. If the check fails, the corresponding error is returned. If the check succeeds, the DryRunOperation error code is returned. - false (default): sends a normal request, and the request is directly executed after the check succeeds.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>false</p>
+         */
+        public Builder dryRun(Boolean dryRun) {
+            this.putQueryParameter("DryRun", dryRun);
+            this.dryRun = dryRun;
+            return this;
+        }
+
+        /**
+         * <p>Specifies whether to force delete a snapshot that has been used to create a cloud disk. Valid values:</p>
          * <ul>
-         * <li><p>true: Force deletes the snapshot. After the snapshot is force deleted, the disk cannot be reinitialized.</p>
+         * <li><p>true: force deletes the snapshot. After the snapshot is force deleted, the cloud disk cannot be reinitialized.</p>
          * </li>
-         * <li><p>false: Does not force delete the snapshot.</p>
+         * <li><p>false: does not force delete the snapshot.</p>
          * </li>
          * </ul>
          * <p>Default value: false.</p>
