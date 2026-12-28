@@ -43,4 +43,10 @@ public interface AsyncClient extends SdkAutoCloseable {
      */
     CompletableFuture<ListImageCachesResponse> listImageCaches(ListImageCachesRequest request);
 
+    /**
+     * @param request the request parameters of MatchImageCache  MatchImageCacheRequest
+     * @return MatchImageCacheResponse
+     */
+    CompletableFuture<MatchImageCacheResponse> matchImageCache(MatchImageCacheRequest request);
+
 }
