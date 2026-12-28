@@ -103,10 +103,10 @@ public class ListDisasterRecoveryPlansRequest extends Request {
         } 
 
         /**
-         * <p>The filter condition. Filters backup plans by backup name or backup description.</p>
+         * <p>The filter conditions used to filter backup plans by backup name or backup description.</p>
          * 
          * <strong>example:</strong>
-         * <p>xxx</p>
+         * <p>demo-plan</p>
          */
         public Builder filter(String filter) {
             this.putQueryParameter("filter", filter);
@@ -127,7 +127,7 @@ public class ListDisasterRecoveryPlansRequest extends Request {
         }
 
         /**
-         * <p>The page number of the page to return.</p>
+         * <p>The page number.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -139,7 +139,7 @@ public class ListDisasterRecoveryPlansRequest extends Request {
         }
 
         /**
-         * <p>The maximum number of entries to return on each page.</p>
+         * <p>The number of entries to return on each page.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>

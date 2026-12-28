@@ -75,7 +75,7 @@ public class GetTopicRequest extends Request {
         } 
 
         /**
-         * <p>The ID of the instance to which the topic to query belongs.</p>
+         * <p>The ID of the instance to which the topic belongs.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

@@ -208,7 +208,7 @@ public class GetTopicResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID. Each request has a unique ID that you can use to troubleshoot and locate issues.</p>
+         * <p>The request ID. Each request ID is unique and can be used for troubleshooting.</p>
          * 
          * <strong>example:</strong>
          * <p>AF9A8B10-C426-530F-A0DD-96320B39****</p>
@@ -219,7 +219,7 @@ public class GetTopicResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the operation was successful.</p>
+         * <p>Indicates whether the request is successful.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -243,7 +243,11 @@ public class GetTopicResponseBody extends TeaModel {
      */
     public static class Data extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("createTime")
+        @Deprecated
         private String createTime;
+
+        @com.aliyun.core.annotation.NameInMap("createTimestamp")
+        private Long createTimestamp;
 
         @com.aliyun.core.annotation.NameInMap("instanceId")
         private String instanceId;
@@ -273,10 +277,15 @@ public class GetTopicResponseBody extends TeaModel {
         private String topicName;
 
         @com.aliyun.core.annotation.NameInMap("updateTime")
+        @Deprecated
         private String updateTime;
+
+        @com.aliyun.core.annotation.NameInMap("updateTimestamp")
+        private Long updateTimestamp;
 
         private Data(Builder builder) {
             this.createTime = builder.createTime;
+            this.createTimestamp = builder.createTimestamp;
             this.instanceId = builder.instanceId;
             this.liteTopicExpiration = builder.liteTopicExpiration;
             this.maxSendTps = builder.maxSendTps;
@@ -287,6 +296,7 @@ public class GetTopicResponseBody extends TeaModel {
             this.status = builder.status;
             this.topicName = builder.topicName;
             this.updateTime = builder.updateTime;
+            this.updateTimestamp = builder.updateTimestamp;
         }
 
         public static Builder builder() {
@@ -302,6 +312,13 @@ public class GetTopicResponseBody extends TeaModel {
          */
         public String getCreateTime() {
             return this.createTime;
+        }
+
+        /**
+         * @return createTimestamp
+         */
+        public Long getCreateTimestamp() {
+            return this.createTimestamp;
         }
 
         /**
@@ -374,8 +391,16 @@ public class GetTopicResponseBody extends TeaModel {
             return this.updateTime;
         }
 
+        /**
+         * @return updateTimestamp
+         */
+        public Long getUpdateTimestamp() {
+            return this.updateTimestamp;
+        }
+
         public static final class Builder {
             private String createTime; 
+            private Long createTimestamp; 
             private String instanceId; 
             private Long liteTopicExpiration; 
             private Long maxSendTps; 
@@ -386,12 +411,14 @@ public class GetTopicResponseBody extends TeaModel {
             private String status; 
             private String topicName; 
             private String updateTime; 
+            private Long updateTimestamp; 
 
             private Builder() {
             } 
 
             private Builder(Data model) {
                 this.createTime = model.createTime;
+                this.createTimestamp = model.createTimestamp;
                 this.instanceId = model.instanceId;
                 this.liteTopicExpiration = model.liteTopicExpiration;
                 this.maxSendTps = model.maxSendTps;
@@ -402,16 +429,28 @@ public class GetTopicResponseBody extends TeaModel {
                 this.status = model.status;
                 this.topicName = model.topicName;
                 this.updateTime = model.updateTime;
+                this.updateTimestamp = model.updateTimestamp;
             } 
 
             /**
-             * <p>The time when the topic was created, in YYYY-MM-DD HH:mm:ss format.</p>
+             * <p>The time when the topic was created. The time is in the YYYY-MM-DD HH:mm:ss format.</p>
              * 
              * <strong>example:</strong>
              * <p>2022-08-01 20:05:50</p>
              */
             public Builder createTime(String createTime) {
                 this.createTime = createTime;
+                return this;
+            }
+
+            /**
+             * <p>The time when the topic was created.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1794464884946</p>
+             */
+            public Builder createTimestamp(Long createTimestamp) {
+                this.createTimestamp = createTimestamp;
                 return this;
             }
 
@@ -438,7 +477,7 @@ public class GetTopicResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The maximum TPS for sending messages.</p>
+             * <p>The maximum transactions per second (TPS) for sending messages.</p>
              * 
              * <strong>example:</strong>
              * <p>1000</p>
@@ -449,14 +488,7 @@ public class GetTopicResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The message type of the topic. Valid values:</p>
-             * <ul>
-             * <li>TRANSACTION: transactional message</li>
-             * <li>FIFO: ordered message</li>
-             * <li>DELAY: scheduled message or delayed message</li>
-             * <li>LITE: lightweight topic message</li>
-             * <li>NORMAL: normal message</li>
-             * </ul>
+             * <p>The message type of the topic.</p>
              * 
              * <strong>example:</strong>
              * <p>NORMAL</p>
@@ -467,7 +499,7 @@ public class GetTopicResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The maximum message priority allowed for the topic. Valid values: 0 to 9. A higher value indicates a higher priority.</p>
+             * <p>The maximum message priority allowed for the topic. Valid values: 0 to 9. A larger value indicates a higher priority.</p>
              * 
              * <strong>example:</strong>
              * <p>9</p>
@@ -502,8 +534,8 @@ public class GetTopicResponseBody extends TeaModel {
             /**
              * <p>The status of the topic. Valid values:</p>
              * <ul>
-             * <li>RUNNING: running</li>
-             * <li>CREATING: creating</li>
+             * <li>RUNNING: The topic is running.</li>
+             * <li>CREATING: The topic is being created.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -515,7 +547,7 @@ public class GetTopicResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The topic name.</p>
+             * <p>The name of the topic.</p>
              * 
              * <strong>example:</strong>
              * <p>topic_test</p>
@@ -526,13 +558,24 @@ public class GetTopicResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The last time the topic was modified, in YYYY-MM-DD HH:mm:ss format.</p>
+             * <p>The time when the topic was last updated. The time is in the YYYY-MM-DD HH:mm:ss format.</p>
              * 
              * <strong>example:</strong>
              * <p>2022-08-01 20:05:50</p>
              */
             public Builder updateTime(String updateTime) {
                 this.updateTime = updateTime;
+                return this;
+            }
+
+            /**
+             * <p>The time when the topic was last updated.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1794464884946</p>
+             */
+            public Builder updateTimestamp(Long updateTimestamp) {
+                this.updateTimestamp = updateTimestamp;
                 return this;
             }
 

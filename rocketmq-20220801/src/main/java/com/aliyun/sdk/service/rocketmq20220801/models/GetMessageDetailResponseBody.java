@@ -219,7 +219,7 @@ public class GetMessageDetailResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the request was successful.</p>
+         * <p>Indicates whether the request is successful.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -252,7 +252,11 @@ public class GetMessageDetailResponseBody extends TeaModel {
         private String bornHost;
 
         @com.aliyun.core.annotation.NameInMap("bornTime")
+        @Deprecated
         private String bornTime;
+
+        @com.aliyun.core.annotation.NameInMap("bornTimestamp")
+        private Long bornTimestamp;
 
         @com.aliyun.core.annotation.NameInMap("instanceId")
         private String instanceId;
@@ -285,7 +289,11 @@ public class GetMessageDetailResponseBody extends TeaModel {
         private String storeHost;
 
         @com.aliyun.core.annotation.NameInMap("storeTime")
+        @Deprecated
         private String storeTime;
+
+        @com.aliyun.core.annotation.NameInMap("storeTimestamp")
+        private Long storeTimestamp;
 
         @com.aliyun.core.annotation.NameInMap("systemProperties")
         private java.util.Map<String, String> systemProperties;
@@ -301,6 +309,7 @@ public class GetMessageDetailResponseBody extends TeaModel {
             this.bodySize = builder.bodySize;
             this.bornHost = builder.bornHost;
             this.bornTime = builder.bornTime;
+            this.bornTimestamp = builder.bornTimestamp;
             this.instanceId = builder.instanceId;
             this.liteTopicName = builder.liteTopicName;
             this.messageGroup = builder.messageGroup;
@@ -312,6 +321,7 @@ public class GetMessageDetailResponseBody extends TeaModel {
             this.regionId = builder.regionId;
             this.storeHost = builder.storeHost;
             this.storeTime = builder.storeTime;
+            this.storeTimestamp = builder.storeTimestamp;
             this.systemProperties = builder.systemProperties;
             this.topicName = builder.topicName;
             this.userProperties = builder.userProperties;
@@ -351,6 +361,13 @@ public class GetMessageDetailResponseBody extends TeaModel {
          */
         public String getBornTime() {
             return this.bornTime;
+        }
+
+        /**
+         * @return bornTimestamp
+         */
+        public Long getBornTimestamp() {
+            return this.bornTimestamp;
         }
 
         /**
@@ -431,6 +448,13 @@ public class GetMessageDetailResponseBody extends TeaModel {
         }
 
         /**
+         * @return storeTimestamp
+         */
+        public Long getStoreTimestamp() {
+            return this.storeTimestamp;
+        }
+
+        /**
          * @return systemProperties
          */
         public java.util.Map<String, String> getSystemProperties() {
@@ -456,6 +480,7 @@ public class GetMessageDetailResponseBody extends TeaModel {
             private Integer bodySize; 
             private String bornHost; 
             private String bornTime; 
+            private Long bornTimestamp; 
             private String instanceId; 
             private String liteTopicName; 
             private String messageGroup; 
@@ -467,6 +492,7 @@ public class GetMessageDetailResponseBody extends TeaModel {
             private String regionId; 
             private String storeHost; 
             private String storeTime; 
+            private Long storeTimestamp; 
             private java.util.Map<String, String> systemProperties; 
             private String topicName; 
             private java.util.Map<String, String> userProperties; 
@@ -479,6 +505,7 @@ public class GetMessageDetailResponseBody extends TeaModel {
                 this.bodySize = model.bodySize;
                 this.bornHost = model.bornHost;
                 this.bornTime = model.bornTime;
+                this.bornTimestamp = model.bornTimestamp;
                 this.instanceId = model.instanceId;
                 this.liteTopicName = model.liteTopicName;
                 this.messageGroup = model.messageGroup;
@@ -490,6 +517,7 @@ public class GetMessageDetailResponseBody extends TeaModel {
                 this.regionId = model.regionId;
                 this.storeHost = model.storeHost;
                 this.storeTime = model.storeTime;
+                this.storeTimestamp = model.storeTimestamp;
                 this.systemProperties = model.systemProperties;
                 this.topicName = model.topicName;
                 this.userProperties = model.userProperties;
@@ -518,7 +546,7 @@ public class GetMessageDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The host from which the message originated.</p>
+             * <p>The host where the message was generated.</p>
              * 
              * <strong>example:</strong>
              * <p>xxx.xx.xxx.xx</p>
@@ -529,13 +557,24 @@ public class GetMessageDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the message was generated, in YYYY-MM-DD HH:mm:ss format.</p>
+             * <p>The time when the message was generated, in the YYYY-MM-DD HH:mm:ss format.</p>
              * 
              * <strong>example:</strong>
              * <p>2023-03-22 12:17:08</p>
              */
             public Builder bornTime(String bornTime) {
                 this.bornTime = bornTime;
+                return this;
+            }
+
+            /**
+             * <p>The timestamp when the message was generated.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1794461882000</p>
+             */
+            public Builder bornTimestamp(Long bornTimestamp) {
+                this.bornTimestamp = bornTimestamp;
                 return this;
             }
 
@@ -562,10 +601,10 @@ public class GetMessageDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The former sharding key. This field applies only to ordered messages.</p>
+             * <p>The previous sharding key, which is unique to ordered messages.</p>
              * 
              * <strong>example:</strong>
-             * <p>xx</p>
+             * <p>demo-group</p>
              */
             public Builder messageGroup(String messageGroup) {
                 this.messageGroup = messageGroup;
@@ -584,7 +623,7 @@ public class GetMessageDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The message key.</p>
+             * <p>The message keys.</p>
              */
             public Builder messageKeys(java.util.List<String> messageKeys) {
                 this.messageKeys = messageKeys;
@@ -592,10 +631,10 @@ public class GetMessageDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The tag list.</p>
+             * <p>The message tag.</p>
              * 
              * <strong>example:</strong>
-             * <p>xx</p>
+             * <p>demo-tag</p>
              */
             public Builder messageTag(String messageTag) {
                 this.messageTag = messageTag;
@@ -636,7 +675,7 @@ public class GetMessageDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The log broker host where the message is stored.</p>
+             * <p>The host of the log broker.</p>
              * 
              * <strong>example:</strong>
              * <p>xxx.xx.xxx.xx</p>
@@ -647,13 +686,24 @@ public class GetMessageDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the message was stored in the log broker, in YYYY-MM-DD HH:mm:ss format.</p>
+             * <p>The time when the message is stored in the log broker, in the YYYY-MM-DD HH:mm:ss format.</p>
              * 
              * <strong>example:</strong>
              * <p>2023-03-22 12:17:08</p>
              */
             public Builder storeTime(String storeTime) {
                 this.storeTime = storeTime;
+                return this;
+            }
+
+            /**
+             * <p>The timestamp when the message is stored in the log broker.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1794461882000</p>
+             */
+            public Builder storeTimestamp(Long storeTimestamp) {
+                this.storeTimestamp = storeTimestamp;
                 return this;
             }
 

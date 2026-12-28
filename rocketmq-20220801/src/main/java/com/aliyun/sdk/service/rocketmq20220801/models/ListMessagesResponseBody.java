@@ -156,7 +156,7 @@ public class ListMessagesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The returned result.</p>
+         * <p>The returned data.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -219,7 +219,7 @@ public class ListMessagesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the request was successful.</p>
+         * <p>Indicates whether the request is successful.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -252,7 +252,11 @@ public class ListMessagesResponseBody extends TeaModel {
         private String bornHost;
 
         @com.aliyun.core.annotation.NameInMap("bornTime")
+        @Deprecated
         private String bornTime;
+
+        @com.aliyun.core.annotation.NameInMap("bornTimestamp")
+        private Long bornTimestamp;
 
         @com.aliyun.core.annotation.NameInMap("instanceId")
         private String instanceId;
@@ -282,7 +286,11 @@ public class ListMessagesResponseBody extends TeaModel {
         private String storeHost;
 
         @com.aliyun.core.annotation.NameInMap("storeTime")
+        @Deprecated
         private String storeTime;
+
+        @com.aliyun.core.annotation.NameInMap("storeTimestamp")
+        private Long storeTimestamp;
 
         @com.aliyun.core.annotation.NameInMap("topicName")
         private String topicName;
@@ -295,6 +303,7 @@ public class ListMessagesResponseBody extends TeaModel {
             this.bodySize = builder.bodySize;
             this.bornHost = builder.bornHost;
             this.bornTime = builder.bornTime;
+            this.bornTimestamp = builder.bornTimestamp;
             this.instanceId = builder.instanceId;
             this.liteTopicName = builder.liteTopicName;
             this.messageGroup = builder.messageGroup;
@@ -305,6 +314,7 @@ public class ListMessagesResponseBody extends TeaModel {
             this.regionId = builder.regionId;
             this.storeHost = builder.storeHost;
             this.storeTime = builder.storeTime;
+            this.storeTimestamp = builder.storeTimestamp;
             this.topicName = builder.topicName;
             this.userProperties = builder.userProperties;
         }
@@ -343,6 +353,13 @@ public class ListMessagesResponseBody extends TeaModel {
          */
         public String getBornTime() {
             return this.bornTime;
+        }
+
+        /**
+         * @return bornTimestamp
+         */
+        public Long getBornTimestamp() {
+            return this.bornTimestamp;
         }
 
         /**
@@ -416,6 +433,13 @@ public class ListMessagesResponseBody extends TeaModel {
         }
 
         /**
+         * @return storeTimestamp
+         */
+        public Long getStoreTimestamp() {
+            return this.storeTimestamp;
+        }
+
+        /**
          * @return topicName
          */
         public String getTopicName() {
@@ -434,6 +458,7 @@ public class ListMessagesResponseBody extends TeaModel {
             private Integer bodySize; 
             private String bornHost; 
             private String bornTime; 
+            private Long bornTimestamp; 
             private String instanceId; 
             private String liteTopicName; 
             private String messageGroup; 
@@ -444,6 +469,7 @@ public class ListMessagesResponseBody extends TeaModel {
             private String regionId; 
             private String storeHost; 
             private String storeTime; 
+            private Long storeTimestamp; 
             private String topicName; 
             private java.util.Map<String, String> userProperties; 
 
@@ -455,6 +481,7 @@ public class ListMessagesResponseBody extends TeaModel {
                 this.bodySize = model.bodySize;
                 this.bornHost = model.bornHost;
                 this.bornTime = model.bornTime;
+                this.bornTimestamp = model.bornTimestamp;
                 this.instanceId = model.instanceId;
                 this.liteTopicName = model.liteTopicName;
                 this.messageGroup = model.messageGroup;
@@ -465,6 +492,7 @@ public class ListMessagesResponseBody extends TeaModel {
                 this.regionId = model.regionId;
                 this.storeHost = model.storeHost;
                 this.storeTime = model.storeTime;
+                this.storeTimestamp = model.storeTimestamp;
                 this.topicName = model.topicName;
                 this.userProperties = model.userProperties;
             } 
@@ -503,13 +531,24 @@ public class ListMessagesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the message was generated. Format: YYYY-MM-DD HH:mm:ss.</p>
+             * <p>The time when the message was generated, in the YYYY-MM-DD HH:mm:ss format.</p>
              * 
              * <strong>example:</strong>
              * <p>2023-03-22 12:17:08</p>
              */
             public Builder bornTime(String bornTime) {
                 this.bornTime = bornTime;
+                return this;
+            }
+
+            /**
+             * <p>The time when the message was generated.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1794461994976</p>
+             */
+            public Builder bornTimestamp(Long bornTimestamp) {
+                this.bornTimestamp = bornTimestamp;
                 return this;
             }
 
@@ -536,10 +575,10 @@ public class ListMessagesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The message group. This parameter is exclusive to ordered messages.</p>
+             * <p>The message group. This parameter is unique to ordered messages.</p>
              * 
              * <strong>example:</strong>
-             * <p>xx</p>
+             * <p>demo-group</p>
              */
             public Builder messageGroup(String messageGroup) {
                 this.messageGroup = messageGroup;
@@ -569,7 +608,7 @@ public class ListMessagesResponseBody extends TeaModel {
              * <p>The message tag.</p>
              * 
              * <strong>example:</strong>
-             * <p>xx</p>
+             * <p>demo-tag</p>
              */
             public Builder messageTag(String messageTag) {
                 this.messageTag = messageTag;
@@ -599,7 +638,7 @@ public class ListMessagesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The log broker server that stored the message.</p>
+             * <p>The log broker server.</p>
              * 
              * <strong>example:</strong>
              * <p>xx.xx.xx.xx</p>
@@ -610,13 +649,24 @@ public class ListMessagesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the message was stored in the log broker. Format: YYYY-MM-DD HH:mm:ss.</p>
+             * <p>The time when the message was stored in the log broker, in the YYYY-MM-DD HH:mm:ss format.</p>
              * 
              * <strong>example:</strong>
              * <p>2023-03-22 12:17:08</p>
              */
             public Builder storeTime(String storeTime) {
                 this.storeTime = storeTime;
+                return this;
+            }
+
+            /**
+             * <p>The time when the message was stored in the log broker.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1794461994976</p>
+             */
+            public Builder storeTimestamp(Long storeTimestamp) {
+                this.storeTimestamp = storeTimestamp;
                 return this;
             }
 
@@ -738,7 +788,7 @@ public class ListMessagesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The paged data.</p>
+             * <p>The paginated data.</p>
              */
             public Builder list(java.util.List<List> list) {
                 this.list = list;
@@ -768,8 +818,8 @@ public class ListMessagesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The scroll ID for the request.</p>
-             * <p>This value is automatically generated by the system. You must include this value in subsequent page requests to continue pagination.</p>
+             * <p>The scroll ID of the request.</p>
+             * <p>This ID is automatically generated by the system. You must include this ID in subsequent pagination requests to continue pagination.</p>
              * 
              * <strong>example:</strong>
              * <p>B13D0B07-F24B-4790-88D8-D47A38063D00</p>

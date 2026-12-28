@@ -118,7 +118,7 @@ public class GetTraceRequest extends Request {
         } 
 
         /**
-         * <p>The ID of the instance to query.</p>
+         * <p>The ID of the instance.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -131,7 +131,7 @@ public class GetTraceRequest extends Request {
         }
 
         /**
-         * <p>The name of the topic to query.</p>
+         * <p>The name of the topic.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -144,7 +144,7 @@ public class GetTraceRequest extends Request {
         }
 
         /**
-         * <p>The message ID.</p>
+         * <p>The ID of the message.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -157,7 +157,7 @@ public class GetTraceRequest extends Request {
         }
 
         /**
-         * <p>The end time. Format: YYYY-MM-DD HH:mm:ss.</p>
+         * <p>The end time in the YYYY-MM-DD HH:mm:ss format.</p>
          * 
          * <strong>example:</strong>
          * <p>2024-09-09 09:00:00</p>
@@ -169,7 +169,7 @@ public class GetTraceRequest extends Request {
         }
 
         /**
-         * <p>The start time. Format: YYYY-MM-DD HH:mm:ss.</p>
+         * <p>The start time in the YYYY-MM-DD HH:mm:ss format.</p>
          * 
          * <strong>example:</strong>
          * <p>2023-05-10 10:42:11</p>

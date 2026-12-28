@@ -156,7 +156,7 @@ public class ListAvailableZonesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The response data.</p>
+         * <p>The returned results.</p>
          */
         public Builder data(java.util.List<Data> data) {
             this.data = data;
@@ -219,7 +219,7 @@ public class ListAvailableZonesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the request was successful.</p>
+         * <p>Indicates whether the request is successful.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -243,10 +243,18 @@ public class ListAvailableZonesResponseBody extends TeaModel {
      */
     public static class Data extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("createTime")
+        @Deprecated
         private String createTime;
 
+        @com.aliyun.core.annotation.NameInMap("createTimestamp")
+        private Long createTimestamp;
+
         @com.aliyun.core.annotation.NameInMap("updateTime")
+        @Deprecated
         private String updateTime;
+
+        @com.aliyun.core.annotation.NameInMap("updateTimestamp")
+        private Long updateTimestamp;
 
         @com.aliyun.core.annotation.NameInMap("zoneId")
         private String zoneId;
@@ -256,7 +264,9 @@ public class ListAvailableZonesResponseBody extends TeaModel {
 
         private Data(Builder builder) {
             this.createTime = builder.createTime;
+            this.createTimestamp = builder.createTimestamp;
             this.updateTime = builder.updateTime;
+            this.updateTimestamp = builder.updateTimestamp;
             this.zoneId = builder.zoneId;
             this.zoneName = builder.zoneName;
         }
@@ -277,10 +287,24 @@ public class ListAvailableZonesResponseBody extends TeaModel {
         }
 
         /**
+         * @return createTimestamp
+         */
+        public Long getCreateTimestamp() {
+            return this.createTimestamp;
+        }
+
+        /**
          * @return updateTime
          */
         public String getUpdateTime() {
             return this.updateTime;
+        }
+
+        /**
+         * @return updateTimestamp
+         */
+        public Long getUpdateTimestamp() {
+            return this.updateTimestamp;
         }
 
         /**
@@ -299,7 +323,9 @@ public class ListAvailableZonesResponseBody extends TeaModel {
 
         public static final class Builder {
             private String createTime; 
+            private Long createTimestamp; 
             private String updateTime; 
+            private Long updateTimestamp; 
             private String zoneId; 
             private String zoneName; 
 
@@ -308,13 +334,15 @@ public class ListAvailableZonesResponseBody extends TeaModel {
 
             private Builder(Data model) {
                 this.createTime = model.createTime;
+                this.createTimestamp = model.createTimestamp;
                 this.updateTime = model.updateTime;
+                this.updateTimestamp = model.updateTimestamp;
                 this.zoneId = model.zoneId;
                 this.zoneName = model.zoneName;
             } 
 
             /**
-             * <p>The creation time, in the YYYY-MM-DD HH:mm:ss format.</p>
+             * <p>The creation time. The format is YYYY-MM-DD HH:mm:ss.</p>
              * 
              * <strong>example:</strong>
              * <p>2022-08-01 20:05:50</p>
@@ -325,13 +353,35 @@ public class ListAvailableZonesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The update time, in the YYYY-MM-DD HH:mm:ss format.</p>
+             * <p>The creation timestamp.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1794468483908</p>
+             */
+            public Builder createTimestamp(Long createTimestamp) {
+                this.createTimestamp = createTimestamp;
+                return this;
+            }
+
+            /**
+             * <p>The update time. The format is YYYY-MM-DD HH:mm:ss.</p>
              * 
              * <strong>example:</strong>
              * <p>2022-08-01 20:05:50</p>
              */
             public Builder updateTime(String updateTime) {
                 this.updateTime = updateTime;
+                return this;
+            }
+
+            /**
+             * <p>The update timestamp.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1794468483908</p>
+             */
+            public Builder updateTimestamp(Long updateTimestamp) {
+                this.updateTimestamp = updateTimestamp;
                 return this;
             }
 

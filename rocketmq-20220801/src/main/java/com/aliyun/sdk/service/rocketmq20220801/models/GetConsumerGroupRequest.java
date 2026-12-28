@@ -75,7 +75,7 @@ public class GetConsumerGroupRequest extends Request {
         } 
 
         /**
-         * <p>The ID of the instance to which the consumer group to query belongs.</p>
+         * <p>The ID of the instance to which the specified consumer group belongs.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

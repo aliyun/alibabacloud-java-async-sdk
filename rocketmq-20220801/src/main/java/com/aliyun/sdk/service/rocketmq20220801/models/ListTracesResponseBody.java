@@ -219,7 +219,7 @@ public class ListTracesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the request was successful.</p>
+         * <p>Indicates whether the request is successful.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -243,7 +243,11 @@ public class ListTracesResponseBody extends TeaModel {
      */
     public static class List extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("bornTime")
+        @Deprecated
         private String bornTime;
+
+        @com.aliyun.core.annotation.NameInMap("bornTimestamp")
+        private Long bornTimestamp;
 
         @com.aliyun.core.annotation.NameInMap("instanceId")
         private String instanceId;
@@ -265,6 +269,7 @@ public class ListTracesResponseBody extends TeaModel {
 
         private List(Builder builder) {
             this.bornTime = builder.bornTime;
+            this.bornTimestamp = builder.bornTimestamp;
             this.instanceId = builder.instanceId;
             this.messageId = builder.messageId;
             this.messageKeys = builder.messageKeys;
@@ -286,6 +291,13 @@ public class ListTracesResponseBody extends TeaModel {
          */
         public String getBornTime() {
             return this.bornTime;
+        }
+
+        /**
+         * @return bornTimestamp
+         */
+        public Long getBornTimestamp() {
+            return this.bornTimestamp;
         }
 
         /**
@@ -332,6 +344,7 @@ public class ListTracesResponseBody extends TeaModel {
 
         public static final class Builder {
             private String bornTime; 
+            private Long bornTimestamp; 
             private String instanceId; 
             private String messageId; 
             private java.util.List<String> messageKeys; 
@@ -344,6 +357,7 @@ public class ListTracesResponseBody extends TeaModel {
 
             private Builder(List model) {
                 this.bornTime = model.bornTime;
+                this.bornTimestamp = model.bornTimestamp;
                 this.instanceId = model.instanceId;
                 this.messageId = model.messageId;
                 this.messageKeys = model.messageKeys;
@@ -353,13 +367,24 @@ public class ListTracesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The time when the message was generated, in YYYY-MM-DD HH:mm:ss format.</p>
+             * <p>The time when the message was generated. Format: YYYY-MM-DD HH:mm:ss.</p>
              * 
              * <strong>example:</strong>
              * <p>2023-03-22 12:17:08</p>
              */
             public Builder bornTime(String bornTime) {
                 this.bornTime = bornTime;
+                return this;
+            }
+
+            /**
+             * <p>The time when the message was generated.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1794462191973</p>
+             */
+            public Builder bornTimestamp(Long bornTimestamp) {
+                this.bornTimestamp = bornTimestamp;
                 return this;
             }
 
@@ -386,7 +411,7 @@ public class ListTracesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The message key.</p>
+             * <p>The message keys.</p>
              */
             public Builder messageKeys(java.util.List<String> messageKeys) {
                 this.messageKeys = messageKeys;
@@ -397,7 +422,7 @@ public class ListTracesResponseBody extends TeaModel {
              * <p>The list of tags.</p>
              * 
              * <strong>example:</strong>
-             * <p>xx</p>
+             * <p>demo-tag</p>
              */
             public Builder messageTag(String messageTag) {
                 this.messageTag = messageTag;
@@ -531,7 +556,7 @@ public class ListTracesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The page size.</p>
+             * <p>The number of entries per page.</p>
              * 
              * <strong>example:</strong>
              * <p>10</p>

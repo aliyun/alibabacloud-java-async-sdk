@@ -145,7 +145,7 @@ public class GetConsumerGroupResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The fault code.</p>
+         * <p>The error code.</p>
          * 
          * <strong>example:</strong>
          * <p>InvalidConsumerGroupId</p>
@@ -156,7 +156,7 @@ public class GetConsumerGroupResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The returned result.</p>
+         * <p>The response data.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -164,7 +164,7 @@ public class GetConsumerGroupResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The dynamic fault code.</p>
+         * <p>The dynamic error code.</p>
          * 
          * <strong>example:</strong>
          * <p>ConsumerGroupId</p>
@@ -175,7 +175,7 @@ public class GetConsumerGroupResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The dynamic fault message.</p>
+         * <p>The dynamic error message.</p>
          * 
          * <strong>example:</strong>
          * <p>consumerGroupId</p>
@@ -197,7 +197,7 @@ public class GetConsumerGroupResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The fault message.</p>
+         * <p>The error message.</p>
          * 
          * <strong>example:</strong>
          * <p>Parameter consumerGroupId is invalid.</p>
@@ -208,7 +208,7 @@ public class GetConsumerGroupResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID. Each request has a unique ID, which can be used to troubleshoot and locate faults.</p>
+         * <p>The ID of the request. Each request ID is unique and can be used for troubleshooting.</p>
          * 
          * <strong>example:</strong>
          * <p>C7F94090-3358-506A-97DC-34BC803C****</p>
@@ -219,7 +219,7 @@ public class GetConsumerGroupResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the execute operation was successful.</p>
+         * <p>Indicates whether the request is successful.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -315,7 +315,7 @@ public class GetConsumerGroupResponseBody extends TeaModel {
 
             /**
              * <p>The dead-letter topic.</p>
-             * <p>If a consumer fails to consume a message due to an exception and the message still cannot be consumed after retries, the message is delivered to the dead-letter topic for subsequent business recovery or review. For more information, see <a href="https://help.aliyun.com/document_detail/440356.html">Consumption retry and dead-letter messages</a>.</p>
+             * <p>If a consumer fails to consume a message due to an exception and the message still fails after retries, the message is delivered to the dead-letter topic for subsequent business recovery or tracing. For more information, see <a href="https://help.aliyun.com/document_detail/440356.html">Consumption retries and dead-letter messages</a>.</p>
              * 
              * <strong>example:</strong>
              * <p>DLQ_mqtest</p>
@@ -326,10 +326,10 @@ public class GetConsumerGroupResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The fixed retry interval. Unit: seconds.</p>
+             * <p>The fixed retry interval. Unit: seconds. Valid values:</p>
              * <ul>
-             * <li>Concurrently (concurrent delivery): 10-1800</li>
-             * <li>Orderly (ordered delivery): 1-600</li>
+             * <li>Concurrently (concurrent delivery): 10 to 1800.</li>
+             * <li>Orderly (ordered delivery): 1 to 600.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -341,7 +341,7 @@ public class GetConsumerGroupResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The maximum number of retry attempts.</p>
+             * <p>The maximum number of retries.</p>
              * 
              * <strong>example:</strong>
              * <p>16</p>
@@ -352,7 +352,7 @@ public class GetConsumerGroupResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The retry policy type.</p>
+             * <p>The type of the retry policy.</p>
              * 
              * <strong>example:</strong>
              * <p>DefaultRetryPolicy</p>
@@ -383,7 +383,11 @@ public class GetConsumerGroupResponseBody extends TeaModel {
         private String consumerGroupId;
 
         @com.aliyun.core.annotation.NameInMap("createTime")
+        @Deprecated
         private String createTime;
+
+        @com.aliyun.core.annotation.NameInMap("createTimestamp")
+        private Long createTimestamp;
 
         @com.aliyun.core.annotation.NameInMap("deliveryOrderType")
         private String deliveryOrderType;
@@ -413,12 +417,17 @@ public class GetConsumerGroupResponseBody extends TeaModel {
         private String topicName;
 
         @com.aliyun.core.annotation.NameInMap("updateTime")
+        @Deprecated
         private String updateTime;
+
+        @com.aliyun.core.annotation.NameInMap("updateTimestamp")
+        private Long updateTimestamp;
 
         private Data(Builder builder) {
             this.consumeRetryPolicy = builder.consumeRetryPolicy;
             this.consumerGroupId = builder.consumerGroupId;
             this.createTime = builder.createTime;
+            this.createTimestamp = builder.createTimestamp;
             this.deliveryOrderType = builder.deliveryOrderType;
             this.exclusive = builder.exclusive;
             this.instanceId = builder.instanceId;
@@ -429,6 +438,7 @@ public class GetConsumerGroupResponseBody extends TeaModel {
             this.status = builder.status;
             this.topicName = builder.topicName;
             this.updateTime = builder.updateTime;
+            this.updateTimestamp = builder.updateTimestamp;
         }
 
         public static Builder builder() {
@@ -458,6 +468,13 @@ public class GetConsumerGroupResponseBody extends TeaModel {
          */
         public String getCreateTime() {
             return this.createTime;
+        }
+
+        /**
+         * @return createTimestamp
+         */
+        public Long getCreateTimestamp() {
+            return this.createTimestamp;
         }
 
         /**
@@ -530,10 +547,18 @@ public class GetConsumerGroupResponseBody extends TeaModel {
             return this.updateTime;
         }
 
+        /**
+         * @return updateTimestamp
+         */
+        public Long getUpdateTimestamp() {
+            return this.updateTimestamp;
+        }
+
         public static final class Builder {
             private ConsumeRetryPolicy consumeRetryPolicy; 
             private String consumerGroupId; 
             private String createTime; 
+            private Long createTimestamp; 
             private String deliveryOrderType; 
             private Boolean exclusive; 
             private String instanceId; 
@@ -544,6 +569,7 @@ public class GetConsumerGroupResponseBody extends TeaModel {
             private String status; 
             private String topicName; 
             private String updateTime; 
+            private Long updateTimestamp; 
 
             private Builder() {
             } 
@@ -552,6 +578,7 @@ public class GetConsumerGroupResponseBody extends TeaModel {
                 this.consumeRetryPolicy = model.consumeRetryPolicy;
                 this.consumerGroupId = model.consumerGroupId;
                 this.createTime = model.createTime;
+                this.createTimestamp = model.createTimestamp;
                 this.deliveryOrderType = model.deliveryOrderType;
                 this.exclusive = model.exclusive;
                 this.instanceId = model.instanceId;
@@ -562,10 +589,12 @@ public class GetConsumerGroupResponseBody extends TeaModel {
                 this.status = model.status;
                 this.topicName = model.topicName;
                 this.updateTime = model.updateTime;
+                this.updateTimestamp = model.updateTimestamp;
             } 
 
             /**
-             * <p>The consumption retry policy of the consumer group. For more information, see <a href="https://help.aliyun.com/document_detail/440356.html">Consumption retry</a>.</p>
+             * <p>The consumption retry policy of the consumer group. For more information, see
+             * <a href="https://help.aliyun.com/document_detail/440356.html">Consumption retries</a>.</p>
              */
             public Builder consumeRetryPolicy(ConsumeRetryPolicy consumeRetryPolicy) {
                 this.consumeRetryPolicy = consumeRetryPolicy;
@@ -584,7 +613,7 @@ public class GetConsumerGroupResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the consumer group was created, in the format of YYYY-MM-DD HH:mm:ss.</p>
+             * <p>The time when the consumer group was created. The time is in the YYYY-MM-DD HH:mm:ss format.</p>
              * 
              * <strong>example:</strong>
              * <p>2022-08-01 20:05:50</p>
@@ -595,7 +624,18 @@ public class GetConsumerGroupResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The delivery order of the consumer group.</p>
+             * <p>The creation time.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1794463760005</p>
+             */
+            public Builder createTimestamp(Long createTimestamp) {
+                this.createTimestamp = createTimestamp;
+                return this;
+            }
+
+            /**
+             * <p>The message delivery order of the consumer group.</p>
              * 
              * <strong>example:</strong>
              * <p>Concurrently</p>
@@ -606,7 +646,7 @@ public class GetConsumerGroupResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether exclusive consumption is enabled.</p>
+             * <p>Specifies whether exclusive consumption is enabled.</p>
              * 
              * <strong>example:</strong>
              * <p>false</p>
@@ -628,7 +668,7 @@ public class GetConsumerGroupResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The maximum TPS for consuming messages.</p>
+             * <p>The maximum transactions per second (TPS) for message consumption.</p>
              * 
              * <strong>example:</strong>
              * <p>2000</p>
@@ -639,9 +679,9 @@ public class GetConsumerGroupResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The consumption pattern. Valid values:</p>
+             * <p>The consumption mode. Valid values:</p>
              * <ul>
-             * <li>CLUSTERING: clustering consumption.</li>
+             * <li>CLUSTERING: Clustering consumption. </li>
              * <li>LITE_SELECTIVE: LITE_SELECTIVE.</li>
              * </ul>
              * 
@@ -654,7 +694,7 @@ public class GetConsumerGroupResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The region ID of the instance.</p>
+             * <p>The ID of the region to which the instance belongs.</p>
              * 
              * <strong>example:</strong>
              * <p>cn-hangzhou</p>
@@ -665,7 +705,7 @@ public class GetConsumerGroupResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The remarks of the consumer group.</p>
+             * <p>The remark of the consumer group.</p>
              * 
              * <strong>example:</strong>
              * <p>This is the remark for test.</p>
@@ -687,7 +727,7 @@ public class GetConsumerGroupResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The topic name for the lite type.</p>
+             * <p>The topic name of the LITE type.</p>
              * 
              * <strong>example:</strong>
              * <p>test1</p>
@@ -698,13 +738,24 @@ public class GetConsumerGroupResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the consumer group was last updated, in the format of YYYY-MM-DD HH:mm:ss.</p>
+             * <p>The time when the consumer group was last updated. The time is in the YYYY-MM-DD HH:mm:ss format.</p>
              * 
              * <strong>example:</strong>
              * <p>2022-08-01 20:05:50</p>
              */
             public Builder updateTime(String updateTime) {
                 this.updateTime = updateTime;
+                return this;
+            }
+
+            /**
+             * <p>The update time.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1794463760005</p>
+             */
+            public Builder updateTimestamp(Long updateTimestamp) {
+                this.updateTimestamp = updateTimestamp;
                 return this;
             }
 

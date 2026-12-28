@@ -121,7 +121,7 @@ public class ListMigrationsRequest extends Request {
          * <p>The filter conditions for the query.</p>
          * 
          * <strong>example:</strong>
-         * <p>xx</p>
+         * <p>demo-migration</p>
          */
         public Builder filter(String filter) {
             this.putQueryParameter("filter", filter);

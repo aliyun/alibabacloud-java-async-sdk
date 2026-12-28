@@ -202,7 +202,7 @@ public class ListMigrationOperationsRequest extends Request {
         }
 
         /**
-         * <p>The business status of the operation.</p>
+         * <p>The operation business status.</p>
          */
         public Builder businessStatus(java.util.List<String> businessStatus) {
             String businessStatusShrink = shrink(businessStatus, "businessStatus", "simple");
@@ -215,12 +215,12 @@ public class ListMigrationOperationsRequest extends Request {
          * <p>The filter conditions for the query.</p>
          * <blockquote>
          * <ul>
-         * <li>Supports filtering based on the operationKey, which is the topic name.</li>
+         * <li>Supports filtering by operationKey, which is the topic name.</li>
          * </ul>
          * </blockquote>
          * 
          * <strong>example:</strong>
-         * <p>xx</p>
+         * <p>normal-topic-1</p>
          */
         public Builder filter(String filter) {
             this.putQueryParameter("filter", filter);
@@ -264,7 +264,7 @@ public class ListMigrationOperationsRequest extends Request {
         }
 
         /**
-         * <p>The page number.</p>
+         * <p>The page number of the returned results.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -277,7 +277,7 @@ public class ListMigrationOperationsRequest extends Request {
         }
 
         /**
-         * <p>The number of entries per page.</p>
+         * <p>The number of entries to return per page.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

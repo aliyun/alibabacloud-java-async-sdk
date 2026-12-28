@@ -215,7 +215,7 @@ public class ListMessagesRequest extends Request {
         }
 
         /**
-         * <p>The end time of the query time range. Format: YYYY-MM-DD HH:mm:ss.</p>
+         * <p>The end time of the query time range, in the YYYY-MM-DD HH:mm:ss format.</p>
          * 
          * <strong>example:</strong>
          * <p>2024-09-09 09:00:00</p>
@@ -275,7 +275,7 @@ public class ListMessagesRequest extends Request {
         }
 
         /**
-         * <p>The page size. The maximum number of results to return per page.</p>
+         * <p>The page size, which specifies the maximum number of entries to return per page.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -287,8 +287,8 @@ public class ListMessagesRequest extends Request {
         }
 
         /**
-         * <p>The scroll ID for the request.</p>
-         * <p>You do not need to specify this parameter for the first page request. For subsequent page requests, specify this parameter based on the value returned from the first page.</p>
+         * <p>The scroll ID of the request.</p>
+         * <p>This parameter is not required for the first page. For subsequent pagination requests, include this parameter obtained from the response of the first page.</p>
          * 
          * <strong>example:</strong>
          * <p>B13D0B07-F24B-4790-88D8-D47A38063D00</p>
@@ -300,7 +300,7 @@ public class ListMessagesRequest extends Request {
         }
 
         /**
-         * <p>The start time of the query time range. Format: YYYY-MM-DD HH:mm:ss.</p>
+         * <p>The start time of the query time range, in the YYYY-MM-DD HH:mm:ss format.</p>
          * 
          * <strong>example:</strong>
          * <p>2024-09-09 08:00:00</p>

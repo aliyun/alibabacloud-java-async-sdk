@@ -156,7 +156,7 @@ public class ListRegionsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The returned data.</p>
+         * <p>The response data.</p>
          */
         public Builder data(java.util.List<Data> data) {
             this.data = data;
@@ -291,7 +291,7 @@ public class ListRegionsResponseBody extends TeaModel {
              * <p>The tag code.</p>
              * 
              * <strong>example:</strong>
-             * <p>xx</p>
+             * <p>SUPPORT_ROCKETMQ_V5</p>
              */
             public Builder tagCode(String tagCode) {
                 this.tagCode = tagCode;
@@ -324,7 +324,11 @@ public class ListRegionsResponseBody extends TeaModel {
      */
     public static class Data extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("createTime")
+        @Deprecated
         private String createTime;
+
+        @com.aliyun.core.annotation.NameInMap("createTimestamp")
+        private Long createTimestamp;
 
         @com.aliyun.core.annotation.NameInMap("regionId")
         private String regionId;
@@ -342,16 +346,22 @@ public class ListRegionsResponseBody extends TeaModel {
         private java.util.List<Tags> tags;
 
         @com.aliyun.core.annotation.NameInMap("updateTime")
+        @Deprecated
         private String updateTime;
+
+        @com.aliyun.core.annotation.NameInMap("updateTimestamp")
+        private Long updateTimestamp;
 
         private Data(Builder builder) {
             this.createTime = builder.createTime;
+            this.createTimestamp = builder.createTimestamp;
             this.regionId = builder.regionId;
             this.regionName = builder.regionName;
             this.supportRocketmqV4 = builder.supportRocketmqV4;
             this.supportRocketmqV5 = builder.supportRocketmqV5;
             this.tags = builder.tags;
             this.updateTime = builder.updateTime;
+            this.updateTimestamp = builder.updateTimestamp;
         }
 
         public static Builder builder() {
@@ -367,6 +377,13 @@ public class ListRegionsResponseBody extends TeaModel {
          */
         public String getCreateTime() {
             return this.createTime;
+        }
+
+        /**
+         * @return createTimestamp
+         */
+        public Long getCreateTimestamp() {
+            return this.createTimestamp;
         }
 
         /**
@@ -411,36 +428,58 @@ public class ListRegionsResponseBody extends TeaModel {
             return this.updateTime;
         }
 
+        /**
+         * @return updateTimestamp
+         */
+        public Long getUpdateTimestamp() {
+            return this.updateTimestamp;
+        }
+
         public static final class Builder {
             private String createTime; 
+            private Long createTimestamp; 
             private String regionId; 
             private String regionName; 
             private Boolean supportRocketmqV4; 
             private Boolean supportRocketmqV5; 
             private java.util.List<Tags> tags; 
             private String updateTime; 
+            private Long updateTimestamp; 
 
             private Builder() {
             } 
 
             private Builder(Data model) {
                 this.createTime = model.createTime;
+                this.createTimestamp = model.createTimestamp;
                 this.regionId = model.regionId;
                 this.regionName = model.regionName;
                 this.supportRocketmqV4 = model.supportRocketmqV4;
                 this.supportRocketmqV5 = model.supportRocketmqV5;
                 this.tags = model.tags;
                 this.updateTime = model.updateTime;
+                this.updateTimestamp = model.updateTimestamp;
             } 
 
             /**
-             * <p>The creation time, in the format of YYYY-MM-DD HH:mm:ss.</p>
+             * <p>The creation time. The format is YYYY-MM-DD HH:mm:ss.</p>
              * 
              * <strong>example:</strong>
              * <p>2022-08-01 20:05:50</p>
              */
             public Builder createTime(String createTime) {
                 this.createTime = createTime;
+                return this;
+            }
+
+            /**
+             * <p>The creation timestamp.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1794468399909</p>
+             */
+            public Builder createTimestamp(Long createTimestamp) {
+                this.createTimestamp = createTimestamp;
                 return this;
             }
 
@@ -456,7 +495,7 @@ public class ListRegionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The Chinese name of the region, such as Hangzhou.</p>
+             * <p>The region name in Chinese, such as Hangzhou.</p>
              * 
              * <strong>example:</strong>
              * <p>杭州</p>
@@ -467,7 +506,7 @@ public class ListRegionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether RocketMQ V4 is activated.</p>
+             * <p>Indicates whether Message Queue for Apache RocketMQ version 4.0 is supported.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -478,7 +517,7 @@ public class ListRegionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether RocketMQ V5 is activated.</p>
+             * <p>Indicates whether Message Queue for Apache RocketMQ version 5.0 is supported.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -497,13 +536,24 @@ public class ListRegionsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The update time, in the format of YYYY-MM-DD HH:mm:ss.</p>
+             * <p>The update time. The format is YYYY-MM-DD HH:mm:ss.</p>
              * 
              * <strong>example:</strong>
              * <p>2022-08-01 20:05:50</p>
              */
             public Builder updateTime(String updateTime) {
                 this.updateTime = updateTime;
+                return this;
+            }
+
+            /**
+             * <p>The creation timestamp.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1794468399909</p>
+             */
+            public Builder updateTimestamp(Long updateTimestamp) {
+                this.updateTimestamp = updateTimestamp;
                 return this;
             }
 

@@ -131,7 +131,7 @@ public class ListDisasterRecoveryItemsRequest extends Request {
         }
 
         /**
-         * <p>The filter condition. Filters by topicName.</p>
+         * <p>The filter condition used to filter results by topic name.</p>
          * 
          * <strong>example:</strong>
          * <p>topic_test</p>
@@ -143,7 +143,7 @@ public class ListDisasterRecoveryItemsRequest extends Request {
         }
 
         /**
-         * <p>The page number of the results to return.</p>
+         * <p>The page number of the returned results.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -155,7 +155,7 @@ public class ListDisasterRecoveryItemsRequest extends Request {
         }
 
         /**
-         * <p>The maximum number of results to return per page.</p>
+         * <p>The number of entries to return per page.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -167,7 +167,7 @@ public class ListDisasterRecoveryItemsRequest extends Request {
         }
 
         /**
-         * <p>The topic name.</p>
+         * <p>The name of the topic.</p>
          * 
          * <strong>example:</strong>
          * <p>topic-test284</p>

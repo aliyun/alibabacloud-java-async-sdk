@@ -156,7 +156,7 @@ public class ListInstancesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The response result.</p>
+         * <p>The response data.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -208,7 +208,7 @@ public class ListInstancesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID. Each request has a unique ID that you can use to troubleshoot and locate issues.</p>
+         * <p>The request ID. Each request ID is unique and can be used for troubleshooting and issue resolution.</p>
          * 
          * <strong>example:</strong>
          * <p>84445A20-2B50-5306-A3C0-AF99FC1833C6</p>
@@ -219,7 +219,7 @@ public class ListInstancesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the operation was successful.</p>
+         * <p>Indicates whether the operation is successful.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -288,10 +288,10 @@ public class ListInstancesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The capacity mode. Valid values:</p>
+             * <p>The capacity pattern. Valid values:</p>
              * <ul>
-             * <li>provisioned: reserved capacity with elastic scaling.</li>
-             * <li>ondemand: pay-as-you-go.</li>
+             * <li>provisioned: Provisioned and elastic.</li>
+             * <li>ondemand: Pay-as-you-go.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -303,14 +303,14 @@ public class ListInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Specifies whether the message trace feature is enabled.</p>
+             * <p>Specifies whether the message trace feature is enabled. Valid values:</p>
              * <ul>
              * <li>true: The message trace feature is enabled.</li>
              * <li>false: The message trace feature is disabled.</li>
              * </ul>
-             * <p>&lt;props=&quot;intl&quot;&gt;This parameter does not take effect. Regardless of whether this parameter is enabled, the instance supports the message trace feature by default.
-             * &lt;props=&quot;china&quot;&gt;This parameter takes effect only for Serverless instances. If the message trace feature is enabled, message trace fees are incurred. For more information about billing, see <a href="https://help.aliyun.com/document_detail/2586280.html">Serverless billing description</a>.</p>
-             * <p>&lt;props=&quot;china&quot;&gt;For pay-as-you-go and subscription instances, this parameter does not take effect. Regardless of whether this parameter is enabled, the message trace feature is supported by default.</p>
+             * <p>&lt;props=&quot;intl&quot;&gt;This parameter does not take effect. The instance supports the message trace feature by default regardless of the parameter value.
+             * &lt;props=&quot;china&quot;&gt;This parameter takes effect only for serverless instances. If the message trace feature is enabled, message trace fees are incurred. For more information about billing, see <a href="https://help.aliyun.com/document_detail/2586280.html">Serverless billing</a>.</p>
+             * <p>&lt;props=&quot;china&quot;&gt;This parameter does not take effect for pay-as-you-go and subscription instances. These instances support the message trace feature by default regardless of the parameter value.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -419,10 +419,24 @@ public class ListInstancesResponseBody extends TeaModel {
         private String commodityCode;
 
         @com.aliyun.core.annotation.NameInMap("createTime")
+        @Deprecated
         private String createTime;
 
+        @com.aliyun.core.annotation.NameInMap("createTimestamp")
+        private Long createTimestamp;
+
         @com.aliyun.core.annotation.NameInMap("expireTime")
+        @Deprecated
         private String expireTime;
+
+        @com.aliyun.core.annotation.NameInMap("expireTimestamp")
+        private Long expireTimestamp;
+
+        @com.aliyun.core.annotation.NameInMap("gmtEndTimestamp")
+        private Long gmtEndTimestamp;
+
+        @com.aliyun.core.annotation.NameInMap("gmtStartTimestamp")
+        private Long gmtStartTimestamp;
 
         @com.aliyun.core.annotation.NameInMap("groupCount")
         private Long groupCount;
@@ -443,7 +457,11 @@ public class ListInstancesResponseBody extends TeaModel {
         private String regionId;
 
         @com.aliyun.core.annotation.NameInMap("releaseTime")
+        @Deprecated
         private String releaseTime;
+
+        @com.aliyun.core.annotation.NameInMap("releaseTimestamp")
+        private Long releaseTimestamp;
 
         @com.aliyun.core.annotation.NameInMap("remark")
         private String remark;
@@ -458,7 +476,11 @@ public class ListInstancesResponseBody extends TeaModel {
         private String serviceCode;
 
         @com.aliyun.core.annotation.NameInMap("startTime")
+        @Deprecated
         private String startTime;
+
+        @com.aliyun.core.annotation.NameInMap("startTimestamp")
+        private Long startTimestamp;
 
         @com.aliyun.core.annotation.NameInMap("status")
         private String status;
@@ -473,7 +495,11 @@ public class ListInstancesResponseBody extends TeaModel {
         private Long topicCount;
 
         @com.aliyun.core.annotation.NameInMap("updateTime")
+        @Deprecated
         private String updateTime;
+
+        @com.aliyun.core.annotation.NameInMap("updateTimestamp")
+        private Long updateTimestamp;
 
         @com.aliyun.core.annotation.NameInMap("userId")
         private String userId;
@@ -481,7 +507,11 @@ public class ListInstancesResponseBody extends TeaModel {
         private List(Builder builder) {
             this.commodityCode = builder.commodityCode;
             this.createTime = builder.createTime;
+            this.createTimestamp = builder.createTimestamp;
             this.expireTime = builder.expireTime;
+            this.expireTimestamp = builder.expireTimestamp;
+            this.gmtEndTimestamp = builder.gmtEndTimestamp;
+            this.gmtStartTimestamp = builder.gmtStartTimestamp;
             this.groupCount = builder.groupCount;
             this.instanceId = builder.instanceId;
             this.instanceName = builder.instanceName;
@@ -489,16 +519,19 @@ public class ListInstancesResponseBody extends TeaModel {
             this.productInfo = builder.productInfo;
             this.regionId = builder.regionId;
             this.releaseTime = builder.releaseTime;
+            this.releaseTimestamp = builder.releaseTimestamp;
             this.remark = builder.remark;
             this.resourceGroupId = builder.resourceGroupId;
             this.seriesCode = builder.seriesCode;
             this.serviceCode = builder.serviceCode;
             this.startTime = builder.startTime;
+            this.startTimestamp = builder.startTimestamp;
             this.status = builder.status;
             this.subSeriesCode = builder.subSeriesCode;
             this.tags = builder.tags;
             this.topicCount = builder.topicCount;
             this.updateTime = builder.updateTime;
+            this.updateTimestamp = builder.updateTimestamp;
             this.userId = builder.userId;
         }
 
@@ -525,10 +558,38 @@ public class ListInstancesResponseBody extends TeaModel {
         }
 
         /**
+         * @return createTimestamp
+         */
+        public Long getCreateTimestamp() {
+            return this.createTimestamp;
+        }
+
+        /**
          * @return expireTime
          */
         public String getExpireTime() {
             return this.expireTime;
+        }
+
+        /**
+         * @return expireTimestamp
+         */
+        public Long getExpireTimestamp() {
+            return this.expireTimestamp;
+        }
+
+        /**
+         * @return gmtEndTimestamp
+         */
+        public Long getGmtEndTimestamp() {
+            return this.gmtEndTimestamp;
+        }
+
+        /**
+         * @return gmtStartTimestamp
+         */
+        public Long getGmtStartTimestamp() {
+            return this.gmtStartTimestamp;
         }
 
         /**
@@ -581,6 +642,13 @@ public class ListInstancesResponseBody extends TeaModel {
         }
 
         /**
+         * @return releaseTimestamp
+         */
+        public Long getReleaseTimestamp() {
+            return this.releaseTimestamp;
+        }
+
+        /**
          * @return remark
          */
         public String getRemark() {
@@ -613,6 +681,13 @@ public class ListInstancesResponseBody extends TeaModel {
          */
         public String getStartTime() {
             return this.startTime;
+        }
+
+        /**
+         * @return startTimestamp
+         */
+        public Long getStartTimestamp() {
+            return this.startTimestamp;
         }
 
         /**
@@ -651,6 +726,13 @@ public class ListInstancesResponseBody extends TeaModel {
         }
 
         /**
+         * @return updateTimestamp
+         */
+        public Long getUpdateTimestamp() {
+            return this.updateTimestamp;
+        }
+
+        /**
          * @return userId
          */
         public String getUserId() {
@@ -660,7 +742,11 @@ public class ListInstancesResponseBody extends TeaModel {
         public static final class Builder {
             private String commodityCode; 
             private String createTime; 
+            private Long createTimestamp; 
             private String expireTime; 
+            private Long expireTimestamp; 
+            private Long gmtEndTimestamp; 
+            private Long gmtStartTimestamp; 
             private Long groupCount; 
             private String instanceId; 
             private String instanceName; 
@@ -668,16 +754,19 @@ public class ListInstancesResponseBody extends TeaModel {
             private ProductInfo productInfo; 
             private String regionId; 
             private String releaseTime; 
+            private Long releaseTimestamp; 
             private String remark; 
             private String resourceGroupId; 
             private String seriesCode; 
             private String serviceCode; 
             private String startTime; 
+            private Long startTimestamp; 
             private String status; 
             private String subSeriesCode; 
             private java.util.List<Tags> tags; 
             private Long topicCount; 
             private String updateTime; 
+            private Long updateTimestamp; 
             private String userId; 
 
             private Builder() {
@@ -686,7 +775,11 @@ public class ListInstancesResponseBody extends TeaModel {
             private Builder(List model) {
                 this.commodityCode = model.commodityCode;
                 this.createTime = model.createTime;
+                this.createTimestamp = model.createTimestamp;
                 this.expireTime = model.expireTime;
+                this.expireTimestamp = model.expireTimestamp;
+                this.gmtEndTimestamp = model.gmtEndTimestamp;
+                this.gmtStartTimestamp = model.gmtStartTimestamp;
                 this.groupCount = model.groupCount;
                 this.instanceId = model.instanceId;
                 this.instanceName = model.instanceName;
@@ -694,21 +787,24 @@ public class ListInstancesResponseBody extends TeaModel {
                 this.productInfo = model.productInfo;
                 this.regionId = model.regionId;
                 this.releaseTime = model.releaseTime;
+                this.releaseTimestamp = model.releaseTimestamp;
                 this.remark = model.remark;
                 this.resourceGroupId = model.resourceGroupId;
                 this.seriesCode = model.seriesCode;
                 this.serviceCode = model.serviceCode;
                 this.startTime = model.startTime;
+                this.startTimestamp = model.startTimestamp;
                 this.status = model.status;
                 this.subSeriesCode = model.subSeriesCode;
                 this.tags = model.tags;
                 this.topicCount = model.topicCount;
                 this.updateTime = model.updateTime;
+                this.updateTimestamp = model.updateTimestamp;
                 this.userId = model.userId;
             } 
 
             /**
-             * <p>The commodity code of the ApsaraMQ for RocketMQ 5.x series instance, such as ons_rmqsub_public_cn.</p>
+             * <p>The commodity code of the MSMQ queue RocketMQ 5.x series instance, such as ons_rmqsub_public_cn.</p>
              * 
              * <strong>example:</strong>
              * <p>ons_rmqsub_public_cn</p>
@@ -719,7 +815,7 @@ public class ListInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the instance version was last updated, in YYYY-MM-DD HH:mm:ss format.</p>
+             * <p>The time when the instance version was updated. The format is YYYY-MM-DD HH:mm:ss.</p>
              * 
              * <strong>example:</strong>
              * <p>2022-08-01 00:00:00</p>
@@ -730,13 +826,57 @@ public class ListInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the instance expires, in YYYY-MM-DD HH:mm:ss format.</p>
+             * <p>The creation timestamp.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1794463060974</p>
+             */
+            public Builder createTimestamp(Long createTimestamp) {
+                this.createTimestamp = createTimestamp;
+                return this;
+            }
+
+            /**
+             * <p>The time when the instance expires. The format is YYYY-MM-DD HH:mm:ss.</p>
              * 
              * <strong>example:</strong>
              * <p>2022-09-01 00:00:00</p>
              */
             public Builder expireTime(String expireTime) {
                 this.expireTime = expireTime;
+                return this;
+            }
+
+            /**
+             * <p>The time when the instance expires.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1794463060974</p>
+             */
+            public Builder expireTimestamp(Long expireTimestamp) {
+                this.expireTimestamp = expireTimestamp;
+                return this;
+            }
+
+            /**
+             * <p>The version end timestamp.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1797411322000</p>
+             */
+            public Builder gmtEndTimestamp(Long gmtEndTimestamp) {
+                this.gmtEndTimestamp = gmtEndTimestamp;
+                return this;
+            }
+
+            /**
+             * <p>The version start timestamp.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1797324922000</p>
+             */
+            public Builder gmtStartTimestamp(Long gmtStartTimestamp) {
+                this.gmtStartTimestamp = gmtStartTimestamp;
                 return this;
             }
 
@@ -776,8 +916,8 @@ public class ListInstancesResponseBody extends TeaModel {
             /**
              * <p>The billing method of the instance. Valid values:</p>
              * <ul>
-             * <li>PayAsYouGo: pay-as-you-go (postpaid).</li>
-             * <li>Subscription: subscription (prepaid).</li>
+             * <li>PayAsYouGo: Pay-as-you-go.</li>
+             * <li>Subscription: Subscription.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -808,7 +948,7 @@ public class ListInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the instance was released, in YYYY-MM-DD HH:mm:ss format.</p>
+             * <p>The time when the instance is released. The format is YYYY-MM-DD HH:mm:ss.</p>
              * 
              * <strong>example:</strong>
              * <p>2022-09-07 00:00:00</p>
@@ -819,7 +959,18 @@ public class ListInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The remarks for the instance.</p>
+             * <p>The instance release time.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1794463060974</p>
+             */
+            public Builder releaseTimestamp(Long releaseTimestamp) {
+                this.releaseTimestamp = releaseTimestamp;
+                return this;
+            }
+
+            /**
+             * <p>The remarks of the instance.</p>
              * 
              * <strong>example:</strong>
              * <p>This is remark for instance.</p>
@@ -847,7 +998,7 @@ public class ListInstancesResponseBody extends TeaModel {
              * <li>ultimate: Platinum Edition.</li>
              * <li>professional: Professional Edition.</li>
              * <li>shared: Shared Edition.</li>
-             * <li>dedicated: Dedicated Edition.</li>
+             * <li>dedicated: Exclusive Edition.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -859,7 +1010,7 @@ public class ListInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The service code of the instance. The service code for ApsaraMQ for RocketMQ is rmq.</p>
+             * <p>The service encoding of the instance. The service encoding for MSMQ queue RocketMQ is rmq.</p>
              * 
              * <strong>example:</strong>
              * <p>rmq</p>
@@ -870,13 +1021,24 @@ public class ListInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the instance was created, in YYYY-MM-DD HH:mm:ss format.</p>
+             * <p>The time when the instance was created. The format is YYYY-MM-DD HH:mm:ss.</p>
              * 
              * <strong>example:</strong>
              * <p>2022-08-01 00:00:00</p>
              */
             public Builder startTime(String startTime) {
                 this.startTime = startTime;
+                return this;
+            }
+
+            /**
+             * <p>The instance start time.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1794463060974</p>
+             */
+            public Builder startTimestamp(Long startTimestamp) {
+                this.startTimestamp = startTimestamp;
                 return this;
             }
 
@@ -901,9 +1063,9 @@ public class ListInstancesResponseBody extends TeaModel {
             /**
              * <p>The sub-series code of the instance. Valid values:</p>
              * <ul>
-             * <li>cluster_ha: cluster high-availability edition.</li>
-             * <li>single_node: single-node edition.</li>
-             * <li>serverless: serverless edition.</li>
+             * <li>cluster_ha: Cluster High-availability Edition.</li>
+             * <li>single_node: Single-node Edition.</li>
+             * <li>serverless: Serverless Edition.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -915,7 +1077,7 @@ public class ListInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The resource tag list.</p>
+             * <p>The list of resource tags.</p>
              */
             public Builder tags(java.util.List<Tags> tags) {
                 this.tags = tags;
@@ -934,7 +1096,7 @@ public class ListInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the instance was last modified, in YYYY-MM-DD HH:mm:ss format.</p>
+             * <p>The time when the instance was last modified. The format is YYYY-MM-DD HH:mm:ss.</p>
              * 
              * <strong>example:</strong>
              * <p>2022-08-02 00:00:00</p>
@@ -945,7 +1107,18 @@ public class ListInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the user to whom the instance belongs.</p>
+             * <p>The modification timestamp.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1794463060974</p>
+             */
+            public Builder updateTimestamp(Long updateTimestamp) {
+                this.updateTimestamp = updateTimestamp;
+                return this;
+            }
+
+            /**
+             * <p>The ID of the user who owns the instance.</p>
              * 
              * <strong>example:</strong>
              * <p>6W0xz2uPfiwp****</p>
@@ -1041,7 +1214,7 @@ public class ListInstancesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The paged data.</p>
+             * <p>The paginated data.</p>
              */
             public Builder list(java.util.List<List> list) {
                 this.list = list;

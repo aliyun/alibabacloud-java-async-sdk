@@ -156,7 +156,7 @@ public class ListMigrationOperationsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The returned data.</p>
+         * <p>The response data.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -369,7 +369,11 @@ public class ListMigrationOperationsResponseBody extends TeaModel {
         private String businessStatus;
 
         @com.aliyun.core.annotation.NameInMap("createTime")
+        @Deprecated
         private String createTime;
+
+        @com.aliyun.core.annotation.NameInMap("createTimestamp")
+        private Long createTimestamp;
 
         @com.aliyun.core.annotation.NameInMap("migrationId")
         private Long migrationId;
@@ -396,11 +400,16 @@ public class ListMigrationOperationsResponseBody extends TeaModel {
         private String stageType;
 
         @com.aliyun.core.annotation.NameInMap("updateTime")
+        @Deprecated
         private String updateTime;
+
+        @com.aliyun.core.annotation.NameInMap("updateTimestamp")
+        private Long updateTimestamp;
 
         private List(Builder builder) {
             this.businessStatus = builder.businessStatus;
             this.createTime = builder.createTime;
+            this.createTimestamp = builder.createTimestamp;
             this.migrationId = builder.migrationId;
             this.operationId = builder.operationId;
             this.operationKey = builder.operationKey;
@@ -410,6 +419,7 @@ public class ListMigrationOperationsResponseBody extends TeaModel {
             this.operationType = builder.operationType;
             this.stageType = builder.stageType;
             this.updateTime = builder.updateTime;
+            this.updateTimestamp = builder.updateTimestamp;
         }
 
         public static Builder builder() {
@@ -432,6 +442,13 @@ public class ListMigrationOperationsResponseBody extends TeaModel {
          */
         public String getCreateTime() {
             return this.createTime;
+        }
+
+        /**
+         * @return createTimestamp
+         */
+        public Long getCreateTimestamp() {
+            return this.createTimestamp;
         }
 
         /**
@@ -497,9 +514,17 @@ public class ListMigrationOperationsResponseBody extends TeaModel {
             return this.updateTime;
         }
 
+        /**
+         * @return updateTimestamp
+         */
+        public Long getUpdateTimestamp() {
+            return this.updateTimestamp;
+        }
+
         public static final class Builder {
             private String businessStatus; 
             private String createTime; 
+            private Long createTimestamp; 
             private Long migrationId; 
             private Long operationId; 
             private String operationKey; 
@@ -509,6 +534,7 @@ public class ListMigrationOperationsResponseBody extends TeaModel {
             private String operationType; 
             private String stageType; 
             private String updateTime; 
+            private Long updateTimestamp; 
 
             private Builder() {
             } 
@@ -516,6 +542,7 @@ public class ListMigrationOperationsResponseBody extends TeaModel {
             private Builder(List model) {
                 this.businessStatus = model.businessStatus;
                 this.createTime = model.createTime;
+                this.createTimestamp = model.createTimestamp;
                 this.migrationId = model.migrationId;
                 this.operationId = model.operationId;
                 this.operationKey = model.operationKey;
@@ -525,6 +552,7 @@ public class ListMigrationOperationsResponseBody extends TeaModel {
                 this.operationType = model.operationType;
                 this.stageType = model.stageType;
                 this.updateTime = model.updateTime;
+                this.updateTimestamp = model.updateTimestamp;
             } 
 
             /**
@@ -550,7 +578,18 @@ public class ListMigrationOperationsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The migration ID.</p>
+             * <p>The creation time.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1794465989911</p>
+             */
+            public Builder createTimestamp(Long createTimestamp) {
+                this.createTimestamp = createTimestamp;
+                return this;
+            }
+
+            /**
+             * <p>The ID of the migration.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -561,7 +600,7 @@ public class ListMigrationOperationsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The migration operation ID.</p>
+             * <p>The ID of the migration operation.</p>
              * 
              * <strong>example:</strong>
              * <p>183</p>
@@ -626,7 +665,7 @@ public class ListMigrationOperationsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The migration stage type.</p>
+             * <p>The type of the migration stage.</p>
              * 
              * <strong>example:</strong>
              * <p>MIGRATE_MESSAGE</p>
@@ -644,6 +683,17 @@ public class ListMigrationOperationsResponseBody extends TeaModel {
              */
             public Builder updateTime(String updateTime) {
                 this.updateTime = updateTime;
+                return this;
+            }
+
+            /**
+             * <p>The creation time.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1794465989911</p>
+             */
+            public Builder updateTimestamp(Long updateTimestamp) {
+                this.updateTimestamp = updateTimestamp;
                 return this;
             }
 
@@ -752,7 +802,7 @@ public class ListMigrationOperationsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The page size.</p>
+             * <p>The number of entries per page.</p>
              * 
              * <strong>example:</strong>
              * <p>10</p>

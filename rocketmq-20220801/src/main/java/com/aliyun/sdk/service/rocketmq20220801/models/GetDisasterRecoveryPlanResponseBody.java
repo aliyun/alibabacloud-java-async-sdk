@@ -615,7 +615,7 @@ public class GetDisasterRecoveryPlanResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The message filtering property.</p>
+             * <p>The message filtering properties.</p>
              */
             public Builder messageProperty(MessageProperty messageProperty) {
                 this.messageProperty = messageProperty;
@@ -717,7 +717,11 @@ public class GetDisasterRecoveryPlanResponseBody extends TeaModel {
         private Boolean autoSyncCheckpoint;
 
         @com.aliyun.core.annotation.NameInMap("createTime")
+        @Deprecated
         private String createTime;
+
+        @com.aliyun.core.annotation.NameInMap("createTimestamp")
+        private Long createTimestamp;
 
         @com.aliyun.core.annotation.NameInMap("extInfo")
         private java.util.Map<String, String> extInfo;
@@ -744,11 +748,16 @@ public class GetDisasterRecoveryPlanResponseBody extends TeaModel {
         private Boolean syncCheckpointEnabled;
 
         @com.aliyun.core.annotation.NameInMap("updateTime")
+        @Deprecated
         private String updateTime;
+
+        @com.aliyun.core.annotation.NameInMap("updateTimestamp")
+        private Long updateTimestamp;
 
         private Data(Builder builder) {
             this.autoSyncCheckpoint = builder.autoSyncCheckpoint;
             this.createTime = builder.createTime;
+            this.createTimestamp = builder.createTimestamp;
             this.extInfo = builder.extInfo;
             this.instances = builder.instances;
             this.planDesc = builder.planDesc;
@@ -758,6 +767,7 @@ public class GetDisasterRecoveryPlanResponseBody extends TeaModel {
             this.planType = builder.planType;
             this.syncCheckpointEnabled = builder.syncCheckpointEnabled;
             this.updateTime = builder.updateTime;
+            this.updateTimestamp = builder.updateTimestamp;
         }
 
         public static Builder builder() {
@@ -780,6 +790,13 @@ public class GetDisasterRecoveryPlanResponseBody extends TeaModel {
          */
         public String getCreateTime() {
             return this.createTime;
+        }
+
+        /**
+         * @return createTimestamp
+         */
+        public Long getCreateTimestamp() {
+            return this.createTimestamp;
         }
 
         /**
@@ -845,9 +862,17 @@ public class GetDisasterRecoveryPlanResponseBody extends TeaModel {
             return this.updateTime;
         }
 
+        /**
+         * @return updateTimestamp
+         */
+        public Long getUpdateTimestamp() {
+            return this.updateTimestamp;
+        }
+
         public static final class Builder {
             private Boolean autoSyncCheckpoint; 
             private String createTime; 
+            private Long createTimestamp; 
             private java.util.Map<String, String> extInfo; 
             private java.util.List<Instances> instances; 
             private String planDesc; 
@@ -857,6 +882,7 @@ public class GetDisasterRecoveryPlanResponseBody extends TeaModel {
             private String planType; 
             private Boolean syncCheckpointEnabled; 
             private String updateTime; 
+            private Long updateTimestamp; 
 
             private Builder() {
             } 
@@ -864,6 +890,7 @@ public class GetDisasterRecoveryPlanResponseBody extends TeaModel {
             private Builder(Data model) {
                 this.autoSyncCheckpoint = model.autoSyncCheckpoint;
                 this.createTime = model.createTime;
+                this.createTimestamp = model.createTimestamp;
                 this.extInfo = model.extInfo;
                 this.instances = model.instances;
                 this.planDesc = model.planDesc;
@@ -873,12 +900,13 @@ public class GetDisasterRecoveryPlanResponseBody extends TeaModel {
                 this.planType = model.planType;
                 this.syncCheckpointEnabled = model.syncCheckpointEnabled;
                 this.updateTime = model.updateTime;
+                this.updateTimestamp = model.updateTimestamp;
             } 
 
             /**
              * <p>Specifies whether automatic synchronization of consumer offsets is enabled.</p>
              * <blockquote>
-             * <p>This parameter takes effect only when consumer offset synchronization is enabled. That is, the <code>syncCheckpointEnabled</code> field is set to true.</p>
+             * <p>This parameter takes effect only when consumer offset synchronization is enabled, which means the <code>syncCheckpointEnabled</code> field is set to true.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -890,13 +918,24 @@ public class GetDisasterRecoveryPlanResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The creation time. The time is in the YYYY-MM-DD HH:mm:ss format.</p>
+             * <p>The creation time. The format is YYYY-MM-DD HH:mm:ss.</p>
              * 
              * <strong>example:</strong>
              * <p>2022-08-01 20:05:50</p>
              */
             public Builder createTime(String createTime) {
                 this.createTime = createTime;
+                return this;
+            }
+
+            /**
+             * <p>The creation timestamp.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1794467522889</p>
+             */
+            public Builder createTimestamp(Long createTimestamp) {
+                this.createTimestamp = createTimestamp;
                 return this;
             }
 
@@ -952,9 +991,9 @@ public class GetDisasterRecoveryPlanResponseBody extends TeaModel {
             /**
              * <p>The status of the plan. Valid values:</p>
              * <ul>
-             * <li>CREATED: Created.</li>
-             * <li>RUNNING: Running.</li>
-             * <li>DELETED: Deleted.</li>
+             * <li>CREATED: created.</li>
+             * <li>RUNNING: running.</li>
+             * <li>DELETED: deleted.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -968,8 +1007,8 @@ public class GetDisasterRecoveryPlanResponseBody extends TeaModel {
             /**
              * <p>The type of the plan. Valid values:</p>
              * <ul>
-             * <li>ACTIVE_PASSIVE: One-way backup.</li>
-             * <li>ACTIVE_ACTIVE: Two-way backup.</li>
+             * <li>ACTIVE_PASSIVE: one-way backup.</li>
+             * <li>ACTIVE_ACTIVE: two-way backup.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -992,13 +1031,24 @@ public class GetDisasterRecoveryPlanResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The update time. The time is in the YYYY-MM-DD HH:mm:ss format.</p>
+             * <p>The update time. The format is YYYY-MM-DD HH:mm:ss.</p>
              * 
              * <strong>example:</strong>
              * <p>2022-08-01 20:05:50</p>
              */
             public Builder updateTime(String updateTime) {
                 this.updateTime = updateTime;
+                return this;
+            }
+
+            /**
+             * <p>The update timestamp.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1794467522889</p>
+             */
+            public Builder updateTimestamp(Long updateTimestamp) {
+                this.updateTimestamp = updateTimestamp;
                 return this;
             }
 

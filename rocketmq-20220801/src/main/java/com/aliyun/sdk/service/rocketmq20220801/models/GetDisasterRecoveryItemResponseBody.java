@@ -158,7 +158,7 @@ public class GetDisasterRecoveryItemResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The details of the access denial. This parameter is returned only when the user is denied access due to lack of RAM permissions.</p>
+         * <p>The details of the access denial. This parameter is returned only when user access is denied because the RAM user does not have the required permissions.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;AuthAction&quot;:&quot;rocketmq:GetDisasterRecoveryItem&quot;,&quot;AuthPrincipalType&quot;:&quot;SubUser&quot;,&quot;NoPermissionType&quot;:&quot;ImplicitDeny&quot;,&quot;PolicyType&quot;:&quot;AccountLevelIdentityBasedPolicy&quot;}</p>
@@ -376,7 +376,7 @@ public class GetDisasterRecoveryItemResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The order in which messages are delivered to the target instance. Valid values for this parameter:</p>
+             * <p>The order in which messages are delivered to the target instance. Valid values of the parameter:</p>
              * <ul>
              * <li>Concurrently: Concurrent delivery.</li>
              * <li>Orderly: Ordered delivery.</li>
@@ -449,7 +449,11 @@ public class GetDisasterRecoveryItemResponseBody extends TeaModel {
      */
     public static class Data extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("createTime")
+        @Deprecated
         private String createTime;
+
+        @com.aliyun.core.annotation.NameInMap("createTimestamp")
+        private Long createTimestamp;
 
         @com.aliyun.core.annotation.NameInMap("extInfo")
         private java.util.Map<String, String> extInfo;
@@ -467,16 +471,22 @@ public class GetDisasterRecoveryItemResponseBody extends TeaModel {
         private java.util.List<Topics> topics;
 
         @com.aliyun.core.annotation.NameInMap("updateTime")
+        @Deprecated
         private String updateTime;
+
+        @com.aliyun.core.annotation.NameInMap("updateTimestamp")
+        private Long updateTimestamp;
 
         private Data(Builder builder) {
             this.createTime = builder.createTime;
+            this.createTimestamp = builder.createTimestamp;
             this.extInfo = builder.extInfo;
             this.itemId = builder.itemId;
             this.itemStatus = builder.itemStatus;
             this.planId = builder.planId;
             this.topics = builder.topics;
             this.updateTime = builder.updateTime;
+            this.updateTimestamp = builder.updateTimestamp;
         }
 
         public static Builder builder() {
@@ -492,6 +502,13 @@ public class GetDisasterRecoveryItemResponseBody extends TeaModel {
          */
         public String getCreateTime() {
             return this.createTime;
+        }
+
+        /**
+         * @return createTimestamp
+         */
+        public Long getCreateTimestamp() {
+            return this.createTimestamp;
         }
 
         /**
@@ -536,26 +553,37 @@ public class GetDisasterRecoveryItemResponseBody extends TeaModel {
             return this.updateTime;
         }
 
+        /**
+         * @return updateTimestamp
+         */
+        public Long getUpdateTimestamp() {
+            return this.updateTimestamp;
+        }
+
         public static final class Builder {
             private String createTime; 
+            private Long createTimestamp; 
             private java.util.Map<String, String> extInfo; 
             private Long itemId; 
             private String itemStatus; 
             private Long planId; 
             private java.util.List<Topics> topics; 
             private String updateTime; 
+            private Long updateTimestamp; 
 
             private Builder() {
             } 
 
             private Builder(Data model) {
                 this.createTime = model.createTime;
+                this.createTimestamp = model.createTimestamp;
                 this.extInfo = model.extInfo;
                 this.itemId = model.itemId;
                 this.itemStatus = model.itemStatus;
                 this.planId = model.planId;
                 this.topics = model.topics;
                 this.updateTime = model.updateTime;
+                this.updateTimestamp = model.updateTimestamp;
             } 
 
             /**
@@ -570,6 +598,17 @@ public class GetDisasterRecoveryItemResponseBody extends TeaModel {
             }
 
             /**
+             * <p>The creation time.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1794467698888</p>
+             */
+            public Builder createTimestamp(Long createTimestamp) {
+                this.createTimestamp = createTimestamp;
+                return this;
+            }
+
+            /**
              * <p>The extended information.</p>
              */
             public Builder extInfo(java.util.Map<String, String> extInfo) {
@@ -578,7 +617,7 @@ public class GetDisasterRecoveryItemResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the backup plan.</p>
+             * <p>The backup plan ID.</p>
              * 
              * <strong>example:</strong>
              * <p>100070284</p>
@@ -591,11 +630,11 @@ public class GetDisasterRecoveryItemResponseBody extends TeaModel {
             /**
              * <p>The backup mapping status. Valid values:</p>
              * <ul>
-             * <li>CREATING: The mapping is being created.</li>
-             * <li>CHANGING: The mapping is being changed.</li>
-             * <li>RUNNING: The mapping is running.</li>
-             * <li>MANUAL_STOPPED: The mapping is manually stopped.</li>
-             * <li>OVERDUE_STOPPED: The mapping is stopped due to an overdue payment.</li>
+             * <li>CREATING: Creating.</li>
+             * <li>CHANGING: Changing.</li>
+             * <li>RUNNING: Running.</li>
+             * <li>MANUAL_STOPPED: Manually stopped.</li>
+             * <li>OVERDUE_STOPPED: Stopped due to overdue payment.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -633,6 +672,17 @@ public class GetDisasterRecoveryItemResponseBody extends TeaModel {
              */
             public Builder updateTime(String updateTime) {
                 this.updateTime = updateTime;
+                return this;
+            }
+
+            /**
+             * <p>The creation time.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1794467698888</p>
+             */
+            public Builder updateTimestamp(Long updateTimestamp) {
+                this.updateTimestamp = updateTimestamp;
                 return this;
             }
 

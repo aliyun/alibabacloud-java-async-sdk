@@ -314,9 +314,9 @@ public class ListMigrationsResponseBody extends TeaModel {
             /**
              * <p>The stage status. Valid values:</p>
              * <ul>
-             * <li>INIT: not started</li>
-             * <li>DOING: in progress</li>
-             * <li>DONE: completed</li>
+             * <li>INIT: Not started.</li>
+             * <li>DOING: In progress.</li>
+             * <li>DONE: Completed.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -330,10 +330,10 @@ public class ListMigrationsResponseBody extends TeaModel {
             /**
              * <p>The stage type. Valid values:</p>
              * <ul>
-             * <li>CONNECT_NETWORK: network connection</li>
-             * <li>MIGRATE_METADATA: metadata migration</li>
-             * <li>REPLACE_ENDPOINT: endpoint replacement</li>
-             * <li>MIGRATE_MESSAGE: message migration</li>
+             * <li>CONNECT_NETWORK: Network connectivity is established.</li>
+             * <li>MIGRATE_METADATA: Metadata is migrated.</li>
+             * <li>REPLACE_ENDPOINT: The endpoint is replaced.</li>
+             * <li>MIGRATE_MESSAGE: Messages are migrated.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -404,7 +404,7 @@ public class ListMigrationsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The source data.</p>
+             * <p>The migration source data.</p>
              * 
              * <strong>example:</strong>
              * <p>{
@@ -421,10 +421,10 @@ public class ListMigrationsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The source type. Valid values:</p>
+             * <p>The migration source type. Valid values:</p>
              * <ul>
-             * <li>EXTERNAL_INSTANCE: external instance</li>
-             * <li>INTERNAL_INSTANCE: Alibaba Cloud 5.0 instance</li>
+             * <li>EXTERNAL_INSTANCE: External instance.</li>
+             * <li>INTERNAL_INSTANCE: Alibaba Cloud 5.0 instance.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -495,7 +495,7 @@ public class ListMigrationsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The target data.</p>
+             * <p>The migration target data.</p>
              * 
              * <strong>example:</strong>
              * <p>{
@@ -510,9 +510,9 @@ public class ListMigrationsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The target type. Valid values:</p>
+             * <p>The migration target type. Valid values:</p>
              * <ul>
-             * <li>INTERNAL_INSTANCE: Alibaba Cloud 5.0 instance</li>
+             * <li>INTERNAL_INSTANCE: Alibaba Cloud 5.0 instance.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -538,7 +538,11 @@ public class ListMigrationsResponseBody extends TeaModel {
      */
     public static class List extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("createTime")
+        @Deprecated
         private String createTime;
+
+        @com.aliyun.core.annotation.NameInMap("createTimestamp")
+        private Long createTimestamp;
 
         @com.aliyun.core.annotation.NameInMap("currentStage")
         private CurrentStage currentStage;
@@ -562,13 +566,18 @@ public class ListMigrationsResponseBody extends TeaModel {
         private String migrationType;
 
         @com.aliyun.core.annotation.NameInMap("updateTime")
+        @Deprecated
         private String updateTime;
+
+        @com.aliyun.core.annotation.NameInMap("updateTimestamp")
+        private Long updateTimestamp;
 
         @com.aliyun.core.annotation.NameInMap("userId")
         private String userId;
 
         private List(Builder builder) {
             this.createTime = builder.createTime;
+            this.createTimestamp = builder.createTimestamp;
             this.currentStage = builder.currentStage;
             this.migrationId = builder.migrationId;
             this.migrationName = builder.migrationName;
@@ -577,6 +586,7 @@ public class ListMigrationsResponseBody extends TeaModel {
             this.migrationTarget = builder.migrationTarget;
             this.migrationType = builder.migrationType;
             this.updateTime = builder.updateTime;
+            this.updateTimestamp = builder.updateTimestamp;
             this.userId = builder.userId;
         }
 
@@ -593,6 +603,13 @@ public class ListMigrationsResponseBody extends TeaModel {
          */
         public String getCreateTime() {
             return this.createTime;
+        }
+
+        /**
+         * @return createTimestamp
+         */
+        public Long getCreateTimestamp() {
+            return this.createTimestamp;
         }
 
         /**
@@ -652,6 +669,13 @@ public class ListMigrationsResponseBody extends TeaModel {
         }
 
         /**
+         * @return updateTimestamp
+         */
+        public Long getUpdateTimestamp() {
+            return this.updateTimestamp;
+        }
+
+        /**
          * @return userId
          */
         public String getUserId() {
@@ -660,6 +684,7 @@ public class ListMigrationsResponseBody extends TeaModel {
 
         public static final class Builder {
             private String createTime; 
+            private Long createTimestamp; 
             private CurrentStage currentStage; 
             private Long migrationId; 
             private String migrationName; 
@@ -668,6 +693,7 @@ public class ListMigrationsResponseBody extends TeaModel {
             private MigrationTarget migrationTarget; 
             private String migrationType; 
             private String updateTime; 
+            private Long updateTimestamp; 
             private String userId; 
 
             private Builder() {
@@ -675,6 +701,7 @@ public class ListMigrationsResponseBody extends TeaModel {
 
             private Builder(List model) {
                 this.createTime = model.createTime;
+                this.createTimestamp = model.createTimestamp;
                 this.currentStage = model.currentStage;
                 this.migrationId = model.migrationId;
                 this.migrationName = model.migrationName;
@@ -683,6 +710,7 @@ public class ListMigrationsResponseBody extends TeaModel {
                 this.migrationTarget = model.migrationTarget;
                 this.migrationType = model.migrationType;
                 this.updateTime = model.updateTime;
+                this.updateTimestamp = model.updateTimestamp;
                 this.userId = model.userId;
             } 
 
@@ -694,6 +722,17 @@ public class ListMigrationsResponseBody extends TeaModel {
              */
             public Builder createTime(String createTime) {
                 this.createTime = createTime;
+                return this;
+            }
+
+            /**
+             * <p>The start time.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1794465702938</p>
+             */
+            public Builder createTimestamp(Long createTimestamp) {
+                this.createTimestamp = createTimestamp;
                 return this;
             }
 
@@ -738,10 +777,10 @@ public class ListMigrationsResponseBody extends TeaModel {
             /**
              * <p>The migration status. Valid values:</p>
              * <ul>
-             * <li>CREATED: created</li>
-             * <li>MIGRATING: migrating</li>
-             * <li>COMPLETED: completed</li>
-             * <li>CANCELLED: canceled</li>
+             * <li>CREATED: The migration task is created.</li>
+             * <li>MIGRATING: The migration task is in progress.</li>
+             * <li>COMPLETED: The migration task is completed.</li>
+             * <li>CANCELLED: The migration task is canceled.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -782,6 +821,17 @@ public class ListMigrationsResponseBody extends TeaModel {
              */
             public Builder updateTime(String updateTime) {
                 this.updateTime = updateTime;
+                return this;
+            }
+
+            /**
+             * <p>The update time.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1794465702938</p>
+             */
+            public Builder updateTimestamp(Long updateTimestamp) {
+                this.updateTimestamp = updateTimestamp;
                 return this;
             }
 
@@ -912,7 +962,7 @@ public class ListMigrationsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The total number of records.</p>
+             * <p>The total number of entries.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>

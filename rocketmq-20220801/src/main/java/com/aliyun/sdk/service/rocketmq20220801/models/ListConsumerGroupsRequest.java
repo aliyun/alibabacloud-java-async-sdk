@@ -104,7 +104,7 @@ public class ListConsumerGroupsRequest extends Request {
         } 
 
         /**
-         * <p>The ID of the instance for which you want to query the consumer group list.</p>
+         * <p>The ID of the instance whose consumer groups you want to query.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -117,7 +117,7 @@ public class ListConsumerGroupsRequest extends Request {
         }
 
         /**
-         * <p>The filter condition for the query. If you do not specify this parameter, all consumer groups under the specified instance are queried.</p>
+         * <p>The filter condition for the query. If this parameter is not specified, all consumer groups of the specified instance are queried.</p>
          * 
          * <strong>example:</strong>
          * <p>CID-TEST</p>
@@ -129,7 +129,7 @@ public class ListConsumerGroupsRequest extends Request {
         }
 
         /**
-         * <p>The paging page number. Specifies which page of results to return.</p>
+         * <p>The page number of the returned results.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -141,8 +141,8 @@ public class ListConsumerGroupsRequest extends Request {
         }
 
         /**
-         * <p>The paging size. The maximum number of results to return per page.</p>
-         * <p>Valid values: [10,100].</p>
+         * <p>The number of entries per page.</p>
+         * <p>Valid values: 10 to 100.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>

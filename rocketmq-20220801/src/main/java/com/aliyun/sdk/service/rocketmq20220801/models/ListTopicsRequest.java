@@ -118,7 +118,7 @@ public class ListTopicsRequest extends Request {
         } 
 
         /**
-         * <p>The instance whose topic list you want to retrieve.</p>
+         * <p>Specifies the instance for which to query the topic list.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -131,7 +131,7 @@ public class ListTopicsRequest extends Request {
         }
 
         /**
-         * <p>The filter condition for the query. If not specified, all topics in the instance are returned.</p>
+         * <p>The filter condition for the query. If this parameter is not specified, all topics of the instance are queried.</p>
          * 
          * <strong>example:</strong>
          * <p>topic_test</p>
@@ -143,7 +143,7 @@ public class ListTopicsRequest extends Request {
         }
 
         /**
-         * <p>The message type of the topic.</p>
+         * <p>The message types of the topics.</p>
          */
         public Builder messageTypes(java.util.List<String> messageTypes) {
             String messageTypesShrink = shrink(messageTypes, "messageTypes", "simple");
@@ -153,7 +153,7 @@ public class ListTopicsRequest extends Request {
         }
 
         /**
-         * <p>The page number of the results to return.</p>
+         * <p>The page number of the returned results.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -165,10 +165,10 @@ public class ListTopicsRequest extends Request {
         }
 
         /**
-         * <p>The maximum number of results to display per page.</p>
+         * <p>The number of entries to return on each page.</p>
          * 
          * <strong>example:</strong>
-         * <p>3</p>
+         * <p>10</p>
          */
         public Builder pageSize(Integer pageSize) {
             this.putQueryParameter("pageSize", pageSize);

@@ -219,7 +219,7 @@ public class ListDisasterRecoveryCheckpointsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the request was successful.</p>
+         * <p>Indicates whether the request is successful.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -432,7 +432,7 @@ public class ListDisasterRecoveryCheckpointsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The instance type.</p>
+             * <p>The instance type. Valid values:</p>
              * <ul>
              * <li>ALIYUN_ROCKETMQ: Alibaba Cloud instance.</li>
              * <li>EXTERNAL_ROCKETMQ: External instance, open-source instance, or open-source cluster.</li>
@@ -691,7 +691,7 @@ public class ListDisasterRecoveryCheckpointsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The instance type.</p>
+             * <p>The instance type. Valid values:</p>
              * <ul>
              * <li>ALIYUN_ROCKETMQ: Alibaba Cloud instance.</li>
              * <li>EXTERNAL_ROCKETMQ: External instance, open-source instance, or open-source cluster.</li>
@@ -763,6 +763,9 @@ public class ListDisasterRecoveryCheckpointsResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("checkpointId")
         private Long checkpointId;
 
+        @com.aliyun.core.annotation.NameInMap("createTimestamp")
+        private Long createTimestamp;
+
         @com.aliyun.core.annotation.NameInMap("itemId")
         private Long itemId;
 
@@ -778,13 +781,18 @@ public class ListDisasterRecoveryCheckpointsResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("targetProgress")
         private TargetProgress targetProgress;
 
+        @com.aliyun.core.annotation.NameInMap("updateTimestamp")
+        private Long updateTimestamp;
+
         private List(Builder builder) {
             this.checkpointId = builder.checkpointId;
+            this.createTimestamp = builder.createTimestamp;
             this.itemId = builder.itemId;
             this.lastSyncTime = builder.lastSyncTime;
             this.planId = builder.planId;
             this.sourceProgress = builder.sourceProgress;
             this.targetProgress = builder.targetProgress;
+            this.updateTimestamp = builder.updateTimestamp;
         }
 
         public static Builder builder() {
@@ -800,6 +808,13 @@ public class ListDisasterRecoveryCheckpointsResponseBody extends TeaModel {
          */
         public Long getCheckpointId() {
             return this.checkpointId;
+        }
+
+        /**
+         * @return createTimestamp
+         */
+        public Long getCreateTimestamp() {
+            return this.createTimestamp;
         }
 
         /**
@@ -837,24 +852,35 @@ public class ListDisasterRecoveryCheckpointsResponseBody extends TeaModel {
             return this.targetProgress;
         }
 
+        /**
+         * @return updateTimestamp
+         */
+        public Long getUpdateTimestamp() {
+            return this.updateTimestamp;
+        }
+
         public static final class Builder {
             private Long checkpointId; 
+            private Long createTimestamp; 
             private Long itemId; 
             private Long lastSyncTime; 
             private Long planId; 
             private SourceProgress sourceProgress; 
             private TargetProgress targetProgress; 
+            private Long updateTimestamp; 
 
             private Builder() {
             } 
 
             private Builder(List model) {
                 this.checkpointId = model.checkpointId;
+                this.createTimestamp = model.createTimestamp;
                 this.itemId = model.itemId;
                 this.lastSyncTime = model.lastSyncTime;
                 this.planId = model.planId;
                 this.sourceProgress = model.sourceProgress;
                 this.targetProgress = model.targetProgress;
+                this.updateTimestamp = model.updateTimestamp;
             } 
 
             /**
@@ -865,6 +891,17 @@ public class ListDisasterRecoveryCheckpointsResponseBody extends TeaModel {
              */
             public Builder checkpointId(Long checkpointId) {
                 this.checkpointId = checkpointId;
+                return this;
+            }
+
+            /**
+             * <p>The creation timestamp.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1797324922000</p>
+             */
+            public Builder createTimestamp(Long createTimestamp) {
+                this.createTimestamp = createTimestamp;
                 return this;
             }
 
@@ -914,6 +951,17 @@ public class ListDisasterRecoveryCheckpointsResponseBody extends TeaModel {
              */
             public Builder targetProgress(TargetProgress targetProgress) {
                 this.targetProgress = targetProgress;
+                return this;
+            }
+
+            /**
+             * <p>The update timestamp.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1797324955000</p>
+             */
+            public Builder updateTimestamp(Long updateTimestamp) {
+                this.updateTimestamp = updateTimestamp;
                 return this;
             }
 

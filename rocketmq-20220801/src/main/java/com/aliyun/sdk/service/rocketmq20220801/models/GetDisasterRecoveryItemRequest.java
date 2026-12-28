@@ -75,7 +75,7 @@ public class GetDisasterRecoveryItemRequest extends Request {
         } 
 
         /**
-         * <p>The ID of the backup plan.</p>
+         * <p>The backup plan ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -88,7 +88,7 @@ public class GetDisasterRecoveryItemRequest extends Request {
         }
 
         /**
-         * <p>The ID of the mapping task.</p>
+         * <p>The mapping task ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
