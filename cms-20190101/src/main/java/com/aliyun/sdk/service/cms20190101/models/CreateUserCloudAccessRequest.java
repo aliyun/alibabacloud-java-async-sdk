@@ -148,7 +148,10 @@ public class CreateUserCloudAccessRequest extends Request {
         } 
 
         /**
-         * CloudAccessDesc.
+         * <p>The description of the third-party cloud access record. The description must not contain an AccessKey ID or AccessKey Secret.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>AWS business monitoring access</p>
          */
         public Builder cloudAccessDesc(String cloudAccessDesc) {
             this.putQueryParameter("CloudAccessDesc", cloudAccessDesc);
@@ -157,6 +160,7 @@ public class CreateUserCloudAccessRequest extends Request {
         }
 
         /**
+         * <p>The AccessKey ID issued by the third-party cloud, paired with CloudAccessSecret.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -169,6 +173,7 @@ public class CreateUserCloudAccessRequest extends Request {
         }
 
         /**
+         * <p>The AccessKey Secret of the third-party cloud, paired with CloudAccessKey.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -181,6 +186,7 @@ public class CreateUserCloudAccessRequest extends Request {
         }
 
         /**
+         * <p>The identifier of the third-party cloud vendor. <code>aws</code> indicates Amazon Web Services.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -193,6 +199,7 @@ public class CreateUserCloudAccessRequest extends Request {
         }
 
         /**
+         * <p>The identifier of the third-party cloud user, used to distinguish different access identities.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -205,6 +212,7 @@ public class CreateUserCloudAccessRequest extends Request {
         }
 
         /**
+         * <p>The region ID of the Alibaba Cloud KMS master key. The CloudMonitor monitoring service invokes KMS in this region to generate a data key (DK).</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -217,7 +225,10 @@ public class CreateUserCloudAccessRequest extends Request {
         }
 
         /**
-         * KmsMainKeyId.
+         * <p>The key ID of the Alibaba Cloud KMS master key used to protect the data key (DK). The data key (DK) is used to encrypt the third-party cloud access keys.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>d2083c5a-4b76-4a9e-****-8a21f26fe930</p>
          */
         public Builder kmsMainKeyId(String kmsMainKeyId) {
             this.putQueryParameter("KmsMainKeyId", kmsMainKeyId);

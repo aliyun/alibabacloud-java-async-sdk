@@ -198,7 +198,10 @@ public class NotificationStrategy extends TeaModel {
         } 
 
         /**
-         * CreateTime.
+         * <p>The creation time.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1735689600000</p>
          */
         public Builder createTime(String createTime) {
             this.createTime = createTime;
@@ -206,7 +209,10 @@ public class NotificationStrategy extends TeaModel {
         }
 
         /**
-         * Description.
+         * <p>The description.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Sends critical alerts in the production environment to on-call personnel</p>
          */
         public Builder description(String description) {
             this.description = description;
@@ -214,7 +220,7 @@ public class NotificationStrategy extends TeaModel {
         }
 
         /**
-         * EscalationSetting.
+         * <p>The escalation settings.</p>
          */
         public Builder escalationSetting(EscalationSetting escalationSetting) {
             this.escalationSetting = escalationSetting;
@@ -222,7 +228,7 @@ public class NotificationStrategy extends TeaModel {
         }
 
         /**
-         * FilterSetting.
+         * <p>The filter settings.</p>
          */
         public Builder filterSetting(FilterSetting filterSetting) {
             this.filterSetting = filterSetting;
@@ -230,7 +236,7 @@ public class NotificationStrategy extends TeaModel {
         }
 
         /**
-         * GroupingSetting.
+         * <p>The grouping settings.</p>
          */
         public Builder groupingSetting(GroupingSetting groupingSetting) {
             this.groupingSetting = groupingSetting;
@@ -238,7 +244,11 @@ public class NotificationStrategy extends TeaModel {
         }
 
         /**
+         * <p>The name.</p>
          * <p>This parameter is required.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Production environment alert notification</p>
          */
         public Builder name(String name) {
             this.name = name;
@@ -246,7 +256,10 @@ public class NotificationStrategy extends TeaModel {
         }
 
         /**
-         * Product.
+         * <p>The associated product.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Cms</p>
          */
         public Builder product(String product) {
             this.product = product;
@@ -254,7 +267,7 @@ public class NotificationStrategy extends TeaModel {
         }
 
         /**
-         * PushingSetting.
+         * <p>The push settings.</p>
          */
         public Builder pushingSetting(PushingSetting pushingSetting) {
             this.pushingSetting = pushingSetting;
@@ -262,7 +275,7 @@ public class NotificationStrategy extends TeaModel {
         }
 
         /**
-         * RouteSetting.
+         * <p>The routing settings.</p>
          */
         public Builder routeSetting(RouteSetting routeSetting) {
             this.routeSetting = routeSetting;
@@ -270,7 +283,10 @@ public class NotificationStrategy extends TeaModel {
         }
 
         /**
-         * UpdateTime.
+         * <p>The update time.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1735776000000</p>
          */
         public Builder updateTime(String updateTime) {
             this.updateTime = updateTime;
@@ -278,7 +294,10 @@ public class NotificationStrategy extends TeaModel {
         }
 
         /**
-         * UserId.
+         * <p>The user ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>123456789012****</p>
          */
         public Builder userId(String userId) {
             this.userId = userId;
@@ -286,7 +305,10 @@ public class NotificationStrategy extends TeaModel {
         }
 
         /**
-         * Uuid.
+         * <p>The universally unique identifier (UUID) of the notification policy.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>a85cf0de7b5042cf91e368c97b026be4</p>
          */
         public Builder uuid(String uuid) {
             this.uuid = uuid;
@@ -366,7 +388,11 @@ public class NotificationStrategy extends TeaModel {
             } 
 
             /**
+             * <p>The channel type.</p>
              * <p>This parameter is required.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>MAIL</p>
              */
             public Builder channelType(String channelType) {
                 this.channelType = channelType;
@@ -374,7 +400,7 @@ public class NotificationStrategy extends TeaModel {
             }
 
             /**
-             * Severities.
+             * <p>The severity list.</p>
              */
             public Builder severities(java.util.List<String> severities) {
                 this.severities = severities;
@@ -382,7 +408,10 @@ public class NotificationStrategy extends TeaModel {
             }
 
             /**
-             * TemplateUuid.
+             * <p>The UUID of the notification template.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>811cd1300d02443daf6802fd11700002</p>
              */
             public Builder templateUuid(String templateUuid) {
                 this.templateUuid = templateUuid;
@@ -501,7 +530,10 @@ public class NotificationStrategy extends TeaModel {
             } 
 
             /**
-             * AutoResolveMin.
+             * <p>The auto-resolve duration in minutes.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>100</p>
              */
             public Builder autoResolveMin(Long autoResolveMin) {
                 this.autoResolveMin = autoResolveMin;
@@ -509,7 +541,7 @@ public class NotificationStrategy extends TeaModel {
             }
 
             /**
-             * CustomChannels.
+             * <p>The custom notification channels.</p>
              */
             public Builder customChannels(java.util.List<CustomChannels> customChannels) {
                 this.customChannels = customChannels;
@@ -517,7 +549,10 @@ public class NotificationStrategy extends TeaModel {
             }
 
             /**
-             * EscalationLevel.
+             * <p>The minimum escalation level.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>CRITICAL</p>
              */
             public Builder escalationLevel(String escalationLevel) {
                 this.escalationLevel = escalationLevel;
@@ -525,7 +560,10 @@ public class NotificationStrategy extends TeaModel {
             }
 
             /**
-             * EscalationUuid.
+             * <p>The UUID of the escalation rule.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>3b59e0423b444d729f8e2a1bc4400001</p>
              */
             public Builder escalationUuid(String escalationUuid) {
                 this.escalationUuid = escalationUuid;
@@ -533,7 +571,10 @@ public class NotificationStrategy extends TeaModel {
             }
 
             /**
-             * Range.
+             * <p>The data range.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>GROUPPED</p>
              */
             public Builder range(String range) {
                 this.range = range;
@@ -541,7 +582,10 @@ public class NotificationStrategy extends TeaModel {
             }
 
             /**
-             * RetriggerMin.
+             * <p>The retrigger interval in minutes.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>10</p>
              */
             public Builder retriggerMin(Long retriggerMin) {
                 this.retriggerMin = retriggerMin;
@@ -624,7 +668,11 @@ public class NotificationStrategy extends TeaModel {
             } 
 
             /**
+             * <p>The filter field.</p>
              * <p>This parameter is required.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>severity</p>
              */
             public Builder field(String field) {
                 this.field = field;
@@ -632,7 +680,11 @@ public class NotificationStrategy extends TeaModel {
             }
 
             /**
+             * <p>The filter type.</p>
              * <p>This parameter is required.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>EQ</p>
              */
             public Builder op(String op) {
                 this.op = op;
@@ -640,7 +692,11 @@ public class NotificationStrategy extends TeaModel {
             }
 
             /**
+             * <p>The filter data.</p>
              * <p>This parameter is required.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>INFO</p>
              */
             public Builder value(String value) {
                 this.value = value;
@@ -723,7 +779,11 @@ public class NotificationStrategy extends TeaModel {
             } 
 
             /**
+             * <p>The filter field.</p>
              * <p>This parameter is required.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>severity</p>
              */
             public Builder field(String field) {
                 this.field = field;
@@ -731,7 +791,11 @@ public class NotificationStrategy extends TeaModel {
             }
 
             /**
+             * <p>The filter type.</p>
              * <p>This parameter is required.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>EQ</p>
              */
             public Builder op(String op) {
                 this.op = op;
@@ -739,7 +803,11 @@ public class NotificationStrategy extends TeaModel {
             }
 
             /**
+             * <p>The filter data.</p>
              * <p>This parameter is required.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>CRITICAL</p>
              */
             public Builder value(String value) {
                 this.value = value;
@@ -806,7 +874,7 @@ public class NotificationStrategy extends TeaModel {
             } 
 
             /**
-             * BlackList.
+             * <p>The blacklist.</p>
              */
             public Builder blackList(java.util.List<java.util.List<BlackList>> blackList) {
                 this.blackList = blackList;
@@ -814,7 +882,7 @@ public class NotificationStrategy extends TeaModel {
             }
 
             /**
-             * WhiteList.
+             * <p>The whitelist.</p>
              */
             public Builder whiteList(java.util.List<java.util.List<WhiteList>> whiteList) {
                 this.whiteList = whiteList;
@@ -881,7 +949,7 @@ public class NotificationStrategy extends TeaModel {
             } 
 
             /**
-             * Keys.
+             * <p>The grouping keys.</p>
              */
             public Builder keys(java.util.List<String> keys) {
                 this.keys = keys;
@@ -889,7 +957,10 @@ public class NotificationStrategy extends TeaModel {
             }
 
             /**
-             * Type.
+             * <p>The grouping type.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>CONTENT</p>
              */
             public Builder type(String type) {
                 this.type = type;
@@ -995,7 +1066,7 @@ public class NotificationStrategy extends TeaModel {
             } 
 
             /**
-             * EnableRawAlertDispatching.
+             * <p>Specifies whether to enable direct forwarding of raw alert data.</p>
              */
             public Builder enableRawAlertDispatching(Boolean enableRawAlertDispatching) {
                 this.enableRawAlertDispatching = enableRawAlertDispatching;
@@ -1003,7 +1074,7 @@ public class NotificationStrategy extends TeaModel {
             }
 
             /**
-             * GroupingItems.
+             * <p>The grouping items.</p>
              */
             public Builder groupingItems(java.util.List<GroupingItems> groupingItems) {
                 this.groupingItems = groupingItems;
@@ -1011,7 +1082,10 @@ public class NotificationStrategy extends TeaModel {
             }
 
             /**
-             * PeriodMin.
+             * <p>The check period in minutes.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>5</p>
              */
             public Builder periodMin(Integer periodMin) {
                 this.periodMin = periodMin;
@@ -1019,7 +1093,10 @@ public class NotificationStrategy extends TeaModel {
             }
 
             /**
-             * SilenceSec.
+             * <p>The silence duration in seconds.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>100</p>
              */
             public Builder silenceSec(Integer silenceSec) {
                 this.silenceSec = silenceSec;
@@ -1027,7 +1104,10 @@ public class NotificationStrategy extends TeaModel {
             }
 
             /**
-             * Times.
+             * <p>The number of triggers.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1</p>
              */
             public Builder times(Integer times) {
                 this.times = times;
@@ -1120,7 +1200,10 @@ public class NotificationStrategy extends TeaModel {
             } 
 
             /**
-             * PushingDataFormat.
+             * <p>The push message format.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>LEGACY</p>
              */
             public Builder pushingDataFormat(String pushingDataFormat) {
                 this.pushingDataFormat = pushingDataFormat;
@@ -1128,7 +1211,10 @@ public class NotificationStrategy extends TeaModel {
             }
 
             /**
-             * Range.
+             * <p>The data range.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>RAW</p>
              */
             public Builder range(String range) {
                 this.range = range;
@@ -1136,7 +1222,7 @@ public class NotificationStrategy extends TeaModel {
             }
 
             /**
-             * TargetUuids.
+             * <p>The list of push target UUIDs.</p>
              */
             public Builder targetUuids(java.util.List<String> targetUuids) {
                 this.targetUuids = targetUuids;
@@ -1144,7 +1230,10 @@ public class NotificationStrategy extends TeaModel {
             }
 
             /**
-             * TemplateUuid.
+             * <p>The UUID of the template.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>315bf288b63c469a868401e50de00003</p>
              */
             public Builder templateUuid(String templateUuid) {
                 this.templateUuid = templateUuid;
@@ -1224,7 +1313,10 @@ public class NotificationStrategy extends TeaModel {
             } 
 
             /**
-             * <p>This parameter is required.</p>
+             * <p>The field.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>severity</p>
              */
             public Builder field(String field) {
                 this.field = field;
@@ -1232,7 +1324,10 @@ public class NotificationStrategy extends TeaModel {
             }
 
             /**
-             * <p>This parameter is required.</p>
+             * <p>The comparison operator.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>EQ</p>
              */
             public Builder op(String op) {
                 this.op = op;
@@ -1240,7 +1335,10 @@ public class NotificationStrategy extends TeaModel {
             }
 
             /**
-             * <p>This parameter is required.</p>
+             * <p>The comparison value.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>CRITICAL</p>
              */
             public Builder value(String value) {
                 this.value = value;
@@ -1307,7 +1405,7 @@ public class NotificationStrategy extends TeaModel {
             } 
 
             /**
-             * Conditions.
+             * <p>The routing conditions.</p>
              */
             public Builder conditions(java.util.List<Conditions> conditions) {
                 this.conditions = conditions;
@@ -1315,7 +1413,10 @@ public class NotificationStrategy extends TeaModel {
             }
 
             /**
-             * EscalationUuid.
+             * <p>The route notification configuration.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>40598c7555df49a38f89494911c00004</p>
              */
             public Builder escalationUuid(String escalationUuid) {
                 this.escalationUuid = escalationUuid;
@@ -1369,7 +1470,7 @@ public class NotificationStrategy extends TeaModel {
             } 
 
             /**
-             * Routes.
+             * <p>The list of routing branches.</p>
              */
             public Builder routes(java.util.List<Routes> routes) {
                 this.routes = routes;

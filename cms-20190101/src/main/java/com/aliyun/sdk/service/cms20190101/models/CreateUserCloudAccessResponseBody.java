@@ -106,7 +106,10 @@ public class CreateUserCloudAccessResponseBody extends TeaModel {
         } 
 
         /**
-         * Code.
+         * <p>The business status code for this call. <code>200</code> indicates that the call succeeded.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>200</p>
          */
         public Builder code(String code) {
             this.code = code;
@@ -114,7 +117,7 @@ public class CreateUserCloudAccessResponseBody extends TeaModel {
         }
 
         /**
-         * Data.
+         * <p>The third-party cloud access record returned after a successful call.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -122,7 +125,10 @@ public class CreateUserCloudAccessResponseBody extends TeaModel {
         }
 
         /**
-         * Message.
+         * <p>The result message for this call. <code>success</code> is returned if the call succeeds.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>success</p>
          */
         public Builder message(String message) {
             this.message = message;
@@ -130,7 +136,10 @@ public class CreateUserCloudAccessResponseBody extends TeaModel {
         }
 
         /**
-         * RequestId.
+         * <p>Id of the request</p>
+         * 
+         * <strong>example:</strong>
+         * <p>f12ab3e8-76a9-4f2b-8c10-2d31ae479006</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -138,7 +147,10 @@ public class CreateUserCloudAccessResponseBody extends TeaModel {
         }
 
         /**
-         * Success.
+         * <p>Indicates whether the call succeeded. <code>true</code> indicates success, and <code>false</code> indicates failure.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder success(String success) {
             this.success = success;
@@ -282,7 +294,10 @@ public class CreateUserCloudAccessResponseBody extends TeaModel {
             } 
 
             /**
-             * CloudAccessDesc.
+             * <p>The description provided when the access record was created.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>AWS business monitoring access</p>
              */
             public Builder cloudAccessDesc(String cloudAccessDesc) {
                 this.cloudAccessDesc = cloudAccessDesc;
@@ -290,7 +305,10 @@ public class CreateUserCloudAccessResponseBody extends TeaModel {
             }
 
             /**
-             * CloudAccessId.
+             * <p>The ID assigned by CloudMonitor to the new access record.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>uoo5ql3lmh1hnbditdlpsl3026</p>
              */
             public Builder cloudAccessId(String cloudAccessId) {
                 this.cloudAccessId = cloudAccessId;
@@ -298,7 +316,10 @@ public class CreateUserCloudAccessResponseBody extends TeaModel {
             }
 
             /**
-             * CloudAccessKeyIdDigest.
+             * <p>The desensitized display value of the third-party cloud AccessKey ID.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>AKI***LE</p>
              */
             public Builder cloudAccessKeyIdDigest(String cloudAccessKeyIdDigest) {
                 this.cloudAccessKeyIdDigest = cloudAccessKeyIdDigest;
@@ -306,7 +327,10 @@ public class CreateUserCloudAccessResponseBody extends TeaModel {
             }
 
             /**
-             * CloudAccessSecretDigest.
+             * <p>The desensitized display value of the third-party cloud AccessKey Secret.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>wJa***EY</p>
              */
             public Builder cloudAccessSecretDigest(String cloudAccessSecretDigest) {
                 this.cloudAccessSecretDigest = cloudAccessSecretDigest;
@@ -314,7 +338,10 @@ public class CreateUserCloudAccessResponseBody extends TeaModel {
             }
 
             /**
-             * CloudType.
+             * <p>The identifier of the third-party cloud vendor specified when the access record was created.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>aws</p>
              */
             public Builder cloudType(String cloudType) {
                 this.cloudType = cloudType;
@@ -322,7 +349,10 @@ public class CreateUserCloudAccessResponseBody extends TeaModel {
             }
 
             /**
-             * CloudUserId.
+             * <p>The identifier of the third-party cloud user corresponding to this access record.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>123456</p>
              */
             public Builder cloudUserId(String cloudUserId) {
                 this.cloudUserId = cloudUserId;
@@ -330,7 +360,10 @@ public class CreateUserCloudAccessResponseBody extends TeaModel {
             }
 
             /**
-             * KmsKeyRegion.
+             * <p>The region ID of the Alibaba Cloud KMS master key used when the access record was created.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>cn-hangzhou</p>
              */
             public Builder kmsKeyRegion(String kmsKeyRegion) {
                 this.kmsKeyRegion = kmsKeyRegion;
@@ -338,7 +371,10 @@ public class CreateUserCloudAccessResponseBody extends TeaModel {
             }
 
             /**
-             * KmsMainKeyId.
+             * <p>The desensitized value of the Alibaba Cloud KMS master key ID used when the access record was created.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>d20***fe930</p>
              */
             public Builder kmsMainKeyId(String kmsMainKeyId) {
                 this.kmsMainKeyId = kmsMainKeyId;

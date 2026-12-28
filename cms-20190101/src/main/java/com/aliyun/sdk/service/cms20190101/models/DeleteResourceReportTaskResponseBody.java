@@ -126,7 +126,7 @@ public class DeleteResourceReportTaskResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the deletion was successful. A value of <code>true</code> indicates that the deletion was successful, and a value of <code>false</code> indicates that the deletion failed.</p>
+         * <p>Indicates whether the deletion is successful. A value of <code>true</code> indicates that the deletion is successful, and a value of <code>false</code> indicates that the deletion fails.</p>
          */
         public Builder success(Boolean success) {
             this.success = success;

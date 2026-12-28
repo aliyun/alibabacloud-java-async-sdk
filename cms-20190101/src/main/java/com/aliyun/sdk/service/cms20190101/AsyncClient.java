@@ -20,6 +20,12 @@ public interface AsyncClient extends SdkAutoCloseable {
     }
 
     /**
+     * @param request the request parameters of ActiveContactChannel  ActiveContactChannelRequest
+     * @return ActiveContactChannelResponse
+     */
+    CompletableFuture<ActiveContactChannelResponse> activeContactChannel(ActiveContactChannelRequest request);
+
+    /**
      * <b>description</b> :
      * <p>This topic provides an example to attach a tag to the application group <code>7301****</code>. The tag key is <code>key1</code> and the tag value is <code>value1</code>.</p>
      * 
@@ -243,6 +249,12 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return CursorResponse
      */
     CompletableFuture<CursorResponse> cursor(CursorRequest request);
+
+    /**
+     * @param request the request parameters of DeleteAlertStrategyRelation  DeleteAlertStrategyRelationRequest
+     * @return DeleteAlertStrategyRelationResponse
+     */
+    CompletableFuture<DeleteAlertStrategyRelationResponse> deleteAlertStrategyRelation(DeleteAlertStrategyRelationRequest request);
 
     /**
      * @param request the request parameters of DeleteContact  DeleteContactRequest
@@ -471,6 +483,12 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<DescribeAlertLogListResponse> describeAlertLogList(DescribeAlertLogListRequest request);
 
     /**
+     * @param request the request parameters of DescribeAlertStrategyRelationAttribute  DescribeAlertStrategyRelationAttributeRequest
+     * @return DescribeAlertStrategyRelationAttributeResponse
+     */
+    CompletableFuture<DescribeAlertStrategyRelationAttributeResponse> describeAlertStrategyRelationAttribute(DescribeAlertStrategyRelationAttributeRequest request);
+
+    /**
      * <b>description</b> :
      * <p>This topic provides an example of configuring a threshold-based alert rule for the <code>cpu_total</code> metric of the instance <code>i-uf6j91r34rnwawoo****</code> in the <code>acs_ecs_dashboard</code> namespace of Elastic Compute Service (ECS). The alert contact group is <code>ECS_Group</code>, the alert rule name is <code>test123</code>, the alert rule ID is <code>a151cd6023eacee2f0978e03863cc1697c89508****</code>, the statistical method for the Critical level is <code>Average</code>, the comparison operator is <code>GreaterThanOrEqualToThreshold</code>, the threshold is <code>90</code>, and the number of alert retries is <code>3</code>.</p>
      * <blockquote>
@@ -641,6 +659,12 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return DescribeHybridMonitorTaskListResponse
      */
     CompletableFuture<DescribeHybridMonitorTaskListResponse> describeHybridMonitorTaskList(DescribeHybridMonitorTaskListRequest request);
+
+    /**
+     * @param request the request parameters of DescribeIntelligentGuardTaskInstance  DescribeIntelligentGuardTaskInstanceRequest
+     * @return DescribeIntelligentGuardTaskInstanceResponse
+     */
+    CompletableFuture<DescribeIntelligentGuardTaskInstanceResponse> describeIntelligentGuardTaskInstance(DescribeIntelligentGuardTaskInstanceRequest request);
 
     /**
      * <b>description</b> :
@@ -900,6 +924,12 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return DescribeMonitoringConfigResponse
      */
     CompletableFuture<DescribeMonitoringConfigResponse> describeMonitoringConfig(DescribeMonitoringConfigRequest request);
+
+    /**
+     * @param request the request parameters of DescribeNotificationStrategyList  DescribeNotificationStrategyListRequest
+     * @return DescribeNotificationStrategyListResponse
+     */
+    CompletableFuture<DescribeNotificationStrategyListResponse> describeNotificationStrategyList(DescribeNotificationStrategyListRequest request);
 
     /**
      * @param request the request parameters of DescribeProductResourceTagKeyList  DescribeProductResourceTagKeyListRequest
@@ -1229,6 +1259,12 @@ public interface AsyncClient extends SdkAutoCloseable {
      */
     @Deprecated
     CompletableFuture<OpenCmsServiceResponse> openCmsService(OpenCmsServiceRequest request);
+
+    /**
+     * @param request the request parameters of PutAlertStrategyRelation  PutAlertStrategyRelationRequest
+     * @return PutAlertStrategyRelationResponse
+     */
+    CompletableFuture<PutAlertStrategyRelationResponse> putAlertStrategyRelation(PutAlertStrategyRelationRequest request);
 
     /**
      * @param request the request parameters of PutContact  PutContactRequest

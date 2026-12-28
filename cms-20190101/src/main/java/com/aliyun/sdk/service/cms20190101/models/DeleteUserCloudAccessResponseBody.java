@@ -93,7 +93,7 @@ public class DeleteUserCloudAccessResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The business return code. <code>200</code> is returned if the deletion is successful.</p>
+         * <p>The business return code. <code>200</code> is returned if the deletion succeeds.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -104,7 +104,7 @@ public class DeleteUserCloudAccessResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The operation result message. <code>success</code> is returned if the deletion is successful, and an error message is returned if the deletion fails.</p>
+         * <p>The operation result message. <code>success</code> is returned if the deletion succeeds, and an error message is returned if the deletion fails.</p>
          * 
          * <strong>example:</strong>
          * <p>success</p>
