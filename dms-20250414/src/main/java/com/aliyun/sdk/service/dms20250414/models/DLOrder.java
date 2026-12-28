@@ -67,10 +67,7 @@ public class DLOrder extends TeaModel {
         } 
 
         /**
-         * <p>The name of the column.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>col1</p>
+         * Col.
          */
         public Builder col(String col) {
             this.col = col;
@@ -78,10 +75,7 @@ public class DLOrder extends TeaModel {
         }
 
         /**
-         * <p>The position of the column in the sort.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>1</p>
+         * Order.
          */
         public Builder order(Integer order) {
             this.order = order;

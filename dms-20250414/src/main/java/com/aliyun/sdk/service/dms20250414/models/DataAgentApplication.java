@@ -89,6 +89,9 @@ public class DataAgentApplication extends TeaModel {
     @com.aliyun.core.annotation.NameInMap("VSwitchId")
     private String vSwitchId;
 
+    @com.aliyun.core.annotation.NameInMap("VersionNo")
+    private String versionNo;
+
     @com.aliyun.core.annotation.NameInMap("VpcId")
     private String vpcId;
 
@@ -120,6 +123,7 @@ public class DataAgentApplication extends TeaModel {
         this.sessionId = builder.sessionId;
         this.status = builder.status;
         this.vSwitchId = builder.vSwitchId;
+        this.versionNo = builder.versionNo;
         this.vpcId = builder.vpcId;
         this.workspaceId = builder.workspaceId;
     }
@@ -305,6 +309,13 @@ public class DataAgentApplication extends TeaModel {
     }
 
     /**
+     * @return versionNo
+     */
+    public String getVersionNo() {
+        return this.versionNo;
+    }
+
+    /**
      * @return vpcId
      */
     public String getVpcId() {
@@ -343,6 +354,7 @@ public class DataAgentApplication extends TeaModel {
         private String sessionId; 
         private String status; 
         private String vSwitchId; 
+        private String versionNo; 
         private String vpcId; 
         private String workspaceId; 
 
@@ -374,15 +386,13 @@ public class DataAgentApplication extends TeaModel {
             this.sessionId = model.sessionId;
             this.status = model.status;
             this.vSwitchId = model.vSwitchId;
+            this.versionNo = model.versionNo;
             this.vpcId = model.vpcId;
             this.workspaceId = model.workspaceId;
         } 
 
         /**
-         * <p>The ID of the currently associated Data Agent.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>avgwuxxxxxxxxhldt7el9</p>
+         * AgentId.
          */
         public Builder agentId(String agentId) {
             this.agentId = agentId;
@@ -390,10 +400,7 @@ public class DataAgentApplication extends TeaModel {
         }
 
         /**
-         * <p>The stable ID of the application.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>ac6izw6xxxxxxxxxxx3ulya0d</p>
+         * AppId.
          */
         public Builder appId(String appId) {
             this.appId = appId;
@@ -401,10 +408,7 @@ public class DataAgentApplication extends TeaModel {
         }
 
         /**
-         * <p>The name of the application.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>test-app-name</p>
+         * AppName.
          */
         public Builder appName(String appName) {
             this.appName = appName;
@@ -412,10 +416,7 @@ public class DataAgentApplication extends TeaModel {
         }
 
         /**
-         * <p>The access URL of the application. The URL is generated and returned as-is by the RM when the deployment snapshot ready=true, and is not filtered again by Status or ObservationStale. If not provided, it is empty or omitted.</p>
-         * 
-         * <strong>example:</strong>
-         * <p><a href="https://abc123.app.pre.datapaw-app.cloud">https://abc123.app.pre.datapaw-app.cloud</a></p>
+         * AppUrl.
          */
         public Builder appUrl(String appUrl) {
             this.appUrl = appUrl;
@@ -423,10 +424,7 @@ public class DataAgentApplication extends TeaModel {
         }
 
         /**
-         * <p>The extended information of the application.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>{}</p>
+         * ApplicationExtraInfo.
          */
         public Builder applicationExtraInfo(String applicationExtraInfo) {
             this.applicationExtraInfo = applicationExtraInfo;
@@ -434,10 +432,7 @@ public class DataAgentApplication extends TeaModel {
         }
 
         /**
-         * <p>The control revision number of the application. The initial value is 0. The value increments after a control request is accepted and can be passed as ExpectedRevision.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>6</p>
+         * ApplicationRevision.
          */
         public Builder applicationRevision(Long applicationRevision) {
             this.applicationRevision = applicationRevision;
@@ -445,10 +440,7 @@ public class DataAgentApplication extends TeaModel {
         }
 
         /**
-         * <p>The error code for the current service unavailability, which is expressed separately from the error code of the most recent control request. If no error occurs, this parameter is empty.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>SCRIPT_EXIT_FAILED</p>
+         * AvailabilityErrorCode.
          */
         public Builder availabilityErrorCode(String availabilityErrorCode) {
             this.availabilityErrorCode = availabilityErrorCode;
@@ -456,10 +448,7 @@ public class DataAgentApplication extends TeaModel {
         }
 
         /**
-         * <p>The summary of the cause for the current service unavailability. If no error occurs, this parameter is empty.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>stage=script, exitCode=2</p>
+         * AvailabilityErrorMessage.
          */
         public Builder availabilityErrorMessage(String availabilityErrorMessage) {
             this.availabilityErrorMessage = availabilityErrorMessage;
@@ -467,10 +456,7 @@ public class DataAgentApplication extends TeaModel {
         }
 
         /**
-         * <p>The name of the application creator.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>test-name</p>
+         * CreatorName.
          */
         public Builder creatorName(String creatorName) {
             this.creatorName = creatorName;
@@ -478,10 +464,7 @@ public class DataAgentApplication extends TeaModel {
         }
 
         /**
-         * <p>The UID of the application owner.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>30031588888885853</p>
+         * CreatorUid.
          */
         public Builder creatorUid(String creatorUid) {
             this.creatorUid = creatorUid;
@@ -489,10 +472,7 @@ public class DataAgentApplication extends TeaModel {
         }
 
         /**
-         * <p>The description of the application, which can be up to 250 characters in length.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>this is a test application</p>
+         * Description.
          */
         public Builder description(String description) {
             this.description = description;
@@ -500,10 +480,7 @@ public class DataAgentApplication extends TeaModel {
         }
 
         /**
-         * <p>The time when the application was created.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>2026-09-12T10:40:12.000+00:00</p>
+         * GmtCreated.
          */
         public Builder gmtCreated(String gmtCreated) {
             this.gmtCreated = gmtCreated;
@@ -511,10 +488,7 @@ public class DataAgentApplication extends TeaModel {
         }
 
         /**
-         * <p>The time when the application was modified.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>2026-09-12T10:40:12.000+00:00</p>
+         * GmtModified.
          */
         public Builder gmtModified(String gmtModified) {
             this.gmtModified = gmtModified;
@@ -522,7 +496,7 @@ public class DataAgentApplication extends TeaModel {
         }
 
         /**
-         * <p>The most recent user control request. If no control request has been made, this parameter is empty.</p>
+         * LastRequest.
          */
         public Builder lastRequest(LastRequest lastRequest) {
             this.lastRequest = lastRequest;
@@ -530,10 +504,7 @@ public class DataAgentApplication extends TeaModel {
         }
 
         /**
-         * <p>The UID of the Alibaba Cloud account.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>1673828888852166</p>
+         * MainUid.
          */
         public Builder mainUid(String mainUid) {
             this.mainUid = mainUid;
@@ -541,10 +512,7 @@ public class DataAgentApplication extends TeaModel {
         }
 
         /**
-         * <p>The network interface mode of the currently running instance.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>single</p>
+         * NetworkMode.
          */
         public Builder networkMode(String networkMode) {
             this.networkMode = networkMode;
@@ -552,10 +520,7 @@ public class DataAgentApplication extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the runtime or service observation is missing or stale. If this parameter is set to true, the availability information may be outdated.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>false</p>
+         * ObservationStale.
          */
         public Builder observationStale(Boolean observationStale) {
             this.observationStale = observationStale;
@@ -563,10 +528,7 @@ public class DataAgentApplication extends TeaModel {
         }
 
         /**
-         * <p>Specifies whether public network access is enabled for the application. A value of true indicates that public network access is expected to be enabled, and a value of false indicates that it is disabled. This does not indicate that public network access is available.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>false</p>
+         * PublicAccessEnabled.
          */
         public Builder publicAccessEnabled(Boolean publicAccessEnabled) {
             this.publicAccessEnabled = publicAccessEnabled;
@@ -574,10 +536,7 @@ public class DataAgentApplication extends TeaModel {
         }
 
         /**
-         * <p>The availability of the current platform service. This does not indicate whether the most recent control request succeeded or whether the business components are healthy.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>true</p>
+         * Ready.
          */
         public Builder ready(Boolean ready) {
             this.ready = ready;
@@ -585,10 +544,7 @@ public class DataAgentApplication extends TeaModel {
         }
 
         /**
-         * <p>The region.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>cn-hangzhou</p>
+         * Region.
          */
         public Builder region(String region) {
             this.region = region;
@@ -596,10 +552,7 @@ public class DataAgentApplication extends TeaModel {
         }
 
         /**
-         * <p>The ID of the tenant security group actually bound to the currently running dual-ENI instance, including the tenant security group managed by the RM. If the instance has a single ENI, no running instance exists, or the snapshot does not record this ID, this parameter is empty.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>sg-example</p>
+         * SecurityGroupId.
          */
         public Builder securityGroupId(String securityGroupId) {
             this.securityGroupId = securityGroupId;
@@ -607,10 +560,7 @@ public class DataAgentApplication extends TeaModel {
         }
 
         /**
-         * <p>The ID of the current or most recently associated session.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>axc3lsxxxxxxxxxdapwe</p>
+         * SessionId.
          */
         public Builder sessionId(String sessionId) {
             this.sessionId = sessionId;
@@ -618,10 +568,7 @@ public class DataAgentApplication extends TeaModel {
         }
 
         /**
-         * <p>The status of the application. Valid values: REGISTERED, PREPARING, WAITING_AGREEMENT, SEALING, REVIEWING, DEPLOYING, DEPLOYED, DEPLOY_FAILED, STOPPING, STOPPED, STOP_FAILED, RECOVERING, UNAVAILABLE, DELETING, DELETE_FAILED, and DELETED. WAITING_AGREEMENT indicates that the system is waiting for the owner of the target workspace to sign a valid agreement, the original deployment or restart request is still being executed, and the resource manager (RM) automatically resumes the original request after the agreement is signed. DELETED is the final state of logical deletion and no longer appears in List or Describe operations.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>REGISTERED</p>
+         * Status.
          */
         public Builder status(String status) {
             this.status = status;
@@ -629,10 +576,7 @@ public class DataAgentApplication extends TeaModel {
         }
 
         /**
-         * <p>The ID of the vSwitch used for the actual deployment of the currently running application. If no resources are currently running, this parameter is empty.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>vsw-example</p>
+         * VSwitchId.
          */
         public Builder vSwitchId(String vSwitchId) {
             this.vSwitchId = vSwitchId;
@@ -640,10 +584,15 @@ public class DataAgentApplication extends TeaModel {
         }
 
         /**
-         * <p>The ID of the VPC used for the actual deployment of the currently running application. If no resources are currently running, this parameter is empty.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>vpc-example</p>
+         * VersionNo.
+         */
+        public Builder versionNo(String versionNo) {
+            this.versionNo = versionNo;
+            return this;
+        }
+
+        /**
+         * VpcId.
          */
         public Builder vpcId(String vpcId) {
             this.vpcId = vpcId;
@@ -651,10 +600,7 @@ public class DataAgentApplication extends TeaModel {
         }
 
         /**
-         * <p>The ID of the workspace.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>3700inkdc2y7zs0r37m5pika6</p>
+         * WorkspaceId.
          */
         public Builder workspaceId(String workspaceId) {
             this.workspaceId = workspaceId;
@@ -733,10 +679,7 @@ public class DataAgentApplication extends TeaModel {
             } 
 
             /**
-             * <p>The control action. Valid values: DEPLOY, STOP, RESTART, and DELETE.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>RESTART</p>
+             * Action.
              */
             public Builder action(String action) {
                 this.action = action;
@@ -744,10 +687,7 @@ public class DataAgentApplication extends TeaModel {
             }
 
             /**
-             * <p>The error code for the failure of the most recent user control request. If no error occurs, this parameter is empty.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>SCRIPT_EXIT_FAILED</p>
+             * ErrorCode.
              */
             public Builder errorCode(String errorCode) {
                 this.errorCode = errorCode;
@@ -755,10 +695,7 @@ public class DataAgentApplication extends TeaModel {
             }
 
             /**
-             * <p>The summary of the failure cause for the most recent user control request. If no error occurs, this parameter is empty.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>stage=script, exitCode=2</p>
+             * ErrorMessage.
              */
             public Builder errorMessage(String errorMessage) {
                 this.errorMessage = errorMessage;

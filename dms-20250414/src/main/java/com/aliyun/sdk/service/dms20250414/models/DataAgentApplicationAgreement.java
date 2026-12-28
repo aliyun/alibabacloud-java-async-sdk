@@ -106,10 +106,7 @@ public class DataAgentApplicationAgreement extends TeaModel {
         } 
 
         /**
-         * <p>The expiration time of the agreement in ISO 8601 UTC string format. This field is omitted if the agreement is unsigned. The agreement expires when this time is reached. The default validity period is 10 calendar years from the signing date.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>2036-11-23T08:00:00Z</p>
+         * ExpiresAt.
          */
         public Builder expiresAt(String expiresAt) {
             this.expiresAt = expiresAt;
@@ -117,10 +114,7 @@ public class DataAgentApplicationAgreement extends TeaModel {
         }
 
         /**
-         * <p>The region of the workspace to which the agreement belongs.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>cn-hangzhou</p>
+         * RegionId.
          */
         public Builder regionId(String regionId) {
             this.regionId = regionId;
@@ -128,10 +122,7 @@ public class DataAgentApplicationAgreement extends TeaModel {
         }
 
         /**
-         * <p>The signing time in ISO 8601 UTC string format. This field is omitted if the agreement is unsigned. Repeated signing within the validity period retains the original time, and re-signing after expiration updates the time.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>2026-11-23T08:00:00Z</p>
+         * SignedAt.
          */
         public Builder signedAt(String signedAt) {
             this.signedAt = signedAt;
@@ -139,10 +130,7 @@ public class DataAgentApplicationAgreement extends TeaModel {
         }
 
         /**
-         * <p>The agreement status. Valid values: NOT_SIGNED (unsigned), EXPIRED (expired), and SIGNED (signed and valid). Both NOT_SIGNED and EXPIRED are business statuses returned upon a successful query.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>SIGNED</p>
+         * Status.
          */
         public Builder status(String status) {
             this.status = status;
@@ -150,10 +138,7 @@ public class DataAgentApplicationAgreement extends TeaModel {
         }
 
         /**
-         * <p>The stable identifier of the workspace to which the agreement belongs.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>62q1xxxxxxxxxxxxxxxxxxx0</p>
+         * WorkspaceId.
          */
         public Builder workspaceId(String workspaceId) {
             this.workspaceId = workspaceId;

@@ -80,10 +80,7 @@ public class DLCatalog extends TeaModel {
         } 
 
         /**
-         * <p>The description of the data catalog.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>init default catalog</p>
+         * Description.
          */
         public Builder description(String description) {
             this.description = description;
@@ -91,10 +88,7 @@ public class DLCatalog extends TeaModel {
         }
 
         /**
-         * <p>The storage path of the data catalog.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>oss://xxxx</p>
+         * Location.
          */
         public Builder location(String location) {
             this.location = location;
@@ -102,10 +96,7 @@ public class DLCatalog extends TeaModel {
         }
 
         /**
-         * <p>The name of the data catalog.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>hive</p>
+         * Name.
          */
         public Builder name(String name) {
             this.name = name;

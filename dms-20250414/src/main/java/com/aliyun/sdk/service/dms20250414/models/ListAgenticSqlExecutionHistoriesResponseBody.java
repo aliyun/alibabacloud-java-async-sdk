@@ -160,11 +160,7 @@ public class ListAgenticSqlExecutionHistoriesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the request is successful. Valid values:</p>
-         * <ul>
-         * <li>true: The request is successful.</li>
-         * <li>false: The request fails.</li>
-         * </ul>
+         * <p>Indicates whether the request is successful. Valid values: true and false.</p>
          */
         public Builder success(Boolean success) {
             this.success = success;
@@ -240,6 +236,9 @@ public class ListAgenticSqlExecutionHistoriesResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("ExecutionStatus")
         private String executionStatus;
 
+        @com.aliyun.core.annotation.NameInMap("NetworkType")
+        private String networkType;
+
         @com.aliyun.core.annotation.NameInMap("OriginalSql")
         private String originalSql;
 
@@ -277,6 +276,7 @@ public class ListAgenticSqlExecutionHistoriesResponseBody extends TeaModel {
             this.error = builder.error;
             this.executedSql = builder.executedSql;
             this.executionStatus = builder.executionStatus;
+            this.networkType = builder.networkType;
             this.originalSql = builder.originalSql;
             this.queryId = builder.queryId;
             this.returnedRows = builder.returnedRows;
@@ -400,6 +400,13 @@ public class ListAgenticSqlExecutionHistoriesResponseBody extends TeaModel {
         }
 
         /**
+         * @return networkType
+         */
+        public String getNetworkType() {
+            return this.networkType;
+        }
+
+        /**
          * @return originalSql
          */
         public String getOriginalSql() {
@@ -464,6 +471,7 @@ public class ListAgenticSqlExecutionHistoriesResponseBody extends TeaModel {
             private String error; 
             private String executedSql; 
             private String executionStatus; 
+            private String networkType; 
             private String originalSql; 
             private String queryId; 
             private Long returnedRows; 
@@ -491,6 +499,7 @@ public class ListAgenticSqlExecutionHistoriesResponseBody extends TeaModel {
                 this.error = model.error;
                 this.executedSql = model.executedSql;
                 this.executionStatus = model.executionStatus;
+                this.networkType = model.networkType;
                 this.originalSql = model.originalSql;
                 this.queryId = model.queryId;
                 this.returnedRows = model.returnedRows;
@@ -501,7 +510,7 @@ public class ListAgenticSqlExecutionHistoriesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The ID of the actor. User IDs start with usr_, and agent IDs start with agt_.</p>
+             * <p>The ID of the executor. User IDs start with usr_, and agent IDs start with agt_.</p>
              * 
              * <strong>example:</strong>
              * <p>usr_10001</p>
@@ -512,7 +521,7 @@ public class ListAgenticSqlExecutionHistoriesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the actor.</p>
+             * <p>The name of the executor.</p>
              * 
              * <strong>example:</strong>
              * <p>demo-user</p>
@@ -523,11 +532,7 @@ public class ListAgenticSqlExecutionHistoriesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the actor. Valid values:</p>
-             * <ul>
-             * <li>HUMAN: User.</li>
-             * <li>AGENT: Agent.</li>
-             * </ul>
+             * <p>The type of the executor. Valid values: HUMAN, which indicates a user, and AGENT, which indicates an agent.</p>
              * 
              * <strong>example:</strong>
              * <p>HUMAN</p>
@@ -582,7 +587,7 @@ public class ListAgenticSqlExecutionHistoriesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The catalog UUID to which this execution belongs.</p>
+             * <p>The catalog UUID to which the current execution belongs.</p>
              * 
              * <strong>example:</strong>
              * <p>mc-HZ-OfjcNc2z***</p>
@@ -593,7 +598,7 @@ public class ListAgenticSqlExecutionHistoriesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The IP address of the client that initiated the execution, excluding the port. This parameter is empty in workflow scenarios or when not recorded.</p>
+             * <p>The IP address of the client that initiated the execution, excluding the port. This parameter is empty in workflow scenarios or when the IP address is not recorded.</p>
              * 
              * <strong>example:</strong>
              * <p>203.0.113.10</p>
@@ -626,7 +631,7 @@ public class ListAgenticSqlExecutionHistoriesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The database UUID to which this execution belongs.</p>
+             * <p>The database UUID to which the current execution belongs.</p>
              * 
              * <strong>example:</strong>
              * <p>md-HZ-fp9K7r***</p>
@@ -637,7 +642,7 @@ public class ListAgenticSqlExecutionHistoriesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The error message when the execution fails.</p>
+             * <p>The error message returned when the execution fails.</p>
              * 
              * <strong>example:</strong>
              * <p>syntax error</p>
@@ -659,18 +664,24 @@ public class ListAgenticSqlExecutionHistoriesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The execution status. Valid values:</p>
-             * <ul>
-             * <li>SUCCESS: The execution succeeded.</li>
-             * <li>FAILED: The execution failed.</li>
-             * <li>BLOCKED: The execution was blocked or not actually executed.</li>
-             * </ul>
+             * <p>The execution status. Valid values: SUCCESS, FAILED, and BLOCKED. A value of BLOCKED indicates that the execution was intercepted or not actually executed.</p>
              * 
              * <strong>example:</strong>
              * <p>SUCCESS</p>
              */
             public Builder executionStatus(String executionStatus) {
                 this.executionStatus = executionStatus;
+                return this;
+            }
+
+            /**
+             * <p>The network type of the client for the current execution. Valid values: public, private, and internal. This parameter is empty when the network type is not recorded or cannot be identified. It is not inferred from the client IP address.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>public</p>
+             */
+            public Builder networkType(String networkType) {
+                this.networkType = networkType;
                 return this;
             }
 
@@ -686,7 +697,7 @@ public class ListAgenticSqlExecutionHistoriesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The query ID of this execution.</p>
+             * <p>The query ID of the current execution.</p>
              * 
              * <strong>example:</strong>
              * <p>trace-10001</p>
@@ -708,11 +719,7 @@ public class ListAgenticSqlExecutionHistoriesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The execution scenario. Valid values:</p>
-             * <ul>
-             * <li>AGENT_QUERY: The agent directly executes the SQL statement.</li>
-             * <li>WORKFLOW_QUERY: The SQL statement is asynchronously executed through a workflow.</li>
-             * </ul>
+             * <p>The execution scenario. Valid values: AGENT_QUERY, which indicates that an agent directly executes the SQL statement, and WORKFLOW_QUERY, which indicates that the SQL statement is asynchronously executed through a workflow.</p>
              * 
              * <strong>example:</strong>
              * <p>AGENT_QUERY</p>

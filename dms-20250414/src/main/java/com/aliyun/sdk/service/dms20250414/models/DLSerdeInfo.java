@@ -132,10 +132,7 @@ public class DLSerdeInfo extends TeaModel {
         } 
 
         /**
-         * <p>The description of the serialization.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>&quot;serialize&quot;</p>
+         * Description.
          */
         public Builder description(String description) {
             this.description = description;
@@ -143,10 +140,7 @@ public class DLSerdeInfo extends TeaModel {
         }
 
         /**
-         * <p>The name of the class used for deserialization.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>org.apache.hadoop.hive.serde2.OpenCSVSerde</p>
+         * DeserializerClass.
          */
         public Builder deserializerClass(String deserializerClass) {
             this.deserializerClass = deserializerClass;
@@ -154,10 +148,7 @@ public class DLSerdeInfo extends TeaModel {
         }
 
         /**
-         * <p>The name of the serialization.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>name</p>
+         * Name.
          */
         public Builder name(String name) {
             this.name = name;
@@ -165,12 +156,7 @@ public class DLSerdeInfo extends TeaModel {
         }
 
         /**
-         * <p>The key-value pairs of parameters related to serialization.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>{
-         *   &quot;serialization.format&quot;: &quot;1&quot;
-         * }</p>
+         * Parameters.
          */
         public Builder parameters(java.util.Map<String, ?> parameters) {
             this.parameters = parameters;
@@ -178,10 +164,7 @@ public class DLSerdeInfo extends TeaModel {
         }
 
         /**
-         * <p>The type of serialization.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>0</p>
+         * SerdeType.
          */
         public Builder serdeType(Integer serdeType) {
             this.serdeType = serdeType;
@@ -189,10 +172,7 @@ public class DLSerdeInfo extends TeaModel {
         }
 
         /**
-         * <p>The class name of the serialization library.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>org.apache.hadoop.hive.serde2.lazy.LazySimpleSerDe</p>
+         * SerializationLib.
          */
         public Builder serializationLib(String serializationLib) {
             this.serializationLib = serializationLib;
@@ -200,10 +180,7 @@ public class DLSerdeInfo extends TeaModel {
         }
 
         /**
-         * <p>The name of the class used for serialization.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>org.apache.hadoop.hive.serde2.lazy.LazySimpleSerDe</p>
+         * SerializerClass.
          */
         public Builder serializerClass(String serializerClass) {
             this.serializerClass = serializerClass;

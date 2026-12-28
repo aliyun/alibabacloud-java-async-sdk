@@ -67,10 +67,7 @@ public class PartitionError extends TeaModel {
         } 
 
         /**
-         * <p>The error details.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>auth failed</p>
+         * ErrorDetail.
          */
         public Builder errorDetail(String errorDetail) {
             this.errorDetail = errorDetail;
@@ -78,7 +75,7 @@ public class PartitionError extends TeaModel {
         }
 
         /**
-         * <p>The partition values.</p>
+         * Values.
          */
         public Builder values(java.util.List<String> values) {
             this.values = values;

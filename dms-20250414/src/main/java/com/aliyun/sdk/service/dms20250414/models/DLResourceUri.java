@@ -67,15 +67,7 @@ public class DLResourceUri extends TeaModel {
         } 
 
         /**
-         * <p>The type of the resource. Valid values:</p>
-         * <ul>
-         * <li>ARCHIVE</li>
-         * <li>JAR</li>
-         * <li>FILE</li>
-         * </ul>
-         * 
-         * <strong>example:</strong>
-         * <p>JAR</p>
+         * ResourceType.
          */
         public Builder resourceType(String resourceType) {
             this.resourceType = resourceType;
@@ -83,10 +75,7 @@ public class DLResourceUri extends TeaModel {
         }
 
         /**
-         * <p>The URL used to access the resource.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>hdfs://name****.example.com:8020/user/hive/udfs/my_***.jar</p>
+         * Uri.
          */
         public Builder uri(String uri) {
             this.uri = uri;

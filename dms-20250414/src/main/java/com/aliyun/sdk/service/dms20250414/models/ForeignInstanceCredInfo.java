@@ -67,7 +67,7 @@ public class ForeignInstanceCredInfo extends TeaModel {
         } 
 
         /**
-         * <p>The information about the credential.</p>
+         * CredInfo.
          */
         public Builder credInfo(java.util.Map<String, String> credInfo) {
             this.credInfo = credInfo;
@@ -75,10 +75,7 @@ public class ForeignInstanceCredInfo extends TeaModel {
         }
 
         /**
-         * <p>The type of the credential. Set the value to DEFAULT.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>DEFAULT</p>
+         * CredType.
          */
         public Builder credType(String credType) {
             this.credType = credType;

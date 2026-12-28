@@ -87,7 +87,7 @@ public class DescribeDataAgentUserPermissionsRequest extends Request {
         } 
 
         /**
-         * <p>The query scopes specified by database and table pairs. If this parameter is not specified, the entire workspace is queried. You can specify up to 1,000 database and table scopes, and the total number of table names across all scopes cannot exceed 1,000.</p>
+         * <p>The query scope specified by database and table pairs. If not specified, the entire workspace is queried. You can specify up to 1,000 database and table pairs, and the total number of table names across all pairs cannot exceed 1,000.</p>
          */
         public Builder databaseScopes(java.util.List<DatabaseScopes> databaseScopes) {
             String databaseScopesShrink = shrink(databaseScopes, "DatabaseScopes", "json");
@@ -97,7 +97,7 @@ public class DescribeDataAgentUserPermissionsRequest extends Request {
         }
 
         /**
-         * <p>The UID of the account to be queried or the principal identifier of the role. The maximum length is 128 characters. Account identifier example: <code>209074723538726xxx</code>. Role identifier example: <code>209074723538726xxx:rolexxx</code>. Full name rules override role wildcard rules.</p>
+         * <p>The UID of the account to query or the principal identifier of the role, up to 128 characters in length. Example account identifier: <code>209074723538726xxx</code>. Example role identifier: <code>209074723538726xxx:rolexxx</code>. Full name rules override role wildcard rules.</p>
          * 
          * <strong>example:</strong>
          * <p>209074723538726xxx:rolexxx</p>
@@ -109,7 +109,7 @@ public class DescribeDataAgentUserPermissionsRequest extends Request {
         }
 
         /**
-         * <p>The ID of the public workspace. The maximum length is 64 characters.</p>
+         * <p>The public workspace ID. The maximum length is 64 characters.</p>
          * 
          * <strong>example:</strong>
          * <p>b5pvepooxfvcowb9gnpwfxxx</p>
@@ -191,7 +191,7 @@ public class DescribeDataAgentUserPermissionsRequest extends Request {
             }
 
             /**
-             * <p>The list of table names to query permissions for in this database. Wildcard <code>*</code> is supported. If this parameter is empty, tables are not filtered by name.</p>
+             * <p>The list of table names to query permissions for in this database. Wildcard <code>*</code> is supported. If empty, no filtering by table name is applied.</p>
              */
             public Builder tableNames(java.util.List<String> tableNames) {
                 this.tableNames = tableNames;
