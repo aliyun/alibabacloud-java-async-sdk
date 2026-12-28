@@ -315,7 +315,7 @@ public class GetRLTrainingProgressResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The fatal errors. Up to 5 errors are included, and sandbox business noise is excluded.</p>
+         * <p>The fatal errors. A maximum of 5 errors are returned, and sandbox business noise is excluded.</p>
          */
         public Builder fatal(java.util.List<RLProgressFatal> fatal) {
             this.fatal = fatal;
@@ -323,7 +323,7 @@ public class GetRLTrainingProgressResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether master-0 has logs within the window. If the value is false, other fields use default values.</p>
+         * <p>Indicates whether master-0 has logs within the query window. If the value is false, other fields use default values.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -334,7 +334,7 @@ public class GetRLTrainingProgressResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether no fatal errors are found. If Fatal is empty, the value is true.</p>
+         * <p>Indicates whether no fatal errors are found. The value is true if the Fatal field is empty.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -408,7 +408,7 @@ public class GetRLTrainingProgressResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The current server time in UNIX seconds, used by the frontend to calculate the time since the last log.</p>
+         * <p>The current server time in UNIX seconds, used by the frontend to calculate the time elapsed since the last log.</p>
          * 
          * <strong>example:</strong>
          * <p>1787475398</p>
@@ -419,7 +419,7 @@ public class GetRLTrainingProgressResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The soft alerts for slow inference. Up to 20 details are included.</p>
+         * <p>The soft alerts for slow inference. A maximum of 20 details are returned.</p>
          */
         public Builder slow(RLProgressSlow slow) {
             this.slow = slow;
@@ -438,7 +438,7 @@ public class GetRLTrainingProgressResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The step progress. Pace is calculated based on the difference between two adjacent step markers. ETA = (Total - Current) × Pace.</p>
+         * <p>The step progress. Pace is calculated by the difference between two adjacent step markers. ETA = (Total - Current) × Pace.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -471,7 +471,7 @@ public class GetRLTrainingProgressResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The internal status of the trainer, such as mini-batch, micro-batch, or parameter synchronization.</p>
+         * <p>The internal status of the trainer, including mini-batch, micro-batch, and parameter synchronization.</p>
          */
         public Builder trainer(RLProgressTrainer trainer) {
             this.trainer = trainer;

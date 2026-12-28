@@ -119,7 +119,7 @@ public class GetRLLogContextResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The index of the anchor line in Lines. This value is empty if the fallback path does not match the anchor line, and Lines contains all lines in the window.</p>
+         * <p>The index of the anchor line in Lines. This value is empty if the fallback path does not match the anchor line, in which case Lines contains all lines in the window.</p>
          * 
          * <strong>example:</strong>
          * <p>100</p>
@@ -141,7 +141,7 @@ public class GetRLLogContextResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The context log lines in ascending order of time.</p>
+         * <p>The context lines in ascending order of time.</p>
          */
         public Builder lines(java.util.List<RLLogContextLine> lines) {
             this.lines = lines;
@@ -149,7 +149,7 @@ public class GetRLLogContextResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The log location mode, which can be agent_collect_time for the exact path or raw_time_cluster for the fallback path.</p>
+         * <p>The log location method, which can be agent_collect_time for the exact path or raw_time_cluster for the fallback path.</p>
          * 
          * <strong>example:</strong>
          * <p>agent_collect_time</p>
@@ -171,7 +171,7 @@ public class GetRLLogContextResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the number of raw lines in the fallback path reaches the upper limit of 5,000.</p>
+         * <p>Specifies whether the number of original lines in the fallback path has reached the upper limit of 5,000.</p>
          * 
          * <strong>example:</strong>
          * <p>False</p>

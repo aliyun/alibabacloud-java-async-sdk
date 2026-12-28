@@ -163,7 +163,7 @@ public class ListSignalsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The list of signal records for the job. The structure of each element is the same as that returned by GetSignal.</p>
+         * <p>The list of signal records for the job. The structure of each element is the same as the response of GetSignal.</p>
          */
         public Builder signals(java.util.List<Signals> signals) {
             this.signals = signals;
@@ -355,7 +355,7 @@ public class ListSignalsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The modification time.</p>
+             * <p>The update time.</p>
              * 
              * <strong>example:</strong>
              * <p>2025-12-30T14:07:38+08:00</p>
@@ -366,7 +366,7 @@ public class ListSignalsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The prompt message for the returned result.</p>
+             * <p>The message returned in the result.</p>
              * 
              * <strong>example:</strong>
              * <p>signal delivered to 1 pods</p>

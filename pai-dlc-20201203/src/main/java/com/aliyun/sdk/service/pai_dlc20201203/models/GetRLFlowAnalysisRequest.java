@@ -30,11 +30,16 @@ public class GetRLFlowAnalysisRequest extends Request {
     @com.aliyun.core.annotation.NameInMap("StartTime")
     private String startTime;
 
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("TrajectoryKind")
+    private String trajectoryKind;
+
     private GetRLFlowAnalysisRequest(Builder builder) {
         super(builder);
         this.jobId = builder.jobId;
         this.endTime = builder.endTime;
         this.startTime = builder.startTime;
+        this.trajectoryKind = builder.trajectoryKind;
     }
 
     public static Builder builder() {
@@ -71,10 +76,18 @@ public class GetRLFlowAnalysisRequest extends Request {
         return this.startTime;
     }
 
+    /**
+     * @return trajectoryKind
+     */
+    public String getTrajectoryKind() {
+        return this.trajectoryKind;
+    }
+
     public static final class Builder extends Request.Builder<GetRLFlowAnalysisRequest, Builder> {
         private String jobId; 
         private String endTime; 
         private String startTime; 
+        private String trajectoryKind; 
 
         private Builder() {
             super();
@@ -85,6 +98,7 @@ public class GetRLFlowAnalysisRequest extends Request {
             this.jobId = request.jobId;
             this.endTime = request.endTime;
             this.startTime = request.startTime;
+            this.trajectoryKind = request.trajectoryKind;
         } 
 
         /**
@@ -101,7 +115,7 @@ public class GetRLFlowAnalysisRequest extends Request {
         }
 
         /**
-         * <p>The end time of the query window in UTC RFC 3339 format. Default value: now.</p>
+         * <p>The end time of the query window in UTC RFC3339 format. Default value: the current time.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-08-07T00:00:00Z</p>
@@ -113,7 +127,7 @@ public class GetRLFlowAnalysisRequest extends Request {
         }
 
         /**
-         * <p>The start time of the query window in UTC RFC 3339 format. Default value: EndTime-7d.</p>
+         * <p>The start time of the query window in UTC RFC3339 format. Default value: EndTime minus 7 days.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-08-04T00:00:00Z</p>
@@ -121,6 +135,18 @@ public class GetRLFlowAnalysisRequest extends Request {
         public Builder startTime(String startTime) {
             this.putQueryParameter("StartTime", startTime);
             this.startTime = startTime;
+            return this;
+        }
+
+        /**
+         * <p>The trajectory type. The value is case-sensitive. Set to train to select training sampling trajectories, or eval to select evaluation trajectories. If this parameter is omitted or left empty, the evaluation process is analyzed when only evaluation trajectories exist in the window. Otherwise, the training process is analyzed.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>eval</p>
+         */
+        public Builder trajectoryKind(String trajectoryKind) {
+            this.putQueryParameter("TrajectoryKind", trajectoryKind);
+            this.trajectoryKind = trajectoryKind;
             return this;
         }
 

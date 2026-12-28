@@ -51,7 +51,7 @@ public interface AsyncClient extends SdkAutoCloseable {
      * <h2>Request description</h2>
      * <ul>
      * <li>This API operation sends a specific signal to one or more pods of a specified job.</li>
-     * <li>After the signal is sent, the API immediately returns a <code>SignalId</code>. The actual signal delivery is processed by a background worker.</li>
+     * <li>After the signal is sent, the API operation immediately returns a <code>SignalId</code>. The actual signal delivery is processed by background workers.</li>
      * <li>You can query the signal status by calling the <code>GetSignal</code> or <code>ListSignals</code> operation.</li>
      * </ul>
      * 
@@ -131,9 +131,9 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Before you call this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/171758.html">pricing</a> of PAI-DLC.</p>
+     * <p>Before calling this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/171758.html">pricing</a> of PAI-DLC.</p>
      * <blockquote>
-     * <p>Notice: The total length of the CreateJob request parameters, including system-generated parameters, cannot exceed 65,536 bytes.</p>
+     * <p>Notice: The total length of parameters in the CreateJob operation, including system-generated parameters, cannot exceed 65,536 bytes.</p>
      * </blockquote>
      * 
      * @param request the request parameters of GetJobPagedLogs  GetJobPagedLogsRequest
@@ -208,7 +208,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Retrieves the RL trajectory flow analysis of a DLC job.</p>
+     * <p>Retrieves the reinforcement learning (RL) trajectory flow analysis for a Deep Learning Containers (DLC) job.</p>
      * 
      * @param request the request parameters of GetRLFlowAnalysis  GetRLFlowAnalysisRequest
      * @return GetRLFlowAnalysisResponse
@@ -226,7 +226,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Queries a single reinforcement learning (RL) trajectory and sample-level events for the same sample based on the job ID, prompt UID, and sample index, and returns an event stream sorted by event time and collection time.</p>
+     * <p>Queries a single RL trajectory and sample-level events of the same sample based on JobId, PromptUid, and SampleIndex, and returns an event stream sorted by event time and collection time.</p>
      * 
      * @param request the request parameters of GetRLSample  GetRLSampleRequest
      * @return GetRLSampleResponse
@@ -272,7 +272,7 @@ public interface AsyncClient extends SdkAutoCloseable {
     /**
      * <b>description</b> :
      * <h2>Request description</h2>
-     * <p>You can use this API to retrieve the details of a signal specified by JobId and SignalId, including the signal status and delivery scope. Note that the returned results no longer contain the raw result structure for each pod. Instead, the overall signal processing status is indicated by the Status, Reason, and Message fields.</p>
+     * <p>This API allows you to retrieve the details of a signal specified by <code>JobId</code> and <code>SignalId</code>, including the signal status and delivery scope. Note that the returned result no longer contains the raw result structure for each pod. Instead, it uses the <code>Status</code>, <code>Reason</code>, and <code>Message</code> fields to indicate the overall signal processing status.</p>
      * 
      * @param request the request parameters of GetSignal  GetSignalRequest
      * @return GetSignalResponse
@@ -338,7 +338,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Retrieves a paginated list of RL trajectories for a specific UID in a DLC job.</p>
+     * <p>Retrieves a paginated list of RL trajectories for a specified sample UID in a DLC job.</p>
      * 
      * @param request the request parameters of ListRLTrajectories  ListRLTrajectoriesRequest
      * @return ListRLTrajectoriesResponse
@@ -356,8 +356,8 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <h2>Request description</h2>
-     * <p>You can use this API to retrieve the details of all signal records for a specific job, including the signal ID, status, and creation time. You can further filter or sort the results by using query parameters.</p>
+     * <h2>Operation description</h2>
+     * <p>You can use this API to retrieve the details of all signal records for a specific job, including the signal ID, status, and creation time. You can also use query parameters to further filter or sort the results.</p>
      * 
      * @param request the request parameters of ListSignals  ListSignalsRequest
      * @return ListSignalsResponse
@@ -369,6 +369,12 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return ListTensorboardsResponse
      */
     CompletableFuture<ListTensorboardsResponse> listTensorboards(ListTensorboardsRequest request);
+
+    /**
+     * @param request the request parameters of RestartJob  RestartJobRequest
+     * @return RestartJobResponse
+     */
+    CompletableFuture<RestartJobResponse> restartJob(RestartJobRequest request);
 
     /**
      * @param request the request parameters of SetJobTemplateDefaultVersion  SetJobTemplateDefaultVersionRequest
@@ -420,7 +426,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Before attaching tags, Alibaba Cloud verifies the number of existing tags on the resources. If the limit is exceeded, an error message is returned.</p>
+     * <p>Before attaching tags, Alibaba Cloud checks the number of existing tags on the resources. If the limit is exceeded, an error message is returned.</p>
      * 
      * @param request the request parameters of TagResources  TagResourcesRequest
      * @return TagResourcesResponse

@@ -171,7 +171,7 @@ public class GetRLSampleResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of returned events.</p>
+         * <p>The number of returned events.</p>
          * 
          * <strong>example:</strong>
          * <p>116</p>

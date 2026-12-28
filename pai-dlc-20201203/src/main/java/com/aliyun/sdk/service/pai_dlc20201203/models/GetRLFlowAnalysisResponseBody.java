@@ -17,6 +17,9 @@ import com.aliyun.sdk.gateway.pop.models.*;
  * <p>GetRLFlowAnalysisResponseBody</p>
  */
 public class GetRLFlowAnalysisResponseBody extends TeaModel {
+    @com.aliyun.core.annotation.NameInMap("EvalOnly")
+    private Boolean evalOnly;
+
     @com.aliyun.core.annotation.NameInMap("Found")
     private Boolean found;
 
@@ -63,6 +66,7 @@ public class GetRLFlowAnalysisResponseBody extends TeaModel {
     private RLFlowWaste waste;
 
     private GetRLFlowAnalysisResponseBody(Builder builder) {
+        this.evalOnly = builder.evalOnly;
         this.found = builder.found;
         this.funnel = builder.funnel;
         this.inflightByMilestone = builder.inflightByMilestone;
@@ -90,6 +94,13 @@ public class GetRLFlowAnalysisResponseBody extends TeaModel {
 
     public Builder toBuilder() {
         return new Builder(this);
+    }
+
+    /**
+     * @return evalOnly
+     */
+    public Boolean getEvalOnly() {
+        return this.evalOnly;
     }
 
     /**
@@ -198,6 +209,7 @@ public class GetRLFlowAnalysisResponseBody extends TeaModel {
     }
 
     public static final class Builder {
+        private Boolean evalOnly; 
         private Boolean found; 
         private java.util.List<RLFlowFunnelStage> funnel; 
         private java.util.List<RLFlowMilestoneCount> inflightByMilestone; 
@@ -218,6 +230,7 @@ public class GetRLFlowAnalysisResponseBody extends TeaModel {
         } 
 
         private Builder(GetRLFlowAnalysisResponseBody model) {
+            this.evalOnly = model.evalOnly;
             this.found = model.found;
             this.funnel = model.funnel;
             this.inflightByMilestone = model.inflightByMilestone;
@@ -236,7 +249,18 @@ public class GetRLFlowAnalysisResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>Indicates whether trajectory data exists within the query window.</p>
+         * <p>Indicates whether the result uses the evaluation process. If TrajectoryKind is set to eval, this parameter is true even if no matching trajectories are found. If TrajectoryKind is omitted or left empty, this parameter is true only when the query window contains only evaluation trajectories.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
+         */
+        public Builder evalOnly(Boolean evalOnly) {
+            this.evalOnly = evalOnly;
+            return this;
+        }
+
+        /**
+         * <p>Indicates whether trajectory data exists within the window.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -247,7 +271,7 @@ public class GetRLFlowAnalysisResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The 6-level funnel: traj → dispatch → run → push → selected → trained.</p>
+         * <p>The trajectory flow funnel with six levels: traj, dispatch, run, push, selected, and trained.</p>
          */
         public Builder funnel(java.util.List<RLFlowFunnelStage> funnel) {
             this.funnel = funnel;
@@ -274,7 +298,7 @@ public class GetRLFlowAnalysisResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The offset of the Megatron global_step relative to the FORM_BATCH batch_id. Valid values: 0 or 1.</p>
+         * <p>The offset of the Megatron global_step relative to the FORM_BATCH batch_id. Valid values: 0 and 1.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -315,7 +339,7 @@ public class GetRLFlowAnalysisResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The time source of steps. A value of progress indicates that the time is extracted from the step markers in the task logs. A value of trace indicates that the time is grouped by global_step in the trace. An empty value indicates that no step data is available.</p>
+         * <p>The time source for steps. A value of progress indicates that the time is obtained from the step markers in the node logs. A value of trace indicates that the time is aligned with the global_step in the trace. An empty value indicates that no step data is available.</p>
          * 
          * <strong>example:</strong>
          * <p>progress</p>
@@ -334,7 +358,7 @@ public class GetRLFlowAnalysisResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The top 100 in-flight stuck points, sorted by IdleSec in descending order.</p>
+         * <p>The top 100 in-flight bottlenecks sorted by IdleSec in descending order.</p>
          */
         public Builder stuck(java.util.List<RLFlowStuckItem> stuck) {
             this.stuck = stuck;
@@ -353,7 +377,7 @@ public class GetRLFlowAnalysisResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The percentile statistics for the duration in seconds of 8 stages.</p>
+         * <p>The percentile statistics for the duration in seconds of eight stages.</p>
          */
         public Builder transitions(java.util.List<RLFlowTransition> transitions) {
             this.transitions = transitions;
@@ -361,7 +385,7 @@ public class GetRLFlowAnalysisResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The distribution of generation turns.</p>
+         * <p>The generation turn distribution.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;Count&quot;: 0, &quot;Max&quot;: None, &quot;Avg&quot;: None, &quot;P50&quot;: None, &quot;P90&quot;: None}</p>

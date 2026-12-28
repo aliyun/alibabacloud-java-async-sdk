@@ -40,6 +40,10 @@ public class ListRLSamplesRequest extends Request {
     @com.aliyun.core.annotation.NameInMap("StartTime")
     private String startTime;
 
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("TrajectoryKind")
+    private String trajectoryKind;
+
     private ListRLSamplesRequest(Builder builder) {
         super(builder);
         this.jobId = builder.jobId;
@@ -47,6 +51,7 @@ public class ListRLSamplesRequest extends Request {
         this.pageNumber = builder.pageNumber;
         this.pageSize = builder.pageSize;
         this.startTime = builder.startTime;
+        this.trajectoryKind = builder.trajectoryKind;
     }
 
     public static Builder builder() {
@@ -97,12 +102,20 @@ public class ListRLSamplesRequest extends Request {
         return this.startTime;
     }
 
+    /**
+     * @return trajectoryKind
+     */
+    public String getTrajectoryKind() {
+        return this.trajectoryKind;
+    }
+
     public static final class Builder extends Request.Builder<ListRLSamplesRequest, Builder> {
         private String jobId; 
         private String endTime; 
         private Integer pageNumber; 
         private Integer pageSize; 
         private String startTime; 
+        private String trajectoryKind; 
 
         private Builder() {
             super();
@@ -115,6 +128,7 @@ public class ListRLSamplesRequest extends Request {
             this.pageNumber = request.pageNumber;
             this.pageSize = request.pageSize;
             this.startTime = request.startTime;
+            this.trajectoryKind = request.trajectoryKind;
         } 
 
         /**
@@ -131,7 +145,7 @@ public class ListRLSamplesRequest extends Request {
         }
 
         /**
-         * <p>The end time of the query window in UTC RFC 3339 format. Default value: the current time.</p>
+         * <p>The end time of the query window in UTC RFC 3339 format. Default value: now.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-08-07T00:00:00Z</p>
@@ -143,7 +157,7 @@ public class ListRLSamplesRequest extends Request {
         }
 
         /**
-         * <p>The page number, starting from 1. This parameter must be specified together with PageSize. If neither parameter is specified, the default values PageNumber=1 and PageSize=10 are used.</p>
+         * <p>The page number. Pages start from 1. This parameter must be specified together with PageSize. If neither is specified, the default values PageNumber=1 and PageSize=10 are used.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -155,7 +169,7 @@ public class ListRLSamplesRequest extends Request {
         }
 
         /**
-         * <p>The number of entries per page. Maximum value: 1000. This parameter must be specified together with PageNumber. If neither parameter is specified, the default value 10 is used.</p>
+         * <p>The number of entries per page. Maximum value: 1000. This parameter must be specified together with PageNumber. If neither is specified, the default value 10 is used.</p>
          * 
          * <strong>example:</strong>
          * <p>50</p>
@@ -167,7 +181,7 @@ public class ListRLSamplesRequest extends Request {
         }
 
         /**
-         * <p>The start time of the query window in UTC RFC 3339 format. Default value: 7 days before the end time.</p>
+         * <p>The start time of the query window in UTC RFC 3339 format. Default value: EndTime-7d.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-08-04T00:00:00Z</p>
@@ -175,6 +189,18 @@ public class ListRLSamplesRequest extends Request {
         public Builder startTime(String startTime) {
             this.putQueryParameter("StartTime", startTime);
             this.startTime = startTime;
+            return this;
+        }
+
+        /**
+         * <p>取值区分大小写。train 选择训练采样轨迹，eval 选择评估轨迹。省略或留空时返回两类轨迹。</p>
+         * 
+         * <strong>example:</strong>
+         * <p>train</p>
+         */
+        public Builder trajectoryKind(String trajectoryKind) {
+            this.putQueryParameter("TrajectoryKind", trajectoryKind);
+            this.trajectoryKind = trajectoryKind;
             return this;
         }
 
