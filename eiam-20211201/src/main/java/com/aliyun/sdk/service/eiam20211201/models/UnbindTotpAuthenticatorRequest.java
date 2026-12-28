@@ -27,6 +27,11 @@ public class UnbindTotpAuthenticatorRequest extends Request {
     private String instanceId;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("TotpAuthenticatorId")
+    @com.aliyun.core.annotation.Validation(maxLength = 64)
+    private String totpAuthenticatorId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("UserId")
     @com.aliyun.core.annotation.Validation(required = true)
     private String userId;
@@ -35,6 +40,7 @@ public class UnbindTotpAuthenticatorRequest extends Request {
         super(builder);
         this.regionId = builder.regionId;
         this.instanceId = builder.instanceId;
+        this.totpAuthenticatorId = builder.totpAuthenticatorId;
         this.userId = builder.userId;
     }
 
@@ -66,6 +72,13 @@ public class UnbindTotpAuthenticatorRequest extends Request {
     }
 
     /**
+     * @return totpAuthenticatorId
+     */
+    public String getTotpAuthenticatorId() {
+        return this.totpAuthenticatorId;
+    }
+
+    /**
      * @return userId
      */
     public String getUserId() {
@@ -75,6 +88,7 @@ public class UnbindTotpAuthenticatorRequest extends Request {
     public static final class Builder extends Request.Builder<UnbindTotpAuthenticatorRequest, Builder> {
         private String regionId; 
         private String instanceId; 
+        private String totpAuthenticatorId; 
         private String userId; 
 
         private Builder() {
@@ -85,6 +99,7 @@ public class UnbindTotpAuthenticatorRequest extends Request {
             super(request);
             this.regionId = request.regionId;
             this.instanceId = request.instanceId;
+            this.totpAuthenticatorId = request.totpAuthenticatorId;
             this.userId = request.userId;
         } 
 
@@ -107,6 +122,18 @@ public class UnbindTotpAuthenticatorRequest extends Request {
         public Builder instanceId(String instanceId) {
             this.putQueryParameter("InstanceId", instanceId);
             this.instanceId = instanceId;
+            return this;
+        }
+
+        /**
+         * <p>The unique identifier of the OTP server. If this parameter is not specified, the default value is iauthn_totp (standard TOTP).</p>
+         * 
+         * <strong>example:</strong>
+         * <p>iauthn_totp</p>
+         */
+        public Builder totpAuthenticatorId(String totpAuthenticatorId) {
+            this.putQueryParameter("TotpAuthenticatorId", totpAuthenticatorId);
+            this.totpAuthenticatorId = totpAuthenticatorId;
             return this;
         }
 
