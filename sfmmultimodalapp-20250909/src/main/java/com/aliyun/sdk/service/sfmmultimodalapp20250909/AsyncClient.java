@@ -20,6 +20,12 @@ public interface AsyncClient extends SdkAutoCloseable {
     }
 
     /**
+     * @param request the request parameters of CreateAudioApp  CreateAudioAppRequest
+     * @return CreateAudioAppResponse
+     */
+    CompletableFuture<CreateAudioAppResponse> createAudioApp(CreateAudioAppRequest request);
+
+    /**
      * @param request the request parameters of CreateCommand  CreateCommandRequest
      * @return CreateCommandResponse
      */
@@ -186,6 +192,12 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return QueryUserProfileResponse
      */
     CompletableFuture<QueryUserProfileResponse> queryUserProfile(QueryUserProfileRequest request);
+
+    /**
+     * @param request the request parameters of UpdateAudioAppAndBinding  UpdateAudioAppAndBindingRequest
+     * @return UpdateAudioAppAndBindingResponse
+     */
+    CompletableFuture<UpdateAudioAppAndBindingResponse> updateAudioAppAndBinding(UpdateAudioAppAndBindingRequest request);
 
     /**
      * @param request the request parameters of UpdateCommand  UpdateCommandRequest

@@ -67,10 +67,7 @@ public class UpdateMmAppAndBindingResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>Id of the request</p>
-         * 
-         * <strong>example:</strong>
-         * <p>82296D89-6895-574B-8AA1-64959957CB41</p>
+         * RequestId.
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;

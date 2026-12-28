@@ -76,9 +76,6 @@ public class ListVoiceRequest extends Request {
 
         /**
          * <p>This parameter is required.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>qwen3-tts</p>
          */
         public Builder modelId(String modelId) {
             this.putQueryParameter("ModelId", modelId);
@@ -88,9 +85,6 @@ public class ListVoiceRequest extends Request {
 
         /**
          * <p>This parameter is required.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>llm-6uhm7nfev4k8pwcz</p>
          */
         public Builder workspaceId(String workspaceId) {
             this.putQueryParameter("WorkspaceId", workspaceId);

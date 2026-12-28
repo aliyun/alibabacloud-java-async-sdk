@@ -135,9 +135,6 @@ public class QueryMemoryListRequest extends Request {
 
         /**
          * <p>This parameter is required.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>mm_bfaf7e110b6d4359977d1686a3f8</p>
          */
         public Builder appId(String appId) {
             this.putQueryParameter("AppId", appId);
@@ -147,9 +144,6 @@ public class QueryMemoryListRequest extends Request {
 
         /**
          * <p>This parameter is required.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>1</p>
          */
         public Builder pageNumber(Integer pageNumber) {
             this.putQueryParameter("PageNumber", pageNumber);
@@ -159,9 +153,6 @@ public class QueryMemoryListRequest extends Request {
 
         /**
          * <p>This parameter is required.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>10</p>
          */
         public Builder pageSize(Integer pageSize) {
             this.putQueryParameter("PageSize", pageSize);
@@ -180,9 +171,6 @@ public class QueryMemoryListRequest extends Request {
 
         /**
          * <p>This parameter is required.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>b6d4359977d16</p>
          */
         public Builder userDefinedId(String userDefinedId) {
             this.putQueryParameter("UserDefinedId", userDefinedId);
@@ -192,9 +180,6 @@ public class QueryMemoryListRequest extends Request {
 
         /**
          * <p>This parameter is required.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>llm-jb5sabg80b4ts71g</p>
          */
         public Builder workspaceId(String workspaceId) {
             this.putQueryParameter("WorkspaceId", workspaceId);

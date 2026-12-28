@@ -151,10 +151,7 @@ public class UpdateMmAppRagWeightResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Id of the request</p>
-         * 
-         * <strong>example:</strong>
-         * <p>5979B783-0AF5-547E-A549-8659F8A2A12A</p>
+         * RequestId.
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;

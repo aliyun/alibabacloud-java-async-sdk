@@ -91,9 +91,6 @@ public class QueryUserProfileRequest extends Request {
 
         /**
          * <p>This parameter is required.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>mm_bfaf7e110b6d4359977d1686a3f8</p>
          */
         public Builder appId(String appId) {
             this.putQueryParameter("AppId", appId);
@@ -103,9 +100,6 @@ public class QueryUserProfileRequest extends Request {
 
         /**
          * <p>This parameter is required.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>f7e110b6d435</p>
          */
         public Builder userDefinedId(String userDefinedId) {
             this.putQueryParameter("UserDefinedId", userDefinedId);
@@ -115,9 +109,6 @@ public class QueryUserProfileRequest extends Request {
 
         /**
          * <p>This parameter is required.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>llm-jb5sabg80b4ts71g</p>
          */
         public Builder workspaceId(String workspaceId) {
             this.putQueryParameter("WorkspaceId", workspaceId);

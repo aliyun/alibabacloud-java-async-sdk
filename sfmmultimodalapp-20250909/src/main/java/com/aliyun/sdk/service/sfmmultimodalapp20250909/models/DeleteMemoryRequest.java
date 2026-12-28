@@ -106,9 +106,6 @@ public class DeleteMemoryRequest extends Request {
 
         /**
          * <p>This parameter is required.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>mm_bfaf7e110b6d4359977d1686a3f8</p>
          */
         public Builder appId(String appId) {
             this.putQueryParameter("AppId", appId);
@@ -118,9 +115,6 @@ public class DeleteMemoryRequest extends Request {
 
         /**
          * <p>This parameter is required.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>CD51C0ED-4666-13DA-BC7D-C0D21CBE16C</p>
          */
         public Builder memoryNodeId(String memoryNodeId) {
             this.putQueryParameter("MemoryNodeId", memoryNodeId);
@@ -130,9 +124,6 @@ public class DeleteMemoryRequest extends Request {
 
         /**
          * <p>This parameter is required.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>5A7C969B-5101-112B-8202-DFAEEA4BFBED</p>
          */
         public Builder userDefinedId(String userDefinedId) {
             this.putQueryParameter("UserDefinedId", userDefinedId);
@@ -142,9 +133,6 @@ public class DeleteMemoryRequest extends Request {
 
         /**
          * <p>This parameter is required.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>llm-jb5sabg80b4ts71g</p>
          */
         public Builder workspaceId(String workspaceId) {
             this.putQueryParameter("WorkspaceId", workspaceId);

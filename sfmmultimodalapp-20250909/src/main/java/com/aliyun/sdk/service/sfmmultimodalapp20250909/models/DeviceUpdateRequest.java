@@ -105,9 +105,6 @@ public class DeviceUpdateRequest extends Request {
 
         /**
          * <p>This parameter is required.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>674ec86c0d104557b929f15104a902a7</p>
          */
         public Builder appId(String appId) {
             this.putQueryParameter("AppId", appId);
@@ -117,9 +114,6 @@ public class DeviceUpdateRequest extends Request {
 
         /**
          * <p>This parameter is required.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>outsite38-sa10</p>
          */
         public Builder deviceName(String deviceName) {
             this.putQueryParameter("DeviceName", deviceName);
@@ -138,9 +132,6 @@ public class DeviceUpdateRequest extends Request {
 
         /**
          * <p>This parameter is required.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>1</p>
          */
         public Builder status(Integer status) {
             this.putQueryParameter("Status", status);

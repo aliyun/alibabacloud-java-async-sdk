@@ -67,10 +67,7 @@ public class QuerySelectOptionsResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>Id of the request</p>
-         * 
-         * <strong>example:</strong>
-         * <p>EDD6123F-0122-5FBF-9A7E-097F319CF478</p>
+         * RequestId.
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;

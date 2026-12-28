@@ -90,9 +90,6 @@ public class UpdateMmAppRagWeightRequest extends Request {
 
         /**
          * <p>This parameter is required.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>mm_a2eb4e04b48041108edb1f6de815</p>
          */
         public Builder appId(String appId) {
             this.putQueryParameter("AppId", appId);
@@ -112,9 +109,6 @@ public class UpdateMmAppRagWeightRequest extends Request {
 
         /**
          * <p>This parameter is required.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>llm-6uhm7nfev4k8pwcz</p>
          */
         public Builder workspaceId(String workspaceId) {
             this.putQueryParameter("WorkspaceId", workspaceId);

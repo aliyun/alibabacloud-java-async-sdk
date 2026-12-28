@@ -126,10 +126,7 @@ public class InterruptForArbitrationRequest extends Request {
         }
 
         /**
-         * <p>chatId</p>
-         * 
-         * <strong>example:</strong>
-         * <p>d484ce8f-5337-44d4-80b9-e346ba6741fa</p>
+         * ChatId.
          */
         public Builder chatId(String chatId) {
             this.putQueryParameter("ChatId", chatId);
@@ -139,9 +136,6 @@ public class InterruptForArbitrationRequest extends Request {
 
         /**
          * <p>This parameter is required.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>123</p>
          */
         public Builder hubRequestId(String hubRequestId) {
             this.putQueryParameter("HubRequestId", hubRequestId);
@@ -217,9 +211,6 @@ public class InterruptForArbitrationRequest extends Request {
 
             /**
              * <p>This parameter is required.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>True</p>
              */
             public Builder submit(Boolean submit) {
                 this.submit = submit;

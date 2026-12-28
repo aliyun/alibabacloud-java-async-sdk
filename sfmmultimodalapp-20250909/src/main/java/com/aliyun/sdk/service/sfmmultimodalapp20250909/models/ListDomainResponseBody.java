@@ -130,10 +130,7 @@ public class ListDomainResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Id of the request</p>
-         * 
-         * <strong>example:</strong>
-         * <p>EC4762F9-8109-5DE0-A3E2-27957A4F4183</p>
+         * RequestId.
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;

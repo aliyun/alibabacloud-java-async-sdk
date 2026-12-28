@@ -91,9 +91,6 @@ public class UpdateMmAppRagRequest extends Request {
 
         /**
          * <p>This parameter is required.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>mm_c617650fbd9e49e8916189e23c62</p>
          */
         public Builder appId(String appId) {
             this.putQueryParameter("AppId", appId);
@@ -103,9 +100,6 @@ public class UpdateMmAppRagRequest extends Request {
 
         /**
          * <p>This parameter is required.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>true</p>
          */
         public Builder status(Boolean status) {
             this.putQueryParameter("Status", status);
@@ -115,9 +109,6 @@ public class UpdateMmAppRagRequest extends Request {
 
         /**
          * <p>This parameter is required.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>llm-6uhm7nfev4k8pwcz</p>
          */
         public Builder workspaceId(String workspaceId) {
             this.putQueryParameter("WorkspaceId", workspaceId);

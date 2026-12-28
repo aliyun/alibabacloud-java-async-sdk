@@ -151,10 +151,7 @@ public class UpdateMemoryResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Id of the request</p>
-         * 
-         * <strong>example:</strong>
-         * <p>37C73FCC-E9EB-57D3-9413-651F5FCAE1D0</p>
+         * RequestId.
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -215,10 +212,7 @@ public class UpdateMemoryResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Id of the request</p>
-             * 
-             * <strong>example:</strong>
-             * <p>37C73FCC-E9EB-57D3-9413-651F5FCAE1D0</p>
+             * RequestId.
              */
             public Builder requestId(String requestId) {
                 this.requestId = requestId;

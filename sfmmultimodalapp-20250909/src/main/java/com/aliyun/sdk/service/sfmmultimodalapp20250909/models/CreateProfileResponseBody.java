@@ -254,10 +254,7 @@ public class CreateProfileResponseBody extends TeaModel {
             }
 
             /**
-             * <p>schema id</p>
-             * 
-             * <strong>example:</strong>
-             * <p>33440</p>
+             * SchemaId.
              */
             public Builder schemaId(String schemaId) {
                 this.schemaId = schemaId;

@@ -151,10 +151,7 @@ public class UpdateMmAppRagConfigResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Id of the request</p>
-         * 
-         * <strong>example:</strong>
-         * <p>E0C89417-089D-5C58-881E-40F88171EC51</p>
+         * RequestId.
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;

@@ -33,12 +33,17 @@ public class DevicePageRequest extends Request {
     @com.aliyun.core.annotation.NameInMap("PageSize")
     private Integer pageSize;
 
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("WorkspaceId")
+    private String workspaceId;
+
     private DevicePageRequest(Builder builder) {
         super(builder);
         this.appId = builder.appId;
         this.deviceName = builder.deviceName;
         this.pageNumber = builder.pageNumber;
         this.pageSize = builder.pageSize;
+        this.workspaceId = builder.workspaceId;
     }
 
     public static Builder builder() {
@@ -82,11 +87,19 @@ public class DevicePageRequest extends Request {
         return this.pageSize;
     }
 
+    /**
+     * @return workspaceId
+     */
+    public String getWorkspaceId() {
+        return this.workspaceId;
+    }
+
     public static final class Builder extends Request.Builder<DevicePageRequest, Builder> {
         private String appId; 
         private String deviceName; 
         private Integer pageNumber; 
         private Integer pageSize; 
+        private String workspaceId; 
 
         private Builder() {
             super();
@@ -98,6 +111,7 @@ public class DevicePageRequest extends Request {
             this.deviceName = request.deviceName;
             this.pageNumber = request.pageNumber;
             this.pageSize = request.pageSize;
+            this.workspaceId = request.workspaceId;
         } 
 
         /**
@@ -133,6 +147,15 @@ public class DevicePageRequest extends Request {
         public Builder pageSize(Integer pageSize) {
             this.putQueryParameter("PageSize", pageSize);
             this.pageSize = pageSize;
+            return this;
+        }
+
+        /**
+         * WorkspaceId.
+         */
+        public Builder workspaceId(String workspaceId) {
+            this.putQueryParameter("WorkspaceId", workspaceId);
+            this.workspaceId = workspaceId;
             return this;
         }
 

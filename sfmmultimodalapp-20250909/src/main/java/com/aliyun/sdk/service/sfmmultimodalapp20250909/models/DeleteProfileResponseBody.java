@@ -254,10 +254,7 @@ public class DeleteProfileResponseBody extends TeaModel {
             }
 
             /**
-             * <p>schema id</p>
-             * 
-             * <strong>example:</strong>
-             * <p>f7e110b6d4359977d1</p>
+             * SchemaId.
              */
             public Builder schemaId(String schemaId) {
                 this.schemaId = schemaId;

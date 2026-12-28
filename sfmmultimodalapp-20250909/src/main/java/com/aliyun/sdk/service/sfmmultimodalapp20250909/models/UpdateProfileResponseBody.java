@@ -151,10 +151,7 @@ public class UpdateProfileResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Id of the request</p>
-         * 
-         * <strong>example:</strong>
-         * <p>539759F7-A281-577D-9962-6E69AEBD3AB9</p>
+         * RequestId.
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;

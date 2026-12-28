@@ -151,10 +151,7 @@ public class QueryUserProfileResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Id of the request</p>
-         * 
-         * <strong>example:</strong>
-         * <p>BE6BCB9B-7D90-5A56-96C8-A5E990D85B21</p>
+         * RequestId.
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -241,10 +238,7 @@ public class QueryUserProfileResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>id</p>
-             * 
-             * <strong>example:</strong>
-             * <p>babadd60b9e74d4f9d12cdf954f2c667</p>
+             * Id.
              */
             public Builder id(String id) {
                 this.id = id;
