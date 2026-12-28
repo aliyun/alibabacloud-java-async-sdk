@@ -99,7 +99,11 @@ public class ListCustomizedVoiceJobsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the operation is successful. Valid values: true: Successful. false: Failed.</p>
+         * <p>Indicates whether the operation is successful. Valid values:</p>
+         * <ul>
+         * <li>true: Successful.</li>
+         * <li>false: Failed.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -287,7 +291,7 @@ public class ListCustomizedVoiceJobsResponseBody extends TeaModel {
             /**
              * <p>The time when the task was created.</p>
              * <ul>
-             * <li>The time is in UTC.</li>
+             * <li>The time is displayed in UTC.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -363,12 +367,12 @@ public class ListCustomizedVoiceJobsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The task status. Valid values:</p>
+             * <p>The status of the task. Valid values:</p>
              * <ul>
              * <li>Initialization: Initialized.</li>
-             * <li>AudioDetecting: Audio detection in progress.</li>
-             * <li>PreTraining: Submitted and pending training.</li>
-             * <li>Training: Training in progress.</li>
+             * <li>AudioDetecting: Detecting audio.</li>
+             * <li>PreTraining: Submitted for training and pending.</li>
+             * <li>Training: Training.</li>
              * <li>Success: Training succeeded.</li>
              * <li>Fail: Training failed.</li>
              * </ul>
@@ -382,10 +386,11 @@ public class ListCustomizedVoiceJobsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The voice type. Valid values:</p>
+             * <p>The type of the voice. Valid values:</p>
              * <ul>
              * <li>Basic: Basic Edition.</li>
              * <li>Standard: Standard Edition.</li>
+             * <li>CosyVoice: CosyVoice Edition.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -503,7 +508,7 @@ public class ListCustomizedVoiceJobsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The total number of records.</p>
+             * <p>The total number of entries.</p>
              * 
              * <strong>example:</strong>
              * <p>271</p>

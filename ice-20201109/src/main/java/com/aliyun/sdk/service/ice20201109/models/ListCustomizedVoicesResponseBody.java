@@ -80,7 +80,7 @@ public class ListCustomizedVoicesResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The returned result.</p>
+         * <p>The returned data.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -250,7 +250,7 @@ public class ListCustomizedVoicesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The ID of the demo audio media asset.</p>
+             * <p>The media asset ID of the demo audio.</p>
              * 
              * <strong>example:</strong>
              * <p><strong><strong>4d5e829d498aaf966b119348</strong></strong></p>
@@ -305,8 +305,9 @@ public class ListCustomizedVoicesResponseBody extends TeaModel {
             /**
              * <p>The voice type. Valid values:</p>
              * <ul>
-             * <li>Basic: Basic edition.</li>
-             * <li>Standard: Standard edition.</li>
+             * <li>Basic: Basic Edition.</li>
+             * <li>Standard: Standard Edition.</li>
+             * <li>CosyVoice: CosyVoice Edition.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -418,7 +419,7 @@ public class ListCustomizedVoicesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The total number of entries.</p>
+             * <p>The total number of records.</p>
              * 
              * <strong>example:</strong>
              * <p>41</p>

@@ -115,7 +115,7 @@ public class SubmitCosyVoiceCustomizedVoiceJobRequest extends Request {
         } 
 
         /**
-         * <p>The media asset ID of the audio material for training. Currently, only one audio material is supported for training.</p>
+         * <p>The media asset ID of the voice training material. Currently, only one audio material is supported for training.</p>
          * 
          * <strong>example:</strong>
          * <p><strong><strong>571c704445f9a0ee011406c2</strong></strong></p>
@@ -127,13 +127,7 @@ public class SubmitCosyVoiceCustomizedVoiceJobRequest extends Request {
         }
 
         /**
-         * <p>The sample audio output URL.  </p>
-         * <ul>
-         * <li>If you specify this parameter, a sample audio file is generated at the specified OSS URL after the training job succeeds.  <blockquote>
-         * <p>Notice: The URL must be a valid public OSS URL under your account.</notice></p>
-         * </blockquote>
-         * </li>
-         * </ul>
+         * <p><strong>[Deprecated]</strong> This field is no longer valid and does not need to be specified. To preview the voice, initiate a text-to-speech (TTS) synthesis task.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="https://your-bucket.oss-cn-shanghai.aliyuncs.com/demo.MP3">https://your-bucket.oss-cn-shanghai.aliyuncs.com/demo.MP3</a></p>
@@ -147,8 +141,8 @@ public class SubmitCosyVoiceCustomizedVoiceJobRequest extends Request {
         /**
          * <p>The gender. Valid values:</p>
          * <ul>
-         * <li>female: Female.</li>
-         * <li>male: Male.</li>
+         * <li>female: female</li>
+         * <li>male: male</li>
          * </ul>
          * 
          * <strong>example:</strong>

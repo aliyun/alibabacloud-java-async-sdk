@@ -141,7 +141,7 @@ public class ListAIAgentInstanceRequest extends Request {
         }
 
         /**
-         * <p>The page number. Default value: 1. Valid values: 1 to 100.</p>
+         * <p>The page number. Valid values: 1 to 100. Default value: 1.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -153,7 +153,7 @@ public class ListAIAgentInstanceRequest extends Request {
         }
 
         /**
-         * <p>The number of entries per page. Default value: 10. Valid values: 0 to 100.</p>
+         * <p>The number of entries per page. Valid values: 0 to 100. Default value: 10.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>

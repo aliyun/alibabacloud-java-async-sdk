@@ -608,6 +608,12 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<DeleteCustomTemplateResponse> deleteCustomTemplate(DeleteCustomTemplateRequest request);
 
     /**
+     * @param request the request parameters of DeleteCustomizedVoice  DeleteCustomizedVoiceRequest
+     * @return DeleteCustomizedVoiceResponse
+     */
+    CompletableFuture<DeleteCustomizedVoiceResponse> deleteCustomizedVoice(DeleteCustomizedVoiceRequest request);
+
+    /**
      * @param request the request parameters of DeleteCustomizedVoiceJob  DeleteCustomizedVoiceJobRequest
      * @return DeleteCustomizedVoiceJobResponse
      */
@@ -931,7 +937,7 @@ public interface AsyncClient extends SdkAutoCloseable {
      * <b>description</b> :
      * <ul>
      * <li><strong>Feature description</strong>: This operation queries the details of a specified agent instance.</li>
-     * <li><strong>Scenarios</strong>: You can call this operation to obtain required data when you need to monitor or analyze the performance of an agent during a call, or debug the configuration effects of the agent.</li>
+     * <li><strong>Scenarios</strong>: Call this operation to obtain the required data when you need to monitor or analyze the performance of an agent during a call, or debug the agent configuration.</li>
      * </ul>
      * 
      * @param request the request parameters of DescribeAIAgentInstance  DescribeAIAgentInstanceRequest
@@ -1641,9 +1647,9 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Queries a list of AI agent instances based on a specified agent ID (<code>AIAgentId</code>), an optional time range (<code>StartTime</code> and <code>EndTime</code>), page size (<code>PageSize</code>), and page number (<code>PageNumber</code>). The response includes the status, runtime configuration, template configuration, user-defined data, and the download URL for the conversation call log of each instance.</p>
+     * <p>This operation allows you to query a list of AI agent instances based on a specified agent ID (AIAgentId), and optional time range (StartTime and EndTime), page size (PageSize), and page number (PageNumber). The response includes the status, runtime configuration, template configuration, user-defined data, and the download URL for the conversation call log of each instance.</p>
      * <blockquote>
-     * <p>Notice: Default values for pagination parameters: PageSize is 10 and PageNumber is 1.</notice></p>
+     * <p>Notice: Default values for pagination parameters: PageSize is 10, and PageNumber is 1.</p>
      * </blockquote>
      * 
      * @param request the request parameters of ListAIAgentInstance  ListAIAgentInstanceRequest
@@ -2712,8 +2718,8 @@ public interface AsyncClient extends SdkAutoCloseable {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>During training, you can call the <a href="https://help.aliyun.com/document_detail/2384473.html">GetCustomizedVoiceJob - Query a voice cloning job</a> operation to check the job completion and training status.</li>
-     * <li>This operation is an <a href="https://help.aliyun.com/document_detail/3027141.html">asynchronous operation</a>. After you submit the job, a job ID is returned. The job is not completed immediately and is queued for asynchronous execution in the background. You can call <a href="https://help.aliyun.com/document_detail/2384473.html">Query a voice cloning job</a> to query the job status and obtain the final result.</li>
+     * <li>During training, you can call the <a href="https://help.aliyun.com/document_detail/2384473.html">GetCustomizedVoiceJob - Query voice cloning jobs</a> operation to check whether the current job is completed and obtain information such as the training status.</li>
+     * <li>This operation is an <a href="https://help.aliyun.com/document_detail/3027141.html">asynchronous operation</a>. After you submit a job, a job ID is returned. The job is not completed at this point and enters the background queue for asynchronous execution. You can query the job status by calling <a href="https://help.aliyun.com/document_detail/2384473.html">Query voice cloning jobs</a> to obtain the final result.</li>
      * <li>Note that each account supports a maximum of 30 cloned voices per region. Quota increases are not supported at this time.</li>
      * </ul>
      * 

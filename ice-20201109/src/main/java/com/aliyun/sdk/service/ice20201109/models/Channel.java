@@ -197,7 +197,7 @@ public class Channel extends TeaModel {
         } 
 
         /**
-         * <p>Specifies whether to enable access control.</p>
+         * <p>Specifies whether access control is enabled.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -208,10 +208,12 @@ public class Channel extends TeaModel {
         }
 
         /**
-         * <p>The token for accessing the channel.</p>
+         * <p>The authentication token for channel playback.
+         * This field takes effect when access control is enabled (AccessPolicy is set to <strong>true</strong>). The token carried in the playback request must exactly match this field. Otherwise, authentication fails. If AccessPolicy is set to <strong>false</strong>, no validation is performed.
+         * Limits: The value cannot be empty. It supports only uppercase and lowercase letters, digits, and the following characters: - . : + @ = % _. The length cannot exceed 64 characters.</p>
          * 
          * <strong>example:</strong>
-         * <p>xxxxx</p>
+         * <p>token-xxxxx</p>
          */
         public Builder accessToken(String accessToken) {
             this.accessToken = accessToken;
@@ -219,7 +221,7 @@ public class Channel extends TeaModel {
         }
 
         /**
-         * <p>The ARN of the channel.</p>
+         * <p>The ARN of the resource.</p>
          * 
          * <strong>example:</strong>
          * <p>acs:ims:mediaweaver:<regionId>:<userId>:channel/myChannel</p>
@@ -230,7 +232,7 @@ public class Channel extends TeaModel {
         }
 
         /**
-         * <p>The name of the channel.</p>
+         * <p>The channel name.</p>
          * 
          * <strong>example:</strong>
          * <p>MyChannel</p>
@@ -241,7 +243,7 @@ public class Channel extends TeaModel {
         }
 
         /**
-         * <p>The tier of the channel.</p>
+         * <p>The channel tier.</p>
          * 
          * <strong>example:</strong>
          * <p>basic</p>
@@ -252,7 +254,7 @@ public class Channel extends TeaModel {
         }
 
         /**
-         * <p>The source location of the filler slate.</p>
+         * <p>The filler source location name.</p>
          * 
          * <strong>example:</strong>
          * <p>MySourceLocation</p>
@@ -263,7 +265,7 @@ public class Channel extends TeaModel {
         }
 
         /**
-         * <p>The source name of the filler slate.</p>
+         * <p>The filler source name.</p>
          * 
          * <strong>example:</strong>
          * <p>MySource</p>
@@ -285,7 +287,7 @@ public class Channel extends TeaModel {
         }
 
         /**
-         * <p>The modification time.</p>
+         * <p>The modification date.</p>
          * 
          * <strong>example:</strong>
          * <p>2024-09-01T10:09Z</p>
@@ -296,7 +298,7 @@ public class Channel extends TeaModel {
         }
 
         /**
-         * <p>The output configurations.</p>
+         * <p>The output configuration list.</p>
          */
         public Builder outPutConfigList(java.util.List<OutPutConfigList> outPutConfigList) {
             this.outPutConfigList = outPutConfigList;
@@ -315,7 +317,7 @@ public class Channel extends TeaModel {
         }
 
         /**
-         * <p>The state of the channel.</p>
+         * <p>The channel state.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -436,7 +438,7 @@ public class Channel extends TeaModel {
             } 
 
             /**
-             * <p>The name of the channel.</p>
+             * <p>The channel name.</p>
              * 
              * <strong>example:</strong>
              * <p>MyChannel</p>
@@ -491,7 +493,7 @@ public class Channel extends TeaModel {
             }
 
             /**
-             * <p>The name of the source group.</p>
+             * <p>The source group name.</p>
              * 
              * <strong>example:</strong>
              * <p>group1</p>
