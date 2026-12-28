@@ -23,6 +23,10 @@ public class ModifyVulTargetConfigRequest extends Request {
     private String config;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("SourceIp")
     private String sourceIp;
 
@@ -39,6 +43,7 @@ public class ModifyVulTargetConfigRequest extends Request {
     private ModifyVulTargetConfigRequest(Builder builder) {
         super(builder);
         this.config = builder.config;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.sourceIp = builder.sourceIp;
         this.type = builder.type;
         this.uuid = builder.uuid;
@@ -65,6 +70,13 @@ public class ModifyVulTargetConfigRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return sourceIp
      */
     public String getSourceIp() {
@@ -87,6 +99,7 @@ public class ModifyVulTargetConfigRequest extends Request {
 
     public static final class Builder extends Request.Builder<ModifyVulTargetConfigRequest, Builder> {
         private String config; 
+        private Long resourceDirectoryAccountId; 
         private String sourceIp; 
         private String type; 
         private String uuid; 
@@ -98,6 +111,7 @@ public class ModifyVulTargetConfigRequest extends Request {
         private Builder(ModifyVulTargetConfigRequest request) {
             super(request);
             this.config = request.config;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.sourceIp = request.sourceIp;
             this.type = request.type;
             this.uuid = request.uuid;
@@ -106,8 +120,8 @@ public class ModifyVulTargetConfigRequest extends Request {
         /**
          * <p>Specifies whether to enable or disable vulnerability detection. Valid values:</p>
          * <ul>
-         * <li><strong>on</strong>: Enable vulnerability detection.</li>
-         * <li><strong>off</strong>: Disable vulnerability detection.</li>
+         * <li><strong>on</strong>: Enables vulnerability detection.</li>
+         * <li><strong>off</strong>: Disables vulnerability detection.</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 
@@ -121,7 +135,22 @@ public class ModifyVulTargetConfigRequest extends Request {
         }
 
         /**
-         * <p>The IP address of the access source.</p>
+         * <p>The ID of the resource folder member accounts (Alibaba Cloud account).</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+            return this;
+        }
+
+        /**
+         * <p>The source IP address.</p>
          * 
          * <strong>example:</strong>
          * <p>1.2.XX.XX</p>
@@ -138,7 +167,7 @@ public class ModifyVulTargetConfigRequest extends Request {
          * <li><strong>cve</strong>: Linux software vulnerability</li>
          * <li><strong>sys</strong>: Windows system vulnerability</li>
          * <li><strong>cms</strong>: Web-CMS vulnerability</li>
-         * <li><strong>emg</strong>: urgent vulnerability.</li>
+         * <li><strong>emg</strong>: Emergency vulnerability</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 

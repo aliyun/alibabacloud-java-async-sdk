@@ -73,7 +73,13 @@ public class GetLocalDefaultRegionRequest extends Request {
         } 
 
         /**
-         * ResourceDirectoryAccountId.
+         * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain the value of this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
          */
         public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
             this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
@@ -85,11 +91,11 @@ public class GetLocalDefaultRegionRequest extends Request {
          * <p>The cloud asset vendor. Valid values:</p>
          * <ul>
          * <li><strong>Tencent</strong>: Tencent Cloud.</li>
-         * <li><strong>HUAWEICLOUD</strong>: Huawei Cloud.</li>
+         * <li><strong>HUAWEICLOUD</strong>: HUAWEI CLOUD.</li>
          * <li><strong>Azure</strong>: Azure.</li>
          * <li><strong>AWS</strong>: AWS.</li>
          * </ul>
-         * <p>This parameter is required in practice. If this parameter is not specified, the API returns an HTTP 400 error (code: -101).</p>
+         * <p>This parameter is required. If you do not specify this parameter, the API returns an HTTP 400 error (code: -101).</p>
          * 
          * <strong>example:</strong>
          * <p>Tencent</p>

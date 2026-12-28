@@ -171,7 +171,7 @@ public class DescribeOfflineMachinesRequest extends Request {
         } 
 
         /**
-         * <p>Specifies the page number from which to start displaying the query results. Default value: <strong>1</strong>, which indicates that the results are displayed starting from the first page.</p>
+         * <p>The number of the page to return. Default value: <strong>1</strong>, which indicates that the first page is returned.</p>
          * 
          * <strong>example:</strong>
          * <p>4</p>
@@ -185,7 +185,7 @@ public class DescribeOfflineMachinesRequest extends Request {
         /**
          * <p>The operating system.</p>
          * <blockquote>
-         * <p>You can call the <a href="~~DescribeCriteria~~">DescribeCriteria</a> operation and obtain the supported operating systems from the <strong>Values</strong> of the item whose <strong>Name</strong> is <strong>osType</strong>.</p>
+         * <p>You can call the <a href="~~DescribeCriteria~~">DescribeCriteria</a> operation and set <strong>Name</strong> to <strong>osType</strong> to obtain the supported operating systems from the <strong>Values</strong> field.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -198,7 +198,7 @@ public class DescribeOfflineMachinesRequest extends Request {
         }
 
         /**
-         * <p>Specifies the number of backup files to display on each page in a paged query. Default value: <strong>5</strong>, which indicates that 5 backup files are displayed on each page.</p>
+         * <p>The number of backup files to return on each page. In the paging Settings for a paged query, the default value is <strong>5</strong>, which indicates that 5 backup files are displayed on each page.</p>
          * 
          * <strong>example:</strong>
          * <p>5</p>
@@ -210,9 +210,9 @@ public class DescribeOfflineMachinesRequest extends Request {
         }
 
         /**
-         * <p>The region where the server is located.</p>
+         * <p>The region where the server resides.</p>
          * <blockquote>
-         * <p>You can call the <a href="~~DescribeCriteria~~">DescribeCriteria</a> operation and obtain the supported regions from the <strong>Values</strong> of the item whose <strong>Name</strong> is <strong>regionId</strong>.</p>
+         * <p>You can call the <a href="~~DescribeCriteria~~">DescribeCriteria</a> operation and set <strong>Name</strong> to <strong>regionId</strong> to obtain the supported regions from the <strong>Values</strong> field.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -225,9 +225,9 @@ public class DescribeOfflineMachinesRequest extends Request {
         }
 
         /**
-         * <p>The region where the server is located.</p>
+         * <p>The region where the server resides.</p>
          * <blockquote>
-         * <p>You can call the <a href="~~DescribeCriteria~~">DescribeCriteria</a> operation and obtain the supported regions from the <strong>Values</strong> of the item whose <strong>Name</strong> is <strong>regionId</strong>.</p>
+         * <p>You can call the <a href="~~DescribeCriteria~~">DescribeCriteria</a> operation and set <strong>Name</strong> to <strong>regionId</strong> to obtain the supported regions from the <strong>Values</strong> field.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -252,7 +252,13 @@ public class DescribeOfflineMachinesRequest extends Request {
         }
 
         /**
-         * ResourceDirectoryAccountId.
+         * <p>The ID of the member accounts (Alibaba Cloud account) in the resource folder.</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
          */
         public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
             this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
@@ -261,7 +267,7 @@ public class DescribeOfflineMachinesRequest extends Request {
         }
 
         /**
-         * <p>The IP address of the access source.</p>
+         * <p>The source IP address.</p>
          * 
          * <strong>example:</strong>
          * <p>180.113.XX.XX</p>
@@ -276,10 +282,10 @@ public class DescribeOfflineMachinesRequest extends Request {
          * <p>The server vendor. Valid values:</p>
          * <ul>
          * <li><strong>0</strong>: Alibaba Cloud asset</li>
-         * <li><strong>1</strong>: asset outside Alibaba Cloud</li>
+         * <li><strong>1</strong>: Non-cloud asset</li>
          * <li><strong>2</strong>: IDC asset</li>
-         * <li><strong>3</strong>, <strong>4</strong>, <strong>5</strong>, and <strong>7</strong>: assets on other clouds</li>
-         * <li><strong>8</strong>: lightweight asset</li>
+         * <li><strong>3</strong>, <strong>4</strong>, <strong>5</strong>, <strong>7</strong>: Other cloud asset</li>
+         * <li><strong>8</strong>: Lightweight asset</li>
          * </ul>
          * 
          * <strong>example:</strong>

@@ -28,6 +28,10 @@ public class StartPreCheckDatabaseRequest extends Request {
     private String instanceUuid;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("UniRegionId")
     @com.aliyun.core.annotation.Validation(required = true)
     private String uniRegionId;
@@ -36,6 +40,7 @@ public class StartPreCheckDatabaseRequest extends Request {
         super(builder);
         this.databaseType = builder.databaseType;
         this.instanceUuid = builder.instanceUuid;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.uniRegionId = builder.uniRegionId;
     }
 
@@ -67,6 +72,13 @@ public class StartPreCheckDatabaseRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return uniRegionId
      */
     public String getUniRegionId() {
@@ -76,6 +88,7 @@ public class StartPreCheckDatabaseRequest extends Request {
     public static final class Builder extends Request.Builder<StartPreCheckDatabaseRequest, Builder> {
         private String databaseType; 
         private String instanceUuid; 
+        private Long resourceDirectoryAccountId; 
         private String uniRegionId; 
 
         private Builder() {
@@ -86,11 +99,12 @@ public class StartPreCheckDatabaseRequest extends Request {
             super(request);
             this.databaseType = request.databaseType;
             this.instanceUuid = request.instanceUuid;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.uniRegionId = request.uniRegionId;
         } 
 
         /**
-         * <p>The type of the database. Valid values:</p>
+         * <p>The database type. Valid values:</p>
          * <ul>
          * <li><strong>MYSQL</strong></li>
          * <li><strong>MSSQL</strong></li>
@@ -108,9 +122,9 @@ public class StartPreCheckDatabaseRequest extends Request {
         }
 
         /**
-         * <p>The UUID of the agent that is used to back up the data of the database.</p>
+         * <p>The unique identifier of the database backup client on the server.</p>
          * <blockquote>
-         * <p>You can call the <a href="~~DescribeUniBackupDatabase~~">DescribeUniBackupDatabase</a> operation to query the UUID.</p>
+         * <p>You can call the <a href="~~DescribeUniBackupDatabase~~">DescribeUniBackupDatabase</a> operation to retrieve this parameter.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -124,7 +138,22 @@ public class StartPreCheckDatabaseRequest extends Request {
         }
 
         /**
-         * <p>The region ID of the server that hosts the database.</p>
+         * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to retrieve this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+            return this;
+        }
+
+        /**
+         * <p>The region ID of the database server.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

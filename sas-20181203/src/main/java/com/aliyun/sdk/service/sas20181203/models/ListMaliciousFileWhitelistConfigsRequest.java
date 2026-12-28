@@ -156,9 +156,9 @@ public class ListMaliciousFileWhitelistConfigsRequest extends Request {
         }
 
         /**
-         * <p>The alert name. Valid values:</p>
+         * <p>The alerting name. Valid values:</p>
          * <ul>
-         * <li>ALL: all alert types</li>
+         * <li>ALL: all Alarm Metric types</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -171,7 +171,7 @@ public class ListMaliciousFileWhitelistConfigsRequest extends Request {
         }
 
         /**
-         * <p>The event IDs.</p>
+         * <p>The event ID.</p>
          * <blockquote>
          * <p>Notice: <strong>[Deprecated]</strong></notice></p>
          * </blockquote>
@@ -202,7 +202,7 @@ public class ListMaliciousFileWhitelistConfigsRequest extends Request {
         }
 
         /**
-         * <p>The maximum number of entries to return on each page in a paging query. Default value: 20.</p>
+         * <p>Specifies the maximum number of entries to return on each page during paging in a paged query. Default value: 20.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -214,7 +214,13 @@ public class ListMaliciousFileWhitelistConfigsRequest extends Request {
         }
 
         /**
-         * ResourceDirectoryAccountId.
+         * <p>The ID of the member accounts of the resource folder (Alibaba Cloud account).</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
          */
         public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
             this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);

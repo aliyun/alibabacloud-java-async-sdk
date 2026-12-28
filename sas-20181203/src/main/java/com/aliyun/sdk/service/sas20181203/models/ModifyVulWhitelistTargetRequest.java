@@ -27,6 +27,10 @@ public class ModifyVulWhitelistTargetRequest extends Request {
     private String reason;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("SourceIp")
     private String sourceIp;
 
@@ -38,6 +42,7 @@ public class ModifyVulWhitelistTargetRequest extends Request {
         super(builder);
         this.id = builder.id;
         this.reason = builder.reason;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.sourceIp = builder.sourceIp;
         this.targetInfo = builder.targetInfo;
     }
@@ -70,6 +75,13 @@ public class ModifyVulWhitelistTargetRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return sourceIp
      */
     public String getSourceIp() {
@@ -86,6 +98,7 @@ public class ModifyVulWhitelistTargetRequest extends Request {
     public static final class Builder extends Request.Builder<ModifyVulWhitelistTargetRequest, Builder> {
         private Long id; 
         private String reason; 
+        private Long resourceDirectoryAccountId; 
         private String sourceIp; 
         private String targetInfo; 
 
@@ -97,6 +110,7 @@ public class ModifyVulWhitelistTargetRequest extends Request {
             super(request);
             this.id = request.id;
             this.reason = request.reason;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.sourceIp = request.sourceIp;
             this.targetInfo = request.targetInfo;
         } 
@@ -118,7 +132,7 @@ public class ModifyVulWhitelistTargetRequest extends Request {
         }
 
         /**
-         * <p>The reason for adding the whitelist.</p>
+         * <p>The reason for adding the servers to the whitelist.</p>
          * 
          * <strong>example:</strong>
          * <p>1221</p>
@@ -126,6 +140,21 @@ public class ModifyVulWhitelistTargetRequest extends Request {
         public Builder reason(String reason) {
             this.putQueryParameter("Reason", reason);
             this.reason = reason;
+            return this;
+        }
+
+        /**
+         * <p>The ID of the member accounts in the resource folder (Alibaba Cloud accounts).</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 
@@ -144,13 +173,13 @@ public class ModifyVulWhitelistTargetRequest extends Request {
         /**
          * <p>Specifies the scope where the whitelist takes effect. This field is in JSON format and contains the following fields:</p>
          * <ul>
-         * <li><strong>type</strong>: the scope type. Valid values:<ul>
-         * <li><strong>GroupId</strong>: group</li>
-         * <li><strong>Uuid</strong>: server asset</li>
+         * <li><strong>type</strong>: the target type. Valid values:<ul>
+         * <li><strong>GroupId</strong>: server group</li>
+         * <li><strong>Uuid</strong>: server</li>
          * </ul>
          * </li>
-         * <li><strong>uuids</strong>: the collection of server asset UUIDs.</li>
-         * <li><strong>groupIds</strong>: the collection of group IDs.<blockquote>
+         * <li><strong>uuids</strong>: the UUIDs of the servers.</li>
+         * <li><strong>groupIds</strong>: the IDs of the server groups.<blockquote>
          * <p>If this value is empty, the whitelist applies to all servers. If <strong>type</strong> is set to <strong>GroupId</strong>, <strong>groupIds</strong> cannot be empty. If <strong>type</strong> is set to <strong>Uuid</strong>, <strong>uuids</strong> cannot be empty.</p>
          * </blockquote>
          * </li>

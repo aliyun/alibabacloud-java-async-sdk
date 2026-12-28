@@ -145,7 +145,7 @@ public class DescribeWhiteListAssetRequest extends Request {
         } 
 
         /**
-         * <p>The language of the content within the request and response. Default value: <strong>zh</strong>. Valid values:</p>
+         * <p>The language of the request and response. Default value: <strong>zh</strong>. Valid values:</p>
          * <ul>
          * <li><strong>zh</strong>: Chinese</li>
          * <li><strong>en</strong>: English</li>
@@ -161,7 +161,7 @@ public class DescribeWhiteListAssetRequest extends Request {
         }
 
         /**
-         * <p>The maximum asset ID of the most recent query.</p>
+         * <p>The maximum asset ID returned in the last query.</p>
          * 
          * <strong>example:</strong>
          * <p>1001</p>
@@ -173,7 +173,7 @@ public class DescribeWhiteListAssetRequest extends Request {
         }
 
         /**
-         * <p>The number of entries per page. Maximum value: <strong>500</strong>. Default value: <strong>500</strong>. This value indicates that 500 entries are displayed on each page.</p>
+         * <p>The number of Asset entries to return on each page during a paged query. Maximum value: <strong>500</strong>. Default value: <strong>500</strong>, which indicates that 500 logon configuration entries are displayed on each page during paging.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -186,7 +186,13 @@ public class DescribeWhiteListAssetRequest extends Request {
         }
 
         /**
-         * ResourceDirectoryAccountId.
+         * <p>The ID of the member accounts (Alibaba Cloud account) in the resource folder.</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
          */
         public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
             this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
@@ -195,7 +201,7 @@ public class DescribeWhiteListAssetRequest extends Request {
         }
 
         /**
-         * <p>The source IP address of the request. You do not need to specify this parameter. It is automatically obtained by the system.</p>
+         * <p>The source IP address of the request. You do not need to specify this parameter. The system automatically retrieves the value.</p>
          * 
          * <strong>example:</strong>
          * <p>180.119.XX.XX</p>
@@ -209,7 +215,7 @@ public class DescribeWhiteListAssetRequest extends Request {
         /**
          * <p>The ID of the policy.</p>
          * <blockquote>
-         * <p> You can call the <a href="~~DescribeWhiteListStrategyList~~">DescribeWhiteListStrategyList</a> operation to obtain the ID.</p>
+         * <p>You can call the <a href="~~DescribeWhiteListStrategyList~~">DescribeWhiteListStrategyList</a> operation to obtain this parameter.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -222,7 +228,7 @@ public class DescribeWhiteListAssetRequest extends Request {
         }
 
         /**
-         * <p>The policy type of the asset that you want to query. Valid values:</p>
+         * <p>The type of the policy to which the queried assets belong. Valid values:</p>
          * <ul>
          * <li><strong>1</strong>: learning policy</li>
          * <li><strong>2</strong>: application policy</li>

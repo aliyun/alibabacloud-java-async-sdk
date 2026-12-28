@@ -22,6 +22,10 @@ public class SetImageBuildRiskStatusRequest extends Request {
     private String imageUuids;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("RiskKey")
     private String riskKey;
 
@@ -32,6 +36,7 @@ public class SetImageBuildRiskStatusRequest extends Request {
     private SetImageBuildRiskStatusRequest(Builder builder) {
         super(builder);
         this.imageUuids = builder.imageUuids;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.riskKey = builder.riskKey;
         this.status = builder.status;
     }
@@ -57,6 +62,13 @@ public class SetImageBuildRiskStatusRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return riskKey
      */
     public String getRiskKey() {
@@ -72,6 +84,7 @@ public class SetImageBuildRiskStatusRequest extends Request {
 
     public static final class Builder extends Request.Builder<SetImageBuildRiskStatusRequest, Builder> {
         private String imageUuids; 
+        private Long resourceDirectoryAccountId; 
         private String riskKey; 
         private Integer status; 
 
@@ -82,12 +95,13 @@ public class SetImageBuildRiskStatusRequest extends Request {
         private Builder(SetImageBuildRiskStatusRequest request) {
             super(request);
             this.imageUuids = request.imageUuids;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.riskKey = request.riskKey;
             this.status = request.status;
         } 
 
         /**
-         * <p>The image UUIDs. Separate multiple UUIDs with commas (,).</p>
+         * <p>The list of image UUIDs. Separate multiple UUIDs with commas.</p>
          * <blockquote>
          * <p>Call the <a href="~~DescribeImageInstances~~">DescribeImageInstances</a> operation to obtain this parameter.</p>
          * </blockquote>
@@ -98,6 +112,21 @@ public class SetImageBuildRiskStatusRequest extends Request {
         public Builder imageUuids(String imageUuids) {
             this.putQueryParameter("ImageUuids", imageUuids);
             this.imageUuids = imageUuids;
+            return this;
+        }
+
+        /**
+         * <p>The ID of the member accounts of the resource folder (Alibaba Cloud account).</p>
+         * <blockquote>
+         * <p>Invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

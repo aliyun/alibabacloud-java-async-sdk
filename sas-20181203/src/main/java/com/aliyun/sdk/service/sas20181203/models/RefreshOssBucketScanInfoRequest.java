@@ -18,11 +18,16 @@ import com.aliyun.sdk.gateway.pop.models.*;
  */
 public class RefreshOssBucketScanInfoRequest extends Request {
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("Source")
     private String source;
 
     private RefreshOssBucketScanInfoRequest(Builder builder) {
         super(builder);
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.source = builder.source;
     }
 
@@ -40,6 +45,13 @@ public class RefreshOssBucketScanInfoRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return source
      */
     public String getSource() {
@@ -47,6 +59,7 @@ public class RefreshOssBucketScanInfoRequest extends Request {
     }
 
     public static final class Builder extends Request.Builder<RefreshOssBucketScanInfoRequest, Builder> {
+        private Long resourceDirectoryAccountId; 
         private String source; 
 
         private Builder() {
@@ -55,11 +68,27 @@ public class RefreshOssBucketScanInfoRequest extends Request {
 
         private Builder(RefreshOssBucketScanInfoRequest request) {
             super(request);
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.source = request.source;
         } 
 
         /**
-         * <p>The service source. Valid values:</p>
+         * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+            return this;
+        }
+
+        /**
+         * <p>The business source. Valid values:</p>
          * <ul>
          * <li><strong>OSS</strong>: OSS</li>
          * <li><strong>NAS</strong>: NAS</li>

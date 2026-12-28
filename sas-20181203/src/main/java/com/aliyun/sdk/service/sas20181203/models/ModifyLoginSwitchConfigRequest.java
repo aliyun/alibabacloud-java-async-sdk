@@ -23,6 +23,10 @@ public class ModifyLoginSwitchConfigRequest extends Request {
     private String item;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("Status")
     @com.aliyun.core.annotation.Validation(required = true)
     private Integer status;
@@ -30,6 +34,7 @@ public class ModifyLoginSwitchConfigRequest extends Request {
     private ModifyLoginSwitchConfigRequest(Builder builder) {
         super(builder);
         this.item = builder.item;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.status = builder.status;
     }
 
@@ -54,6 +59,13 @@ public class ModifyLoginSwitchConfigRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return status
      */
     public Integer getStatus() {
@@ -62,6 +74,7 @@ public class ModifyLoginSwitchConfigRequest extends Request {
 
     public static final class Builder extends Request.Builder<ModifyLoginSwitchConfigRequest, Builder> {
         private String item; 
+        private Long resourceDirectoryAccountId; 
         private Integer status; 
 
         private Builder() {
@@ -71,15 +84,16 @@ public class ModifyLoginSwitchConfigRequest extends Request {
         private Builder(ModifyLoginSwitchConfigRequest request) {
             super(request);
             this.item = request.item;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.status = request.status;
         } 
 
         /**
-         * <p>The type of the logon security settings that you want to enable or disable. Valid values:</p>
+         * <p>Specifies the type of the switch to enable or disable. Valid values:</p>
          * <ul>
-         * <li><strong>login_common_ip</strong>: unapproved logon IP addresses</li>
-         * <li><strong>login_common_time</strong>: unapproved logon time ranges</li>
-         * <li><strong>login_common_account</strong>: unapproved logon accounts</li>
+         * <li><strong>login_common_ip</strong>: Unusual logon IP address alerts.</li>
+         * <li><strong>login_common_time</strong>: Unusual logon time alerts.</li>
+         * <li><strong>login_common_account</strong>: Unusual logon account alerts.</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 
@@ -93,10 +107,25 @@ public class ModifyLoginSwitchConfigRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to enable the logon security settings. Valid values:</p>
+         * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+            return this;
+        }
+
+        /**
+         * <p>Specifies the status of the switch to configure. Valid values:</p>
          * <ul>
-         * <li><strong>0</strong>: no</li>
-         * <li><strong>1</strong>: yes</li>
+         * <li><strong>0</strong>: Disabled.</li>
+         * <li><strong>1</strong>: Enabled.</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 

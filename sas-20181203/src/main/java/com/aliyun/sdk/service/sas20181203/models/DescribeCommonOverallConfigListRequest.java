@@ -88,7 +88,13 @@ public class DescribeCommonOverallConfigListRequest extends Request {
         } 
 
         /**
-         * ResourceDirectoryAccountId.
+         * <p>The ID of the member accounts in the resource folder. The member accounts are Alibaba Cloud accounts.</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
          */
         public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
             this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
@@ -109,7 +115,10 @@ public class DescribeCommonOverallConfigListRequest extends Request {
         }
 
         /**
-         * <p>The list of configuration types. A single query supports a maximum of 50 configuration types.</p>
+         * <p>The list of configuration types.</p>
+         * <blockquote>
+         * <p>A single query supports a maximum of 50 configuration types.</p>
+         * </blockquote>
          * <p>This parameter is required.</p>
          */
         public Builder typeList(java.util.List<String> typeList) {

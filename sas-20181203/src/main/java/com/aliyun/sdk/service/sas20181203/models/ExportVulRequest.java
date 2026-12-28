@@ -338,10 +338,10 @@ public class ExportVulRequest extends Request {
         }
 
         /**
-         * <p>The asset type where the vulnerability resides. Separate multiple types with commas (,). Valid values:</p>
+         * <p>The asset type of the vulnerability. Separate multiple types with commas (,). Valid values:</p>
          * <ul>
-         * <li><strong>ECS</strong>: server asset</li>
-         * <li><strong>CONTAINER</strong>: container asset</li>
+         * <li><strong>ECS</strong>: Server asset</li>
+         * <li><strong>CONTAINER</strong>: Container asset</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -354,9 +354,9 @@ public class ExportVulRequest extends Request {
         }
 
         /**
-         * <p>The additional vulnerability type when you query application vulnerabilities. You must configure this parameter when you query application vulnerabilities, which means the Type parameter is set to app. Set the value to <strong>sca</strong>.</p>
+         * <p>The additional vulnerability type used when you query application vulnerabilities. You must set this parameter when you query application vulnerabilities (that is, Type is set to <strong>app</strong>). Set this parameter to <strong>sca</strong>.</p>
          * <blockquote>
-         * <p>If you set this parameter to <strong>sca</strong>, you can query application vulnerabilities (type <strong>app</strong>) and software composition analysis (type <strong>sca</strong>) vulnerabilities. If you do not set this parameter, only application vulnerabilities are queried.</p>
+         * <p>If this parameter is set to <strong>sca</strong>, you can query application vulnerabilities (<strong>app</strong> type) and software composition analysis (<strong>sca</strong> type) vulnerabilities. If this parameter is not set, only application vulnerabilities are queried.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -383,7 +383,7 @@ public class ExportVulRequest extends Request {
         /**
          * <p>The end time of the first scan.</p>
          * <blockquote>
-         * <p>The value is a UNIX timestamp. Unit: milliseconds.</p>
+         * <p>The value is a timestamp in milliseconds.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -398,7 +398,7 @@ public class ExportVulRequest extends Request {
         /**
          * <p>The start time of the first scan.</p>
          * <blockquote>
-         * <p>The value is a UNIX timestamp. Unit: milliseconds.</p>
+         * <p>The value is a timestamp in milliseconds.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -425,8 +425,8 @@ public class ExportVulRequest extends Request {
         /**
          * <p>Specifies whether the vulnerabilities to be queried are fixed. Valid values:</p>
          * <ul>
-         * <li><strong>y</strong>: fixed</li>
-         * <li><strong>n</strong>: unfixed</li>
+         * <li><strong>y</strong>: Fixed.</li>
+         * <li><strong>n</strong>: Unfixed.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -439,7 +439,7 @@ public class ExportVulRequest extends Request {
         }
 
         /**
-         * <p>The ID of the asset group to which the servers affected by the vulnerabilities to be queried belong.</p>
+         * <p>The ID of the asset group to which the servers with the vulnerabilities to be queried belong.</p>
          * <blockquote>
          * <p>You can call the <a href="~~DescribeAllGroups~~">DescribeAllGroups</a> operation to obtain the value of this parameter.</p>
          * </blockquote>
@@ -466,7 +466,7 @@ public class ExportVulRequest extends Request {
         }
 
         /**
-         * <p>Specifies the language of the request and response. Default value: <strong>zh</strong>. Valid values:</p>
+         * <p>The language of the request and response. Default value: <strong>zh</strong>. Valid values:</p>
          * <ul>
          * <li>zh: Chinese</li>
          * <li>en: English</li>
@@ -484,9 +484,9 @@ public class ExportVulRequest extends Request {
         /**
          * <p>The priorities of the vulnerabilities to be queried. Separate multiple priorities with commas (,). Valid values:</p>
          * <ul>
-         * <li><strong>asap</strong>: high</li>
-         * <li><strong>later</strong>: medium</li>
-         * <li><strong>nntf</strong>: low</li>
+         * <li><strong>asap</strong>: High</li>
+         * <li><strong>later</strong>: Medium</li>
+         * <li><strong>nntf</strong>: Low</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -513,8 +513,8 @@ public class ExportVulRequest extends Request {
         /**
          * <p>Specifies whether Runtime Application Self-Protection (RASP) supports real-time protection against the vulnerability. Valid values:</p>
          * <ul>
-         * <li><strong>0</strong>: not supported</li>
-         * <li><strong>1</strong>: supported</li>
+         * <li><strong>0</strong>: Not supported.</li>
+         * <li><strong>1</strong>: Supported.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -527,10 +527,13 @@ public class ExportVulRequest extends Request {
         }
 
         /**
-         * <p>The ID of the resource directory account.</p>
+         * <p>The ID of the member account (Alibaba Cloud account) in the resource directory.</p>
+         * <blockquote>
+         * <p>You can call the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain the value of this parameter.</p>
+         * </blockquote>
          * 
          * <strong>example:</strong>
-         * <p>1</p>
+         * <p>127608589417****</p>
          */
         public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
             this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
@@ -555,7 +558,7 @@ public class ExportVulRequest extends Request {
          * <li><strong>Remote utilization</strong></li>
          * <li><strong>EXP exists</strong></li>
          * <li><strong>Available</strong></li>
-         * <li><strong>Elevation of privilege</strong></li>
+         * <li><strong>Privilege escalation</strong></li>
          * <li><strong>Code execution</strong></li>
          * </ul>
          * 
@@ -574,8 +577,8 @@ public class ExportVulRequest extends Request {
          * <li><strong>cve</strong>: Linux software vulnerability</li>
          * <li><strong>sys</strong>: Windows system vulnerability</li>
          * <li><strong>cms</strong>: Web-CMS vulnerability</li>
-         * <li><strong>app</strong>: application vulnerability</li>
-         * <li><strong>emg</strong>: emergency vulnerability</li>
+         * <li><strong>app</strong>: Application vulnerability</li>
+         * <li><strong>emg</strong>: Emergency vulnerability</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 
@@ -601,7 +604,7 @@ public class ExportVulRequest extends Request {
         }
 
         /**
-         * <p>The IDs of the VPC-connected instances where the vulnerabilities to be queried reside. Separate multiple IDs with commas (,).</p>
+         * <p>The IDs of the VPC-connected instances on which you want to query vulnerabilities. Separate multiple IDs with commas (,).</p>
          * <blockquote>
          * <p>You can call the <a href="~~DescribeVpcList~~">DescribeVpcList</a> operation to obtain the value of this parameter.</p>
          * </blockquote>
@@ -616,7 +619,7 @@ public class ExportVulRequest extends Request {
         }
 
         /**
-         * <p>The list of vulnerability component information.</p>
+         * <p>The vulnerability component information list.</p>
          */
         public Builder vulEntityList(java.util.List<VulEntityList> vulEntityList) {
             this.putQueryParameter("VulEntityList", vulEntityList);
@@ -684,7 +687,7 @@ public class ExportVulRequest extends Request {
             } 
 
             /**
-             * <p>The name of the component.</p>
+             * <p>The component name.</p>
              * 
              * <strong>example:</strong>
              * <p>Ollama</p>
@@ -695,7 +698,7 @@ public class ExportVulRequest extends Request {
             }
 
             /**
-             * <p>The version of the component.</p>
+             * <p>The component version.</p>
              * 
              * <strong>example:</strong>
              * <p>1.0.0</p>

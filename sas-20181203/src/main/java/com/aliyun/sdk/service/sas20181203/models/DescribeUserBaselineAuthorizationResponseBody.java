@@ -67,7 +67,10 @@ public class DescribeUserBaselineAuthorizationResponseBody extends TeaModel {
         } 
 
         /**
-         * RequestId.
+         * <p>The ID of the request.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>0AF20EB0-EBBC-4B94-9B84-F3BAFAC53EDE</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -75,7 +78,7 @@ public class DescribeUserBaselineAuthorizationResponseBody extends TeaModel {
         }
 
         /**
-         * UserBaselineAuthorization.
+         * <p>The authorization information for cloud baseline configuration checks.</p>
          */
         public Builder userBaselineAuthorization(UserBaselineAuthorization userBaselineAuthorization) {
             this.userBaselineAuthorization = userBaselineAuthorization;
@@ -128,7 +131,14 @@ public class DescribeUserBaselineAuthorizationResponseBody extends TeaModel {
             } 
 
             /**
-             * Status.
+             * <p>The authorization status for cloud platform configuration checks. Valid values:</p>
+             * <ul>
+             * <li><strong>0</strong>: Authorization disabled. You cannot use the cloud platform configuration check feature when authorization is disabled.</li>
+             * <li><strong>1</strong>: Authorization enabled. You can use the cloud platform configuration check feature only when authorization is enabled.</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>1</p>
              */
             public Builder status(Integer status) {
                 this.status = status;

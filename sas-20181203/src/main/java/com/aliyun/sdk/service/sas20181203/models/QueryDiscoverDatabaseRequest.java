@@ -21,9 +21,14 @@ public class QueryDiscoverDatabaseRequest extends Request {
     @com.aliyun.core.annotation.NameInMap("CreateMark")
     private String createMark;
 
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
     private QueryDiscoverDatabaseRequest(Builder builder) {
         super(builder);
         this.createMark = builder.createMark;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
     }
 
     public static Builder builder() {
@@ -46,8 +51,16 @@ public class QueryDiscoverDatabaseRequest extends Request {
         return this.createMark;
     }
 
+    /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
     public static final class Builder extends Request.Builder<QueryDiscoverDatabaseRequest, Builder> {
         private String createMark; 
+        private Long resourceDirectoryAccountId; 
 
         private Builder() {
             super();
@@ -56,13 +69,15 @@ public class QueryDiscoverDatabaseRequest extends Request {
         private Builder(QueryDiscoverDatabaseRequest request) {
             super(request);
             this.createMark = request.createMark;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
         } 
 
         /**
-         * <p>The ID of the scan task.</p>
+         * <p>The identifier of the scan task.</p>
          * <blockquote>
-         * <p>You can call the <a href="~~StartDiscoverDatabaseTask~~">StartDiscoverDatabaseTask</a> operation to query the ID of the task.</p>
+         * <p>You can call the <a href="~~StartDiscoverDatabaseTask~~">StartDiscoverDatabaseTask</a> operation to obtain this parameter.</p>
          * </blockquote>
+         * <p>If this parameter is not provided, the response returns only RequestId and does not return TaskProgress. To query the task progress, call StartDiscoverDatabaseTask to obtain CreateMark and then pass it in the request.</p>
          * 
          * <strong>example:</strong>
          * <p>7f7b051f-7d1c-46da-b253-a03f3a27****</p>
@@ -70,6 +85,21 @@ public class QueryDiscoverDatabaseRequest extends Request {
         public Builder createMark(String createMark) {
             this.putQueryParameter("CreateMark", createMark);
             this.createMark = createMark;
+            return this;
+        }
+
+        /**
+         * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+         * <blockquote>
+         * <p>Invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

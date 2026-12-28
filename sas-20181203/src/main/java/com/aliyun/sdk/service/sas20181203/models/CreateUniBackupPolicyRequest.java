@@ -259,7 +259,7 @@ public class CreateUniBackupPolicyRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether the database is manually added by the user. Valid values:</p>
+         * <p>Specifies whether the database is added by the user. Valid values:</p>
          * <ul>
          * <li><strong>true</strong>: Yes.</li>
          * <li><strong>false</strong>: No.</li>
@@ -293,12 +293,12 @@ public class CreateUniBackupPolicyRequest extends Request {
         }
 
         /**
-         * <p>The full backup policy. The value is in JSON format and contains the following fields:</p>
+         * <p>The full backup policy. The value is in JSON format and includes the following fields:</p>
          * <ul>
-         * <li><strong>start</strong>: the start time of the backup.</li>
-         * <li><strong>interval</strong>: the interval.</li>
-         * <li><strong>type</strong>: the unit of the interval.</li>
-         * <li><strong>days</strong>: the days of the week on which the backup is executed.</li>
+         * <li><strong>start</strong>: the backup start time</li>
+         * <li><strong>interval</strong>: the interval period</li>
+         * <li><strong>type</strong>: the unit of the interval period</li>
+         * <li><strong>days</strong>: the days of the week when the backup is executed</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 
@@ -313,12 +313,12 @@ public class CreateUniBackupPolicyRequest extends Request {
         }
 
         /**
-         * <p>The incremental backup policy. The value is in JSON format and contains the following fields:</p>
+         * <p>The incremental backup policy. The value is in JSON format and includes the following fields:</p>
          * <ul>
-         * <li><strong>start</strong>: the start time of the backup.</li>
-         * <li><strong>interval</strong>: the interval.</li>
-         * <li><strong>type</strong>: the unit of the interval.</li>
-         * <li><strong>days</strong>: the days of the week on which the backup is executed.</li>
+         * <li><strong>start</strong>: the backup start time</li>
+         * <li><strong>interval</strong>: the interval period</li>
+         * <li><strong>type</strong>: the unit of the interval period</li>
+         * <li><strong>days</strong>: the days of the week when the backup is executed</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 
@@ -335,7 +335,7 @@ public class CreateUniBackupPolicyRequest extends Request {
         /**
          * <p>The ID of the ECS instance.</p>
          * <blockquote>
-         * <p>You can call the <a href="~~DescribeUniBackupDatabase~~">DescribeUniBackupDatabase</a> operation to obtain this parameter.</p>
+         * <p>You can call the <a href="~~DescribeUniBackupDatabase~~">DescribeUniBackupDatabase</a> operation to query this parameter.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -362,7 +362,13 @@ public class CreateUniBackupPolicyRequest extends Request {
         }
 
         /**
-         * ResourceDirectoryAccountId.
+         * <p>The ID of the member account in the resource directory (Alibaba Cloud account).</p>
+         * <blockquote>
+         * <p>You can call the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to query this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
          */
         public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
             this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
@@ -371,7 +377,7 @@ public class CreateUniBackupPolicyRequest extends Request {
         }
 
         /**
-         * <p>The number of days for which backups are retained.</p>
+         * <p>The retention period of backups, in days.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -397,7 +403,7 @@ public class CreateUniBackupPolicyRequest extends Request {
         }
 
         /**
-         * <p>The region where the server protected by the backup policy resides.</p>
+         * <p>The region of the server protected by the backup policy.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -410,9 +416,9 @@ public class CreateUniBackupPolicyRequest extends Request {
         }
 
         /**
-         * <p>The UUID of the server that is backed up by the database anti-ransomware feature.</p>
+         * <p>The UUID of the server on which the database anti-ransomware backup is performed.</p>
          * <blockquote>
-         * <p>You can call the <a href="https://help.aliyun.com/document_detail/141932.html">DescribeCloudCenterInstances</a> operation to obtain the UUID of the server.</p>
+         * <p>You can call the <a href="https://help.aliyun.com/document_detail/141932.html">DescribeCloudCenterInstances</a> operation to query the UUID of the server.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>

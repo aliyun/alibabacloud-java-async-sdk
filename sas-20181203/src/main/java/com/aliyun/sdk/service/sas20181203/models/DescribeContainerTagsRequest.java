@@ -160,7 +160,7 @@ public class DescribeContainerTagsRequest extends Request {
         } 
 
         /**
-         * <p>The name of the application.</p>
+         * <p>The application name.</p>
          * 
          * <strong>example:</strong>
          * <p>node-exporter</p>
@@ -172,9 +172,9 @@ public class DescribeContainerTagsRequest extends Request {
         }
 
         /**
-         * <p>The ID of the cluster to which the container belongs.</p>
+         * <p>The ID of the container cluster to query.</p>
          * <blockquote>
-         * <p>You can call the <a href="~~DescribeGroupedContainerInstances~~">DescribeGroupedContainerInstances</a> operation to query the IDs of clusters.</p>
+         * <p>You can call the <a href="~~DescribeGroupedContainerInstances~~">DescribeGroupedContainerInstances</a> operation to obtain the parameter value.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -200,16 +200,12 @@ public class DescribeContainerTagsRequest extends Request {
         }
 
         /**
-         * <p>The name of the attribute that is used for the query. Valid values:</p>
+         * <p>The search field. Valid values:</p>
          * <ul>
-         * <li><p><strong>namespace</strong>: the namespace</p>
-         * </li>
-         * <li><p><strong>appName</strong>: the application name</p>
-         * </li>
-         * <li><p><strong>image</strong>: the image</p>
-         * </li>
-         * <li><p><strong>tag</strong>: the tag</p>
-         * </li>
+         * <li><strong>namespace</strong>: The namespace.</li>
+         * <li><strong>appName</strong>: The application name.</li>
+         * <li><strong>image</strong>: The image.</li>
+         * <li><strong>tag</strong>: The tag.</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 
@@ -223,7 +219,7 @@ public class DescribeContainerTagsRequest extends Request {
         }
 
         /**
-         * <p>The value of the attribute that is used for the query.</p>
+         * <p>The value corresponding to the search field.</p>
          * 
          * <strong>example:</strong>
          * <p>demo4</p>
@@ -247,7 +243,7 @@ public class DescribeContainerTagsRequest extends Request {
         }
 
         /**
-         * <p>The number of entries to return on each page. Default value: 200.</p>
+         * <p>The maximum number of entries to return on each page during paging for a paged query. Default value: 200.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -260,7 +256,13 @@ public class DescribeContainerTagsRequest extends Request {
         }
 
         /**
-         * ResourceDirectoryAccountId.
+         * <p>The ID of the member accounts (Alibaba Cloud account) in the Resource Directory (folder).</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain the parameter value.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
          */
         public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
             this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);

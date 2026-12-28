@@ -18,12 +18,17 @@ import com.aliyun.sdk.gateway.pop.models.*;
  */
 public class SetRegistryScanDayNumRequest extends Request {
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("ScanDayNum")
     @com.aliyun.core.annotation.Validation(required = true)
     private Integer scanDayNum;
 
     private SetRegistryScanDayNumRequest(Builder builder) {
         super(builder);
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.scanDayNum = builder.scanDayNum;
     }
 
@@ -41,6 +46,13 @@ public class SetRegistryScanDayNumRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return scanDayNum
      */
     public Integer getScanDayNum() {
@@ -48,6 +60,7 @@ public class SetRegistryScanDayNumRequest extends Request {
     }
 
     public static final class Builder extends Request.Builder<SetRegistryScanDayNumRequest, Builder> {
+        private Long resourceDirectoryAccountId; 
         private Integer scanDayNum; 
 
         private Builder() {
@@ -56,11 +69,27 @@ public class SetRegistryScanDayNumRequest extends Request {
 
         private Builder(SetRegistryScanDayNumRequest request) {
             super(request);
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.scanDayNum = request.scanDayNum;
         } 
 
         /**
-         * <p>The cycle at which you want to scan your images. Unit: days.</p>
+         * <p>The ID of the resource folder member accounts (Alibaba Cloud account).</p>
+         * <blockquote>
+         * <p>Invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+            return this;
+        }
+
+        /**
+         * <p>Specifies the number of days for the image scan scope.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

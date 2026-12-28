@@ -115,7 +115,10 @@ public class DescribePropertyUserItemRequest extends Request {
         } 
 
         /**
-         * CurrentPage.
+         * <p>The page number of the current page for paging in a paged query.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
          */
         public Builder currentPage(Integer currentPage) {
             this.putQueryParameter("CurrentPage", currentPage);
@@ -124,7 +127,14 @@ public class DescribePropertyUserItemRequest extends Request {
         }
 
         /**
-         * ForceFlush.
+         * <p>Specifies whether to forcibly refresh the data to be queried. Valid values:</p>
+         * <ul>
+         * <li><strong>true</strong>: Forcibly refreshes the data.</li>
+         * <li><strong>false</strong>: Does not forcibly refresh the data.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder forceFlush(Boolean forceFlush) {
             this.putQueryParameter("ForceFlush", forceFlush);
@@ -133,7 +143,10 @@ public class DescribePropertyUserItemRequest extends Request {
         }
 
         /**
-         * PageSize.
+         * <p>The maximum number of entries per page for paging in a paged query.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2</p>
          */
         public Builder pageSize(Integer pageSize) {
             this.putQueryParameter("PageSize", pageSize);
@@ -142,7 +155,13 @@ public class DescribePropertyUserItemRequest extends Request {
         }
 
         /**
-         * ResourceDirectoryAccountId.
+         * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+         * <blockquote>
+         * <p>Invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
          */
         public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
             this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
@@ -151,7 +170,10 @@ public class DescribePropertyUserItemRequest extends Request {
         }
 
         /**
-         * User.
+         * <p>The account information of Asset Fingerprints.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>adm</p>
          */
         public Builder user(String user) {
             this.putQueryParameter("User", user);

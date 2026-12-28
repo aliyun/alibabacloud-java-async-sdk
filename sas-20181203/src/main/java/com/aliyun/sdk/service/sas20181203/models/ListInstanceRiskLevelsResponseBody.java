@@ -67,7 +67,7 @@ public class ListInstanceRiskLevelsResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The security risk levels of the instances.</p>
+         * <p>The instance risk levels.</p>
          */
         public Builder instanceRiskLevels(java.util.List<InstanceRiskLevels> instanceRiskLevels) {
             this.instanceRiskLevels = instanceRiskLevels;
@@ -185,7 +185,7 @@ public class ListInstanceRiskLevelsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The UUID of the server for which you want to modify the rules to prevent brute-force attacks.
+             * <p>The UUID of the server for which you want to modify the protection rule against brute-force attacks.
              * You can invoke the <a href="https://help.aliyun.com/document_detail/141932.html">DescribeCloudCenterInstances</a> operation to obtain the UUID of the server.</p>
              * 
              * <strong>example:</strong>

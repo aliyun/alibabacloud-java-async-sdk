@@ -87,7 +87,13 @@ public class DescribeIdcAssetCriteriaRequest extends Request {
         } 
 
         /**
-         * ResourceDirectoryAccountId.
+         * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to retrieve this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
          */
         public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
             this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
@@ -98,11 +104,11 @@ public class DescribeIdcAssetCriteriaRequest extends Request {
         /**
          * <p>Indicates whether the corresponding IP address is valid. Valid values:</p>
          * <ul>
-         * <li><strong>0</strong>: valid</li>
-         * <li><strong>1</strong>: ignored</li>
-         * <li><strong>2</strong>: invalid</li>
-         * <li><strong>3</strong>: expired</li>
-         * <li><strong>4</strong>: probe does not exist.</li>
+         * <li><strong>0</strong>: Valid.</li>
+         * <li><strong>1</strong>: Ignored.</li>
+         * <li><strong>2</strong>: Invalid.</li>
+         * <li><strong>3</strong>: Expired.</li>
+         * <li><strong>4</strong>: The probe does not exist.</li>
          * </ul>
          * 
          * <strong>example:</strong>

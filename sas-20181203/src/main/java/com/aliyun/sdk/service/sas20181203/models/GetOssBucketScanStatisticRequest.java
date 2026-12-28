@@ -96,7 +96,13 @@ public class GetOssBucketScanStatisticRequest extends Request {
         }
 
         /**
-         * ResourceDirectoryAccountId.
+         * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to retrieve this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
          */
         public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
             this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
@@ -107,8 +113,8 @@ public class GetOssBucketScanStatisticRequest extends Request {
         /**
          * <p>The data source. Valid values:</p>
          * <ul>
-         * <li><strong>API</strong>: API detection.</li>
-         * <li><strong>OSS</strong>: OSS detection.</li>
+         * <li><strong>API</strong>: API detection</li>
+         * <li><strong>OSS</strong>: OSS detection</li>
          * </ul>
          * 
          * <strong>example:</strong>

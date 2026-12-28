@@ -117,7 +117,7 @@ public class DescribeCycleTaskListRequest extends Request {
         /**
          * <p>The ID of the configuration.</p>
          * <blockquote>
-         * <p>Call the <a href="~~CreateCycleTask~~">CreateCycleTask</a> operation to obtain this parameter.</p>
+         * <p>You can obtain this parameter by calling the <a href="~~CreateCycleTask~~">CreateCycleTask</a> operation.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -130,7 +130,7 @@ public class DescribeCycleTaskListRequest extends Request {
         }
 
         /**
-         * <p>The page number of the current page when using paging.</p>
+         * <p>The page number of the current page for a paging query.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -142,7 +142,7 @@ public class DescribeCycleTaskListRequest extends Request {
         }
 
         /**
-         * <p>The maximum number of entries per page when using paging. Default value: 20.</p>
+         * <p>The maximum number of entries to return on each page for a paging query. Default value: 20.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -154,9 +154,9 @@ public class DescribeCycleTaskListRequest extends Request {
         }
 
         /**
-         * <p>The node name. Valid values:</p>
+         * <p>The task name. Valid values:</p>
          * <ul>
-         * <li><strong>VIRUS_VUL_SCHEDULE_SCAN</strong>: virus scan.</li>
+         * <li><strong>VIRUS_VUL_SCHEDULE_SCAN</strong>: virus scanning.</li>
          * <li><strong>IMAGE_SCAN</strong>: image scan.</li>
          * <li><strong>EMG_VUL_SCHEDULE_SCAN</strong>: emergency vulnerability scanning.</li>
          * </ul>
@@ -171,9 +171,9 @@ public class DescribeCycleTaskListRequest extends Request {
         }
 
         /**
-         * <p>The node type. Valid values:</p>
+         * <p>The task type. Valid values:</p>
          * <ul>
-         * <li><strong>VIRUS_VUL_SCHEDULE_SCAN</strong>: virus scan.</li>
+         * <li><strong>VIRUS_VUL_SCHEDULE_SCAN</strong>: virus scanning.</li>
          * <li><strong>IMAGE_SCAN</strong>: image scan.</li>
          * <li><strong>EMG_VUL_SCHEDULE_SCAN</strong>: emergency vulnerability scanning.</li>
          * </ul>

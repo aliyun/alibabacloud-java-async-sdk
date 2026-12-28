@@ -61,6 +61,10 @@ public class ModifyWebLockCreateConfigRequest extends Request {
     private String mode;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("SourceIp")
     private String sourceIp;
 
@@ -81,6 +85,7 @@ public class ModifyWebLockCreateConfigRequest extends Request {
         this.lang = builder.lang;
         this.localBackupDir = builder.localBackupDir;
         this.mode = builder.mode;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.sourceIp = builder.sourceIp;
         this.uuid = builder.uuid;
     }
@@ -169,6 +174,13 @@ public class ModifyWebLockCreateConfigRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return sourceIp
      */
     public String getSourceIp() {
@@ -193,6 +205,7 @@ public class ModifyWebLockCreateConfigRequest extends Request {
         private String lang; 
         private String localBackupDir; 
         private String mode; 
+        private Long resourceDirectoryAccountId; 
         private String sourceIp; 
         private String uuid; 
 
@@ -212,6 +225,7 @@ public class ModifyWebLockCreateConfigRequest extends Request {
             this.lang = request.lang;
             this.localBackupDir = request.localBackupDir;
             this.mode = request.mode;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.sourceIp = request.sourceIp;
             this.uuid = request.uuid;
         } 
@@ -219,8 +233,8 @@ public class ModifyWebLockCreateConfigRequest extends Request {
         /**
          * <p>The defense mode. Valid values:</p>
          * <ul>
-         * <li><strong>block</strong>: Blocks requests.</li>
-         * <li><strong>audit</strong>: Generates alerts.</li>
+         * <li><strong>block</strong>: Block.</li>
+         * <li><strong>audit</strong>: Alert.</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 
@@ -247,9 +261,9 @@ public class ModifyWebLockCreateConfigRequest extends Request {
         }
 
         /**
-         * <p>The directory that does not require web tamper-proofing (excluded directory).</p>
+         * <p>The directory to exclude from web tamper-proofing.</p>
          * <blockquote>
-         * <p>If the defense pattern <strong>Mode</strong> is set to <strong>blacklist</strong>, you must configure this parameter.</p>
+         * <p>You must configure this parameter when the defense pattern <strong>Mode</strong> is set to <strong>blacklist</strong>.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -262,9 +276,9 @@ public class ModifyWebLockCreateConfigRequest extends Request {
         }
 
         /**
-         * <p>The files that do not require web tamper-proofing (excluded files).</p>
+         * <p>The files to exclude from web tamper-proofing.</p>
          * <blockquote>
-         * <p>If the defense pattern <strong>Mode</strong> is set to <strong>blacklist</strong>, you must configure this parameter.</p>
+         * <p>You must configure this parameter when the defense pattern <strong>Mode</strong> is set to <strong>blacklist</strong>.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -277,7 +291,7 @@ public class ModifyWebLockCreateConfigRequest extends Request {
         }
 
         /**
-         * <p>The file types that do not require web tamper-proofing (excluded file types). Separate multiple file types with a semicolon. Valid values:</p>
+         * <p>The file types to exclude from web tamper-proofing. Separate multiple file types with semicolons. Valid values:</p>
          * <ul>
          * <li>php</li>
          * <li>jsp</li>
@@ -295,7 +309,7 @@ public class ModifyWebLockCreateConfigRequest extends Request {
          * <li>png</li>
          * </ul>
          * <blockquote>
-         * <p>If the defense pattern <strong>Mode</strong> is set to <strong>blacklist</strong>, you must configure this parameter.</p>
+         * <p>You must configure this parameter when the defense pattern <strong>Mode</strong> is set to <strong>blacklist</strong>.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -308,9 +322,9 @@ public class ModifyWebLockCreateConfigRequest extends Request {
         }
 
         /**
-         * <p>The files that require protection.</p>
+         * <p>The files to protect.</p>
          * <blockquote>
-         * <p>If the defense pattern <strong>Mode</strong> is set to <strong>whitelist</strong>, you must configure this parameter.</p>
+         * <p>You must configure this parameter when the defense pattern <strong>Mode</strong> is set to <strong>whitelist</strong>.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -323,7 +337,7 @@ public class ModifyWebLockCreateConfigRequest extends Request {
         }
 
         /**
-         * <p>The file types that require web tamper-proofing. Separate multiple file types with a semicolon. Valid values:</p>
+         * <p>The file types that require web tamper-proofing. Separate multiple file types with semicolons. Valid values:</p>
          * <ul>
          * <li>php</li>
          * <li>jsp</li>
@@ -341,7 +355,7 @@ public class ModifyWebLockCreateConfigRequest extends Request {
          * <li>png</li>
          * </ul>
          * <blockquote>
-         * <p>If the defense pattern <strong>Mode</strong> is set to <strong>whitelist</strong>, you must configure this parameter.</p>
+         * <p>You must configure this parameter when the defense pattern <strong>Mode</strong> is set to <strong>whitelist</strong>.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -383,10 +397,10 @@ public class ModifyWebLockCreateConfigRequest extends Request {
         }
 
         /**
-         * <p>The protection mode of the directory. Valid values:</p>
+         * <p>The protection mode for the directory. Valid values:</p>
          * <ul>
          * <li><strong>whitelist</strong>: Whitelist mode. Protects the added protected directories and file types.</li>
-         * <li><strong>blacklist</strong>: Blacklist mode. Protects all subdirectories, file types, and specified files under the added protected directory that are not excluded.</li>
+         * <li><strong>blacklist</strong>: Blacklist mode. Protects all non-excluded subdirectories, file types, and specified files under the added protected directory.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -399,7 +413,22 @@ public class ModifyWebLockCreateConfigRequest extends Request {
         }
 
         /**
-         * <p>The source IP address.</p>
+         * <p>The ID of the member account in the resource directory (Alibaba Cloud account).</p>
+         * <blockquote>
+         * <p>You can call the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+            return this;
+        }
+
+        /**
+         * <p>The IP address of the access source.</p>
          * 
          * <strong>example:</strong>
          * <p>39.170.XX.XX</p>

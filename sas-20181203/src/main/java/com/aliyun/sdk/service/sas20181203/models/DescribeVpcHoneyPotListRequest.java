@@ -143,7 +143,7 @@ public class DescribeVpcHoneyPotListRequest extends Request {
         } 
 
         /**
-         * <p>Specifies the page number of the current page during paging for a paged query.</p>
+         * <p>The paging parameter that specifies the page number of the current page in a paged query.</p>
          * 
          * <strong>example:</strong>
          * <p>2</p>
@@ -171,9 +171,9 @@ public class DescribeVpcHoneyPotListRequest extends Request {
         }
 
         /**
-         * <p>Specifies the maximum number of entries to return on each page during paging for a paged query. Default value: 20. If this parameter is left empty, 20 entries are returned by default.</p>
+         * <p>The paging parameter that specifies the maximum number of entries to return on each page in a paged query. Default value: 20. If you leave this parameter empty, 20 entries are returned by default.</p>
          * <blockquote>
-         * <p>Specify a value for PageSize.</p>
+         * <p>Do not leave the PageSize parameter empty.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -186,7 +186,13 @@ public class DescribeVpcHoneyPotListRequest extends Request {
         }
 
         /**
-         * ResourceDirectoryAccountId.
+         * <p>The ID of the member accounts in the folder (Alibaba Cloud account).</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
          */
         public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
             this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
@@ -195,7 +201,7 @@ public class DescribeVpcHoneyPotListRequest extends Request {
         }
 
         /**
-         * <p>The ID of the VPC where the honeypot instance resides.</p>
+         * <p>The ID of the VPC where the honeypot instance to be queried resides.</p>
          * <blockquote>
          * <p>You can call the <a href="~~DescribeVpcList~~">DescribeVpcList</a> operation to obtain the VPC ID.</p>
          * </blockquote>
@@ -210,7 +216,7 @@ public class DescribeVpcHoneyPotListRequest extends Request {
         }
 
         /**
-         * <p>The name of the VPC where the honeypot instance resides.</p>
+         * <p>The name of the VPC where the honeypot instance to be queried resides.</p>
          * <blockquote>
          * <p>You can call the <a href="~~DescribeVpcList~~">DescribeVpcList</a> operation to obtain the VPC name.</p>
          * </blockquote>
@@ -225,7 +231,7 @@ public class DescribeVpcHoneyPotListRequest extends Request {
         }
 
         /**
-         * <p>The region ID of the VPC where the honeypot instance resides.</p>
+         * <p>The region ID of the VPC where the honeypot instance to be queried resides.</p>
          * <blockquote>
          * <p>You can call the <a href="~~DescribeVpcList~~">DescribeVpcList</a> operation to obtain the region ID of the VPC.</p>
          * </blockquote>

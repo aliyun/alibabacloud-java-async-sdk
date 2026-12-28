@@ -38,6 +38,10 @@ public class UpdateHoneypotPresetRequest extends Request {
     @com.aliyun.core.annotation.NameInMap("PresetName")
     private String presetName;
 
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
     private UpdateHoneypotPresetRequest(Builder builder) {
         super(builder);
         this.honeypotImageName = builder.honeypotImageName;
@@ -45,6 +49,7 @@ public class UpdateHoneypotPresetRequest extends Request {
         this.lang = builder.lang;
         this.meta = builder.meta;
         this.presetName = builder.presetName;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
     }
 
     public static Builder builder() {
@@ -95,12 +100,20 @@ public class UpdateHoneypotPresetRequest extends Request {
         return this.presetName;
     }
 
+    /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
     public static final class Builder extends Request.Builder<UpdateHoneypotPresetRequest, Builder> {
         private String honeypotImageName; 
         private String honeypotPresetId; 
         private String lang; 
         private String meta; 
         private String presetName; 
+        private Long resourceDirectoryAccountId; 
 
         private Builder() {
             super();
@@ -113,6 +126,7 @@ public class UpdateHoneypotPresetRequest extends Request {
             this.lang = request.lang;
             this.meta = request.meta;
             this.presetName = request.presetName;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
         } 
 
         /**
@@ -144,7 +158,7 @@ public class UpdateHoneypotPresetRequest extends Request {
         }
 
         /**
-         * <p>The language of the request and response. Default value: <strong>zh</strong>. Valid values:</p>
+         * <p>Specifies the language type for requests and responses. Default value: <strong>zh</strong>. Valid values:</p>
          * <ul>
          * <li><strong>zh</strong>: Chinese</li>
          * <li><strong>en</strong>: English</li>
@@ -160,11 +174,11 @@ public class UpdateHoneypotPresetRequest extends Request {
         }
 
         /**
-         * <p>The custom parameters of the honeypot template. The value is a JSON string. It includes the following fields:</p>
+         * <p>The custom parameters of the honeypot template. The value is a JSON string that contains the following fields:</p>
          * <ul>
-         * <li><strong>portrait_option</strong>: social tracing</li>
-         * <li><strong>burp</strong>: Burp countermeasure</li>
-         * <li><strong>trojan_git</strong>: Git countermeasure</li>
+         * <li><strong>portrait_option</strong>: Social tracing</li>
+         * <li><strong>burp</strong>: Burp countermeasures</li>
+         * <li><strong>trojan_git</strong>: Git countermeasures</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -185,6 +199,21 @@ public class UpdateHoneypotPresetRequest extends Request {
         public Builder presetName(String presetName) {
             this.putQueryParameter("PresetName", presetName);
             this.presetName = presetName;
+            return this;
+        }
+
+        /**
+         * <p>The ID of the resource folder member accounts (Alibaba Cloud account).</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

@@ -89,7 +89,7 @@ public class DescribeStrategyTargetRequest extends Request {
         } 
 
         /**
-         * <p>The ID of the baseline check policy.</p>
+         * <p>The ID of the baseline check policy to query.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -102,7 +102,7 @@ public class DescribeStrategyTargetRequest extends Request {
         }
 
         /**
-         * <p>The source IP address of the request.</p>
+         * <p>The source IP address.</p>
          * 
          * <strong>example:</strong>
          * <p>1.2.X.X</p>
@@ -114,7 +114,7 @@ public class DescribeStrategyTargetRequest extends Request {
         }
 
         /**
-         * <p>The type of the policy. Set the value to hc_strategy, which indicates baseline check policies.</p>
+         * <p>Specifies the query type. Set this parameter to the fixed value hc_strategy to query baseline policies.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

@@ -547,7 +547,7 @@ public class ListUnknownThreatDetectProcessResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The number of entries on the current page.</p>
+             * <p>The number of entries returned on the current page.</p>
              * 
              * <strong>example:</strong>
              * <p>2</p>
@@ -569,7 +569,7 @@ public class ListUnknownThreatDetectProcessResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The maximum number of entries per page in a paging query.</p>
+             * <p>The maximum number of entries returned per page in a paging query.</p>
              * 
              * <strong>example:</strong>
              * <p>20</p>

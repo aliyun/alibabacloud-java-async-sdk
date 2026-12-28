@@ -201,7 +201,7 @@ public class DescribeImageBaselineItemListRequest extends Request {
          * <p>The key of the baseline name.</p>
          * 
          * <strong>example:</strong>
-         * <p>Access key leakage</p>
+         * <p>AccessKey leak</p>
          */
         public Builder baselineNameKey(String baselineNameKey) {
             this.putQueryParameter("BaselineNameKey", baselineNameKey);
@@ -210,7 +210,7 @@ public class DescribeImageBaselineItemListRequest extends Request {
         }
 
         /**
-         * <p>The page number of the current page in a paged query.</p>
+         * <p>The page number of the current page in a paging query.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -235,10 +235,10 @@ public class DescribeImageBaselineItemListRequest extends Request {
         }
 
         /**
-         * <p>The language type for the request and response messages. Default value: <strong>zh</strong>. Valid values:</p>
+         * <p>The language of the request and response. Default value: <strong>zh</strong>. Valid values:</p>
          * <ul>
          * <li><strong>zh</strong>: Chinese</li>
-         * <li><strong>en</strong>: English.</li>
+         * <li><strong>en</strong>: English</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -251,7 +251,7 @@ public class DescribeImageBaselineItemListRequest extends Request {
         }
 
         /**
-         * <p>The number of entries per page in a paged query.</p>
+         * <p>The number of entries to return per page in a paging query.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -263,7 +263,13 @@ public class DescribeImageBaselineItemListRequest extends Request {
         }
 
         /**
-         * ResourceDirectoryAccountId.
+         * <p>The ID of the member account in the resource directory (Alibaba Cloud account).</p>
+         * <blockquote>
+         * <p>You can call the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
          */
         public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
             this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
@@ -272,7 +278,7 @@ public class DescribeImageBaselineItemListRequest extends Request {
         }
 
         /**
-         * <p>The scan scope collection.</p>
+         * <p>The scan ranges.</p>
          */
         public Builder scanRange(java.util.List<String> scanRange) {
             this.putQueryParameter("ScanRange", scanRange);
@@ -286,7 +292,7 @@ public class DescribeImageBaselineItemListRequest extends Request {
          * <li><strong>0</strong>: unfixed</li>
          * <li><strong>1</strong>: fixed</li>
          * <li><strong>2</strong>: pending verification</li>
-         * <li><strong>3</strong>: fix failed.</li>
+         * <li><strong>3</strong>: fix failed</li>
          * </ul>
          * 
          * <strong>example:</strong>

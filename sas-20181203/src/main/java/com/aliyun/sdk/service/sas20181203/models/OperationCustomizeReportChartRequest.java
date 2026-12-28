@@ -27,10 +27,15 @@ public class OperationCustomizeReportChartRequest extends Request {
     @com.aliyun.core.annotation.Validation(required = true)
     private Long reportId;
 
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
     private OperationCustomizeReportChartRequest(Builder builder) {
         super(builder);
         this.chartIds = builder.chartIds;
         this.reportId = builder.reportId;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
     }
 
     public static Builder builder() {
@@ -60,9 +65,17 @@ public class OperationCustomizeReportChartRequest extends Request {
         return this.reportId;
     }
 
+    /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
     public static final class Builder extends Request.Builder<OperationCustomizeReportChartRequest, Builder> {
         private String chartIds; 
         private Long reportId; 
+        private Long resourceDirectoryAccountId; 
 
         private Builder() {
             super();
@@ -72,12 +85,13 @@ public class OperationCustomizeReportChartRequest extends Request {
             super(request);
             this.chartIds = request.chartIds;
             this.reportId = request.reportId;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
         } 
 
         /**
-         * <p>The IDs of report chart configurations. Separate multiple IDs with commas (,).</p>
+         * <p>The IDs of the report chart configurations. Separate multiple IDs with commas.</p>
          * <blockquote>
-         * <p>Call <a href="~~DescribeChartList~~">DescribeChartList</a> to obtain this parameter.</p>
+         * <p>You can call the <a href="~~DescribeChartList~~">DescribeChartList</a> operation to obtain this parameter.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -93,7 +107,7 @@ public class OperationCustomizeReportChartRequest extends Request {
         /**
          * <p>The report ID.</p>
          * <blockquote>
-         * <p>Call <a href="~~DescribeCustomizeReportList~~">DescribeCustomizeReportList</a> to obtain this parameter.</p>
+         * <p>You can call the <a href="~~DescribeCustomizeReportList~~">DescribeCustomizeReportList</a> operation to obtain this parameter.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -103,6 +117,21 @@ public class OperationCustomizeReportChartRequest extends Request {
         public Builder reportId(Long reportId) {
             this.putQueryParameter("ReportId", reportId);
             this.reportId = reportId;
+            return this;
+        }
+
+        /**
+         * <p>The ID of the member accounts in the resource folder. The member accounts are Alibaba Cloud accounts.</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

@@ -32,6 +32,10 @@ public class SaveWhiteListStrategyAssetsRequest extends Request {
     private Integer relationType;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("SourceIp")
     private String sourceIp;
 
@@ -45,6 +49,7 @@ public class SaveWhiteListStrategyAssetsRequest extends Request {
         this.lang = builder.lang;
         this.operations = builder.operations;
         this.relationType = builder.relationType;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.sourceIp = builder.sourceIp;
         this.strategyId = builder.strategyId;
     }
@@ -84,6 +89,13 @@ public class SaveWhiteListStrategyAssetsRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return sourceIp
      */
     public String getSourceIp() {
@@ -101,6 +113,7 @@ public class SaveWhiteListStrategyAssetsRequest extends Request {
         private String lang; 
         private String operations; 
         private Integer relationType; 
+        private Long resourceDirectoryAccountId; 
         private String sourceIp; 
         private Long strategyId; 
 
@@ -113,6 +126,7 @@ public class SaveWhiteListStrategyAssetsRequest extends Request {
             this.lang = request.lang;
             this.operations = request.operations;
             this.relationType = request.relationType;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.sourceIp = request.sourceIp;
             this.strategyId = request.strategyId;
         } 
@@ -171,6 +185,15 @@ public class SaveWhiteListStrategyAssetsRequest extends Request {
         public Builder relationType(Integer relationType) {
             this.putQueryParameter("RelationType", relationType);
             this.relationType = relationType;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

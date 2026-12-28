@@ -41,6 +41,10 @@ public class UpdateFileProtectRuleRequest extends Request {
     private java.util.List<String> procPaths;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("RuleAction")
     private String ruleAction;
 
@@ -60,6 +64,7 @@ public class UpdateFileProtectRuleRequest extends Request {
         this.filePaths = builder.filePaths;
         this.id = builder.id;
         this.procPaths = builder.procPaths;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.ruleAction = builder.ruleAction;
         this.ruleName = builder.ruleName;
         this.status = builder.status;
@@ -114,6 +119,13 @@ public class UpdateFileProtectRuleRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return ruleAction
      */
     public String getRuleAction() {
@@ -140,6 +152,7 @@ public class UpdateFileProtectRuleRequest extends Request {
         private java.util.List<String> filePaths; 
         private Long id; 
         private java.util.List<String> procPaths; 
+        private Long resourceDirectoryAccountId; 
         private String ruleAction; 
         private String ruleName; 
         private Integer status; 
@@ -155,6 +168,7 @@ public class UpdateFileProtectRuleRequest extends Request {
             this.filePaths = request.filePaths;
             this.id = request.id;
             this.procPaths = request.procPaths;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.ruleAction = request.ruleAction;
             this.ruleName = request.ruleName;
             this.status = request.status;
@@ -163,13 +177,13 @@ public class UpdateFileProtectRuleRequest extends Request {
         /**
          * <p>The alert notification level. Valid values:</p>
          * <ul>
-         * <li><p>0: no alert</p>
+         * <li><p>0: No alert.</p>
          * </li>
-         * <li><p>1: reminder</p>
+         * <li><p>1: Reminder.</p>
          * </li>
-         * <li><p>2: suspicious</p>
+         * <li><p>2: Suspicious.</p>
          * </li>
-         * <li><p>3: high-risk</p>
+         * <li><p>3: High-risk.</p>
          * </li>
          * </ul>
          * 
@@ -193,7 +207,7 @@ public class UpdateFileProtectRuleRequest extends Request {
         }
 
         /**
-         * <p>The list of monitored file paths. Wildcards are supported.</p>
+         * <p>The list of file paths to monitor. Wildcards are supported.</p>
          * <p>This parameter is required.</p>
          */
         public Builder filePaths(java.util.List<String> filePaths) {
@@ -203,7 +217,7 @@ public class UpdateFileProtectRuleRequest extends Request {
         }
 
         /**
-         * <p>The rule ID.</p>
+         * <p>The ID of the rule.</p>
          * 
          * <strong>example:</strong>
          * <p>1062</p>
@@ -215,7 +229,7 @@ public class UpdateFileProtectRuleRequest extends Request {
         }
 
         /**
-         * <p>The list of process listening paths.</p>
+         * <p>The list of paths monitored for processes.</p>
          * <p>This parameter is required.</p>
          */
         public Builder procPaths(java.util.List<String> procPaths) {
@@ -225,11 +239,26 @@ public class UpdateFileProtectRuleRequest extends Request {
         }
 
         /**
-         * <p>The behavior of the rule on the client. Valid values:</p>
+         * <p>The ID of the member accounts in the resource folder. The member accounts are Alibaba Cloud accounts.</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain the value of this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+            return this;
+        }
+
+        /**
+         * <p>The action of the rule on the client. Valid values:</p>
          * <ul>
-         * <li><p>pass: allow</p>
+         * <li><p>pass: Allow.</p>
          * </li>
-         * <li><p>alert: alert</p>
+         * <li><p>alert: Alert.</p>
          * </li>
          * </ul>
          * 
@@ -243,7 +272,7 @@ public class UpdateFileProtectRuleRequest extends Request {
         }
 
         /**
-         * <p>The rule name.</p>
+         * <p>The name of the rule.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -256,10 +285,10 @@ public class UpdateFileProtectRuleRequest extends Request {
         }
 
         /**
-         * <p>The rule status. Valid values:</p>
+         * <p>The status of the rule. Valid values:</p>
          * <ul>
-         * <li><strong>0</strong>: disabled</li>
-         * <li><strong>1</strong>: enabled</li>
+         * <li><strong>0</strong>: Disabled.</li>
+         * <li><strong>1</strong>: Enabled.</li>
          * </ul>
          * 
          * <strong>example:</strong>

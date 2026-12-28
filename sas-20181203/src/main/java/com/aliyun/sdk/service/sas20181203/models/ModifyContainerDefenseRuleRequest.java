@@ -174,7 +174,7 @@ public class ModifyContainerDefenseRuleRequest extends Request {
          * <p>The description of the rule.</p>
          * 
          * <strong>example:</strong>
-         * <p>防御规则。</p>
+         * <p>Defense rule</p>
          */
         public Builder description(String description) {
             this.putQueryParameter("Description", description);
@@ -183,7 +183,13 @@ public class ModifyContainerDefenseRuleRequest extends Request {
         }
 
         /**
-         * ResourceDirectoryAccountId.
+         * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
          */
         public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
             this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
@@ -192,11 +198,11 @@ public class ModifyContainerDefenseRuleRequest extends Request {
         }
 
         /**
-         * <p>The action specified in the rule. Valid values:</p>
+         * <p>The action of the rule. Valid values:</p>
          * <ul>
-         * <li><p><strong>1</strong>: alert</p>
+         * <li><p><strong>1</strong>: Alert.</p>
          * </li>
-         * <li><p><strong>2</strong>: block</p>
+         * <li><p><strong>2</strong>: Block.</p>
          * </li>
          * </ul>
          * 
@@ -212,7 +218,8 @@ public class ModifyContainerDefenseRuleRequest extends Request {
         /**
          * <p>The ID of the rule.</p>
          * <blockquote>
-         * <p>You can call the <a href="https://help.aliyun.com/document_detail/2590599.html">ListContainerDefenseRule</a> operation to query the IDs of rules.</p>
+         * <p>You can call the <a href="https://help.aliyun.com/document_detail/2590599.html">ListContainerDefenseRule</a> operation to obtain this parameter.
+         * Note: This parameter is actually required. If it is not provided, the API returns a 400 error.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -237,12 +244,10 @@ public class ModifyContainerDefenseRuleRequest extends Request {
         }
 
         /**
-         * <p>The status of the rule. Valid values:</p>
+         * <p>The status of the rule switch. Valid values:</p>
          * <ul>
-         * <li><p><strong>1</strong>: enabled</p>
-         * </li>
-         * <li><p><strong>0</strong>: disabled</p>
-         * </li>
+         * <li><strong>1</strong>: Enabled.</li>
+         * <li><strong>0</strong>: Disabled.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -257,10 +262,8 @@ public class ModifyContainerDefenseRuleRequest extends Request {
         /**
          * <p>The type of the rule. Valid values:</p>
          * <ul>
-         * <li><p>1: system rule</p>
-         * </li>
-         * <li><p>2: custom rule</p>
-         * </li>
+         * <li>1: System rule</li>
+         * <li>2: User rule</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -273,7 +276,10 @@ public class ModifyContainerDefenseRuleRequest extends Request {
         }
 
         /**
-         * <p>The effective scope of the rule.</p>
+         * <p>The list of effective scopes for the rule.</p>
+         * <blockquote>
+         * <p>Note: This parameter is actually required. If it is not provided, the API returns a 400 error.</p>
+         * </blockquote>
          */
         public Builder scope(java.util.List<Scope> scope) {
             this.putQueryParameter("Scope", scope);
@@ -366,10 +372,8 @@ public class ModifyContainerDefenseRuleRequest extends Request {
             /**
              * <p>Specifies whether to include all namespaces. Valid values:</p>
              * <ul>
-             * <li><p><strong>0</strong>: no</p>
-             * </li>
-             * <li><p><strong>1</strong>: yes</p>
-             * </li>
+             * <li><strong>0</strong>: No.</li>
+             * <li><strong>1</strong>: Yes.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -381,9 +385,9 @@ public class ModifyContainerDefenseRuleRequest extends Request {
             }
 
             /**
-             * <p>The ID of the cluster on which the rule takes effect.</p>
+             * <p>The ID of the cluster where the rule takes effect.</p>
              * <blockquote>
-             * <p>You can call the <a href="~~DescribeGroupedContainerInstances~~">DescribeGroupedContainerInstances</a> operation to query the IDs of clusters.</p>
+             * <p>You can call the <a href="~~DescribeGroupedContainerInstances~~">DescribeGroupedContainerInstances</a> operation to obtain this parameter.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -395,7 +399,7 @@ public class ModifyContainerDefenseRuleRequest extends Request {
             }
 
             /**
-             * <p>The namespaces.</p>
+             * <p>The list of namespaces.</p>
              */
             public Builder namespaces(java.util.List<String> namespaces) {
                 this.namespaces = namespaces;
@@ -476,10 +480,7 @@ public class ModifyContainerDefenseRuleRequest extends Request {
             } 
 
             /**
-             * <p>The hash values of the files that need to be added to the whitelist.</p>
-             * <blockquote>
-             * <p>This parameter is not supported.</p>
-             * </blockquote>
+             * <p>The file hash.&gt;Notice: This parameter is not supported.</p>
              */
             public Builder hash(java.util.List<String> hash) {
                 this.hash = hash;
@@ -487,7 +488,7 @@ public class ModifyContainerDefenseRuleRequest extends Request {
             }
 
             /**
-             * <p>The images that need to be added to the whitelist.</p>
+             * <p>The image to be added to the whitelist.</p>
              */
             public Builder image(java.util.List<String> image) {
                 this.image = image;
@@ -495,7 +496,7 @@ public class ModifyContainerDefenseRuleRequest extends Request {
             }
 
             /**
-             * <p>The paths to the files that need to be added to the whitelist.</p>
+             * <p>The list of file paths added to the whitelist.</p>
              */
             public Builder path(java.util.List<String> path) {
                 this.path = path;

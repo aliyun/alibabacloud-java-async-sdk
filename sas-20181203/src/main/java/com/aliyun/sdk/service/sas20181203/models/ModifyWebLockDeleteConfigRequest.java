@@ -27,6 +27,10 @@ public class ModifyWebLockDeleteConfigRequest extends Request {
     private String lang;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("SourceIp")
     private String sourceIp;
 
@@ -39,6 +43,7 @@ public class ModifyWebLockDeleteConfigRequest extends Request {
         super(builder);
         this.id = builder.id;
         this.lang = builder.lang;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.sourceIp = builder.sourceIp;
         this.uuid = builder.uuid;
     }
@@ -71,6 +76,13 @@ public class ModifyWebLockDeleteConfigRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return sourceIp
      */
     public String getSourceIp() {
@@ -87,6 +99,7 @@ public class ModifyWebLockDeleteConfigRequest extends Request {
     public static final class Builder extends Request.Builder<ModifyWebLockDeleteConfigRequest, Builder> {
         private Integer id; 
         private String lang; 
+        private Long resourceDirectoryAccountId; 
         private String sourceIp; 
         private String uuid; 
 
@@ -98,12 +111,13 @@ public class ModifyWebLockDeleteConfigRequest extends Request {
             super(request);
             this.id = request.id;
             this.lang = request.lang;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.sourceIp = request.sourceIp;
             this.uuid = request.uuid;
         } 
 
         /**
-         * <p>The ID of the protected directory to delete.</p>
+         * <p>The ID of the protected directory to be deleted.</p>
          * <blockquote>
          * <p>You can call the <a href="~~DescribeWebLockConfigList~~">DescribeWebLockConfigList</a> operation to obtain the ID of the protected directory.</p>
          * </blockquote>
@@ -119,10 +133,10 @@ public class ModifyWebLockDeleteConfigRequest extends Request {
         }
 
         /**
-         * <p>The language type for requests and responses. Default value: <strong>zh</strong>. Valid values:</p>
+         * <p>Specifies the language of the request and response. Default value: <strong>zh</strong>. Valid values:</p>
          * <ul>
          * <li><strong>zh</strong>: Chinese</li>
-         * <li><strong>en</strong>: English.</li>
+         * <li><strong>en</strong>: English</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -131,6 +145,21 @@ public class ModifyWebLockDeleteConfigRequest extends Request {
         public Builder lang(String lang) {
             this.putQueryParameter("Lang", lang);
             this.lang = lang;
+            return this;
+        }
+
+        /**
+         * <p>The ID of the member accounts in the resource directory (folder). The member accounts are Alibaba Cloud accounts.</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

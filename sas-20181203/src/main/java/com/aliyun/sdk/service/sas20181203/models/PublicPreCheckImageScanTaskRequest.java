@@ -46,6 +46,10 @@ public class PublicPreCheckImageScanTaskRequest extends Request {
     private String repoNamespaces;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("SourceIp")
     private String sourceIp;
 
@@ -62,6 +66,7 @@ public class PublicPreCheckImageScanTaskRequest extends Request {
         this.repoIds = builder.repoIds;
         this.repoNames = builder.repoNames;
         this.repoNamespaces = builder.repoNamespaces;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.sourceIp = builder.sourceIp;
         this.tags = builder.tags;
     }
@@ -129,6 +134,13 @@ public class PublicPreCheckImageScanTaskRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return sourceIp
      */
     public String getSourceIp() {
@@ -150,6 +162,7 @@ public class PublicPreCheckImageScanTaskRequest extends Request {
         private String repoIds; 
         private String repoNames; 
         private String repoNamespaces; 
+        private Long resourceDirectoryAccountId; 
         private String sourceIp; 
         private String tags; 
 
@@ -166,12 +179,13 @@ public class PublicPreCheckImageScanTaskRequest extends Request {
             this.repoIds = request.repoIds;
             this.repoNames = request.repoNames;
             this.repoNamespaces = request.repoNamespaces;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.sourceIp = request.sourceIp;
             this.tags = request.tags;
         } 
 
         /**
-         * <p>The SHA-256 value of the image digest. Separate multiple SHA-256 values with commas (,).</p>
+         * <p>The SHA-256 values of the image digests. Separate multiple SHA-256 values with commas (,).</p>
          * 
          * <strong>example:</strong>
          * <p>6a5e103187b31a94592a47a5858617f7****</p>
@@ -183,7 +197,7 @@ public class PublicPreCheckImageScanTaskRequest extends Request {
         }
 
         /**
-         * <p>The ID of the Container Registry instance in which the image repository is created. Separate multiple IDs with commas (,).</p>
+         * <p>The IDs of the ACR image repository instances. Separate multiple instance IDs with commas (,).</p>
          * 
          * <strong>example:</strong>
          * <p>i-uf6j8vq9l4r5ntht****</p>
@@ -195,7 +209,7 @@ public class PublicPreCheckImageScanTaskRequest extends Request {
         }
 
         /**
-         * <p>The region ID of the image. Separate multiple IDs with commas (,).</p>
+         * <p>The region IDs of the images. Separate multiple region IDs with commas (,).</p>
          * 
          * <strong>example:</strong>
          * <p>cn-hangzhou</p>
@@ -207,7 +221,7 @@ public class PublicPreCheckImageScanTaskRequest extends Request {
         }
 
         /**
-         * <p>The type of the image repository. Separate multiple types with commas (,). Valid values:</p>
+         * <p>The types of image repositories. Separate multiple types with commas (,). Valid values:</p>
          * <ul>
          * <li><strong>acr</strong></li>
          * <li><strong>harbor</strong></li>
@@ -224,7 +238,7 @@ public class PublicPreCheckImageScanTaskRequest extends Request {
         }
 
         /**
-         * <p>The ID of the image repository. Separate multiple IDs with commas (,).</p>
+         * <p>The IDs of the image repositories. Separate multiple image repository IDs with commas (,).</p>
          * 
          * <strong>example:</strong>
          * <p>crr-vridcl4****</p>
@@ -236,7 +250,7 @@ public class PublicPreCheckImageScanTaskRequest extends Request {
         }
 
         /**
-         * <p>The name of the image repository. Separate multiple names with commas (,).</p>
+         * <p>The names of the image repositories. Separate multiple image repository names with commas (,).</p>
          * 
          * <strong>example:</strong>
          * <p>centos</p>
@@ -248,7 +262,7 @@ public class PublicPreCheckImageScanTaskRequest extends Request {
         }
 
         /**
-         * <p>The namespace to which the image repository belongs. Separate multiple namespaces with commas (,).</p>
+         * <p>The namespaces of the image repositories. Separate multiple namespaces with commas (,).</p>
          * 
          * <strong>example:</strong>
          * <p>hanghai-namespace</p>
@@ -260,7 +274,22 @@ public class PublicPreCheckImageScanTaskRequest extends Request {
         }
 
         /**
-         * <p>The source IP address of the request.</p>
+         * <p>The ID of the member accounts (Alibaba Cloud account) in the resource folder.</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+            return this;
+        }
+
+        /**
+         * <p>The source IP address.</p>
          * 
          * <strong>example:</strong>
          * <p>192.168.XX.XX</p>
@@ -272,7 +301,7 @@ public class PublicPreCheckImageScanTaskRequest extends Request {
         }
 
         /**
-         * <p>The tag that is added to the image. Separate multiple tags with commas (,).</p>
+         * <p>The tags of the images. Separate multiple tags with commas (,).</p>
          * 
          * <strong>example:</strong>
          * <p>0.2</p>

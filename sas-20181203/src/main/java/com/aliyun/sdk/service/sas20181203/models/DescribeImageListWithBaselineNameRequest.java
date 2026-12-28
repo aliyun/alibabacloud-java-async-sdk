@@ -326,7 +326,7 @@ public class DescribeImageListWithBaselineNameRequest extends Request {
         }
 
         /**
-         * <p>The name of the cluster.</p>
+         * <p>The cluster name.</p>
          * 
          * <strong>example:</strong>
          * <p>docker-law</p>
@@ -338,7 +338,7 @@ public class DescribeImageListWithBaselineNameRequest extends Request {
         }
 
         /**
-         * <p>The ID of the container.</p>
+         * <p>The container ID.</p>
          * 
          * <strong>example:</strong>
          * <p>c08d5fc1a329a4b88950a253d082f****</p>
@@ -390,7 +390,7 @@ public class DescribeImageListWithBaselineNameRequest extends Request {
         }
 
         /**
-         * <p>The name of the container image.</p>
+         * <p>The container image name.</p>
          * 
          * <strong>example:</strong>
          * <p>registry.cn-wulanchabu.aliyuncs.com/sas_test/huxin-test-001:nuxeo6-****</p>
@@ -442,7 +442,7 @@ public class DescribeImageListWithBaselineNameRequest extends Request {
         }
 
         /**
-         * <p>The Settings for the number of image baseline check result details to return on each page in a paged query. Default value: <strong>10</strong>, which indicates that 10 image baseline check result details are displayed on each page for paging.</p>
+         * <p>The number of details of image baseline check results to display on each page when you configure the Settings for paging in a paged query. Default value: <strong>10</strong>, which indicates that 10 details of image baseline check results are displayed on each page.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -502,7 +502,13 @@ public class DescribeImageListWithBaselineNameRequest extends Request {
         }
 
         /**
-         * ResourceDirectoryAccountId.
+         * <p>The ID of the member accounts in the resource folder. The member accounts are Alibaba Cloud accounts.</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain the value of this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
          */
         public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
             this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
@@ -511,7 +517,7 @@ public class DescribeImageListWithBaselineNameRequest extends Request {
         }
 
         /**
-         * <p>The scan scopes.</p>
+         * <p>The scan ranges.</p>
          */
         public Builder scanRange(java.util.List<String> scanRange) {
             this.putQueryParameter("ScanRange", scanRange);

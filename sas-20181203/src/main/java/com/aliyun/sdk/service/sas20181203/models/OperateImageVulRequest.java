@@ -26,6 +26,10 @@ public class OperateImageVulRequest extends Request {
     private String operateType;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("Type")
     private String type;
 
@@ -33,6 +37,7 @@ public class OperateImageVulRequest extends Request {
         super(builder);
         this.info = builder.info;
         this.operateType = builder.operateType;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.type = builder.type;
     }
 
@@ -64,6 +69,13 @@ public class OperateImageVulRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return type
      */
     public String getType() {
@@ -73,6 +85,7 @@ public class OperateImageVulRequest extends Request {
     public static final class Builder extends Request.Builder<OperateImageVulRequest, Builder> {
         private String info; 
         private String operateType; 
+        private Long resourceDirectoryAccountId; 
         private String type; 
 
         private Builder() {
@@ -83,20 +96,21 @@ public class OperateImageVulRequest extends Request {
             super(request);
             this.info = request.info;
             this.operateType = request.operateType;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.type = request.type;
         } 
 
         /**
-         * <p>The information about the vulnerability to be processed. This parameter is in JSON format and contains the following fields:</p>
+         * <p>The information about the vulnerabilities to be processed. This parameter is in JSON format and contains the following fields:</p>
          * <ul>
          * <li>namespace: the image namespace.</li>
          * <li>repoName: the name of the ACR image repository.</li>
-         * <li>regionId: the region.</li>
+         * <li>regionId: the region ID.</li>
          * <li>instanceId: the ID of the ACR instance.</li>
          * <li>repoId: the ID of the repository.</li>
          * <li>tag: the original tag of the image.</li>
          * <li>digest: the digest of the image.</li>
-         * <li>newTag: the tag of the image after the fix.</li>
+         * <li>newTag: the tag of the image after it is fixed.</li>
          * <li>uuid: the UUID of the image.</li>
          * <li>ids: the list of primary key IDs of the vulnerabilities.</li>
          * </ul>
@@ -111,7 +125,7 @@ public class OperateImageVulRequest extends Request {
         }
 
         /**
-         * <p>The operation type for image vulnerability fix. Set this parameter to vul_fix.</p>
+         * <p>The operation type. Set the value to vul_fix.</p>
          * 
          * <strong>example:</strong>
          * <p>vul_fix</p>
@@ -123,7 +137,22 @@ public class OperateImageVulRequest extends Request {
         }
 
         /**
-         * <p>The vulnerability type. Set this parameter to cve.</p>
+         * <p>The ID of the member accounts in the resource folder (Alibaba Cloud accounts).</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain the value of this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+            return this;
+        }
+
+        /**
+         * <p>The vulnerability type. Set the value to cve.</p>
          * 
          * <strong>example:</strong>
          * <p>cve</p>

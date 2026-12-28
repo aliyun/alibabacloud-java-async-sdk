@@ -74,9 +74,9 @@ public class DeleteMonitorAccountRequest extends Request {
         } 
 
         /**
-         * <p>The ID of the member account that you want to delete from the Security Center monitoring account list.</p>
+         * <p>The ID of the member account to be deleted from the Security Center monitoring account list.</p>
          * <blockquote>
-         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain the list of member accounts IDs that are managed by Security Center.</p>
+         * <p>You can call the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to retrieve the list of member account IDs managed by Security Center.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -90,7 +90,13 @@ public class DeleteMonitorAccountRequest extends Request {
         }
 
         /**
-         * ResourceDirectoryAccountId.
+         * <p>The ID of the member account in the resource directory (Alibaba Cloud account).</p>
+         * <blockquote>
+         * <p>You can call the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to retrieve this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
          */
         public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
             this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);

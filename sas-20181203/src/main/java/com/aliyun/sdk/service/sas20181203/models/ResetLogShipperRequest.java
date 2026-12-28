@@ -26,6 +26,10 @@ public class ResetLogShipperRequest extends Request {
     private java.util.List<LogMetaList> logMetaList;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("Ttl")
     private Integer ttl;
 
@@ -33,6 +37,7 @@ public class ResetLogShipperRequest extends Request {
         super(builder);
         this.hotTtl = builder.hotTtl;
         this.logMetaList = builder.logMetaList;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.ttl = builder.ttl;
     }
 
@@ -64,6 +69,13 @@ public class ResetLogShipperRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return ttl
      */
     public Integer getTtl() {
@@ -73,6 +85,7 @@ public class ResetLogShipperRequest extends Request {
     public static final class Builder extends Request.Builder<ResetLogShipperRequest, Builder> {
         private Integer hotTtl; 
         private java.util.List<LogMetaList> logMetaList; 
+        private Long resourceDirectoryAccountId; 
         private Integer ttl; 
 
         private Builder() {
@@ -83,13 +96,14 @@ public class ResetLogShipperRequest extends Request {
             super(request);
             this.hotTtl = request.hotTtl;
             this.logMetaList = request.logMetaList;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.ttl = request.ttl;
         } 
 
         /**
-         * <p>The global data retention period in the hot storage tier.</p>
+         * <p>The global retention period of data in the hot storage tier.</p>
          * <blockquote>
-         * <p>Valid values: greater than or equal to 7 days and less than the log retention period.</p>
+         * <p>The value must be greater than or equal to 7 days and less than the log retention period.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -102,11 +116,26 @@ public class ResetLogShipperRequest extends Request {
         }
 
         /**
-         * <p>The configuration information for log analysis in Security Center.</p>
+         * <p>The configuration information of the log analysis feature in Security Center.</p>
          */
         public Builder logMetaList(java.util.List<LogMetaList> logMetaList) {
             this.putQueryParameter("LogMetaList", logMetaList);
             this.logMetaList = logMetaList;
+            return this;
+        }
+
+        /**
+         * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain the value of this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 
@@ -225,9 +254,9 @@ public class ResetLogShipperRequest extends Request {
             }
 
             /**
-             * <p>The data retention period in the hot storage tier of the Logstore.</p>
+             * <p>The retention period of data in the hot storage tier of the Logstore.</p>
              * <blockquote>
-             * <p>Valid values: greater than or equal to 7 days and less than the log retention period. Specifying the data retention period in the hot storage tier for a single Logstore overrides the global settings.</p>
+             * <p>The value must be greater than or equal to 7 days and less than the log retention period. Specifying the retention period of data in the hot storage tier for a single Logstore overrides the global settings.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -241,8 +270,8 @@ public class ResetLogShipperRequest extends Request {
             /**
              * <p>The current enabling status. Valid values:</p>
              * <ul>
-             * <li><strong>disabled</strong>: The feature is disabled.</li>
-             * <li><strong>enabled</strong>: The feature is enabled.</li>
+             * <li><strong>disabled</strong>: Disabled.</li>
+             * <li><strong>enabled</strong>: Enabled.</li>
              * </ul>
              * 
              * <strong>example:</strong>

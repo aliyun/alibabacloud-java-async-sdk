@@ -74,7 +74,7 @@ public class DeleteClientUserDefineRuleRequest extends Request {
         } 
 
         /**
-         * <p>The list of IDs of the user logon rules to delete.</p>
+         * <p>The IDs of the user-defined rules to delete.</p>
          * <p>This parameter is required.</p>
          */
         public Builder idList(java.util.List<Long> idList) {
@@ -84,7 +84,13 @@ public class DeleteClientUserDefineRuleRequest extends Request {
         }
 
         /**
-         * ResourceDirectoryAccountId.
+         * <p>The ID of the resource folder member accounts (Alibaba Cloud account).</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
          */
         public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
             this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);

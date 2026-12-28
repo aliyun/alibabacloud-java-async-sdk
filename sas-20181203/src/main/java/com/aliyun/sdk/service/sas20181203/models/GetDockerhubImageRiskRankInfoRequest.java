@@ -73,7 +73,13 @@ public class GetDockerhubImageRiskRankInfoRequest extends Request {
         } 
 
         /**
-         * ResourceDirectoryAccountId.
+         * <p>The ID of the member accounts in the resource folder (Alibaba Cloud accounts).</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
          */
         public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
             this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
@@ -82,9 +88,9 @@ public class GetDockerhubImageRiskRankInfoRequest extends Request {
         }
 
         /**
-         * <p>The types of image dimensions for which to collect statistics.</p>
+         * <p>The types of image dimensions to calculate statistics for.</p>
          * <blockquote>
-         * <p>This parameter is required. You must specify at least one valid value. If no value is specified or all specified values are invalid, the API returns HTTP 400 and the error code -101.</p>
+         * <p>This parameter is required. You must specify at least one valid value. If this parameter is not specified or all specified values are invalid, the API returns HTTP 400 and the error code -101.</p>
          * </blockquote>
          */
         public Builder types(java.util.List<String> types) {

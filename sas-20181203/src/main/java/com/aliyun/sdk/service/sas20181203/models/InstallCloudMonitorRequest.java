@@ -130,7 +130,7 @@ public class InstallCloudMonitorRequest extends Request {
         } 
 
         /**
-         * <p>The AccessKey ID required to install the CloudMonitor agent. You can call the <a href="https://help.aliyun.com/document_detail/114948.html">DescribeMonitoringAgentAccessKey</a> operation to obtain this parameter.</p>
+         * <p>The AccessKey required to install the CloudMonitor agent. You can call the <a href="https://help.aliyun.com/document_detail/114948.html">DescribeMonitoringAgentAccessKey</a> operation to obtain this parameter.</p>
          * <blockquote>
          * <p>This parameter is required only when you install the CloudMonitor agent on a non-Alibaba Cloud server.</p>
          * </blockquote>
@@ -145,7 +145,7 @@ public class InstallCloudMonitorRequest extends Request {
         }
 
         /**
-         * <p>The AccessKey Secret required to install the CloudMonitor agent. You can call the <a href="https://help.aliyun.com/document_detail/114948.html">DescribeMonitoringAgentAccessKey</a> operation to obtain this parameter.</p>
+         * <p>The AccessKey secret required to install the CloudMonitor agent. You can call the <a href="https://help.aliyun.com/document_detail/114948.html">DescribeMonitoringAgentAccessKey</a> operation to obtain this parameter.</p>
          * <blockquote>
          * <p>This parameter is required only when you install the CloudMonitor agent on a non-Alibaba Cloud server.</p>
          * </blockquote>
@@ -160,7 +160,7 @@ public class InstallCloudMonitorRequest extends Request {
         }
 
         /**
-         * <p>The version of the CloudMonitor agent to be installed. You can obtain the latest CloudMonitor agent version from <a href="https://help.aliyun.com/document_detail/183431.html">CloudMonitor agent overview</a>.</p>
+         * <p>The version of the CloudMonitor agent to be installed. You can obtain the latest CloudMonitor agent version from <a href="https://help.aliyun.com/document_detail/183431.html">Agent overview</a>.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -182,7 +182,13 @@ public class InstallCloudMonitorRequest extends Request {
         }
 
         /**
-         * ResourceDirectoryAccountId.
+         * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
          */
         public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
             this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);

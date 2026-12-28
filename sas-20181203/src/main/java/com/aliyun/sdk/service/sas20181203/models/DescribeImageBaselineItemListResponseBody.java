@@ -88,7 +88,7 @@ public class DescribeImageBaselineItemListResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The pagination information of the query results.</p>
+         * <p>The pagination information of the query result.</p>
          */
         public Builder pageInfo(PageInfo pageInfo) {
             this.pageInfo = pageInfo;
@@ -243,10 +243,10 @@ public class DescribeImageBaselineItemListResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The alias of the baseline category.</p>
+             * <p>The alias of the primary baseline category.</p>
              * 
              * <strong>example:</strong>
-             * <p>Access key leakage</p>
+             * <p>AccessKey leak</p>
              */
             public Builder baselineClassAlias(String baselineClassAlias) {
                 this.baselineClassAlias = baselineClassAlias;
@@ -254,7 +254,7 @@ public class DescribeImageBaselineItemListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The key of the baseline category.</p>
+             * <p>The key of the primary baseline category.</p>
              * 
              * <strong>example:</strong>
              * <p>ak_leak</p>
@@ -268,7 +268,7 @@ public class DescribeImageBaselineItemListResponseBody extends TeaModel {
              * <p>The alias of the baseline sub-item.</p>
              * 
              * <strong>example:</strong>
-             * <p>Access key leakage</p>
+             * <p>AccessKey leak</p>
              */
             public Builder baselineItemAlias(String baselineItemAlias) {
                 this.baselineItemAlias = baselineItemAlias;
@@ -287,10 +287,10 @@ public class DescribeImageBaselineItemListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The alias of the baseline name.</p>
+             * <p>The alias of the primary baseline name.</p>
              * 
              * <strong>example:</strong>
-             * <p>Access key leakage</p>
+             * <p>AccessKey leak</p>
              */
             public Builder baselineNameAlias(String baselineNameAlias) {
                 this.baselineNameAlias = baselineNameAlias;
@@ -298,7 +298,7 @@ public class DescribeImageBaselineItemListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The key of the baseline name.</p>
+             * <p>The key of the primary baseline name.</p>
              * 
              * <strong>example:</strong>
              * <p>ak_leak</p>
@@ -314,7 +314,7 @@ public class DescribeImageBaselineItemListResponseBody extends TeaModel {
              * <li><strong>0</strong>: unfixed</li>
              * <li><strong>1</strong>: fixed</li>
              * <li><strong>2</strong>: pending verification</li>
-             * <li><strong>3</strong>: fix failed.</li>
+             * <li><strong>3</strong>: fix failed</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -329,7 +329,7 @@ public class DescribeImageBaselineItemListResponseBody extends TeaModel {
              * <p>The whitelist status of the baseline check item. Valid values:</p>
              * <ul>
              * <li><strong>0</strong>: not whitelisted</li>
-             * <li><strong>1</strong>: whitelisted.</li>
+             * <li><strong>1</strong>: whitelisted</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -426,7 +426,7 @@ public class DescribeImageBaselineItemListResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The number of entries on the current page in a paged query.</p>
+             * <p>The number of entries returned on the current page in a paging query.</p>
              * 
              * <strong>example:</strong>
              * <p>20</p>
@@ -437,7 +437,7 @@ public class DescribeImageBaselineItemListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The page number of the current page in a paged query.</p>
+             * <p>The page number of the current page in a paging query.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -448,7 +448,7 @@ public class DescribeImageBaselineItemListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The maximum number of entries per page in a paged query.</p>
+             * <p>The maximum number of entries returned per page in a paging query.</p>
              * 
              * <strong>example:</strong>
              * <p>20</p>
@@ -459,7 +459,7 @@ public class DescribeImageBaselineItemListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The total number of entries returned.</p>
+             * <p>The total number of entries.</p>
              * 
              * <strong>example:</strong>
              * <p>253</p>

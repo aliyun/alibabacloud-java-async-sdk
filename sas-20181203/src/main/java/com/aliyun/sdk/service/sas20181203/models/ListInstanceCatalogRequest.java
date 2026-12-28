@@ -143,7 +143,7 @@ public class ListInstanceCatalogRequest extends Request {
         } 
 
         /**
-         * <p>The language type of the request and response messages. Valid values:</p>
+         * <p>The language of the request and response. Valid values:</p>
          * <ul>
          * <li><strong>zh</strong>: Chinese.</li>
          * <li><strong>en</strong>: English.</li>
@@ -162,7 +162,7 @@ public class ListInstanceCatalogRequest extends Request {
          * <p>Specifies whether to filter assets that support custom checks. Valid values:</p>
          * <ul>
          * <li><strong>true</strong>: Filters assets that support custom checks.</li>
-         * <li><strong>false</strong>: All check assets. This is the default value.</li>
+         * <li><strong>false</strong>: All checked assets. This is the default value.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -175,7 +175,7 @@ public class ListInstanceCatalogRequest extends Request {
         }
 
         /**
-         * <p>The ID of the region where the instance to be queried is located. Valid values:</p>
+         * <p>The ID of the region where the instances to query reside. Valid values:</p>
          * <ul>
          * <li><strong>cn-hangzhou</strong>: Center.</li>
          * <li><strong>ap-southeast-1</strong>: Singapore.</li>

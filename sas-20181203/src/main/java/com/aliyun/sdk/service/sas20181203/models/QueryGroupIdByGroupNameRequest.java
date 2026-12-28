@@ -23,12 +23,17 @@ public class QueryGroupIdByGroupNameRequest extends Request {
     private String groupName;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("SourceIp")
     private String sourceIp;
 
     private QueryGroupIdByGroupNameRequest(Builder builder) {
         super(builder);
         this.groupName = builder.groupName;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.sourceIp = builder.sourceIp;
     }
 
@@ -53,6 +58,13 @@ public class QueryGroupIdByGroupNameRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return sourceIp
      */
     public String getSourceIp() {
@@ -61,6 +73,7 @@ public class QueryGroupIdByGroupNameRequest extends Request {
 
     public static final class Builder extends Request.Builder<QueryGroupIdByGroupNameRequest, Builder> {
         private String groupName; 
+        private Long resourceDirectoryAccountId; 
         private String sourceIp; 
 
         private Builder() {
@@ -70,6 +83,7 @@ public class QueryGroupIdByGroupNameRequest extends Request {
         private Builder(QueryGroupIdByGroupNameRequest request) {
             super(request);
             this.groupName = request.groupName;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.sourceIp = request.sourceIp;
         } 
 
@@ -87,7 +101,22 @@ public class QueryGroupIdByGroupNameRequest extends Request {
         }
 
         /**
-         * <p>The IP address of the access source.</p>
+         * <p>The ID of the member accounts in the resource folder (Alibaba Cloud accounts).</p>
+         * <blockquote>
+         * <p>Invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+            return this;
+        }
+
+        /**
+         * <p>The source IP address.</p>
          * 
          * <strong>example:</strong>
          * <p>10.12.XX.XX</p>

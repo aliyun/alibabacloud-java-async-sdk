@@ -173,7 +173,7 @@ public class DescribeImageBaselineCheckSummaryRequest extends Request {
         /**
          * <p>The ID of the container cluster to query.</p>
          * <blockquote>
-         * <p>You can call the <a href="~~DescribeGroupedContainerInstances~~">DescribeGroupedContainerInstances</a> operation to obtain this parameter.</p>
+         * <p>You can call the <a href="~~DescribeGroupedContainerInstances~~">DescribeGroupedContainerInstances</a> operation to obtain the value of this parameter.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -186,7 +186,7 @@ public class DescribeImageBaselineCheckSummaryRequest extends Request {
         }
 
         /**
-         * <p>The query condition of the baseline.</p>
+         * <p>The query condition for baselines.</p>
          * 
          * <strong>example:</strong>
          * <p>Unauthorized access</p>
@@ -198,11 +198,11 @@ public class DescribeImageBaselineCheckSummaryRequest extends Request {
         }
 
         /**
-         * <p>The query type of the baselines to query. Valid values:</p>
+         * <p>The query type for the baselines to query. Valid values:</p>
          * <ul>
          * <li><p><strong>BaselineNameAlias</strong>: baseline name</p>
          * </li>
-         * <li><p><strong>BaselineClassAlias</strong>: baseline category.</p>
+         * <li><p><strong>BaselineClassAlias</strong>: baseline category</p>
          * </li>
          * </ul>
          * 
@@ -216,7 +216,7 @@ public class DescribeImageBaselineCheckSummaryRequest extends Request {
         }
 
         /**
-         * <p>The page number to display from the returned results. Minimum value: <strong>1</strong>. Default value: <strong>1</strong>, which indicates that the first page is displayed.</p>
+         * <p>The page number of the page to return. Pages start from page <strong>1</strong>. Default value: <strong>1</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -228,10 +228,10 @@ public class DescribeImageBaselineCheckSummaryRequest extends Request {
         }
 
         /**
-         * <p>The language type for requests and responses. Default value: <strong>zh</strong>. Valid values:</p>
+         * <p>The language of the request and response. Default value: <strong>zh</strong>. Valid values:</p>
          * <ul>
          * <li><strong>zh</strong>: Chinese</li>
-         * <li><strong>en</strong>: English.</li>
+         * <li><strong>en</strong>: English</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -244,7 +244,7 @@ public class DescribeImageBaselineCheckSummaryRequest extends Request {
         }
 
         /**
-         * <p>The maximum number of entries per page in a paged query. Default value: <strong>20</strong>.</p>
+         * <p>The maximum number of entries to return on each page during paging in a paged query. Default value: <strong>20</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -256,7 +256,13 @@ public class DescribeImageBaselineCheckSummaryRequest extends Request {
         }
 
         /**
-         * ResourceDirectoryAccountId.
+         * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain the value of this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
          */
         public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
             this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
@@ -271,7 +277,7 @@ public class DescribeImageBaselineCheckSummaryRequest extends Request {
          * </li>
          * <li><p><strong>medium</strong>: medium risk</p>
          * </li>
-         * <li><p><strong>low</strong>: low risk.</p>
+         * <li><p><strong>low</strong>: low risk</p>
          * </li>
          * </ul>
          * 
@@ -285,7 +291,7 @@ public class DescribeImageBaselineCheckSummaryRequest extends Request {
         }
 
         /**
-         * <p>The collection of scan ranges.</p>
+         * <p>The scan ranges.</p>
          */
         public Builder scanRange(java.util.List<String> scanRange) {
             this.putQueryParameter("ScanRange", scanRange);

@@ -157,7 +157,7 @@ public class DescribeBruteForceRecordsRequest extends Request {
         } 
 
         /**
-         * <p>The IP address blocked in defense against brute-force attacks.</p>
+         * <p>The IP address blocked by the prevention policy for brute-force attacks.</p>
          * 
          * <strong>example:</strong>
          * <p>175.106.XX.XX</p>
@@ -169,7 +169,7 @@ public class DescribeBruteForceRecordsRequest extends Request {
         }
 
         /**
-         * <p>The page number of the current page in a paging query.</p>
+         * <p>The page number of the current page for paging in a paged query.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -193,7 +193,7 @@ public class DescribeBruteForceRecordsRequest extends Request {
         }
 
         /**
-         * <p>The maximum number of entries to return per page in a paging query. Default value: 20. If you leave this parameter empty, 20 entries are returned. Specify a value for this parameter.</p>
+         * <p>The maximum number of entries to return on each page for paging in a paged query. Default value: 20. If this parameter is left empty, 20 entries are returned by default. Specify this parameter.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -217,7 +217,13 @@ public class DescribeBruteForceRecordsRequest extends Request {
         }
 
         /**
-         * ResourceDirectoryAccountId.
+         * <p>The ID of the member accounts in the resource folder. The member accounts are Alibaba Cloud accounts.</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to query this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
          */
         public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
             this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);

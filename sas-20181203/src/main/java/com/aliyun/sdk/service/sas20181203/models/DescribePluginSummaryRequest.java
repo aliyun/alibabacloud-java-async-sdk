@@ -117,7 +117,7 @@ public class DescribePluginSummaryRequest extends Request {
          * </li>
          * </ul>
          * <blockquote>
-         * <p>This parameter is required. If this parameter is not specified, the API returns HTTP 400 and the error code -101.</p>
+         * <p>This parameter is required. If it is not provided, the API returns HTTP 400 and the error code -101.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -130,7 +130,13 @@ public class DescribePluginSummaryRequest extends Request {
         }
 
         /**
-         * ResourceDirectoryAccountId.
+         * <p>The ID of the member accounts in the resource folder. The ID is an Alibaba Cloud account ID.</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain the value of this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
          */
         public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
             this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);

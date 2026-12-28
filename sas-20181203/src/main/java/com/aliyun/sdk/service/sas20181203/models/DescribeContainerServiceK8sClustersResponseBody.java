@@ -67,7 +67,7 @@ public class DescribeContainerServiceK8sClustersResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The information about the clusters.</p>
+         * <p>The cluster information.</p>
          */
         public Builder k8sClusters(java.util.List<K8sClusters> k8sClusters) {
             this.k8sClusters = k8sClusters;
@@ -75,7 +75,7 @@ public class DescribeContainerServiceK8sClustersResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID.</p>
+         * <p>The ID of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>20456DD5-5CBF-5015-9173-12CA4246B***</p>

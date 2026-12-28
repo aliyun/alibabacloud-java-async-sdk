@@ -67,7 +67,7 @@ public class CreateJenkinsImageScanTaskResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The response data.</p>
+         * <p>The returned data.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -75,7 +75,7 @@ public class CreateJenkinsImageScanTaskResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID.</p>
+         * <p>The ID of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>52870893-48A7-5A9E-9E05-6253E5B6****</p>
@@ -207,7 +207,7 @@ public class CreateJenkinsImageScanTaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The repository ID.</p>
+             * <p>The ID of the repository.</p>
              * 
              * <strong>example:</strong>
              * <p>crr-upze3gcopm9c****</p>
@@ -240,7 +240,7 @@ public class CreateJenkinsImageScanTaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The scan node ID.</p>
+             * <p>The ID of the scan task.</p>
              * 
              * <strong>example:</strong>
              * <p>fc98d58eb56f699d49bf7ebbd6d7****</p>

@@ -101,10 +101,7 @@ public class ListHoneypotProbeUuidRequest extends Request {
         } 
 
         /**
-         * <p>The ID of the management node.</p>
-         * <blockquote>
-         * <p>You can call the <a href="~~ListHoneypotNode~~">ListHoneypotNode</a> operation to obtain this value.</p>
-         * </blockquote>
+         * <p>The ID of the control node. You can call the <a href="~~ListHoneypotNode~~">ListHoneypotNode</a> operation to obtain this value.</p>
          * 
          * <strong>example:</strong>
          * <p>a882e590-b87b-45a6-87b9-d0a3e5a0****</p>
@@ -132,14 +129,14 @@ public class ListHoneypotProbeUuidRequest extends Request {
         }
 
         /**
-         * <p>The probe type. Valid values:</p>
+         * <p>The type of the probe. Valid values:</p>
          * <ul>
          * <li><p><strong>host_probe</strong>: host probe</p>
          * </li>
          * <li><p><strong>vpc_black_hole_probe</strong>: VPC blackhole probe</p>
          * </li>
          * </ul>
-         * <p>This parameter is required. If you do not specify this parameter, the service returns InvalidParam (HTTP 400).</p>
+         * <p>This parameter is required. If it is not specified, the service returns InvalidParam (HTTP 400).</p>
          * 
          * <strong>example:</strong>
          * <p>host_probe</p>
@@ -151,7 +148,10 @@ public class ListHoneypotProbeUuidRequest extends Request {
         }
 
         /**
-         * ResourceDirectoryAccountId.
+         * <p>The ID of the member accounts in the resource folder. The member accounts are Alibaba Cloud accounts. You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
          */
         public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
             this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);

@@ -31,6 +31,10 @@ public class SaveImageBaselineStrategyRequest extends Request {
     private String lang;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("Source")
     private String source;
 
@@ -47,6 +51,7 @@ public class SaveImageBaselineStrategyRequest extends Request {
         this.baselineItemList = builder.baselineItemList;
         this.imageVulClean = builder.imageVulClean;
         this.lang = builder.lang;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.source = builder.source;
         this.strategyId = builder.strategyId;
         this.strategyName = builder.strategyName;
@@ -87,6 +92,13 @@ public class SaveImageBaselineStrategyRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return source
      */
     public String getSource() {
@@ -111,6 +123,7 @@ public class SaveImageBaselineStrategyRequest extends Request {
         private String baselineItemList; 
         private Integer imageVulClean; 
         private String lang; 
+        private Long resourceDirectoryAccountId; 
         private String source; 
         private Long strategyId; 
         private String strategyName; 
@@ -124,15 +137,16 @@ public class SaveImageBaselineStrategyRequest extends Request {
             this.baselineItemList = request.baselineItemList;
             this.imageVulClean = request.imageVulClean;
             this.lang = request.lang;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.source = request.source;
             this.strategyId = request.strategyId;
             this.strategyName = request.strategyName;
         } 
 
         /**
-         * <p>The baseline items.</p>
+         * <p>The list of baseline sub-items.</p>
          * <blockquote>
-         * <p>You can call the <a href="~~DescribeImageBaselineStrategy~~">DescribeImageBaselineStrategy</a> API to obtain the value of this parameter.</p>
+         * <p>You can call the <a href="~~DescribeImageBaselineStrategy~~">DescribeImageBaselineStrategy</a> operation to obtain this parameter.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -146,7 +160,7 @@ public class SaveImageBaselineStrategyRequest extends Request {
         }
 
         /**
-         * <p>The baseline risk retention period, in days.</p>
+         * <p>The retention period of baseline risks. Unit: days.</p>
          * 
          * <strong>example:</strong>
          * <p>90</p>
@@ -158,12 +172,10 @@ public class SaveImageBaselineStrategyRequest extends Request {
         }
 
         /**
-         * <p>The language of the request and response. Default value: <strong>zh</strong>. Valid values:</p>
+         * <p>Specifies the language of the request and response. Default value: <strong>zh</strong>. Valid values:</p>
          * <ul>
-         * <li><p><strong>zh</strong>: Chinese.</p>
-         * </li>
-         * <li><p><strong>en</strong>: English.</p>
-         * </li>
+         * <li><strong>zh</strong>: Chinese.</li>
+         * <li><strong>en</strong>: English.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -176,12 +188,25 @@ public class SaveImageBaselineStrategyRequest extends Request {
         }
 
         /**
-         * <p>The data source. If you do not specify this parameter, the operation queries image baseline strategies by default. Valid values:</p>
+         * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+            return this;
+        }
+
+        /**
+         * <p>The data source. If this parameter is left empty, image baseline policies are queried by default. Valid values:</p>
          * <ul>
-         * <li><p><strong>default</strong>: image</p>
-         * </li>
-         * <li><p><strong>agentless</strong>: agentless</p>
-         * </li>
+         * <li><strong>default</strong>: image</li>
+         * <li><strong>agentless</strong>: agentless</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -194,9 +219,9 @@ public class SaveImageBaselineStrategyRequest extends Request {
         }
 
         /**
-         * <p>The ID of the baseline check strategy.</p>
+         * <p>The ID of the baseline check policy.</p>
          * <blockquote>
-         * <p>You can call the <a href="~~DescribeImageBaselineStrategy~~">DescribeImageBaselineStrategy</a> API to obtain the value of this parameter.</p>
+         * <p>You can call the <a href="~~DescribeImageBaselineStrategy~~">DescribeImageBaselineStrategy</a> operation to obtain this parameter.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -209,7 +234,7 @@ public class SaveImageBaselineStrategyRequest extends Request {
         }
 
         /**
-         * <p>The name of the baseline check strategy.</p>
+         * <p>The name of the baseline check policy.</p>
          * 
          * <strong>example:</strong>
          * <p>default</p>

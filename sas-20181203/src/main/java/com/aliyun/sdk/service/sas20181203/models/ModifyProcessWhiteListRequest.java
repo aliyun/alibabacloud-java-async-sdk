@@ -27,6 +27,10 @@ public class ModifyProcessWhiteListRequest extends Request {
     private String md5s;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("SourceIp")
     private String sourceIp;
 
@@ -44,6 +48,7 @@ public class ModifyProcessWhiteListRequest extends Request {
         super(builder);
         this.lang = builder.lang;
         this.md5s = builder.md5s;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.sourceIp = builder.sourceIp;
         this.status = builder.status;
         this.strategyId = builder.strategyId;
@@ -77,6 +82,13 @@ public class ModifyProcessWhiteListRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return sourceIp
      */
     public String getSourceIp() {
@@ -100,6 +112,7 @@ public class ModifyProcessWhiteListRequest extends Request {
     public static final class Builder extends Request.Builder<ModifyProcessWhiteListRequest, Builder> {
         private String lang; 
         private String md5s; 
+        private Long resourceDirectoryAccountId; 
         private String sourceIp; 
         private Integer status; 
         private Long strategyId; 
@@ -112,13 +125,14 @@ public class ModifyProcessWhiteListRequest extends Request {
             super(request);
             this.lang = request.lang;
             this.md5s = request.md5s;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.sourceIp = request.sourceIp;
             this.status = request.status;
             this.strategyId = request.strategyId;
         } 
 
         /**
-         * <p>Specifies the language of the request and response. Default value: <strong>zh</strong>. Valid values:</p>
+         * <p>The language of the request and response. Default value: <strong>zh</strong>. Valid values:</p>
          * <ul>
          * <li><strong>zh</strong>: Chinese</li>
          * <li><strong>en</strong>: English</li>
@@ -136,7 +150,7 @@ public class ModifyProcessWhiteListRequest extends Request {
         /**
          * <p>The MD5 hash value of the process startup file.</p>
          * <blockquote>
-         * <p>You can call the <a href="~~DescribeWhiteListProcess~~">DescribeWhiteListProcess</a> operation to query the value.</p>
+         * <p>You can call the <a href="~~DescribeWhiteListProcess~~">DescribeWhiteListProcess</a> operation to query the value of this parameter.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -146,6 +160,21 @@ public class ModifyProcessWhiteListRequest extends Request {
         public Builder md5s(String md5s) {
             this.putQueryParameter("Md5s", md5s);
             this.md5s = md5s;
+            return this;
+        }
+
+        /**
+         * <p>The ID of the resource folder member accounts (Alibaba Cloud account).</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to query the value of this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 
@@ -162,10 +191,10 @@ public class ModifyProcessWhiteListRequest extends Request {
         }
 
         /**
-         * <p>Specifies the whitelist status of the process. Valid values:</p>
+         * <p>The whitelist status of the process. Valid values:</p>
          * <ul>
-         * <li><strong>1</strong>: remove from whitelist</li>
-         * <li><strong>2</strong>: add to whitelist</li>
+         * <li><strong>1</strong>: remove from the whitelist</li>
+         * <li><strong>2</strong>: add to the whitelist</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 
@@ -179,9 +208,9 @@ public class ModifyProcessWhiteListRequest extends Request {
         }
 
         /**
-         * <p>The policy ID.</p>
+         * <p>The ID of the policy.</p>
          * <blockquote>
-         * <p>You can call the <a href="~~DescribeWhiteListStrategyList~~">DescribeWhiteListStrategyList</a> operation to query the ID.</p>
+         * <p>You can call the <a href="~~DescribeWhiteListStrategyList~~">DescribeWhiteListStrategyList</a> operation to query the value of this parameter.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 

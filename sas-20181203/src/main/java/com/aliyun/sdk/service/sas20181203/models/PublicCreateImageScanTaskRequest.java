@@ -46,6 +46,10 @@ public class PublicCreateImageScanTaskRequest extends Request {
     private String repoNamespaces;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("SourceIp")
     private String sourceIp;
 
@@ -62,6 +66,7 @@ public class PublicCreateImageScanTaskRequest extends Request {
         this.repoIds = builder.repoIds;
         this.repoNames = builder.repoNames;
         this.repoNamespaces = builder.repoNamespaces;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.sourceIp = builder.sourceIp;
         this.tags = builder.tags;
     }
@@ -129,6 +134,13 @@ public class PublicCreateImageScanTaskRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return sourceIp
      */
     public String getSourceIp() {
@@ -150,6 +162,7 @@ public class PublicCreateImageScanTaskRequest extends Request {
         private String repoIds; 
         private String repoNames; 
         private String repoNamespaces; 
+        private Long resourceDirectoryAccountId; 
         private String sourceIp; 
         private String tags; 
 
@@ -166,6 +179,7 @@ public class PublicCreateImageScanTaskRequest extends Request {
             this.repoIds = request.repoIds;
             this.repoNames = request.repoNames;
             this.repoNamespaces = request.repoNamespaces;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.sourceIp = request.sourceIp;
             this.tags = request.tags;
         } 
@@ -224,7 +238,7 @@ public class PublicCreateImageScanTaskRequest extends Request {
         }
 
         /**
-         * <p>The IDs of the image repositories. Separate multiple image repository IDs with commas (,).</p>
+         * <p>The IDs of the image repositories. Separate multiple repository IDs with commas (,).</p>
          * 
          * <strong>example:</strong>
          * <p>crr-vridcl4****</p>
@@ -236,7 +250,7 @@ public class PublicCreateImageScanTaskRequest extends Request {
         }
 
         /**
-         * <p>The names of the image repositories. Separate multiple image repository names with commas (,).</p>
+         * <p>The names of the image repositories. Separate multiple repository names with commas (,).</p>
          * 
          * <strong>example:</strong>
          * <p>centos</p>
@@ -256,6 +270,21 @@ public class PublicCreateImageScanTaskRequest extends Request {
         public Builder repoNamespaces(String repoNamespaces) {
             this.putQueryParameter("RepoNamespaces", repoNamespaces);
             this.repoNamespaces = repoNamespaces;
+            return this;
+        }
+
+        /**
+         * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+         * <blockquote>
+         * <p>Invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to retrieve this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

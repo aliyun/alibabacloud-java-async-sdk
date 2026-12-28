@@ -101,7 +101,7 @@ public class DeleteVulAutoRepairConfigRequest extends Request {
         } 
 
         /**
-         * <p>The alias of the vulnerability.</p>
+         * <p>The vulnerability alias.</p>
          * 
          * <strong>example:</strong>
          * <p>RHSA-2017:0184-Important: mysql security update</p>
@@ -115,7 +115,7 @@ public class DeleteVulAutoRepairConfigRequest extends Request {
         /**
          * <p>The list of configuration IDs to delete.</p>
          * <blockquote>
-         * <p>You can call the <a href="~~ListVulAutoRepairConfig~~">ListVulAutoRepairConfig</a> operation to retrieve the configuration IDs.</p>
+         * <p>You can call the <a href="~~ListVulAutoRepairConfig~~">ListVulAutoRepairConfig</a> operation to retrieve configuration IDs.</p>
          * </blockquote>
          */
         public Builder configIdList(java.util.List<Long> configIdList) {
@@ -125,7 +125,13 @@ public class DeleteVulAutoRepairConfigRequest extends Request {
         }
 
         /**
-         * ResourceDirectoryAccountId.
+         * <p>The ID of the member accounts in the resource folder (Alibaba Cloud accounts).</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to retrieve this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
          */
         public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
             this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);

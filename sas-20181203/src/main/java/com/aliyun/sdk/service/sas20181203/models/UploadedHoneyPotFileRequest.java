@@ -46,6 +46,10 @@ public class UploadedHoneyPotFileRequest extends Request {
     private String nodeId;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("TemplateExtra")
     @com.aliyun.core.annotation.Validation(required = true)
     private String templateExtra;
@@ -58,6 +62,7 @@ public class UploadedHoneyPotFileRequest extends Request {
         this.honeypotImageName = builder.honeypotImageName;
         this.lang = builder.lang;
         this.nodeId = builder.nodeId;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.templateExtra = builder.templateExtra;
     }
 
@@ -117,6 +122,13 @@ public class UploadedHoneyPotFileRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return templateExtra
      */
     public String getTemplateExtra() {
@@ -130,6 +142,7 @@ public class UploadedHoneyPotFileRequest extends Request {
         private String honeypotImageName; 
         private String lang; 
         private String nodeId; 
+        private Long resourceDirectoryAccountId; 
         private String templateExtra; 
 
         private Builder() {
@@ -144,6 +157,7 @@ public class UploadedHoneyPotFileRequest extends Request {
             this.honeypotImageName = request.honeypotImageName;
             this.lang = request.lang;
             this.nodeId = request.nodeId;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.templateExtra = request.templateExtra;
         } 
 
@@ -152,7 +166,7 @@ public class UploadedHoneyPotFileRequest extends Request {
          * <blockquote>
          * <p>Format: HONEYPOT_FILE/{timestamp}_{custom file name}</p>
          * </blockquote>
-         * <p>You must obtain this value by calling GetHoneyPotUploadPolicyInfo and using the returned Data.Key. Do not construct this value based on the format. Obtain the upload policy first, use the policy to upload the file, and then call this operation to register the upload result.</p>
+         * <p>You must obtain this value from GetHoneyPotUploadPolicyInfo by using the returned Data.Key. Do not construct this value based on the format. Obtain the upload policy first, use the policy to upload the file, and then call this operation to register the upload result.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -192,7 +206,7 @@ public class UploadedHoneyPotFileRequest extends Request {
 
         /**
          * <p>The name of the honeypot image.</p>
-         * <p>Valid values must be obtained by calling ListAvailableHoneypot. Use the value of the HoneypotImageName field in the response.</p>
+         * <p>To obtain a valid value, call ListAvailableHoneypot and use the HoneypotImageName field in the response.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -205,7 +219,7 @@ public class UploadedHoneyPotFileRequest extends Request {
         }
 
         /**
-         * <p>The language of the request and response. Default value: <strong>zh</strong>. Valid values:</p>
+         * <p>The language type for sending requests and receiving messages. Default value: <strong>zh</strong>. Valid values:</p>
          * <ul>
          * <li><strong>zh</strong>: Chinese</li>
          * <li><strong>en</strong>: English</li>
@@ -224,7 +238,7 @@ public class UploadedHoneyPotFileRequest extends Request {
          * <p>The ID of the honeypot management node.</p>
          * <blockquote>
          * <p>Call the <a href="~~ListHoneypotNode~~">ListHoneypotNode</a> operation to obtain this value.
-         * Note: This parameter is required. If it is not provided, the API returns InvalidParam(400). Call ListHoneypotNode to obtain a valid NodeId.</p>
+         * Note: This parameter is actually required. If you do not specify this parameter, the API returns InvalidParam(400). Call ListHoneypotNode to obtain a valid NodeId.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -233,6 +247,21 @@ public class UploadedHoneyPotFileRequest extends Request {
         public Builder nodeId(String nodeId) {
             this.putQueryParameter("NodeId", nodeId);
             this.nodeId = nodeId;
+            return this;
+        }
+
+        /**
+         * <p>The ID of the member account in the resource directory (Alibaba Cloud account).</p>
+         * <blockquote>
+         * <p>You can call the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

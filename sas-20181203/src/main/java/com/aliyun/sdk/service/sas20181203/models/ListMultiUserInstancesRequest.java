@@ -88,7 +88,7 @@ public class ListMultiUserInstancesRequest extends Request {
         } 
 
         /**
-         * <p>The number of entries to return per page. Maximum value: 100. Valid values: 10 to 100. Default value: 10.</p>
+         * <p>The number of entries per page for paging in a paged query. Maximum value: 100. Valid values: 10 to 100. Default value: 10.</p>
          * 
          * <strong>example:</strong>
          * <p>50</p>
@@ -100,7 +100,7 @@ public class ListMultiUserInstancesRequest extends Request {
         }
 
         /**
-         * <p>The token for paged queries. Leave this parameter empty for the first request. For subsequent requests, specify the NextToken value returned in the previous response.</p>
+         * <p>The paging token used for a paged query. Leave this parameter empty for the first request. For subsequent requests, specify the NextToken value returned in the previous response.</p>
          * 
          * <strong>example:</strong>
          * <p>CAESGgoSChAKDGNvbXBsZXRlVGltZRABCgQiAggAGAAiQAoJAB4SwmEAAAAACjMDLgAAADFTNzMyZDMwMzAzMDM0NzY3YTZjNjI3NjZmNmU3MjcxNjk3NDY5MzY3MjY4****</p>
@@ -112,7 +112,13 @@ public class ListMultiUserInstancesRequest extends Request {
         }
 
         /**
-         * ResourceDirectoryAccountId.
+         * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+         * <blockquote>
+         * <p>Invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
          */
         public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
             this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);

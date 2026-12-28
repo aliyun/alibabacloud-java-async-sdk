@@ -169,7 +169,7 @@ public class DescribeCloudVendorAccountAKListRequest extends Request {
         }
 
         /**
-         * <p>The page number of the current page during paging. Default value: 1.</p>
+         * <p>The page number of the current page in a paging query. Default value: 1.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -197,7 +197,7 @@ public class DescribeCloudVendorAccountAKListRequest extends Request {
         }
 
         /**
-         * <p>The maximum number of entries to return on each page during paging. Default value: 20.</p>
+         * <p>The maximum number of entries to return on each page in a paging query. Default value: 20.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -225,7 +225,7 @@ public class DescribeCloudVendorAccountAKListRequest extends Request {
         }
 
         /**
-         * <p>The username of the sub-account of the cloud service provider to which the AK belongs.</p>
+         * <p>The username of the sub-account of the cloud provider to which the AK belongs.</p>
          * 
          * <strong>example:</strong>
          * <p>AlibabaCloud_***</p>
@@ -237,10 +237,10 @@ public class DescribeCloudVendorAccountAKListRequest extends Request {
         }
 
         /**
-         * <p>The cloud service provider. Valid values:</p>
+         * <p>The cloud asset provider. Valid values:</p>
          * <ul>
          * <li><strong>Tencent</strong>: Tencent Cloud.</li>
-         * <li><strong>HUAWEICLOUD</strong>: Huawei Cloud.</li>
+         * <li><strong>HUAWEICLOUD</strong>: HUAWEI CLOUD.</li>
          * <li><strong>Azure</strong>: Azure.</li>
          * <li><strong>AWS</strong>: AWS.</li>
          * <li><strong>VOLCENGINE</strong>: Volcengine.</li>

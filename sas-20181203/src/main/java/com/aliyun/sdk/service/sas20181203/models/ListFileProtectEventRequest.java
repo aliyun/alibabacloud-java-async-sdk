@@ -251,7 +251,7 @@ public class ListFileProtectEventRequest extends Request {
         }
 
         /**
-         * <p>The page number of the current page in a paged query.</p>
+         * <p>The page number of the current page in a paging query.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -263,7 +263,7 @@ public class ListFileProtectEventRequest extends Request {
         }
 
         /**
-         * <p>The end timestamp.</p>
+         * <p>The timestamp of the end time.</p>
          * 
          * <strong>example:</strong>
          * <p>1683257937775</p>
@@ -325,11 +325,11 @@ public class ListFileProtectEventRequest extends Request {
         /**
          * <p>The type of operation performed on the file. Valid values:</p>
          * <ul>
-         * <li><strong>DELETE</strong>: Deletes a file.</li>
-         * <li><strong>WRITE</strong>: Writes to a file.</li>
-         * <li><strong>READ</strong>: Reads a file.</li>
-         * <li><strong>RENAME</strong>: Renames a file.</li>
-         * <li><strong>CHOWN</strong>: Changes the owner and group of a file.</li>
+         * <li><strong>DELETE</strong>: File deletion.</li>
+         * <li><strong>WRITE</strong>: File writing.</li>
+         * <li><strong>READ</strong>: File reading.</li>
+         * <li><strong>RENAME</strong>: File renaming.</li>
+         * <li><strong>CHOWN</strong>: Changing the file owner and associated group.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -342,7 +342,7 @@ public class ListFileProtectEventRequest extends Request {
         }
 
         /**
-         * <p>The maximum number of entries to return on each page in a paged query.</p>
+         * <p>The maximum number of entries per page in a paging query.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -354,7 +354,13 @@ public class ListFileProtectEventRequest extends Request {
         }
 
         /**
-         * ResourceDirectoryAccountId.
+         * <p>The ID of the member account in the resource directory (Alibaba Cloud account).</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
          */
         public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
             this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
@@ -375,7 +381,7 @@ public class ListFileProtectEventRequest extends Request {
         }
 
         /**
-         * <p>The start timestamp.</p>
+         * <p>The timestamp of the start time.</p>
          * 
          * <strong>example:</strong>
          * <p>1656038740435</p>

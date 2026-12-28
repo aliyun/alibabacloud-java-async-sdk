@@ -22,6 +22,10 @@ public class ModifySasContainerWebDefenseRuleRequest extends Request {
     private java.util.List<PathConfDTOList> pathConfDTOList;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("RuleId")
     @com.aliyun.core.annotation.Validation(required = true)
     private Long ruleId;
@@ -33,6 +37,7 @@ public class ModifySasContainerWebDefenseRuleRequest extends Request {
     private ModifySasContainerWebDefenseRuleRequest(Builder builder) {
         super(builder);
         this.pathConfDTOList = builder.pathConfDTOList;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.ruleId = builder.ruleId;
         this.ruleName = builder.ruleName;
     }
@@ -58,6 +63,13 @@ public class ModifySasContainerWebDefenseRuleRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return ruleId
      */
     public Long getRuleId() {
@@ -73,6 +85,7 @@ public class ModifySasContainerWebDefenseRuleRequest extends Request {
 
     public static final class Builder extends Request.Builder<ModifySasContainerWebDefenseRuleRequest, Builder> {
         private java.util.List<PathConfDTOList> pathConfDTOList; 
+        private Long resourceDirectoryAccountId; 
         private Long ruleId; 
         private String ruleName; 
 
@@ -83,16 +96,32 @@ public class ModifySasContainerWebDefenseRuleRequest extends Request {
         private Builder(ModifySasContainerWebDefenseRuleRequest request) {
             super(request);
             this.pathConfDTOList = request.pathConfDTOList;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.ruleId = request.ruleId;
             this.ruleName = request.ruleName;
         } 
 
         /**
-         * <p>The list of defense paths for the rule. This parameter is required. If it is not provided, the service returns an HTTP 400 error with the error code -101.</p>
+         * <p>The list of defense paths for the rule. This parameter is required. If it is not provided, the service returns HTTP 400 with error code -101.</p>
          */
         public Builder pathConfDTOList(java.util.List<PathConfDTOList> pathConfDTOList) {
             this.putQueryParameter("PathConfDTOList", pathConfDTOList);
             this.pathConfDTOList = pathConfDTOList;
+            return this;
+        }
+
+        /**
+         * <p>The ID of the member accounts in the resource folder, which is an Alibaba Cloud account.</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 
@@ -373,9 +402,9 @@ public class ModifySasContainerWebDefenseRuleRequest extends Request {
             }
 
             /**
-             * <p>The Defense mode. Valid values:</p>
+             * <p>The defense mode. Valid values:</p>
              * <ul>
-             * <li><strong>0</strong>: Basic pattern (whitelist). </li>
+             * <li><strong>0</strong>: Basic pattern (whitelist).</li>
              * <li><strong>1</strong>: Complex pattern (blacklist).</li>
              * </ul>
              * <p>This parameter is required.</p>
@@ -422,7 +451,7 @@ public class ModifySasContainerWebDefenseRuleRequest extends Request {
             }
 
             /**
-             * <p>The list of whitelisted processes.</p>
+             * <p>The process whitelist.</p>
              */
             public Builder processPathList(java.util.List<String> processPathList) {
                 this.processPathList = processPathList;

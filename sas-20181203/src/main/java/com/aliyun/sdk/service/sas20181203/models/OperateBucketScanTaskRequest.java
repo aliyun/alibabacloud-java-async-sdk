@@ -26,6 +26,10 @@ public class OperateBucketScanTaskRequest extends Request {
     private Integer operateCode;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("Source")
     private String source;
 
@@ -33,6 +37,7 @@ public class OperateBucketScanTaskRequest extends Request {
         super(builder);
         this.bucketName = builder.bucketName;
         this.operateCode = builder.operateCode;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.source = builder.source;
     }
 
@@ -64,6 +69,13 @@ public class OperateBucketScanTaskRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return source
      */
     public String getSource() {
@@ -73,6 +85,7 @@ public class OperateBucketScanTaskRequest extends Request {
     public static final class Builder extends Request.Builder<OperateBucketScanTaskRequest, Builder> {
         private String bucketName; 
         private Integer operateCode; 
+        private Long resourceDirectoryAccountId; 
         private String source; 
 
         private Builder() {
@@ -83,11 +96,12 @@ public class OperateBucketScanTaskRequest extends Request {
             super(request);
             this.bucketName = request.bucketName;
             this.operateCode = request.operateCode;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.source = request.source;
         } 
 
         /**
-         * <p>The name of the bucket. Note: This parameter is required. If it is not provided, the API returns InvalidBucketName (400).</p>
+         * <p>The name of the bucket. Note: This parameter is actually required. If it is not provided, the API returns InvalidBucketName (400).</p>
          * 
          * <strong>example:</strong>
          * <p>iboxpublic****</p>
@@ -114,10 +128,25 @@ public class OperateBucketScanTaskRequest extends Request {
         }
 
         /**
+         * <p>The ID of the member account in the resource directory. This is an Alibaba Cloud account.</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+            return this;
+        }
+
+        /**
          * <p>The business source. Valid values:</p>
          * <ul>
-         * <li><strong>OSS</strong>: OSS</li>
-         * <li><strong>NAS</strong>: NAS</li>
+         * <li><strong>OSS</strong>: OSS.</li>
+         * <li><strong>NAS</strong>: NAS.</li>
          * </ul>
          * 
          * <strong>example:</strong>

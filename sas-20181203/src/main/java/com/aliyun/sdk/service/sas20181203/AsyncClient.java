@@ -448,19 +448,19 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>This operation pushes a file to the cloud for detection.</p>
+     * <p>This operation submits a file to the cloud for detection.</p>
      * <h3>File upload methods</h3>
-     * <p>File upload methods support pre-upload and download URLs.
-     * If you use the pre-upload method, confirm that the file is successfully uploaded before you invoke this operation. For more information about the file upload method, refer to the CreateFileDetectUploadUrl operation.
-     * If you use the download URL method, pass a download URL that supports public network access by using the DownloadUrl parameter.</p>
+     * <p>You can upload a file in advance or provide a download URL.
+     * If you upload a file in advance, confirm that the file is successfully uploaded before you invoke this operation. For more information about how to upload a file, see the CreateFileDetectUploadUrl operation.
+     * If you provide a download URL, specify a download URL that supports public network access in the DownloadUrl parameter.</p>
      * <h3>Unique file identifier</h3>
-     * <p>All file detection-related operations include the HashKey parameter, which indicates the unique identifier of the file to be detected and is used to query the detection result.
-     * Calculate the HashKey before you call the operation. Only the MD5 or SHA-256 hash of the complete file content is supported.
-     * You can calculate the MD5 or SHA-256 hash of the file content by performing the following steps:</p>
+     * <p>All file detection operations include the HashKey parameter, which specifies the unique identifier of the file to be detected. You can use this identifier to query the detection results.
+     * Calculate the HashKey value before you call the operation. Only the MD5 or SHA-256 hash value of the complete file content is supported.
+     * You can calculate the MD5 or SHA-256 hash value of the file content by performing the following steps:</p>
      * <ol>
-     * <li>Use the MD5 or SHA-256 algorithm to encrypt the data and generate a 128-bit or 256-bit hash value. Available tool libraries include the MessageDigest tool in Java and the hashlib library in Python.</li>
-     * <li>Encode the generated hash value into a hexadecimal string. Available tool libraries include the Codec tool in Java and the hex function in Python. Make sure that the final generated string is a combination of digits and lowercase English letters. An MD5 hash is 32 characters long, and a SHA-256 hash is 64 characters long.
-     * Note: The push and query operations for a single detection task must use the same HashKey. Otherwise, the detection cannot be pushed and the result cannot be queried correctly.</li>
+     * <li>Use the MD5 or SHA-256 algorithm to encrypt the data and generate a 128-bit or 256-bit hash value. You can use existing tool libraries such as the MessageDigest tool in Java or the hashlib library in Python.</li>
+     * <li>Encode the generated hash value into a hexadecimal string. You can use existing tool libraries such as the Codec tool in Java or the hex function in Python. Make sure that the final string consists of digits and lowercase letters. An MD5 hash value contains 32 characters, and a SHA-256 hash value contains 64 characters.
+     * Note: You must use the same HashKey value for the submission and query operations of a single detection task. Otherwise, the file cannot be submitted for detection and the detection results cannot be queried.</li>
      * </ol>
      * 
      * @param request the request parameters of CreateFileDetect  CreateFileDetectRequest
@@ -530,7 +530,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Before you create a management node, ensure that your account has a sufficient honeypot probe quota. You can call the DescribeHoneyPotAuth and ListHoneypotNode operations to query the quota and node usage. If the quota is insufficient, you can call the DeleteHoneypotNode operation to release existing nodes or purchase additional probe capacity.</p>
+     * <p>Before creating a management node, ensure that your account has a sufficient honeypot probe quota. You can call the DescribeHoneyPotAuth and ListHoneypotNode operations to query the quota and node usage. If the quota is insufficient, you can call the DeleteHoneypotNode operation to release existing nodes or purchase additional probe capacity.</p>
      * 
      * @param request the request parameters of CreateHoneypotNode  CreateHoneypotNodeRequest
      * @return CreateHoneypotNodeResponse
@@ -739,10 +739,10 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Before you call this operation, you can choose one of the following paths:</p>
+     * <p>Before calling this operation, choose one of the following methods:</p>
      * <ul>
-     * <li>If DatabaseAddByUser is not set to true, you must first install the Security Center agent on the ECS instance, call StartDiscoverDatabaseTask to initiate database discovery, and then call DescribeUniBackupDatabase to confirm that the target database has been discovered.</li>
-     * <li>If DatabaseAddByUser is set to true, you can manually register the database.</li>
+     * <li>If DatabaseAddByUser is not set to true, install the Security Center agent on the ECS instance, call StartDiscoverDatabaseTask to initiate database discovery, and then call DescribeUniBackupDatabase to verify that the target database is discovered.</li>
+     * <li>If DatabaseAddByUser is set to true, manually register the database.</li>
      * </ul>
      * 
      * @param request the request parameters of CreateUniBackupPolicy  CreateUniBackupPolicyRequest
@@ -1058,7 +1058,8 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>To call this operation, you must use the management account of the resource directory or the delegated administrator account of Security Center. Before you use this operation for the first time, you must enable the multi-account management feature by calling EnableServiceAccessResourceDirectory. The account to be deleted must already exist in the resource directory. You can call ListAccountsInResourceDirectory to query member accounts.</p>
+     * <p>Use the management account of a resource directory or a delegated administrator account of Security Center to call this operation.
+     * Before using this operation for the first time, call the EnableServiceAccessResourceDirectory operation to enable the multi-account management feature. The account to be deleted must already exist in the resource directory. You can call the ListAccountsInResourceDirectory operation to query member accounts.</p>
      * 
      * @param request the request parameters of DeleteMonitorAccount  DeleteMonitorAccountRequest
      * @return DeleteMonitorAccountResponse
@@ -1131,7 +1132,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Asset labels are classified into asset importance labels and custom labels. When you call this operation, only custom labels bound to assets can be deleted. Asset importance labels cannot be deleted.</p>
+     * <p>Asset tags are categorized into importance tags and custom tags. This operation only deletes custom tags bound to assets and does not support deleting importance tags.</p>
      * 
      * @param request the request parameters of DeleteTagWithUuid  DeleteTagWithUuidRequest
      * @return DeleteTagWithUuidResponse
@@ -2523,7 +2524,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Only users of Security Center Enterprise Edition or Ultimate Edition can call this API operation.</p>
+     * <p>Only users of Security Center Enterprise Edition or Ultimate Edition can call this operation.</p>
      * 
      * @param request the request parameters of DescribePropertyUsageTop  DescribePropertyUsageTopRequest
      * @return DescribePropertyUsageTopResponse
@@ -3054,7 +3055,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>If you specify only the Action parameter in the request and do not specify any other request parameters, Security Center returns all VPCs regardless of whether honeypot instances are created in the VPCs.</p>
+     * <p>If you specify only the Action parameter in the request and do not specify any other request parameters, Security Center returns a list of all VPCs, regardless of whether honeypot instances are created in the VPCs.</p>
      * 
      * @param request the request parameters of DescribeVpcHoneyPotList  DescribeVpcHoneyPotListRequest
      * @return DescribeVpcHoneyPotListResponse
@@ -3099,7 +3100,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Returns a download link when the export task status is success.</p>
+     * <p>A download link is returned when the status of the export task is success.</p>
      * 
      * @param request the request parameters of DescribeVulExportInfo  DescribeVulExportInfoRequest
      * @return DescribeVulExportInfoResponse
@@ -3246,7 +3247,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>The application whitelist feature is in public preview. You cannot apply for a trial of the feature. If you applied for a trial of the feature or the feature is in use, you can call this operation.</p>
+     * <p>The application whitelist feature is in public preview and is no longer open for new applications. Users who have already applied for or are currently using this feature can still call this API operation.</p>
      * 
      * @param request the request parameters of DescribeWhiteListAsset  DescribeWhiteListAssetRequest
      * @return DescribeWhiteListAssetResponse
@@ -3264,7 +3265,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>The application whitelist feature is in public preview. You cannot apply for a trial of the feature. If you applied for a trial of the feature or the feature is in-use, you can call this operation.</p>
+     * <p>The application whitelist feature is in public preview and is no longer available for new applications. Users who have already applied for or are currently using this feature can call this operation as usual.</p>
      * 
      * @param request the request parameters of DescribeWhiteListEffectiveAssets  DescribeWhiteListEffectiveAssetsRequest
      * @return DescribeWhiteListEffectiveAssetsResponse
@@ -3291,7 +3292,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>The application whitelist feature is in public preview and is no longer available for new applications. Users who have already applied for or are currently using this feature can call this operation as usual.</p>
+     * <p>The application whitelist feature is in public preview and is no longer open for new applications. Users who have already applied for or are currently using this feature can call this operation normally.</p>
      * 
      * @param request the request parameters of DescribeWhiteListStrategyStatistics  DescribeWhiteListStrategyStatisticsRequest
      * @return DescribeWhiteListStrategyStatisticsResponse
@@ -3300,7 +3301,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>The application whitelist feature is in public preview and no longer accepts new applications. Users who have already applied for or are currently using this feature can call this operation as usual.</p>
+     * <p>The application whitelist is a public preview feature and is no longer open for new applications. Users who have already applied for or are currently using this feature can call this operation as usual.</p>
      * 
      * @param request the request parameters of DescribeWhiteListStrategyUuidCount  DescribeWhiteListStrategyUuidCountRequest
      * @return DescribeWhiteListStrategyUuidCountResponse
@@ -3318,7 +3319,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Brute-force attack IP blocking records are automatically generated by the system when brute-force attacks are detected and cannot be created by using API operations. You can call the DescribeBruteForceRecords operation to query the existing records of the current account. The CreateCustomBlockRecord operation creates custom blocking records, which are a different type of data from brute-force attack blocking records and cannot be used as a substitute.</p>
+     * <p>Brute-force blocking records are automatically generated by the system when brute-force attacks are detected and cannot be created by using API operations. You can call the DescribeBruteForceRecords operation to query existing records for the current account. The CreateCustomBlockRecord operation creates custom blocking records, which are a different type of data from brute-force blocking records and cannot be used as a substitute.</p>
      * 
      * @param request the request parameters of DisableBruteForceRecord  DisableBruteForceRecordRequest
      * @return DisableBruteForceRecordResponse
@@ -3416,10 +3417,10 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>This operation exports vulnerability lists. You can use it to export lists of Linux software vulnerabilities, Windows system vulnerabilities, Web-CMS vulnerabilities, application vulnerabilities, and emergency vulnerabilities.
-     * This operation is used together with the DescribeVulExportInfo operation. After you use this operation to create a vulnerability export task, you can call the DescribeVulExportInfo operation and specify the ID of the vulnerability export task to view the progress of the export task.</p>
+     * <p>This operation exports vulnerability lists. It can be used to export the vulnerability lists of Linux software vulnerabilities, Windows system vulnerabilities, Web-CMS vulnerabilities, application vulnerabilities, and emergency vulnerabilities.
+     * This operation is used in conjunction with the DescribeVulExportInfo operation. After you call this operation to create a vulnerability export task, you can call the DescribeVulExportInfo operation and specify the ID of the vulnerability export task to view the progress of the vulnerability export task.</p>
      * <h3>QPS limit</h3>
-     * <p>You can call this operation up to 10 times per second per account. If the number of calls per second exceeds the limit, throttling is triggered, which may affect your business. Call this operation at a reasonable frequency.</p>
+     * <p>The QPS limit for a single user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate.</p>
      * 
      * @param request the request parameters of ExportVul  ExportVulRequest
      * @return ExportVulResponse
@@ -3455,7 +3456,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Before you call this operation, you must activate Container Service for Kubernetes (ACK) and have an available ACK cluster. You can call the DescribeContainerServiceK8sClusters operation to query the ClusterId of the ACK cluster.</p>
+     * <p>Before calling this operation, you must activate Container Service for Kubernetes (ACK) and have an available ACK cluster. You can call the DescribeContainerServiceK8sClusters operation to query the ClusterId of the ACK cluster.</p>
      * 
      * @param request the request parameters of GenerateClusterScannerWebhookYaml  GenerateClusterScannerWebhookYamlRequest
      * @return GenerateClusterScannerWebhookYamlResponse
@@ -3503,7 +3504,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>This operation is available only to users of the Ultimate edition of Security Center.</p>
+     * <p>Only users of the Ultimate edition of Security Center can invoke this operation.</p>
      * 
      * @param request the request parameters of GetAegisContainerPluginRule  GetAegisContainerPluginRuleRequest
      * @return GetAegisContainerPluginRuleResponse
@@ -3524,7 +3525,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Only Alibaba Cloud accounts that have activated the pay-as-you-go billing method for the agentless detection feature of Security Center can call this operation. The UuidList parameter can contain up to 100 UUIDs. Duplicate UUIDs are deduplicated based on the order of their first appearance. The returned Data uses UUIDs as keys and does not aggregate the results of multiple resources. RiskMachine, ScanMachine, and LastTaskTime are account-level statistics, and the results for each resource in the same request remain consistent.</p>
+     * <p>Only Alibaba Cloud accounts that have activated the pay-as-you-go billing method for the agentless detection feature of Security Center can call this operation. The UuidList parameter can contain up to 100 UUIDs. Duplicate UUIDs are deduplicated based on the order of their first appearance. The returned Data uses UUIDs as keys, and the results for multiple resources are not aggregated. RiskMachine, ScanMachine, and LastTaskTime are account-level statistics, and the results for each resource in the same request remain consistent.</p>
      * 
      * @param request the request parameters of GetAgentlessTaskCountBatch  GetAgentlessTaskCountBatchRequest
      * @return GetAgentlessTaskCountBatchResponse
@@ -4024,11 +4025,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Prerequisites: The Uuid must belong to an existing third-party cloud asset under the current account. You can query the asset by invoking the DescribeCloudCenterInstances operation, where the Vendor is not ALIYUN, OUT, or IDC. This operation does not support Alibaba Cloud ECS instances or on-premises IDC or OUT assets. If you pass the UUID of such an asset, an IllegalParameter error is returned. The installation code is generated based on the vendor, operating system, and group of the asset. You do not need to invoke AddInstallCode in advance. If the asset does not have a valid installation code, the system performs automatic creation and returns one.</p>
-     * <blockquote>
-     * <p>Invoke the <a href="~~DescribeCloudCenterInstances~~">DescribeCloudCenterInstances</a> operation to obtain this parameter.
-     * Note: This operation supports only third-party cloud assets, such as assets from Tencent Cloud, Huawei Cloud, AWS, Azure, and Volcano Engine, where the Vendor is not ALIYUN, OUT, or IDC. If you pass the UUID of an Alibaba Cloud ECS instance, an on-premises IDC asset, or an OUT asset, an IllegalParameter error (HTTP 400, error code -101) is returned. You do not need to invoke AddInstallCode to create an installation code in advance. If the asset does not have a valid installation code, the system automatically creates one.</p>
-     * </blockquote>
+     * <p>Before you begin: The UUID must belong to an existing third-party cloud vendor asset under the current account. You can invoke the DescribeCloudCenterInstances operation to query the asset. The Vendor parameter of the asset cannot be ALIYUN, OUT, or IDC. This operation does not support Alibaba Cloud ECS instances or on-premises IDC/OUT assets. If you pass the UUID of such an asset, the system returns IllegalParameter. The installation code is generated based on the vendor, operating system, and group of the asset. You do not need to invoke the AddInstallCode operation in advance. If the asset does not have a valid installation code, the system automatically creates and returns one.</p>
      * 
      * @param request the request parameters of GetInstallCodeForUuid  GetInstallCodeForUuidRequest
      * @return GetInstallCodeForUuidResponse
@@ -4432,8 +4429,8 @@ public interface AsyncClient extends SdkAutoCloseable {
     /**
      * <b>description</b> :
      * <blockquote>
-     * <p>Before installation, ensure that the Security Center agent on your server is online and that the server network can access Alibaba Cloud services.
-     * Before calling this operation, ensure that the Security Center agent is installed on the target server by calling OperateAgentClientInstall and is online as confirmed by DescribeAgentInstallStatus. If the agent is offline, this operation returns AgentNotOnline.</p>
+     * <p>Before the installation, ensure that the Security Center agent on your server is online and that the server network can access Alibaba Cloud services.
+     * Before you call this operation, ensure that the Security Center agent is installed on the target server by calling OperateAgentClientInstall and that the agent is online as confirmed by calling DescribeAgentInstallStatus. If the agent is offline, this operation returns AgentNotOnline.</p>
      * </blockquote>
      * 
      * @param request the request parameters of InstallCloudMonitor  InstallCloudMonitorRequest
@@ -5063,7 +5060,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>You can search for assets by instance ID, instance name, VPC ID, region, or public IP address. You can also configure logical relationships between search conditions to find assets that match multiple criteria.</p>
+     * <p>You can search for assets by instance ID, instance name, VPC ID, region, or public IP address. You can also configure logical relationships between search conditions to find assets that meet multiple criteria.</p>
      * 
      * @param request the request parameters of ListMultiUserInstances  ListMultiUserInstancesRequest
      * @return ListMultiUserInstancesResponse
@@ -5380,9 +5377,9 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Modifies the group of servers. You can use this operation to modify the group of one or more servers. After you create a group by calling the <a href="~~CreateOrUpdateAssetGroup~~">CreateOrUpdateAssetGroup</a> operation, you can call this operation to modify the group of servers.</p>
+     * <p>This operation modifies the group of one or more servers. You can use this operation to change the group to which one or more servers belong. After you create a group by calling the <a href="~~CreateOrUpdateAssetGroup~~">CreateOrUpdateAssetGroup</a> operation, you can call this operation to change the group of a server.</p>
      * <h3>QPS limit</h3>
-     * <p>The single-user QPS limit for this operation is 10 calls per second. If the number of calls exceeds the limit, throttling is triggered, which may affect your business. Use this operation appropriately.</p>
+     * <p>The QPS limit for a single user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable rate.</p>
      * 
      * @param request the request parameters of ModifyAssetGroup  ModifyAssetGroupRequest
      * @return ModifyAssetGroupResponse
@@ -5433,7 +5430,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Logs cannot be recovered after they are cleared. Perform log export and store the logs locally before calling this operation to clear the logs and release storage capacity.</p>
+     * <p>Cleared logs cannot be recovered. Before calling this operation, perform log export and store the logs locally. Then, call this operation to clear the logs and release storage capacity.</p>
      * 
      * @param request the request parameters of ModifyClearLogstoreStorage  ModifyClearLogstoreStorageRequest
      * @return ModifyClearLogstoreStorageResponse
@@ -5484,7 +5481,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>修改规则时，需同时提供 <strong>RuleId</strong>（规则的唯一标识）和 <strong>Scope</strong>（规则生效范围），未提供时服务返回 HTTP 400 错误。</p>
+     * <p>When you modify a rule, you must provide both <strong>RuleId</strong> (the unique identifier of the rule) and <strong>Scope</strong> (the effective scope of the rule). If either parameter is not provided, the service returns an HTTP 400 error.</p>
      * 
      * @param request the request parameters of ModifyContainerDefenseRule  ModifyContainerDefenseRuleRequest
      * @return ModifyContainerDefenseRuleResponse
@@ -5671,7 +5668,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>The application whitelist feature is in public preview and no longer accepts new applications. Users who have already applied for or are currently using this feature can call this operation normally.</p>
+     * <p>The application whitelist feature is in public preview and is no longer open for new applications. Users who have already applied for or are currently using this feature can call this API operation as usual.</p>
      * 
      * @param request the request parameters of ModifyProcessWhiteList  ModifyProcessWhiteListRequest
      * @return ModifyProcessWhiteListResponse
@@ -5813,7 +5810,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>After you delete a protected directory from a server, tamper-proofing no longer protects the files in the directory. The website information on your server may be maliciously tampered with. Proceed with caution.</p>
+     * <p>After you delete the protected directory of a server, the web tamper-proofing feature no longer protects files in the directory. Website information on your server may be maliciously tampered with. Proceed with caution.</p>
      * 
      * @param request the request parameters of ModifyWebLockDeleteConfig  ModifyWebLockDeleteConfigRequest
      * @return ModifyWebLockDeleteConfigResponse
@@ -5822,7 +5819,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>调用前需确保：目标服务器已安装云安全中心客户端并已接入云安全中心；已购买网页防篡改授权且已通过 BindAuthToMachine 绑定到目标服务器；网页防篡改防护已开启。可通过 DescribeWebLockBindList、DescribeWebLockProcessList 查询绑定关系与被拦截进程，前置条件不满足时本接口返回错误码 -108。</p>
+     * <p>Before you invoke this operation, make sure that the Security Center agent is installed on the target server and connected to Security Center, you have purchased web tamper-proofing authorization and attached it to the target server by invoking BindAuthToMachine, and web tamper-proofing is enabled. You can invoke DescribeWebLockBindList and DescribeWebLockProcessList to query bindings and blocked processes. If the prerequisites are not met, this operation returns error code -108.</p>
      * 
      * @param request the request parameters of ModifyWebLockProcessStatus  ModifyWebLockProcessStatusRequest
      * @return ModifyWebLockProcessStatusResponse
@@ -5831,7 +5828,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>If an exception occurs when you enable or disable the web tamper proofing feature for a server, you can call this operation to refresh the status of the web tamper proofing feature.</p>
+     * <p>Refreshes the web tamper-proofing service status when an exception occurs during the enabling or disabling of web tamper-proofing.</p>
      * 
      * @param request the request parameters of ModifyWebLockRefresh  ModifyWebLockRefreshRequest
      * @return ModifyWebLockRefreshResponse
@@ -5840,8 +5837,8 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Before you invoke this operation, you must purchase and allocate web tamper-proofing value-added service authorizations for the specified server. You can query the number of available authorizations by using the WhiteCount field in <a href="~~DescribeWebLockStatus~~">DescribeWebLockStatus</a>, and allocate authorizations by using the console or <a href="~~BindAuthToMachine~~">BindAuthToMachine</a>.
-     * The number of purchased authorizations must be greater than 0. Otherwise, the error code -300 (need buy) is returned. The number of servers for which protection is enabled must be less than the number of purchased authorizations. Otherwise, the error code -2002 (WebLock auth is up to limit.) is returned.</p>
+     * <p>Before you invoke this operation, you must purchase and allocate web tamper-proofing value-added service authorizations for the specified server. You can perform a Field-specific search on the WhiteCount field to obtain the number of active authorizations by using the response of <a href="~~DescribeWebLockStatus~~">DescribeWebLockStatus</a>, and allocate authorizations by using the console or invoking <a href="~~BindAuthToMachine~~">BindAuthToMachine</a>.
+     * The number of purchased authorizations must be greater than 0. Otherwise, a fault (error code -300: need buy) is returned. The number of servers for which protection is enabled must be less than the number of purchased authorizations. Otherwise, a fault (error code -2002: WebLock auth is up to limit.) is returned.</p>
      * 
      * @param request the request parameters of ModifyWebLockStart  ModifyWebLockStartRequest
      * @return ModifyWebLockStartResponse
@@ -5904,7 +5901,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>调用前需确保当前账号的云安全中心订阅已包含新版容器防护，可通过 DescribeVersionConfig 返回的 IsNewContainerVersion 字段确认；未开通该模块时本接口返回 -103。</p>
+     * <p>Before calling this operation, ensure that the Security Center subscription of the current account includes the new version of container protection. You can verify this by checking the IsNewContainerVersion field returned by DescribeVersionConfig. If this module is not activated, this operation returns -103.</p>
      * 
      * @param request the request parameters of OperateApplication  OperateApplicationRequest
      * @return OperateApplicationResponse
@@ -5913,9 +5910,9 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Before you call this operation to manage a bucket scan task, make sure that the following prerequisites are met:</p>
+     * <p>Before you call this operation to manage a bucket scan task, the following prerequisites must be met:</p>
      * <ol>
-     * <li>The OSS bucket has been discovered by Security Center. You can query the bucket by calling the ListOssBucket operation.</li>
+     * <li>The OSS bucket has been discovered by the Security Center service. You can query the bucket by calling the ListOssBucket operation.</li>
      * <li>An active scan task exists for the bucket. The scan task is created by calling the CreateOssBucketScanTask operation.
      * The complete dependent API call chain is: PutBucket → RefreshOssBucketScanInfo → CreateOssBucketScanTask → OperateBucketScanTask. In addition, implicit prerequisites such as service activation in the console may exist.</li>
      * </ol>
@@ -5963,7 +5960,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Enables or disables a container file defense (container web tamper-proofing) rule. Container file defense is a paid feature. Defense rules are created by the system after you purchase the Container Ultimate Edition (SAS_CONTAINER_EDITION). This operation only enables or disables existing rules. The RuleId parameter must be the ID of an existing rule. If it is not provided, ILLEGAL_PARAM is returned. Valid values for the Status parameter: on (enabled) and off (disabled). Before you invoke this operation, you can invoke the DescribeVersionConfig operation and check the Version field to confirm that you have purchased the Container Ultimate Edition. A value of 7 indicates the Container Ultimate Edition (SAS_CONTAINER_EDITION). If you have not purchased this edition, activate it first. Otherwise, the backend purchase verification fails. You can also check the IsNewContainerVersion field in the DescribeVersionConfig response to confirm that the container file defense module is activated. If it is not activated, this operation returns fault code -103.</p>
+     * <p>Enables or disables a container file defense (container web tamper-proofing) rule. Container file defense is a paid feature. After you purchase the Container Ultimate Edition (SAS_CONTAINER_EDITION), the system creates defense rules. This operation only enables or disables existing rules. The RuleId parameter must be the ID of an existing rule. If this parameter is not provided, the ILLEGAL_PARAM error is returned. Valid values for the Status parameter: on (enabled) and off (disabled). Before you call this operation, you can call the DescribeVersionConfig operation and check the Version field to confirm that you have purchased the Container Ultimate Edition. A value of 7 indicates the Container Ultimate Edition (SAS_CONTAINER_EDITION). If you have not purchased the Container Ultimate Edition, activate it first. Otherwise, the backend purchase verification fails. Before you call this operation, you can check the IsNewContainerVersion field returned by the DescribeVersionConfig operation to confirm that the container file defense module is activated. If the module is not activated, this operation returns the error code -103.</p>
      * 
      * @param request the request parameters of OperateSwitchStatus  OperateSwitchStatusRequest
      * @return OperateSwitchStatusResponse
@@ -6035,7 +6032,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Before calling this operation, call the <a href="~~PublicPreCheckImageScanTask~~">PublicPreCheckImageScanTask</a> operation to query the number of images to be scanned (ScanImageCount) and the number of consumed authorizations to ensure that you have sufficient authorizations. If the returned ScanImageCount is 0, call the <a href="~~PublicSyncAndCreateImageScanTask~~">PublicSyncAndCreateImageScanTask</a> operation to synchronize the target images to Security Center before creating a scan task. This prevents the task from being empty or interrupted due to insufficient authorizations.</p>
+     * <p>Before you call this operation, call the <a href="~~PublicPreCheckImageScanTask~~">PublicPreCheckImageScanTask</a> operation to query the number of images to be scanned (ScanImageCount) and the number of consumed authorizations to ensure that you have sufficient authorizations. If the returned ScanImageCount is 0, call the <a href="~~PublicSyncAndCreateImageScanTask~~">PublicSyncAndCreateImageScanTask</a> operation to synchronize the target images to Security Center before you create a scan task. This prevents the task from being empty or interrupted due to insufficient authorizations.</p>
      * 
      * @param request the request parameters of PublicCreateImageScanTask  PublicCreateImageScanTaskRequest
      * @return PublicCreateImageScanTaskResponse
@@ -6044,8 +6041,8 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>You can call the PublicPreCheckImageScanTask operation to estimate the quota for container image scan to be consumed by the task. This ensures that you know the quota to be consumed before you perform the task. If the remaining quota for container image scan is less than the quota to be consumed by the task, you must purchase a sufficient quota. This prevents the task from being stopped due to an insufficient quota.
-     * If you do not specify the optional parameters when you call this operation, the total number of protected images and the quota for container image scan to be consumed by scanning all the protected images are queried. If you specify the optional parameters, the number of images that meet the specified conditions and the quota for container image scan to be consumed by scanning the images are queried.</p>
+     * <p>This operation helps you pre-check the authorization quota to be consumed by an image security scan. This ensures that you know the required authorization quota before you create an image image scan task. If the authorization quota is insufficient, you must purchase a sufficient quota to prevent the image image scan task from being interrupted due to insufficient quota.
+     * When you call this operation, if you do not specify optional request parameters, the system queries the number of images covered by scanning all container images and the authorization quota to be consumed. If you specify optional request parameters, the system filters container images based on the specified parameters and queries the number of images covered by security scans and the authorization quota to be consumed.</p>
      * 
      * @param request the request parameters of PublicPreCheckImageScanTask  PublicPreCheckImageScanTaskRequest
      * @return PublicPreCheckImageScanTaskResponse
@@ -6072,9 +6069,9 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Queries the ID of an asset group by the group name. If you need to specify an asset group ID when you call other operations such as <a href="~~GetSuspiciousStatistics~~">GetSuspiciousStatistics</a> and <a href="~~DeleteGroup~~">DeleteGroup</a>, you can call this operation to obtain the asset group ID.</p>
-     * <h3>QPS limit</h3>
-     * <p>The queries per second (QPS) limit for a single user for this operation is 10 calls per second. If the limit is exceeded, API calls are throttled. This may affect your business. Call this operation appropriately.</p>
+     * <p>This operation queries the ID of an asset group based on the group name. When you call other operations such as <a href="~~GetSuspiciousStatistics~~">GetSuspiciousStatistics</a> and <a href="~~DeleteGroup~~">DeleteGroup</a> that require the asset group ID as an input parameter, you can call this operation to obtain the asset group ID.</p>
+     * <h3>Rate limits</h3>
+     * <p>The rate limit for a single user is 10 queries per second (QPS). If this limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable rate.</p>
      * 
      * @param request the request parameters of QueryGroupIdByGroupName  QueryGroupIdByGroupNameRequest
      * @return QueryGroupIdByGroupNameResponse
@@ -6167,7 +6164,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>调用前需确认账户已开通日志后付费模式：可调用 <a href="~~DescribeLogShipperStatus~~">DescribeLogShipperStatus</a> 接口（From 固定传 sas）查询返回的 LogShipperStatus.PostPaidSupportStatus 字段，值为 yes 表示已支持；若为 no，需先在云安全中心控制台开通日志后付费模式后再调用本接口。</p>
+     * <p>Before you call this operation, make sure that the pay-as-you-go billing mode for logs is enabled for your account. You can call the <a href="~~DescribeLogShipperStatus~~">DescribeLogShipperStatus</a> operation (set the From parameter to sas) and check the LogShipperStatus.PostPaidSupportStatus field in the response. A value of yes indicates that the mode is enabled. If the value is no, you must enable the pay-as-you-go billing mode for logs in the Security Center console before you call this operation.</p>
      * 
      * @param request the request parameters of ResetLogShipper  ResetLogShipperRequest
      * @return ResetLogShipperResponse
@@ -6218,7 +6215,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>The application whitelist feature is in public preview. You cannot apply for a trial of the feature. If you applied for a trial of the feature or enabled the feature, you can call this operation.</p>
+     * <p>The application whitelist is a public preview feature and is no longer open for new applications. Users who have already applied for or are currently using this feature can call this operation normally.</p>
      * 
      * @param request the request parameters of SaveWhiteListStrategy  SaveWhiteListStrategyRequest
      * @return SaveWhiteListStrategyResponse
@@ -6323,7 +6320,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Before you call this operation, ensure that you have sufficient honeypot probe quotas. First, call CreateHoneypotNode to create a management node, and then call CreateHoneypot to create a honeypot. Call this operation after the honeypot enters the running state.</p>
+     * <p>Before calling this operation, ensure that you have sufficient honeypot probe quotas. First, call CreateHoneypotNode to create a management node, and then call CreateHoneypot to create a honeypot. Wait until the honeypot enters the running state before calling this operation.</p>
      * 
      * @param request the request parameters of StopHoneypot  StopHoneypotRequest
      * @return StopHoneypotResponse
@@ -6388,7 +6385,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>You must call this operation by using the management account of a resource directory or the delegated administrator account of Security Center. The accounts specified in AccountIds must already exist in the resource directory. You can call the ListAccountsInResourceDirectory operation to query the accounts. Before you use this operation for the first time, you must call the EnableServiceAccessResourceDirectory operation to enable the multi-account management feature.</p>
+     * <p>You must call this operation by using the management account of a resource directory or the delegated administrator account of Security Center. The accounts specified in AccountIds must exist in the resource directory. You can call the ListAccountsInResourceDirectory operation to query the accounts. Before using this operation for the first time, you must call the EnableServiceAccessResourceDirectory operation to enable the multi-account management feature.</p>
      * 
      * @param request the request parameters of UnMarkMonitorAccounts  UnMarkMonitorAccountsRequest
      * @return UnMarkMonitorAccountsResponse
@@ -6397,12 +6394,12 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>If you no longer need Security Center to protect your non-Alibaba Cloud servers, you can call the UnbindAegis operation to unbind the servers. After a non-Alibaba Cloud server is unbound, it no longer consumes the quota of Security Center (the number of protected servers or CPU cores). The released quota can be used to protect other servers.</p>
+     * <p>If you no longer need Security Center to protect your non-Alibaba Cloud servers, you can call the UnbindAegis operation to unbind the servers. After a non-Alibaba Cloud server is unbound, it no longer consumes your Security Center quotas (number of protected servers or CPU cores). The released quotas can be used to protect other servers.</p>
      * <blockquote>
-     * <p>Only non-Alibaba Cloud servers need to be unbound. You do not need to unbind Alibaba Cloud ECS instances. Even if you uninstall the agent from an ECS instance, the instance remains in the asset management list in the offline state and is not removed from the list.<br><strong>Before you begin</strong></p>
+     * <p>You only need to unbind non-Alibaba Cloud servers. You do not need to unbind Alibaba Cloud ECS instances. If you uninstall the agent from an Alibaba Cloud ECS instance, the instance remains in the asset list in the offline state and is not removed from the list.<br><strong>Before you begin</strong></p>
      * </blockquote>
      * <ul>
-     * <li>The agent on the non-Alibaba Cloud server that you want to unbind is paused (the client status is Disabled). You can call the <a href="~~PauseClient~~">PauseClient</a> operation to pause the agent.</li>
+     * <li>Protection is paused for the agent on the non-Alibaba Cloud server that you want to unbind, and the client status is Disabled. You can call the <a href="~~PauseClient~~">PauseClient</a> operation to pause protection for the agent.</li>
      * <li>Client self-protection is disabled for the non-Alibaba Cloud server that you want to unbind. For more information about how to disable client self-protection, see <a href="https://help.aliyun.com/document_detail/460802.html">Client self-protection</a>.</li>
      * </ul>
      * 
@@ -6638,7 +6635,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>调用前需通过 ModifyPostPayModuleSwitch 将按量付费模块开关（PostPayModuleSwitch）中的 POST_HOST 置为 1；若账号已购买包含主机安全的包年包月版本，按量付费与包年包月配置冲突时按量付费不可用，接口返回 ResultCode=7。</p>
+     * <p>Before you call this operation, you must call the ModifyPostPayModuleSwitch operation to set POST_HOST in the pay-as-you-go module switch (PostPayModuleSwitch) to 1. If the account has purchased a subscription edition that includes Host Security and the pay-as-you-go configuration conflicts with the subscription configuration, the pay-as-you-go edition is unavailable and the operation returns ResultCode=7.</p>
      * 
      * @param request the request parameters of UpdatePostPaidBindRel  UpdatePostPaidBindRelRequest
      * @return UpdatePostPaidBindRelResponse
@@ -6683,7 +6680,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>调用前需先通过 AddPublishBatch 创建发布批次取得 BatchId；本接口与 AddPublishBatch 均要求账号具备大客户（BigCustomer）资质，可通过 GetCurrentVersionPublish 返回的 Data.BigCustomer 确认。</p>
+     * <p>Before you call this operation, you must call AddPublishBatch to create a publish batch and obtain the BatchId. Both this operation and AddPublishBatch require the account to have the BigCustomer qualification. You can verify this qualification by checking the Data.BigCustomer field returned by GetCurrentVersionPublish.</p>
      * 
      * @param request the request parameters of UpdateTargetListByBatch  UpdateTargetListByBatchRequest
      * @return UpdateTargetListByBatchResponse
@@ -6692,7 +6689,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>调用前需先通过 ListUnknownThreatDetectMachine 获取服务器 UUID，再通过 AddUnknownThreatDetectProcess 创建进程并取得进程 ID 作为 ProcessId。</p>
+     * <p>Before calling this operation, call ListUnknownThreatDetectMachine to obtain the server UUID. Then, call AddUnknownThreatDetectProcess to create a process and obtain the process ID to use as ProcessId.</p>
      * 
      * @param request the request parameters of UpdateUnknownThreatDetectProcess  UpdateUnknownThreatDetectProcessRequest
      * @return UpdateUnknownThreatDetectProcessResponse
@@ -6719,7 +6716,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>The application whitelist feature is in public preview and is no longer open for new applications. Users who have already applied for or are currently using this feature can call this API operation as usual.</p>
+     * <p>The application whitelist is a public preview feature and is no longer open for new applications. Users who have already applied for or are currently using this feature can call this operation as usual.</p>
      * 
      * @param request the request parameters of UpdateWhiteListStrategyStatus  UpdateWhiteListStrategyStatusRequest
      * @return UpdateWhiteListStrategyStatusResponse
@@ -6728,29 +6725,29 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>This operation upgrades a v1.0.0 backup policy to v2.0.0. Before you call this operation, make sure that the ECS instance is running, Cloud Assistant is installed, the Security Center agent is online, and a v1.0.0 policy exists. You can call <a href="~~CreateBackupPolicy~~">CreateBackupPolicy</a> with PolicyVersion set to 1.0.0 to create a policy, and then call DescribeBackupPolicies to obtain the policy ID.
+     * <p>This operation upgrades a v1.0.0 backup policy to v2.0.0. Before you call this operation, make sure that the ECS instance is running, Cloud Assistant is installed, the Security Center agent is online, and a v1.0.0 policy exists. You can call the <a href="~~CreateBackupPolicy~~">CreateBackupPolicy</a> operation and set PolicyVersion to 1.0.0 to create a policy, and then call the DescribeBackupPolicies operation to obtain the policy ID.
      * Before you call this operation, you can check or complete the following prerequisites:</p>
      * <table>
      * <thead>
      * <tr>
      * <th>Prerequisite</th>
-     * <th>Related API</th>
+     * <th>Associated API</th>
      * </tr>
      * </thead>
      * <tbody><tr>
-     * <td>The ECS instance is running.</td>
+     * <td>The ECS instance is running</td>
      * <td><a href="https://api.aliyun.com/document/Ecs/2014-05-26/StartInstance">Ecs/StartInstance</a></td>
      * </tr>
      * <tr>
-     * <td>Cloud Assistant is installed on the ECS instance.</td>
+     * <td>Cloud Assistant is installed on the ECS instance</td>
      * <td><a href="https://api.aliyun.com/document/Ecs/2014-05-26/InstallCloudAssistant">Ecs/InstallCloudAssistant</a></td>
      * </tr>
      * <tr>
-     * <td>The Security Center agent is installed.</td>
+     * <td>The Security Center agent is installed</td>
      * <td><a href="~~OperateAgentClientInstall~~">OperateAgentClientInstall</a></td>
      * </tr>
      * <tr>
-     * <td>Check the agent installation status.</td>
+     * <td>Check the agent installation status</td>
      * <td><a href="~~DescribeAgentInstallStatus~~">DescribeAgentInstallStatus</a></td>
      * </tr>
      * </tbody></table>
@@ -6762,10 +6759,10 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Before you call this operation to upgrade the version of a honeypot management node, make sure that the following prerequisites are met:</p>
+     * <p>Before you call this operation to upgrade the version of a honeypot management node, the following prerequisites must be met:</p>
      * <ol>
-     * <li>A honeypot management node exists. If no node is available, call the CreateHoneypotNode operation to create one.</li>
-     * <li>The probe quota is greater than zero (TotalProbeCount is greater than 0). The probe quota is allocated by purchasing a Security Center honeypot subscription.</li>
+     * <li>A honeypot management node exists. If no node is available, call the CreateHoneypotNode operation to create one first.</li>
+     * <li>The probe quota is greater than zero (TotalProbeCount &gt; 0). The probe quota is allocated by purchasing a Security Center honeypot subscription.</li>
      * <li>You can call the ListHoneypotNode operation to obtain the NodeId of the management node to be upgraded.</li>
      * </ol>
      * 
@@ -6782,9 +6779,9 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Before you call this operation, complete the following steps in sequence:</p>
+     * <p>Before you call this operation, complete the following steps:</p>
      * <ol>
-     * <li>Call <a href="~~CreateHoneypotNode~~">CreateHoneypotNode</a> to create a management node, or call <a href="~~ListHoneypotNode~~">ListHoneypotNode</a> to query existing nodes and obtain a valid NodeId.</li>
+     * <li>Call <a href="~~CreateHoneypotNode~~">CreateHoneypotNode</a> to create a management and control node, or call <a href="~~ListHoneypotNode~~">ListHoneypotNode</a> to query existing nodes and obtain a valid NodeId.</li>
      * <li>Call <a href="~~GetHoneyPotUploadPolicyInfo~~">GetHoneyPotUploadPolicyInfo</a> to obtain the OSS upload credentials, upload policy, and Data.Key.</li>
      * <li>Use the returned STS credentials to upload the file to the specified bucket by using the OSS PostObject protocol.</li>
      * <li>After the file is uploaded, call this operation to register the upload result.</li>

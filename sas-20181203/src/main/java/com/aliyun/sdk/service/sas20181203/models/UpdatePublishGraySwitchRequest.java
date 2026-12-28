@@ -22,9 +22,14 @@ public class UpdatePublishGraySwitchRequest extends Request {
     @com.aliyun.core.annotation.Validation(required = true)
     private Integer graySwitchStatus;
 
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
     private UpdatePublishGraySwitchRequest(Builder builder) {
         super(builder);
         this.graySwitchStatus = builder.graySwitchStatus;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
     }
 
     public static Builder builder() {
@@ -47,8 +52,16 @@ public class UpdatePublishGraySwitchRequest extends Request {
         return this.graySwitchStatus;
     }
 
+    /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
     public static final class Builder extends Request.Builder<UpdatePublishGraySwitchRequest, Builder> {
         private Integer graySwitchStatus; 
+        private Long resourceDirectoryAccountId; 
 
         private Builder() {
             super();
@@ -57,15 +70,14 @@ public class UpdatePublishGraySwitchRequest extends Request {
         private Builder(UpdatePublishGraySwitchRequest request) {
             super(request);
             this.graySwitchStatus = request.graySwitchStatus;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
         } 
 
         /**
-         * <p>Specifies whether to enable the canary release feature. Valid values:</p>
+         * <p>Specifies whether to enable the feature. Valid values:</p>
          * <ul>
-         * <li><p><strong>1</strong>: enabled.</p>
-         * </li>
-         * <li><p><strong>0</strong>: disabled.</p>
-         * </li>
+         * <li><strong>1</strong>: Enabled.</li>
+         * <li><strong>0</strong>: Disabled.</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 
@@ -75,6 +87,21 @@ public class UpdatePublishGraySwitchRequest extends Request {
         public Builder graySwitchStatus(Integer graySwitchStatus) {
             this.putQueryParameter("GraySwitchStatus", graySwitchStatus);
             this.graySwitchStatus = graySwitchStatus;
+            return this;
+        }
+
+        /**
+         * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

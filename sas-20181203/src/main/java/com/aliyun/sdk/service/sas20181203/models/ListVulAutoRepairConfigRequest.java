@@ -142,7 +142,7 @@ public class ListVulAutoRepairConfigRequest extends Request {
         }
 
         /**
-         * <p>The page number of the returned page. Default value: <strong>1</strong>.</p>
+         * <p>The number of the page to return. Default value: <strong>1</strong>, which indicates the first page.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -156,8 +156,8 @@ public class ListVulAutoRepairConfigRequest extends Request {
         /**
          * <p>The language of the request and response. Default value: <strong>zh</strong>. Valid values:</p>
          * <ul>
-         * <li><strong>zh</strong>: Chinese.</li>
-         * <li><strong>en</strong>: English.</li>
+         * <li><strong>zh</strong>: Chinese</li>
+         * <li><strong>en</strong>: English</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -170,7 +170,7 @@ public class ListVulAutoRepairConfigRequest extends Request {
         }
 
         /**
-         * <p>The settings for the number of automatically fixable vulnerability configurations to return on each page in a paged query. Default value: <strong>10</strong>, which indicates that 10 automatically fixable vulnerability configurations are displayed on each page.</p>
+         * <p>Specifies the number of auto-fixable vulnerability configurations to return per page. Default value: <strong>10</strong>, which indicates that 10 auto-fixable vulnerability configurations are returned per page.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -182,7 +182,13 @@ public class ListVulAutoRepairConfigRequest extends Request {
         }
 
         /**
-         * ResourceDirectoryAccountId.
+         * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
          */
         public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
             this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
@@ -193,8 +199,8 @@ public class ListVulAutoRepairConfigRequest extends Request {
         /**
          * <p>The vulnerability type. Valid values:</p>
          * <ul>
-         * <li><strong>cve</strong>: Linux software vulnerability.</li>
-         * <li><strong>sys</strong>: Windows system vulnerability.</li>
+         * <li><strong>cve</strong>: Linux software vulnerability</li>
+         * <li><strong>sys</strong>: Windows system vulnerability</li>
          * </ul>
          * 
          * <strong>example:</strong>

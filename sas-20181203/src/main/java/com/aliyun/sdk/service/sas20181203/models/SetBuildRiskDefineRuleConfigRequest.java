@@ -21,9 +21,14 @@ public class SetBuildRiskDefineRuleConfigRequest extends Request {
     @com.aliyun.core.annotation.NameInMap("Config")
     private String config;
 
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
     private SetBuildRiskDefineRuleConfigRequest(Builder builder) {
         super(builder);
         this.config = builder.config;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
     }
 
     public static Builder builder() {
@@ -46,8 +51,16 @@ public class SetBuildRiskDefineRuleConfigRequest extends Request {
         return this.config;
     }
 
+    /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
     public static final class Builder extends Request.Builder<SetBuildRiskDefineRuleConfigRequest, Builder> {
         private String config; 
+        private Long resourceDirectoryAccountId; 
 
         private Builder() {
             super();
@@ -56,13 +69,14 @@ public class SetBuildRiskDefineRuleConfigRequest extends Request {
         private Builder(SetBuildRiskDefineRuleConfigRequest request) {
             super(request);
             this.config = request.config;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
         } 
 
         /**
-         * <p>The risk items in the risk scan configuration for image build instructions. Valid values:</p>
+         * <p>The risk items for the risk scan configuration of image build instructions. Valid values:</p>
          * <ul>
-         * <li><strong>classKey</strong>: the ClassKey field value from RuleTree</li>
-         * <li><strong>ruleList</strong>: the RuleKey field values under RuleList<blockquote>
+         * <li><strong>classKey</strong>: the value of the ClassKey field in RuleTree</li>
+         * <li><strong>ruleList</strong>: the value of the RuleKey field in RuleList<blockquote>
          * <p>Call the <a href="~~GetBuildRiskDefineRuleConfig~~">GetBuildRiskDefineRuleConfig</a> operation to obtain this parameter.</p>
          * </blockquote>
          * </li>
@@ -82,6 +96,21 @@ public class SetBuildRiskDefineRuleConfigRequest extends Request {
         public Builder config(String config) {
             this.putQueryParameter("Config", config);
             this.config = config;
+            return this;
+        }
+
+        /**
+         * <p>The ID of the member accounts in the resource folder, which is an Alibaba Cloud account.</p>
+         * <blockquote>
+         * <p>Invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

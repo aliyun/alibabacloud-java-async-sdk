@@ -355,9 +355,9 @@ public class DescribeAffectedMaliciousFileImagesRequest extends Request {
         } 
 
         /**
-         * <p>The ID of the container cluster to query.</p>
+         * <p>Specifies the ID of the container cluster to query.</p>
          * <blockquote>
-         * <p>Call the <a href="~~DescribeGroupedContainerInstances~~">DescribeGroupedContainerInstances</a> operation to obtain this parameter.</p>
+         * <p>You can call the <a href="~~DescribeGroupedContainerInstances~~">DescribeGroupedContainerInstances</a> operation to obtain this parameter.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -370,7 +370,7 @@ public class DescribeAffectedMaliciousFileImagesRequest extends Request {
         }
 
         /**
-         * <p>The name of the cluster.</p>
+         * <p>The cluster name.</p>
          * 
          * <strong>example:</strong>
          * <p>minikube</p>
@@ -382,7 +382,7 @@ public class DescribeAffectedMaliciousFileImagesRequest extends Request {
         }
 
         /**
-         * <p>The ID of the container.</p>
+         * <p>The container ID.</p>
          * 
          * <strong>example:</strong>
          * <p>cc20a1024011c44b6a8710d6f8b****</p>
@@ -394,7 +394,7 @@ public class DescribeAffectedMaliciousFileImagesRequest extends Request {
         }
 
         /**
-         * <p>The page number of the current page when using paging. Minimum value: <strong>1</strong>. Default value: <strong>1</strong>.</p>
+         * <p>Specifies the page number of the current page returned for a paging query. Pages start from <strong>1</strong>. Default value: <strong>1</strong>.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -407,7 +407,7 @@ public class DescribeAffectedMaliciousFileImagesRequest extends Request {
         }
 
         /**
-         * <p>The name of the container image.</p>
+         * <p>The container image name.</p>
          * 
          * <strong>example:</strong>
          * <p>registry.cn-wulanchabu.aliyuncs.com/sas_test/huxin-test-001:nuxeo6-****</p>
@@ -419,7 +419,7 @@ public class DescribeAffectedMaliciousFileImagesRequest extends Request {
         }
 
         /**
-         * <p>The digest of the image.</p>
+         * <p>Specifies the image digest.</p>
          * 
          * <strong>example:</strong>
          * <p>6a5e103187b31a94592a47a5858617f7a179ead61df7606****</p>
@@ -431,7 +431,7 @@ public class DescribeAffectedMaliciousFileImagesRequest extends Request {
         }
 
         /**
-         * <p>The layer of the image.</p>
+         * <p>Specifies the image layer.</p>
          * 
          * <strong>example:</strong>
          * <p>27213ad375b53628dd152a5ca****</p>
@@ -443,7 +443,7 @@ public class DescribeAffectedMaliciousFileImagesRequest extends Request {
         }
 
         /**
-         * <p>The tag of the image.</p>
+         * <p>Specifies the image tag.</p>
          * 
          * <strong>example:</strong>
          * <p>0.2</p>
@@ -455,10 +455,10 @@ public class DescribeAffectedMaliciousFileImagesRequest extends Request {
         }
 
         /**
-         * <p>The language type of the request and response. Valid values:</p>
+         * <p>Specifies the language of the request and response. Valid values:</p>
          * <ul>
          * <li><strong>zh</strong>: Chinese</li>
-         * <li><strong>en</strong>: English.</li>
+         * <li><strong>en</strong>: English</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -471,11 +471,11 @@ public class DescribeAffectedMaliciousFileImagesRequest extends Request {
         }
 
         /**
-         * <p>The severity levels. Separate multiple values with commas (,). Valid values:</p>
+         * <p>The priority levels. Separate multiple values with commas (,). Valid values:</p>
          * <ul>
-         * <li><strong>serious</strong>: urgent</li>
-         * <li><strong>suspicious</strong>: suspicious</li>
-         * <li><strong>remind</strong>: reminder.</li>
+         * <li><strong>serious</strong>: Urgent</li>
+         * <li><strong>suspicious</strong>: Suspicious</li>
+         * <li><strong>remind</strong>: Reminder</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -488,9 +488,9 @@ public class DescribeAffectedMaliciousFileImagesRequest extends Request {
         }
 
         /**
-         * <p>The MD5 hash of the malicious file.</p>
+         * <p>Specifies the MD5 hash of the malicious file.</p>
          * <blockquote>
-         * <p>Call the <a href="~~DescribeGroupedMaliciousFiles~~">DescribeGroupedMaliciousFiles</a> operation to obtain the MD5 hash of the malicious file.</p>
+         * <p>You can call the <a href="~~DescribeGroupedMaliciousFiles~~">DescribeGroupedMaliciousFiles</a> operation to obtain the MD5 hash of the malicious file.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -515,7 +515,7 @@ public class DescribeAffectedMaliciousFileImagesRequest extends Request {
         }
 
         /**
-         * <p>The maximum number of entries per page when using paging. Default value: <strong>20</strong>.</p>
+         * <p>Specifies the maximum number of entries to return on each page in a paging query. Default value: <strong>20</strong>.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -540,9 +540,9 @@ public class DescribeAffectedMaliciousFileImagesRequest extends Request {
         }
 
         /**
-         * <p>The ID of the image repository.</p>
+         * <p>Specifies the ID of the image repository.</p>
          * <blockquote>
-         * <p>Call the <a href="https://help.aliyun.com/document_detail/145293.html">ListRepository</a> operation of Container Registry. You can obtain the image repository ID from the <strong>RepoId</strong> response parameter.</p>
+         * <p>You can call the <a href="https://help.aliyun.com/document_detail/145293.html">ListRepository</a> operation of Container Registry to obtain the repository ID from the <strong>RepoId</strong> response parameter.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -555,9 +555,9 @@ public class DescribeAffectedMaliciousFileImagesRequest extends Request {
         }
 
         /**
-         * <p>The ID of the container image instance.</p>
+         * <p>Specifies the ID of the Container Registry instance.</p>
          * <blockquote>
-         * <p>Call the <a href="https://help.aliyun.com/document_detail/145293.html">ListRepository</a> operation of Container Registry. You can obtain the container image instance ID from the <strong>InstanceId</strong> response parameter.</p>
+         * <p>You can call the <a href="https://help.aliyun.com/document_detail/145293.html">ListRepository</a> operation of Container Registry to obtain the instance ID from the <strong>InstanceId</strong> response parameter.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -570,7 +570,7 @@ public class DescribeAffectedMaliciousFileImagesRequest extends Request {
         }
 
         /**
-         * <p>The name of the image repository.</p>
+         * <p>Specifies the name of the image repository.</p>
          * <blockquote>
          * <p>Fuzzy match is supported.</p>
          * </blockquote>
@@ -585,7 +585,7 @@ public class DescribeAffectedMaliciousFileImagesRequest extends Request {
         }
 
         /**
-         * <p>The namespace of the image repository.</p>
+         * <p>Specifies the name of the namespace to which the image repository belongs.</p>
          * <blockquote>
          * <p>Fuzzy match is supported.</p>
          * </blockquote>
@@ -600,7 +600,7 @@ public class DescribeAffectedMaliciousFileImagesRequest extends Request {
         }
 
         /**
-         * <p>The region ID of the image repository. Valid values:</p>
+         * <p>Specifies the region ID of the image repository. Valid values:</p>
          * <ul>
          * <li><strong>cn-beijing</strong>: China (Beijing)</li>
          * <li><strong>cn-zhangjiakou</strong>: China (Zhangjiakou)</li>
@@ -613,7 +613,7 @@ public class DescribeAffectedMaliciousFileImagesRequest extends Request {
          * <li><strong>us-east-1</strong>: US (Virginia)</li>
          * <li><strong>us-west-1</strong>: US (Silicon Valley)</li>
          * <li><strong>eu-central-1</strong>: Germany (Frankfurt)</li>
-         * <li><strong>eu-west-1</strong>: UK (London).</li>
+         * <li><strong>eu-west-1</strong>: UK (London)</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -626,7 +626,13 @@ public class DescribeAffectedMaliciousFileImagesRequest extends Request {
         }
 
         /**
-         * ResourceDirectoryAccountId.
+         * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
          */
         public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
             this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
@@ -635,7 +641,7 @@ public class DescribeAffectedMaliciousFileImagesRequest extends Request {
         }
 
         /**
-         * <p>The collection of scan ranges.</p>
+         * <p>The collection of scan scopes.</p>
          */
         public Builder scanRange(java.util.List<String> scanRange) {
             this.putQueryParameter("ScanRange", scanRange);
@@ -646,10 +652,10 @@ public class DescribeAffectedMaliciousFileImagesRequest extends Request {
         /**
          * <p>The processing status of the malicious image sample. Valid values:</p>
          * <ul>
-         * <li><strong>0</strong>: unhandled</li>
-         * <li><strong>1</strong>: handled</li>
-         * <li><strong>2</strong>: verifying</li>
-         * <li><strong>3</strong>: added to whitelist.</li>
+         * <li><strong>0</strong>: Unhandled</li>
+         * <li><strong>1</strong>: Handled</li>
+         * <li><strong>2</strong>: Verifying</li>
+         * <li><strong>3</strong>: Whitelisted</li>
          * </ul>
          * 
          * <strong>example:</strong>

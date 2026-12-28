@@ -46,6 +46,10 @@ public class QueryGroupedSecurityEventMarkMissListRequest extends Request {
     private String remark;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("SourceIp")
     private String sourceIp;
 
@@ -58,6 +62,7 @@ public class QueryGroupedSecurityEventMarkMissListRequest extends Request {
         this.lang = builder.lang;
         this.pageSize = builder.pageSize;
         this.remark = builder.remark;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.sourceIp = builder.sourceIp;
     }
 
@@ -124,6 +129,13 @@ public class QueryGroupedSecurityEventMarkMissListRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return sourceIp
      */
     public String getSourceIp() {
@@ -138,6 +150,7 @@ public class QueryGroupedSecurityEventMarkMissListRequest extends Request {
         private String lang; 
         private Integer pageSize; 
         private String remark; 
+        private Long resourceDirectoryAccountId; 
         private String sourceIp; 
 
         private Builder() {
@@ -153,11 +166,12 @@ public class QueryGroupedSecurityEventMarkMissListRequest extends Request {
             this.lang = request.lang;
             this.pageSize = request.pageSize;
             this.remark = request.remark;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.sourceIp = request.sourceIp;
         } 
 
         /**
-         * <p>The number of the page to return. Default value: <strong>1</strong>.</p>
+         * <p>The page number of the page to return. Default value: <strong>1</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -171,8 +185,8 @@ public class QueryGroupedSecurityEventMarkMissListRequest extends Request {
         /**
          * <p>The handling method. Valid values:</p>
          * <ul>
-         * <li><strong>1</strong>: Automatically Added to Whitelist</li>
-         * <li><strong>2</strong>: Defense Without Notification</li>
+         * <li><strong>1</strong>: automatic whitelisting</li>
+         * <li><strong>2</strong>: defense only without notification</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -185,7 +199,7 @@ public class QueryGroupedSecurityEventMarkMissListRequest extends Request {
         }
 
         /**
-         * <p>The name of the alert event. The value indicates a subtype.</p>
+         * <p>The name of the alert event (subtype).</p>
          * 
          * <strong>example:</strong>
          * <p>Login with unusual location</p>
@@ -197,7 +211,7 @@ public class QueryGroupedSecurityEventMarkMissListRequest extends Request {
         }
 
         /**
-         * <p>The ID of the request source. Set the value to sas.</p>
+         * <p>The source of the request. Set the value to sas.</p>
          * 
          * <strong>example:</strong>
          * <p>sas</p>
@@ -209,7 +223,7 @@ public class QueryGroupedSecurityEventMarkMissListRequest extends Request {
         }
 
         /**
-         * <p>The language of the content within the request and response. Default value: <strong>zh</strong>. Valid values:</p>
+         * <p>The language of the request and response. Default value: <strong>zh</strong>. Valid values:</p>
          * <ul>
          * <li><strong>zh</strong>: Chinese</li>
          * <li><strong>en</strong>: English</li>
@@ -225,7 +239,7 @@ public class QueryGroupedSecurityEventMarkMissListRequest extends Request {
         }
 
         /**
-         * <p>The number of entries to return on each page. Default value: <strong>20</strong>.</p>
+         * <p>The number of whitelist rules to return on each page during paging. Default value: <strong>20</strong>, which indicates that 20 whitelist rules are displayed on each page in a paged query.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -237,12 +251,12 @@ public class QueryGroupedSecurityEventMarkMissListRequest extends Request {
         }
 
         /**
-         * <p>The condition that is used to query alert events by asset. You can specify a value of the following types:</p>
+         * <p>The asset search criterion. Valid values:</p>
          * <ul>
-         * <li>The IP address of the asset.</li>
-         * <li>The public IP address of the asset.</li>
-         * <li>The private IP address of the asset.</li>
-         * <li>The name of the asset.</li>
+         * <li>asset IP address</li>
+         * <li>public IP address</li>
+         * <li>internal IP address</li>
+         * <li>asset name</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -251,6 +265,21 @@ public class QueryGroupedSecurityEventMarkMissListRequest extends Request {
         public Builder remark(String remark) {
             this.putBodyParameter("Remark", remark);
             this.remark = remark;
+            return this;
+        }
+
+        /**
+         * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

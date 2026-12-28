@@ -171,7 +171,7 @@ public class AddImageEventOperationRequest extends Request {
         } 
 
         /**
-         * <p>The rule conditions in JSON format. Valid keys:</p>
+         * <p>The rule conditions. The value is in JSON format. Valid keys:</p>
          * <ul>
          * <li><strong>condition</strong>: The matching condition.</li>
          * <li><strong>type</strong>: The matching type.</li>
@@ -188,7 +188,7 @@ public class AddImageEventOperationRequest extends Request {
         }
 
         /**
-         * <p>The alert item keyword.</p>
+         * <p>The keyword of the alert item.</p>
          * 
          * <strong>example:</strong>
          * <p>PEM</p>
@@ -200,7 +200,7 @@ public class AddImageEventOperationRequest extends Request {
         }
 
         /**
-         * <p>The alert item name.</p>
+         * <p>The name of the alert item.</p>
          * 
          * <strong>example:</strong>
          * <p>PEM</p>
@@ -212,9 +212,9 @@ public class AddImageEventOperationRequest extends Request {
         }
 
         /**
-         * <p>The alerting type. Valid values:</p>
+         * <p>The Alarm Metric for alerting. Valid values:</p>
          * <ul>
-         * <li><strong>sensitiveFile</strong>: Sensitive files.</li>
+         * <li><strong>sensitiveFile</strong>: Sensitive file.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -227,7 +227,7 @@ public class AddImageEventOperationRequest extends Request {
         }
 
         /**
-         * <p>The note to be added.</p>
+         * <p>The note to add.</p>
          * 
          * <strong>example:</strong>
          * <p>test</p>
@@ -254,7 +254,13 @@ public class AddImageEventOperationRequest extends Request {
         }
 
         /**
-         * ResourceDirectoryAccountId.
+         * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
          */
         public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
             this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
@@ -263,11 +269,11 @@ public class AddImageEventOperationRequest extends Request {
         }
 
         /**
-         * <p>The rule scope in JSON format. Valid keys:</p>
+         * <p>The rule scope. The value is in JSON format. Valid keys:</p>
          * <ul>
          * <li><strong>type</strong>: The scope type.</li>
          * <li><strong>value</strong>: The scope value.<blockquote>
-         * <p>This parameter and <strong>Source</strong> cannot be left empty at the same time. If <strong>Source</strong> is set to <strong>agentless</strong>, this parameter is invalid.</p>
+         * <p>This parameter and <strong>Source</strong> cannot be left empty at the same time. If <strong>Source</strong> is set to <strong>agentless</strong>, this parameter does not take effect.</p>
          * </blockquote>
          * </li>
          * </ul>
@@ -286,7 +292,7 @@ public class AddImageEventOperationRequest extends Request {
          * <ul>
          * <li><strong>image</strong>: Image.</li>
          * <li><strong>agentless</strong>: Agentless detection.<blockquote>
-         * <p>This parameter and <strong>Scenarios</strong> cannot be left empty at the same time. If this parameter is set to <strong>agentless</strong>, the <strong>Scenarios</strong> parameter is invalid.</p>
+         * <p>This parameter and <strong>Scenarios</strong> cannot be left empty at the same time. If this parameter is set to <strong>agentless</strong>, the <strong>Scenarios</strong> parameter does not take effect.</p>
          * </blockquote>
          * </li>
          * </ul>

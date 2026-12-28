@@ -73,7 +73,13 @@ public class GetSasContainerWebDefenseRuleRequest extends Request {
         } 
 
         /**
-         * ResourceDirectoryAccountId.
+         * <p>The ID of the member accounts (Alibaba Cloud account) in the resource folder.</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain the value of this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
          */
         public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
             this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
@@ -84,8 +90,8 @@ public class GetSasContainerWebDefenseRuleRequest extends Request {
         /**
          * <p>The rule ID.</p>
          * <blockquote>
-         * <p>You can call the <a href="~~ListSasContainerWebDefenseRule~~">ListSasContainerWebDefenseRule</a> operation to obtain this parameter.
-         * This parameter is required. If it is not provided, the API returns HTTP 400 with the error code -101.</p>
+         * <p>You can call the <a href="~~ListSasContainerWebDefenseRule~~">ListSasContainerWebDefenseRule</a> operation to obtain the value of this parameter.
+         * This parameter is required. If you do not specify this parameter, the API returns HTTP 400 and the error code -101.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>

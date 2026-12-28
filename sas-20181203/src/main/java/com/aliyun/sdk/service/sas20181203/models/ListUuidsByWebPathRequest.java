@@ -117,7 +117,7 @@ public class ListUuidsByWebPathRequest extends Request {
         } 
 
         /**
-         * <p>The page number of the current page in a paging query.</p>
+         * <p>The page number of the current page for paging in a paged query.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -130,7 +130,7 @@ public class ListUuidsByWebPathRequest extends Request {
         }
 
         /**
-         * <p>The maximum number of entries to return on each page in a paging query.</p>
+         * <p>The maximum number of entries per page for paging in a paged query.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -143,7 +143,13 @@ public class ListUuidsByWebPathRequest extends Request {
         }
 
         /**
-         * ResourceDirectoryAccountId.
+         * <p>The ID of the member accounts in the resource directory folder, which is an Alibaba Cloud account ID.</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
          */
         public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
             this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
@@ -152,10 +158,10 @@ public class ListUuidsByWebPathRequest extends Request {
         }
 
         /**
-         * <p>The type of the web path. Valid values:</p>
+         * <p>The web path type. Valid values:</p>
          * <ul>
-         * <li><strong>def</strong>: Automatically identified by the system.</li>
-         * <li><strong>customize</strong>: Manually added.</li>
+         * <li><strong>def</strong>: automatically identified by the system</li>
+         * <li><strong>customize</strong>: manually added</li>
          * </ul>
          * 
          * <strong>example:</strong>

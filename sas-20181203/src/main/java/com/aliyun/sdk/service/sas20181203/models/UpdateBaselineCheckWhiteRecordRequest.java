@@ -38,6 +38,10 @@ public class UpdateBaselineCheckWhiteRecordRequest extends Request {
     private java.util.List<String> removeContainerUuids;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("Source")
     private String source;
 
@@ -52,6 +56,7 @@ public class UpdateBaselineCheckWhiteRecordRequest extends Request {
         this.reason = builder.reason;
         this.recordId = builder.recordId;
         this.removeContainerUuids = builder.removeContainerUuids;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.source = builder.source;
         this.targetType = builder.targetType;
     }
@@ -105,6 +110,13 @@ public class UpdateBaselineCheckWhiteRecordRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return source
      */
     public String getSource() {
@@ -124,6 +136,7 @@ public class UpdateBaselineCheckWhiteRecordRequest extends Request {
         private String reason; 
         private Long recordId; 
         private java.util.List<String> removeContainerUuids; 
+        private Long resourceDirectoryAccountId; 
         private String source; 
         private String targetType; 
 
@@ -138,6 +151,7 @@ public class UpdateBaselineCheckWhiteRecordRequest extends Request {
             this.reason = request.reason;
             this.recordId = request.recordId;
             this.removeContainerUuids = request.removeContainerUuids;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.source = request.source;
             this.targetType = request.targetType;
         } 
@@ -198,11 +212,26 @@ public class UpdateBaselineCheckWhiteRecordRequest extends Request {
         }
 
         /**
-         * <p>The list of UUIDs of the assets whose container names need to be removed from the whitelist.</p>
+         * <p>The UUIDs of the assets whose container names need to be removed from the whitelist.</p>
          */
         public Builder removeContainerUuids(java.util.List<String> removeContainerUuids) {
             this.putQueryParameter("RemoveContainerUuids", removeContainerUuids);
             this.removeContainerUuids = removeContainerUuids;
+            return this;
+        }
+
+        /**
+         * <p>The ID of the member accounts in the resource folder. The ID is an Alibaba Cloud account ID.</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

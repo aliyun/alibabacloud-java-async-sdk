@@ -34,12 +34,17 @@ public class UpdateHoneypotRequest extends Request {
     @com.aliyun.core.annotation.NameInMap("Meta")
     private String meta;
 
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
     private UpdateHoneypotRequest(Builder builder) {
         super(builder);
         this.honeypotId = builder.honeypotId;
         this.honeypotName = builder.honeypotName;
         this.lang = builder.lang;
         this.meta = builder.meta;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
     }
 
     public static Builder builder() {
@@ -83,11 +88,19 @@ public class UpdateHoneypotRequest extends Request {
         return this.meta;
     }
 
+    /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
     public static final class Builder extends Request.Builder<UpdateHoneypotRequest, Builder> {
         private String honeypotId; 
         private String honeypotName; 
         private String lang; 
         private String meta; 
+        private Long resourceDirectoryAccountId; 
 
         private Builder() {
             super();
@@ -99,12 +112,13 @@ public class UpdateHoneypotRequest extends Request {
             this.honeypotName = request.honeypotName;
             this.lang = request.lang;
             this.meta = request.meta;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
         } 
 
         /**
          * <p>The ID of the honeypot.</p>
          * <blockquote>
-         * <p>You can call the <a href="~~ListHoneypot~~">ListHoneypot</a> operation to obtain the value.</p>
+         * <p>You can call the <a href="~~ListHoneypot~~">ListHoneypot</a> operation to obtain this value.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -148,7 +162,7 @@ public class UpdateHoneypotRequest extends Request {
         /**
          * <p>The custom configuration of the honeypot.</p>
          * <blockquote>
-         * <p>The value of this parameter is derived from the <strong>Template</strong> field returned by the <a href="~~ListAvailableHoneypot~~">ListAvailableHoneypot</a> operation.</p>
+         * <p>This field is derived from the <strong>Template</strong> field returned by the <a href="~~ListAvailableHoneypot~~">ListAvailableHoneypot</a> operation.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -157,6 +171,21 @@ public class UpdateHoneypotRequest extends Request {
         public Builder meta(String meta) {
             this.putQueryParameter("Meta", meta);
             this.meta = meta;
+            return this;
+        }
+
+        /**
+         * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

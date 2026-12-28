@@ -74,6 +74,10 @@ public class UpdateOssScanConfigRequest extends Request {
     private Boolean realTimeIncr;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("ScanDayList")
     private java.util.List<Integer> scanDayList;
 
@@ -101,6 +105,7 @@ public class UpdateOssScanConfigRequest extends Request {
         this.lastModifiedStartTime = builder.lastModifiedStartTime;
         this.name = builder.name;
         this.realTimeIncr = builder.realTimeIncr;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.scanDayList = builder.scanDayList;
         this.source = builder.source;
         this.startTime = builder.startTime;
@@ -218,6 +223,13 @@ public class UpdateOssScanConfigRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return scanDayList
      */
     public java.util.List<Integer> getScanDayList() {
@@ -253,6 +265,7 @@ public class UpdateOssScanConfigRequest extends Request {
         private Long lastModifiedStartTime; 
         private String name; 
         private Boolean realTimeIncr; 
+        private Long resourceDirectoryAccountId; 
         private java.util.List<Integer> scanDayList; 
         private String source; 
         private String startTime; 
@@ -277,6 +290,7 @@ public class UpdateOssScanConfigRequest extends Request {
             this.lastModifiedStartTime = request.lastModifiedStartTime;
             this.name = request.name;
             this.realTimeIncr = request.realTimeIncr;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.scanDayList = request.scanDayList;
             this.source = request.source;
             this.startTime = request.startTime;
@@ -320,7 +334,7 @@ public class UpdateOssScanConfigRequest extends Request {
         }
 
         /**
-         * <p>The maximum number of files to decompress. Valid values: 1 to 1000. If the number of files exceeds the maximum value, the decompression stops. The scan of the decompressed files is not affected.</p>
+         * <p>The maximum number of files to decompress. Minimum value: 1. Maximum value: 1000. If the number of files exceeds the maximum value, the decompression stops. The scan of the decompressed files is not affected.</p>
          * 
          * <strong>example:</strong>
          * <p>100</p>
@@ -332,7 +346,7 @@ public class UpdateOssScanConfigRequest extends Request {
         }
 
         /**
-         * <p>The maximum number of decompression layers for nested compressed files. Valid values: 1 to 5. If the number of layers exceeds the maximum value, the decompression stops. The scan of the decompressed files is not affected.</p>
+         * <p>The maximum number of decompression layers for nested compressed files. Minimum value: 1. Maximum value: 5. If the number of layers exceeds the maximum value, the decompression stops. The scan of the decompressed files is not affected.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -402,7 +416,7 @@ public class UpdateOssScanConfigRequest extends Request {
         }
 
         /**
-         * <p>The list of file name extensions.</p>
+         * <p>The list of file suffixes.</p>
          */
         public Builder keySuffixList(java.util.List<String> keySuffixList) {
             this.putQueryParameter("KeySuffixList", keySuffixList);
@@ -411,7 +425,7 @@ public class UpdateOssScanConfigRequest extends Request {
         }
 
         /**
-         * <p>The start timestamp for the last modification time of the files to be scanned. Unit: milliseconds.</p>
+         * <p>Scans files that were last modified after the specified timestamp. Unit: milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1724301769834</p>
@@ -423,7 +437,7 @@ public class UpdateOssScanConfigRequest extends Request {
         }
 
         /**
-         * <p>The configuration policy name.</p>
+         * <p>The policy name.</p>
          * 
          * <strong>example:</strong>
          * <p>testStrategy</p>
@@ -447,7 +461,22 @@ public class UpdateOssScanConfigRequest extends Request {
         }
 
         /**
-         * <p>The days of the week when scans are performed. A number represents a day of the week.</p>
+         * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+            return this;
+        }
+
+        /**
+         * <p>The days of the week to perform scans. A number represents a day of the week.</p>
          */
         public Builder scanDayList(java.util.List<Integer> scanDayList) {
             this.putQueryParameter("ScanDayList", scanDayList);
@@ -456,7 +485,7 @@ public class UpdateOssScanConfigRequest extends Request {
         }
 
         /**
-         * <p>The service source. Valid values:</p>
+         * <p>The business source. Valid values:</p>
          * <ul>
          * <li><strong>OSS</strong>: OSS.</li>
          * <li><strong>NAS</strong>: NAS.</li>

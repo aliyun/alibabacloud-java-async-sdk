@@ -132,7 +132,7 @@ public class ListVulAutoRepairConfigResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The status code. A value of <strong>200</strong> indicates success, and other values indicate failure. You can use this field to identify the cause of the failure.</p>
+         * <p>The result code. A value of <strong>200</strong> indicates success. Other values indicate failure. You can use this field to identify the cause of the failure.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -184,10 +184,10 @@ public class ListVulAutoRepairConfigResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the request is successful. Valid values:</p>
+         * <p>Indicates whether the request was successful. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: The request is successful.</li>
-         * <li><strong>false</strong>: The request fails.</li>
+         * <li><strong>true</strong>: The request was successful.</li>
+         * <li><strong>false</strong>: The request failed.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -199,7 +199,7 @@ public class ListVulAutoRepairConfigResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The list of configurations for automatically fixable vulnerabilities.</p>
+         * <p>The list of auto-fixable vulnerability configurations.</p>
          */
         public Builder vulAutoRepairConfigList(java.util.List<VulAutoRepairConfigList> vulAutoRepairConfigList) {
             this.vulAutoRepairConfigList = vulAutoRepairConfigList;
@@ -291,7 +291,7 @@ public class ListVulAutoRepairConfigResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The number of configurations for automatically fixable vulnerabilities on the current page.</p>
+             * <p>The number of auto-fixable vulnerability configurations returned on the current page.</p>
              * 
              * <strong>example:</strong>
              * <p>10</p>
@@ -313,7 +313,7 @@ public class ListVulAutoRepairConfigResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of configurations for automatically fixable vulnerabilities to return on each page during paging in a paged query. Default value: <strong>10</strong>, which indicates that 10 configurations for automatically fixable vulnerabilities are displayed on each page.</p>
+             * <p>The number of auto-fixable vulnerability configurations returned per page during paging in a paged query. Default value: <strong>10</strong>, which indicates that 10 auto-fixable vulnerability configurations are displayed per page.</p>
              * 
              * <strong>example:</strong>
              * <p>10</p>
@@ -324,7 +324,7 @@ public class ListVulAutoRepairConfigResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The total number of configurations for automatically fixable vulnerabilities.</p>
+             * <p>The total number of auto-fixable vulnerability configurations returned.</p>
              * 
              * <strong>example:</strong>
              * <p>11</p>
@@ -444,7 +444,7 @@ public class ListVulAutoRepairConfigResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the configuration for the automatically fixable vulnerability.</p>
+             * <p>The ID of the auto-fixable vulnerability configuration.</p>
              * 
              * <strong>example:</strong>
              * <p>37338</p>
@@ -479,8 +479,8 @@ public class ListVulAutoRepairConfigResponseBody extends TeaModel {
             /**
              * <p>The vulnerability type. Valid values:</p>
              * <ul>
-             * <li><strong>cve</strong>: Linux vulnerability.</li>
-             * <li><strong>sys</strong>: Windows vulnerability.</li>
+             * <li><strong>cve</strong>: Linux vulnerability</li>
+             * <li><strong>sys</strong>: Windows vulnerability</li>
              * </ul>
              * 
              * <strong>example:</strong>

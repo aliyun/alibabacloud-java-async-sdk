@@ -117,7 +117,8 @@ public class ListTargetByBatchRequest extends Request {
         } 
 
         /**
-         * <p>The ID of the release batch. This parameter is required. If this parameter is not specified, the service returns a 503 ServiceUnavailable error.</p>
+         * <p>The release batch ID.</p>
+         * <p>This parameter is required. If this parameter is not provided, the service returns a 503 ServiceUnavailable error.</p>
          * 
          * <strong>example:</strong>
          * <p>1371</p>
@@ -129,7 +130,7 @@ public class ListTargetByBatchRequest extends Request {
         }
 
         /**
-         * <p>The page number of the current page in a paging query.</p>
+         * <p>The current page number for paging in a paged query.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -144,9 +145,9 @@ public class ListTargetByBatchRequest extends Request {
         /**
          * <p>The asset selection dimension. Valid values:</p>
          * <ul>
-         * <li><strong>0</strong>: Machine instance.</li>
-         * <li><strong>1</strong>: Machine group.</li>
-         * <li><strong>2</strong>: VPC-connected instance ID.</li>
+         * <li><strong>0</strong>: Server instance</li>
+         * <li><strong>1</strong>: Server group</li>
+         * <li><strong>2</strong>: VPC-connected instance ID</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -159,7 +160,7 @@ public class ListTargetByBatchRequest extends Request {
         }
 
         /**
-         * <p>The maximum number of entries to return on each page in a paging query.</p>
+         * <p>The maximum number of entries per page for paging in a paged query.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -172,7 +173,13 @@ public class ListTargetByBatchRequest extends Request {
         }
 
         /**
-         * ResourceDirectoryAccountId.
+         * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
          */
         public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
             this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);

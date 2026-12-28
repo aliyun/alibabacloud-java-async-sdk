@@ -38,6 +38,10 @@ public class PageImageRegistryRequest extends Request {
     private java.util.List<String> registryTypeNotInList;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("SourceIp")
     private String sourceIp;
 
@@ -48,6 +52,7 @@ public class PageImageRegistryRequest extends Request {
         this.registryNameLike = builder.registryNameLike;
         this.registryTypeInList = builder.registryTypeInList;
         this.registryTypeNotInList = builder.registryTypeNotInList;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.sourceIp = builder.sourceIp;
     }
 
@@ -100,6 +105,13 @@ public class PageImageRegistryRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return sourceIp
      */
     public String getSourceIp() {
@@ -112,6 +124,7 @@ public class PageImageRegistryRequest extends Request {
         private String registryNameLike; 
         private java.util.List<String> registryTypeInList; 
         private java.util.List<String> registryTypeNotInList; 
+        private Long resourceDirectoryAccountId; 
         private String sourceIp; 
 
         private Builder() {
@@ -125,11 +138,12 @@ public class PageImageRegistryRequest extends Request {
             this.registryNameLike = request.registryNameLike;
             this.registryTypeInList = request.registryTypeInList;
             this.registryTypeNotInList = request.registryTypeNotInList;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.sourceIp = request.sourceIp;
         } 
 
         /**
-         * <p>The page number of the current page in a paged query.</p>
+         * <p>The page number of the current page in a paging query.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -141,7 +155,7 @@ public class PageImageRegistryRequest extends Request {
         }
 
         /**
-         * <p>The maximum number of entries per page in a paged query. Default value: 20.</p>
+         * <p>The maximum number of entries to return on each page in a paging query. Default value: 20.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -153,7 +167,7 @@ public class PageImageRegistryRequest extends Request {
         }
 
         /**
-         * <p>The image repository name. Fuzzy match is supported.</p>
+         * <p>The name of the image repository. Fuzzy match is supported.</p>
          * 
          * <strong>example:</strong>
          * <p>asa</p>
@@ -165,7 +179,7 @@ public class PageImageRegistryRequest extends Request {
         }
 
         /**
-         * <p>The list of image repository types to include.</p>
+         * <p>The list of image repository types.</p>
          */
         public Builder registryTypeInList(java.util.List<String> registryTypeInList) {
             this.putBodyParameter("RegistryTypeInList", registryTypeInList);
@@ -179,6 +193,21 @@ public class PageImageRegistryRequest extends Request {
         public Builder registryTypeNotInList(java.util.List<String> registryTypeNotInList) {
             this.putBodyParameter("RegistryTypeNotInList", registryTypeNotInList);
             this.registryTypeNotInList = registryTypeNotInList;
+            return this;
+        }
+
+        /**
+         * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

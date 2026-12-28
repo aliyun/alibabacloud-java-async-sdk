@@ -27,10 +27,15 @@ public class UpdateTargetListByBatchRequest extends Request {
     @com.aliyun.core.annotation.Validation(required = true)
     private java.util.List<OperationList> operationList;
 
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
     private UpdateTargetListByBatchRequest(Builder builder) {
         super(builder);
         this.batchId = builder.batchId;
         this.operationList = builder.operationList;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
     }
 
     public static Builder builder() {
@@ -60,9 +65,17 @@ public class UpdateTargetListByBatchRequest extends Request {
         return this.operationList;
     }
 
+    /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
     public static final class Builder extends Request.Builder<UpdateTargetListByBatchRequest, Builder> {
         private Long batchId; 
         private java.util.List<OperationList> operationList; 
+        private Long resourceDirectoryAccountId; 
 
         private Builder() {
             super();
@@ -72,10 +85,14 @@ public class UpdateTargetListByBatchRequest extends Request {
             super(request);
             this.batchId = request.batchId;
             this.operationList = request.operationList;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
         } 
 
         /**
-         * <p>The ID of the release batch.</p>
+         * <p>The ID of the publish batch.</p>
+         * <blockquote>
+         * <p>You must first call <a href="~~AddPublishBatch~~">AddPublishBatch</a> to create a publish batch and obtain the returned BatchId. The account must also have the BigCustomer qualification, which can be verified by checking the Data.BigCustomer field returned by <a href="~~GetCurrentVersionPublish~~">GetCurrentVersionPublish</a>.</p>
+         * </blockquote>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -94,6 +111,21 @@ public class UpdateTargetListByBatchRequest extends Request {
         public Builder operationList(java.util.List<OperationList> operationList) {
             this.putQueryParameter("OperationList", operationList);
             this.operationList = operationList;
+            return this;
+        }
+
+        /**
+         * <p>The ID of the member account in the resource directory. The ID is an Alibaba Cloud account ID.</p>
+         * <blockquote>
+         * <p>You can call the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 
@@ -226,7 +258,7 @@ public class UpdateTargetListByBatchRequest extends Request {
             }
 
             /**
-             * <p>The VPC-connected instance ID.</p>
+             * <p>The ID of the VPC-connected instance.</p>
              * 
              * <strong>example:</strong>
              * <p>vpc-bp1ow0rm9t92iza******</p>

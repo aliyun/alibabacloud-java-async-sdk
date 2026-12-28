@@ -39,6 +39,10 @@ public class UpdateHoneypotProbeRequest extends Request {
     private String probeId;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("ServiceIpList")
     private java.util.List<String> serviceIpList;
 
@@ -49,6 +53,7 @@ public class UpdateHoneypotProbeRequest extends Request {
         this.lang = builder.lang;
         this.ping = builder.ping;
         this.probeId = builder.probeId;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.serviceIpList = builder.serviceIpList;
     }
 
@@ -101,6 +106,13 @@ public class UpdateHoneypotProbeRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return serviceIpList
      */
     public java.util.List<String> getServiceIpList() {
@@ -113,6 +125,7 @@ public class UpdateHoneypotProbeRequest extends Request {
         private String lang; 
         private Boolean ping; 
         private String probeId; 
+        private Long resourceDirectoryAccountId; 
         private java.util.List<String> serviceIpList; 
 
         private Builder() {
@@ -126,6 +139,7 @@ public class UpdateHoneypotProbeRequest extends Request {
             this.lang = request.lang;
             this.ping = request.ping;
             this.probeId = request.probeId;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.serviceIpList = request.serviceIpList;
         } 
 
@@ -142,7 +156,7 @@ public class UpdateHoneypotProbeRequest extends Request {
         }
 
         /**
-         * <p>The probe name.</p>
+         * <p>The name of the probe.</p>
          * 
          * <strong>example:</strong>
          * <p>svwsx-vpc-4430</p>
@@ -182,9 +196,9 @@ public class UpdateHoneypotProbeRequest extends Request {
         }
 
         /**
-         * <p>The probe ID.</p>
+         * <p>The ID of the probe.</p>
          * <blockquote>
-         * <p>You can call the <a href="~~ListHoneypotProbe~~">ListHoneypotProbe</a> operation to obtain this parameter.</p>
+         * <p>Call the <a href="~~ListHoneypotProbe~~">ListHoneypotProbe</a> operation to obtain this parameter.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -194,6 +208,21 @@ public class UpdateHoneypotProbeRequest extends Request {
         public Builder probeId(String probeId) {
             this.putQueryParameter("ProbeId", probeId);
             this.probeId = probeId;
+            return this;
+        }
+
+        /**
+         * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+         * <blockquote>
+         * <p>Invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

@@ -80,7 +80,7 @@ public class DescribePropertyPortItemResponseBody extends TeaModel {
         } 
 
         /**
-         * PageInfo.
+         * <p>The pagination information.</p>
          */
         public Builder pageInfo(PageInfo pageInfo) {
             this.pageInfo = pageInfo;
@@ -88,7 +88,7 @@ public class DescribePropertyPortItemResponseBody extends TeaModel {
         }
 
         /**
-         * PropertyItems.
+         * <p>The port information.</p>
          */
         public Builder propertyItems(java.util.List<PropertyItems> propertyItems) {
             this.propertyItems = propertyItems;
@@ -96,7 +96,10 @@ public class DescribePropertyPortItemResponseBody extends TeaModel {
         }
 
         /**
-         * RequestId.
+         * <p>The ID of the request.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>7E0618A9-D5EF-4220-9471-C42B5E92719F</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -188,7 +191,10 @@ public class DescribePropertyPortItemResponseBody extends TeaModel {
             } 
 
             /**
-             * Count.
+             * <p>The number of entries returned on the current page in a paging query.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>5</p>
              */
             public Builder count(Integer count) {
                 this.count = count;
@@ -196,7 +202,10 @@ public class DescribePropertyPortItemResponseBody extends TeaModel {
             }
 
             /**
-             * CurrentPage.
+             * <p>The page number of the current page in a paging query.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1</p>
              */
             public Builder currentPage(Integer currentPage) {
                 this.currentPage = currentPage;
@@ -204,7 +213,10 @@ public class DescribePropertyPortItemResponseBody extends TeaModel {
             }
 
             /**
-             * PageSize.
+             * <p>The maximum number of entries per page in a paging query.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>5</p>
              */
             public Builder pageSize(Integer pageSize) {
                 this.pageSize = pageSize;
@@ -212,7 +224,10 @@ public class DescribePropertyPortItemResponseBody extends TeaModel {
             }
 
             /**
-             * TotalCount.
+             * <p>The total number of entries.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>163</p>
              */
             public Builder totalCount(Integer totalCount) {
                 this.totalCount = totalCount;
@@ -292,7 +307,10 @@ public class DescribePropertyPortItemResponseBody extends TeaModel {
             } 
 
             /**
-             * Count.
+             * <p>The number of servers corresponding to the port.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>495</p>
              */
             public Builder count(Integer count) {
                 this.count = count;
@@ -300,7 +318,10 @@ public class DescribePropertyPortItemResponseBody extends TeaModel {
             }
 
             /**
-             * Port.
+             * <p>The listening port number.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>22</p>
              */
             public Builder port(String port) {
                 this.port = port;
@@ -308,7 +329,10 @@ public class DescribePropertyPortItemResponseBody extends TeaModel {
             }
 
             /**
-             * Proto.
+             * <p>The network protocol corresponding to the port.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>tcp</p>
              */
             public Builder proto(String proto) {
                 this.proto = proto;

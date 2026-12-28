@@ -74,7 +74,13 @@ public class DescribePropertyUsageTopRequest extends Request {
         } 
 
         /**
-         * ResourceDirectoryAccountId.
+         * <p>The ID of the member accounts in the resource folder, which is an Alibaba Cloud account ID.</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
          */
         public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
             this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
@@ -83,7 +89,7 @@ public class DescribePropertyUsageTopRequest extends Request {
         }
 
         /**
-         * <p>The Asset Fingerprints type. Valid values:</p>
+         * <p>The type of Asset Fingerprints. Valid values:</p>
          * <ul>
          * <li><strong>port</strong>: port</li>
          * <li><strong>process</strong>: process</li>

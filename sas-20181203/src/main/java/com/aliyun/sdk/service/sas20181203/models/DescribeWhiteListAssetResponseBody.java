@@ -67,7 +67,7 @@ public class DescribeWhiteListAssetResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The information about the servers.</p>
+         * <p>The list of server information.</p>
          */
         public Builder assets(java.util.List<Assets> assets) {
             this.assets = assets;
@@ -75,7 +75,7 @@ public class DescribeWhiteListAssetResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID.</p>
+         * <p>The ID of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>A3D7C47D-3F11-57BB-90E8-E5C20C61****</p>
@@ -209,7 +209,7 @@ public class DescribeWhiteListAssetResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Indicates whether the server can be selected. Valid values:</p>
+             * <p>Specifies whether the server can be selected. Valid values:</p>
              * <ul>
              * <li><strong>0</strong>: no</li>
              * <li><strong>1</strong>: yes</li>
@@ -224,7 +224,7 @@ public class DescribeWhiteListAssetResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The group ID of the server.</p>
+             * <p>The ID of the server group to which the server belongs.</p>
              * 
              * <strong>example:</strong>
              * <p>11028551</p>
@@ -268,7 +268,7 @@ public class DescribeWhiteListAssetResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the server is selected. Valid values:</p>
+             * <p>Specifies whether the server is selected by the policy. Valid values:</p>
              * <ul>
              * <li><strong>0</strong>: no</li>
              * <li><strong>1</strong>: yes</li>

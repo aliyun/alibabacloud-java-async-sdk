@@ -58,6 +58,10 @@ public class UpdateHoneypotProbeBindRequest extends Request {
     private String probeId;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("ServiceIpList")
     private java.util.List<String> serviceIpList;
 
@@ -77,6 +81,7 @@ public class UpdateHoneypotProbeBindRequest extends Request {
         this.pageSize = builder.pageSize;
         this.ports = builder.ports;
         this.probeId = builder.probeId;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.serviceIpList = builder.serviceIpList;
         this.setStatus = builder.setStatus;
     }
@@ -165,6 +170,13 @@ public class UpdateHoneypotProbeBindRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return serviceIpList
      */
     public java.util.List<String> getServiceIpList() {
@@ -189,6 +201,7 @@ public class UpdateHoneypotProbeBindRequest extends Request {
         private Integer pageSize; 
         private String ports; 
         private String probeId; 
+        private Long resourceDirectoryAccountId; 
         private java.util.List<String> serviceIpList; 
         private Integer setStatus; 
 
@@ -208,12 +221,13 @@ public class UpdateHoneypotProbeBindRequest extends Request {
             this.pageSize = request.pageSize;
             this.ports = request.ports;
             this.probeId = request.probeId;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.serviceIpList = request.serviceIpList;
             this.setStatus = request.setStatus;
         } 
 
         /**
-         * <p>The unique ID of the service binding.</p>
+         * <p>The unique ID of the bound service.</p>
          * 
          * <strong>example:</strong>
          * <p>f52e8624-e43c-473c-8312-e0fed384****</p>
@@ -236,8 +250,8 @@ public class UpdateHoneypotProbeBindRequest extends Request {
         /**
          * <p>The service binding type. Valid values:</p>
          * <ul>
-         * <li><strong>forward_honey</strong>: Forwards traffic to a honeypot.</li>
-         * <li><strong>scan_port</strong>: Listens for scans.</li>
+         * <li><strong>forward_honey</strong>: Forward to a honeypot.</li>
+         * <li><strong>scan_port</strong>: Listen for scans.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -250,7 +264,7 @@ public class UpdateHoneypotProbeBindRequest extends Request {
         }
 
         /**
-         * <p>The page number of the page to return. Pages start from page <strong>1</strong>. Default value: <strong>1</strong>.</p>
+         * <p>The page number of the returned page. Pages start from page <strong>1</strong>. Default value: <strong>1</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -264,7 +278,7 @@ public class UpdateHoneypotProbeBindRequest extends Request {
         /**
          * <p>The ID of the honeypot.</p>
          * <blockquote>
-         * <p>You can call the <a href="~~ListHoneypot~~">ListHoneypot</a> operation to retrieve the value.</p>
+         * <p>You can call the <a href="~~ListHoneypot~~">ListHoneypot</a> operation to obtain this value.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -305,9 +319,9 @@ public class UpdateHoneypotProbeBindRequest extends Request {
         }
 
         /**
-         * <p>The maximum number of entries to return on each page in a paged query. Default value: <strong>20</strong>. If you leave this paging parameter empty, 20 entries are returned by default.</p>
+         * <p>The maximum number of entries to return on each page in a paged query. Default value: 20. If you leave this parameter empty, 20 entries are returned during paging.</p>
          * <blockquote>
-         * <p>Do not leave this parameter empty.</p>
+         * <p>Specify a value for PageSize.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -334,7 +348,7 @@ public class UpdateHoneypotProbeBindRequest extends Request {
         /**
          * <p>The ID of the probe.</p>
          * <blockquote>
-         * <p>You can call the <a href="~~ListHoneypotProbe~~">ListHoneypotProbe</a> operation to retrieve the value of this parameter.</p>
+         * <p>You can call the <a href="~~ListHoneypotProbe~~">ListHoneypotProbe</a> operation to obtain this parameter.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -347,7 +361,22 @@ public class UpdateHoneypotProbeBindRequest extends Request {
         }
 
         /**
-         * <p>The list of listener IP addresses.</p>
+         * <p>The ID of the resource folder member accounts (Alibaba Cloud account).</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+            return this;
+        }
+
+        /**
+         * <p>The list of listening IP addresses.</p>
          */
         public Builder serviceIpList(java.util.List<String> serviceIpList) {
             this.putQueryParameter("ServiceIpList", serviceIpList);
@@ -507,7 +536,7 @@ public class UpdateHoneypotProbeBindRequest extends Request {
             }
 
             /**
-             * <p>The ending listening port of the probe.</p>
+             * <p>The end listening port of the probe.</p>
              * 
              * <strong>example:</strong>
              * <p>81</p>
@@ -559,7 +588,7 @@ public class UpdateHoneypotProbeBindRequest extends Request {
             }
 
             /**
-             * <p>The starting listening port of the probe.</p>
+             * <p>The start listening port of the probe.</p>
              * 
              * <strong>example:</strong>
              * <p>81</p>

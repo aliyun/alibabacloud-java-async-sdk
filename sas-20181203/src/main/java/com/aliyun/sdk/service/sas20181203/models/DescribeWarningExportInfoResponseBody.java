@@ -158,7 +158,7 @@ public class DescribeWarningExportInfoResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The number of exported baseline records.</p>
+         * <p>The number of baseline records that have been exported.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -169,7 +169,8 @@ public class DescribeWarningExportInfoResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The status of the export task. Valid values:</p>
+         * <p>The status of the export task.</p>
+         * <p>Valid values:</p>
          * <ul>
          * <li><strong>init</strong>: The export is being initialized.</li>
          * <li><strong>exporting</strong>: The export is in progress.</li>
@@ -218,7 +219,7 @@ public class DescribeWarningExportInfoResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The prompt message for the export result. Fixed value: <strong>successful</strong>, which indicates that the export succeeded.</p>
+         * <p>The message about the export result. Fixed value: <strong>successful</strong>, which indicates that the export succeeded.</p>
          * 
          * <strong>example:</strong>
          * <p>successful</p>
@@ -229,7 +230,7 @@ public class DescribeWarningExportInfoResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The export progress percentage (%).</p>
+         * <p>The export progress in percentage (%).</p>
          * 
          * <strong>example:</strong>
          * <p>100</p>

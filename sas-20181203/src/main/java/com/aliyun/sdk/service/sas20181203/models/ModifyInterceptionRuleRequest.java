@@ -34,6 +34,10 @@ public class ModifyInterceptionRuleRequest extends Request {
     private Long orderIndex;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("RuleId")
     @com.aliyun.core.annotation.Validation(required = true)
     private Long ruleId;
@@ -56,6 +60,7 @@ public class ModifyInterceptionRuleRequest extends Request {
         this.dstTarget = builder.dstTarget;
         this.interceptType = builder.interceptType;
         this.orderIndex = builder.orderIndex;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.ruleId = builder.ruleId;
         this.ruleName = builder.ruleName;
         this.ruleSwitch = builder.ruleSwitch;
@@ -104,6 +109,13 @@ public class ModifyInterceptionRuleRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return ruleId
      */
     public Long getRuleId() {
@@ -136,6 +148,7 @@ public class ModifyInterceptionRuleRequest extends Request {
         private java.util.Map<String, ?> dstTarget; 
         private Integer interceptType; 
         private Long orderIndex; 
+        private Long resourceDirectoryAccountId; 
         private Long ruleId; 
         private String ruleName; 
         private Integer ruleSwitch; 
@@ -151,6 +164,7 @@ public class ModifyInterceptionRuleRequest extends Request {
             this.dstTarget = request.dstTarget;
             this.interceptType = request.interceptType;
             this.orderIndex = request.orderIndex;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.ruleId = request.ruleId;
             this.ruleName = request.ruleName;
             this.ruleSwitch = request.ruleSwitch;
@@ -160,7 +174,7 @@ public class ModifyInterceptionRuleRequest extends Request {
         /**
          * <p>The ID of the container cluster.</p>
          * <blockquote>
-         * <p>You can call the <a href="https://help.aliyun.com/document_detail/182997.html">DescribeGroupedContainerInstances</a> operation to obtain this parameter.</p>
+         * <p>You can call the <a href="https://help.aliyun.com/document_detail/182997.html">DescribeGroupedContainerInstances</a> operation to retrieve this parameter.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -175,7 +189,7 @@ public class ModifyInterceptionRuleRequest extends Request {
         /**
          * <p>The destination object. The metric description is as follows:</p>
          * <ul>
-         * <li>targetId: the ID of the destination object. You can invoke the <a href="~~ListInterceptionTargetPage~~">ListInterceptionTargetPage</a> operation to obtain this parameter.</li>
+         * <li>targetId: the ID of the destination object. You can invoke the <a href="~~ListInterceptionTargetPage~~">ListInterceptionTargetPage</a> operation to retrieve this parameter.</li>
          * <li>ports: the list of destination port ranges.</li>
          * </ul>
          * 
@@ -190,11 +204,11 @@ public class ModifyInterceptionRuleRequest extends Request {
         }
 
         /**
-         * <p>The interception mode. Valid values:</p>
+         * <p>The Block Mode. Valid values:</p>
          * <ul>
          * <li><strong>1</strong>: Block Mode</li>
-         * <li><strong>2</strong>: Alert mode</li>
-         * <li><strong>3</strong>: Allow mode.</li>
+         * <li><strong>2</strong>: alert mode</li>
+         * <li><strong>3</strong>: allow mode</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -207,7 +221,7 @@ public class ModifyInterceptionRuleRequest extends Request {
         }
 
         /**
-         * <p>The priority of the rule. The priority ranges from 1 to 1000. A smaller number indicates a higher priority.</p>
+         * <p>The priority of the rule. Valid values: 1 to 1000. A smaller value indicates a higher priority.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -215,6 +229,21 @@ public class ModifyInterceptionRuleRequest extends Request {
         public Builder orderIndex(Long orderIndex) {
             this.putQueryParameter("OrderIndex", orderIndex);
             this.orderIndex = orderIndex;
+            return this;
+        }
+
+        /**
+         * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to retrieve this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 
@@ -247,7 +276,7 @@ public class ModifyInterceptionRuleRequest extends Request {
          * <p>The switch status of the rule. Valid values:</p>
          * <ul>
          * <li><strong>1</strong>: enabled</li>
-         * <li><strong>0</strong>: disabled.</li>
+         * <li><strong>0</strong>: disabled</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -262,7 +291,7 @@ public class ModifyInterceptionRuleRequest extends Request {
         /**
          * <p>The source rule object. The metric description is as follows:</p>
          * <ul>
-         * <li>targetId: the ID of the source object. You can invoke the <a href="~~ListInterceptionTargetPage~~">ListInterceptionTargetPage</a> operation to obtain this parameter.</li>
+         * <li>targetId: the ID of the source object. You can invoke the <a href="~~ListInterceptionTargetPage~~">ListInterceptionTargetPage</a> operation to retrieve this parameter.</li>
          * </ul>
          * 
          * <strong>example:</strong>

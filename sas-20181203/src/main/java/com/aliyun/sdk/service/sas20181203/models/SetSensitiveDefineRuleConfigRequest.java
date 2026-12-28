@@ -26,6 +26,10 @@ public class SetSensitiveDefineRuleConfigRequest extends Request {
     private Integer enableNewRule;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("Source")
     private String source;
 
@@ -33,6 +37,7 @@ public class SetSensitiveDefineRuleConfigRequest extends Request {
         super(builder);
         this.config = builder.config;
         this.enableNewRule = builder.enableNewRule;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.source = builder.source;
     }
 
@@ -64,6 +69,13 @@ public class SetSensitiveDefineRuleConfigRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return source
      */
     public String getSource() {
@@ -73,6 +85,7 @@ public class SetSensitiveDefineRuleConfigRequest extends Request {
     public static final class Builder extends Request.Builder<SetSensitiveDefineRuleConfigRequest, Builder> {
         private String config; 
         private Integer enableNewRule; 
+        private Long resourceDirectoryAccountId; 
         private String source; 
 
         private Builder() {
@@ -83,14 +96,15 @@ public class SetSensitiveDefineRuleConfigRequest extends Request {
             super(request);
             this.config = request.config;
             this.enableNewRule = request.enableNewRule;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.source = request.source;
         } 
 
         /**
-         * <p>The configurations of the custom check rule. The value is in the JSON format. Valid values of keys:</p>
+         * <p>The custom rule configuration. The key can be set to the following values:</p>
          * <ul>
-         * <li><strong>classKey</strong>: the category keyword of the check rule.</li>
-         * <li><strong>ruleList</strong>: the keyword of the check rule.</li>
+         * <li><strong>classKey</strong>: the keyword of the check item category.</li>
+         * <li><strong>ruleList</strong>: the keyword of the rule.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -103,10 +117,12 @@ public class SetSensitiveDefineRuleConfigRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to enable the new ruled for automatic check only on agentless detection. Valid values:</p>
+         * <p>Specifies whether to enable automatic checks for new rules. This parameter takes effect only for agentless checks. Valid values:</p>
          * <ul>
-         * <li><strong>0</strong>: no.</li>
-         * <li><strong>1</strong>: yes.</li>
+         * <li><p><strong>0</strong>: disabled.</p>
+         * </li>
+         * <li><p><strong>1</strong>: enabled.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -119,10 +135,25 @@ public class SetSensitiveDefineRuleConfigRequest extends Request {
         }
 
         /**
-         * <p>The source of the check rules. Valid values:</p>
+         * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+            return this;
+        }
+
+        /**
+         * <p>The source of the sensitive file check item. Valid values:</p>
          * <ul>
          * <li><strong>image</strong>: image.</li>
-         * <li><strong>agentless</strong>: agentless detection.</li>
+         * <li><strong>agentless</strong>: agentless.</li>
          * </ul>
          * 
          * <strong>example:</strong>

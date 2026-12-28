@@ -130,7 +130,7 @@ public class CreateHoneypotNodeResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The information about the created honeypot management node.</p>
+         * <p>The honeypot management node information.</p>
          */
         public Builder honeypotNode(HoneypotNode honeypotNode) {
             this.honeypotNode = honeypotNode;

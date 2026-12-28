@@ -103,10 +103,13 @@ public class DescribeSecurityStatInfoRequest extends Request {
         }
 
         /**
-         * <p>The ID of the member account. This parameter is used for the multi-account security control feature of Security Center to query the security information of other member accounts in the resource directory.</p>
+         * <p>The ID of the member accounts (Alibaba Cloud account) in the resource folder.</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * </blockquote>
          * 
          * <strong>example:</strong>
-         * <p>12345</p>
+         * <p>127608589417****</p>
          */
         public Builder resourceDirectoryAccountId(String resourceDirectoryAccountId) {
             this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
@@ -115,7 +118,7 @@ public class DescribeSecurityStatInfoRequest extends Request {
         }
 
         /**
-         * <p>The source IP address.</p>
+         * <p>The source IP address of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>1.2.XX.XX</p>

@@ -191,7 +191,7 @@ public class DescribeVpcHoneyPotListResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The number of entries returned on the current page during paging for a paged query.</p>
+             * <p>The paging information indicating the number of entries returned on the current page in a paged query.</p>
              * 
              * <strong>example:</strong>
              * <p>2</p>
@@ -202,7 +202,7 @@ public class DescribeVpcHoneyPotListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The page number of the current page during paging for a paged query.</p>
+             * <p>The paging information indicating the page number of the current page in a paged query.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -213,7 +213,7 @@ public class DescribeVpcHoneyPotListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The maximum number of entries returned per page during paging for a paged query.</p>
+             * <p>The paging information indicating the maximum number of entries returned on each page in a paged query.</p>
              * 
              * <strong>example:</strong>
              * <p>20</p>
@@ -540,7 +540,7 @@ public class DescribeVpcHoneyPotListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time to create a VPC-connected instance. Unit: milliseconds.</p>
+             * <p>The time when the system starts to create a VPC-connected instance. Unit: milliseconds.</p>
              * 
              * <strong>example:</strong>
              * <p>1607365213000</p>
@@ -595,12 +595,12 @@ public class DescribeVpcHoneyPotListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The cloud honeypot instance status. Valid values:</p>
+             * <p>The instance status of the cloud honeypot. Valid values:</p>
              * <ul>
              * <li><strong>pending</strong>: Creating.</li>
-             * <li><strong>deleting</strong>: In delete state.</li>
-             * <li><strong>off</strong>: Shutdown.</li>
-             * <li><strong>suspending</strong>: In pause state.</li>
+             * <li><strong>deleting</strong>: delete</li>
+             * <li><strong>off</strong>: shutdown</li>
+             * <li><strong>suspending</strong>: pause</li>
              * <li><strong>on</strong>: Enabled.</li>
              * </ul>
              * 
@@ -648,7 +648,7 @@ public class DescribeVpcHoneyPotListResponseBody extends TeaModel {
             /**
              * <p>The region ID of the VPC where the cloud honeypot instance resides.</p>
              * <blockquote>
-             * <p>For the mappings between region IDs and region names, see <a href="https://help.aliyun.com/document_detail/40654.html">Regions and zones</a>.</p>
+             * <p>For the mappings between region IDs and region names, refer to <a href="https://help.aliyun.com/document_detail/40654.html">Regions and zones</a>.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -662,7 +662,7 @@ public class DescribeVpcHoneyPotListResponseBody extends TeaModel {
             /**
              * <p>The status of the VPC-connected instance. Valid values:</p>
              * <ul>
-             * <li><strong>Available</strong>: Active (running normally).</li>
+             * <li><strong>Available</strong>: active (Normal operating status).</li>
              * <li><strong>Pending</strong>: Configuring.</li>
              * </ul>
              * 

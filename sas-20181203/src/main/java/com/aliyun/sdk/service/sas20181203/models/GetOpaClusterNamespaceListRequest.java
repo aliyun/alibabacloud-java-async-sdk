@@ -115,7 +115,10 @@ public class GetOpaClusterNamespaceListRequest extends Request {
         } 
 
         /**
-         * <p>The ID of the cluster to query. You can call the <a href="~~DescribeGroupedContainerInstances~~">DescribeGroupedContainerInstances</a> operation to obtain this value.</p>
+         * <p>The ID of the cluster to query.</p>
+         * <blockquote>
+         * <p>You can call the <a href="~~DescribeGroupedContainerInstances~~">DescribeGroupedContainerInstances</a> operation to obtain this parameter.</p>
+         * </blockquote>
          * 
          * <strong>example:</strong>
          * <p>ca0faf43e33904ecbb6c695df7906****</p>
@@ -127,7 +130,7 @@ public class GetOpaClusterNamespaceListRequest extends Request {
         }
 
         /**
-         * <p>The number of the current page in a paging query.</p>
+         * <p>The page number of the current page during paging for a paged query.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -151,7 +154,7 @@ public class GetOpaClusterNamespaceListRequest extends Request {
         }
 
         /**
-         * <p>The maximum number of entries to return per page in a paging query. Default value: <strong>20</strong>.</p>
+         * <p>The maximum number of entries to return on each page during paging for a paged query. Default value: <strong>20</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -163,7 +166,13 @@ public class GetOpaClusterNamespaceListRequest extends Request {
         }
 
         /**
-         * ResourceDirectoryAccountId.
+         * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
          */
         public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
             this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);

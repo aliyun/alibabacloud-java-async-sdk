@@ -174,10 +174,14 @@ public class DeleteFileProtectClientRuleRequest extends Request {
         /**
          * <p>The alert notification level. Valid values:</p>
          * <ul>
-         * <li>0: no alert</li>
-         * <li>1: reminder</li>
-         * <li>2: suspicious</li>
-         * <li>3: high-risk</li>
+         * <li><p>0: Does not generate an alert.</p>
+         * </li>
+         * <li><p>1: Reminder.</p>
+         * </li>
+         * <li><p>2: Suspicious.</p>
+         * </li>
+         * <li><p>3: High-risk.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -222,8 +226,8 @@ public class DeleteFileProtectClientRuleRequest extends Request {
         /**
          * <p>The operating system type. Valid values:</p>
          * <ul>
-         * <li><strong>windows</strong>: Windows</li>
-         * <li><strong>linux</strong>: Linux</li>
+         * <li><strong>windows</strong>: Windows.</li>
+         * <li><strong>linux</strong>: Linux.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -236,7 +240,13 @@ public class DeleteFileProtectClientRuleRequest extends Request {
         }
 
         /**
-         * ResourceDirectoryAccountId.
+         * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to retrieve this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
          */
         public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
             this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
@@ -247,9 +257,9 @@ public class DeleteFileProtectClientRuleRequest extends Request {
         /**
          * <p>The action to be performed by the policy. Valid values:</p>
          * <ul>
-         * <li><strong>monitor</strong>: alert</li>
-         * <li><strong>block</strong>: block</li>
-         * <li><strong>pass</strong>: allow</li>
+         * <li><strong>monitor</strong>: Generates an alert.</li>
+         * <li><strong>block</strong>: Blocks the request.</li>
+         * <li><strong>pass</strong>: Allows the request.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -262,7 +272,7 @@ public class DeleteFileProtectClientRuleRequest extends Request {
         }
 
         /**
-         * <p>The name of the rule.</p>
+         * <p>The name of the configuration rule.</p>
          * 
          * <strong>example:</strong>
          * <p>text-001</p>
@@ -274,7 +284,7 @@ public class DeleteFileProtectClientRuleRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to select all items.</p>
+         * <p>Specifies whether to select all.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

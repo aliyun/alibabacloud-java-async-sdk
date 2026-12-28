@@ -22,6 +22,10 @@ public class ValidateHcWarningsRequest extends Request {
     private String checkIds;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("RiskIds")
     private String riskIds;
 
@@ -36,6 +40,7 @@ public class ValidateHcWarningsRequest extends Request {
     private ValidateHcWarningsRequest(Builder builder) {
         super(builder);
         this.checkIds = builder.checkIds;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.riskIds = builder.riskIds;
         this.status = builder.status;
         this.uuids = builder.uuids;
@@ -62,6 +67,13 @@ public class ValidateHcWarningsRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return riskIds
      */
     public String getRiskIds() {
@@ -84,6 +96,7 @@ public class ValidateHcWarningsRequest extends Request {
 
     public static final class Builder extends Request.Builder<ValidateHcWarningsRequest, Builder> {
         private String checkIds; 
+        private Long resourceDirectoryAccountId; 
         private String riskIds; 
         private Integer status; 
         private String uuids; 
@@ -95,6 +108,7 @@ public class ValidateHcWarningsRequest extends Request {
         private Builder(ValidateHcWarningsRequest request) {
             super(request);
             this.checkIds = request.checkIds;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.riskIds = request.riskIds;
             this.status = request.status;
             this.uuids = request.uuids;
@@ -103,8 +117,8 @@ public class ValidateHcWarningsRequest extends Request {
         /**
          * <p>The IDs of the check items. Separate multiple IDs with commas (,).</p>
          * <blockquote>
-         * <p>You can call the <a href="https://help.aliyun.com/document_detail/116179.html">DescribeCheckWarningSummary</a> operation to obtain the IDs of the check items.
-         * Note: You must specify at least one of RiskIds and CheckIds. Otherwise, the API returns the HcIllegalParameter error.</p>
+         * <p>You can call the <a href="https://help.aliyun.com/document_detail/116179.html">DescribeCheckWarningSummary</a> operation to obtain the check item IDs.
+         * Note: You must specify at least one of RiskIds and CheckIds. Otherwise, the API returns an HcIllegalParameter error.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -117,10 +131,25 @@ public class ValidateHcWarningsRequest extends Request {
         }
 
         /**
-         * <p>The list of IDs of the risk items to be verified. Separate multiple IDs with commas (,).</p>
+         * <p>The ID of the member accounts in the resource folder. The member accounts are Alibaba Cloud accounts.</p>
          * <blockquote>
-         * <p>You can call the <a href="~~DescribeCheckWarnings~~">DescribeCheckWarnings</a> operation to obtain the parameter value.
-         * Note: You must specify at least one of RiskIds and CheckIds. Otherwise, the API returns the HcIllegalParameter error.</p>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+            return this;
+        }
+
+        /**
+         * <p>The IDs of the risk items to be verified. Separate multiple IDs with commas (,).</p>
+         * <blockquote>
+         * <p>You can call the <a href="~~DescribeCheckWarnings~~">DescribeCheckWarnings</a> operation to obtain this parameter.
+         * Note: You must specify at least one of RiskIds and CheckIds. Otherwise, the API returns an HcIllegalParameter error.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -133,7 +162,7 @@ public class ValidateHcWarningsRequest extends Request {
         }
 
         /**
-         * <p>The status of the check items. Valid values:</p>
+         * <p>The status of the verified check item. Valid values:</p>
          * <ul>
          * <li><p>1: Failed.</p>
          * </li>

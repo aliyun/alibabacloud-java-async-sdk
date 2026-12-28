@@ -115,7 +115,7 @@ public class DescribePropertyProcItemRequest extends Request {
         } 
 
         /**
-         * <p>The current page number for a paging query.</p>
+         * <p>The page number of the current page returned during paging for a paged query.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -151,7 +151,7 @@ public class DescribePropertyProcItemRequest extends Request {
         }
 
         /**
-         * <p>The maximum number of entries to return per page for a paging query.</p>
+         * <p>The maximum number of entries to return per page during paging for a paged query.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -163,7 +163,13 @@ public class DescribePropertyProcItemRequest extends Request {
         }
 
         /**
-         * ResourceDirectoryAccountId.
+         * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
          */
         public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
             this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);

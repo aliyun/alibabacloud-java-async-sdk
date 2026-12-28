@@ -29,11 +29,16 @@ public class UpgradeHoneypotNodeRequest extends Request {
     @com.aliyun.core.annotation.NameInMap("NodeId")
     private String nodeId;
 
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
     private UpgradeHoneypotNodeRequest(Builder builder) {
         super(builder);
         this.allowHoneypotAccessInternet = builder.allowHoneypotAccessInternet;
         this.lang = builder.lang;
         this.nodeId = builder.nodeId;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
     }
 
     public static Builder builder() {
@@ -70,10 +75,18 @@ public class UpgradeHoneypotNodeRequest extends Request {
         return this.nodeId;
     }
 
+    /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
     public static final class Builder extends Request.Builder<UpgradeHoneypotNodeRequest, Builder> {
         private Boolean allowHoneypotAccessInternet; 
         private String lang; 
         private String nodeId; 
+        private Long resourceDirectoryAccountId; 
 
         private Builder() {
             super();
@@ -84,10 +97,11 @@ public class UpgradeHoneypotNodeRequest extends Request {
             this.allowHoneypotAccessInternet = request.allowHoneypotAccessInternet;
             this.lang = request.lang;
             this.nodeId = request.nodeId;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
         } 
 
         /**
-         * <p>Specifies whether to allow honeypots to access the Internet. Valid values:</p>
+         * <p>Specifies whether to allow the honeypot to access the Internet. Valid values:</p>
          * <ul>
          * <li><strong>true</strong>: Allowed.</li>
          * <li><strong>false</strong>: Not allowed.</li>
@@ -103,10 +117,10 @@ public class UpgradeHoneypotNodeRequest extends Request {
         }
 
         /**
-         * <p>The language of the request and response messages. Valid values:</p>
+         * <p>The language of the request and response.</p>
          * <ul>
-         * <li><strong>zh</strong>: Chinese.</li>
-         * <li><strong>en</strong>: English.</li>
+         * <li><strong>zh</strong>: Chinese</li>
+         * <li><strong>en</strong>: English</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -119,7 +133,7 @@ public class UpgradeHoneypotNodeRequest extends Request {
         }
 
         /**
-         * <p>The ID of the management node to upgrade.</p>
+         * <p>The ID of the management node to be upgraded.</p>
          * <blockquote>
          * <p>You can call the <a href="~~ListHoneypotNode~~">ListHoneypotNode</a> operation to obtain this parameter.
          * Note: This parameter is actually required. If it is not provided, the API returns InvalidParam(400).</p>
@@ -131,6 +145,21 @@ public class UpgradeHoneypotNodeRequest extends Request {
         public Builder nodeId(String nodeId) {
             this.putQueryParameter("NodeId", nodeId);
             this.nodeId = nodeId;
+            return this;
+        }
+
+        /**
+         * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

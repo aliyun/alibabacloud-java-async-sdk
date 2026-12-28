@@ -106,7 +106,7 @@ public class UpdateImageEventOperationResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The status code returned by the API request.</p>
+         * <p>The status code returned.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -136,7 +136,7 @@ public class UpdateImageEventOperationResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The unique request ID.</p>
+         * <p>The ID of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>7532B7EE-7CE7-5F4D-BF04-B12447DD****</p>
@@ -147,7 +147,7 @@ public class UpdateImageEventOperationResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The status of the request response. Valid values:</p>
+         * <p>The status of the response. Valid values:</p>
          * <ul>
          * <li><strong>true</strong>: The request was successful.</li>
          * <li><strong>false</strong>: The request failed.</li>
@@ -207,7 +207,7 @@ public class UpdateImageEventOperationResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The ID of the alert handling rule, which is the same as the alert handling rule ID in the request parameters.</p>
+             * <p>The ID of the alert handling rule, which is the same as the ID specified in the request.</p>
              * 
              * <strong>example:</strong>
              * <p>67429</p>

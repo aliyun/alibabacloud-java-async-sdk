@@ -141,7 +141,7 @@ public class DescribeSuspEventQuaraFilesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The maximum number of quarantined files returned per page.</p>
+         * <p>The maximum number of quarantined files returned on each page.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -442,7 +442,7 @@ public class DescribeSuspEventQuaraFilesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The instance ID of the asset.</p>
+             * <p>The asset instance ID.</p>
              * 
              * <strong>example:</strong>
              * <p>i-2ze9t1qp36n1436m****</p>
@@ -453,7 +453,7 @@ public class DescribeSuspEventQuaraFilesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the server where the quarantined file resides.</p>
+             * <p>The name of the server where the quarantined file is located.</p>
              * 
              * <strong>example:</strong>
              * <p>iZwz98dkiw3vbrtqrt5v****</p>
@@ -464,7 +464,7 @@ public class DescribeSuspEventQuaraFilesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The public IP address of the server where the quarantined file resides.</p>
+             * <p>The public IP address of the server where the quarantined file is located.</p>
              * 
              * <strong>example:</strong>
              * <p>47.XX.XX.131</p>
@@ -475,7 +475,7 @@ public class DescribeSuspEventQuaraFilesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The private IP address of the server where the quarantined file resides.</p>
+             * <p>The private IP address of the server where the quarantined file is located.</p>
              * 
              * <strong>example:</strong>
              * <p>192.168.XX.XX</p>
@@ -486,7 +486,7 @@ public class DescribeSuspEventQuaraFilesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The public IP address of the server where the quarantined file resides.</p>
+             * <p>The public IP address of the server where the quarantined file is located.</p>
              * 
              * <strong>example:</strong>
              * <p>47.XX.XX.131</p>
@@ -546,8 +546,8 @@ public class DescribeSuspEventQuaraFilesResponseBody extends TeaModel {
              * <li><strong>quaraFailed</strong>: Quarantine failed.</li>
              * <li><strong>quaraDone</strong>: Quarantine succeeded.</li>
              * <li><strong>quaraing</strong>: Quarantining.</li>
-             * <li><strong>rollbackFailed</strong>: Restore failed.</li>
-             * <li><strong>rollbackDone</strong>: Restore succeeded.</li>
+             * <li><strong>rollbackFailed</strong>: Restoration failed.</li>
+             * <li><strong>rollbackDone</strong>: Restoration succeeded.</li>
              * <li><strong>rollbacking</strong>: Restoring.</li>
              * </ul>
              * 

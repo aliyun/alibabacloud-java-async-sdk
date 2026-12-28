@@ -27,10 +27,15 @@ public class UpdateAttackPathSensitiveAssetConfigRequest extends Request {
     @com.aliyun.core.annotation.Validation(required = true)
     private String attackPathSensitiveAssetConfigId;
 
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
     private UpdateAttackPathSensitiveAssetConfigRequest(Builder builder) {
         super(builder);
         this.attackPathAssetList = builder.attackPathAssetList;
         this.attackPathSensitiveAssetConfigId = builder.attackPathSensitiveAssetConfigId;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
     }
 
     public static Builder builder() {
@@ -60,9 +65,17 @@ public class UpdateAttackPathSensitiveAssetConfigRequest extends Request {
         return this.attackPathSensitiveAssetConfigId;
     }
 
+    /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
     public static final class Builder extends Request.Builder<UpdateAttackPathSensitiveAssetConfigRequest, Builder> {
         private java.util.List<AttackPathAssetList> attackPathAssetList; 
         private String attackPathSensitiveAssetConfigId; 
+        private Long resourceDirectoryAccountId; 
 
         private Builder() {
             super();
@@ -72,6 +85,7 @@ public class UpdateAttackPathSensitiveAssetConfigRequest extends Request {
             super(request);
             this.attackPathAssetList = request.attackPathAssetList;
             this.attackPathSensitiveAssetConfigId = request.attackPathSensitiveAssetConfigId;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
         } 
 
         /**
@@ -94,6 +108,21 @@ public class UpdateAttackPathSensitiveAssetConfigRequest extends Request {
         public Builder attackPathSensitiveAssetConfigId(String attackPathSensitiveAssetConfigId) {
             this.putQueryParameter("AttackPathSensitiveAssetConfigId", attackPathSensitiveAssetConfigId);
             this.attackPathSensitiveAssetConfigId = attackPathSensitiveAssetConfigId;
+            return this;
+        }
+
+        /**
+         * <p>The ID of the member accounts in the resource folder (Alibaba Cloud accounts).</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 
@@ -203,7 +232,7 @@ public class UpdateAttackPathSensitiveAssetConfigRequest extends Request {
             /**
              * <p>The subtype of the cloud service asset.</p>
              * <blockquote>
-             * <p>You can call <a href="~~ListCloudAssetInstances~~">ListCloudAssetInstances</a> to query the subtype of the cloud service asset.</p>
+             * <p>You can call the <a href="~~ListCloudAssetInstances~~">ListCloudAssetInstances</a> operation to query the subtype of the cloud service asset.</p>
              * </blockquote>
              * <p>This parameter is required.</p>
              * 
@@ -218,7 +247,7 @@ public class UpdateAttackPathSensitiveAssetConfigRequest extends Request {
             /**
              * <p>The type of the cloud service asset.</p>
              * <blockquote>
-             * <p>You can call <a href="~~ListCloudAssetInstances~~">ListCloudAssetInstances</a> to query the type of the cloud service asset.</p>
+             * <p>You can call the <a href="~~ListCloudAssetInstances~~">ListCloudAssetInstances</a> operation to query the type of the cloud service asset.</p>
              * </blockquote>
              * <p>This parameter is required.</p>
              * 
@@ -233,7 +262,7 @@ public class UpdateAttackPathSensitiveAssetConfigRequest extends Request {
             /**
              * <p>Instance ID of the cloud service asset instance.</p>
              * <blockquote>
-             * <p>You can call <a href="~~ListCloudAssetInstances~~">ListCloudAssetInstances</a> to query instance ID of the cloud service asset instance.</p>
+             * <p>You can call the <a href="~~ListCloudAssetInstances~~">ListCloudAssetInstances</a> operation to query instance ID of the cloud service asset instance.</p>
              * </blockquote>
              * <p>This parameter is required.</p>
              * 
@@ -248,7 +277,7 @@ public class UpdateAttackPathSensitiveAssetConfigRequest extends Request {
             /**
              * <p>The region ID of the cloud service asset instance.</p>
              * <blockquote>
-             * <p>You can call <a href="~~ListCloudAssetInstances~~">ListCloudAssetInstances</a> to query the region ID of the cloud service asset instance.</p>
+             * <p>You can call the <a href="~~ListCloudAssetInstances~~">ListCloudAssetInstances</a> operation to query the region ID of the cloud service asset instance.</p>
              * </blockquote>
              * <p>This parameter is required.</p>
              * 
@@ -263,7 +292,7 @@ public class UpdateAttackPathSensitiveAssetConfigRequest extends Request {
             /**
              * <p>The vendor of the cloud service asset.</p>
              * <blockquote>
-             * <p>You can call <a href="~~ListCloudAssetInstances~~">ListCloudAssetInstances</a> to query the vendor of the cloud service asset.</p>
+             * <p>You can call the <a href="~~ListCloudAssetInstances~~">ListCloudAssetInstances</a> operation to query the vendor of the cloud service asset.</p>
              * </blockquote>
              * <p>This parameter is required.</p>
              * 

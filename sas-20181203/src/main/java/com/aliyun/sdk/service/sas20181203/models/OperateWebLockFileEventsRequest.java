@@ -32,11 +32,16 @@ public class OperateWebLockFileEventsRequest extends Request {
     @com.aliyun.core.annotation.Validation(required = true)
     private String operationCode;
 
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
     private OperateWebLockFileEventsRequest(Builder builder) {
         super(builder);
         this.dealAll = builder.dealAll;
         this.eventIds = builder.eventIds;
         this.operationCode = builder.operationCode;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
     }
 
     public static Builder builder() {
@@ -73,10 +78,18 @@ public class OperateWebLockFileEventsRequest extends Request {
         return this.operationCode;
     }
 
+    /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
     public static final class Builder extends Request.Builder<OperateWebLockFileEventsRequest, Builder> {
         private Integer dealAll; 
         private java.util.List<Long> eventIds; 
         private String operationCode; 
+        private Long resourceDirectoryAccountId; 
 
         private Builder() {
             super();
@@ -87,13 +100,14 @@ public class OperateWebLockFileEventsRequest extends Request {
             this.dealAll = request.dealAll;
             this.eventIds = request.eventIds;
             this.operationCode = request.operationCode;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
         } 
 
         /**
-         * <p>Specifies whether to handle all alert events. Valid values:</p>
+         * <p>Specifies whether to process all events. Valid values:</p>
          * <ul>
-         * <li><strong>1</strong>: yes</li>
-         * <li><strong>0</strong>: no.</li>
+         * <li><strong>1</strong>: Yes.</li>
+         * <li><strong>0</strong>: No.</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 
@@ -117,13 +131,13 @@ public class OperateWebLockFileEventsRequest extends Request {
         }
 
         /**
-         * <p>The method to handle the alert event. Valid values:</p>
+         * <p>Specifies the processing method for the alert event. Valid values:</p>
          * <ul>
-         * <li><strong>mark_mis_info</strong>: marks the alert as a false positive</li>
-         * <li><strong>rm_mark_mis_info</strong>: unmarks the false positive</li>
-         * <li><strong>offline_handled</strong>: handled offline</li>
-         * <li><strong>whitelist</strong>: adds to the whitelist</li>
-         * <li><strong>rm_whitelist</strong>: removes from the whitelist.</li>
+         * <li><strong>mark_mis_info</strong>: Marks the event as a false positive.</li>
+         * <li><strong>rm_mark_mis_info</strong>: Unmarks the false positive.</li>
+         * <li><strong>offline_handled</strong>: Indicates that the event is processed offline.</li>
+         * <li><strong>whitelist</strong>: Adds the event to the whitelist.</li>
+         * <li><strong>rm_whitelist</strong>: Removes the event from the whitelist.</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 
@@ -133,6 +147,21 @@ public class OperateWebLockFileEventsRequest extends Request {
         public Builder operationCode(String operationCode) {
             this.putQueryParameter("OperationCode", operationCode);
             this.operationCode = operationCode;
+            return this;
+        }
+
+        /**
+         * <p>The ID of the Resource Directory member account (Alibaba Cloud account).</p>
+         * <blockquote>
+         * <p>You can call the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

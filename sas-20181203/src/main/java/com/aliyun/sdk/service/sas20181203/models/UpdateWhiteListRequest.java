@@ -23,6 +23,10 @@ public class UpdateWhiteListRequest extends Request {
     private Long registryId;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("WhiteList")
     @com.aliyun.core.annotation.Validation(required = true)
     private String whiteList;
@@ -30,6 +34,7 @@ public class UpdateWhiteListRequest extends Request {
     private UpdateWhiteListRequest(Builder builder) {
         super(builder);
         this.registryId = builder.registryId;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.whiteList = builder.whiteList;
     }
 
@@ -54,6 +59,13 @@ public class UpdateWhiteListRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return whiteList
      */
     public String getWhiteList() {
@@ -62,6 +74,7 @@ public class UpdateWhiteListRequest extends Request {
 
     public static final class Builder extends Request.Builder<UpdateWhiteListRequest, Builder> {
         private Long registryId; 
+        private Long resourceDirectoryAccountId; 
         private String whiteList; 
 
         private Builder() {
@@ -71,11 +84,13 @@ public class UpdateWhiteListRequest extends Request {
         private Builder(UpdateWhiteListRequest request) {
             super(request);
             this.registryId = request.registryId;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.whiteList = request.whiteList;
         } 
 
         /**
-         * <p>The ID of the image registry. &gt; You can call the <a href="~~PageImageRegistry~~">PageImageRegistry</a> operation to obtain this parameter.</p>
+         * <p>The ID of the image repository.
+         * You can call the <a href="~~PageImageRegistry~~">PageImageRegistry</a> operation to obtain this parameter.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -88,7 +103,20 @@ public class UpdateWhiteListRequest extends Request {
         }
 
         /**
-         * <p>The whitelist. If you want to add multiple IP addresses to the whitelist, separate them with semicolons (;). You can add up to 20 IP addresses. Each entry supports a single IPv4 address or a CIDR block. Only the /8, /16, and /24 subnet masks are supported. If you use commas (,) as separators, the validation fails and an IllegalParameter error (HTTP 400, error code -101) is returned.</p>
+         * <p>The ID of the member account in the resource directory. The member account is an Alibaba Cloud account.
+         * You can call the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+            return this;
+        }
+
+        /**
+         * <p>The whitelist. If multiple IP addresses are added to the whitelist, separate them with semicolons (;). You can add up to 20 IP addresses. Each address can be a single IPv4 address or a CIDR block. Only the /8, /16, and /24 subnet masks are supported. If you use commas (,) as separators, the verification fails and the IllegalParameter error (HTTP 400, error code -101) is returned.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

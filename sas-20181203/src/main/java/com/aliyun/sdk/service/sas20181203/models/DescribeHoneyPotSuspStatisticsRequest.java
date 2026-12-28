@@ -118,6 +118,7 @@ public class DescribeHoneyPotSuspStatisticsRequest extends Request {
         } 
 
         /**
+         * <p>Specifies the source of the request. Set the value to <strong>honeypot</strong>.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -130,7 +131,14 @@ public class DescribeHoneyPotSuspStatisticsRequest extends Request {
         }
 
         /**
-         * Lang.
+         * <p>Specifies the language of the request and response. Default value: <strong>zh</strong>. Valid values:</p>
+         * <ul>
+         * <li><strong>zh</strong>: Chinese</li>
+         * <li><strong>en</strong>: English</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>zh</p>
          */
         public Builder lang(String lang) {
             this.putQueryParameter("Lang", lang);
@@ -139,7 +147,13 @@ public class DescribeHoneyPotSuspStatisticsRequest extends Request {
         }
 
         /**
-         * ResourceDirectoryAccountId.
+         * <p>The ID of the member account in the resource directory. The member account is an Alibaba Cloud account.</p>
+         * <blockquote>
+         * <p>You can call the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain the value of this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
          */
         public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
             this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
@@ -148,6 +162,7 @@ public class DescribeHoneyPotSuspStatisticsRequest extends Request {
         }
 
         /**
+         * <p>Specifies the time range of the data to query. Unit: days.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -160,6 +175,11 @@ public class DescribeHoneyPotSuspStatisticsRequest extends Request {
         }
 
         /**
+         * <p>Specifies the asset type to query. Valid values:</p>
+         * <ul>
+         * <li><strong>vpcInstanceId</strong>: VPC-connected instance</li>
+         * <li><strong>uuid</strong>: server</li>
+         * </ul>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

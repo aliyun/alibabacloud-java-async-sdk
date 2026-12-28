@@ -146,10 +146,10 @@ public class ModifyCustomBlockRecordRequest extends Request {
         }
 
         /**
-         * <p>The direction of the IP address blocked by the brute-force attacks blocking policy for the server. Valid values:</p>
+         * <p>The direction of traffic for the IP address blocked by the server brute-force attacks prevention policy. Valid values:</p>
          * <ul>
-         * <li><strong>in</strong>: Inbound.</li>
-         * <li><strong>out</strong>: Outbound.</li>
+         * <li><strong>in</strong>: inbound</li>
+         * <li><strong>out</strong>: outbound</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 
@@ -176,7 +176,13 @@ public class ModifyCustomBlockRecordRequest extends Request {
         }
 
         /**
-         * ResourceDirectoryAccountId.
+         * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
          */
         public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
             this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);

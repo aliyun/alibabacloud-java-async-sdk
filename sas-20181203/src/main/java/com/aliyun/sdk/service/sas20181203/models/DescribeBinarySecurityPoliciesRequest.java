@@ -143,7 +143,7 @@ public class DescribeBinarySecurityPoliciesRequest extends Request {
         } 
 
         /**
-         * <p>The page number.</p>
+         * <p>The page number of the current page returned in a paging query.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -155,7 +155,7 @@ public class DescribeBinarySecurityPoliciesRequest extends Request {
         }
 
         /**
-         * <p>The name of the policy.</p>
+         * <p>The policy name.</p>
          * 
          * <strong>example:</strong>
          * <p>policy-auto-5patxz</p>
@@ -167,7 +167,7 @@ public class DescribeBinarySecurityPoliciesRequest extends Request {
         }
 
         /**
-         * <p>The number of entries per page.</p>
+         * <p>The maximum number of entries per page returned in a paging query.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -179,7 +179,13 @@ public class DescribeBinarySecurityPoliciesRequest extends Request {
         }
 
         /**
-         * ResourceDirectoryAccountId.
+         * <p>The ID of the member account in the resource folder, which is an Alibaba Cloud account.</p>
+         * <blockquote>
+         * <p>You can call the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
          */
         public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
             this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
@@ -209,10 +215,10 @@ public class DescribeBinarySecurityPoliciesRequest extends Request {
         }
 
         /**
-         * <p>The status of the policy. Valid values:</p>
+         * <p>The policy status. Valid values:</p>
          * <ul>
-         * <li><strong>enabled</strong></li>
-         * <li><strong>disabled</strong></li>
+         * <li><strong>enabled</strong>: Enabled.</li>
+         * <li><strong>disabled</strong>: Disabled.</li>
          * </ul>
          * 
          * <strong>example:</strong>

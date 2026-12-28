@@ -116,7 +116,7 @@ public class GetServerlessAuthSummaryRequest extends Request {
          * <p>The server type. Valid values:</p>
          * <ul>
          * <li><strong>RunD</strong></li>
-         * <li><strong>ECI</strong>.</li>
+         * <li><strong>ECI</strong></li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -129,7 +129,13 @@ public class GetServerlessAuthSummaryRequest extends Request {
         }
 
         /**
-         * ResourceDirectoryAccountId.
+         * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
          */
         public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
             this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
@@ -142,7 +148,7 @@ public class GetServerlessAuthSummaryRequest extends Request {
          * <ul>
          * <li><strong>ASK</strong></li>
          * <li><strong>SAE</strong></li>
-         * <li><strong>ACS</strong>.</li>
+         * <li><strong>ACS</strong></li>
          * </ul>
          * 
          * <strong>example:</strong>

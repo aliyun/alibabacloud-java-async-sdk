@@ -22,9 +22,14 @@ public class UpdateHybridProxyRequest extends Request {
     @com.aliyun.core.annotation.Validation(required = true)
     private String proxyUuid;
 
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
     private UpdateHybridProxyRequest(Builder builder) {
         super(builder);
         this.proxyUuid = builder.proxyUuid;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
     }
 
     public static Builder builder() {
@@ -47,8 +52,16 @@ public class UpdateHybridProxyRequest extends Request {
         return this.proxyUuid;
     }
 
+    /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
     public static final class Builder extends Request.Builder<UpdateHybridProxyRequest, Builder> {
         private String proxyUuid; 
+        private Long resourceDirectoryAccountId; 
 
         private Builder() {
             super();
@@ -57,6 +70,7 @@ public class UpdateHybridProxyRequest extends Request {
         private Builder(UpdateHybridProxyRequest request) {
             super(request);
             this.proxyUuid = request.proxyUuid;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
         } 
 
         /**
@@ -69,6 +83,18 @@ public class UpdateHybridProxyRequest extends Request {
         public Builder proxyUuid(String proxyUuid) {
             this.putQueryParameter("ProxyUuid", proxyUuid);
             this.proxyUuid = proxyUuid;
+            return this;
+        }
+
+        /**
+         * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account). You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

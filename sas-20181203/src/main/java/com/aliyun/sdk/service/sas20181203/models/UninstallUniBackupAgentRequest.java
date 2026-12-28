@@ -22,9 +22,14 @@ public class UninstallUniBackupAgentRequest extends Request {
     @com.aliyun.core.annotation.Validation(required = true)
     private Long policyId;
 
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
     private UninstallUniBackupAgentRequest(Builder builder) {
         super(builder);
         this.policyId = builder.policyId;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
     }
 
     public static Builder builder() {
@@ -47,8 +52,16 @@ public class UninstallUniBackupAgentRequest extends Request {
         return this.policyId;
     }
 
+    /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
     public static final class Builder extends Request.Builder<UninstallUniBackupAgentRequest, Builder> {
         private Long policyId; 
+        private Long resourceDirectoryAccountId; 
 
         private Builder() {
             super();
@@ -57,12 +70,13 @@ public class UninstallUniBackupAgentRequest extends Request {
         private Builder(UninstallUniBackupAgentRequest request) {
             super(request);
             this.policyId = request.policyId;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
         } 
 
         /**
-         * <p>The ID of the anti-ransomware policy.</p>
+         * <p>The ID of the database anti-ransomware backup policy.</p>
          * <blockquote>
-         * <p>You can call the <a href="~~DescribeUniBackupPolicies~~">DescribeUniBackupPolicies</a> operation to query the IDs of anti-ransomware policies.</p>
+         * <p>You can call the <a href="~~DescribeUniBackupPolicies~~">DescribeUniBackupPolicies</a> operation to query this parameter.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -72,6 +86,21 @@ public class UninstallUniBackupAgentRequest extends Request {
         public Builder policyId(Long policyId) {
             this.putQueryParameter("PolicyId", policyId);
             this.policyId = policyId;
+            return this;
+        }
+
+        /**
+         * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

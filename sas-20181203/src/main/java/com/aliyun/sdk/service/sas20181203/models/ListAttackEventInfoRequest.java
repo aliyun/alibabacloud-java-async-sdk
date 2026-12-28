@@ -199,22 +199,22 @@ public class ListAttackEventInfoRequest extends Request {
         /**
          * <p>The attack type. Valid values:</p>
          * <ul>
-         * <li>9: SQL Server brute-force attacks.</li>
-         * <li>5: SSH brute-force attacks.</li>
-         * <li>6: RDP brute-force attacks.</li>
-         * <li>101: Java Struts2 attack interception.</li>
-         * <li>102: Redis attack interception.</li>
-         * <li>103: AntSword WebShell communication.</li>
-         * <li>104: China Chopper WebShell communication.</li>
-         * <li>133: XISE WebShell communication.</li>
-         * <li>161: WebShell upload.</li>
-         * <li>209: PHP WebShell upload.</li>
-         * <li>210: JSP WebShell upload.</li>
-         * <li>211: ASP WebShell upload.</li>
-         * <li>215: WebShell upload with special suffix.</li>
-         * <li>ai_webshell: Intelligent defense against WebShell upload.</li>
-         * <li>java_common_rce: Interception of common Java RCE vulnerabilities.</li>
-         * <li>alinet_webrce: Adaptive web attack defense.</li>
+         * <li>9: SQL Server brute-force attacks</li>
+         * <li>5: SSH brute-force attacks</li>
+         * <li>6: RDP brute-force attacks</li>
+         * <li>101: Java Struts2 attack interception</li>
+         * <li>102: Redis attack interception</li>
+         * <li>103: AntSword WebShell communication</li>
+         * <li>104: China Chopper WebShell communication</li>
+         * <li>133: XISE WebShell communication</li>
+         * <li>161: WebShell upload</li>
+         * <li>209: PHP WebShell upload</li>
+         * <li>210: JSP WebShell upload</li>
+         * <li>211: ASP WebShell upload</li>
+         * <li>215: WebShell upload with special suffix</li>
+         * <li>ai_webshell: Intelligent defense against WebShell upload</li>
+         * <li>java_common_rce: Interception of common Java RCE vulnerabilities</li>
+         * <li>alinet_webrce: Adaptive web attack defense</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -227,7 +227,7 @@ public class ListAttackEventInfoRequest extends Request {
         }
 
         /**
-         * <p>The page number of the current page for a paging query.</p>
+         * <p>The page number of the current page for paging in a paged query.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -239,7 +239,7 @@ public class ListAttackEventInfoRequest extends Request {
         }
 
         /**
-         * <p>The attack target ports.</p>
+         * <p>The Attack Target Ports.</p>
          * 
          * <strong>example:</strong>
          * <p>9085</p>
@@ -251,7 +251,8 @@ public class ListAttackEventInfoRequest extends Request {
         }
 
         /**
-         * <p>The timestamp of the end time. This parameter is required. If it is not provided, the API returns an HTTP 400 error.</p>
+         * <p>The timestamp of the end time.</p>
+         * <p>This parameter is required. If you do not specify this parameter, the API returns an HTTP 400 error.</p>
          * 
          * <strong>example:</strong>
          * <p>1753152532550</p>
@@ -265,8 +266,8 @@ public class ListAttackEventInfoRequest extends Request {
         /**
          * <p>The language of the request and response. Default value: <strong>zh</strong>. Valid values:</p>
          * <ul>
-         * <li><strong>zh</strong>: Chinese.</li>
-         * <li><strong>en</strong>: English.</li>
+         * <li><strong>zh</strong>: Chinese</li>
+         * <li><strong>en</strong>: English</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -279,7 +280,7 @@ public class ListAttackEventInfoRequest extends Request {
         }
 
         /**
-         * <p>The maximum number of entries per page for a paging query.</p>
+         * <p>The maximum number of entries to return on each page for paging in a paged query.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -291,7 +292,13 @@ public class ListAttackEventInfoRequest extends Request {
         }
 
         /**
-         * ResourceDirectoryAccountId.
+         * <p>The ID of the member accounts in the Resource Directory folder (Alibaba Cloud account).</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
          */
         public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
             this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
@@ -300,7 +307,7 @@ public class ListAttackEventInfoRequest extends Request {
         }
 
         /**
-         * <p>The attack source IP addresses.</p>
+         * <p>The Attack Source IP Addresses.</p>
          * 
          * <strong>example:</strong>
          * <p>185.237.96.***</p>
@@ -312,7 +319,9 @@ public class ListAttackEventInfoRequest extends Request {
         }
 
         /**
-         * <p>The timestamp of the start time. The value is a UNIX timestamp in milliseconds. This parameter is required. If it is not provided, the API returns an HTTP 400 error.</p>
+         * <p>The timestamp of the start time.</p>
+         * <p>The value is a UNIX timestamp in milliseconds.</p>
+         * <p>This parameter is required. If you do not specify this parameter, the API returns an HTTP 400 error.</p>
          * 
          * <strong>example:</strong>
          * <p>1752547732549</p>

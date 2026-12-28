@@ -159,7 +159,7 @@ public class ListSystemAggregationRulesRequest extends Request {
         } 
 
         /**
-         * <p>The ID of the rule aggregation.</p>
+         * <p>The IDs of the rule clusters.</p>
          */
         public Builder aggregationIds(java.util.List<Integer> aggregationIds) {
             this.putQueryParameter("AggregationIds", aggregationIds);
@@ -168,7 +168,7 @@ public class ListSystemAggregationRulesRequest extends Request {
         }
 
         /**
-         * <p>The page number of the current page for a paging query.</p>
+         * <p>The page number of the current page returned during paging in a paged query.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -181,10 +181,10 @@ public class ListSystemAggregationRulesRequest extends Request {
         }
 
         /**
-         * <p>Specifies the language type for the request and response messages. Default value: <strong>zh</strong>. Valid values:</p>
+         * <p>Specifies the language of the request and response. Default value: <strong>zh</strong>. Valid values:</p>
          * <ul>
-         * <li><strong>zh</strong>: Chinese.</li>
-         * <li><strong>en</strong>: English.</li>
+         * <li><strong>zh</strong>: Chinese</li>
+         * <li><strong>en</strong>: English</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -197,7 +197,7 @@ public class ListSystemAggregationRulesRequest extends Request {
         }
 
         /**
-         * <p>The maximum number of entries returned per page for a paging query.</p>
+         * <p>The maximum number of entries returned per page during paging in a paged query.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -210,7 +210,13 @@ public class ListSystemAggregationRulesRequest extends Request {
         }
 
         /**
-         * ResourceDirectoryAccountId.
+         * <p>The ID of the member accounts in the resource folder. This is an Alibaba Cloud account ID.</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
          */
         public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
             this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);

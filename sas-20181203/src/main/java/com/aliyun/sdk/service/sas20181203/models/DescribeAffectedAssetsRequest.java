@@ -113,11 +113,11 @@ public class DescribeAffectedAssetsRequest extends Request {
         }
 
         /**
-         * <p>The severity level. Separate multiple values with commas (,). Valid values:</p>
+         * <p>The urgency levels. Separate multiple values with commas. Valid values:</p>
          * <ul>
-         * <li>serious: urgent</li>
-         * <li>suspicious: suspicious</li>
-         * <li>remind: reminder.</li>
+         * <li>serious: Urgent.</li>
+         * <li>suspicious: Suspicious.</li>
+         * <li>remind: Reminder.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -130,10 +130,7 @@ public class DescribeAffectedAssetsRequest extends Request {
         }
 
         /**
-         * <p>The maximum number of entries per page in a paginated query. Default value: 20. If this parameter is left empty, 20 entries are returned.</p>
-         * <blockquote>
-         * <p>Do not leave PageSize empty.</p>
-         * </blockquote>
+         * <p>Specifies the maximum number of entries to return on each page for a paged query. Default value: 20. If this parameter is left empty, 20 entries are returned by default. Specify a value for this paging parameter.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -145,7 +142,10 @@ public class DescribeAffectedAssetsRequest extends Request {
         }
 
         /**
-         * ResourceDirectoryAccountId.
+         * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account). You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
          */
         public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
             this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);

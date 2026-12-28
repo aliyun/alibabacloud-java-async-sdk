@@ -115,10 +115,10 @@ public class GenerateDynamicDictRequest extends Request {
         } 
 
         /**
-         * <p>The keyword of the dictionary.</p>
+         * <p>The custom keywords for weak passwords.</p>
          * 
          * <strong>example:</strong>
-         * <p>keyword</p>
+         * <p>Admin</p>
          */
         public Builder argKeywords(String argKeywords) {
             this.putQueryParameter("ArgKeywords", argKeywords);
@@ -127,7 +127,7 @@ public class GenerateDynamicDictRequest extends Request {
         }
 
         /**
-         * <p>The domain name for custom weak passwords.</p>
+         * <p>The custom domain names for weak passwords.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="https://www.aliyun.com">https://www.aliyun.com</a></p>
@@ -139,7 +139,7 @@ public class GenerateDynamicDictRequest extends Request {
         }
 
         /**
-         * <p>The company name for custom weak passwords.</p>
+         * <p>The custom company names for weak passwords.</p>
          * 
          * <strong>example:</strong>
          * <p>Alibaba</p>
@@ -151,7 +151,10 @@ public class GenerateDynamicDictRequest extends Request {
         }
 
         /**
-         * ResourceDirectoryAccountId.
+         * <p>The ID of the member accounts (Alibaba Cloud account) in the resource folder. You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
          */
         public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
             this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
@@ -160,7 +163,7 @@ public class GenerateDynamicDictRequest extends Request {
         }
 
         /**
-         * <p>The source IP address of the request.</p>
+         * <p>The source IP address.</p>
          * 
          * <strong>example:</strong>
          * <p>58.248.XX.XX</p>

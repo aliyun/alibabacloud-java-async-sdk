@@ -153,14 +153,14 @@ public class ListKspmInstancesRequest extends Request {
         }
 
         /**
-         * <p>Specifies the conditions for searching assets. This parameter is in JSON format and is case-sensitive. It includes the following fields:</p>
+         * <p>Sets the conditions for searching assets. This parameter is in JSON format and is case-sensitive. It includes the following fields:</p>
          * <ul>
          * <li><strong>name</strong>: the search field.</li>
          * <li><strong>value</strong>: the value of the search field.</li>
-         * <li><strong>logicalExp</strong>: the logical relationship between multiple conditions. Valid values:<ul>
-         * <li><strong>OR</strong>: The conditions have an <strong>OR</strong> logical relationship.</li>
-         * <li><strong>AND</strong>: The conditions have an <strong>AND</strong> logical relationship.<blockquote>
-         * <p>You can search by region, instance name, instance ID, alert status, risk status, and tags.</p>
+         * <li><strong>logicalExp</strong>: the logical relationship between multiple search conditions. Valid values:<ul>
+         * <li><strong>OR</strong>: The conditions are connected by the OR operator.</li>
+         * <li><strong>AND</strong>: The conditions are connected by the AND operator.<blockquote>
+         * <p>You can search for assets by region, instance name, instance ID, alert status, risk status, and tag.</p>
          * </blockquote>
          * </li>
          * </ul>
@@ -189,10 +189,10 @@ public class ListKspmInstancesRequest extends Request {
         }
 
         /**
-         * <p>Specifies the logical relationship between multiple search conditions. Valid values:</p>
+         * <p>Sets the logical relationship between multiple search conditions. Valid values:</p>
          * <ul>
-         * <li><strong>OR</strong>: The search conditions have an <strong>OR</strong> logical relationship.</li>
-         * <li><strong>AND</strong>: The search conditions have an <strong>AND</strong> logical relationship.</li>
+         * <li><strong>OR</strong>: The conditions are connected by the OR operator.</li>
+         * <li><strong>AND</strong>: The conditions are connected by the AND operator.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -205,7 +205,7 @@ public class ListKspmInstancesRequest extends Request {
         }
 
         /**
-         * <p>The maximum number of entries to return on each page in a paged query. Default value: 20.</p>
+         * <p>The maximum number of entries to return on each page for paging in a paged query. Default value: 20.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -229,7 +229,13 @@ public class ListKspmInstancesRequest extends Request {
         }
 
         /**
-         * ResourceDirectoryAccountId.
+         * <p>The ID of the member accounts of the resource folder (Alibaba Cloud account).</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
          */
         public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
             this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
@@ -310,7 +316,7 @@ public class ListKspmInstancesRequest extends Request {
             } 
 
             /**
-             * <p>The subtype of the product. The asset type and subtype. Valid values:</p>
+             * <p>The subtype of the asset. Valid values:</p>
              * <ul>
              * <li><strong>0</strong>: Workload<ul>
              * <li><strong>0</strong>: Pod</li>

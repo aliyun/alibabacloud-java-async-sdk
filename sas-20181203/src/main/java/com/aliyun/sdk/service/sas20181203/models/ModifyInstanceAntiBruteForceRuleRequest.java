@@ -23,6 +23,10 @@ public class ModifyInstanceAntiBruteForceRuleRequest extends Request {
     private Long newRuleId;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("ResourceOwnerId")
     private Long resourceOwnerId;
 
@@ -38,6 +42,7 @@ public class ModifyInstanceAntiBruteForceRuleRequest extends Request {
     private ModifyInstanceAntiBruteForceRuleRequest(Builder builder) {
         super(builder);
         this.newRuleId = builder.newRuleId;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.resourceOwnerId = builder.resourceOwnerId;
         this.sourceIp = builder.sourceIp;
         this.uuid = builder.uuid;
@@ -64,6 +69,13 @@ public class ModifyInstanceAntiBruteForceRuleRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return resourceOwnerId
      */
     public Long getResourceOwnerId() {
@@ -86,6 +98,7 @@ public class ModifyInstanceAntiBruteForceRuleRequest extends Request {
 
     public static final class Builder extends Request.Builder<ModifyInstanceAntiBruteForceRuleRequest, Builder> {
         private Long newRuleId; 
+        private Long resourceDirectoryAccountId; 
         private Long resourceOwnerId; 
         private String sourceIp; 
         private String uuid; 
@@ -97,13 +110,14 @@ public class ModifyInstanceAntiBruteForceRuleRequest extends Request {
         private Builder(ModifyInstanceAntiBruteForceRuleRequest request) {
             super(request);
             this.newRuleId = request.newRuleId;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.resourceOwnerId = request.resourceOwnerId;
             this.sourceIp = request.sourceIp;
             this.uuid = request.uuid;
         } 
 
         /**
-         * <p>The ID of the anti-brute-force attacks rule.</p>
+         * <p>The ID of the rule against brute-force attacks.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -112,6 +126,18 @@ public class ModifyInstanceAntiBruteForceRuleRequest extends Request {
         public Builder newRuleId(Long newRuleId) {
             this.putQueryParameter("NewRuleId", newRuleId);
             this.newRuleId = newRuleId;
+            return this;
+        }
+
+        /**
+         * <p>The ID of the member accounts in the resource folder, which is an Alibaba Cloud account ID. You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 
@@ -125,7 +151,7 @@ public class ModifyInstanceAntiBruteForceRuleRequest extends Request {
         }
 
         /**
-         * <p>The IP address of the access source.</p>
+         * <p>The source IP address.</p>
          * 
          * <strong>example:</strong>
          * <p>1.2.XX.XX</p>
@@ -137,8 +163,7 @@ public class ModifyInstanceAntiBruteForceRuleRequest extends Request {
         }
 
         /**
-         * <p>The UUID of the server for which you want to modify the anti-brute-force attacks rule.
-         * You can invoke the <a href="~~DescribeCloudCenterInstances~~">DescribeCloudCenterInstances</a> operation to obtain the UUID of the server.</p>
+         * <p>The UUID of the server for which you want to modify the rule against brute-force attacks. You can invoke the <a href="~~DescribeCloudCenterInstances~~">DescribeCloudCenterInstances</a> operation to obtain the UUID of the server.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

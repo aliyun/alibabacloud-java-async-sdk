@@ -67,7 +67,7 @@ public class ModifyContainerPluginRuleResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The list of escape prevention rules.</p>
+         * <p>The list of container escape prevention rules.</p>
          */
         public Builder data(Data data) {
             this.data = data;

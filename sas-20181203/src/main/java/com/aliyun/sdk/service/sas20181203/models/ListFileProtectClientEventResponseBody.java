@@ -488,7 +488,7 @@ public class ListFileProtectClientEventResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the event.</p>
+             * <p>The event ID.</p>
              * 
              * <strong>example:</strong>
              * <p>3719</p>
@@ -549,7 +549,7 @@ public class ListFileProtectClientEventResponseBody extends TeaModel {
              * <li><strong>WRITE</strong>: File write.</li>
              * <li><strong>READ</strong>: File read.</li>
              * <li><strong>RENAME</strong>: File rename.</li>
-             * <li><strong>CHOWN</strong>: Change of file owner and group.</li>
+             * <li><strong>CHOWN</strong>: File owner and group change.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -561,7 +561,7 @@ public class ListFileProtectClientEventResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the operating system. Valid values:</p>
+             * <p>The operating system type. Valid values:</p>
              * <ul>
              * <li><strong>windows</strong>: Windows.</li>
              * <li><strong>linux</strong>: Linux.</li>
@@ -587,7 +587,7 @@ public class ListFileProtectClientEventResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The permissions of the process.</p>
+             * <p>The process permissions.</p>
              * 
              * <strong>example:</strong>
              * <p>rwxr-xr-x</p>
@@ -620,7 +620,7 @@ public class ListFileProtectClientEventResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The action of the rule. Valid values:</p>
+             * <p>The rule action. Valid values:</p>
              * <ul>
              * <li><p><strong>block</strong>: Block.</p>
              * </li>
@@ -648,7 +648,7 @@ public class ListFileProtectClientEventResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The status of the event. Valid values:</p>
+             * <p>The event status. Valid values:</p>
              * <ul>
              * <li>0: Unhandled. </li>
              * <li>1: Handled.</li>

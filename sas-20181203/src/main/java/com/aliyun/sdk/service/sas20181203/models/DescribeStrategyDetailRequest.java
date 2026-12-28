@@ -117,7 +117,7 @@ public class DescribeStrategyDetailRequest extends Request {
         }
 
         /**
-         * <p>The source IP address.</p>
+         * <p>The IP address of the access source.</p>
          * 
          * <strong>example:</strong>
          * <p>192.168.XX.XX</p>

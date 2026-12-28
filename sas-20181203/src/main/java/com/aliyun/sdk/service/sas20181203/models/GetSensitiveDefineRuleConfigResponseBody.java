@@ -106,7 +106,7 @@ public class GetSensitiveDefineRuleConfigResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The status code returned for the request.</p>
+         * <p>The status code returned by the request.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -255,7 +255,7 @@ public class GetSensitiveDefineRuleConfigResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Specifies whether the rule is selected. Valid values:</p>
+             * <p>Specifies whether the item is selected. Valid values:</p>
              * <ul>
              * <li><strong>true</strong>: Selected.</li>
              * <li><strong>false</strong>: Not selected.</li>
@@ -470,7 +470,7 @@ public class GetSensitiveDefineRuleConfigResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Specifies whether automatic checking is enabled for new rules. This takes effect only for agentless checks. Valid values:</p>
+             * <p>Specifies whether automatic checks are enabled for new rules. This takes effect only for agentless checks. Valid values:</p>
              * <ul>
              * <li><p><strong>0</strong>: Disabled.</p>
              * </li>

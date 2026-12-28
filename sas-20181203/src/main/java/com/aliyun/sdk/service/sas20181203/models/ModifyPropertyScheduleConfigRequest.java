@@ -18,6 +18,10 @@ import com.aliyun.sdk.gateway.pop.models.*;
  */
 public class ModifyPropertyScheduleConfigRequest extends Request {
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("ScheduleTime")
     @com.aliyun.core.annotation.Validation(required = true)
     private String scheduleTime;
@@ -29,6 +33,7 @@ public class ModifyPropertyScheduleConfigRequest extends Request {
 
     private ModifyPropertyScheduleConfigRequest(Builder builder) {
         super(builder);
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.scheduleTime = builder.scheduleTime;
         this.type = builder.type;
     }
@@ -47,6 +52,13 @@ public class ModifyPropertyScheduleConfigRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return scheduleTime
      */
     public String getScheduleTime() {
@@ -61,6 +73,7 @@ public class ModifyPropertyScheduleConfigRequest extends Request {
     }
 
     public static final class Builder extends Request.Builder<ModifyPropertyScheduleConfigRequest, Builder> {
+        private Long resourceDirectoryAccountId; 
         private String scheduleTime; 
         private String type; 
 
@@ -70,19 +83,35 @@ public class ModifyPropertyScheduleConfigRequest extends Request {
 
         private Builder(ModifyPropertyScheduleConfigRequest request) {
             super(request);
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.scheduleTime = request.scheduleTime;
             this.type = request.type;
         } 
 
         /**
-         * <p>The new collection frequency of asset fingerprints. Valid values:</p>
+         * <p>The ID of the resource folder member accounts (Alibaba Cloud account).</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+            return this;
+        }
+
+        /**
+         * <p>The collection frequency of Asset Fingerprints. Valid values:</p>
          * <ul>
-         * <li><strong>0</strong>: disabled, which indicates that the asset fingerprints are not automatically or periodically collected.</li>
-         * <li><strong>1</strong>: collects asset fingerprints once an hour.</li>
-         * <li><strong>3</strong>: collects asset fingerprints once every 3 hours.</li>
-         * <li><strong>12</strong>: collects asset fingerprints once every 12 hours.</li>
-         * <li><strong>24</strong>: collects asset fingerprints once a day.</li>
-         * <li><strong>168</strong>: collects asset fingerprints once every 7 days.</li>
+         * <li><strong>0</strong>: disabled. No periodic automatic collection of Asset Fingerprints is performed.</li>
+         * <li><strong>1</strong>: collected once every hour</li>
+         * <li><strong>3</strong>: collected once every 3 hours</li>
+         * <li><strong>12</strong>: collected once every 12 hours</li>
+         * <li><strong>24</strong>: collected once a day</li>
+         * <li><strong>168</strong>: collected once every 7 days</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 
@@ -96,17 +125,17 @@ public class ModifyPropertyScheduleConfigRequest extends Request {
         }
 
         /**
-         * <p>The type of the asset fingerprints for which you want to modify the collection frequency. Valid values:</p>
+         * <p>The type of Asset Fingerprints for which the automatic collection frequency is to be modified. Valid values:</p>
          * <ul>
-         * <li><strong>scheduler_port_period</strong>: listening port</li>
-         * <li><strong>scheduler_process_period</strong>: running process</li>
-         * <li><strong>scheduler_account_period</strong>: account</li>
-         * <li><strong>scheduler_software_period</strong>: software</li>
-         * <li><strong>scheduler_cron_period</strong>: scheduled task</li>
-         * <li><strong>scheduler_sca_period</strong>: middleware, database, or web service</li>
-         * <li><strong>scheduler_autorun_period</strong>: startup item</li>
-         * <li><strong>scheduler_lkm_period</strong>: kernel module</li>
-         * <li><strong>scheduler_sca_proxy_period</strong>: website</li>
+         * <li><strong>scheduler_port_period</strong>: listening ports</li>
+         * <li><strong>scheduler_process_period</strong>: running processes</li>
+         * <li><strong>scheduler_account_period</strong>: account assets</li>
+         * <li><strong>scheduler_software_period</strong>: software assets</li>
+         * <li><strong>scheduler_cron_period</strong>: scheduled tasks</li>
+         * <li><strong>scheduler_sca_period</strong>: middleware, databases, and web services</li>
+         * <li><strong>scheduler_autorun_period</strong>: startup items</li>
+         * <li><strong>scheduler_lkm_period</strong>: kernel modules</li>
+         * <li><strong>scheduler_sca_proxy_period</strong>: web sites</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 

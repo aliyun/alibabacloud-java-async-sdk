@@ -103,7 +103,13 @@ public class GetLastOnceTaskInfoRequest extends Request {
         } 
 
         /**
-         * ResourceDirectoryAccountId.
+         * <p>The ID of the member accounts in the resource folder, which is an Alibaba Cloud account ID.</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
          */
         public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
             this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
@@ -112,7 +118,7 @@ public class GetLastOnceTaskInfoRequest extends Request {
         }
 
         /**
-         * <p>The source from which the task is added.</p>
+         * <p>The source of the added task.</p>
          * 
          * <strong>example:</strong>
          * <p>console_batch</p>
@@ -124,18 +130,18 @@ public class GetLastOnceTaskInfoRequest extends Request {
         }
 
         /**
-         * <p>The node name. Valid values:</p>
+         * <p>The task name. Valid values:</p>
          * <ul>
-         * <li><strong>CLIENT_PROBLEM_CHECK</strong>: client troubleshooting node</li>
-         * <li><strong>CLIENT_DEV_OPS</strong>: cloud O&amp;M node</li>
-         * <li><strong>ASSET_SECURITY_CHECK</strong>: asset collection node</li>
-         * <li><strong>ASSETS_COLLECTION</strong>: Asset Fingerprints collection node</li>
-         * <li><strong>IMAGE_SCAN</strong>: container image scan node</li>
-         * <li><strong>AI_SECURITY_CHECK</strong>: AI asset synchronization node</li>
-         * <li><strong>IDC_PROBE_SCAN</strong>: IDC probe scan node</li>
-         * <li><strong>ATTACK_SURFACE_SCAN</strong>: attack surface border asset scan node</li>
-         * <li><strong>ASSET_EXPOSURE_SCAN</strong>: asset exposure scan node</li>
-         * <li><strong>VUL_CHECK_TASK</strong>: vulnerability scanning node</li>
+         * <li><strong>CLIENT_PROBLEM_CHECK</strong>: Client troubleshooting node.</li>
+         * <li><strong>CLIENT_DEV_OPS</strong>: Cloud O&amp;M node.</li>
+         * <li><strong>ASSET_SECURITY_CHECK</strong>: Asset collection node.</li>
+         * <li><strong>ASSETS_COLLECTION</strong>: Asset Fingerprints collection node.</li>
+         * <li><strong>IMAGE_SCAN</strong>: Container image scan node.</li>
+         * <li><strong>AI_SECURITY_CHECK</strong>: AI asset synchronization node.</li>
+         * <li><strong>IDC_PROBE_SCAN</strong>: IDC probe scan node.</li>
+         * <li><strong>ATTACK_SURFACE_SCAN</strong>: Attack surface border asset scan node.</li>
+         * <li><strong>ASSET_EXPOSURE_SCAN</strong>: Asset exposure scan node.</li>
+         * <li><strong>VUL_CHECK_TASK</strong>: vulnerability scanning node.</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 
@@ -149,18 +155,18 @@ public class GetLastOnceTaskInfoRequest extends Request {
         }
 
         /**
-         * <p>The node type. Valid values:</p>
+         * <p>The task type. Valid values:</p>
          * <ul>
-         * <li><strong>CLIENT_PROBLEM_CHECK</strong>: client troubleshooting node</li>
-         * <li><strong>CLIENT_DEV_OPS</strong>: cloud O&amp;M node</li>
-         * <li><strong>ASSET_SECURITY_CHECK</strong>: asset collection node</li>
-         * <li><strong>ASSETS_COLLECTION</strong>: Asset Fingerprints collection node</li>
-         * <li><strong>IMAGE_SCAN</strong>: container image scan node</li>
-         * <li><strong>AI_SECURITY_CHECK</strong>: AI asset synchronization node</li>
-         * <li><strong>IDC_PROBE_SCAN</strong>: IDC probe scan node</li>
-         * <li><strong>ATTACK_SURFACE_SCAN</strong>: attack surface border asset scan node</li>
-         * <li><strong>ASSET_EXPOSURE_SCAN</strong>: asset exposure scan node</li>
-         * <li><strong>VUL_CHECK_TASK</strong>: vulnerability scanning node</li>
+         * <li><strong>CLIENT_PROBLEM_CHECK</strong>: Client troubleshooting node.</li>
+         * <li><strong>CLIENT_DEV_OPS</strong>: Cloud O&amp;M node.</li>
+         * <li><strong>ASSET_SECURITY_CHECK</strong>: Asset collection node.</li>
+         * <li><strong>ASSETS_COLLECTION</strong>: Asset Fingerprints collection node.</li>
+         * <li><strong>IMAGE_SCAN</strong>: Container image scan node.</li>
+         * <li><strong>AI_SECURITY_CHECK</strong>: AI asset synchronization node.</li>
+         * <li><strong>IDC_PROBE_SCAN</strong>: IDC probe scan node.</li>
+         * <li><strong>ATTACK_SURFACE_SCAN</strong>: Attack surface border asset scan node.</li>
+         * <li><strong>ASSET_EXPOSURE_SCAN</strong>: Asset exposure scan node.</li>
+         * <li><strong>VUL_CHECK_TASK</strong>: vulnerability scanning node.</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 

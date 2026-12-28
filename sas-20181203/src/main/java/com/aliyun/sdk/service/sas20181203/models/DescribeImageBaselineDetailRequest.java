@@ -103,12 +103,12 @@ public class DescribeImageBaselineDetailRequest extends Request {
         /**
          * <p>The key of the baseline sub-item.</p>
          * <blockquote>
-         * <p>You can call the <a href="~~DescribeImageBaselineItemList~~">DescribeImageBaselineItemList</a> operation to obtain this parameter from the BaselineItemInfos[].BaselineItemKey field in the response.
-         * This parameter is required. If it is not provided, the API returns HTTP 400 with the error code -101.</p>
+         * <p>You can call the <a href="~~DescribeImageBaselineItemList~~">DescribeImageBaselineItemList</a> operation to obtain this parameter from the BaselineItemInfos[].BaselineItemKey parameter in the response.
+         * This parameter is required. If this parameter is not specified, the API returns HTTP 400 and the error code -101.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
-         * <p>Valid values include but are not limited to: ak_leak, duplicate_uid, duplicate_pwd_hash, and non_pwd_user</p>
+         * <p>Values include but are not limited to: ak_leak, duplicate_uid, duplicate_pwd_hash, and non_pwd_user</p>
          */
         public Builder baselineItemKey(String baselineItemKey) {
             this.putQueryParameter("BaselineItemKey", baselineItemKey);
@@ -117,7 +117,7 @@ public class DescribeImageBaselineDetailRequest extends Request {
         }
 
         /**
-         * <p>The image UUID.</p>
+         * <p>The UUID of the image.</p>
          * 
          * <strong>example:</strong>
          * <p>06293273b67d19516cfcc712194f****</p>
@@ -131,8 +131,8 @@ public class DescribeImageBaselineDetailRequest extends Request {
         /**
          * <p>Specifies the language of the request and response. Default value: <strong>zh</strong>. Valid values:</p>
          * <ul>
-         * <li><strong>zh</strong>: Chinese</li>
-         * <li><strong>en</strong>: English</li>
+         * <li><strong>zh</strong>: Chinese.</li>
+         * <li><strong>en</strong>: English.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -145,7 +145,13 @@ public class DescribeImageBaselineDetailRequest extends Request {
         }
 
         /**
-         * ResourceDirectoryAccountId.
+         * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
          */
         public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
             this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);

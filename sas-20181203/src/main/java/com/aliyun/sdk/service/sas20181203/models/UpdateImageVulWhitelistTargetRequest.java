@@ -30,6 +30,10 @@ public class UpdateImageVulWhitelistTargetRequest extends Request {
     private String reason;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("Source")
     private String source;
 
@@ -42,6 +46,7 @@ public class UpdateImageVulWhitelistTargetRequest extends Request {
         this.id = builder.id;
         this.lang = builder.lang;
         this.reason = builder.reason;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.source = builder.source;
         this.target = builder.target;
     }
@@ -81,6 +86,13 @@ public class UpdateImageVulWhitelistTargetRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return source
      */
     public String getSource() {
@@ -98,6 +110,7 @@ public class UpdateImageVulWhitelistTargetRequest extends Request {
         private Long id; 
         private String lang; 
         private String reason; 
+        private Long resourceDirectoryAccountId; 
         private String source; 
         private String target; 
 
@@ -110,6 +123,7 @@ public class UpdateImageVulWhitelistTargetRequest extends Request {
             this.id = request.id;
             this.lang = request.lang;
             this.reason = request.reason;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.source = request.source;
             this.target = request.target;
         } 
@@ -127,10 +141,10 @@ public class UpdateImageVulWhitelistTargetRequest extends Request {
         }
 
         /**
-         * <p>The language of the content within the request and response. Default value: <strong>zh</strong>. Valid values:</p>
+         * <p>The language of the request and response. Default value: <strong>zh</strong>. Valid values:</p>
          * <ul>
          * <li><strong>zh</strong>: Chinese</li>
-         * <li><strong>en</strong>: English.</li>
+         * <li><strong>en</strong>: English</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -155,10 +169,25 @@ public class UpdateImageVulWhitelistTargetRequest extends Request {
         }
 
         /**
+         * <p>The ID of the member accounts in the resource folder. This is an Alibaba Cloud account ID.</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+            return this;
+        }
+
+        /**
          * <p>The source of the whitelist. Valid values:</p>
          * <ul>
          * <li><strong>image</strong>: image</li>
-         * <li><strong>agentless</strong>: agentless.</li>
+         * <li><strong>agentless</strong>: agentless</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -173,8 +202,8 @@ public class UpdateImageVulWhitelistTargetRequest extends Request {
         /**
          * <p>The operation target. This parameter is in JSON format and contains the following fields:</p>
          * <ul>
-         * <li><strong>type</strong>: The target type. Set to repo.</li>
-         * <li><strong>target</strong>: The target content. Format: namespace/image repository.</li>
+         * <li><strong>type</strong>: the target type. Set the value to repo.</li>
+         * <li><strong>target</strong>: the target content. Format: namespace/image repository.</li>
          * </ul>
          * 
          * <strong>example:</strong>

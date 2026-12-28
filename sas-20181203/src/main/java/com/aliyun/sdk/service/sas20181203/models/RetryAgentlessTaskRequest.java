@@ -18,11 +18,16 @@ import com.aliyun.sdk.gateway.pop.models.*;
  */
 public class RetryAgentlessTaskRequest extends Request {
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("TaskId")
     private String taskId;
 
     private RetryAgentlessTaskRequest(Builder builder) {
         super(builder);
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.taskId = builder.taskId;
     }
 
@@ -40,6 +45,13 @@ public class RetryAgentlessTaskRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return taskId
      */
     public String getTaskId() {
@@ -47,6 +59,7 @@ public class RetryAgentlessTaskRequest extends Request {
     }
 
     public static final class Builder extends Request.Builder<RetryAgentlessTaskRequest, Builder> {
+        private Long resourceDirectoryAccountId; 
         private String taskId; 
 
         private Builder() {
@@ -55,11 +68,27 @@ public class RetryAgentlessTaskRequest extends Request {
 
         private Builder(RetryAgentlessTaskRequest request) {
             super(request);
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.taskId = request.taskId;
         } 
 
         /**
-         * <p>The ID of the task. Call <a href="~~ListAgentlessTask~~">ListAgentlessTask</a> to obtain the task ID.</p>
+         * <p>The ID of the member accounts in the resource folder. The member accounts are Alibaba Cloud accounts.</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+            return this;
+        }
+
+        /**
+         * <p>The ID of the task. You can call the <a href="~~ListAgentlessTask~~">ListAgentlessTask</a> operation to obtain the task ID.</p>
          * 
          * <strong>example:</strong>
          * <p>5347c7b6-c85c-4070-846a-3029e08e****</p>

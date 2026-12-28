@@ -47,6 +47,10 @@ public class ModifyUniBackupPolicyRequest extends Request {
     private String policyStatus;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("Retention")
     private Integer retention;
 
@@ -63,6 +67,7 @@ public class ModifyUniBackupPolicyRequest extends Request {
         this.policyId = builder.policyId;
         this.policyName = builder.policyName;
         this.policyStatus = builder.policyStatus;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.retention = builder.retention;
         this.speedLimiter = builder.speedLimiter;
     }
@@ -130,6 +135,13 @@ public class ModifyUniBackupPolicyRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return retention
      */
     public Integer getRetention() {
@@ -151,6 +163,7 @@ public class ModifyUniBackupPolicyRequest extends Request {
         private Long policyId; 
         private String policyName; 
         private String policyStatus; 
+        private Long resourceDirectoryAccountId; 
         private Integer retention; 
         private Long speedLimiter; 
 
@@ -167,12 +180,13 @@ public class ModifyUniBackupPolicyRequest extends Request {
             this.policyId = request.policyId;
             this.policyName = request.policyName;
             this.policyStatus = request.policyStatus;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.retention = request.retention;
             this.speedLimiter = request.speedLimiter;
         } 
 
         /**
-         * <p>The username of the database account.</p>
+         * <p>The name of the database account.</p>
          * 
          * <strong>example:</strong>
          * <p>sa</p>
@@ -201,7 +215,7 @@ public class ModifyUniBackupPolicyRequest extends Request {
          * <li><strong>start</strong>: the backup start time.</li>
          * <li><strong>interval</strong>: the interval.</li>
          * <li><strong>type</strong>: the unit of the interval.</li>
-         * <li><strong>days</strong>: the days of the week on which the backup is performed.</li>
+         * <li><strong>days</strong>: the days of the week when the backup is performed.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -220,7 +234,7 @@ public class ModifyUniBackupPolicyRequest extends Request {
          * <li><strong>start</strong>: the backup start time.</li>
          * <li><strong>interval</strong>: the interval.</li>
          * <li><strong>type</strong>: the unit of the interval.</li>
-         * <li><strong>days</strong>: the days of the week on which the backup is performed.</li>
+         * <li><strong>days</strong>: the days of the week when the backup is performed.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -234,7 +248,7 @@ public class ModifyUniBackupPolicyRequest extends Request {
         }
 
         /**
-         * <p>The ID of the anti-ransomware backup policy for databases.</p>
+         * <p>The ID of the database anti-ransomware backup policy.</p>
          * <blockquote>
          * <p>You can call the <a href="~~DescribeUniBackupPolicies~~">DescribeUniBackupPolicies</a> operation to obtain this parameter.</p>
          * </blockquote>
@@ -250,7 +264,7 @@ public class ModifyUniBackupPolicyRequest extends Request {
         }
 
         /**
-         * <p>The name of the anti-ransomware backup policy for databases.</p>
+         * <p>The name of the database anti-ransomware backup policy.</p>
          * 
          * <strong>example:</strong>
          * <p>databak</p>
@@ -278,7 +292,22 @@ public class ModifyUniBackupPolicyRequest extends Request {
         }
 
         /**
-         * <p>The number of days for which backup snapshots are retained.</p>
+         * <p>The ID of the member accounts (Alibaba Cloud account) in the resource folder.</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+            return this;
+        }
+
+        /**
+         * <p>The retention period of backup snapshots, in days.</p>
          * 
          * <strong>example:</strong>
          * <p>7</p>
@@ -290,7 +319,7 @@ public class ModifyUniBackupPolicyRequest extends Request {
         }
 
         /**
-         * <p>The network bandwidth throttling for backup network bandwidth. Unit: bytes.</p>
+         * <p>The network bandwidth throttling for backups. Unit: bytes.</p>
          * 
          * <strong>example:</strong>
          * <p>1048576</p>

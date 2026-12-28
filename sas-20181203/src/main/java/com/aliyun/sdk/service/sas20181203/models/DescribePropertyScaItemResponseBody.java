@@ -88,7 +88,7 @@ public class DescribePropertyScaItemResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The middleware Asset Fingerprints entries.</p>
+         * <p>The middleware information in Asset Fingerprints.</p>
          */
         public Builder propertyItems(java.util.List<PropertyItems> propertyItems) {
             this.propertyItems = propertyItems;
@@ -191,7 +191,7 @@ public class DescribePropertyScaItemResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The number of middleware Asset Fingerprints entries returned on the current page.</p>
+             * <p>The number of Asset Fingerprints middleware entries returned on the current page for the asset.</p>
              * 
              * <strong>example:</strong>
              * <p>20</p>
@@ -202,7 +202,7 @@ public class DescribePropertyScaItemResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The current page number during paging in a paged query.</p>
+             * <p>The page number of the current page returned in a paged query during paging.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -213,7 +213,7 @@ public class DescribePropertyScaItemResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of middleware Asset Fingerprints entries returned on each page during paging in a paged query.</p>
+             * <p>The number of Asset Fingerprints middleware entries returned on each page in a paged query during paging.</p>
              * 
              * <strong>example:</strong>
              * <p>20</p>
@@ -224,7 +224,7 @@ public class DescribePropertyScaItemResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The total number of middleware Asset Fingerprints entries returned.</p>
+             * <p>The total number of Asset Fingerprints middleware entries returned for the asset.</p>
              * 
              * <strong>example:</strong>
              * <p>27</p>

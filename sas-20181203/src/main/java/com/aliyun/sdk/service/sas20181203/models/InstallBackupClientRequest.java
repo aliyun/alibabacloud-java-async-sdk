@@ -102,10 +102,10 @@ public class InstallBackupClientRequest extends Request {
         } 
 
         /**
-         * <p>The version of the mitigation policies. Valid values:</p>
+         * <p>The version of the protection policy. Valid values:</p>
          * <ul>
-         * <li><strong>1.0.0</strong>: Version 1.0.0.</li>
-         * <li><strong>2.0.0</strong>: Version 2.0.0.</li>
+         * <li><strong>1.0.0</strong>: Protection policy version 1.0.0.</li>
+         * <li><strong>2.0.0</strong>: Protection policy version 2.0.0.</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 
@@ -119,7 +119,13 @@ public class InstallBackupClientRequest extends Request {
         }
 
         /**
-         * ResourceDirectoryAccountId.
+         * <p>The ID of the member account in the resource folder (Alibaba Cloud account).</p>
+         * <blockquote>
+         * <p>You can call the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
          */
         public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
             this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
@@ -128,7 +134,7 @@ public class InstallBackupClientRequest extends Request {
         }
 
         /**
-         * <p>The UUID of the server on which to install the anti-ransomware client.</p>
+         * <p>The UUID of the server on which you want to install the anti-ransomware client.</p>
          * <blockquote>
          * <blockquote>
          * <p>You can call the <a href="~~DescribeCloudCenterInstances~~">DescribeCloudCenterInstances</a> operation to obtain this value. UuidList and Uuid cannot both be empty.</p>
@@ -145,9 +151,9 @@ public class InstallBackupClientRequest extends Request {
         }
 
         /**
-         * <p>The UUIDs of the servers to be protected.</p>
+         * <p>The list of UUIDs of the servers that require protection.</p>
          * <blockquote>
-         * <p>You can call the <a href="~~DescribeCloudCenterInstances~~">DescribeCloudCenterInstances</a> operation to obtain this parameter.</p>
+         * <p>Call the <a href="~~DescribeCloudCenterInstances~~">DescribeCloudCenterInstances</a> operation to obtain this parameter.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>

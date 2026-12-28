@@ -102,10 +102,10 @@ public class DescribeChartListRequest extends Request {
         } 
 
         /**
-         * <p>The language type of the request and response messages. Valid values:</p>
+         * <p>The language of the request and response messages. Valid values:</p>
          * <ul>
-         * <li><strong>zh</strong>: Chinese.</li>
-         * <li><strong>en</strong>: English.</li>
+         * <li><strong>zh</strong>: Chinese</li>
+         * <li><strong>en</strong>: English</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -120,7 +120,7 @@ public class DescribeChartListRequest extends Request {
         /**
          * <p>The project code. Valid values:</p>
          * <ul>
-         * <li><strong>customize_report</strong>: Custom report.</li>
+         * <li><strong>customize_report</strong>: custom report</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 
@@ -136,7 +136,7 @@ public class DescribeChartListRequest extends Request {
         /**
          * <p>The report ID.</p>
          * <blockquote>
-         * <p>Call the <a href="~~DescribeCustomizeReportList~~">DescribeCustomizeReportList</a> operation to obtain this parameter.</p>
+         * <p>Call the <a href="~~DescribeCustomizeReportList~~">DescribeCustomizeReportList</a> operation to retrieve this parameter.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -149,7 +149,13 @@ public class DescribeChartListRequest extends Request {
         }
 
         /**
-         * ResourceDirectoryAccountId.
+         * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+         * <blockquote>
+         * <p>Invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to retrieve this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
          */
         public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
             this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);

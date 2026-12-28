@@ -25,10 +25,15 @@ public class ReceiveFunctionTrialRewardByAliUidRequest extends Request {
     @com.aliyun.core.annotation.NameInMap("Lang")
     private String lang;
 
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
     private ReceiveFunctionTrialRewardByAliUidRequest(Builder builder) {
         super(builder);
         this.functionName = builder.functionName;
         this.lang = builder.lang;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
     }
 
     public static Builder builder() {
@@ -58,9 +63,17 @@ public class ReceiveFunctionTrialRewardByAliUidRequest extends Request {
         return this.lang;
     }
 
+    /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
     public static final class Builder extends Request.Builder<ReceiveFunctionTrialRewardByAliUidRequest, Builder> {
         private String functionName; 
         private String lang; 
+        private Long resourceDirectoryAccountId; 
 
         private Builder() {
             super();
@@ -70,13 +83,14 @@ public class ReceiveFunctionTrialRewardByAliUidRequest extends Request {
             super(request);
             this.functionName = request.functionName;
             this.lang = request.lang;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
         } 
 
         /**
          * <p>The name of the trial feature. Valid values:</p>
          * <ul>
-         * <li><strong>trail_honeypot_reward</strong>: Cloud honeypot.</li>
-         * <li><strong>trail_file_detect_api_reward</strong>: Malicious file detection SDK.</li>
+         * <li><strong>trail_honeypot_reward</strong>: cloud honeypot</li>
+         * <li><strong>trail_file_detect_api_reward</strong>: malicious file detection SDK</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -89,10 +103,10 @@ public class ReceiveFunctionTrialRewardByAliUidRequest extends Request {
         }
 
         /**
-         * <p>The language of the request and response messages. Default value: <strong>zh</strong>. Valid values:</p>
+         * <p>The language of the request and response. Default value: <strong>zh</strong>. Valid values:</p>
          * <ul>
-         * <li><strong>zh</strong>: Chinese.</li>
-         * <li><strong>en</strong>: English.</li>
+         * <li><strong>zh</strong>: Chinese</li>
+         * <li><strong>en</strong>: English</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -101,6 +115,21 @@ public class ReceiveFunctionTrialRewardByAliUidRequest extends Request {
         public Builder lang(String lang) {
             this.putQueryParameter("Lang", lang);
             this.lang = lang;
+            return this;
+        }
+
+        /**
+         * <p>The ID of the member accounts in the resource folder. The member accounts are Alibaba Cloud accounts.</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to retrieve the value of this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

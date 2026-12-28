@@ -22,6 +22,10 @@ public class ModifyWebPathRequest extends Request {
     private String config;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("Target")
     private String target;
 
@@ -32,6 +36,7 @@ public class ModifyWebPathRequest extends Request {
     private ModifyWebPathRequest(Builder builder) {
         super(builder);
         this.config = builder.config;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.target = builder.target;
         this.type = builder.type;
     }
@@ -57,6 +62,13 @@ public class ModifyWebPathRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return target
      */
     public String getTarget() {
@@ -72,6 +84,7 @@ public class ModifyWebPathRequest extends Request {
 
     public static final class Builder extends Request.Builder<ModifyWebPathRequest, Builder> {
         private String config; 
+        private Long resourceDirectoryAccountId; 
         private String target; 
         private String type; 
 
@@ -82,15 +95,16 @@ public class ModifyWebPathRequest extends Request {
         private Builder(ModifyWebPathRequest request) {
             super(request);
             this.config = request.config;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.target = request.target;
             this.type = request.type;
         } 
 
         /**
-         * <p>The configuration of the web directory. The value of this parameter is in the JSON format and contains the following fields:</p>
+         * <p>The web path configuration information in JSON format. The JSON string contains the following fields:</p>
          * <ul>
-         * <li><strong>webPathType</strong>: the type of the web directory</li>
-         * <li><strong>webPath</strong>: the web directory</li>
+         * <li><strong>webPathType</strong>: the web path type.</li>
+         * <li><strong>webPath</strong>: the web path.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -106,11 +120,26 @@ public class ModifyWebPathRequest extends Request {
         }
 
         /**
-         * <p>The protected asset to which the web directory belongs. The value of this parameter is in the JSON format and contains the following fields:</p>
+         * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+            return this;
+        }
+
+        /**
+         * <p>The asset protected by web directory protection in JSON format. The JSON string contains the following fields:</p>
          * <ul>
          * <li><strong>target</strong>: the protected asset.</li>
-         * <li><strong>targetType</strong>: the type of the asset. Set the value to uuid.</li>
-         * <li><strong>flag</strong>: the type of the operation.</li>
+         * <li><strong>targetType</strong>: the asset type. Set the value to uuid.</li>
+         * <li><strong>flag</strong>: the operation type.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -123,7 +152,7 @@ public class ModifyWebPathRequest extends Request {
         }
 
         /**
-         * <p>The type of the configuration item. Set the value to <strong>web_path</strong>.</p>
+         * <p>The configuration type. Set the value to <strong>web_path</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>web_path</p>

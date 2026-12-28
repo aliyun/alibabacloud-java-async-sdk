@@ -33,12 +33,17 @@ public class UpdatePublishBatchRequest extends Request {
     @com.aliyun.core.annotation.NameInMap("OperationBase")
     private Integer operationBase;
 
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
     private UpdatePublishBatchRequest(Builder builder) {
         super(builder);
         this.batchId = builder.batchId;
         this.batchName = builder.batchName;
         this.interval = builder.interval;
         this.operationBase = builder.operationBase;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
     }
 
     public static Builder builder() {
@@ -82,11 +87,19 @@ public class UpdatePublishBatchRequest extends Request {
         return this.operationBase;
     }
 
+    /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
     public static final class Builder extends Request.Builder<UpdatePublishBatchRequest, Builder> {
         private Long batchId; 
         private String batchName; 
         private Integer interval; 
         private Integer operationBase; 
+        private Long resourceDirectoryAccountId; 
 
         private Builder() {
             super();
@@ -98,10 +111,11 @@ public class UpdatePublishBatchRequest extends Request {
             this.batchName = request.batchName;
             this.interval = request.interval;
             this.operationBase = request.operationBase;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
         } 
 
         /**
-         * <p>The ID of the release batch.</p>
+         * <p>The release batch ID.</p>
          * 
          * <strong>example:</strong>
          * <p>52370</p>
@@ -113,7 +127,7 @@ public class UpdatePublishBatchRequest extends Request {
         }
 
         /**
-         * <p>The name of the release batch.</p>
+         * <p>The release batch name.</p>
          * 
          * <strong>example:</strong>
          * <p>Batch 1</p>
@@ -125,7 +139,7 @@ public class UpdatePublishBatchRequest extends Request {
         }
 
         /**
-         * <p>The interval between release batches.</p>
+         * <p>The release batch interval.</p>
          * 
          * <strong>example:</strong>
          * <p>60</p>
@@ -150,6 +164,21 @@ public class UpdatePublishBatchRequest extends Request {
         public Builder operationBase(Integer operationBase) {
             this.putQueryParameter("OperationBase", operationBase);
             this.operationBase = operationBase;
+            return this;
+        }
+
+        /**
+         * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

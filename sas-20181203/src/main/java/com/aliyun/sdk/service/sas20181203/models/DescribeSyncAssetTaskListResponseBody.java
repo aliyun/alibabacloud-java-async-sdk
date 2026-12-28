@@ -191,7 +191,7 @@ public class DescribeSyncAssetTaskListResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The number of IDC scan tasks on the current page.</p>
+             * <p>The number of IDC scan tasks displayed on the current page.</p>
              * 
              * <strong>example:</strong>
              * <p>10</p>
@@ -202,7 +202,7 @@ public class DescribeSyncAssetTaskListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The current page number during paging in a paged query.</p>
+             * <p>The current page number during paging for a paged query.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -213,7 +213,7 @@ public class DescribeSyncAssetTaskListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of IDC scan nodes returned per page in a paged query. Default value: 20, which indicates that 20 configurations for automatically fixable vulnerabilities are displayed on each page during paging.</p>
+             * <p>The number of IDC scan nodes returned per page during paging for a paged query. Default value: 20, which indicates that 20 auto-fixable vulnerability configurations are displayed on each page.</p>
              * 
              * <strong>example:</strong>
              * <p>20</p>
@@ -385,7 +385,7 @@ public class DescribeSyncAssetTaskListResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The number of assets discovered by the task.</p>
+             * <p>The number of assets discovered by this task.</p>
              * 
              * <strong>example:</strong>
              * <p>100</p>
@@ -418,7 +418,7 @@ public class DescribeSyncAssetTaskListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the root task.</p>
+             * <p>The root task ID.</p>
              * 
              * <strong>example:</strong>
              * <p>73c392f9c505129a257472a3f911d65d</p>
@@ -440,7 +440,7 @@ public class DescribeSyncAssetTaskListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the task.</p>
+             * <p>The task name.</p>
              * 
              * <strong>example:</strong>
              * <p>IDC_PROBE_SCAN-1.1.1..124-lse_ubuntu_test1</p>
@@ -451,7 +451,7 @@ public class DescribeSyncAssetTaskListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The actual start timestamp of the task, in milliseconds.</p>
+             * <p>The actual start timestamp of the task. Unit: milliseconds.</p>
              * 
              * <strong>example:</strong>
              * <p>1633746651715</p>
@@ -481,7 +481,7 @@ public class DescribeSyncAssetTaskListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the task. The value is fixed as <strong>IDC_PROBE_SCAN</strong>, which indicates an IDC scan task.</p>
+             * <p>The task type. The value is fixed as <strong>IDC_PROBE_SCAN</strong>, which indicates an IDC scan task.</p>
              * 
              * <strong>example:</strong>
              * <p>IDC_PROBE_SCAN</p>

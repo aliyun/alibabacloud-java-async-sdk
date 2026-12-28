@@ -187,10 +187,10 @@ public class DescribeSnapshotsRequest extends Request {
         } 
 
         /**
-         * <p>The version of the anti-ransomware policy. Valid values:</p>
+         * <p>The version of the protection policy. Valid values:</p>
          * <ul>
-         * <li><strong>1.0.0</strong></li>
-         * <li><strong>2.0.0</strong></li>
+         * <li><strong>1.0.0</strong>: Version 1.0.0.</li>
+         * <li><strong>2.0.0</strong>: Version 2.0.0.</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 
@@ -204,7 +204,7 @@ public class DescribeSnapshotsRequest extends Request {
         }
 
         /**
-         * <p>The number of the page to return. Default value: <strong>1</strong>.</p>
+         * <p>The page number of the page to return. Default value: <strong>1</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -216,10 +216,10 @@ public class DescribeSnapshotsRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether the server is an Elastic Compute Service (ECS) instance. Valid values:</p>
+         * <p>Specifies whether the server is an Alibaba Cloud ECS instance. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: yes</li>
-         * <li><strong>false</strong>: no</li>
+         * <li><strong>true</strong>: Yes.</li>
+         * <li><strong>false</strong>: No.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -232,9 +232,9 @@ public class DescribeSnapshotsRequest extends Request {
         }
 
         /**
-         * <p>The region in which the server resides.</p>
+         * <p>The region where the server resides.</p>
          * <blockquote>
-         * <p> If the Uuid parameter is not specified, this parameter is required.</p>
+         * <p>This parameter is required if the Uuid parameter is not specified.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -247,7 +247,7 @@ public class DescribeSnapshotsRequest extends Request {
         }
 
         /**
-         * <p>The name or IP address of the server.</p>
+         * <p>The name or IP address of the server to query.</p>
          * 
          * <strong>example:</strong>
          * <p>192.168.XX.XX</p>
@@ -259,9 +259,9 @@ public class DescribeSnapshotsRequest extends Request {
         }
 
         /**
-         * <p>The starting position of the query. If this parameter is left empty, the query starts from the beginning.</p>
+         * <p>The token that specifies the starting position of the query. If this parameter is left empty, the query starts from the beginning.</p>
          * <blockquote>
-         * <p> If you call the operation for the first time, you do not need to specify the parameter. The response to the first call contains the token that can be used for the second call. Each subsequent response contains the token that can be used for the next call.</p>
+         * <p>You do not need to specify this parameter for the first call. The response to the first call contains the NextToken for the second call. The response to each subsequent call contains the NextToken for the next call.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -274,7 +274,7 @@ public class DescribeSnapshotsRequest extends Request {
         }
 
         /**
-         * <p>The number of entries to return on each page.</p>
+         * <p>The maximum number of entries to return on each page in a paging query.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -287,7 +287,13 @@ public class DescribeSnapshotsRequest extends Request {
         }
 
         /**
-         * ResourceDirectoryAccountId.
+         * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
          */
         public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
             this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
@@ -296,10 +302,10 @@ public class DescribeSnapshotsRequest extends Request {
         }
 
         /**
-         * <p>The status of backup snapshots from which data can be restored. Valid values:</p>
+         * <p>The list of recoverable snapshot statuses. Valid values:</p>
          * <ul>
-         * <li><strong>COMPLETE</strong>: complete</li>
-         * <li><strong>PARTIAL_COMPLETE</strong>: partial complete</li>
+         * <li><strong>COMPLETE</strong>: Completed.</li>
+         * <li><strong>PARTIAL_COMPLETE</strong>: Partially successful.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -312,9 +318,9 @@ public class DescribeSnapshotsRequest extends Request {
         }
 
         /**
-         * <p>The UUID of the server.</p>
+         * <p>The UUID of the server to query.</p>
          * <blockquote>
-         * <p> You can call the <a href="~~DescribeBackupPolicy~~">DescribeBackupPolicy</a> operation to query the UUIDs of servers.</p>
+         * <p>You can call the <a href="~~DescribeBackupPolicy~~">DescribeBackupPolicy</a> operation to obtain this parameter.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>

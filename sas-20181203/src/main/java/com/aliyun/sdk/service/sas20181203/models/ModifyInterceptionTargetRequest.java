@@ -31,6 +31,10 @@ public class ModifyInterceptionTargetRequest extends Request {
     private String namespace;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("TagList")
     private java.util.List<String> tagList;
 
@@ -54,6 +58,7 @@ public class ModifyInterceptionTargetRequest extends Request {
         this.appName = builder.appName;
         this.imageList = builder.imageList;
         this.namespace = builder.namespace;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.tagList = builder.tagList;
         this.targetId = builder.targetId;
         this.targetName = builder.targetName;
@@ -95,6 +100,13 @@ public class ModifyInterceptionTargetRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return tagList
      */
     public java.util.List<String> getTagList() {
@@ -126,6 +138,7 @@ public class ModifyInterceptionTargetRequest extends Request {
         private String appName; 
         private java.util.List<String> imageList; 
         private String namespace; 
+        private Long resourceDirectoryAccountId; 
         private java.util.List<String> tagList; 
         private Long targetId; 
         private String targetName; 
@@ -140,6 +153,7 @@ public class ModifyInterceptionTargetRequest extends Request {
             this.appName = request.appName;
             this.imageList = request.imageList;
             this.namespace = request.namespace;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.tagList = request.tagList;
             this.targetId = request.targetId;
             this.targetName = request.targetName;
@@ -190,7 +204,22 @@ public class ModifyInterceptionTargetRequest extends Request {
         }
 
         /**
-         * <p>The list of labels.</p>
+         * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+            return this;
+        }
+
+        /**
+         * <p>The list of tags.</p>
          * <blockquote>
          * <p>You can call the <a href="~~DescribeContainerTags~~">DescribeContainerTags</a> operation to obtain this parameter.</p>
          * </blockquote>
@@ -233,7 +262,7 @@ public class ModifyInterceptionTargetRequest extends Request {
         /**
          * <p>The target type. Valid values:</p>
          * <ul>
-         * <li><strong>IMAGE</strong>: image.</li>
+         * <li><strong>IMAGE</strong>: image</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 

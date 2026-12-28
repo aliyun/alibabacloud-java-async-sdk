@@ -26,6 +26,10 @@ public class UpdateJenkinsImageRegistryNameRequest extends Request {
     private String registryName;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("SourceIp")
     private String sourceIp;
 
@@ -33,6 +37,7 @@ public class UpdateJenkinsImageRegistryNameRequest extends Request {
         super(builder);
         this.registryId = builder.registryId;
         this.registryName = builder.registryName;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.sourceIp = builder.sourceIp;
     }
 
@@ -64,6 +69,13 @@ public class UpdateJenkinsImageRegistryNameRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return sourceIp
      */
     public String getSourceIp() {
@@ -73,6 +85,7 @@ public class UpdateJenkinsImageRegistryNameRequest extends Request {
     public static final class Builder extends Request.Builder<UpdateJenkinsImageRegistryNameRequest, Builder> {
         private Long registryId; 
         private String registryName; 
+        private Long resourceDirectoryAccountId; 
         private String sourceIp; 
 
         private Builder() {
@@ -83,14 +96,12 @@ public class UpdateJenkinsImageRegistryNameRequest extends Request {
             super(request);
             this.registryId = request.registryId;
             this.registryName = request.registryName;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.sourceIp = request.sourceIp;
         } 
 
         /**
-         * <p>The image repository ID.</p>
-         * <blockquote>
-         * <p>You can call the <a href="~~PageImageRegistry~~">PageImageRegistry</a> operation to obtain this parameter.</p>
-         * </blockquote>
+         * <p>The ID of the image repository. You can call the <a href="~~PageImageRegistry~~">PageImageRegistry</a> operation to obtain this parameter.</p>
          * 
          * <strong>example:</strong>
          * <p>25090</p>
@@ -102,7 +113,7 @@ public class UpdateJenkinsImageRegistryNameRequest extends Request {
         }
 
         /**
-         * <p>The image repository name.</p>
+         * <p>The name of the image repository.</p>
          * 
          * <strong>example:</strong>
          * <p>a0603tk1</p>
@@ -114,7 +125,19 @@ public class UpdateJenkinsImageRegistryNameRequest extends Request {
         }
 
         /**
-         * <p>The IP address of the access source.</p>
+         * <p>The ID of the member accounts in the resource folder, which is an Alibaba Cloud account. You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+            return this;
+        }
+
+        /**
+         * <p>The source IP address.</p>
          * 
          * <strong>example:</strong>
          * <p>121.33.XXX.XXX</p>

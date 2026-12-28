@@ -30,6 +30,10 @@ public class ModifyWebLockProcessStatusRequest extends Request {
     private java.util.List<String> processPath;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("Status")
     private Integer status;
 
@@ -42,6 +46,7 @@ public class ModifyWebLockProcessStatusRequest extends Request {
         this.dealAll = builder.dealAll;
         this.operateInfo = builder.operateInfo;
         this.processPath = builder.processPath;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.status = builder.status;
         this.uuid = builder.uuid;
     }
@@ -81,6 +86,13 @@ public class ModifyWebLockProcessStatusRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return status
      */
     public Integer getStatus() {
@@ -98,6 +110,7 @@ public class ModifyWebLockProcessStatusRequest extends Request {
         private Integer dealAll; 
         private String operateInfo; 
         private java.util.List<String> processPath; 
+        private Long resourceDirectoryAccountId; 
         private Integer status; 
         private String uuid; 
 
@@ -110,15 +123,16 @@ public class ModifyWebLockProcessStatusRequest extends Request {
             this.dealAll = request.dealAll;
             this.operateInfo = request.operateInfo;
             this.processPath = request.processPath;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.status = request.status;
             this.uuid = request.uuid;
         } 
 
         /**
-         * <p>The identity is simultaneous processing of servers that have the same process. Valid values:</p>
+         * <p>Specifies whether to simultaneously process servers that run the same process. Valid values:</p>
          * <ul>
-         * <li><strong>0</strong>: Do not use simultaneous processing.</li>
-         * <li><strong>1</strong>: Use simultaneous processing.</li>
+         * <li><strong>0</strong>: No.</li>
+         * <li><strong>1</strong>: Yes.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -131,7 +145,7 @@ public class ModifyWebLockProcessStatusRequest extends Request {
         }
 
         /**
-         * <p>The operation parameters for batch setting the tamper-proofing process status. The value is in JSON format.</p>
+         * <p>The operation parameters passed when you set the status of tamper-proofing processes in batches. The parameters are passed in JSON format.</p>
          * 
          * <strong>example:</strong>
          * <p>[{&quot;processPath&quot;:&quot;/etc/test1&quot;,&quot;uuid&quot;:&quot;0c1714dc-f7a3-4265-8364-7aa3fce8****&quot;},{&quot;processPath&quot;:&quot;/etc/test2&quot;,&quot;uuid&quot;:&quot;1cc45e7d-7698-4b2c-89d8-e8cba407****&quot;}]</p>
@@ -152,6 +166,21 @@ public class ModifyWebLockProcessStatusRequest extends Request {
         }
 
         /**
+         * <p>The ID of the member account in the resource directory (Alibaba Cloud account).</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+            return this;
+        }
+
+        /**
          * <p>The status of the tamper-proofing process. Valid values:</p>
          * <ul>
          * <li><strong>0</strong>: Remove from the whitelist.</li>
@@ -168,7 +197,7 @@ public class ModifyWebLockProcessStatusRequest extends Request {
         }
 
         /**
-         * <p>The UUID of the server for which you want to set the tamper-proofing process status.</p>
+         * <p>The UUID of the server for which you want to set the tamper-proofing process status. This parameter is required. If this parameter is not provided, the service returns HTTP 400, error code -101, and the error message &quot;illegal parameter, param is uuid&quot;.</p>
          * 
          * <strong>example:</strong>
          * <p>bc8510e7-7327-4030-b75c-956e434d****</p>

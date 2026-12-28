@@ -23,6 +23,10 @@ public class UninstallBackupClientRequest extends Request {
     private String policyVersion;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("Uuid")
     private String uuid;
 
@@ -33,6 +37,7 @@ public class UninstallBackupClientRequest extends Request {
     private UninstallBackupClientRequest(Builder builder) {
         super(builder);
         this.policyVersion = builder.policyVersion;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.uuid = builder.uuid;
         this.uuidList = builder.uuidList;
     }
@@ -58,6 +63,13 @@ public class UninstallBackupClientRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return uuid
      */
     public String getUuid() {
@@ -73,6 +85,7 @@ public class UninstallBackupClientRequest extends Request {
 
     public static final class Builder extends Request.Builder<UninstallBackupClientRequest, Builder> {
         private String policyVersion; 
+        private Long resourceDirectoryAccountId; 
         private String uuid; 
         private java.util.List<String> uuidList; 
 
@@ -83,15 +96,16 @@ public class UninstallBackupClientRequest extends Request {
         private Builder(UninstallBackupClientRequest request) {
             super(request);
             this.policyVersion = request.policyVersion;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.uuid = request.uuid;
             this.uuidList = request.uuidList;
         } 
 
         /**
-         * <p>The version of the protection policy. You can call the <a href="~~DescribeBackupPolicies~~">DescribeBackupPolicies</a> operation to query the version. Valid values:</p>
+         * <p>The version of the mitigation policies. You can call the <a href="~~DescribeBackupPolicies~~">DescribeBackupPolicies</a> operation to query the version. Valid values:</p>
          * <ul>
-         * <li><strong>1.0.0</strong>: The version of the protection policy is 1.0.0.</li>
-         * <li><strong>2.0.0</strong>: The version of the protection policy is 2.0.0.</li>
+         * <li><strong>1.0.0</strong>: The version of the mitigation policies is 1.0.0.</li>
+         * <li><strong>2.0.0</strong>: The version of the mitigation policies is 2.0.0.</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 
@@ -105,7 +119,22 @@ public class UninstallBackupClientRequest extends Request {
         }
 
         /**
-         * <p>The UUID of the server from which you want to uninstall the anti-ransomware client.</p>
+         * <p>The ID of the member account in the resource directory (Alibaba Cloud account).</p>
+         * <blockquote>
+         * <p>You can call the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+            return this;
+        }
+
+        /**
+         * <p>The UUID of the server from which to uninstall the anti-ransomware client.</p>
          * <blockquote>
          * <p>UuidList.N and UUID cannot both be empty.</p>
          * </blockquote>
@@ -120,10 +149,13 @@ public class UninstallBackupClientRequest extends Request {
         }
 
         /**
-         * <p>The list of UUIDs of the servers from which you want to uninstall the anti-ransomware client.</p>
+         * <p>The UUIDs of the servers from which to uninstall the anti-ransomware client.</p>
          * <blockquote>
          * <p>UuidList and UUID cannot both be empty.</p>
          * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>[&quot;D0D6E6E4-CB8C-4897-B852-46AEFDA0****&quot;, &quot;3bb30859-b3b5-4f28-868f-b0892c98****&quot;]</p>
          */
         public Builder uuidList(java.util.List<String> uuidList) {
             this.putQueryParameter("UuidList", uuidList);

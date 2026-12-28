@@ -18,6 +18,10 @@ import com.aliyun.sdk.gateway.pop.models.*;
  */
 public class UpgradeVersionByUuidsRequest extends Request {
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("UpgradeVersion")
     @com.aliyun.core.annotation.Validation(required = true)
     private String upgradeVersion;
@@ -29,6 +33,7 @@ public class UpgradeVersionByUuidsRequest extends Request {
 
     private UpgradeVersionByUuidsRequest(Builder builder) {
         super(builder);
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.upgradeVersion = builder.upgradeVersion;
         this.uuidList = builder.uuidList;
     }
@@ -47,6 +52,13 @@ public class UpgradeVersionByUuidsRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return upgradeVersion
      */
     public String getUpgradeVersion() {
@@ -61,6 +73,7 @@ public class UpgradeVersionByUuidsRequest extends Request {
     }
 
     public static final class Builder extends Request.Builder<UpgradeVersionByUuidsRequest, Builder> {
+        private Long resourceDirectoryAccountId; 
         private String upgradeVersion; 
         private java.util.List<String> uuidList; 
 
@@ -70,12 +83,28 @@ public class UpgradeVersionByUuidsRequest extends Request {
 
         private Builder(UpgradeVersionByUuidsRequest request) {
             super(request);
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.upgradeVersion = request.upgradeVersion;
             this.uuidList = request.uuidList;
         } 
 
         /**
-         * <p>The target version to which the agent is upgraded.</p>
+         * <p>The ID of the member accounts in the resource folder. The member accounts are Alibaba Cloud accounts.</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain the value of this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+            return this;
+        }
+
+        /**
+         * <p>Specifies the target version for the upgrade.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -88,7 +117,7 @@ public class UpgradeVersionByUuidsRequest extends Request {
         }
 
         /**
-         * <p>The UUIDs of the assets to be checked.</p>
+         * <p>Specifies the list of UUIDs of the assets to be checked.</p>
          * <p>This parameter is required.</p>
          */
         public Builder uuidList(java.util.List<String> uuidList) {

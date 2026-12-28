@@ -21,9 +21,14 @@ public class UpdateMultiUserInstancesRequest extends Request {
     @com.aliyun.core.annotation.NameInMap("MemberInstances")
     private java.util.List<MemberInstances> memberInstances;
 
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
     private UpdateMultiUserInstancesRequest(Builder builder) {
         super(builder);
         this.memberInstances = builder.memberInstances;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
     }
 
     public static Builder builder() {
@@ -46,8 +51,16 @@ public class UpdateMultiUserInstancesRequest extends Request {
         return this.memberInstances;
     }
 
+    /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
     public static final class Builder extends Request.Builder<UpdateMultiUserInstancesRequest, Builder> {
         private java.util.List<MemberInstances> memberInstances; 
+        private Long resourceDirectoryAccountId; 
 
         private Builder() {
             super();
@@ -56,6 +69,7 @@ public class UpdateMultiUserInstancesRequest extends Request {
         private Builder(UpdateMultiUserInstancesRequest request) {
             super(request);
             this.memberInstances = request.memberInstances;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
         } 
 
         /**
@@ -64,6 +78,21 @@ public class UpdateMultiUserInstancesRequest extends Request {
         public Builder memberInstances(java.util.List<MemberInstances> memberInstances) {
             this.putQueryParameter("MemberInstances", memberInstances);
             this.memberInstances = memberInstances;
+            return this;
+        }
+
+        /**
+         * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to retrieve this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 
@@ -140,7 +169,7 @@ public class UpdateMultiUserInstancesRequest extends Request {
             } 
 
             /**
-             * <p>The number of authorized cores allocated to the member.</p>
+             * <p>The number of core authorizations allocated to the member.</p>
              * 
              * <strong>example:</strong>
              * <p>6</p>
@@ -151,7 +180,7 @@ public class UpdateMultiUserInstancesRequest extends Request {
             }
 
             /**
-             * <p>The number of authorized instances allocated to the member.</p>
+             * <p>The number of ECS instance authorizations allocated to the member.</p>
              * 
              * <strong>example:</strong>
              * <p>3</p>
@@ -164,13 +193,13 @@ public class UpdateMultiUserInstancesRequest extends Request {
             /**
              * <p>The Security Center edition of the member accounts. Valid values:  </p>
              * <ul>
-             * <li><strong>1</strong>: Free Edition. </li>
-             * <li><strong>3</strong>: Enterprise Edition.</li>
-             * <li><strong>5</strong>: Premium Edition.</li>
-             * <li><strong>6</strong>: Anti-virus Edition.    </li>
-             * <li><strong>7</strong>: Ultimate Edition.   </li>
-             * <li><strong>8</strong>: Multiple editions.   </li>
-             * <li><strong>10</strong>: Value-added services only.</li>
+             * <li><strong>1</strong>: Free Edition </li>
+             * <li><strong>3</strong>: Enterprise Edition</li>
+             * <li><strong>5</strong>: Premium Edition</li>
+             * <li><strong>6</strong>: Anti-virus Edition    </li>
+             * <li><strong>7</strong>: Ultimate Edition   </li>
+             * <li><strong>8</strong>: Multi-edition   </li>
+             * <li><strong>10</strong>: Value-added services only</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -473,8 +502,9 @@ public class UpdateMultiUserInstancesRequest extends Request {
             /**
              * <p>The billing method. Valid values:</p>
              * <ul>
-             * <li><strong>PREPAID</strong>: subscription</li>
-             * <li><strong>POSTPAID</strong> (default): pay-as-you-go</li>
+             * <li><strong>PREPAID</strong>: subscription.</li>
+             * <li><strong>POSTPAID</strong>: pay-as-you-go.
+             * Default value: POSTPAID.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -486,7 +516,7 @@ public class UpdateMultiUserInstancesRequest extends Request {
             }
 
             /**
-             * <p>The number of Cloud Security Posture Management (CSPM) scans allocated to the member. Unit: scans/month.</p>
+             * <p>The number of cloud platform configuration check scans allocated to the member. Unit: scans per month.</p>
              * 
              * <strong>example:</strong>
              * <p>0</p>
@@ -508,7 +538,7 @@ public class UpdateMultiUserInstancesRequest extends Request {
             }
 
             /**
-             * <p>The number of cloud honeypot authorizations allocated to the member.</p>
+             * <p>The number of honeypot authorizations allocated to the member.</p>
              * 
              * <strong>example:</strong>
              * <p>0</p>
@@ -530,7 +560,7 @@ public class UpdateMultiUserInstancesRequest extends Request {
             }
 
             /**
-             * <p>The instance ID of the Security Center instance purchased by the member accounts.</p>
+             * <p>The Security Center instance ID purchased by the member accounts.</p>
              * 
              * <strong>example:</strong>
              * <p>sas-p0anpb26my69</p>
@@ -557,7 +587,7 @@ public class UpdateMultiUserInstancesRequest extends Request {
             }
 
             /**
-             * <p>The number of application protection quotas allocated to the member. Unit: quotas/month.</p>
+             * <p>The number of application protection authorizations allocated to the member. Unit: authorizations per month.</p>
              * 
              * <strong>example:</strong>
              * <p>0</p>
@@ -592,8 +622,8 @@ public class UpdateMultiUserInstancesRequest extends Request {
             /**
              * <p>The instance status of the member accounts. Valid values:</p>
              * <ul>
-             * <li><strong>1</strong>: valid.</li>
-             * <li><strong>2</strong>: invalid.</li>
+             * <li><strong>1</strong>: valid</li>
+             * <li><strong>2</strong>: invalid</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -616,7 +646,7 @@ public class UpdateMultiUserInstancesRequest extends Request {
             }
 
             /**
-             * <p>The log ingestion traffic for threat analysis and response allocated to the member. Unit: GB/day.</p>
+             * <p>The log ingestion traffic for Cloud Threat Detection and Response (CTDR) allocated to the member. Unit: GB per day.</p>
              * 
              * <strong>example:</strong>
              * <p>0</p>
@@ -629,11 +659,11 @@ public class UpdateMultiUserInstancesRequest extends Request {
             /**
              * <p>The Security Center edition to be bound. Valid values:  </p>
              * <ul>
-             * <li><strong>1</strong>: Free Edition. </li>
-             * <li><strong>3</strong>: Enterprise Edition.</li>
-             * <li><strong>5</strong>: Premium Edition.</li>
-             * <li><strong>6</strong>: Anti-virus Edition.    </li>
-             * <li><strong>7</strong>: Ultimate Edition.</li>
+             * <li><strong>1</strong>: Free Edition </li>
+             * <li><strong>3</strong>: Enterprise Edition</li>
+             * <li><strong>5</strong>: Premium Edition</li>
+             * <li><strong>6</strong>: Anti-virus Edition    </li>
+             * <li><strong>7</strong>: Ultimate Edition</li>
              * </ul>
              * 
              * <strong>example:</strong>

@@ -80,7 +80,7 @@ public class DescribeCloudVendorAccountAKListResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The list of AK information.</p>
+         * <p>The list of AKs.</p>
          */
         public Builder cloudVendorAccountAKs(java.util.List<CloudVendorAccountAKs> cloudVendorAccountAKs) {
             this.cloudVendorAccountAKs = cloudVendorAccountAKs;
@@ -243,7 +243,7 @@ public class DescribeCloudVendorAccountAKListResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The exception message of the module.</p>
+             * <p>The error message of the module.</p>
              * 
              * <strong>example:</strong>
              * <p>ak_domain_error</p>
@@ -334,12 +334,12 @@ public class DescribeCloudVendorAccountAKListResponseBody extends TeaModel {
             /**
              * <p>The accessed state of log audit. Valid values:</p>
              * <ul>
-             * <li><strong>init</strong>: Initialization.</li>
-             * <li><strong>verify</strong>: Authenticate.</li>
+             * <li><strong>init</strong>: Initializing.</li>
+             * <li><strong>verify</strong>: Verifying.</li>
              * <li><strong>enable</strong>: Enabled.</li>
              * <li><strong>disable</strong>: Disabled.</li>
-             * <li><strong>error</strong>: Error.</li>
-             * <li><strong>timeout</strong>: Timed out.</li>
+             * <li><strong>error</strong>: Abnormal.</li>
+             * <li><strong>timeout</strong>: Verification timed out.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -589,7 +589,7 @@ public class DescribeCloudVendorAccountAKListResponseBody extends TeaModel {
             /**
              * <p>The account ID.</p>
              * <blockquote>
-             * <p>The account ID of the connected cloud service provider.</p>
+             * <p>The account ID of the connected cloud provider.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -603,8 +603,8 @@ public class DescribeCloudVendorAccountAKListResponseBody extends TeaModel {
             /**
              * <p>The extended information.</p>
              * <blockquote>
-             * <p>Used to record the extended information of different vendors.
-             * Google Cloud is connected through a service account. ExtendInfo stores the service key file in JSON format, excluding the private_key_id and zprivate_key fields. The file contains the following fields: type, project_id, client_email, client_id, auth_uri, token_uri, auth_provider_x509_cert_url, client_x509_cert_url, and universe_domain. When the vendor is <strong>OracleCloud</strong>, this parameter contains the following keys: <strong>fingerprint</strong>, which indicates the fingerprint; <strong>tenancy</strong>, which indicates the tenant; and <strong>domain</strong>, which indicates the region to which the connected account belongs.</p>
+             * <p>Used to record the extended information of different providers.
+             * Google Cloud is connected through a service account. ExtendInfo stores the service key file in JSON format, excluding the private_key_id and zprivate_key fields. The file contains the following fields: type, project_id, client_email, client_id, auth_uri, token_uri, auth_provider_x509_cert_url, client_x509_cert_url, and universe_domain. When the provider is <strong>OracleCloud</strong>, this parameter contains the following keys: <strong>fingerprint</strong>, which indicates the fingerprint; <strong>tenancy</strong>, which indicates the tenant; and <strong>domain</strong>, which indicates the region to which the connected account belongs.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -616,7 +616,7 @@ public class DescribeCloudVendorAccountAKListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The exception message of the AK.</p>
+             * <p>The error message of the AK.</p>
              * 
              * <strong>example:</strong>
              * <p>The IAM user is forbidden in the currently selected region</p>
@@ -670,10 +670,10 @@ public class DescribeCloudVendorAccountAKListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The cloud service provider. Valid values:</p>
+             * <p>The cloud asset provider. Valid values:</p>
              * <ul>
              * <li><strong>Tencent</strong>: Tencent Cloud.</li>
-             * <li><strong>HUAWEICLOUD</strong>: Huawei Cloud.</li>
+             * <li><strong>HUAWEICLOUD</strong>: HUAWEI CLOUD.</li>
              * <li><strong>Azure</strong>: Azure.</li>
              * <li><strong>AWS</strong>: AWS.</li>
              * <li><strong>VOLCENGINE</strong>: Volcengine.</li>
@@ -827,7 +827,7 @@ public class DescribeCloudVendorAccountAKListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The page number of the current page during paging.</p>
+             * <p>The page number of the current page in a paging query.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -838,7 +838,7 @@ public class DescribeCloudVendorAccountAKListResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The maximum number of entries returned per page during paging.</p>
+             * <p>The maximum number of entries returned per page in a paging query.</p>
              * 
              * <strong>example:</strong>
              * <p>20</p>

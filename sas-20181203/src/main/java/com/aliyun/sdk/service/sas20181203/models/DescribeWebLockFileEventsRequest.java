@@ -157,7 +157,7 @@ public class DescribeWebLockFileEventsRequest extends Request {
         } 
 
         /**
-         * <p>The number of the page to return. Default value: <strong>1</strong>.</p>
+         * <p>The page number of the returned results. Default value: <strong>1</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -169,10 +169,10 @@ public class DescribeWebLockFileEventsRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether the event on web tamper proofing is handled. Valid values:</p>
+         * <p>Specifies whether the web tamper-proofing events to query are handled. Valid values:</p>
          * <ul>
-         * <li><strong>n</strong>: The event on web tamper proofing is handled.</li>
-         * <li><strong>y</strong>: The event on web tamper proofing is not handled.</li>
+         * <li><strong>n</strong>: unhandled</li>
+         * <li><strong>y</strong>: handled</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -185,7 +185,7 @@ public class DescribeWebLockFileEventsRequest extends Request {
         }
 
         /**
-         * <p>The number of entries to return on each page. Default value: <strong>10</strong>.</p>
+         * <p>The number of tamper-proofing events to return per page in a paged query. Default value: <strong>10</strong>, which indicates that 10 check results are displayed per page during paging.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -197,7 +197,7 @@ public class DescribeWebLockFileEventsRequest extends Request {
         }
 
         /**
-         * <p>The name of the process.</p>
+         * <p>The process name.</p>
          * 
          * <strong>example:</strong>
          * <p>sys_create</p>
@@ -209,9 +209,9 @@ public class DescribeWebLockFileEventsRequest extends Request {
         }
 
         /**
-         * <p>The name of the asset.</p>
+         * <p>The asset name.</p>
          * <blockquote>
-         * <p>You can call the <a href="~~DescribeCloudCenterInstances~~">DescribeCloudCenterInstances</a> operation to query the names of assets.</p>
+         * <p>Call the <a href="~~DescribeCloudCenterInstances~~">DescribeCloudCenterInstances</a> operation to query the asset name.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -224,7 +224,13 @@ public class DescribeWebLockFileEventsRequest extends Request {
         }
 
         /**
-         * ResourceDirectoryAccountId.
+         * <p>The ID of the member accounts in the resource directory folder (Alibaba Cloud account).</p>
+         * <blockquote>
+         * <p>Invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
          */
         public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
             this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
@@ -233,7 +239,7 @@ public class DescribeWebLockFileEventsRequest extends Request {
         }
 
         /**
-         * <p>The beginning of the time range to query. The value is a UNIX timestamp.</p>
+         * <p>The start timestamp of the query.</p>
          * 
          * <strong>example:</strong>
          * <p>1660649981419</p>
@@ -245,7 +251,7 @@ public class DescribeWebLockFileEventsRequest extends Request {
         }
 
         /**
-         * <p>The end of the time range to query. The value is a UNIX timestamp.</p>
+         * <p>The end timestamp of the query.</p>
          * 
          * <strong>example:</strong>
          * <p>1660649981419</p>

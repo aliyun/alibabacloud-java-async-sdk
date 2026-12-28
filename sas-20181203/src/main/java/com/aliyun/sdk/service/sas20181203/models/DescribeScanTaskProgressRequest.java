@@ -74,7 +74,13 @@ public class DescribeScanTaskProgressRequest extends Request {
         } 
 
         /**
-         * ResourceDirectoryAccountId.
+         * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
          */
         public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
             this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
@@ -83,9 +89,9 @@ public class DescribeScanTaskProgressRequest extends Request {
         }
 
         /**
-         * <p>The ID of the virus scan task to query.</p>
+         * <p>The ID of the virus scan task.</p>
          * <blockquote>
-         * <p>You can call the <a href="~~StartVirusScanTask~~">StartVirusScanTask</a> operation to retrieve this parameter.</p>
+         * <p>You can call the <a href="~~StartVirusScanTask~~">StartVirusScanTask</a> operation to obtain this parameter.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 

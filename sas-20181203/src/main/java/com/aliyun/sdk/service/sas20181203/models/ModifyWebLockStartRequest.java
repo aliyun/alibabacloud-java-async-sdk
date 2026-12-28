@@ -54,6 +54,10 @@ public class ModifyWebLockStartRequest extends Request {
     private String mode;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("Uuid")
     @com.aliyun.core.annotation.Validation(required = true)
     private String uuid;
@@ -68,6 +72,7 @@ public class ModifyWebLockStartRequest extends Request {
         this.inclusiveFileType = builder.inclusiveFileType;
         this.localBackupDir = builder.localBackupDir;
         this.mode = builder.mode;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.uuid = builder.uuid;
     }
 
@@ -141,6 +146,13 @@ public class ModifyWebLockStartRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return uuid
      */
     public String getUuid() {
@@ -156,6 +168,7 @@ public class ModifyWebLockStartRequest extends Request {
         private String inclusiveFileType; 
         private String localBackupDir; 
         private String mode; 
+        private Long resourceDirectoryAccountId; 
         private String uuid; 
 
         private Builder() {
@@ -172,11 +185,12 @@ public class ModifyWebLockStartRequest extends Request {
             this.inclusiveFileType = request.inclusiveFileType;
             this.localBackupDir = request.localBackupDir;
             this.mode = request.mode;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.uuid = request.uuid;
         } 
 
         /**
-         * <p>The protection mode. Valid values:</p>
+         * <p>Specifies the Defense mode (pattern). Valid values:</p>
          * <ul>
          * <li><strong>block</strong>: block</li>
          * <li><strong>audit</strong>: alerting</li>
@@ -193,8 +207,8 @@ public class ModifyWebLockStartRequest extends Request {
         }
 
         /**
-         * <p>Specifies the protected directory. Separate multiple directories with commas (,).</p>
-         * <p>When the server stores the directory, a slash (/) is automatically appended to the end of the directory path. Use a path format with a trailing slash to avoid matching inconsistencies.</p>
+         * <p>Specifies the protected directories. Separate multiple directories with commas (,).</p>
+         * <p>When stored on the server, a forward slash (/) is automatically appended to the end of the directory path. We recommend that you use a unified path format with a trailing slash to avoid matching inconsistencies.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -207,9 +221,9 @@ public class ModifyWebLockStartRequest extends Request {
         }
 
         /**
-         * <p>Specifies the directory addresses for which web tamper-proofing protection is not required, which are excluded directories.</p>
+         * <p>Specifies the folder paths for which web tamper-proofing is not required (excluded folders).</p>
          * <blockquote>
-         * <p>If the protection mode <strong>Mode</strong> is set to <strong>blacklist</strong>, you must configure this parameter.</p>
+         * <p>You must configure this parameter when the Defense mode (pattern) <strong>Mode</strong> is set to <strong>blacklist</strong>.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -222,9 +236,9 @@ public class ModifyWebLockStartRequest extends Request {
         }
 
         /**
-         * <p>Specifies the files for which web tamper-proofing protection is not required, which are excluded files.</p>
+         * <p>Specifies the files for which web tamper-proofing is not enabled (excluded files).</p>
          * <blockquote>
-         * <p>If the protection mode <strong>Mode</strong> is set to <strong>blacklist</strong>, you must configure this parameter.</p>
+         * <p>You must configure this parameter when the Defense mode (pattern) <strong>Mode</strong> is set to <strong>blacklist</strong>.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -237,7 +251,7 @@ public class ModifyWebLockStartRequest extends Request {
         }
 
         /**
-         * <p>Specifies the file types for which web tamper-proofing protection is not required, which are excluded file types. Separate multiple file types with semicolons. Valid values:</p>
+         * <p>Specifies the file types for which web tamper-proofing is not required (excluded file types). Separate multiple file types with semicolons. Valid values:</p>
          * <ul>
          * <li>php</li>
          * <li>jsp</li>
@@ -255,7 +269,7 @@ public class ModifyWebLockStartRequest extends Request {
          * <li>png</li>
          * </ul>
          * <blockquote>
-         * <p>If the protection mode <strong>Mode</strong> is set to <strong>blacklist</strong>, you must configure this parameter.</p>
+         * <p>You must configure this parameter when the Defense mode (pattern) <strong>Mode</strong> is set to <strong>blacklist</strong>.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -268,7 +282,7 @@ public class ModifyWebLockStartRequest extends Request {
         }
 
         /**
-         * <p>Specifies the file types that require web tamper-proofing protection. Separate multiple file types with semicolons. Valid values:</p>
+         * <p>Specifies the file types that require web tamper-proofing. Separate multiple file types with semicolons. Valid values:</p>
          * <ul>
          * <li>php</li>
          * <li>jsp</li>
@@ -286,7 +300,7 @@ public class ModifyWebLockStartRequest extends Request {
          * <li>png</li>
          * </ul>
          * <blockquote>
-         * <p>If the protection mode <strong>Mode</strong> is set to <strong>whitelist</strong>, you must configure this parameter.</p>
+         * <p>You must configure this parameter when the Defense mode (pattern) <strong>Mode</strong> is set to <strong>whitelist</strong>.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -299,7 +313,7 @@ public class ModifyWebLockStartRequest extends Request {
         }
 
         /**
-         * <p>Configures the local backup path to securely back up the protected directory.<br>The format of the protected directory address may differ between Linux and Windows servers. Make sure that you enter the correct format. You can refer to the following directory formats:</p>
+         * <p>Configures the local backup path to securely back up the protected directories.<br>The format of the protected directory path may differ between Linux and Windows servers. Make sure that you enter the correct format. You can refer to the following directory formats:</p>
          * <ul>
          * <li>Linux server: /usr/local/aegis/bak</li>
          * <li>Windows server: C:\Program Files (x86)\Alibaba\Aegis\bak</li>
@@ -316,10 +330,10 @@ public class ModifyWebLockStartRequest extends Request {
         }
 
         /**
-         * <p>Specifies the protection type. Valid values:</p>
+         * <p>Specifies the protection mode. Valid values:</p>
          * <ul>
-         * <li><strong>whitelist</strong>: whitelist mode. Protects the added protected directories and file types.</li>
-         * <li><strong>blacklist</strong>: blacklist mode. Protects all non-excluded subdirectories, file types, and specified files under the added protected directory.</li>
+         * <li><strong>whitelist</strong>: whitelist mode, which protects the added protected directories and file types</li>
+         * <li><strong>blacklist</strong>: blacklist mode, which protects all subdirectories, file types, and specified files that are not excluded under the added protected directories</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 
@@ -329,6 +343,21 @@ public class ModifyWebLockStartRequest extends Request {
         public Builder mode(String mode) {
             this.putQueryParameter("Mode", mode);
             this.mode = mode;
+            return this;
+        }
+
+        /**
+         * <p>The ID of the Resource Directory (folder) member accounts (Alibaba Cloud accounts).</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

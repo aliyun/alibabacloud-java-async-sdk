@@ -88,7 +88,7 @@ public class DeleteCloudVendorAccountAKRequest extends Request {
         } 
 
         /**
-         * <p>The unique ID of the AccessKey (AK).</p>
+         * <p>The unique ID of the AK.</p>
          * <blockquote>
          * <h2>You can call the <a href="~~DescribeCloudVendorAccountAKList~~">DescribeCloudVendorAccountAKList</a> operation to obtain the AuthId.</h2>
          * </blockquote>
@@ -113,7 +113,10 @@ public class DeleteCloudVendorAccountAKRequest extends Request {
         }
 
         /**
-         * ResourceDirectoryAccountId.
+         * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account). You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
          */
         public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
             this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);

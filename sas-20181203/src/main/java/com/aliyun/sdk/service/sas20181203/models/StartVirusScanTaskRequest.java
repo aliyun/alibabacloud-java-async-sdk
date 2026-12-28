@@ -18,12 +18,17 @@ import com.aliyun.sdk.gateway.pop.models.*;
  */
 public class StartVirusScanTaskRequest extends Request {
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("TargetInfo")
     @com.aliyun.core.annotation.Validation(required = true)
     private String targetInfo;
 
     private StartVirusScanTaskRequest(Builder builder) {
         super(builder);
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.targetInfo = builder.targetInfo;
     }
 
@@ -41,6 +46,13 @@ public class StartVirusScanTaskRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return targetInfo
      */
     public String getTargetInfo() {
@@ -48,6 +60,7 @@ public class StartVirusScanTaskRequest extends Request {
     }
 
     public static final class Builder extends Request.Builder<StartVirusScanTaskRequest, Builder> {
+        private Long resourceDirectoryAccountId; 
         private String targetInfo; 
 
         private Builder() {
@@ -56,24 +69,37 @@ public class StartVirusScanTaskRequest extends Request {
 
         private Builder(StartVirusScanTaskRequest request) {
             super(request);
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.targetInfo = request.targetInfo;
         } 
 
         /**
-         * <p>The asset on which you want to perform a virus scan task. You can select servers or server groups to scan for viruses. The value is a string that consists of JSON arrays. Each element in a JSON array is a JSON struct that contains the following fields:</p>
+         * <p>The ID of the member accounts in the resource folder. The member accounts are Alibaba Cloud accounts.</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+            return this;
+        }
+
+        /**
+         * <p>The assets on which to execute the virus scan. You can select servers or server groups to scan for viruses. This parameter is represented as a character string format converted from a JSON array and contains the following fields:</p>
          * <ul>
-         * <li><p><strong>type</strong>: the type of the asset on which you want to perform a virus scan task. Valid values:</p>
-         * <ul>
+         * <li><strong>type</strong>: The Asset Type on which to execute the virus scan. Valid values:<ul>
          * <li><strong>groupId</strong>: server group.</li>
          * <li><strong>uuid</strong>: server.</li>
          * </ul>
          * </li>
-         * <li><p><strong>name</strong>: the name of the server or server group.</p>
-         * </li>
-         * <li><p><strong>target</strong>: the asset on which you want to perform a virus scan task. Valid values:</p>
-         * <ul>
-         * <li>If you set <strong>type</strong> to <strong>groupId</strong>, you must set this field to the ID of the server group. You can call the <a href="~~DescribeAllGroups~~">DescribeAllGroups</a> operation to query the IDs of server groups.</li>
-         * <li>If you set <strong>type</strong> to <strong>uuid</strong>, you must set this field to the UUID of the server. You can call the <a href="~~DescribeCloudCenterInstances~~">DescribeCloudCenterInstances</a> operation to query the UUIDs of servers.</li>
+         * <li><strong>name</strong>: The name of the server or server group.</li>
+         * <li><strong>target</strong>: The asset on which to execute the virus scan. Valid values:<ul>
+         * <li>If <strong>type</strong> is set to <strong>groupId</strong>, set this field to the ID of the server group. You can invoke the <a href="~~DescribeAllGroups~~">DescribeAllGroups</a> operation to obtain the server group ID.</li>
+         * <li>If <strong>type</strong> is set to <strong>uuid</strong>, set this field to the UUID of the server. You can invoke the <a href="~~DescribeCloudCenterInstances~~">DescribeCloudCenterInstances</a> operation to obtain the server UUID.</li>
          * </ul>
          * </li>
          * </ul>

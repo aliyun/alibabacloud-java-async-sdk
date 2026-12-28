@@ -39,6 +39,10 @@ public class UpdatePublishCronRequest extends Request {
     @com.aliyun.core.annotation.Validation(required = true)
     private Integer duration;
 
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
     private UpdatePublishCronRequest(Builder builder) {
         super(builder);
         this.cron = builder.cron;
@@ -46,6 +50,7 @@ public class UpdatePublishCronRequest extends Request {
         this.cronTime = builder.cronTime;
         this.cronType = builder.cronType;
         this.duration = builder.duration;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
     }
 
     public static Builder builder() {
@@ -96,12 +101,20 @@ public class UpdatePublishCronRequest extends Request {
         return this.duration;
     }
 
+    /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
     public static final class Builder extends Request.Builder<UpdatePublishCronRequest, Builder> {
         private String cron; 
         private String cronDay; 
         private Long cronTime; 
         private String cronType; 
         private Integer duration; 
+        private Long resourceDirectoryAccountId; 
 
         private Builder() {
             super();
@@ -114,6 +127,7 @@ public class UpdatePublishCronRequest extends Request {
             this.cronTime = request.cronTime;
             this.cronType = request.cronType;
             this.duration = request.duration;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
         } 
 
         /**
@@ -188,6 +202,21 @@ public class UpdatePublishCronRequest extends Request {
         public Builder duration(Integer duration) {
             this.putQueryParameter("Duration", duration);
             this.duration = duration;
+            return this;
+        }
+
+        /**
+         * <p>The ID of the member account in the resource folder. This is an Alibaba Cloud account.</p>
+         * <blockquote>
+         * <p>You can call the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to retrieve this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

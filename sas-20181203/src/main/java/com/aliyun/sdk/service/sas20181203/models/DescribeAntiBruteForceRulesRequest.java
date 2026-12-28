@@ -143,7 +143,7 @@ public class DescribeAntiBruteForceRulesRequest extends Request {
         } 
 
         /**
-         * <p>Specifies the number of the page to return. Default value: <strong>1</strong>.</p>
+         * <p>Specifies the page number from which to display the query results. Default value: <strong>1</strong>, which indicates that the first page is displayed.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -157,7 +157,7 @@ public class DescribeAntiBruteForceRulesRequest extends Request {
         /**
          * <p>The ID of the rule against brute-force attacks.</p>
          * <blockquote>
-         * <p>You can invoke the <a href="~~DescribeAntiBruteForceRules~~">DescribeAntiBruteForceRules</a> operation to obtain this parameter.</p>
+         * <p>You can invoke the <a href="~~DescribeAntiBruteForceRules~~">DescribeAntiBruteForceRules</a> operation to retrieve this parameter.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -182,7 +182,7 @@ public class DescribeAntiBruteForceRulesRequest extends Request {
         }
 
         /**
-         * <p>The maximum number of entries to display per page during paging in a paged query.</p>
+         * <p>The maximum number of entries to return on each page in a paging query.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -194,7 +194,13 @@ public class DescribeAntiBruteForceRulesRequest extends Request {
         }
 
         /**
-         * ResourceDirectoryAccountId.
+         * <p>The ID of the member account in the resource directory. The member account is an Alibaba Cloud account.</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to retrieve this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
          */
         public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
             this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
@@ -212,7 +218,7 @@ public class DescribeAntiBruteForceRulesRequest extends Request {
         }
 
         /**
-         * <p>The IP address of the access source.</p>
+         * <p>The source IP address.</p>
          * 
          * <strong>example:</strong>
          * <p>121.69.XX.XX</p>

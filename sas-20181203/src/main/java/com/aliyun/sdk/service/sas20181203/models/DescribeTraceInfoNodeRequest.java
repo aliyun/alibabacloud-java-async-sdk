@@ -175,7 +175,7 @@ public class DescribeTraceInfoNodeRequest extends Request {
         } 
 
         /**
-         * <p>The event name.</p>
+         * <p>The name of the event.</p>
          * <blockquote>
          * <p>For more information about how to obtain this parameter, see <a href="~~DescribeSuspEvents~~">DescribeSuspEvents</a>.</p>
          * </blockquote>
@@ -190,7 +190,7 @@ public class DescribeTraceInfoNodeRequest extends Request {
         }
 
         /**
-         * <p>The source identifier of the request. The value is fixed as sas.</p>
+         * <p>The identifier of the request source. Set the value to sas.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -203,7 +203,7 @@ public class DescribeTraceInfoNodeRequest extends Request {
         }
 
         /**
-         * <p>The time when the event was first detected. The value is a UNIX timestamp in milliseconds.</p>
+         * <p>The time when the event was first detected. The value is a UNIX timestamp. Unit: milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1635978934000</p>
@@ -215,7 +215,7 @@ public class DescribeTraceInfoNodeRequest extends Request {
         }
 
         /**
-         * <p>Specifies the language for the request and response messages. Default value: <strong>zh</strong>. Valid values:</p>
+         * <p>Specifies the language of the request and response. Default value: <strong>zh</strong>. Valid values:</p>
          * <ul>
          * <li><strong>zh</strong>: Chinese</li>
          * <li><strong>en</strong>: English</li>
@@ -231,7 +231,13 @@ public class DescribeTraceInfoNodeRequest extends Request {
         }
 
         /**
-         * ResourceDirectoryAccountId.
+         * <p>The ID of the member account (Alibaba Cloud account) in the resource directory.</p>
+         * <blockquote>
+         * <p>Invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
          */
         public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
             this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
@@ -252,10 +258,7 @@ public class DescribeTraceInfoNodeRequest extends Request {
         }
 
         /**
-         * <p>The vertex type. You can obtain the value by calling the <a href="~~DescribeTraceInfoDetail~~">DescribeTraceInfoDetail</a> operation. Valid values:</p>
-         * <ul>
-         * <li><strong>SAS_ASSET</strong>: server asset. In this case, VertexId is the server UUID, which you can obtain by calling the DescribeCloudCenterInstances operation. If no security events exist in the account, you can also use this operation to obtain the VertexId.</li>
-         * </ul>
+         * <p>The vertex type. You can obtain the value by calling the <a href="~~DescribeTraceInfoDetail~~">DescribeTraceInfoDetail</a> operation. Valid values include <strong>SAS_ASSET</strong>: server asset. In this case, VertexId is the UUID of the server, which can be obtained by calling the DescribeCloudCenterInstances operation. If no security events exist in the account, you can obtain VertexId by calling the DescribeCloudCenterInstances operation.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -282,7 +285,7 @@ public class DescribeTraceInfoNodeRequest extends Request {
 
         /**
          * <p>The vertex ID.</p>
-         * <p>If Type is set to SAS_ASSET, specify the server UUID and ensure that it is consistent with the Uuid parameter.</p>
+         * <p>If Type is set to SAS_ASSET, specify the UUID of the server and ensure that it is consistent with the Uuid parameter.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

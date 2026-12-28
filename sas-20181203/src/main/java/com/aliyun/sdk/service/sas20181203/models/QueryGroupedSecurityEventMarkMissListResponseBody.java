@@ -119,7 +119,7 @@ public class QueryGroupedSecurityEventMarkMissListResponseBody extends TeaModel 
         } 
 
         /**
-         * <p>The status code returned. The status code <strong>200</strong> indicates that the request is successful. Other status codes indicate that the request fails. You can identify the cause of the failure based on the status code.</p>
+         * <p>The status code. A value of <strong>200</strong> indicates success, whereas other values indicate failure. You can use this field to identify the cause of the failure.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -130,7 +130,7 @@ public class QueryGroupedSecurityEventMarkMissListResponseBody extends TeaModel 
         }
 
         /**
-         * <p>An array that consists of the whitelist rules.</p>
+         * <p>The collection of whitelist rules.</p>
          */
         public Builder list(java.util.List<List> list) {
             this.list = list;
@@ -138,7 +138,7 @@ public class QueryGroupedSecurityEventMarkMissListResponseBody extends TeaModel 
         }
 
         /**
-         * <p>The error message returned.</p>
+         * <p>The detailed information about the error code.</p>
          * 
          * <strong>example:</strong>
          * <p>There was an error with your request.</p>
@@ -157,7 +157,7 @@ public class QueryGroupedSecurityEventMarkMissListResponseBody extends TeaModel 
         }
 
         /**
-         * <p>The ID of the request, which is used to locate and troubleshoot issues.</p>
+         * <p>The ID of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>965F9282-D403-4FA2-B1B9-10F62DC719BF</p>
@@ -168,10 +168,10 @@ public class QueryGroupedSecurityEventMarkMissListResponseBody extends TeaModel 
         }
 
         /**
-         * <p>Indicates whether the request is successful. Valid values:</p>
+         * <p>Indicates whether the request was successful. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: yes</li>
-         * <li><strong>false</strong>: no</li>
+         * <li><strong>true</strong>: The request was successful.</li>
+         * <li><strong>false</strong>: The request failed.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -358,7 +358,7 @@ public class QueryGroupedSecurityEventMarkMissListResponseBody extends TeaModel 
             } 
 
             /**
-             * <p>The ID of the user.</p>
+             * <p>The user ID.</p>
              * 
              * <strong>example:</strong>
              * <p>31412647</p>
@@ -371,8 +371,8 @@ public class QueryGroupedSecurityEventMarkMissListResponseBody extends TeaModel 
             /**
              * <p>The handling method. Valid values:</p>
              * <ul>
-             * <li><strong>auto_add_white</strong>: Automatically Added to Whitelist</li>
-             * <li><strong>defense_not_notification</strong>: Defense Without Notification</li>
+             * <li><strong>auto_add_white</strong>: automatic whitelisting</li>
+             * <li><strong>defense_not_notification</strong>: defense only without notification</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -384,7 +384,7 @@ public class QueryGroupedSecurityEventMarkMissListResponseBody extends TeaModel 
             }
 
             /**
-             * <p>The name of the alert event. The value indicates a subtype.</p>
+             * <p>The name of the alert event (subtype).</p>
              * 
              * <strong>example:</strong>
              * <p>Login with unusual location</p>
@@ -395,7 +395,7 @@ public class QueryGroupedSecurityEventMarkMissListResponseBody extends TeaModel 
             }
 
             /**
-             * <p>The name of the alert event. The value indicates a type.</p>
+             * <p>The original name of the alert event (parent type).</p>
              * 
              * <strong>example:</strong>
              * <p>login_common_location</p>
@@ -406,7 +406,7 @@ public class QueryGroupedSecurityEventMarkMissListResponseBody extends TeaModel 
             }
 
             /**
-             * <p>The subtype of the alert event.</p>
+             * <p>The alerting event type (child class).</p>
              * 
              * <strong>example:</strong>
              * <p>Unusual Logon</p>
@@ -417,10 +417,10 @@ public class QueryGroupedSecurityEventMarkMissListResponseBody extends TeaModel 
             }
 
             /**
-             * <p>The type of the alert event.</p>
+             * <p>The original alerting event type (parent type).</p>
              * 
              * <strong>example:</strong>
-             * <p>Unusual logon</p>
+             * <p>Abnormal logon</p>
              */
             public Builder eventTypeOriginal(String eventTypeOriginal) {
                 this.eventTypeOriginal = eventTypeOriginal;
@@ -428,7 +428,7 @@ public class QueryGroupedSecurityEventMarkMissListResponseBody extends TeaModel 
             }
 
             /**
-             * <p>The field that is used in the whitelist rule.</p>
+             * <p>The whitelisted field.</p>
              * 
              * <strong>example:</strong>
              * <p>type</p>
@@ -439,7 +439,7 @@ public class QueryGroupedSecurityEventMarkMissListResponseBody extends TeaModel 
             }
 
             /**
-             * <p>The value of the field.</p>
+             * <p>The whitelisted value.</p>
              * 
              * <strong>example:</strong>
              * <p>root</p>
@@ -450,7 +450,7 @@ public class QueryGroupedSecurityEventMarkMissListResponseBody extends TeaModel 
             }
 
             /**
-             * <p>The alias of the field.</p>
+             * <p>The alias of the whitelisted field.</p>
              * 
              * <strong>example:</strong>
              * <p>Logon Time</p>
@@ -465,8 +465,8 @@ public class QueryGroupedSecurityEventMarkMissListResponseBody extends TeaModel 
              * <ul>
              * <li><strong>contains</strong>: contains</li>
              * <li><strong>notContains</strong>: does not contain</li>
-             * <li><strong>strEqual</strong>: equals</li>
-             * <li><strong>strNotEqual</strong>: does not equal</li>
+             * <li><strong>strEqual</strong>: equal to</li>
+             * <li><strong>strNotEqual</strong>: not equal to</li>
              * <li><strong>regex</strong>: regular expression</li>
              * </ul>
              * 
@@ -479,7 +479,7 @@ public class QueryGroupedSecurityEventMarkMissListResponseBody extends TeaModel 
             }
 
             /**
-             * <p>The UUIDs of assets. Multiple UUIDs are separated by commas (,).</p>
+             * <p>The asset IDs. Separate multiple asset IDs with commas (,).</p>
              * 
              * <strong>example:</strong>
              * <p>6985b88c-eb19-4d27-98ad-e4a42312****,5721d503-9b04-4243-89ca-1fb8ca5e****,db2678c3-10e3-4a20-92f1-265f6****</p>
@@ -575,7 +575,7 @@ public class QueryGroupedSecurityEventMarkMissListResponseBody extends TeaModel 
             } 
 
             /**
-             * <p>The number of entries returned on the current page.</p>
+             * <p>The number of whitelist rules on the current page.</p>
              * 
              * <strong>example:</strong>
              * <p>9</p>
@@ -586,7 +586,7 @@ public class QueryGroupedSecurityEventMarkMissListResponseBody extends TeaModel 
             }
 
             /**
-             * <p>The page number of the returned page.</p>
+             * <p>The page number of the current page during paging in a paged query.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -597,7 +597,7 @@ public class QueryGroupedSecurityEventMarkMissListResponseBody extends TeaModel 
             }
 
             /**
-             * <p>The number of entries returned per page. Default value: <strong>20</strong>.</p>
+             * <p>The number of whitelist rules returned per page in a paged query. Default value: <strong>20</strong>, which indicates that 20 whitelist rules are displayed on each page during paging.</p>
              * 
              * <strong>example:</strong>
              * <p>20</p>
@@ -608,7 +608,7 @@ public class QueryGroupedSecurityEventMarkMissListResponseBody extends TeaModel 
             }
 
             /**
-             * <p>The total number of entries returned.</p>
+             * <p>The total number of whitelist rules returned.</p>
              * 
              * <strong>example:</strong>
              * <p>69</p>

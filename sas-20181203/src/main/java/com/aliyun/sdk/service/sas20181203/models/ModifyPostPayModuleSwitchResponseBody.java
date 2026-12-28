@@ -106,7 +106,7 @@ public class ModifyPostPayModuleSwitchResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The result code. A value of <strong>200</strong> indicates success. Any other value indicates failure. You can use this field to identify the cause of the failure.</p>
+         * <p>The result code. A value of <strong>200</strong> indicates success. Other values indicate failure. You can use this field to identify the cause of the failure.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -150,10 +150,10 @@ public class ModifyPostPayModuleSwitchResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The status of the API call. Valid values:</p>
+         * <p>The status of the operation. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: The API call succeeded.</li>
-         * <li><strong>false</strong>: The API call failed.</li>
+         * <li><strong>true</strong>: The operation is successful.</li>
+         * <li><strong>false</strong>: The operation fails.</li>
          * </ul>
          * 
          * <strong>example:</strong>

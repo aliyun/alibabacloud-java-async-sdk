@@ -129,7 +129,7 @@ public class DescribeCustomBlockRecordsRequest extends Request {
         } 
 
         /**
-         * <p>The IP address to be blocked to prevent brute-force attacks.</p>
+         * <p>The IP address to block to prevent brute-force attacks.</p>
          * 
          * <strong>example:</strong>
          * <p>117.66.XX.XX</p>
@@ -141,7 +141,7 @@ public class DescribeCustomBlockRecordsRequest extends Request {
         }
 
         /**
-         * <p>Specifies the page number of the returned results. Default value: <strong>1</strong>.</p>
+         * <p>Specifies the page number from which to display the query results. Default value: <strong>1</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -153,7 +153,7 @@ public class DescribeCustomBlockRecordsRequest extends Request {
         }
 
         /**
-         * <p>Settings for paging. Specifies the number of records to return on each page during a paged query. Default value: <strong>20</strong>, which indicates that 20 records are displayed on each page.</p>
+         * <p>Settings for paging in a paged query: the number of record entries to display per page. Default value: <strong>20</strong>, which indicates that 20 records are displayed per page.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -165,7 +165,13 @@ public class DescribeCustomBlockRecordsRequest extends Request {
         }
 
         /**
-         * ResourceDirectoryAccountId.
+         * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
          */
         public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
             this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
@@ -185,9 +191,9 @@ public class DescribeCustomBlockRecordsRequest extends Request {
         /**
          * <p>The status of the defense rule against brute-force attacks. Valid values:</p>
          * <ul>
-         * <li><strong>0</strong>: invalid</li>
-         * <li><strong>1</strong>: enabled</li>
-         * <li><strong>2</strong>: failed</li>
+         * <li><strong>0</strong>: Inactive.</li>
+         * <li><strong>1</strong>: Enabled.</li>
+         * <li><strong>2</strong>: Failed.</li>
          * </ul>
          * 
          * <strong>example:</strong>

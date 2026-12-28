@@ -80,7 +80,7 @@ public class ListAgentlessRelateMaliciousResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The list of servers associated with the risks.</p>
+         * <p>The list of servers associated with the risk.</p>
          */
         public Builder list(java.util.List<List> list) {
             this.list = list;
@@ -88,7 +88,7 @@ public class ListAgentlessRelateMaliciousResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The page information for a paging query.</p>
+         * <p>The page information for the paging query.</p>
          */
         public Builder pageInfo(PageInfo pageInfo) {
             this.pageInfo = pageInfo;
@@ -874,7 +874,7 @@ public class ListAgentlessRelateMaliciousResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The page number of the current page in a paging query.</p>
+             * <p>The page number of the current page for the paging query.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -885,7 +885,7 @@ public class ListAgentlessRelateMaliciousResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The maximum number of entries to return per page in a paging query.</p>
+             * <p>The maximum number of entries to return per page for the paging query.</p>
              * 
              * <strong>example:</strong>
              * <p>20</p>

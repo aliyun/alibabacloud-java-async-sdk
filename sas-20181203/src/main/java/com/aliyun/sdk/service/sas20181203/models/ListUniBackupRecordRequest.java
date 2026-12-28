@@ -131,7 +131,7 @@ public class ListUniBackupRecordRequest extends Request {
         } 
 
         /**
-         * <p>The region where the anti-ransomware backup service is deployed.</p>
+         * <p>The region where the anti-ransomware backup service is located.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -144,7 +144,7 @@ public class ListUniBackupRecordRequest extends Request {
         }
 
         /**
-         * <p>The Settings for the page number of the current page during paging in a paged query. Default value: <strong>1</strong>.</p>
+         * <p>The page number of the current page for a paged query. You can adjust the paging Settings to specify the page number. Default value: <strong>1</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -156,7 +156,7 @@ public class ListUniBackupRecordRequest extends Request {
         }
 
         /**
-         * <p>The identification information of the server protected by the anti-ransomware policy to query. You can enter the IP address or instance ID of the server.</p>
+         * <p>The identification information of the server protected by the anti-ransomware policy that you want to query. You can enter the IP address or instance ID of the server.</p>
          * 
          * <strong>example:</strong>
          * <p>1.1.XX.XX</p>
@@ -168,7 +168,7 @@ public class ListUniBackupRecordRequest extends Request {
         }
 
         /**
-         * <p>The maximum number of entries to return per page during paging in a paged query.</p>
+         * <p>The maximum number of entries to return per page for a paged query. This parameter controls the paging behavior.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -180,7 +180,13 @@ public class ListUniBackupRecordRequest extends Request {
         }
 
         /**
-         * ResourceDirectoryAccountId.
+         * <p>The ID of the member accounts in the Resource Directory folder (Alibaba Cloud account).</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
          */
         public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
             this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);

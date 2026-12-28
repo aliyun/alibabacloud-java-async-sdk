@@ -23,12 +23,17 @@ public class PublicSyncAndCreateImageScanTaskRequest extends Request {
     private String images;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("SourceIp")
     private String sourceIp;
 
     private PublicSyncAndCreateImageScanTaskRequest(Builder builder) {
         super(builder);
         this.images = builder.images;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.sourceIp = builder.sourceIp;
     }
 
@@ -53,6 +58,13 @@ public class PublicSyncAndCreateImageScanTaskRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return sourceIp
      */
     public String getSourceIp() {
@@ -61,6 +73,7 @@ public class PublicSyncAndCreateImageScanTaskRequest extends Request {
 
     public static final class Builder extends Request.Builder<PublicSyncAndCreateImageScanTaskRequest, Builder> {
         private String images; 
+        private Long resourceDirectoryAccountId; 
         private String sourceIp; 
 
         private Builder() {
@@ -70,6 +83,7 @@ public class PublicSyncAndCreateImageScanTaskRequest extends Request {
         private Builder(PublicSyncAndCreateImageScanTaskRequest request) {
             super(request);
             this.images = request.images;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.sourceIp = request.sourceIp;
         } 
 
@@ -87,7 +101,7 @@ public class PublicSyncAndCreateImageScanTaskRequest extends Request {
          * </ul>
          * </li>
          * <li><strong>RepoId</strong>: The ID of the image repository.</li>
-         * <li><strong>InstanceId</strong>: The ID of the ACR image repository instance, which is the ID of the ACR Enterprise instance (in the cri-xxx format). The server uses this ID to invoke the ACR Enterprise Edition GetRepository operation to verify the image repository. A failed verification returns IllegalParameter (HTTP 400, error code -101). Numeric IDs of other image repository types cannot pass this verification.</li>
+         * <li><strong>InstanceId</strong>: The ID of the ACR image repository instance, which is the ID of the ACR Enterprise instance (in the cri-xxx format). The server uses this ID to invoke the ACR Enterprise Edition GetRepository operation to verify the image repository. If the verification failed, IllegalParameter (HTTP 400, error code -101) is returned. Numeric IDs of other image repository types cannot pass this verification.</li>
          * <li><strong>RepoNamespace</strong>: The namespace of the image repository.</li>
          * <li><strong>RegionId</strong>: The region ID of the image.</li>
          * <li><strong>RepoName</strong>: The name of the image repository.</li>
@@ -104,6 +118,21 @@ public class PublicSyncAndCreateImageScanTaskRequest extends Request {
         public Builder images(String images) {
             this.putQueryParameter("Images", images);
             this.images = images;
+            return this;
+        }
+
+        /**
+         * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

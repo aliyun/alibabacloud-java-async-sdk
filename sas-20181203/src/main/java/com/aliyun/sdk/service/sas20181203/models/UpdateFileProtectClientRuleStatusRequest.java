@@ -38,6 +38,10 @@ public class UpdateFileProtectClientRuleStatusRequest extends Request {
     private String platform;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("RuleAction")
     private String ruleAction;
 
@@ -62,6 +66,7 @@ public class UpdateFileProtectClientRuleStatusRequest extends Request {
         this.fileName = builder.fileName;
         this.idList = builder.idList;
         this.platform = builder.platform;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.ruleAction = builder.ruleAction;
         this.ruleName = builder.ruleName;
         this.selectAll = builder.selectAll;
@@ -117,6 +122,13 @@ public class UpdateFileProtectClientRuleStatusRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return ruleAction
      */
     public String getRuleAction() {
@@ -150,6 +162,7 @@ public class UpdateFileProtectClientRuleStatusRequest extends Request {
         private String fileName; 
         private java.util.List<Long> idList; 
         private String platform; 
+        private Long resourceDirectoryAccountId; 
         private String ruleAction; 
         private String ruleName; 
         private Boolean selectAll; 
@@ -166,6 +179,7 @@ public class UpdateFileProtectClientRuleStatusRequest extends Request {
             this.fileName = request.fileName;
             this.idList = request.idList;
             this.platform = request.platform;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.ruleAction = request.ruleAction;
             this.ruleName = request.ruleName;
             this.selectAll = request.selectAll;
@@ -181,7 +195,7 @@ public class UpdateFileProtectClientRuleStatusRequest extends Request {
          * </li>
          * <li><p>2: Suspicious.</p>
          * </li>
-         * <li><p>3: High risk.</p>
+         * <li><p>3: High-risk.</p>
          * </li>
          * </ul>
          * 
@@ -204,7 +218,7 @@ public class UpdateFileProtectClientRuleStatusRequest extends Request {
         }
 
         /**
-         * <p>The name of the file.</p>
+         * <p>The file name.</p>
          * 
          * <strong>example:</strong>
          * <p>test</p>
@@ -225,7 +239,7 @@ public class UpdateFileProtectClientRuleStatusRequest extends Request {
         }
 
         /**
-         * <p>The type of the operating system. Valid values:</p>
+         * <p>The operating system type. Valid values:</p>
          * <ul>
          * <li><strong>windows</strong>: Windows.</li>
          * <li><strong>linux</strong>: Linux.</li>
@@ -237,6 +251,21 @@ public class UpdateFileProtectClientRuleStatusRequest extends Request {
         public Builder platform(String platform) {
             this.putQueryParameter("Platform", platform);
             this.platform = platform;
+            return this;
+        }
+
+        /**
+         * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

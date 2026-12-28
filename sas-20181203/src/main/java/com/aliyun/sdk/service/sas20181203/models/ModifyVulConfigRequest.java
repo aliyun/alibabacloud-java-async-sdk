@@ -102,7 +102,7 @@ public class ModifyVulConfigRequest extends Request {
         } 
 
         /**
-         * <p>The client token that is used to ensure the idempotence of the request. Different requests must use different tokens. The token can contain only ASCII characters and cannot exceed 64 characters in length.</p>
+         * <p>The client token that is used to ensure the idempotence of the request. You can use different tokens for different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.</p>
          * 
          * <strong>example:</strong>
          * <p>02fb3da4-130e-11e9-8e44-0016e04115b</p>
@@ -120,9 +120,9 @@ public class ModifyVulConfigRequest extends Request {
          * <li><strong>off</strong>: Disables vulnerability detection.</li>
          * </ul>
          * <blockquote>
-         * <p>If the type is set to real risk, valid values:</p>
+         * <p>If the type is real risk, valid values:</p>
          * <ul>
-         * <li><strong>real</strong>: Real risk vulnerabilities.</li>
+         * <li><strong>real</strong>: Real-risk vulnerabilities.</li>
          * <li><strong>all</strong>: All vulnerabilities.</li>
          * </ul>
          * </blockquote>
@@ -137,7 +137,11 @@ public class ModifyVulConfigRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to perform only a dry run of the request. Valid values: true: performs only a dry run without performing the actual operation. false: performs the actual request. Default value: false.</p>
+         * <p>Specifies whether to perform only a dry run. Valid values:</p>
+         * <ul>
+         * <li>true: Performs only a dry run and does not perform the actual operation.</li>
+         * <li>false: Performs the actual operation.</li>
+         * </ul>
          */
         public Builder dryRun(Boolean dryRun) {
             this.putQueryParameter("DryRun", dryRun);
@@ -148,13 +152,13 @@ public class ModifyVulConfigRequest extends Request {
         /**
          * <p>The type of vulnerability to modify. Valid values:</p>
          * <ul>
-         * <li><strong>cve</strong>: Linux software vulnerability</li>
-         * <li><strong>sys</strong>: Windows system vulnerability</li>
-         * <li><strong>cms</strong>: Web-CMS vulnerability</li>
-         * <li><strong>emg</strong>: emergency vulnerability</li>
-         * <li><strong>app</strong>: application vulnerability</li>
-         * <li><strong>yum</strong>: YUM/APT source configuration</li>
-         * <li><strong>scanMode</strong>: real risk</li>
+         * <li><strong>cve</strong>: Linux vulnerability.</li>
+         * <li><strong>sys</strong>: Windows vulnerability.</li>
+         * <li><strong>cms</strong>: Web-CMS vulnerability.</li>
+         * <li><strong>emg</strong>: Emergency vulnerability.</li>
+         * <li><strong>app</strong>: Application vulnerability.</li>
+         * <li><strong>yum</strong>: YUM/APT source configuration.</li>
+         * <li><strong>scanMode</strong>: Real risk.</li>
          * </ul>
          * 
          * <strong>example:</strong>

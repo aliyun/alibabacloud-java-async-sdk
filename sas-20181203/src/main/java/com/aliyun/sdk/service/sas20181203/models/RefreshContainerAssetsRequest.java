@@ -22,9 +22,14 @@ public class RefreshContainerAssetsRequest extends Request {
     @com.aliyun.core.annotation.Validation(required = true)
     private String assetType;
 
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
     private RefreshContainerAssetsRequest(Builder builder) {
         super(builder);
         this.assetType = builder.assetType;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
     }
 
     public static Builder builder() {
@@ -47,8 +52,16 @@ public class RefreshContainerAssetsRequest extends Request {
         return this.assetType;
     }
 
+    /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
     public static final class Builder extends Request.Builder<RefreshContainerAssetsRequest, Builder> {
         private String assetType; 
+        private Long resourceDirectoryAccountId; 
 
         private Builder() {
             super();
@@ -57,13 +70,14 @@ public class RefreshContainerAssetsRequest extends Request {
         private Builder(RefreshContainerAssetsRequest request) {
             super(request);
             this.assetType = request.assetType;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
         } 
 
         /**
-         * <p>Specifies the Asset Type of the container assets to refresh. Valid values:</p>
+         * <p>Specifies the Asset Type of the container to refresh. Valid values:</p>
          * <ul>
-         * <li><strong>IMAGE</strong>: Container images.</li>
-         * <li><strong>CONTAINER</strong>: Containers.</li>
+         * <li><strong>IMAGE</strong>: container image.</li>
+         * <li><strong>CONTAINER</strong>: container.</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 
@@ -73,6 +87,21 @@ public class RefreshContainerAssetsRequest extends Request {
         public Builder assetType(String assetType) {
             this.putQueryParameter("AssetType", assetType);
             this.assetType = assetType;
+            return this;
+        }
+
+        /**
+         * <p>The ID of the member accounts (Alibaba Cloud account) in the resource directory folder.</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

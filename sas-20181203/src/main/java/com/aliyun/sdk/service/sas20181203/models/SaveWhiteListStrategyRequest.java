@@ -22,6 +22,10 @@ public class SaveWhiteListStrategyRequest extends Request {
     private String lang;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("SourceIp")
     private String sourceIp;
 
@@ -42,6 +46,7 @@ public class SaveWhiteListStrategyRequest extends Request {
     private SaveWhiteListStrategyRequest(Builder builder) {
         super(builder);
         this.lang = builder.lang;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.sourceIp = builder.sourceIp;
         this.strategyId = builder.strategyId;
         this.strategyName = builder.strategyName;
@@ -66,6 +71,13 @@ public class SaveWhiteListStrategyRequest extends Request {
      */
     public String getLang() {
         return this.lang;
+    }
+
+    /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
     }
 
     /**
@@ -98,6 +110,7 @@ public class SaveWhiteListStrategyRequest extends Request {
 
     public static final class Builder extends Request.Builder<SaveWhiteListStrategyRequest, Builder> {
         private String lang; 
+        private Long resourceDirectoryAccountId; 
         private String sourceIp; 
         private Long strategyId; 
         private String strategyName; 
@@ -110,6 +123,7 @@ public class SaveWhiteListStrategyRequest extends Request {
         private Builder(SaveWhiteListStrategyRequest request) {
             super(request);
             this.lang = request.lang;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.sourceIp = request.sourceIp;
             this.strategyId = request.strategyId;
             this.strategyName = request.strategyName;
@@ -117,7 +131,7 @@ public class SaveWhiteListStrategyRequest extends Request {
         } 
 
         /**
-         * <p>The language of the content within the request and response. Default value: <strong>zh</strong>. Valid values:</p>
+         * <p>The language of the request and response. Default value: <strong>zh</strong>. Valid values:</p>
          * <ul>
          * <li><strong>zh</strong>: Chinese</li>
          * <li><strong>en</strong>: English</li>
@@ -133,7 +147,22 @@ public class SaveWhiteListStrategyRequest extends Request {
         }
 
         /**
-         * <p>The source IP address of the request. You do not need to specify this parameter. It is automatically obtained by the system.</p>
+         * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to query this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+            return this;
+        }
+
+        /**
+         * <p>The source IP address of the request. You do not need to specify this parameter. The system automatically retrieves the value.</p>
          * 
          * <strong>example:</strong>
          * <p>124.89.XX.XX</p>
@@ -145,9 +174,9 @@ public class SaveWhiteListStrategyRequest extends Request {
         }
 
         /**
-         * <p>The ID of the application whitelist policy.</p>
+         * <p>The policy ID.</p>
          * <blockquote>
-         * <p> You can call the <a href="~~DescribeWhiteListStrategyList~~">DescribeWhiteListStrategyList</a> operation to query the ID.</p>
+         * <p>You can call the <a href="~~DescribeWhiteListStrategyList~~">DescribeWhiteListStrategyList</a> operation to query this parameter.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -160,7 +189,7 @@ public class SaveWhiteListStrategyRequest extends Request {
         }
 
         /**
-         * <p>The name of the application whitelist policy.</p>
+         * <p>The policy name.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

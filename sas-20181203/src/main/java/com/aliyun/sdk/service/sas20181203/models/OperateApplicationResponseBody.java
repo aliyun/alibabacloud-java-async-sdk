@@ -54,7 +54,7 @@ public class OperateApplicationResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The request ID.</p>
+         * <p>The unique request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>79B067A4-54EB-5560-B5C8-425ABEDC2784</p>

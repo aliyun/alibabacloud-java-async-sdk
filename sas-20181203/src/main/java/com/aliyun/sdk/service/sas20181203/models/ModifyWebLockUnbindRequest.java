@@ -18,11 +18,16 @@ import com.aliyun.sdk.gateway.pop.models.*;
  */
 public class ModifyWebLockUnbindRequest extends Request {
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("Uuid")
     private String uuid;
 
     private ModifyWebLockUnbindRequest(Builder builder) {
         super(builder);
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.uuid = builder.uuid;
     }
 
@@ -40,6 +45,13 @@ public class ModifyWebLockUnbindRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return uuid
      */
     public String getUuid() {
@@ -47,6 +59,7 @@ public class ModifyWebLockUnbindRequest extends Request {
     }
 
     public static final class Builder extends Request.Builder<ModifyWebLockUnbindRequest, Builder> {
+        private Long resourceDirectoryAccountId; 
         private String uuid; 
 
         private Builder() {
@@ -55,13 +68,29 @@ public class ModifyWebLockUnbindRequest extends Request {
 
         private Builder(ModifyWebLockUnbindRequest request) {
             super(request);
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.uuid = request.uuid;
         } 
 
         /**
+         * <p>The ID of the Resource Directory member account (Alibaba Cloud account).</p>
+         * <blockquote>
+         * <p>You can call the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+            return this;
+        }
+
+        /**
          * <p>The UUID of the server from which you want to dissociate the protected directory.</p>
          * <blockquote>
-         * <p>You can call the <a href="~~DescribeWebLockBindList~~">DescribeWebLockBindList</a> operation to retrieve the UUID of the server.</p>
+         * <p>You can call the <a href="~~DescribeWebLockBindList~~">DescribeWebLockBindList</a> operation to obtain the UUID of the server.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>

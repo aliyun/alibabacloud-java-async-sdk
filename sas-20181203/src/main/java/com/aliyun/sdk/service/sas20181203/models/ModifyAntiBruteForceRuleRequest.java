@@ -200,7 +200,7 @@ public class ModifyAntiBruteForceRuleRequest extends Request {
         } 
 
         /**
-         * <p>Specifies whether the added defense rule against brute-force attacks is set as the default policy Settings. Valid values:</p>
+         * <p>Specifies whether the added defense rule against brute-force attacks is set as the default policy in Settings. Valid values:</p>
          * <ul>
          * <li><p><strong>true</strong>: Sets the rule as the default policy.</p>
          * </li>
@@ -218,16 +218,16 @@ public class ModifyAntiBruteForceRuleRequest extends Request {
         }
 
         /**
-         * <p>The threshold for the number of account logon failures. Valid values:</p>
+         * <p>The threshold for the number of logon failures. Valid values:</p>
          * <ul>
-         * <li><strong>2</strong>: 2</li>
-         * <li><strong>3</strong>: 3</li>
-         * <li><strong>4</strong>: 4</li>
-         * <li><strong>5</strong>: 5</li>
-         * <li><strong>10</strong>: 10</li>
-         * <li><strong>50</strong>: 50</li>
-         * <li><strong>80</strong>: 80</li>
-         * <li><strong>100</strong>: 100</li>
+         * <li><strong>2</strong>: 2 times</li>
+         * <li><strong>3</strong>: 3 times</li>
+         * <li><strong>4</strong>: 4 times</li>
+         * <li><strong>5</strong>: 5 times</li>
+         * <li><strong>10</strong>: 10 times</li>
+         * <li><strong>50</strong>: 50 times</li>
+         * <li><strong>80</strong>: 80 times</li>
+         * <li><strong>100</strong>: 100 times</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -240,7 +240,7 @@ public class ModifyAntiBruteForceRuleRequest extends Request {
         }
 
         /**
-         * <p>The duration for which account logon is prohibited, in minutes. Valid values:</p>
+         * <p>The duration for which logons are prohibited, in minutes. Valid values:</p>
          * <ul>
          * <li><strong>5</strong>: 5 minutes</li>
          * <li><strong>15</strong>: 15 minutes</li>
@@ -251,7 +251,7 @@ public class ModifyAntiBruteForceRuleRequest extends Request {
          * <li><strong>720</strong>: 12 hours</li>
          * <li><strong>1440</strong>: 24 hours</li>
          * <li><strong>10080</strong>: 7 days</li>
-         * <li><strong>52560000</strong>: Permanent (100 years)</li>
+         * <li><strong>52560000</strong>: permanent (100 years)</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -289,7 +289,7 @@ public class ModifyAntiBruteForceRuleRequest extends Request {
         }
 
         /**
-         * <p>The protocol types supported for interception by the defense rule against brute-force attacks.</p>
+         * <p>The protocol types that the defense rule against brute-force attacks supports blocking.</p>
          */
         public Builder protocolType(ProtocolType protocolType) {
             String protocolTypeShrink = shrink(protocolType, "ProtocolType", "json");
@@ -299,7 +299,13 @@ public class ModifyAntiBruteForceRuleRequest extends Request {
         }
 
         /**
-         * ResourceDirectoryAccountId.
+         * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
          */
         public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
             this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
@@ -329,7 +335,7 @@ public class ModifyAntiBruteForceRuleRequest extends Request {
         }
 
         /**
-         * <p>The time threshold for account logon failures, in minutes. Valid values:</p>
+         * <p>The time threshold for logon failures, in minutes. Valid values:</p>
          * <ul>
          * <li><strong>1</strong>: 1 minute</li>
          * <li><strong>2</strong>: 2 minutes</li>
@@ -429,10 +435,10 @@ public class ModifyAntiBruteForceRuleRequest extends Request {
             } 
 
             /**
-             * <p>Specifies whether to modify the Remote Desktop Protocol (RDP) interception method. Default value: on. Valid values:</p>
+             * <p>Specifies whether to modify the Remote Desktop Protocol (RDP) blocking method. Default value: on. Valid values:</p>
              * <ul>
-             * <li><strong>on</strong>: Enable</li>
-             * <li><strong>off</strong>: Disable</li>
+             * <li><strong>on</strong>: Enabled.</li>
+             * <li><strong>off</strong>: Disabled.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -444,10 +450,10 @@ public class ModifyAntiBruteForceRuleRequest extends Request {
             }
 
             /**
-             * <p>Specifies whether to modify the SQL Server interception method. Default value: off. Valid values:</p>
+             * <p>Specifies whether to modify the SQL Server blocking method. Default value: off. Valid values:</p>
              * <ul>
-             * <li><strong>on</strong>: Enable</li>
-             * <li><strong>off</strong>: Disable</li>
+             * <li><strong>on</strong>: Enabled.</li>
+             * <li><strong>off</strong>: Disabled.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -459,10 +465,10 @@ public class ModifyAntiBruteForceRuleRequest extends Request {
             }
 
             /**
-             * <p>Specifies whether to modify the SSH interception method. Default value: on. Valid values:</p>
+             * <p>Specifies whether to modify the SSH blocking method. Default value: on. Valid values:</p>
              * <ul>
-             * <li><strong>on</strong>: Enable</li>
-             * <li><strong>off</strong>: Disable</li>
+             * <li><strong>on</strong>: Enabled.</li>
+             * <li><strong>off</strong>: Disabled.</li>
              * </ul>
              * 
              * <strong>example:</strong>

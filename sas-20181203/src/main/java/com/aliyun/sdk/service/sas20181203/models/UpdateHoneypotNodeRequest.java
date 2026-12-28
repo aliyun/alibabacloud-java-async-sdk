@@ -33,6 +33,10 @@ public class UpdateHoneypotNodeRequest extends Request {
     private String nodeName;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("SecurityGroupProbeIpList")
     private java.util.List<String> securityGroupProbeIpList;
 
@@ -41,6 +45,7 @@ public class UpdateHoneypotNodeRequest extends Request {
         this.availableProbeNum = builder.availableProbeNum;
         this.nodeId = builder.nodeId;
         this.nodeName = builder.nodeName;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.securityGroupProbeIpList = builder.securityGroupProbeIpList;
     }
 
@@ -79,6 +84,13 @@ public class UpdateHoneypotNodeRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return securityGroupProbeIpList
      */
     public java.util.List<String> getSecurityGroupProbeIpList() {
@@ -89,6 +101,7 @@ public class UpdateHoneypotNodeRequest extends Request {
         private Integer availableProbeNum; 
         private String nodeId; 
         private String nodeName; 
+        private Long resourceDirectoryAccountId; 
         private java.util.List<String> securityGroupProbeIpList; 
 
         private Builder() {
@@ -100,6 +113,7 @@ public class UpdateHoneypotNodeRequest extends Request {
             this.availableProbeNum = request.availableProbeNum;
             this.nodeId = request.nodeId;
             this.nodeName = request.nodeName;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.securityGroupProbeIpList = request.securityGroupProbeIpList;
         } 
 
@@ -117,7 +131,10 @@ public class UpdateHoneypotNodeRequest extends Request {
         }
 
         /**
-         * <p>The ID of the management node. You can call the <a href="~~ListHoneypotNode~~">ListHoneypotNode</a> operation to obtain this parameter.</p>
+         * <p>The ID of the management node.</p>
+         * <blockquote>
+         * <p>You can call the <a href="~~ListHoneypotNode~~">ListHoneypotNode</a> operation to obtain this parameter.</p>
+         * </blockquote>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -139,6 +156,21 @@ public class UpdateHoneypotNodeRequest extends Request {
         public Builder nodeName(String nodeName) {
             this.putQueryParameter("NodeName", nodeName);
             this.nodeName = nodeName;
+            return this;
+        }
+
+        /**
+         * <p>The ID of the resource folder member accounts (Alibaba Cloud account).</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

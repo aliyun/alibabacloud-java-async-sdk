@@ -143,7 +143,7 @@ public class DescribeImageBuildRiskListRequest extends Request {
         } 
 
         /**
-         * <p>The <strong>rule name</strong> or <strong>category name</strong> of the build risk. You can obtain the value by calling the <a href="~~~~">DescribeImageBuildRiskList</a> operation. This parameter is optional.</p>
+         * <p>The <strong>rule name</strong> or <strong>category name</strong> of the build risk. You can call the <a href="~~~~">DescribeImageBuildRiskList</a> operation to obtain the value. This parameter is optional.</p>
          * <ul>
          * <li>If <strong>CriteriaType</strong> is set to <strong>RiskKeyName</strong>, the value is the <strong>rule name</strong> of the build risk.</li>
          * <li>If <strong>CriteriaType</strong> is set to <strong>RiskClassName</strong>, the value is the <strong>category name</strong> of the build risk.</li>
@@ -175,7 +175,7 @@ public class DescribeImageBuildRiskListRequest extends Request {
         }
 
         /**
-         * <p>The page number of the current page in paging. Default value: <strong>1</strong>.</p>
+         * <p>The page number of the current page for paging in a paged query. Default value: <strong>1</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -189,8 +189,8 @@ public class DescribeImageBuildRiskListRequest extends Request {
         /**
          * <p>The language of the request and response. Default value: <strong>zh</strong>. Valid values:</p>
          * <ul>
-         * <li><strong>zh</strong>: Chinese.</li>
-         * <li><strong>en</strong>: English.</li>
+         * <li><strong>zh</strong>: Chinese</li>
+         * <li><strong>en</strong>: English</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -203,9 +203,9 @@ public class DescribeImageBuildRiskListRequest extends Request {
         }
 
         /**
-         * <p>The maximum number of entries to return on each page in paging. Default value: 20. If this parameter is left empty, 20 entries are returned by default.</p>
+         * <p>The maximum number of entries to return on each page for paging in a paged query. Default value: 20. If this parameter is left empty, 20 entries are returned by default.</p>
          * <blockquote>
-         * <p>Specify a value for PageSize.</p>
+         * <p>Do not leave this parameter empty.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -218,7 +218,13 @@ public class DescribeImageBuildRiskListRequest extends Request {
         }
 
         /**
-         * ResourceDirectoryAccountId.
+         * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
          */
         public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
             this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
@@ -229,9 +235,12 @@ public class DescribeImageBuildRiskListRequest extends Request {
         /**
          * <p>The risk level. Valid values:</p>
          * <ul>
-         * <li><strong>high</strong>: High risk.</li>
-         * <li><strong>medium</strong>: Medium risk.</li>
-         * <li><strong>low</strong>: Low risk.</li>
+         * <li><p><strong>high</strong>: high risk</p>
+         * </li>
+         * <li><p><strong>medium</strong>: medium risk</p>
+         * </li>
+         * <li><p><strong>low</strong>: low risk</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>

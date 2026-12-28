@@ -99,7 +99,7 @@ public class CreateUserSettingRequest extends Request {
         }
 
         /**
-         * <p>The number of days to retain false positive alerts.</p>
+         * <p>The number of days to retain invalid alerts.</p>
          * 
          * <strong>example:</strong>
          * <p>7</p>
@@ -111,7 +111,7 @@ public class CreateUserSettingRequest extends Request {
         }
 
         /**
-         * <p>The IP address of the access source.</p>
+         * <p>The source IP address.</p>
          * 
          * <strong>example:</strong>
          * <p>112.48.16.***</p>

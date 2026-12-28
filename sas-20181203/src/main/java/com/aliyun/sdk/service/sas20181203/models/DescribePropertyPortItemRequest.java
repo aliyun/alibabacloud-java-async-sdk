@@ -115,7 +115,10 @@ public class DescribePropertyPortItemRequest extends Request {
         } 
 
         /**
-         * CurrentPage.
+         * <p>The page number of the current page in a paging query.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
          */
         public Builder currentPage(Integer currentPage) {
             this.putQueryParameter("CurrentPage", currentPage);
@@ -124,7 +127,10 @@ public class DescribePropertyPortItemRequest extends Request {
         }
 
         /**
-         * ForceFlush.
+         * <p>Specifies whether to forcibly refresh the data to be queried.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder forceFlush(Boolean forceFlush) {
             this.putQueryParameter("ForceFlush", forceFlush);
@@ -133,7 +139,10 @@ public class DescribePropertyPortItemRequest extends Request {
         }
 
         /**
-         * PageSize.
+         * <p>The maximum number of entries per page in a paging query.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>5</p>
          */
         public Builder pageSize(Integer pageSize) {
             this.putQueryParameter("PageSize", pageSize);
@@ -142,7 +151,10 @@ public class DescribePropertyPortItemRequest extends Request {
         }
 
         /**
-         * Port.
+         * <p>The port number.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>22</p>
          */
         public Builder port(String port) {
             this.putQueryParameter("Port", port);
@@ -151,7 +163,13 @@ public class DescribePropertyPortItemRequest extends Request {
         }
 
         /**
-         * ResourceDirectoryAccountId.
+         * <p>The ID of the member account in the resource directory (Alibaba Cloud account).</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to retrieve this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
          */
         public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
             this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);

@@ -80,7 +80,7 @@ public class DescribePropertyUserItemResponseBody extends TeaModel {
         } 
 
         /**
-         * PageInfo.
+         * <p>The pagination information.</p>
          */
         public Builder pageInfo(PageInfo pageInfo) {
             this.pageInfo = pageInfo;
@@ -88,7 +88,7 @@ public class DescribePropertyUserItemResponseBody extends TeaModel {
         }
 
         /**
-         * PropertyItems.
+         * <p>The account information.</p>
          */
         public Builder propertyItems(java.util.List<PropertyItems> propertyItems) {
             this.propertyItems = propertyItems;
@@ -96,7 +96,10 @@ public class DescribePropertyUserItemResponseBody extends TeaModel {
         }
 
         /**
-         * RequestId.
+         * <p>The ID of the request.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>76068BE2-F9C4-4EDD-967B-F503B8CCDD3D</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -188,7 +191,10 @@ public class DescribePropertyUserItemResponseBody extends TeaModel {
             } 
 
             /**
-             * Count.
+             * <p>The number of entries on the current page for paging in a paged query.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>2</p>
              */
             public Builder count(Integer count) {
                 this.count = count;
@@ -196,7 +202,10 @@ public class DescribePropertyUserItemResponseBody extends TeaModel {
             }
 
             /**
-             * CurrentPage.
+             * <p>The page number of the current page for paging in a paged query.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1</p>
              */
             public Builder currentPage(Integer currentPage) {
                 this.currentPage = currentPage;
@@ -204,7 +213,10 @@ public class DescribePropertyUserItemResponseBody extends TeaModel {
             }
 
             /**
-             * PageSize.
+             * <p>The maximum number of entries per page for paging in a paged query.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>2</p>
              */
             public Builder pageSize(Integer pageSize) {
                 this.pageSize = pageSize;
@@ -212,7 +224,10 @@ public class DescribePropertyUserItemResponseBody extends TeaModel {
             }
 
             /**
-             * TotalCount.
+             * <p>The total number of entries.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>114</p>
              */
             public Builder totalCount(Integer totalCount) {
                 this.totalCount = totalCount;
@@ -279,7 +294,10 @@ public class DescribePropertyUserItemResponseBody extends TeaModel {
             } 
 
             /**
-             * Count.
+             * <p>The number of servers associated with the account.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>384</p>
              */
             public Builder count(Integer count) {
                 this.count = count;
@@ -287,7 +305,10 @@ public class DescribePropertyUserItemResponseBody extends TeaModel {
             }
 
             /**
-             * User.
+             * <p>The name of the account.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>adm</p>
              */
             public Builder user(String user) {
                 this.user = user;

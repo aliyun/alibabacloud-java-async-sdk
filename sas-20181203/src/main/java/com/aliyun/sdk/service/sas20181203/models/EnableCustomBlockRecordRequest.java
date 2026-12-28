@@ -103,7 +103,7 @@ public class EnableCustomBlockRecordRequest extends Request {
         } 
 
         /**
-         * <p>The IP address blocked to prevent brute-force attacks.</p>
+         * <p>The IP address for preventing brute-force attacks.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -116,10 +116,10 @@ public class EnableCustomBlockRecordRequest extends Request {
         }
 
         /**
-         * <p>The direction of the blocked IP address in the server brute-force attacks blocking policy. Valid values:</p>
+         * <p>The direction in which IP addresses are blocked by the server brute-force attacks blocking policy. Valid values:</p>
          * <ul>
-         * <li><strong>in</strong>: Inbound.</li>
-         * <li><strong>out</strong>: Outbound.</li>
+         * <li><strong>in</strong>: inbound</li>
+         * <li><strong>out</strong>: outbound</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 
@@ -133,7 +133,13 @@ public class EnableCustomBlockRecordRequest extends Request {
         }
 
         /**
-         * ResourceDirectoryAccountId.
+         * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to retrieve this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
          */
         public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
             this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);

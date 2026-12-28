@@ -73,7 +73,10 @@ public class ListAegisForLingjunStatusRequest extends Request {
         } 
 
         /**
-         * ResourceDirectoryAccountId.
+         * <p>The ID of the member accounts (Alibaba Cloud account) in the resource folder. You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
          */
         public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
             this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
@@ -82,8 +85,7 @@ public class ListAegisForLingjunStatusRequest extends Request {
         }
 
         /**
-         * <p>The list of UUIDs that uniquely identify Lingjun bare metal instances.</p>
-         * <p>This parameter is required. If this parameter is not provided, the service returns an HTTP 400 fault with the error message &quot;illegal parameter, param is uuids&quot;.</p>
+         * <p>The list of universally unique identifiers (UUIDs) of Lingjun bare metal instances. This parameter is required. If this parameter is not specified, the service returns HTTP 400 with the error message: illegal parameter, param is uuids.</p>
          */
         public Builder uuids(java.util.List<String> uuids) {
             String uuidsShrink = shrink(uuids, "Uuids", "json");

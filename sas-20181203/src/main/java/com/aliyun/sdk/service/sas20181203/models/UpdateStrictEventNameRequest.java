@@ -102,9 +102,9 @@ public class UpdateStrictEventNameRequest extends Request {
         } 
 
         /**
-         * <p>The list of strict mode alerts to be updated. This is a full list. Strict mode alerts not included in this list will be subjected to the opposite operation.</p>
+         * <p>The list of strict mode alerts to be modified. This is a full list. Strict mode alerts not included in the list will be subjected to the opposite operation.</p>
          * <blockquote>
-         * <h2>You can call <a href="~~DescribeStrictEventName~~">DescribeStrictEventName</a> to obtain the list of all strict mode alerts.</h2>
+         * <h2>You can call the <a href="~~DescribeStrictEventName~~">DescribeStrictEventName</a> operation to obtain the list of all strict mode alerts.</h2>
          * </blockquote>
          */
         public Builder eventNameList(java.util.List<String> eventNameList) {
@@ -116,8 +116,8 @@ public class UpdateStrictEventNameRequest extends Request {
         /**
          * <p>Specifies the language of the request and response. Default value: <strong>zh</strong>. Valid values:</p>
          * <ul>
-         * <li><strong>zh</strong>: Chinese.</li>
-         * <li><strong>en</strong>: English.</li>
+         * <li><strong>zh</strong>: Chinese</li>
+         * <li><strong>en</strong>: English</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -130,7 +130,7 @@ public class UpdateStrictEventNameRequest extends Request {
         }
 
         /**
-         * <p>Specifies the action to perform on the alerts. Valid values:</p>
+         * <p>The action operator for the rule. Valid values:</p>
          * <ul>
          * <li><em>on</em>: enables alerts.</li>
          * <li><em>off</em>: disables alerts.</li>
@@ -147,7 +147,13 @@ public class UpdateStrictEventNameRequest extends Request {
         }
 
         /**
-         * ResourceDirectoryAccountId.
+         * <p>The ID of the member accounts in the resource folder. The ID is an Alibaba Cloud account ID.</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain the value of this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>1766185894104675</p>
          */
         public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
             this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);

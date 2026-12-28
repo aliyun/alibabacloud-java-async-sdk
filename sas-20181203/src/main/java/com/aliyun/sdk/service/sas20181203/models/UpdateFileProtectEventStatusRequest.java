@@ -50,6 +50,10 @@ public class UpdateFileProtectEventStatusRequest extends Request {
     private String operation;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("RuleName")
     private String ruleName;
 
@@ -79,6 +83,7 @@ public class UpdateFileProtectEventStatusRequest extends Request {
         this.internetIp = builder.internetIp;
         this.intranetIp = builder.intranetIp;
         this.operation = builder.operation;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.ruleName = builder.ruleName;
         this.selectAllAcrossPages = builder.selectAllAcrossPages;
         this.startTime = builder.startTime;
@@ -156,6 +161,13 @@ public class UpdateFileProtectEventStatusRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return ruleName
      */
     public String getRuleName() {
@@ -199,6 +211,7 @@ public class UpdateFileProtectEventStatusRequest extends Request {
         private String internetIp; 
         private String intranetIp; 
         private String operation; 
+        private Long resourceDirectoryAccountId; 
         private String ruleName; 
         private Boolean selectAllAcrossPages; 
         private Long startTime; 
@@ -219,6 +232,7 @@ public class UpdateFileProtectEventStatusRequest extends Request {
             this.internetIp = request.internetIp;
             this.intranetIp = request.intranetIp;
             this.operation = request.operation;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.ruleName = request.ruleName;
             this.selectAllAcrossPages = request.selectAllAcrossPages;
             this.startTime = request.startTime;
@@ -307,11 +321,11 @@ public class UpdateFileProtectEventStatusRequest extends Request {
         /**
          * <p>The type of operation performed on the file. Valid values:</p>
          * <ul>
-         * <li><strong>DELETE</strong>: Deletes a file.</li>
-         * <li><strong>WRITE</strong>: Writes to a file.</li>
-         * <li><strong>READ</strong>: Reads a file.</li>
-         * <li><strong>RENAME</strong>: Renames a file.</li>
-         * <li><strong>CHOWN</strong>: Changes the file owner and associated file group.</li>
+         * <li><strong>DELETE</strong>: Deletes the file.</li>
+         * <li><strong>WRITE</strong>: Writes to the file.</li>
+         * <li><strong>READ</strong>: Reads the file.</li>
+         * <li><strong>RENAME</strong>: Renames the file.</li>
+         * <li><strong>CHOWN</strong>: Changes the owner and associated group of the file.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -324,7 +338,22 @@ public class UpdateFileProtectEventStatusRequest extends Request {
         }
 
         /**
-         * <p>The rule name.</p>
+         * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+            return this;
+        }
+
+        /**
+         * <p>The name of the rule.</p>
          * 
          * <strong>example:</strong>
          * <p>tetsRule</p>
@@ -338,8 +367,8 @@ public class UpdateFileProtectEventStatusRequest extends Request {
         /**
          * <p>Specifies whether to select all items across pages. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: Selected.</li>
-         * <li><strong>false</strong>: Not selected.</li>
+         * <li><strong>true</strong>: Yes.</li>
+         * <li><strong>false</strong>: No.</li>
          * </ul>
          */
         public Builder selectAllAcrossPages(Boolean selectAllAcrossPages) {
@@ -361,11 +390,11 @@ public class UpdateFileProtectEventStatusRequest extends Request {
         }
 
         /**
-         * <p>The event handling status.</p>
+         * <p>The processing status of the event. Valid values:</p>
          * <ul>
          * <li><strong>0</strong>: Unhandled</li>
          * <li><strong>1</strong>: Manually handled</li>
-         * <li><strong>2</strong>: Added to whitelist</li>
+         * <li><strong>2</strong>: Whitelisted</li>
          * <li><strong>3</strong>: Ignored</li>
          * </ul>
          * 

@@ -30,6 +30,10 @@ public class UpdateImageEventOperationRequest extends Request {
     private String note;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("Scenarios")
     private String scenarios;
 
@@ -42,6 +46,7 @@ public class UpdateImageEventOperationRequest extends Request {
         this.conditions = builder.conditions;
         this.id = builder.id;
         this.note = builder.note;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.scenarios = builder.scenarios;
         this.source = builder.source;
     }
@@ -81,6 +86,13 @@ public class UpdateImageEventOperationRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return scenarios
      */
     public String getScenarios() {
@@ -98,6 +110,7 @@ public class UpdateImageEventOperationRequest extends Request {
         private String conditions; 
         private Long id; 
         private String note; 
+        private Long resourceDirectoryAccountId; 
         private String scenarios; 
         private String source; 
 
@@ -110,16 +123,17 @@ public class UpdateImageEventOperationRequest extends Request {
             this.conditions = request.conditions;
             this.id = request.id;
             this.note = request.note;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.scenarios = request.scenarios;
             this.source = request.source;
         } 
 
         /**
-         * <p>The rule conditions. The value is in JSON format. The following keys are supported:</p>
+         * <p>The conditions of the rule. The value is in JSON format. Valid keys:</p>
          * <ul>
-         * <li><strong>condition</strong>: the matching condition.</li>
-         * <li><strong>type</strong>: the matching type.</li>
-         * <li><strong>value</strong>: the matching value.</li>
+         * <li><strong>condition</strong>: the match condition.</li>
+         * <li><strong>type</strong>: the match type.</li>
+         * <li><strong>value</strong>: the match value.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -134,7 +148,7 @@ public class UpdateImageEventOperationRequest extends Request {
         /**
          * <p>The ID of the alert handling rule.</p>
          * <blockquote>
-         * <p>You can call <a href="~~DescribeImageEventOperationPage~~">DescribeImageEventOperationPage</a> to obtain this parameter.</p>
+         * <p>You can call the <a href="~~DescribeImageEventOperationPage~~">DescribeImageEventOperationPage</a> operation to query this parameter.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -147,7 +161,7 @@ public class UpdateImageEventOperationRequest extends Request {
         }
 
         /**
-         * <p>The remarks to add.</p>
+         * <p>The note to be added.</p>
          * 
          * <strong>example:</strong>
          * <p>test</p>
@@ -159,11 +173,26 @@ public class UpdateImageEventOperationRequest extends Request {
         }
 
         /**
-         * <p>The rule scope. The value is in JSON format. The following keys are supported:</p>
+         * <p>The ID of the member accounts in the resource folder, which is an Alibaba Cloud account ID.</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to query this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+            return this;
+        }
+
+        /**
+         * <p>The scope of the rule. The value is in JSON format. Valid keys:</p>
          * <ul>
          * <li><strong>type</strong>: the scope type.</li>
          * <li><strong>value</strong>: the scope value.<blockquote>
-         * <p>This parameter and Source cannot both be empty. If Source is set to agentless, this parameter does not take effect.</p>
+         * <p>This parameter and the Source parameter cannot be left empty at the same time. If the Source parameter is set to agentless, this parameter does not take effect.</p>
          * </blockquote>
          * </li>
          * </ul>
@@ -178,11 +207,11 @@ public class UpdateImageEventOperationRequest extends Request {
         }
 
         /**
-         * <p>The whitelist source. Valid values:</p>
+         * <p>The source of the whitelist. Valid values:</p>
          * <ul>
          * <li><strong>image</strong>: image.</li>
          * <li><strong>agentless</strong>: agentless detection.<blockquote>
-         * <p>This parameter and Scenarios cannot both be empty. If this parameter is set to agentless, the Scenarios parameter does not take effect.</p>
+         * <p>This parameter and the Scenarios parameter cannot be left empty at the same time. If this parameter is set to agentless, the Scenarios parameter does not take effect.</p>
          * </blockquote>
          * </li>
          * </ul>

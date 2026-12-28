@@ -21,9 +21,14 @@ public class UpdatePublishAutoUpgradeRequest extends Request {
     @com.aliyun.core.annotation.NameInMap("AutoUpgrade")
     private Integer autoUpgrade;
 
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
     private UpdatePublishAutoUpgradeRequest(Builder builder) {
         super(builder);
         this.autoUpgrade = builder.autoUpgrade;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
     }
 
     public static Builder builder() {
@@ -46,8 +51,16 @@ public class UpdatePublishAutoUpgradeRequest extends Request {
         return this.autoUpgrade;
     }
 
+    /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
     public static final class Builder extends Request.Builder<UpdatePublishAutoUpgradeRequest, Builder> {
         private Integer autoUpgrade; 
+        private Long resourceDirectoryAccountId; 
 
         private Builder() {
             super();
@@ -56,13 +69,14 @@ public class UpdatePublishAutoUpgradeRequest extends Request {
         private Builder(UpdatePublishAutoUpgradeRequest request) {
             super(request);
             this.autoUpgrade = request.autoUpgrade;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
         } 
 
         /**
-         * <p>Specifies whether to enable automatic upgrade. Valid values:</p>
+         * <p>Specifies whether to enable automatic upgrades. Valid values:</p>
          * <ul>
-         * <li><strong>1</strong>: enabled</li>
-         * <li><strong>0</strong>: disabled.</li>
+         * <li><strong>1</strong>: Enabled.</li>
+         * <li><strong>0</strong>: Disabled.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -71,6 +85,21 @@ public class UpdatePublishAutoUpgradeRequest extends Request {
         public Builder autoUpgrade(Integer autoUpgrade) {
             this.putQueryParameter("AutoUpgrade", autoUpgrade);
             this.autoUpgrade = autoUpgrade;
+            return this;
+        }
+
+        /**
+         * <p>The ID of the member accounts in the resource folder, which is an Alibaba Cloud account.</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

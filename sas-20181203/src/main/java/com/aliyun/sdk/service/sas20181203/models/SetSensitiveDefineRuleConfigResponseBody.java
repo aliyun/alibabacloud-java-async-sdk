@@ -106,7 +106,7 @@ public class SetSensitiveDefineRuleConfigResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The HTTP status code.</p>
+         * <p>The status code returned by the request.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -125,7 +125,7 @@ public class SetSensitiveDefineRuleConfigResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The returned message.</p>
+         * <p>The message returned by the request.</p>
          * 
          * <strong>example:</strong>
          * <p>successful</p>
@@ -136,7 +136,7 @@ public class SetSensitiveDefineRuleConfigResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID.</p>
+         * <p>The ID of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>0B48AB3C-84FC-424D-A01D-B9270EF4****</p>
@@ -149,8 +149,8 @@ public class SetSensitiveDefineRuleConfigResponseBody extends TeaModel {
         /**
          * <p>Indicates whether the request was successful. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong></li>
-         * <li><strong>false</strong></li>
+         * <li><strong>true</strong>: yes.</li>
+         * <li><strong>false</strong>: no.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -207,7 +207,7 @@ public class SetSensitiveDefineRuleConfigResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The custom primary key.</p>
+             * <p>The primary key of the custom configuration.</p>
              * 
              * <strong>example:</strong>
              * <p>44616</p>

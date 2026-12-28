@@ -67,7 +67,7 @@ public class DescribeAssetsScaProcessNumResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The collection of statistical results.</p>
+         * <p>The list of statistical results.</p>
          */
         public Builder data(java.util.List<Data> data) {
             this.data = data;
@@ -146,7 +146,7 @@ public class DescribeAssetsScaProcessNumResponseBody extends TeaModel {
             /**
              * <p>The number of processes.</p>
              * <blockquote>
-             * <p>If no processes exist under the asset, this statistical result is not returned.</p>
+             * <p>If no processes exist on the asset, this statistical result is not returned.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -160,7 +160,7 @@ public class DescribeAssetsScaProcessNumResponseBody extends TeaModel {
             /**
              * <p>The UUID of the asset instance.</p>
              * <blockquote>
-             * <p>If no processes exist under the asset, this statistical result is not returned.</p>
+             * <p>If no processes exist on the asset, this statistical result is not returned.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>

@@ -71,6 +71,10 @@ public class UpdateFileProtectClientEventRequest extends Request {
     private java.util.List<String> remark;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("RuleName")
     private String ruleName;
 
@@ -106,6 +110,7 @@ public class UpdateFileProtectClientEventRequest extends Request {
         this.operation = builder.operation;
         this.procPath = builder.procPath;
         this.remark = builder.remark;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.ruleName = builder.ruleName;
         this.selectAll = builder.selectAll;
         this.startTime = builder.startTime;
@@ -218,6 +223,13 @@ public class UpdateFileProtectClientEventRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return ruleName
      */
     public String getRuleName() {
@@ -266,6 +278,7 @@ public class UpdateFileProtectClientEventRequest extends Request {
         private String operation; 
         private String procPath; 
         private java.util.List<String> remark; 
+        private Long resourceDirectoryAccountId; 
         private String ruleName; 
         private Boolean selectAll; 
         private Long startTime; 
@@ -291,6 +304,7 @@ public class UpdateFileProtectClientEventRequest extends Request {
             this.operation = request.operation;
             this.procPath = request.procPath;
             this.remark = request.remark;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.ruleName = request.ruleName;
             this.selectAll = request.selectAll;
             this.startTime = request.startTime;
@@ -308,7 +322,7 @@ public class UpdateFileProtectClientEventRequest extends Request {
         }
 
         /**
-         * <p>The end time. The value is a UNIX timestamp.</p>
+         * <p>The end time.</p>
          * 
          * <strong>example:</strong>
          * <p>1650470399999</p>
@@ -441,11 +455,26 @@ public class UpdateFileProtectClientEventRequest extends Request {
 
         /**
          * <p>The remark.</p>
-         * <p>This parameter is required when SelectAll is set to true. If this parameter is not provided, the service returns HTTP 500 with the error code -100.</p>
+         * <p>This parameter is required when SelectAll is set to true. If this parameter is not provided, the service returns an HTTP 500 error with the error code -100.</p>
          */
         public Builder remark(java.util.List<String> remark) {
             this.putQueryParameter("Remark", remark);
             this.remark = remark;
+            return this;
+        }
+
+        /**
+         * <p>The ID of the resource folder member accounts (Alibaba Cloud account).</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 
@@ -487,7 +516,7 @@ public class UpdateFileProtectClientEventRequest extends Request {
         }
 
         /**
-         * <p>The event status. Valid values:</p>
+         * <p>The status of the event. Valid values:</p>
          * <ul>
          * <li><strong>0</strong>: Unhandled.</li>
          * <li><strong>1</strong>: Handled.</li>

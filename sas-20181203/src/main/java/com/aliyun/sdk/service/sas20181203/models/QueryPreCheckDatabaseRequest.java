@@ -22,6 +22,10 @@ public class QueryPreCheckDatabaseRequest extends Request {
     private String instanceUuid;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("TaskId")
     private String taskId;
 
@@ -33,6 +37,7 @@ public class QueryPreCheckDatabaseRequest extends Request {
     private QueryPreCheckDatabaseRequest(Builder builder) {
         super(builder);
         this.instanceUuid = builder.instanceUuid;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.taskId = builder.taskId;
         this.uniRegionId = builder.uniRegionId;
     }
@@ -58,6 +63,13 @@ public class QueryPreCheckDatabaseRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return taskId
      */
     public String getTaskId() {
@@ -73,6 +85,7 @@ public class QueryPreCheckDatabaseRequest extends Request {
 
     public static final class Builder extends Request.Builder<QueryPreCheckDatabaseRequest, Builder> {
         private String instanceUuid; 
+        private Long resourceDirectoryAccountId; 
         private String taskId; 
         private String uniRegionId; 
 
@@ -83,6 +96,7 @@ public class QueryPreCheckDatabaseRequest extends Request {
         private Builder(QueryPreCheckDatabaseRequest request) {
             super(request);
             this.instanceUuid = request.instanceUuid;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.taskId = request.taskId;
             this.uniRegionId = request.uniRegionId;
         } 
@@ -92,7 +106,7 @@ public class QueryPreCheckDatabaseRequest extends Request {
          * <blockquote>
          * <p>You can call the <a href="~~DescribeUniBackupDatabase~~">DescribeUniBackupDatabase</a> operation to obtain this parameter.</p>
          * </blockquote>
-         * <p>You must specify at least one of TaskId and InstanceUuid. If neither is specified, the API returns HTTP 400 with error code -106.</p>
+         * <p>You must specify at least one of TaskId and InstanceUuid. If neither is specified, the API returns HTTP 400 with the error code -106.</p>
          * 
          * <strong>example:</strong>
          * <p>ebc895506c6911ed800000163e0e****</p>
@@ -104,12 +118,27 @@ public class QueryPreCheckDatabaseRequest extends Request {
         }
 
         /**
+         * <p>The ID of the member account in the resource directory (Alibaba Cloud account).</p>
+         * <blockquote>
+         * <p>You can call the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+            return this;
+        }
+
+        /**
          * <p>The ID of the database precheck task.</p>
          * <blockquote>
          * <p>You can call the <a href="~~StartPreCheckDatabase~~">StartPreCheckDatabase</a> operation to obtain this parameter.</p>
          * </blockquote>
-         * <p>You must specify at least one of TaskId and InstanceUuid. If neither is specified, the API returns HTTP 400 with error code -106.</p>
-         * <p>Call DescribeUniBackupDatabase to obtain InstanceUuid, and then pass it to StartPreCheckDatabase. The CreateMark returned by StartPreCheckDatabase is the TaskId required for this operation.</p>
+         * <p>You must specify at least one of TaskId and InstanceUuid. If neither is specified, the API returns HTTP 400 with the error code -106.</p>
+         * <p>Call DescribeUniBackupDatabase to obtain the InstanceUuid, and then pass it to StartPreCheckDatabase. The CreateMark returned by StartPreCheckDatabase is the TaskId required for this operation.</p>
          * 
          * <strong>example:</strong>
          * <p>t-000bc9nqwxsbyvod****</p>

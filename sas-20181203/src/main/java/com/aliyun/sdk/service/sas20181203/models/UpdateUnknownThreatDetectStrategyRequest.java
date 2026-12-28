@@ -35,6 +35,10 @@ public class UpdateUnknownThreatDetectStrategyRequest extends Request {
     private String name;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("StudyMode")
     private String studyMode;
 
@@ -44,6 +48,7 @@ public class UpdateUnknownThreatDetectStrategyRequest extends Request {
         this.durationDaysAfterStop = builder.durationDaysAfterStop;
         this.id = builder.id;
         this.name = builder.name;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.studyMode = builder.studyMode;
     }
 
@@ -89,6 +94,13 @@ public class UpdateUnknownThreatDetectStrategyRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return studyMode
      */
     public String getStudyMode() {
@@ -100,6 +112,7 @@ public class UpdateUnknownThreatDetectStrategyRequest extends Request {
         private Integer durationDaysAfterStop; 
         private String id; 
         private String name; 
+        private Long resourceDirectoryAccountId; 
         private String studyMode; 
 
         private Builder() {
@@ -112,11 +125,12 @@ public class UpdateUnknownThreatDetectStrategyRequest extends Request {
             this.durationDaysAfterStop = request.durationDaysAfterStop;
             this.id = request.id;
             this.name = request.name;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.studyMode = request.studyMode;
         } 
 
         /**
-         * <p>Specifies the number of days the model continues to learn after initial creation.</p>
+         * <p>The number of days to continue learning after the model is initially created.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -128,7 +142,7 @@ public class UpdateUnknownThreatDetectStrategyRequest extends Request {
         }
 
         /**
-         * <p>Specifies the number of days without new processes before the model stops.</p>
+         * <p>The number of days after which the model stops if no new processes are added.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -161,6 +175,21 @@ public class UpdateUnknownThreatDetectStrategyRequest extends Request {
         public Builder name(String name) {
             this.putQueryParameter("Name", name);
             this.name = name;
+            return this;
+        }
+
+        /**
+         * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

@@ -183,7 +183,7 @@ public class ListInterceptionTargetPageRequest extends Request {
         }
 
         /**
-         * <p>Specifies the page number from which to display the query results. Default value: <strong>1</strong>.</p>
+         * <p>The number of the page to return. Default value: <strong>1</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -195,7 +195,7 @@ public class ListInterceptionTargetPageRequest extends Request {
         }
 
         /**
-         * <p>The list of images contained in the network object.</p>
+         * <p>The list of images included in the network object.</p>
          */
         public Builder imageList(java.util.List<String> imageList) {
             this.putQueryParameter("ImageList", imageList);
@@ -216,9 +216,9 @@ public class ListInterceptionTargetPageRequest extends Request {
         }
 
         /**
-         * <p>Specifies the maximum number of entries to return on each page in a paging query. Default value: 20. If this parameter is left empty, 20 entries are returned by default.</p>
+         * <p>The maximum number of entries to return per page in a paging query. Default value: 20. If this parameter is left empty, 20 entries are returned by default.</p>
          * <blockquote>
-         * <p>Do not leave this parameter empty.</p>
+         * <p>Specify a value for PageSize.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -231,7 +231,13 @@ public class ListInterceptionTargetPageRequest extends Request {
         }
 
         /**
-         * ResourceDirectoryAccountId.
+         * <p>The ID of the member account in the resource directory (Alibaba Cloud account).</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
          */
         public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
             this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
@@ -240,7 +246,7 @@ public class ListInterceptionTargetPageRequest extends Request {
         }
 
         /**
-         * <p>The list of tags contained in the network object.</p>
+         * <p>The list of tags included in the network object.</p>
          */
         public Builder tagList(java.util.List<String> tagList) {
             this.putQueryParameter("TagList", tagList);
@@ -263,7 +269,7 @@ public class ListInterceptionTargetPageRequest extends Request {
         /**
          * <p>The object type. Valid values:</p>
          * <ul>
-         * <li>IMAGE: Image.</li>
+         * <li>IMAGE: image</li>
          * </ul>
          * 
          * <strong>example:</strong>

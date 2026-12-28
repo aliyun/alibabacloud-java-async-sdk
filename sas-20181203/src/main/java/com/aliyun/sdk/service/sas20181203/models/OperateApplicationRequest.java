@@ -23,6 +23,10 @@ public class OperateApplicationRequest extends Request {
     private java.util.List<ContainerWebDefenseApplicationDTOS> containerWebDefenseApplicationDTOS;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("RuleId")
     @com.aliyun.core.annotation.Validation(required = true)
     private Long ruleId;
@@ -30,6 +34,7 @@ public class OperateApplicationRequest extends Request {
     private OperateApplicationRequest(Builder builder) {
         super(builder);
         this.containerWebDefenseApplicationDTOS = builder.containerWebDefenseApplicationDTOS;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.ruleId = builder.ruleId;
     }
 
@@ -54,6 +59,13 @@ public class OperateApplicationRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return ruleId
      */
     public Long getRuleId() {
@@ -62,6 +74,7 @@ public class OperateApplicationRequest extends Request {
 
     public static final class Builder extends Request.Builder<OperateApplicationRequest, Builder> {
         private java.util.List<ContainerWebDefenseApplicationDTOS> containerWebDefenseApplicationDTOS; 
+        private Long resourceDirectoryAccountId; 
         private Long ruleId; 
 
         private Builder() {
@@ -71,11 +84,12 @@ public class OperateApplicationRequest extends Request {
         private Builder(OperateApplicationRequest request) {
             super(request);
             this.containerWebDefenseApplicationDTOS = request.containerWebDefenseApplicationDTOS;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.ruleId = request.ruleId;
         } 
 
         /**
-         * <p>The container application that is protected from being tampered with.</p>
+         * <p>The list of applications for container tamper-proofing.</p>
          * <p>This parameter is required.</p>
          */
         public Builder containerWebDefenseApplicationDTOS(java.util.List<ContainerWebDefenseApplicationDTOS> containerWebDefenseApplicationDTOS) {
@@ -85,7 +99,22 @@ public class OperateApplicationRequest extends Request {
         }
 
         /**
-         * <p>The ID of the rule.</p>
+         * <p>The ID of the member accounts in the resource folder (Alibaba Cloud accounts).</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+            return this;
+        }
+
+        /**
+         * <p>The rule ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -186,9 +215,9 @@ public class OperateApplicationRequest extends Request {
             } 
 
             /**
-             * <p>The ID of the cluster to which the container belongs.</p>
+             * <p>The ID of the container cluster to query.</p>
              * <blockquote>
-             * <p> You can call the <a href="~~DescribeGroupedContainerInstances~~">DescribeGroupedContainerInstances</a> operation to query the cluster ID.</p>
+             * <p>You can call the <a href="~~DescribeGroupedContainerInstances~~">DescribeGroupedContainerInstances</a> operation to obtain this parameter.</p>
              * </blockquote>
              * <p>This parameter is required.</p>
              * 
@@ -201,10 +230,10 @@ public class OperateApplicationRequest extends Request {
             }
 
             /**
-             * <p>Specifies whether to apply the configuration to the asset. Valid values:</p>
+             * <p>The configuration identifier of the application. Valid values:</p>
              * <ul>
-             * <li><strong>add</strong>: applied</li>
-             * <li><strong>del</strong>: not applied</li>
+             * <li><strong>add</strong>: Applies to the asset.</li>
+             * <li><strong>del</strong>: Does not apply to the asset.</li>
              * </ul>
              * <p>This parameter is required.</p>
              * 
@@ -217,7 +246,7 @@ public class OperateApplicationRequest extends Request {
             }
 
             /**
-             * <p>The application ID. If the application is newly added, you do not need to specify this parameter.</p>
+             * <p>The unique identifier of the application. This parameter is not required when you add an application.</p>
              * 
              * <strong>example:</strong>
              * <p>196</p>
@@ -228,7 +257,7 @@ public class OperateApplicationRequest extends Request {
             }
 
             /**
-             * <p>The value of the application tag.</p>
+             * <p>The tag value of the application.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>

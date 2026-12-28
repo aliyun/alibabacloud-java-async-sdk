@@ -18,11 +18,16 @@ import com.aliyun.sdk.gateway.pop.models.*;
  */
 public class OpenSensitiveFileScanRequest extends Request {
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("SwitchOn")
     private String switchOn;
 
     private OpenSensitiveFileScanRequest(Builder builder) {
         super(builder);
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.switchOn = builder.switchOn;
     }
 
@@ -40,6 +45,13 @@ public class OpenSensitiveFileScanRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return switchOn
      */
     public String getSwitchOn() {
@@ -47,6 +59,7 @@ public class OpenSensitiveFileScanRequest extends Request {
     }
 
     public static final class Builder extends Request.Builder<OpenSensitiveFileScanRequest, Builder> {
+        private Long resourceDirectoryAccountId; 
         private String switchOn; 
 
         private Builder() {
@@ -55,14 +68,30 @@ public class OpenSensitiveFileScanRequest extends Request {
 
         private Builder(OpenSensitiveFileScanRequest request) {
             super(request);
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.switchOn = request.switchOn;
         } 
 
         /**
+         * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+            return this;
+        }
+
+        /**
          * <p>The switch operation. Valid values:</p>
          * <ul>
-         * <li><strong>on</strong>: Enable.</li>
-         * <li><strong>off</strong>: Disable.</li>
+         * <li><strong>on</strong>: Enabled.</li>
+         * <li><strong>off</strong>: Disabled.</li>
          * </ul>
          * 
          * <strong>example:</strong>

@@ -102,7 +102,10 @@ public class DeleteHybridProxyRequest extends Request {
         }
 
         /**
-         * ResourceDirectoryAccountId.
+         * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account). You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
          */
         public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
             this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
@@ -111,7 +114,7 @@ public class DeleteHybridProxyRequest extends Request {
         }
 
         /**
-         * <p>The UUID of the proxy server to delete. The UUID starts with inet-proxy-.</p>
+         * <p>The UUID of the proxy server to delete, which starts with inet-proxy-.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
