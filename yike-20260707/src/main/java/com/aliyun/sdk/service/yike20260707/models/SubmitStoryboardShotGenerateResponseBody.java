@@ -197,7 +197,7 @@ public class SubmitStoryboardShotGenerateResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The asset ID. This is the media asset ID obtained after registration.</p>
+             * <p>The asset ID, which is the media asset ID obtained after registration.</p>
              * 
              * <strong>example:</strong>
              * <p>xxxx77i16crgqtn96ip914bmixxxx</p>
@@ -208,7 +208,7 @@ public class SubmitStoryboardShotGenerateResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The asset name. The name must remain consistent for the same asset across calls.</p>
+             * <p>The asset name. The name of the same asset must remain consistent across consecutive calls.</p>
              * 
              * <strong>example:</strong>
              * <p>test_00x</p>

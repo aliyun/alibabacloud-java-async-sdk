@@ -34,8 +34,20 @@ public class GetMediaRequest extends Request {
     private String inputURL;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("IsPublicAsset")
+    private Boolean isPublicAsset;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("MediaId")
     private String mediaId;
+
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ProjectId")
+    private String projectId;
+
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ReferenceId")
+    private String referenceId;
 
     private GetMediaRequest(Builder builder) {
         super(builder);
@@ -43,7 +55,10 @@ public class GetMediaRequest extends Request {
         this.authTimeout = builder.authTimeout;
         this.bizConfig = builder.bizConfig;
         this.inputURL = builder.inputURL;
+        this.isPublicAsset = builder.isPublicAsset;
         this.mediaId = builder.mediaId;
+        this.projectId = builder.projectId;
+        this.referenceId = builder.referenceId;
     }
 
     public static Builder builder() {
@@ -88,10 +103,31 @@ public class GetMediaRequest extends Request {
     }
 
     /**
+     * @return isPublicAsset
+     */
+    public Boolean getIsPublicAsset() {
+        return this.isPublicAsset;
+    }
+
+    /**
      * @return mediaId
      */
     public String getMediaId() {
         return this.mediaId;
+    }
+
+    /**
+     * @return projectId
+     */
+    public String getProjectId() {
+        return this.projectId;
+    }
+
+    /**
+     * @return referenceId
+     */
+    public String getReferenceId() {
+        return this.referenceId;
     }
 
     public static final class Builder extends Request.Builder<GetMediaRequest, Builder> {
@@ -99,7 +135,10 @@ public class GetMediaRequest extends Request {
         private Long authTimeout; 
         private String bizConfig; 
         private String inputURL; 
+        private Boolean isPublicAsset; 
         private String mediaId; 
+        private String projectId; 
+        private String referenceId; 
 
         private Builder() {
             super();
@@ -111,7 +150,10 @@ public class GetMediaRequest extends Request {
             this.authTimeout = request.authTimeout;
             this.bizConfig = request.bizConfig;
             this.inputURL = request.inputURL;
+            this.isPublicAsset = request.isPublicAsset;
             this.mediaId = request.mediaId;
+            this.projectId = request.projectId;
+            this.referenceId = request.referenceId;
         } 
 
         /**
@@ -124,7 +166,7 @@ public class GetMediaRequest extends Request {
         }
 
         /**
-         * <p>Specifies the validity period, in seconds, for accessing file URLs that require authentication.</p>
+         * <p>Specifies the validity period, in seconds, of the file URL that requires authentication for access.</p>
          * 
          * <strong>example:</strong>
          * <p>3600</p>
@@ -136,7 +178,7 @@ public class GetMediaRequest extends Request {
         }
 
         /**
-         * <p>The business configuration. The value is a JSON string.</p>
+         * <p>The business configuration, which is a JSON string.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;UrlType&quot;:&quot;raw&quot;}</p>
@@ -160,7 +202,19 @@ public class GetMediaRequest extends Request {
         }
 
         /**
-         * <p>The ID of the media asset. If this parameter is not empty, the system queries based on the ID and verifies whether it is a valid MediaId.</p>
+         * <p>Specifies whether to query public media assets.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>false</p>
+         */
+        public Builder isPublicAsset(Boolean isPublicAsset) {
+            this.putQueryParameter("IsPublicAsset", isPublicAsset);
+            this.isPublicAsset = isPublicAsset;
+            return this;
+        }
+
+        /**
+         * <p>The media asset ID. If specified, the system queries based on this ID and verifies whether it is a valid MediaId.</p>
          * 
          * <strong>example:</strong>
          * <p><strong><strong>20b48fb04483915d4f2cd8ac</strong></strong></p>
@@ -168,6 +222,30 @@ public class GetMediaRequest extends Request {
         public Builder mediaId(String mediaId) {
             this.putQueryParameter("MediaId", mediaId);
             this.mediaId = mediaId;
+            return this;
+        }
+
+        /**
+         * <p>The project ID, used to filter media assets under a specified project. If both this parameter and ProductionId in BizConfig are specified, ProjectId takes precedence.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>pd_123456</p>
+         */
+        public Builder projectId(String projectId) {
+            this.putQueryParameter("ProjectId", projectId);
+            this.projectId = projectId;
+            return this;
+        }
+
+        /**
+         * <p>The custom unique identifier.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>md435****36754</p>
+         */
+        public Builder referenceId(String referenceId) {
+            this.putQueryParameter("ReferenceId", referenceId);
+            this.referenceId = referenceId;
             return this;
         }
 

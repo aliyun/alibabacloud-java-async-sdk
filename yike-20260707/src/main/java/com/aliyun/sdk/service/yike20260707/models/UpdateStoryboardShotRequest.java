@@ -124,7 +124,7 @@ public class UpdateStoryboardShotRequest extends Request {
         }
 
         /**
-         * <p>The new planned duration of the shot in seconds. The value must be an integer ranging from 3 to 30. This parameter is optional. If you do not specify this parameter, the original duration is retained. Modifying the script usually does not require changing the duration. <strong>You must specify this parameter if the duration changes.</strong> Non-numeric or out-of-range values are rejected.</p>
+         * <p>The new planned duration of the shot in integer seconds. Valid values: 3 to 30. This parameter is optional. If you do not specify this parameter, the original duration is retained, because updating the description usually does not require changing the duration. <strong>If the duration changes, you must specify this parameter.</strong> Non-numeric or out-of-range values are rejected.</p>
          * 
          * <strong>example:</strong>
          * <p>5</p>
@@ -136,7 +136,7 @@ public class UpdateStoryboardShotRequest extends Request {
         }
 
         /**
-         * <p>The new natural language description of the shot. This parameter is required and must be 1 to 2,048 characters in length.</p>
+         * <p>The new natural language description of the shot. The description must be 2,048 characters or fewer and cannot be empty. This parameter is required.</p>
          * 
          * <strong>example:</strong>
          * <p>Close-up: The product is squeezed onto the back of the hand, showcasing its refreshing texture</p>
@@ -148,7 +148,7 @@ public class UpdateStoryboardShotRequest extends Request {
         }
 
         /**
-         * <p>The ID of the shot to be updated. The shot must already exist in the shots[] array of the storyboard. Otherwise, the request is rejected. You can obtain this ID from the shots[].shotId field returned by the GetStoryboard operation.</p>
+         * <p>The ID of the shot to update. The shot must already exist in the shots[] array of the storyboard. Otherwise, the request is rejected. You can obtain this ID from the shotId field in the shots[] array returned by GetStoryboard.</p>
          * 
          * <strong>example:</strong>
          * <p>shot_00x</p>

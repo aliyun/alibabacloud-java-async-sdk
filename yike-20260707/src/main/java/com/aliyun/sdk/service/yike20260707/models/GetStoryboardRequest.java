@@ -82,7 +82,7 @@ public class GetStoryboardRequest extends Request {
         }
 
         /**
-         * <p>The ID of the storyboard. This ID is returned by the CreateStoryboard operation and serves as the unique identifier for the storyboard.</p>
+         * <p>The ID of the storyboard. This ID is returned by CreateStoryboard and serves as the unique identifier for the storyboard.</p>
          * 
          * <strong>example:</strong>
          * <p>xxx134xxx</p>

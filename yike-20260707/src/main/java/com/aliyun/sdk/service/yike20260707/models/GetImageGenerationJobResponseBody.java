@@ -104,6 +104,9 @@ public class GetImageGenerationJobResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("ErrorMessage")
         private String errorMessage;
 
+        @com.aliyun.core.annotation.NameInMap("ExtendData")
+        private String extendData;
+
         @com.aliyun.core.annotation.NameInMap("Input")
         private String input;
 
@@ -140,6 +143,7 @@ public class GetImageGenerationJobResponseBody extends TeaModel {
         private ImageGenerationJob(Builder builder) {
             this.aspectRatio = builder.aspectRatio;
             this.errorMessage = builder.errorMessage;
+            this.extendData = builder.extendData;
             this.input = builder.input;
             this.jobId = builder.jobId;
             this.jobParameters = builder.jobParameters;
@@ -173,6 +177,13 @@ public class GetImageGenerationJobResponseBody extends TeaModel {
          */
         public String getErrorMessage() {
             return this.errorMessage;
+        }
+
+        /**
+         * @return extendData
+         */
+        public String getExtendData() {
+            return this.extendData;
         }
 
         /**
@@ -255,6 +266,7 @@ public class GetImageGenerationJobResponseBody extends TeaModel {
         public static final class Builder {
             private String aspectRatio; 
             private String errorMessage; 
+            private String extendData; 
             private String input; 
             private String jobId; 
             private String jobParameters; 
@@ -273,6 +285,7 @@ public class GetImageGenerationJobResponseBody extends TeaModel {
             private Builder(ImageGenerationJob model) {
                 this.aspectRatio = model.aspectRatio;
                 this.errorMessage = model.errorMessage;
+                this.extendData = model.extendData;
                 this.input = model.input;
                 this.jobId = model.jobId;
                 this.jobParameters = model.jobParameters;
@@ -298,7 +311,7 @@ public class GetImageGenerationJobResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The error message. The value is a string. This field is returned when the job status is Failed.</p>
+             * <p>The error message. The value is a string and is returned when the job status is Failed.</p>
              * 
              * <strong>example:</strong>
              * <p>Input file not found.</p>
@@ -309,10 +322,21 @@ public class GetImageGenerationJobResponseBody extends TeaModel {
             }
 
             /**
+             * <p>The extended response fields.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>{&quot;ErrorCode&quot;:&quot;InvalidParameter&quot;,&quot;ErrorMessage&quot;:&quot;media[1]: model error &quot;</p>
+             */
+            public Builder extendData(String extendData) {
+                this.extendData = extendData;
+                return this;
+            }
+
+            /**
              * <p>The job input.</p>
              * 
              * <strong>example:</strong>
-             * <p>{&quot;Prompt&quot;:&quot;Image 1 is on the basketball court, performing a slam dunk using Image 2&quot;}</p>
+             * <p>{&quot;Prompt&quot;:&quot;Image 1 is on the basketball court, performing a slam dunk with Image 2&quot;}</p>
              */
             public Builder input(String input) {
                 this.input = input;
@@ -331,7 +355,7 @@ public class GetImageGenerationJobResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The job feature configurations. No configuration is required at this time.</p>
+             * <p>The job feature configurations. No configuration is required.</p>
              * 
              * <strong>example:</strong>
              * <p>{}</p>
@@ -418,8 +442,8 @@ public class GetImageGenerationJobResponseBody extends TeaModel {
              * <p>The job status. Valid values:</p>
              * <ul>
              * <li>Created: The job is created.</li>
-             * <li>Queuing: The job is queuing.</li>
-             * <li>Executing: The job is executing.</li>
+             * <li>Queuing: The job is queued.</li>
+             * <li>Executing: The job is being executed.</li>
              * <li>Finished: The job succeeded.</li>
              * <li>Failed: The job failed.</li>
              * </ul>

@@ -385,7 +385,7 @@ public class GetMediaResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The long name of the codec.</p>
+             * <p>The long name of the codec format.</p>
              * 
              * <strong>example:</strong>
              * <p>AAC (Advanced Audio Coding)</p>
@@ -396,7 +396,7 @@ public class GetMediaResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The short name of the codec.</p>
+             * <p>The short name of the codec format.</p>
              * 
              * <strong>example:</strong>
              * <p>aac</p>
@@ -862,7 +862,7 @@ public class GetMediaResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the file was modified.</p>
+             * <p>The time when the file was last modified.</p>
              * 
              * <strong>example:</strong>
              * <p>2020-12-26T04:11:10Z</p>
@@ -1058,7 +1058,7 @@ public class GetMediaResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The long name of the codec.</p>
+             * <p>The long name of the codec format.</p>
              * 
              * <strong>example:</strong>
              * <p>SubRip Text</p>
@@ -1069,7 +1069,7 @@ public class GetMediaResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The short name of the codec.</p>
+             * <p>The short name of the codec format.</p>
              * 
              * <strong>example:</strong>
              * <p>srt</p>
@@ -1535,7 +1535,7 @@ public class GetMediaResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The long name of the codec.</p>
+             * <p>The long name of the codec format.</p>
              * 
              * <strong>example:</strong>
              * <p>H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10</p>
@@ -1546,7 +1546,7 @@ public class GetMediaResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The short name of the codec.</p>
+             * <p>The short name of the codec format.</p>
              * 
              * <strong>example:</strong>
              * <p>h264</p>
@@ -1645,7 +1645,7 @@ public class GetMediaResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The video stream index.</p>
+             * <p>The index of the video stream.</p>
              * 
              * <strong>example:</strong>
              * <p>0</p>
@@ -1878,7 +1878,7 @@ public class GetMediaResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The subtitle stream information. A media asset may have multiple subtitle streams.</p>
+             * <p>The subtitle stream information. A media asset may contain multiple subtitle streams.</p>
              */
             public Builder subtitleStreamInfoList(java.util.List<SubtitleStreamInfoList> subtitleStreamInfoList) {
                 this.subtitleStreamInfoList = subtitleStreamInfoList;
@@ -1943,6 +1943,9 @@ public class GetMediaResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("ModifiedTime")
         private String modifiedTime;
 
+        @com.aliyun.core.annotation.NameInMap("ReferenceId")
+        private String referenceId;
+
         @com.aliyun.core.annotation.NameInMap("Snapshots")
         private String snapshots;
 
@@ -1977,6 +1980,7 @@ public class GetMediaResponseBody extends TeaModel {
             this.mediaTags = builder.mediaTags;
             this.mediaType = builder.mediaType;
             this.modifiedTime = builder.modifiedTime;
+            this.referenceId = builder.referenceId;
             this.snapshots = builder.snapshots;
             this.source = builder.source;
             this.spriteImages = builder.spriteImages;
@@ -2079,6 +2083,13 @@ public class GetMediaResponseBody extends TeaModel {
         }
 
         /**
+         * @return referenceId
+         */
+        public String getReferenceId() {
+            return this.referenceId;
+        }
+
+        /**
          * @return snapshots
          */
         public String getSnapshots() {
@@ -2140,6 +2151,7 @@ public class GetMediaResponseBody extends TeaModel {
             private String mediaTags; 
             private String mediaType; 
             private String modifiedTime; 
+            private String referenceId; 
             private String snapshots; 
             private String source; 
             private String spriteImages; 
@@ -2164,6 +2176,7 @@ public class GetMediaResponseBody extends TeaModel {
                 this.mediaTags = model.mediaTags;
                 this.mediaType = model.mediaType;
                 this.modifiedTime = model.modifiedTime;
+                this.referenceId = model.referenceId;
                 this.snapshots = model.snapshots;
                 this.source = model.source;
                 this.spriteImages = model.spriteImages;
@@ -2207,7 +2220,7 @@ public class GetMediaResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The cover URL. This is a URL with an authenticated access address.</p>
+             * <p>The cover URL, which includes the authentication access address.</p>
              * 
              * <strong>example:</strong>
              * <p><a href="https://dtlive-vip.oss-cn-shanghai.aliyuncs.com/cover/4e88a055-75fc-4ff5-8b8a-f32224917514_open_live_cover.jpg">https://dtlive-vip.oss-cn-shanghai.aliyuncs.com/cover/4e88a055-75fc-4ff5-8b8a-f32224917514_open_live_cover.jpg</a></p>
@@ -2229,7 +2242,7 @@ public class GetMediaResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The description. This corresponds to the request parameter value of the media asset registration API.</p>
+             * <p>The description, which is the request parameter value for registering a media asset.</p>
              * 
              * <strong>example:</strong>
              * <p>description</p>
@@ -2251,7 +2264,7 @@ public class GetMediaResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The publicly accessible HTTP URL, which is the request parameter value for the media asset registration API.</p>
+             * <p>The publicly accessible HTTP URL, which is the request parameter value for registering a media asset.</p>
              * 
              * <strong>example:</strong>
              * <p><a href="https://example-bucket.oss-cn-shanghai.aliyuncs.com/example.mp4">https://example-bucket.oss-cn-shanghai.aliyuncs.com/example.mp4</a></p>
@@ -2273,7 +2286,7 @@ public class GetMediaResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The tags. Separate multiple tags with commas. This corresponds to the request parameter value of the media asset registration API.</p>
+             * <p>The tags, separated by commas. This is the request parameter value for registering a media asset.</p>
              * 
              * <strong>example:</strong>
              * <p>pitaya,prd-wuxi,248</p>
@@ -2284,7 +2297,7 @@ public class GetMediaResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The media type of the media asset. Valid values: image, audio, and video.</p>
+             * <p>The media type of the media asset, such as image, audio, or video.</p>
              * 
              * <strong>example:</strong>
              * <p>image</p>
@@ -2295,13 +2308,24 @@ public class GetMediaResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the media asset was modified.</p>
+             * <p>The time when the media asset was last modified.</p>
              * 
              * <strong>example:</strong>
              * <p>2020-12-26T04:11:08Z</p>
              */
             public Builder modifiedTime(String modifiedTime) {
                 this.modifiedTime = modifiedTime;
+                return this;
+            }
+
+            /**
+             * <p>The custom unique identifier.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>md435****36754</p>
+             */
+            public Builder referenceId(String referenceId) {
+                this.referenceId = referenceId;
                 return this;
             }
 
@@ -2350,7 +2374,7 @@ public class GetMediaResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The title. This corresponds to the request parameter value of the media asset registration API.</p>
+             * <p>The title, which is the request parameter value for registering a media asset.</p>
              * 
              * <strong>example:</strong>
              * <p>T32</p>
@@ -2372,7 +2396,7 @@ public class GetMediaResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The custom user data. This corresponds to the request parameter value of the media asset registration API.</p>
+             * <p>The custom user data, which is the request parameter value for registering a media asset.</p>
              * 
              * <strong>example:</strong>
              * <p>{}</p>
@@ -2477,7 +2501,7 @@ public class GetMediaResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type. This parameter is currently unavailable.</p>
+             * <p>The type. This field is currently unused.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>

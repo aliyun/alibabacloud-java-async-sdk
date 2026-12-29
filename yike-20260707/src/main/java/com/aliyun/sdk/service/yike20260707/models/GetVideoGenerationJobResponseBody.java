@@ -78,7 +78,7 @@ public class GetVideoGenerationJobResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The video generation task.</p>
+         * <p>The video generation job.</p>
          */
         public Builder videoGenerationJob(VideoGenerationJob videoGenerationJob) {
             this.videoGenerationJob = videoGenerationJob;
@@ -106,6 +106,9 @@ public class GetVideoGenerationJobResponseBody extends TeaModel {
 
         @com.aliyun.core.annotation.NameInMap("ErrorMessage")
         private String errorMessage;
+
+        @com.aliyun.core.annotation.NameInMap("ExtendData")
+        private String extendData;
 
         @com.aliyun.core.annotation.NameInMap("Input")
         private String input;
@@ -144,6 +147,7 @@ public class GetVideoGenerationJobResponseBody extends TeaModel {
             this.aspectRatio = builder.aspectRatio;
             this.duration = builder.duration;
             this.errorMessage = builder.errorMessage;
+            this.extendData = builder.extendData;
             this.input = builder.input;
             this.jobId = builder.jobId;
             this.jobParameters = builder.jobParameters;
@@ -184,6 +188,13 @@ public class GetVideoGenerationJobResponseBody extends TeaModel {
          */
         public String getErrorMessage() {
             return this.errorMessage;
+        }
+
+        /**
+         * @return extendData
+         */
+        public String getExtendData() {
+            return this.extendData;
         }
 
         /**
@@ -267,6 +278,7 @@ public class GetVideoGenerationJobResponseBody extends TeaModel {
             private String aspectRatio; 
             private String duration; 
             private String errorMessage; 
+            private String extendData; 
             private String input; 
             private String jobId; 
             private String jobParameters; 
@@ -286,6 +298,7 @@ public class GetVideoGenerationJobResponseBody extends TeaModel {
                 this.aspectRatio = model.aspectRatio;
                 this.duration = model.duration;
                 this.errorMessage = model.errorMessage;
+                this.extendData = model.extendData;
                 this.input = model.input;
                 this.jobId = model.jobId;
                 this.jobParameters = model.jobParameters;
@@ -311,7 +324,7 @@ public class GetVideoGenerationJobResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The video duration. Unit: seconds.</p>
+             * <p>The video duration, in seconds.</p>
              * 
              * <strong>example:</strong>
              * <p>5</p>
@@ -322,7 +335,7 @@ public class GetVideoGenerationJobResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The error message. The value is a string and is returned when the task status is Failed.</p>
+             * <p>The error message. This field is of the String type and is returned when the job status is Failed.</p>
              * 
              * <strong>example:</strong>
              * <p>Input file not found.</p>
@@ -333,10 +346,21 @@ public class GetVideoGenerationJobResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The task input.</p>
+             * <p>The extended response fields.</p>
              * 
              * <strong>example:</strong>
-             * <p>{&quot;Prompt&quot;:&quot;Image 1 is on the basketball court, performing a slam dunk using Image 2&quot;,&quot;Medias&quot;:[{&quot;Type&quot;:&quot;image&quot;,&quot;Url&quot;:&quot;<a href="https://xxx/xxx.jpg%22%7D,%7B%22Type%22:%22image%22,%22Url%22:%22https://xxx/xxx.jpg%22%7D%5D%7D">https://xxx/xxx.jpg&quot;},{&quot;Type&quot;:&quot;image&quot;,&quot;Url&quot;:&quot;https://xxx/xxx.jpg&quot;}]}</a></p>
+             * <p>{&quot;ErrorCode&quot;:&quot;InvalidParameter&quot;,&quot;ErrorMessage&quot;:&quot;media[1]: Audio duration must be 2 to 45 seconds&quot;</p>
+             */
+            public Builder extendData(String extendData) {
+                this.extendData = extendData;
+                return this;
+            }
+
+            /**
+             * <p>The job input.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>{&quot;Prompt&quot;:&quot;Image 1 is on the basketball court, performing a slam dunk with Image 2&quot;,&quot;Medias&quot;:[{&quot;Type&quot;:&quot;image&quot;,&quot;Url&quot;:&quot;<a href="https://xxx/xxx.jpg%22%7D,%7B%22Type%22:%22image%22,%22Url%22:%22https://xxx/xxx.jpg%22%7D%5D%7D">https://xxx/xxx.jpg&quot;},{&quot;Type&quot;:&quot;image&quot;,&quot;Url&quot;:&quot;https://xxx/xxx.jpg&quot;}]}</a></p>
              */
             public Builder input(String input) {
                 this.input = input;
@@ -355,7 +379,7 @@ public class GetVideoGenerationJobResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The task feature configuration. Currently, no configuration is required.</p>
+             * <p>The job feature configuration. No configuration is required at this time.</p>
              * 
              * <strong>example:</strong>
              * <p>{}</p>
@@ -399,8 +423,8 @@ public class GetVideoGenerationJobResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The generation result. The value is a JSON string that contains the following fields:
-             * Medias: the list of media information (Media objects). The Media object includes the following fields:
+             * <p>The generation result in JSON string format. It contains the following fields:</p>
+             * <p>Medias: the list of media information (Media objects). The fields of a Media object include:
              * MediaId: String. The media asset ID.
              * OutputUrl: String. The media URL, including the authentication string.</p>
              * 
@@ -435,13 +459,13 @@ public class GetVideoGenerationJobResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The task status. Valid values:</p>
+             * <p>The job status. Valid values:</p>
              * <ul>
-             * <li>Created: The task is created.</li>
-             * <li>Queuing: The task is queuing.</li>
-             * <li>Executing: The task is executing.</li>
-             * <li>Finished: The task ran successfully.</li>
-             * <li>Failed: The task failed.</li>
+             * <li>Created: The job is created.</li>
+             * <li>Queuing: The job is in the queue.</li>
+             * <li>Executing: The job is being executed.</li>
+             * <li>Finished: The job succeeded.</li>
+             * <li>Failed: The job failed.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -453,7 +477,7 @@ public class GetVideoGenerationJobResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The user business information.</p>
+             * <p>The user business data.</p>
              * 
              * <strong>example:</strong>
              * <p>{}</p>

@@ -30,8 +30,20 @@ public class BatchGetMediasRequest extends Request {
     private String bizConfig;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("IsPublicAsset")
+    private Boolean isPublicAsset;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("MediaIds")
     private String mediaIds;
+
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ProjectId")
+    private String projectId;
+
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ReferenceIds")
+    private String referenceIds;
 
     @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("ReturnDynamicMeta")
@@ -42,7 +54,10 @@ public class BatchGetMediasRequest extends Request {
         this.regionId = builder.regionId;
         this.authTimeout = builder.authTimeout;
         this.bizConfig = builder.bizConfig;
+        this.isPublicAsset = builder.isPublicAsset;
         this.mediaIds = builder.mediaIds;
+        this.projectId = builder.projectId;
+        this.referenceIds = builder.referenceIds;
         this.returnDynamicMeta = builder.returnDynamicMeta;
     }
 
@@ -81,10 +96,31 @@ public class BatchGetMediasRequest extends Request {
     }
 
     /**
+     * @return isPublicAsset
+     */
+    public Boolean getIsPublicAsset() {
+        return this.isPublicAsset;
+    }
+
+    /**
      * @return mediaIds
      */
     public String getMediaIds() {
         return this.mediaIds;
+    }
+
+    /**
+     * @return projectId
+     */
+    public String getProjectId() {
+        return this.projectId;
+    }
+
+    /**
+     * @return referenceIds
+     */
+    public String getReferenceIds() {
+        return this.referenceIds;
     }
 
     /**
@@ -98,7 +134,10 @@ public class BatchGetMediasRequest extends Request {
         private String regionId; 
         private Long authTimeout; 
         private String bizConfig; 
+        private Boolean isPublicAsset; 
         private String mediaIds; 
+        private String projectId; 
+        private String referenceIds; 
         private Boolean returnDynamicMeta; 
 
         private Builder() {
@@ -110,7 +149,10 @@ public class BatchGetMediasRequest extends Request {
             this.regionId = request.regionId;
             this.authTimeout = request.authTimeout;
             this.bizConfig = request.bizConfig;
+            this.isPublicAsset = request.isPublicAsset;
             this.mediaIds = request.mediaIds;
+            this.projectId = request.projectId;
+            this.referenceIds = request.referenceIds;
             this.returnDynamicMeta = request.returnDynamicMeta;
         } 
 
@@ -124,7 +166,7 @@ public class BatchGetMediasRequest extends Request {
         }
 
         /**
-         * <p>The validity period of the authenticated file access URL, in seconds.</p>
+         * <p>The validity period of the authenticated file access URL. Unit: seconds.</p>
          * 
          * <strong>example:</strong>
          * <p>3600</p>
@@ -136,7 +178,7 @@ public class BatchGetMediasRequest extends Request {
         }
 
         /**
-         * <p>The business configuration as a JSON string.</p>
+         * <p>The business configurations in JSON string format.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;test&quot;:&quot;codex&quot;}</p>
@@ -148,7 +190,19 @@ public class BatchGetMediasRequest extends Request {
         }
 
         /**
-         * <p>The IDs of all media assets to query, separated by commas.</p>
+         * <p>Specifies whether to query public media assets.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>false</p>
+         */
+        public Builder isPublicAsset(Boolean isPublicAsset) {
+            this.putQueryParameter("IsPublicAsset", isPublicAsset);
+            this.isPublicAsset = isPublicAsset;
+            return this;
+        }
+
+        /**
+         * <p>The IDs of all media assets to be queried, separated by commas.</p>
          * 
          * <strong>example:</strong>
          * <p><strong><strong><strong>b48fb04483915d4f2cd8</strong></strong></strong>,<strong><strong><strong>c48fb37407365d4f2cd8</strong></strong></strong></p>
@@ -156,6 +210,30 @@ public class BatchGetMediasRequest extends Request {
         public Builder mediaIds(String mediaIds) {
             this.putQueryParameter("MediaIds", mediaIds);
             this.mediaIds = mediaIds;
+            return this;
+        }
+
+        /**
+         * <p>The project ID, used to filter media assets under a specified project. If both ProjectId and ProductionId in BizConfig are specified, ProjectId takes precedence.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>pd_123456</p>
+         */
+        public Builder projectId(String projectId) {
+            this.putQueryParameter("ProjectId", projectId);
+            this.projectId = projectId;
+            return this;
+        }
+
+        /**
+         * <p>The custom unique identifiers defined by the customer.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>md435<strong><strong>36754,md435</strong></strong>34138</p>
+         */
+        public Builder referenceIds(String referenceIds) {
+            this.putQueryParameter("ReferenceIds", referenceIds);
+            this.referenceIds = referenceIds;
             return this;
         }
 

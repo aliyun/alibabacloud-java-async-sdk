@@ -80,7 +80,7 @@ public class SubmitStoryboardMaterialGenerateResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The list of assets.</p>
+         * <p>The list of artifacts.</p>
          * 
          * <strong>example:</strong>
          * <p>[{
@@ -199,7 +199,7 @@ public class SubmitStoryboardMaterialGenerateResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The asset ID, which is the media asset ID obtained after registration.</p>
+             * <p>The artifact ID, which is the media asset ID obtained after registration.</p>
              * 
              * <strong>example:</strong>
              * <p>xxxx77i16crgqtn96ip914bmixxxx</p>
@@ -210,7 +210,7 @@ public class SubmitStoryboardMaterialGenerateResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The asset name. The name of the same asset must remain consistent across calls.</p>
+             * <p>The artifact name. The name of the same artifact must remain consistent across consecutive calls.</p>
              * 
              * <strong>example:</strong>
              * <p>test_00x</p>
@@ -221,7 +221,7 @@ public class SubmitStoryboardMaterialGenerateResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The asset status. Valid values: generating, completed, and failed.</p>
+             * <p>The artifact status. Valid values: generating, completed, failed.</p>
              * 
              * <strong>example:</strong>
              * <p>generating</p>
@@ -232,7 +232,7 @@ public class SubmitStoryboardMaterialGenerateResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The asset type. Valid values: image, audio, video, document, mainBody, and editing.</p>
+             * <p>The asset type. Valid values: image, audio, video, document, mainBody, editing.</p>
              * 
              * <strong>example:</strong>
              * <p>image</p>

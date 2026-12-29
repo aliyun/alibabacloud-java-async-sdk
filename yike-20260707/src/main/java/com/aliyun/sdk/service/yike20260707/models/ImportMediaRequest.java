@@ -70,6 +70,10 @@ public class ImportMediaRequest extends Request {
     private String projectId;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ReferenceId")
+    private String referenceId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("RegisterConfig")
     private String registerConfig;
 
@@ -100,6 +104,7 @@ public class ImportMediaRequest extends Request {
         this.mediaType = builder.mediaType;
         this.overwrite = builder.overwrite;
         this.projectId = builder.projectId;
+        this.referenceId = builder.referenceId;
         this.registerConfig = builder.registerConfig;
         this.title = builder.title;
         this.userData = builder.userData;
@@ -211,6 +216,13 @@ public class ImportMediaRequest extends Request {
     }
 
     /**
+     * @return referenceId
+     */
+    public String getReferenceId() {
+        return this.referenceId;
+    }
+
+    /**
      * @return registerConfig
      */
     public String getRegisterConfig() {
@@ -252,6 +264,7 @@ public class ImportMediaRequest extends Request {
         private String mediaType; 
         private Boolean overwrite; 
         private String projectId; 
+        private String referenceId; 
         private String registerConfig; 
         private String title; 
         private String userData; 
@@ -276,6 +289,7 @@ public class ImportMediaRequest extends Request {
             this.mediaType = request.mediaType;
             this.overwrite = request.overwrite;
             this.projectId = request.projectId;
+            this.referenceId = request.referenceId;
             this.registerConfig = request.registerConfig;
             this.title = request.title;
             this.userData = request.userData;
@@ -364,7 +378,7 @@ public class ImportMediaRequest extends Request {
         }
 
         /**
-         * <p>The source of the media asset. Set this parameter to url.</p>
+         * <p>The source of the media asset. Set the value to url.</p>
          * 
          * <strong>example:</strong>
          * <p>url</p>
@@ -432,6 +446,18 @@ public class ImportMediaRequest extends Request {
         public Builder projectId(String projectId) {
             this.putQueryParameter("ProjectId", projectId);
             this.projectId = projectId;
+            return this;
+        }
+
+        /**
+         * <p>The user-defined unique identifier.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>md435****36754</p>
+         */
+        public Builder referenceId(String referenceId) {
+            this.putQueryParameter("ReferenceId", referenceId);
+            this.referenceId = referenceId;
             return this;
         }
 

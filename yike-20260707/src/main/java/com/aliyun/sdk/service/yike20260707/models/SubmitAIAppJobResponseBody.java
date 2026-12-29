@@ -17,15 +17,23 @@ import com.aliyun.sdk.gateway.pop.models.*;
  * <p>SubmitAIAppJobResponseBody</p>
  */
 public class SubmitAIAppJobResponseBody extends TeaModel {
+    @com.aliyun.core.annotation.NameInMap("HistoryPending")
+    private Boolean historyPending;
+
     @com.aliyun.core.annotation.NameInMap("JobId")
     private String jobId;
 
     @com.aliyun.core.annotation.NameInMap("RequestId")
     private String requestId;
 
+    @com.aliyun.core.annotation.NameInMap("RunId")
+    private String runId;
+
     private SubmitAIAppJobResponseBody(Builder builder) {
+        this.historyPending = builder.historyPending;
         this.jobId = builder.jobId;
         this.requestId = builder.requestId;
+        this.runId = builder.runId;
     }
 
     public static Builder builder() {
@@ -38,6 +46,13 @@ public class SubmitAIAppJobResponseBody extends TeaModel {
 
     public Builder toBuilder() {
         return new Builder(this);
+    }
+
+    /**
+     * @return historyPending
+     */
+    public Boolean getHistoryPending() {
+        return this.historyPending;
     }
 
     /**
@@ -54,20 +69,42 @@ public class SubmitAIAppJobResponseBody extends TeaModel {
         return this.requestId;
     }
 
+    /**
+     * @return runId
+     */
+    public String getRunId() {
+        return this.runId;
+    }
+
     public static final class Builder {
+        private Boolean historyPending; 
         private String jobId; 
         private String requestId; 
+        private String runId; 
 
         private Builder() {
         } 
 
         private Builder(SubmitAIAppJobResponseBody model) {
+            this.historyPending = model.historyPending;
             this.jobId = model.jobId;
             this.requestId = model.requestId;
+            this.runId = model.runId;
         } 
 
         /**
-         * <p>The job ID.</p>
+         * <p>Indicates whether the history is pending write-back.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
+         */
+        public Builder historyPending(Boolean historyPending) {
+            this.historyPending = historyPending;
+            return this;
+        }
+
+        /**
+         * <p>The task ID.</p>
          * 
          * <strong>example:</strong>
          * <p>68ca759e798b40b4903b255*******</p>
@@ -85,6 +122,17 @@ public class SubmitAIAppJobResponseBody extends TeaModel {
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
+            return this;
+        }
+
+        /**
+         * <p>The node run record identifier.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>job-example</p>
+         */
+        public Builder runId(String runId) {
+            this.runId = runId;
             return this;
         }
 

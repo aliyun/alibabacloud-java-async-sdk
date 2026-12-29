@@ -30,6 +30,10 @@ public class SearchMediaRequest extends Request {
     private Long categoryId;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("IsPublicAsset")
+    private Boolean isPublicAsset;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("Match")
     private String match;
 
@@ -58,6 +62,7 @@ public class SearchMediaRequest extends Request {
         this.regionId = builder.regionId;
         this.bizConfig = builder.bizConfig;
         this.categoryId = builder.categoryId;
+        this.isPublicAsset = builder.isPublicAsset;
         this.match = builder.match;
         this.pageNo = builder.pageNo;
         this.pageSize = builder.pageSize;
@@ -98,6 +103,13 @@ public class SearchMediaRequest extends Request {
      */
     public Long getCategoryId() {
         return this.categoryId;
+    }
+
+    /**
+     * @return isPublicAsset
+     */
+    public Boolean getIsPublicAsset() {
+        return this.isPublicAsset;
     }
 
     /**
@@ -146,6 +158,7 @@ public class SearchMediaRequest extends Request {
         private String regionId; 
         private String bizConfig; 
         private Long categoryId; 
+        private Boolean isPublicAsset; 
         private String match; 
         private Integer pageNo; 
         private Integer pageSize; 
@@ -162,6 +175,7 @@ public class SearchMediaRequest extends Request {
             this.regionId = request.regionId;
             this.bizConfig = request.bizConfig;
             this.categoryId = request.categoryId;
+            this.isPublicAsset = request.isPublicAsset;
             this.match = request.match;
             this.pageNo = request.pageNo;
             this.pageSize = request.pageSize;
@@ -204,6 +218,18 @@ public class SearchMediaRequest extends Request {
         public Builder categoryId(Long categoryId) {
             this.putQueryParameter("CategoryId", categoryId);
             this.categoryId = categoryId;
+            return this;
+        }
+
+        /**
+         * <p>Specifies whether to query public media assets.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>false</p>
+         */
+        public Builder isPublicAsset(Boolean isPublicAsset) {
+            this.putQueryParameter("IsPublicAsset", isPublicAsset);
+            this.isPublicAsset = isPublicAsset;
             return this;
         }
 
