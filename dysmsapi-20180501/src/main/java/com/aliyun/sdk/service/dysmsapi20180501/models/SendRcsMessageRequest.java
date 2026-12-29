@@ -101,7 +101,10 @@ public class SendRcsMessageRequest extends Request {
         } 
 
         /**
-         * AgentId.
+         * <p>The RCS agent ID used to send the message. Specify the platform agent ID under the current account. The ID must be exactly 20 Unicode code points in length and cannot consist entirely of whitespace characters. Do not specify the ID assigned by the supplier.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>RCSAGENT000000000001</p>
          */
         public Builder agentId(String agentId) {
             this.putQueryParameter("AgentId", agentId);
@@ -110,7 +113,7 @@ public class SendRcsMessageRequest extends Request {
         }
 
         /**
-         * Content.
+         * <p>The message content. You must specify the Type parameter and the corresponding content. If you use an SDK, pass the content object. If you construct an RPC request, serialize the content into a UTF-8 JSON string and encode it once according to the signature rules. The maximum size of the content after platform conversion is 250,000 bytes, which includes buttons, links, and escape characters, but excludes the media files themselves and the Extra parameter.</p>
          */
         public Builder content(Content content) {
             String contentShrink = shrink(content, "Content", "json");
@@ -120,7 +123,10 @@ public class SendRcsMessageRequest extends Request {
         }
 
         /**
-         * Extra.
+         * <p>The custom business string, such as an order ID or transaction ID, up to 256 Unicode code points. The downstream status receipt returns this value as-is in the root-level extra field. Do not use it to deduplicate send requests.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>APPT-001</p>
          */
         public Builder extra(String extra) {
             this.putQueryParameter("Extra", extra);
@@ -129,7 +135,10 @@ public class SendRcsMessageRequest extends Request {
         }
 
         /**
-         * Recipient.
+         * <p>The international mobile phone number of the recipient. Specify the country or region code and the mobile phone number. The number must contain 2 to 15 digits, cannot start with 0, and can be prefixed with a plus sign (+). Do not include spaces, hyphens, parentheses, or the 00 prefix. Mobile phone numbers in the Chinese mainland (+86) are not supported.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>+12025550123</p>
          */
         public Builder recipient(String recipient) {
             this.putQueryParameter("Recipient", recipient);
@@ -197,7 +206,10 @@ public class SendRcsMessageRequest extends Request {
             } 
 
             /**
-             * FileUrl.
+             * <p>The public HTTPS URL of the media file. This parameter is required. The URL can contain up to 2,048 characters. Omit the port or use port 443 to ensure that the file can be downloaded without logon. Do not include user credentials, control characters, or URL fragments.</p>
+             * 
+             * <strong>example:</strong>
+             * <p><a href="https://example.com/media/appointment.jpg">https://example.com/media/appointment.jpg</a></p>
              */
             public Builder fileUrl(String fileUrl) {
                 this.fileUrl = fileUrl;
@@ -205,7 +217,10 @@ public class SendRcsMessageRequest extends Request {
             }
 
             /**
-             * ThumbnailUrl.
+             * <p>The public HTTPS URL of the thumbnail. The URL can contain up to 2,048 characters. Omit the port or use port 443 to ensure that the file can be downloaded without logon. Do not include user credentials, control characters, or URL fragments.</p>
+             * 
+             * <strong>example:</strong>
+             * <p><a href="https://example.com/media/appointment-thumb.jpg">https://example.com/media/appointment-thumb.jpg</a></p>
              */
             public Builder thumbnailUrl(String thumbnailUrl) {
                 this.thumbnailUrl = thumbnailUrl;
@@ -272,7 +287,7 @@ public class SendRcsMessageRequest extends Request {
             } 
 
             /**
-             * ContentInfo.
+             * <p>The media file information. Provide the URL of the original file. You can also provide the URL of the thumbnail.</p>
              */
             public Builder contentInfo(ContentInfo contentInfo) {
                 this.contentInfo = contentInfo;
@@ -280,7 +295,10 @@ public class SendRcsMessageRequest extends Request {
             }
 
             /**
-             * Height.
+             * <p>The media height applies only to media in cards. Omit this field when you send a standalone media message. Do not pass the card height example to this field.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>MEDIUM</p>
              */
             public Builder height(String height) {
                 this.height = height;
@@ -347,7 +365,10 @@ public class SendRcsMessageRequest extends Request {
             } 
 
             /**
-             * FileUrl.
+             * <p>The public HTTPS URL of the media file. This parameter is required. The URL can contain up to 2,048 characters. Omit the port or use port 443 to ensure that the file can be downloaded without logon. Do not include user credentials, control characters, or URL fragments.</p>
+             * 
+             * <strong>example:</strong>
+             * <p><a href="https://example.com/media/appointment.jpg">https://example.com/media/appointment.jpg</a></p>
              */
             public Builder fileUrl(String fileUrl) {
                 this.fileUrl = fileUrl;
@@ -355,7 +376,10 @@ public class SendRcsMessageRequest extends Request {
             }
 
             /**
-             * ThumbnailUrl.
+             * <p>The public HTTPS URL of the thumbnail. The URL can contain up to 2,048 characters. Omit the port or use port 443 to ensure that the file can be downloaded without logon. Do not include user credentials, control characters, or URL fragments.</p>
+             * 
+             * <strong>example:</strong>
+             * <p><a href="https://example.com/media/appointment-thumb.jpg">https://example.com/media/appointment-thumb.jpg</a></p>
              */
             public Builder thumbnailUrl(String thumbnailUrl) {
                 this.thumbnailUrl = thumbnailUrl;
@@ -422,7 +446,7 @@ public class SendRcsMessageRequest extends Request {
             } 
 
             /**
-             * ContentInfo.
+             * <p>The media file information. Provide the URL of the original file. You can also provide the URL of the thumbnail.</p>
              */
             public Builder contentInfo(MediaContentInfo contentInfo) {
                 this.contentInfo = contentInfo;
@@ -430,7 +454,10 @@ public class SendRcsMessageRequest extends Request {
             }
 
             /**
-             * Height.
+             * <p>The height of the media in the card. This parameter is required when media is used. Valid values: SHORT, MEDIUM, and TALL. If CardWidth is set to SMALL, only SHORT and MEDIUM are supported.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>MEDIUM</p>
              */
             public Builder height(String height) {
                 this.height = height;
@@ -523,7 +550,10 @@ public class SendRcsMessageRequest extends Request {
             } 
 
             /**
-             * Description.
+             * <p>The supplementary description of the calendar event, such as notes for visiting the store. The description can contain up to 500 characters.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Please arrive at the store 10 minutes in advance</p>
              */
             public Builder description(String description) {
                 this.description = description;
@@ -531,7 +561,10 @@ public class SendRcsMessageRequest extends Request {
             }
 
             /**
-             * EndTime.
+             * <p>The end time of the event. Specify the number of milliseconds that have elapsed since 00:00:00 UTC on January 1, 1970. The end time must be later than the start time.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1796094000000</p>
              */
             public Builder endTime(Long endTime) {
                 this.endTime = endTime;
@@ -539,7 +572,10 @@ public class SendRcsMessageRequest extends Request {
             }
 
             /**
-             * StartTime.
+             * <p>The start time of the event. Specify the number of milliseconds that have elapsed since 00:00:00 UTC on January 1, 1970. Convert the time to a timestamp based on the time zone of the appointment location.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1796090400000</p>
              */
             public Builder startTime(Long startTime) {
                 this.startTime = startTime;
@@ -547,7 +583,10 @@ public class SendRcsMessageRequest extends Request {
             }
 
             /**
-             * Title.
+             * <p>The title of the calendar event, such as store appointment. This parameter is required when you create a calendar event. The title can contain up to 100 characters.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Store appointment</p>
              */
             public Builder title(String title) {
                 this.title = title;
@@ -601,7 +640,10 @@ public class SendRcsMessageRequest extends Request {
             } 
 
             /**
-             * PhoneNumber.
+             * <p>The phone number used by the dial button. The number can contain only digits, plus signs (+), asterisks (*), and number signs (#). You can specify a short code supported by the service.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>+12025550124</p>
              */
             public Builder phoneNumber(String phoneNumber) {
                 this.phoneNumber = phoneNumber;
@@ -694,7 +736,10 @@ public class SendRcsMessageRequest extends Request {
             } 
 
             /**
-             * Application.
+             * <p>The method used to open the link. BROWSER indicates that a browser is used. WEBVIEW indicates that an in-app web page is used. If you select WEBVIEW, you must also specify WebviewViewMode.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>WEBVIEW</p>
              */
             public Builder application(String application) {
                 this.application = application;
@@ -702,7 +747,10 @@ public class SendRcsMessageRequest extends Request {
             }
 
             /**
-             * Description.
+             * <p>The description of the in-app web page. You can specify this parameter only when Application is set to WEBVIEW. The description can contain up to 2,048 characters.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Appointment details</p>
              */
             public Builder description(String description) {
                 this.description = description;
@@ -710,7 +758,10 @@ public class SendRcsMessageRequest extends Request {
             }
 
             /**
-             * Url.
+             * <p>The HTTP or HTTPS URL that is opened after the user clicks the button. The URL can contain up to 2,048 characters. Do not include user credentials or control characters.</p>
+             * 
+             * <strong>example:</strong>
+             * <p><a href="https://example.com/appointments/APPT-001">https://example.com/appointments/APPT-001</a></p>
              */
             public Builder url(String url) {
                 this.url = url;
@@ -718,7 +769,10 @@ public class SendRcsMessageRequest extends Request {
             }
 
             /**
-             * WebviewViewMode.
+             * <p>The display mode of the in-app web page. This parameter is required when Application is set to WEBVIEW. Valid values: FULL (full screen), HALF (half screen), and TALL (tall screen). Omit this parameter if a browser is used.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>HALF</p>
              */
             public Builder webviewViewMode(String webviewViewMode) {
                 this.webviewViewMode = webviewViewMode;
@@ -785,7 +839,10 @@ public class SendRcsMessageRequest extends Request {
             } 
 
             /**
-             * Latitude.
+             * <p>The latitude of the destination, in degrees. Valid values: -90 to 90. A positive value indicates north latitude, and a negative value indicates south latitude.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1.2868</p>
              */
             public Builder latitude(Double latitude) {
                 this.latitude = latitude;
@@ -793,7 +850,10 @@ public class SendRcsMessageRequest extends Request {
             }
 
             /**
-             * Longitude.
+             * <p>The longitude of the destination, in degrees. Valid values: -180 to 180. A positive value indicates east longitude, and a negative value indicates west longitude.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>103.8545</p>
              */
             public Builder longitude(Double longitude) {
                 this.longitude = longitude;
@@ -873,7 +933,10 @@ public class SendRcsMessageRequest extends Request {
             } 
 
             /**
-             * Label.
+             * <p>The name of the place displayed on the map marker, such as the store name. The label can contain up to 2,048 characters.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Sample store</p>
              */
             public Builder label(String label) {
                 this.label = label;
@@ -881,7 +944,7 @@ public class SendRcsMessageRequest extends Request {
             }
 
             /**
-             * LatLong.
+             * <p>The latitude and longitude of the destination. Specify both Latitude and Longitude. If you use coordinates, omit the Query parameter.</p>
              */
             public Builder latLong(LatLong latLong) {
                 this.latLong = latLong;
@@ -889,7 +952,10 @@ public class SendRcsMessageRequest extends Request {
             }
 
             /**
-             * Query.
+             * <p>The map search keyword, such as a place name or a detailed address. The keyword can contain up to 2,048 characters. This parameter and the LatLong parameter are mutually exclusive.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Marina Bay, Singapore</p>
              */
             public Builder query(String query) {
                 this.query = query;
@@ -1034,7 +1100,7 @@ public class SendRcsMessageRequest extends Request {
             } 
 
             /**
-             * CreateCalendarEventAction.
+             * <p>Invites the user to create a calendar event. Specify the event title, start time, and end time. You can also add a description.</p>
              */
             public Builder createCalendarEventAction(CreateCalendarEventAction createCalendarEventAction) {
                 this.createCalendarEventAction = createCalendarEventAction;
@@ -1042,7 +1108,7 @@ public class SendRcsMessageRequest extends Request {
             }
 
             /**
-             * DialAction.
+             * <p>Opens the dialer interface. If you select this action, specify the target number in the PhoneNumber parameter.</p>
              */
             public Builder dialAction(DialAction dialAction) {
                 this.dialAction = dialAction;
@@ -1050,7 +1116,10 @@ public class SendRcsMessageRequest extends Request {
             }
 
             /**
-             * FallbackUrl.
+             * <p>The fallback HTTPS URL that is opened when the terminal cannot perform the specified action. The URL can contain up to 2,048 characters. Do not include user credentials or control characters.</p>
+             * 
+             * <strong>example:</strong>
+             * <p><a href="https://example.com/appointments/APPT-001">https://example.com/appointments/APPT-001</a></p>
              */
             public Builder fallbackUrl(String fallbackUrl) {
                 this.fallbackUrl = fallbackUrl;
@@ -1058,7 +1127,7 @@ public class SendRcsMessageRequest extends Request {
             }
 
             /**
-             * OpenUrlAction.
+             * <p>Opens the specified web page. Specify the Url parameter. You can use the Application parameter to specify how the URL is opened.</p>
              */
             public Builder openUrlAction(OpenUrlAction openUrlAction) {
                 this.openUrlAction = openUrlAction;
@@ -1066,7 +1135,10 @@ public class SendRcsMessageRequest extends Request {
             }
 
             /**
-             * PostbackData.
+             * <p>The business data returned when the user clicks the action button. Encode 1 to 1,536 bytes of data into a standard Base64 string. Retain the required equal signs at the end. The encoded string can contain up to 2,048 characters.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>dmlldw==</p>
              */
             public Builder postbackData(String postbackData) {
                 this.postbackData = postbackData;
@@ -1074,7 +1146,10 @@ public class SendRcsMessageRequest extends Request {
             }
 
             /**
-             * ShareLocationAction.
+             * <p>Invites the user to share the current location. If you select this action, pass an empty object {}. The user decides whether to share the location.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>{}</p>
              */
             public Builder shareLocationAction(java.util.Map<String, ?> shareLocationAction) {
                 this.shareLocationAction = shareLocationAction;
@@ -1082,7 +1157,10 @@ public class SendRcsMessageRequest extends Request {
             }
 
             /**
-             * Text.
+             * <p>The text displayed on the action button, such as view appointment. This parameter is required when you set an action. The text can contain up to 25 characters.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>View appointment</p>
              */
             public Builder text(String text) {
                 this.text = text;
@@ -1090,7 +1168,7 @@ public class SendRcsMessageRequest extends Request {
             }
 
             /**
-             * ViewLocationAction.
+             * <p>Opens a map to view the specified location. Specify the latitude and longitude by using LatLong, or search for a place by using Query. You can specify only one of them.</p>
              */
             public Builder viewLocationAction(ViewLocationAction viewLocationAction) {
                 this.viewLocationAction = viewLocationAction;
@@ -1157,7 +1235,10 @@ public class SendRcsMessageRequest extends Request {
             } 
 
             /**
-             * PostbackData.
+             * <p>The business data returned when the user selects the suggested reply. Encode 1 to 1,536 bytes of data into a standard Base64 string. Retain the required equal signs at the end. The encoded string can contain up to 2,048 characters.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Y29uZmlybQ==</p>
              */
             public Builder postbackData(String postbackData) {
                 this.postbackData = postbackData;
@@ -1165,7 +1246,10 @@ public class SendRcsMessageRequest extends Request {
             }
 
             /**
-             * Text.
+             * <p>The display text of the suggested reply, such as confirm store visit. This parameter is required when you set a suggested reply. The text can contain up to 25 characters.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Confirm store visit</p>
              */
             public Builder text(String text) {
                 this.text = text;
@@ -1245,7 +1329,7 @@ public class SendRcsMessageRequest extends Request {
             } 
 
             /**
-             * Action.
+             * <p>The action button. This parameter and the Reply parameter are mutually exclusive. Specify the Text and PostbackData parameters, and then select an action from opening a URL, dialing a number, viewing a location, sharing a location, or creating a calendar event.</p>
              */
             public Builder action(Action action) {
                 this.action = action;
@@ -1253,7 +1337,7 @@ public class SendRcsMessageRequest extends Request {
             }
 
             /**
-             * Reply.
+             * <p>The suggested reply. This parameter and the Action parameter are mutually exclusive. Specify the Text parameter for the reply text that the user can select, and the PostbackData parameter used to identify the option.</p>
              */
             public Builder reply(Reply reply) {
                 this.reply = reply;
@@ -1261,7 +1345,10 @@ public class SendRcsMessageRequest extends Request {
             }
 
             /**
-             * SuggestionDisplay.
+             * <p>Persistent display applies only to message-level suggestions for text messages. For in-card suggestions, omit this field and do not pass PERSISTENT.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>PERSISTENT</p>
              */
             public Builder suggestionDisplay(String suggestionDisplay) {
                 this.suggestionDisplay = suggestionDisplay;
@@ -1354,7 +1441,10 @@ public class SendRcsMessageRequest extends Request {
             } 
 
             /**
-             * Description.
+             * <p>The descriptive text of the card, such as appointment notes. Maximum of 2,000 characters.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Please arrive at the store 10 minutes in advance</p>
              */
             public Builder description(String description) {
                 this.description = description;
@@ -1362,7 +1452,7 @@ public class SendRcsMessageRequest extends Request {
             }
 
             /**
-             * Media.
+             * <p>The image or video displayed in the card. When using media, specify both ContentInfo and Height.</p>
              */
             public Builder media(CardContentsMedia media) {
                 this.media = media;
@@ -1370,7 +1460,7 @@ public class SendRcsMessageRequest extends Request {
             }
 
             /**
-             * Suggestions.
+             * <p>The list of suggestions for the current card. Each card supports up to 4 suggestions, which are counted separately from message-level suggestions. For each item, select a suggested reply or an action button.</p>
              */
             public Builder suggestions(java.util.List<Suggestions> suggestions) {
                 this.suggestions = suggestions;
@@ -1378,7 +1468,10 @@ public class SendRcsMessageRequest extends Request {
             }
 
             /**
-             * Title.
+             * <p>The title of the card. Maximum of 200 characters. You must specify at least the title or media.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Appointment reminder</p>
              */
             public Builder title(String title) {
                 this.title = title;
@@ -1445,7 +1538,7 @@ public class SendRcsMessageRequest extends Request {
             } 
 
             /**
-             * CardContents.
+             * <p>The list of cards arranged in display order, containing 2 to 10 cards. Each card must include at least a title or media.</p>
              */
             public Builder cardContents(java.util.List<CardContents> cardContents) {
                 this.cardContents = cardContents;
@@ -1453,7 +1546,10 @@ public class SendRcsMessageRequest extends Request {
             }
 
             /**
-             * CardWidth.
+             * <p>The width of all cards in the carousel. A value of SMALL indicates narrow cards, and MEDIUM indicates medium-width cards. For narrow cards, the media height cannot be set to TALL.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>MEDIUM</p>
              */
             public Builder cardWidth(String cardWidth) {
                 this.cardWidth = cardWidth;
@@ -1520,7 +1616,10 @@ public class SendRcsMessageRequest extends Request {
             } 
 
             /**
-             * FileUrl.
+             * <p>The public HTTPS URL of the media file. This parameter is required. The URL can contain up to 2,048 characters. Omit the port or use port 443 to ensure that the file can be downloaded without logon. Do not include user credentials, control characters, or URL fragments.</p>
+             * 
+             * <strong>example:</strong>
+             * <p><a href="https://example.com/media/appointment.jpg">https://example.com/media/appointment.jpg</a></p>
              */
             public Builder fileUrl(String fileUrl) {
                 this.fileUrl = fileUrl;
@@ -1528,7 +1627,10 @@ public class SendRcsMessageRequest extends Request {
             }
 
             /**
-             * ThumbnailUrl.
+             * <p>The public HTTPS URL of the thumbnail. The URL can contain up to 2,048 characters. Omit the port or use port 443 to ensure that the file can be downloaded without logon. Do not include user credentials, control characters, or URL fragments.</p>
+             * 
+             * <strong>example:</strong>
+             * <p><a href="https://example.com/media/appointment-thumb.jpg">https://example.com/media/appointment-thumb.jpg</a></p>
              */
             public Builder thumbnailUrl(String thumbnailUrl) {
                 this.thumbnailUrl = thumbnailUrl;
@@ -1595,7 +1697,7 @@ public class SendRcsMessageRequest extends Request {
             } 
 
             /**
-             * ContentInfo.
+             * <p>The media file information. Provide the URL of the original file. You can also provide the URL of the thumbnail.</p>
              */
             public Builder contentInfo(CardContentMediaContentInfo contentInfo) {
                 this.contentInfo = contentInfo;
@@ -1603,7 +1705,10 @@ public class SendRcsMessageRequest extends Request {
             }
 
             /**
-             * Height.
+             * <p>The height of the media in the card. This parameter is required when media is used. Valid values: SHORT (short), MEDIUM (medium), and TALL (tall).</p>
+             * 
+             * <strong>example:</strong>
+             * <p>MEDIUM</p>
              */
             public Builder height(String height) {
                 this.height = height;
@@ -1696,7 +1801,10 @@ public class SendRcsMessageRequest extends Request {
             } 
 
             /**
-             * Description.
+             * <p>The supplementary description of the calendar event, such as notes for visiting the store. The description can contain up to 500 characters.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Please arrive at the store 10 minutes in advance</p>
              */
             public Builder description(String description) {
                 this.description = description;
@@ -1704,7 +1812,10 @@ public class SendRcsMessageRequest extends Request {
             }
 
             /**
-             * EndTime.
+             * <p>The end time of the event. Specify the number of milliseconds that have elapsed since 00:00:00 UTC on January 1, 1970. The end time must be later than the start time.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1796094000000</p>
              */
             public Builder endTime(Long endTime) {
                 this.endTime = endTime;
@@ -1712,7 +1823,10 @@ public class SendRcsMessageRequest extends Request {
             }
 
             /**
-             * StartTime.
+             * <p>The start time of the event. Specify the number of milliseconds that have elapsed since 00:00:00 UTC on January 1, 1970. Convert the time to a timestamp based on the time zone of the appointment location.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1796090400000</p>
              */
             public Builder startTime(Long startTime) {
                 this.startTime = startTime;
@@ -1720,7 +1834,10 @@ public class SendRcsMessageRequest extends Request {
             }
 
             /**
-             * Title.
+             * <p>The title of the calendar event, such as store appointment. This parameter is required when you create a calendar event. The title can contain up to 100 characters.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Store appointment</p>
              */
             public Builder title(String title) {
                 this.title = title;
@@ -1774,7 +1891,10 @@ public class SendRcsMessageRequest extends Request {
             } 
 
             /**
-             * PhoneNumber.
+             * <p>The phone number used by the dial button. The number can contain only digits, plus signs (+), asterisks (*), and number signs (#). You can specify a short code supported by the service.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>+12025550124</p>
              */
             public Builder phoneNumber(String phoneNumber) {
                 this.phoneNumber = phoneNumber;
@@ -1867,7 +1987,10 @@ public class SendRcsMessageRequest extends Request {
             } 
 
             /**
-             * Application.
+             * <p>The method used to open the link. BROWSER indicates that a browser is used. WEBVIEW indicates that an in-app web page is used. If you select WEBVIEW, you must also specify WebviewViewMode.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>WEBVIEW</p>
              */
             public Builder application(String application) {
                 this.application = application;
@@ -1875,7 +1998,10 @@ public class SendRcsMessageRequest extends Request {
             }
 
             /**
-             * Description.
+             * <p>The description of the in-app web page. You can specify this parameter only when Application is set to WEBVIEW. The description can contain up to 2,048 characters.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Appointment details</p>
              */
             public Builder description(String description) {
                 this.description = description;
@@ -1883,7 +2009,10 @@ public class SendRcsMessageRequest extends Request {
             }
 
             /**
-             * Url.
+             * <p>The HTTP or HTTPS URL that is opened after the user clicks the button. The URL can contain up to 2,048 characters. Do not include user credentials or control characters.</p>
+             * 
+             * <strong>example:</strong>
+             * <p><a href="https://example.com/appointments/APPT-001">https://example.com/appointments/APPT-001</a></p>
              */
             public Builder url(String url) {
                 this.url = url;
@@ -1891,7 +2020,10 @@ public class SendRcsMessageRequest extends Request {
             }
 
             /**
-             * WebviewViewMode.
+             * <p>The display mode of the in-app web page. This parameter is required when Application is set to WEBVIEW. Valid values: FULL (full screen), HALF (half screen), and TALL (tall screen). Omit this parameter if a browser is used.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>HALF</p>
              */
             public Builder webviewViewMode(String webviewViewMode) {
                 this.webviewViewMode = webviewViewMode;
@@ -1958,7 +2090,10 @@ public class SendRcsMessageRequest extends Request {
             } 
 
             /**
-             * Latitude.
+             * <p>The latitude of the destination, in degrees. Valid values: -90 to 90. A positive value indicates north latitude, and a negative value indicates south latitude.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1.2868</p>
              */
             public Builder latitude(Double latitude) {
                 this.latitude = latitude;
@@ -1966,7 +2101,10 @@ public class SendRcsMessageRequest extends Request {
             }
 
             /**
-             * Longitude.
+             * <p>The longitude of the destination, in degrees. Valid values: -180 to 180. A positive value indicates east longitude, and a negative value indicates west longitude.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>103.8545</p>
              */
             public Builder longitude(Double longitude) {
                 this.longitude = longitude;
@@ -2046,7 +2184,10 @@ public class SendRcsMessageRequest extends Request {
             } 
 
             /**
-             * Label.
+             * <p>The name of the place displayed on the map marker, such as the store name. The label can contain up to 2,048 characters.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Sample store</p>
              */
             public Builder label(String label) {
                 this.label = label;
@@ -2054,7 +2195,7 @@ public class SendRcsMessageRequest extends Request {
             }
 
             /**
-             * LatLong.
+             * <p>The latitude and longitude of the destination. Specify both Latitude and Longitude. If you use coordinates, omit the Query parameter.</p>
              */
             public Builder latLong(ViewLocationActionLatLong latLong) {
                 this.latLong = latLong;
@@ -2062,7 +2203,10 @@ public class SendRcsMessageRequest extends Request {
             }
 
             /**
-             * Query.
+             * <p>The map search keyword, such as a place name or a detailed address. The keyword can contain up to 2,048 characters. This parameter and the LatLong parameter are mutually exclusive.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Marina Bay, Singapore</p>
              */
             public Builder query(String query) {
                 this.query = query;
@@ -2207,7 +2351,7 @@ public class SendRcsMessageRequest extends Request {
             } 
 
             /**
-             * CreateCalendarEventAction.
+             * <p>Invites the user to create a calendar event. Specify the event title, start time, and end time. You can also add a description.</p>
              */
             public Builder createCalendarEventAction(ActionCreateCalendarEventAction createCalendarEventAction) {
                 this.createCalendarEventAction = createCalendarEventAction;
@@ -2215,7 +2359,7 @@ public class SendRcsMessageRequest extends Request {
             }
 
             /**
-             * DialAction.
+             * <p>Opens the dialer interface. If you select this action, specify the target number in the PhoneNumber parameter.</p>
              */
             public Builder dialAction(ActionDialAction dialAction) {
                 this.dialAction = dialAction;
@@ -2223,7 +2367,10 @@ public class SendRcsMessageRequest extends Request {
             }
 
             /**
-             * FallbackUrl.
+             * <p>The fallback HTTPS URL that is opened when the terminal cannot perform the specified action. The URL can contain up to 2,048 characters. Do not include user credentials or control characters.</p>
+             * 
+             * <strong>example:</strong>
+             * <p><a href="https://example.com/appointments/APPT-001">https://example.com/appointments/APPT-001</a></p>
              */
             public Builder fallbackUrl(String fallbackUrl) {
                 this.fallbackUrl = fallbackUrl;
@@ -2231,7 +2378,7 @@ public class SendRcsMessageRequest extends Request {
             }
 
             /**
-             * OpenUrlAction.
+             * <p>Opens the specified web page. Specify the Url parameter. You can use the Application parameter to specify how the URL is opened.</p>
              */
             public Builder openUrlAction(ActionOpenUrlAction openUrlAction) {
                 this.openUrlAction = openUrlAction;
@@ -2239,7 +2386,10 @@ public class SendRcsMessageRequest extends Request {
             }
 
             /**
-             * PostbackData.
+             * <p>The business data returned when the user clicks the action button. Encode 1 to 1,536 bytes of data into a standard Base64 string. Retain the required equal signs at the end. The encoded string can contain up to 2,048 characters.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>dmlldw==</p>
              */
             public Builder postbackData(String postbackData) {
                 this.postbackData = postbackData;
@@ -2247,7 +2397,10 @@ public class SendRcsMessageRequest extends Request {
             }
 
             /**
-             * ShareLocationAction.
+             * <p>Invites the user to share the current location. If you select this action, pass an empty object {}. The user decides whether to share the location.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>{}</p>
              */
             public Builder shareLocationAction(java.util.Map<String, ?> shareLocationAction) {
                 this.shareLocationAction = shareLocationAction;
@@ -2255,7 +2408,10 @@ public class SendRcsMessageRequest extends Request {
             }
 
             /**
-             * Text.
+             * <p>The text displayed on the action button, such as view appointment. This parameter is required when you set an action. The text can contain up to 25 characters.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>View appointment</p>
              */
             public Builder text(String text) {
                 this.text = text;
@@ -2263,7 +2419,7 @@ public class SendRcsMessageRequest extends Request {
             }
 
             /**
-             * ViewLocationAction.
+             * <p>Opens a map to view the specified location. Specify the latitude and longitude by using LatLong, or search for a place by using Query. You can specify only one of them.</p>
              */
             public Builder viewLocationAction(ActionViewLocationAction viewLocationAction) {
                 this.viewLocationAction = viewLocationAction;
@@ -2330,7 +2486,10 @@ public class SendRcsMessageRequest extends Request {
             } 
 
             /**
-             * PostbackData.
+             * <p>The business data returned when the user selects the suggested reply. Encode 1 to 1,536 bytes of data into a standard Base64 string. Retain the required equal signs at the end. The encoded string can contain up to 2,048 characters.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Y29uZmlybQ==</p>
              */
             public Builder postbackData(String postbackData) {
                 this.postbackData = postbackData;
@@ -2338,7 +2497,10 @@ public class SendRcsMessageRequest extends Request {
             }
 
             /**
-             * Text.
+             * <p>The display text of the suggested reply, such as confirm store visit. This parameter is required when you set a suggested reply. The text can contain up to 25 characters.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Confirm store visit</p>
              */
             public Builder text(String text) {
                 this.text = text;
@@ -2418,7 +2580,7 @@ public class SendRcsMessageRequest extends Request {
             } 
 
             /**
-             * Action.
+             * <p>The action button. This parameter and the Reply parameter are mutually exclusive. Specify the Text and PostbackData parameters, and then select an action from opening a URL, dialing a number, viewing a location, sharing a location, or creating a calendar event.</p>
              */
             public Builder action(SuggestionsAction action) {
                 this.action = action;
@@ -2426,7 +2588,7 @@ public class SendRcsMessageRequest extends Request {
             }
 
             /**
-             * Reply.
+             * <p>The suggested reply. This parameter and the Action parameter are mutually exclusive. Specify the Text parameter for the reply text that the user can select, and the PostbackData parameter used to identify the option.</p>
              */
             public Builder reply(SuggestionsReply reply) {
                 this.reply = reply;
@@ -2434,7 +2596,10 @@ public class SendRcsMessageRequest extends Request {
             }
 
             /**
-             * SuggestionDisplay.
+             * <p>Persistent display applies only to message-level suggestions for text messages. For in-card suggestions, omit this field and do not pass PERSISTENT.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>PERSISTENT</p>
              */
             public Builder suggestionDisplay(String suggestionDisplay) {
                 this.suggestionDisplay = suggestionDisplay;
@@ -2527,7 +2692,10 @@ public class SendRcsMessageRequest extends Request {
             } 
 
             /**
-             * Description.
+             * <p>The descriptive text of the card, such as appointment notes. Maximum of 2,000 characters.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Please arrive at the store 10 minutes in advance</p>
              */
             public Builder description(String description) {
                 this.description = description;
@@ -2535,7 +2703,7 @@ public class SendRcsMessageRequest extends Request {
             }
 
             /**
-             * Media.
+             * <p>The image or video displayed in the card. When using media, specify both ContentInfo and Height.</p>
              */
             public Builder media(CardContentMedia media) {
                 this.media = media;
@@ -2543,7 +2711,7 @@ public class SendRcsMessageRequest extends Request {
             }
 
             /**
-             * Suggestions.
+             * <p>The list of suggestions for the current card. Each card supports up to 4 suggestions, which are counted separately from message-level suggestions. For each item, select a suggested reply or an action button.</p>
              */
             public Builder suggestions(java.util.List<CardContentSuggestions> suggestions) {
                 this.suggestions = suggestions;
@@ -2551,7 +2719,10 @@ public class SendRcsMessageRequest extends Request {
             }
 
             /**
-             * Title.
+             * <p>The title of the card. Maximum of 200 characters. You must specify at least the title or media.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Appointment reminder</p>
              */
             public Builder title(String title) {
                 this.title = title;
@@ -2631,7 +2802,7 @@ public class SendRcsMessageRequest extends Request {
             } 
 
             /**
-             * CardContent.
+             * <p>The content of the standalone card. You must provide at least a title or media. You can also add a description and in-card suggestions.</p>
              */
             public Builder cardContent(CardContent cardContent) {
                 this.cardContent = cardContent;
@@ -2639,7 +2810,10 @@ public class SendRcsMessageRequest extends Request {
             }
 
             /**
-             * CardOrientation.
+             * <p>The layout of the standalone card. HORIZONTAL indicates a horizontal layout. You must specify ThumbnailImageAlignment, and the card cannot contain only media. VERTICAL indicates a vertical layout. Omit ThumbnailImageAlignment.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>HORIZONTAL</p>
              */
             public Builder cardOrientation(String cardOrientation) {
                 this.cardOrientation = cardOrientation;
@@ -2647,7 +2821,10 @@ public class SendRcsMessageRequest extends Request {
             }
 
             /**
-             * ThumbnailImageAlignment.
+             * <p>The thumbnail alignment for horizontal cards. LEFT indicates left-aligned, and RIGHT indicates right-aligned. This parameter is required only when CardOrientation is set to HORIZONTAL. Omit this parameter for vertical layouts.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>LEFT</p>
              */
             public Builder thumbnailImageAlignment(String thumbnailImageAlignment) {
                 this.thumbnailImageAlignment = thumbnailImageAlignment;
@@ -2714,7 +2891,7 @@ public class SendRcsMessageRequest extends Request {
             } 
 
             /**
-             * CarouselCard.
+             * <p>The carousel card. When sending a carousel message, specify the card width in CardWidth and the list of cards in CardContents.</p>
              */
             public Builder carouselCard(CarouselCard carouselCard) {
                 this.carouselCard = carouselCard;
@@ -2722,7 +2899,7 @@ public class SendRcsMessageRequest extends Request {
             }
 
             /**
-             * StandaloneCard.
+             * <p>The standalone card. When sending a standalone card, specify the card orientation in CardOrientation and the card content in CardContent.</p>
              */
             public Builder standaloneCard(StandaloneCard standaloneCard) {
                 this.standaloneCard = standaloneCard;
@@ -2815,7 +2992,10 @@ public class SendRcsMessageRequest extends Request {
             } 
 
             /**
-             * Description.
+             * <p>The supplementary description of the calendar event, such as notes for visiting the store. The description can contain up to 500 characters.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Please arrive at the store 10 minutes in advance</p>
              */
             public Builder description(String description) {
                 this.description = description;
@@ -2823,7 +3003,10 @@ public class SendRcsMessageRequest extends Request {
             }
 
             /**
-             * EndTime.
+             * <p>The end time of the event. Specify the number of milliseconds that have elapsed since 00:00:00 UTC on January 1, 1970. The end time must be later than the start time.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1796094000000</p>
              */
             public Builder endTime(Long endTime) {
                 this.endTime = endTime;
@@ -2831,7 +3014,10 @@ public class SendRcsMessageRequest extends Request {
             }
 
             /**
-             * StartTime.
+             * <p>The start time of the event. Specify the number of milliseconds that have elapsed since 00:00:00 UTC on January 1, 1970. Convert the time to a timestamp based on the time zone of the appointment location.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1796090400000</p>
              */
             public Builder startTime(Long startTime) {
                 this.startTime = startTime;
@@ -2839,7 +3025,10 @@ public class SendRcsMessageRequest extends Request {
             }
 
             /**
-             * Title.
+             * <p>The title of the calendar event, such as store appointment. This parameter is required when you create a calendar event. The title can contain up to 100 characters.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Store appointment</p>
              */
             public Builder title(String title) {
                 this.title = title;
@@ -2893,7 +3082,10 @@ public class SendRcsMessageRequest extends Request {
             } 
 
             /**
-             * PhoneNumber.
+             * <p>The phone number used by the dial button. The number can contain only digits, plus signs (+), asterisks (*), and number signs (#). You can specify a short code supported by the service.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>+12025550124</p>
              */
             public Builder phoneNumber(String phoneNumber) {
                 this.phoneNumber = phoneNumber;
@@ -2986,7 +3178,10 @@ public class SendRcsMessageRequest extends Request {
             } 
 
             /**
-             * Application.
+             * <p>The method used to open the link. BROWSER indicates that a browser is used. WEBVIEW indicates that an in-app web page is used. If you select WEBVIEW, you must also specify WebviewViewMode.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>WEBVIEW</p>
              */
             public Builder application(String application) {
                 this.application = application;
@@ -2994,7 +3189,10 @@ public class SendRcsMessageRequest extends Request {
             }
 
             /**
-             * Description.
+             * <p>The description of the in-app web page. You can specify this parameter only when Application is set to WEBVIEW. The description can contain up to 2,048 characters.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Appointment details</p>
              */
             public Builder description(String description) {
                 this.description = description;
@@ -3002,7 +3200,10 @@ public class SendRcsMessageRequest extends Request {
             }
 
             /**
-             * Url.
+             * <p>The HTTP or HTTPS URL that is opened after the user clicks the button. The URL can contain up to 2,048 characters. Do not include user credentials or control characters.</p>
+             * 
+             * <strong>example:</strong>
+             * <p><a href="https://example.com/appointments/APPT-001">https://example.com/appointments/APPT-001</a></p>
              */
             public Builder url(String url) {
                 this.url = url;
@@ -3010,7 +3211,10 @@ public class SendRcsMessageRequest extends Request {
             }
 
             /**
-             * WebviewViewMode.
+             * <p>The display mode of the in-app web page. This parameter is required when Application is set to WEBVIEW. Valid values: FULL (full screen), HALF (half screen), and TALL (tall screen). Omit this parameter if a browser is used.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>HALF</p>
              */
             public Builder webviewViewMode(String webviewViewMode) {
                 this.webviewViewMode = webviewViewMode;
@@ -3077,7 +3281,10 @@ public class SendRcsMessageRequest extends Request {
             } 
 
             /**
-             * Latitude.
+             * <p>The latitude of the destination, in degrees. Valid values: -90 to 90. A positive value indicates north latitude, and a negative value indicates south latitude.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1.2868</p>
              */
             public Builder latitude(Double latitude) {
                 this.latitude = latitude;
@@ -3085,7 +3292,10 @@ public class SendRcsMessageRequest extends Request {
             }
 
             /**
-             * Longitude.
+             * <p>The longitude of the destination, in degrees. Valid values: -180 to 180. A positive value indicates east longitude, and a negative value indicates west longitude.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>103.8545</p>
              */
             public Builder longitude(Double longitude) {
                 this.longitude = longitude;
@@ -3165,7 +3375,10 @@ public class SendRcsMessageRequest extends Request {
             } 
 
             /**
-             * Label.
+             * <p>The name of the place displayed on the map marker, such as the store name. The label can contain up to 2,048 characters.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Sample store</p>
              */
             public Builder label(String label) {
                 this.label = label;
@@ -3173,7 +3386,7 @@ public class SendRcsMessageRequest extends Request {
             }
 
             /**
-             * LatLong.
+             * <p>The latitude and longitude of the destination. Specify both Latitude and Longitude. If you use coordinates, omit the Query parameter.</p>
              */
             public Builder latLong(ActionViewLocationActionLatLong latLong) {
                 this.latLong = latLong;
@@ -3181,7 +3394,10 @@ public class SendRcsMessageRequest extends Request {
             }
 
             /**
-             * Query.
+             * <p>The map search keyword, such as a place name or a detailed address. The keyword can contain up to 2,048 characters. This parameter and the LatLong parameter are mutually exclusive.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Marina Bay, Singapore</p>
              */
             public Builder query(String query) {
                 this.query = query;
@@ -3326,7 +3542,7 @@ public class SendRcsMessageRequest extends Request {
             } 
 
             /**
-             * CreateCalendarEventAction.
+             * <p>Invites the user to create a calendar event. Specify the event title, start time, and end time. You can also add a description.</p>
              */
             public Builder createCalendarEventAction(SuggestionsActionCreateCalendarEventAction createCalendarEventAction) {
                 this.createCalendarEventAction = createCalendarEventAction;
@@ -3334,7 +3550,7 @@ public class SendRcsMessageRequest extends Request {
             }
 
             /**
-             * DialAction.
+             * <p>Opens the dialer interface. If you select this action, specify the target number in the PhoneNumber parameter.</p>
              */
             public Builder dialAction(SuggestionsActionDialAction dialAction) {
                 this.dialAction = dialAction;
@@ -3342,7 +3558,10 @@ public class SendRcsMessageRequest extends Request {
             }
 
             /**
-             * FallbackUrl.
+             * <p>The fallback HTTPS URL that is opened when the terminal cannot perform the specified action. The URL can contain up to 2,048 characters. Do not include user credentials or control characters.</p>
+             * 
+             * <strong>example:</strong>
+             * <p><a href="https://example.com/appointments/APPT-001">https://example.com/appointments/APPT-001</a></p>
              */
             public Builder fallbackUrl(String fallbackUrl) {
                 this.fallbackUrl = fallbackUrl;
@@ -3350,7 +3569,7 @@ public class SendRcsMessageRequest extends Request {
             }
 
             /**
-             * OpenUrlAction.
+             * <p>Opens the specified web page. Specify the Url parameter. You can use the Application parameter to specify how the URL is opened.</p>
              */
             public Builder openUrlAction(SuggestionsActionOpenUrlAction openUrlAction) {
                 this.openUrlAction = openUrlAction;
@@ -3358,7 +3577,10 @@ public class SendRcsMessageRequest extends Request {
             }
 
             /**
-             * PostbackData.
+             * <p>The business data returned when the user clicks the action button. Encode 1 to 1,536 bytes of data into a standard Base64 string. Retain the required equal signs at the end. The encoded string can contain up to 2,048 characters.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>dmlldw==</p>
              */
             public Builder postbackData(String postbackData) {
                 this.postbackData = postbackData;
@@ -3366,7 +3588,10 @@ public class SendRcsMessageRequest extends Request {
             }
 
             /**
-             * ShareLocationAction.
+             * <p>Invites the user to share the current location. If you select this action, pass an empty object {}. The user decides whether to share the location.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>{}</p>
              */
             public Builder shareLocationAction(java.util.Map<String, ?> shareLocationAction) {
                 this.shareLocationAction = shareLocationAction;
@@ -3374,7 +3599,10 @@ public class SendRcsMessageRequest extends Request {
             }
 
             /**
-             * Text.
+             * <p>The text displayed on the action button, such as view appointment. This parameter is required when you set an action. The text can contain up to 25 characters.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>View appointment</p>
              */
             public Builder text(String text) {
                 this.text = text;
@@ -3382,7 +3610,7 @@ public class SendRcsMessageRequest extends Request {
             }
 
             /**
-             * ViewLocationAction.
+             * <p>Opens a map to view the specified location. Specify the latitude and longitude by using LatLong, or search for a place by using Query. You can specify only one of them.</p>
              */
             public Builder viewLocationAction(SuggestionsActionViewLocationAction viewLocationAction) {
                 this.viewLocationAction = viewLocationAction;
@@ -3449,7 +3677,10 @@ public class SendRcsMessageRequest extends Request {
             } 
 
             /**
-             * PostbackData.
+             * <p>The business data returned when the user selects the suggested reply. Encode 1 to 1,536 bytes of data into a standard Base64 string. Retain the required equal signs at the end. The encoded string can contain up to 2,048 characters.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Y29uZmlybQ==</p>
              */
             public Builder postbackData(String postbackData) {
                 this.postbackData = postbackData;
@@ -3457,7 +3688,10 @@ public class SendRcsMessageRequest extends Request {
             }
 
             /**
-             * Text.
+             * <p>The display text of the suggested reply, such as confirm store visit. This parameter is required when you set a suggested reply. The text can contain up to 25 characters.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Confirm store visit</p>
              */
             public Builder text(String text) {
                 this.text = text;
@@ -3537,7 +3771,7 @@ public class SendRcsMessageRequest extends Request {
             } 
 
             /**
-             * Action.
+             * <p>The action button. This parameter and the Reply parameter are mutually exclusive. Specify the Text and PostbackData parameters, and then select an action from opening a URL, dialing a number, viewing a location, sharing a location, or creating a calendar event.</p>
              */
             public Builder action(ContentSuggestionsAction action) {
                 this.action = action;
@@ -3545,7 +3779,7 @@ public class SendRcsMessageRequest extends Request {
             }
 
             /**
-             * Reply.
+             * <p>The suggested reply. This parameter and the Action parameter are mutually exclusive. Specify the Text parameter for the reply text that the user can select, and the PostbackData parameter used to identify the option.</p>
              */
             public Builder reply(ContentSuggestionsReply reply) {
                 this.reply = reply;
@@ -3553,7 +3787,10 @@ public class SendRcsMessageRequest extends Request {
             }
 
             /**
-             * SuggestionDisplay.
+             * <p>The display mode of the suggestion. You can set this parameter to PERSISTENT only for message-level suggestions of TEXT messages, which indicates that the suggestions are persistently displayed. A maximum of four persistent suggestions can be set. Omit this parameter in other cases.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>PERSISTENT</p>
              */
             public Builder suggestionDisplay(String suggestionDisplay) {
                 this.suggestionDisplay = suggestionDisplay;
@@ -3659,7 +3896,7 @@ public class SendRcsMessageRequest extends Request {
             } 
 
             /**
-             * Media.
+             * <p>The image or video of the standalone media message. This parameter is required when Type is set to MEDIA. Specify the ContentInfo parameter and omit the Height parameter.</p>
              */
             public Builder media(Media media) {
                 this.media = media;
@@ -3667,7 +3904,7 @@ public class SendRcsMessageRequest extends Request {
             }
 
             /**
-             * RichCard.
+             * <p>The rich media card. If Type is CARD, specify only StandaloneCard. If Type is CAROUSEL, specify only CarouselCard.</p>
              */
             public Builder richCard(RichCard richCard) {
                 this.richCard = richCard;
@@ -3675,7 +3912,7 @@ public class SendRcsMessageRequest extends Request {
             }
 
             /**
-             * Suggestions.
+             * <p>The list of message-level suggestions. A maximum of 11 suggestions are supported and displayed in the array order. For each item, select either a suggested reply or an action button.</p>
              */
             public Builder suggestions(java.util.List<ContentSuggestions> suggestions) {
                 this.suggestions = suggestions;
@@ -3683,7 +3920,10 @@ public class SendRcsMessageRequest extends Request {
             }
 
             /**
-             * Text.
+             * <p>The body of the text message. This parameter is required when Type is set to TEXT. The body can contain up to 3,072 characters and cannot consist entirely of whitespace characters.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Your appointment is scheduled for 10:00 AM tomorrow. Please confirm whether you will visit the store</p>
              */
             public Builder text(String text) {
                 this.text = text;
@@ -3691,7 +3931,10 @@ public class SendRcsMessageRequest extends Request {
             }
 
             /**
-             * Type.
+             * <p>The message type. This parameter is required and case-sensitive. TEXT indicates a text message. Specify the Text parameter. MEDIA indicates a standalone media message. Specify the Media parameter. CARD indicates a standalone card. Specify the RichCard.StandaloneCard parameter. CAROUSEL indicates a carousel card. Specify the RichCard.CarouselCard parameter. Specify only the content that corresponds to the message type.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>TEXT</p>
              */
             public Builder type(String type) {
                 this.type = type;

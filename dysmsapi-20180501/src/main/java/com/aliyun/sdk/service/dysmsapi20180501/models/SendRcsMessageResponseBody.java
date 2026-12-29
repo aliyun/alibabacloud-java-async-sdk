@@ -119,7 +119,10 @@ public class SendRcsMessageResponseBody extends TeaModel {
         } 
 
         /**
-         * AccessDeniedDetail.
+         * <p>The diagnostic information returned when partial permission verification fails, used to troubleshoot denied operations. Restrict access scope and mask sensitive information when logging.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;AuthAction&quot;:&quot;dysms:SendRcsMessage&quot;}</p>
          */
         public Builder accessDeniedDetail(String accessDeniedDetail) {
             this.accessDeniedDetail = accessDeniedDetail;
@@ -127,7 +130,10 @@ public class SendRcsMessageResponseBody extends TeaModel {
         }
 
         /**
-         * Code.
+         * <p>The request processing result code. Returns OK when accepted successfully. If the call fails, troubleshoot the cause based on the error code. For example, InvalidParameter indicates invalid request parameters.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>OK</p>
          */
         public Builder code(String code) {
             this.code = code;
@@ -135,7 +141,10 @@ public class SendRcsMessageResponseBody extends TeaModel {
         }
 
         /**
-         * Message.
+         * <p>The description of the request processing result for troubleshooting reference. Determine the acceptance result based on Success and Code.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>OK</p>
          */
         public Builder message(String message) {
             this.message = message;
@@ -143,7 +152,10 @@ public class SendRcsMessageResponseBody extends TeaModel {
         }
 
         /**
-         * Model.
+         * <p>The business result returned when the request is accepted successfully. Save the original value of the messageId field to associate subsequent message status receipts. If a successful response lacks this field, keep the RequestId for verification to avoid automatic resending.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;messageId&quot;:&quot;52ea74aa-bf6a-4c33-b995-7bdb0204f661&quot;}</p>
          */
         public Builder model(java.util.Map<String, ?> model) {
             this.model = model;
@@ -151,7 +163,10 @@ public class SendRcsMessageResponseBody extends TeaModel {
         }
 
         /**
-         * RequestId.
+         * <p>The request ID of this API call. Save this value for troubleshooting. Use Model.messageId to associate message receipts.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>B7418E45-4A09-4A9B-8B07-3E9233012F12</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -159,7 +174,10 @@ public class SendRcsMessageResponseBody extends TeaModel {
         }
 
         /**
-         * Success.
+         * <p>Specifies whether the send request has been accepted. A value of true and a Code of OK indicate that the platform has accepted the request. Refer to the corresponding status receipt to check whether the message is delivered or read.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder success(Boolean success) {
             this.success = success;
