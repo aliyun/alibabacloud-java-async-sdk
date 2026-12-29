@@ -26,6 +26,10 @@ public class ReadOutboundTaskCallListRequest extends Request {
     private Long callEndTimeEnd;
 
     @com.aliyun.core.annotation.Body
+    @com.aliyun.core.annotation.NameInMap("CallId")
+    private String callId;
+
+    @com.aliyun.core.annotation.Body
     @com.aliyun.core.annotation.NameInMap("CallStartTimeBegin")
     private Long callStartTimeBegin;
 
@@ -86,6 +90,10 @@ public class ReadOutboundTaskCallListRequest extends Request {
     private String taskId;
 
     @com.aliyun.core.annotation.Body
+    @com.aliyun.core.annotation.NameInMap("UnconnectedReasonList")
+    private java.util.List<String> unconnectedReasonList;
+
+    @com.aliyun.core.annotation.Body
     @com.aliyun.core.annotation.NameInMap("UserId")
     private String userId;
 
@@ -93,6 +101,7 @@ public class ReadOutboundTaskCallListRequest extends Request {
         super(builder);
         this.callEndTimeBegin = builder.callEndTimeBegin;
         this.callEndTimeEnd = builder.callEndTimeEnd;
+        this.callId = builder.callId;
         this.callStartTimeBegin = builder.callStartTimeBegin;
         this.callStartTimeEnd = builder.callStartTimeEnd;
         this.callerUacAccountId = builder.callerUacAccountId;
@@ -108,6 +117,7 @@ public class ReadOutboundTaskCallListRequest extends Request {
         this.size = builder.size;
         this.structuredLabelTags = builder.structuredLabelTags;
         this.taskId = builder.taskId;
+        this.unconnectedReasonList = builder.unconnectedReasonList;
         this.userId = builder.userId;
     }
 
@@ -136,6 +146,13 @@ public class ReadOutboundTaskCallListRequest extends Request {
      */
     public Long getCallEndTimeEnd() {
         return this.callEndTimeEnd;
+    }
+
+    /**
+     * @return callId
+     */
+    public String getCallId() {
+        return this.callId;
     }
 
     /**
@@ -244,6 +261,13 @@ public class ReadOutboundTaskCallListRequest extends Request {
     }
 
     /**
+     * @return unconnectedReasonList
+     */
+    public java.util.List<String> getUnconnectedReasonList() {
+        return this.unconnectedReasonList;
+    }
+
+    /**
      * @return userId
      */
     public String getUserId() {
@@ -253,6 +277,7 @@ public class ReadOutboundTaskCallListRequest extends Request {
     public static final class Builder extends Request.Builder<ReadOutboundTaskCallListRequest, Builder> {
         private Long callEndTimeBegin; 
         private Long callEndTimeEnd; 
+        private String callId; 
         private Long callStartTimeBegin; 
         private Long callStartTimeEnd; 
         private String callerUacAccountId; 
@@ -268,6 +293,7 @@ public class ReadOutboundTaskCallListRequest extends Request {
         private Integer size; 
         private java.util.List<StructuredLabelTags> structuredLabelTags; 
         private String taskId; 
+        private java.util.List<String> unconnectedReasonList; 
         private String userId; 
 
         private Builder() {
@@ -278,6 +304,7 @@ public class ReadOutboundTaskCallListRequest extends Request {
             super(request);
             this.callEndTimeBegin = request.callEndTimeBegin;
             this.callEndTimeEnd = request.callEndTimeEnd;
+            this.callId = request.callId;
             this.callStartTimeBegin = request.callStartTimeBegin;
             this.callStartTimeEnd = request.callStartTimeEnd;
             this.callerUacAccountId = request.callerUacAccountId;
@@ -293,6 +320,7 @@ public class ReadOutboundTaskCallListRequest extends Request {
             this.size = request.size;
             this.structuredLabelTags = request.structuredLabelTags;
             this.taskId = request.taskId;
+            this.unconnectedReasonList = request.unconnectedReasonList;
             this.userId = request.userId;
         } 
 
@@ -311,6 +339,15 @@ public class ReadOutboundTaskCallListRequest extends Request {
         public Builder callEndTimeEnd(Long callEndTimeEnd) {
             this.putBodyParameter("CallEndTimeEnd", callEndTimeEnd);
             this.callEndTimeEnd = callEndTimeEnd;
+            return this;
+        }
+
+        /**
+         * CallId.
+         */
+        public Builder callId(String callId) {
+            this.putBodyParameter("CallId", callId);
+            this.callId = callId;
             return this;
         }
 
@@ -450,6 +487,16 @@ public class ReadOutboundTaskCallListRequest extends Request {
         public Builder taskId(String taskId) {
             this.putBodyParameter("TaskId", taskId);
             this.taskId = taskId;
+            return this;
+        }
+
+        /**
+         * UnconnectedReasonList.
+         */
+        public Builder unconnectedReasonList(java.util.List<String> unconnectedReasonList) {
+            String unconnectedReasonListShrink = shrink(unconnectedReasonList, "UnconnectedReasonList", "json");
+            this.putBodyParameter("UnconnectedReasonList", unconnectedReasonListShrink);
+            this.unconnectedReasonList = unconnectedReasonList;
             return this;
         }
 

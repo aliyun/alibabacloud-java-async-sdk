@@ -503,6 +503,9 @@ public class ReadOutboundTaskCallListResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("HangupDirection")
         private String hangupDirection;
 
+        @com.aliyun.core.annotation.NameInMap("HangupDirectionCode")
+        private String hangupDirectionCode;
+
         @com.aliyun.core.annotation.NameInMap("Id")
         private Long id;
 
@@ -551,6 +554,9 @@ public class ReadOutboundTaskCallListResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("TtsVoiceDesc")
         private String ttsVoiceDesc;
 
+        @com.aliyun.core.annotation.NameInMap("UnconnectedReason")
+        private String unconnectedReason;
+
         @com.aliyun.core.annotation.NameInMap("UserId")
         private String userId;
 
@@ -571,6 +577,7 @@ public class ReadOutboundTaskCallListResponseBody extends TeaModel {
             this.gmtCreate = builder.gmtCreate;
             this.gmtModified = builder.gmtModified;
             this.hangupDirection = builder.hangupDirection;
+            this.hangupDirectionCode = builder.hangupDirectionCode;
             this.id = builder.id;
             this.instanceId = builder.instanceId;
             this.labelTags = builder.labelTags;
@@ -587,6 +594,7 @@ public class ReadOutboundTaskCallListResponseBody extends TeaModel {
             this.tenantId = builder.tenantId;
             this.ttsVoiceCode = builder.ttsVoiceCode;
             this.ttsVoiceDesc = builder.ttsVoiceDesc;
+            this.unconnectedReason = builder.unconnectedReason;
             this.userId = builder.userId;
         }
 
@@ -711,6 +719,13 @@ public class ReadOutboundTaskCallListResponseBody extends TeaModel {
         }
 
         /**
+         * @return hangupDirectionCode
+         */
+        public String getHangupDirectionCode() {
+            return this.hangupDirectionCode;
+        }
+
+        /**
          * @return id
          */
         public Long getId() {
@@ -823,6 +838,13 @@ public class ReadOutboundTaskCallListResponseBody extends TeaModel {
         }
 
         /**
+         * @return unconnectedReason
+         */
+        public String getUnconnectedReason() {
+            return this.unconnectedReason;
+        }
+
+        /**
          * @return userId
          */
         public String getUserId() {
@@ -846,6 +868,7 @@ public class ReadOutboundTaskCallListResponseBody extends TeaModel {
             private String gmtCreate; 
             private String gmtModified; 
             private String hangupDirection; 
+            private String hangupDirectionCode; 
             private Long id; 
             private String instanceId; 
             private java.util.List<String> labelTags; 
@@ -862,6 +885,7 @@ public class ReadOutboundTaskCallListResponseBody extends TeaModel {
             private String tenantId; 
             private String ttsVoiceCode; 
             private String ttsVoiceDesc; 
+            private String unconnectedReason; 
             private String userId; 
 
             private Builder() {
@@ -884,6 +908,7 @@ public class ReadOutboundTaskCallListResponseBody extends TeaModel {
                 this.gmtCreate = model.gmtCreate;
                 this.gmtModified = model.gmtModified;
                 this.hangupDirection = model.hangupDirection;
+                this.hangupDirectionCode = model.hangupDirectionCode;
                 this.id = model.id;
                 this.instanceId = model.instanceId;
                 this.labelTags = model.labelTags;
@@ -900,6 +925,7 @@ public class ReadOutboundTaskCallListResponseBody extends TeaModel {
                 this.tenantId = model.tenantId;
                 this.ttsVoiceCode = model.ttsVoiceCode;
                 this.ttsVoiceDesc = model.ttsVoiceDesc;
+                this.unconnectedReason = model.unconnectedReason;
                 this.userId = model.userId;
             } 
 
@@ -1032,6 +1058,14 @@ public class ReadOutboundTaskCallListResponseBody extends TeaModel {
             }
 
             /**
+             * HangupDirectionCode.
+             */
+            public Builder hangupDirectionCode(String hangupDirectionCode) {
+                this.hangupDirectionCode = hangupDirectionCode;
+                return this;
+            }
+
+            /**
              * Id.
              */
             public Builder id(Long id) {
@@ -1156,6 +1190,14 @@ public class ReadOutboundTaskCallListResponseBody extends TeaModel {
              */
             public Builder ttsVoiceDesc(String ttsVoiceDesc) {
                 this.ttsVoiceDesc = ttsVoiceDesc;
+                return this;
+            }
+
+            /**
+             * UnconnectedReason.
+             */
+            public Builder unconnectedReason(String unconnectedReason) {
+                this.unconnectedReason = unconnectedReason;
                 return this;
             }
 
