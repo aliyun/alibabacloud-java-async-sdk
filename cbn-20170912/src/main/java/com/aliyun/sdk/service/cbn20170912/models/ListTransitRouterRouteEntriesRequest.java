@@ -328,7 +328,7 @@ public class ListTransitRouterRouteEntriesRequest extends Request {
         } 
 
         /**
-         * <p>The number of entries to return per page. Valid values: <strong>1</strong> to <strong>100</strong>. Default value: <strong>20</strong>.</p>
+         * <p>The number of entries to return on each page. Valid values: <strong>1</strong> to <strong>100</strong>. Default value: <strong>20</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -342,8 +342,8 @@ public class ListTransitRouterRouteEntriesRequest extends Request {
         /**
          * <p>The token for the next query. Valid values:</p>
          * <ul>
-         * <li>If this is your first query or no next query is to be sent, ignore this parameter.</li>
-         * <li>If a next query is to be sent, set the value to the <strong>NextToken</strong> value returned from the last API call.</li>
+         * <li>If this is the first query or no next query is required, you do not need to specify this parameter.</li>
+         * <li>If a next query is required, set the value to the <strong>NextToken</strong> value returned by the previous API call.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -404,7 +404,7 @@ public class ListTransitRouterRouteEntriesRequest extends Request {
         }
 
         /**
-         * <p>The filter conditions for the CIDR blocks of the route entry in the routing table.</p>
+         * <p>The condition information for filtering the CIDR blocks of route entries.</p>
          */
         public Builder routeFilter(java.util.List<RouteFilter> routeFilter) {
             this.putQueryParameter("RouteFilter", routeFilter);
@@ -413,7 +413,7 @@ public class ListTransitRouterRouteEntriesRequest extends Request {
         }
 
         /**
-         * <p>The destination CIDR block of the route entry (<strong>This parameter is deprecated. Use the RouteFilter parameter instead</strong>).</p>
+         * <p>The destination CIDR block of the route entry. (<strong>This parameter is deprecated. Use the RouteFilter parameter instead.</strong>)</p>
          * 
          * <strong>example:</strong>
          * <p>192.168.0.0/24</p>
@@ -425,10 +425,10 @@ public class ListTransitRouterRouteEntriesRequest extends Request {
         }
 
         /**
-         * <p>The IDs of the route entry in the routing table.</p>
+         * <p>The IDs of the route entries.</p>
          * 
          * <strong>example:</strong>
-         * <p>rte-oklkgwmj97z6dn****</p>
+         * <p>[&quot;rte-oklkgwmj97z6dn****&quot;]</p>
          */
         public Builder transitRouterRouteEntryIds(java.util.List<String> transitRouterRouteEntryIds) {
             this.putQueryParameter("TransitRouterRouteEntryIds", transitRouterRouteEntryIds);
@@ -437,10 +437,10 @@ public class ListTransitRouterRouteEntriesRequest extends Request {
         }
 
         /**
-         * <p>The names of the route entry in the routing table.</p>
+         * <p>The names of the route entries.</p>
          * 
          * <strong>example:</strong>
-         * <p>testname</p>
+         * <p>[&quot;testname&quot;]</p>
          */
         public Builder transitRouterRouteEntryNames(java.util.List<String> transitRouterRouteEntryNames) {
             this.putQueryParameter("TransitRouterRouteEntryNames", transitRouterRouteEntryNames);
@@ -461,7 +461,7 @@ public class ListTransitRouterRouteEntriesRequest extends Request {
         }
 
         /**
-         * <p>The next hop instance ID of the route entry in the routing table.</p>
+         * <p>The ID of the next hop instance of the route entry.</p>
          * 
          * <strong>example:</strong>
          * <p>vpc-m5ent6du8deaq5*****</p>
@@ -473,12 +473,12 @@ public class ListTransitRouterRouteEntriesRequest extends Request {
         }
 
         /**
-         * <p>The next hop instance type of the route entry. Valid values:</p>
+         * <p>The type of the next hop instance of the route entry. Valid values:</p>
          * <ul>
-         * <li><strong>VPC</strong>: VPC.</li>
-         * <li><strong>VBR</strong>: VBR.</li>
-         * <li><strong>TR</strong>: transit router.</li>
-         * <li><strong>VPN</strong>: IPsec connection.</li>
+         * <li><strong>VPC</strong>: Virtual Private Cloud (VPC) instance.</li>
+         * <li><strong>VBR</strong>: Virtual Border Router (VBR) instance.</li>
+         * <li><strong>TR</strong>: Transit router instance.</li>
+         * <li><strong>VPN</strong>: IPsec connection instance.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -493,8 +493,8 @@ public class ListTransitRouterRouteEntriesRequest extends Request {
         /**
          * <p>The next hop type. Valid values:</p>
          * <ul>
-         * <li><strong>BlackHole</strong>: specifies that the route entry is a blackhole route.</li>
-         * <li><strong>Attachment</strong>: specifies that the next hop of the route entry is a network instance connection.</li>
+         * <li><strong>BlackHole</strong>: The route entry is a blackhole route.</li>
+         * <li><strong>Attachment</strong>: The next hop of the route entry is a network instance connection.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -507,7 +507,7 @@ public class ListTransitRouterRouteEntriesRequest extends Request {
         }
 
         /**
-         * <p>The origin instance ID of the route entry in the routing table.</p>
+         * <p>The ID of the origin instance of the route entry.</p>
          * 
          * <strong>example:</strong>
          * <p>vpc-m5ent6du8deaq5*****</p>
@@ -519,12 +519,12 @@ public class ListTransitRouterRouteEntriesRequest extends Request {
         }
 
         /**
-         * <p>The origin instance type of the route entry. Valid values:</p>
+         * <p>The type of the origin instance of the route entry. Valid values:</p>
          * <ul>
-         * <li><strong>VPC</strong>: VPC.</li>
-         * <li><strong>VBR</strong>: VBR.</li>
-         * <li><strong>TR</strong>: transit router.</li>
-         * <li><strong>VPN</strong>: IPsec connection.</li>
+         * <li><strong>VPC</strong>: Virtual Private Cloud (VPC) instance.</li>
+         * <li><strong>VBR</strong>: Virtual Border Router (VBR) instance.</li>
+         * <li><strong>TR</strong>: Transit router instance.</li>
+         * <li><strong>VPN</strong>: IPsec connection instance.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -539,12 +539,12 @@ public class ListTransitRouterRouteEntriesRequest extends Request {
         /**
          * <p>The status of the route entry. Valid values:</p>
          * <ul>
-         * <li><strong>All</strong>: queries route entries in all states.</li>
-         * <li><strong>Active</strong> (default): queries only active route entries.</li>
-         * <li><strong>Rejected</strong>: queries only route entries that are rejected due to route conflicts.</li>
-         * <li><strong>Prohibited</strong>: queries only route entries that are prohibited by route maps.</li>
-         * <li><strong>Standby</strong>: queries only standby route entries.</li>
-         * <li><strong>Candidate</strong>: queries only candidate route entries.</li>
+         * <li><strong>All</strong>: Queries route entries in all states.</li>
+         * <li><strong>Active</strong>: Queries only active route entries. This is the default value.</li>
+         * <li><strong>Rejected</strong>: Queries only route entries that are rejected due to route conflicts.</li>
+         * <li><strong>Prohibited</strong>: Queries only route entries that are prohibited by route maps.</li>
+         * <li><strong>Standby</strong>: Queries only standby route entries.</li>
+         * <li><strong>Candidate</strong>: Queries only candidate route entries.</li>
          * </ul>
          * <p>If you do not specify this parameter, the system queries only active route entries by default.</p>
          * 
@@ -558,10 +558,10 @@ public class ListTransitRouterRouteEntriesRequest extends Request {
         }
 
         /**
-         * <p>The destination type of the route entry. Valid values:</p>
+         * <p>The type of the route entry. Valid values:</p>
          * <ul>
-         * <li><strong>Propagated</strong>: generated by automatic learning of the current routing table.</li>
-         * <li><strong>Static</strong>: statically configured in the current routing table.</li>
+         * <li><strong>Propagated</strong>: Generated by automatic learning in the current route table.</li>
+         * <li><strong>Static</strong>: Statically configured in the current route table.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -648,10 +648,10 @@ public class ListTransitRouterRouteEntriesRequest extends Request {
             /**
              * <p>The filter condition. Valid values:</p>
              * <ul>
-             * <li><strong>PrefixExactMatchCidrs</strong>: exact match.</li>
-             * <li><strong>LongestPrefixMatchCidrs</strong>: longest prefix match. Both IP addresses and CIDR blocks are supported.</li>
-             * <li><strong>SubnetOfMatchCidrs</strong>: subnet match. Matches the subnets of the specified CIDR block, including the specified CIDR block.</li>
-             * <li><strong>SupernetOfMatchCidrs</strong>: supernet match. Matches the supernets of the specified CIDR block, including the specified CIDR block.</li>
+             * <li><strong>PrefixExactMatchCidrs</strong>: Exact match.</li>
+             * <li><strong>LongestPrefixMatchCidrs</strong>: Longest prefix match. Both IP addresses and CIDR blocks are supported.</li>
+             * <li><strong>SubnetOfMatchCidrs</strong>: Subnet match. Matches the subnets of the specified CIDR block, including the specified CIDR block.</li>
+             * <li><strong>SupernetOfMatchCidrs</strong>: Supernet match. Matches the supernets of the specified CIDR block, including the specified CIDR block.</li>
              * </ul>
              * <p>Multiple filter conditions are connected by the <strong>AND</strong> logical operator by default. A route entry must meet all filter conditions to be considered a match. You cannot specify duplicate filter conditions.</p>
              * 

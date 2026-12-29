@@ -117,11 +117,9 @@ public class DescribeTransitRouterPolicyTablesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The token for the next query. Valid values:</p>
-         * <ul>
-         * <li>If NextToken is empty, no subsequent query is required.</li>
-         * <li>If NextToken is returned, the value indicates the token for the next query.</li>
-         * </ul>
+         * <p>The token that is used to retrieve the next page of results. Valid values:</p>
+         * <p>If NextToken is empty, no subsequent query is available.
+         * If NextToken is returned, the value is the token used to start the next query.</p>
          * 
          * <strong>example:</strong>
          * <p>dd20****</p>
@@ -392,7 +390,7 @@ public class DescribeTransitRouterPolicyTablesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The network instance attachments associated with the policy route table.</p>
+             * <p>The attachments associated with the policy route table.</p>
              */
             public Builder attachments(java.util.List<String> attachments) {
                 this.attachments = attachments;
@@ -401,7 +399,7 @@ public class DescribeTransitRouterPolicyTablesResponseBody extends TeaModel {
 
             /**
              * <p>The time when the policy route table was created.</p>
-             * <p>The time is displayed in the ISO 8601 standard in the YYYY-MM-DDThh:mmZ format. The time is displayed in UTC.</p>
+             * <p>The time is displayed in UTC and follows the ISO 8601 standard in the YYYY-MM-DDThh:mmZ format.</p>
              * <p>Use the UTC time format: yyyy-MM-ddTHH:mm:ssZ</p>
              * 
              * <strong>example:</strong>
@@ -476,7 +474,7 @@ public class DescribeTransitRouterPolicyTablesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The tags added to the policy route table.</p>
+             * <p>The tags that are added to the policy route table.</p>
              */
             public Builder tags(java.util.List<Tags> tags) {
                 this.tags = tags;

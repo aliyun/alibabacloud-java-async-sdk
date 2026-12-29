@@ -200,10 +200,10 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>The AssociateTransitRouterPolicyTable API operation is asynchronous. The system returns an association ID before the association is fully created, and the creation task continues in the background. You can call the DescribeTransitRouterPolicyTableAssociations API operation to query the status of the policy route table association.</p>
+     * <p>The AssociateTransitRouterPolicyTable operation is asynchronous. The system first returns a policy route table association ID, but the association is not yet complete and the background creation task is still in progress. You can call the DescribeTransitRouterPolicyTableAssociations operation to query the status of the policy route table association.</p>
      * <ul>
-     * <li>When the policy route table association is in the Associating state, the association is being created. In this state, you can only perform query operations.</li>
-     * <li>When the policy route table association is in the Active state, the association is created.</li>
+     * <li>When the policy route table association is in the Associating state, the association is being created. In this state, you can only perform query operations and cannot perform other operations.</li>
+     * <li>When the policy route table association is in the Active state, the association is complete.</li>
      * </ul>
      * 
      * @param request the request parameters of AssociateTransitRouterPolicyTable  AssociateTransitRouterPolicyTableRequest
@@ -435,11 +435,11 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Route maps are sorted by priority. A smaller priority value indicates a higher priority. Each route map is a collection of conditional statements and execution statements. When a policy is executed, routing starts matching conditional statements from the policy with the highest priority. For routing that meets all match conditions, the policy will permit or deny the routing based on the policy action. Modifying the route property is supported for permitted routing. For routing that does not meet all match conditions, the system permits the routing to pass by default. For more information, see <a href="https://help.aliyun.com/document_detail/124157.html">Route map overview</a>.
-     * The <code>CreateCenRouteMap</code> operation is asynchronous. After you invoke this operation, the system returns a route map ID, but the route map is not immediately created. The creation node is still running in the background. You can invoke the <code>DescribeCenRouteMaps</code> operation to query the status of the route map.</p>
+     * <p>Routing policies are sorted by priority. A smaller priority value indicates a higher priority. Each routing policy is a collection of conditional statements and execution statements. When a routing policy is executed, routing is matched against the conditional statements of the routing policy with the highest priority first. For routing that meets all match conditions, the routing policy will allow or deny the routing based on the configured action. You can modify the property of allowed routing. For routing that does not meet all match conditions, the system allows it by default. For more information, see <a href="https://help.aliyun.com/document_detail/124157.html">Routing policy overview</a>.
+     * The CreateCenRouteMap operation is asynchronous. The system returns a routing policy ID before the routing policy is created, and the creation node continues in the background. You can invoke the DescribeCenRouteMaps operation to query the status of the routing policy.</p>
      * <ul>
-     * <li>If the route map is in the <strong>Creating</strong> state, the route map is being created. In this state, you can only execute query operations.</li>
-     * <li>If the route map is in the <strong>Active</strong> state, the route map is created.</li>
+     * <li>If the routing policy is in the <strong>Creating</strong> state, the routing policy is being created. In this state, you can only execute query operations.</li>
+     * <li>If the routing policy is in the <strong>Active</strong> state, the routing policy is created.</li>
      * </ul>
      * 
      * @param request the request parameters of CreateCenRouteMap  CreateCenRouteMapRequest
@@ -507,7 +507,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>The <code>CreateRouteMap</code> operation is asynchronous. The system returns a route map ID before the route map is created, and the creation task continues in the background. You can call the <code>ListRouteMaps</code> operation to query the status of the route map.</p>
+     * <p>The <code>CreateRouteMap</code> operation is asynchronous. The system returns a route map ID, but the route map is not yet created. The creation task is still running in the background. You can call the <code>ListRouteMaps</code> operation to query the status of the route map.</p>
      * <ul>
      * <li>If the route map is in the <strong>Creating</strong> state, the route map is being created. In this state, you can only perform query operations.</li>
      * <li>If the route map is in the <strong>Active</strong> state, the route map is created.</li>
@@ -534,11 +534,11 @@ public final class DefaultAsyncClient implements AsyncClient {
      * <b>description</b> :
      * <h2>Request description</h2>
      * <ul>
-     * <li>RouteMapId is a required parameter that specifies the route map to which the new rule belongs.</li>
-     * <li>Priority is a required parameter. A smaller value indicates a higher priority. Rules within the same route map cannot have duplicate priorities.</li>
+     * <li>RouteMapId is a required parameter used to specify the route map to which the new rule belongs.</li>
+     * <li>Priority is a required parameter. A smaller value indicates a higher priority. Rule priorities within the same route map must be unique.</li>
      * <li>Name and Description are optional parameters used to identify the rule and describe its purpose.</li>
-     * <li>MatchConditions defines the match conditions for the rule, and SetActions defines the actions to be performed when a route meets all match conditions. Both are passed as JSON strings.</li>
-     * <li>DryRun is an optional parameter used to perform a dry run of the request without actually creating the route map rule.</li>
+     * <li>MatchConditions is used to define the match conditions of the rule, and SetActions is used to define the actions to be performed after a route meets all match conditions. Both are passed as JSON strings.</li>
+     * <li>DryRun is an optional parameter used to precheck the request without actually creating the route map rule.</li>
      * </ul>
      * 
      * @param request the request parameters of CreateRouteMapRule  CreateRouteMapRuleRequest
@@ -678,26 +678,26 @@ public final class DefaultAsyncClient implements AsyncClient {
      * <b>description</b> :
      * <ul>
      * <li>Only Enterprise Edition transit routers support ECR connections.</li>
-     * <li>You can create an ECR connection on an Enterprise Edition transit router in one of the following ways: <ul>
+     * <li>You can create an ECR connection on an Enterprise Edition transit router by using one of the following methods: <ul>
      * <li>If you have already created an Enterprise Edition transit router in the target region, you can create an ECR connection by specifying <strong>EcrId</strong>, <strong>RegionId</strong>, and <strong>TransitRouterId</strong>. </li>
-     * <li>If you do not have an Enterprise Edition transit router in the target region, you can create an ECR connection by specifying <strong>EcrId</strong>, <strong>CenId</strong>, and <strong>RegionId</strong>. During the creation of the ECR connection, the system performs automatic creation of an Enterprise Edition transit router.</li>
+     * <li>If you have not created an Enterprise Edition transit router in the target region, you can create an ECR connection by specifying <strong>EcrId</strong>, <strong>CenId</strong>, and <strong>RegionId</strong>. The system automatically creates an Enterprise Edition transit router when the ECR connection is created.</li>
      * </ul>
      * </li>
-     * <li>The CreateTransitRouterEcrAttachment operation is asynchronous. The system first returns an ECR connection ID, but the ECR connection is not fully created and the creation node is still running in the background. You can invoke the ListTransitRouterEcrAttachments operation to query the status of the ECR connection. <ul>
-     * <li>If the ECR connection is in the <strong>Attaching</strong> state, the ECR connection is being created. In this state, you can only query the ECR connection and cannot execute other operations. </li>
+     * <li>CreateTransitRouterEcrAttachment is an asynchronous operation. The system returns an ECR connection ID, but the ECR connection is not yet created and the creation task is still running in the background. You can call the ListTransitRouterEcrAttachments operation to query the status of the ECR connection. <ul>
+     * <li>If the ECR connection is in the <strong>Attaching</strong> state, the ECR connection is being created. In this state, you can only query the ECR connection and cannot perform other operations. </li>
      * <li>If the ECR connection is in the <strong>Attached</strong> state, the ECR connection is created.</li>
      * </ul>
      * </li>
-     * <li>After an ECR connection is created, the ECR connection does not establish routing learning or associated forwarding relationships with any Enterprise Edition transit router routing tables by default. 
-     * After the ECR connection establishes a <a href="https://help.aliyun.com/document_detail/468300.html">routing learning relationship</a> with an Enterprise Edition transit router routing table, the system automatically propagates routing from the ECR instance to the Enterprise Edition transit router routing table.</li>
-     * <li>After an ECR connection is created, the system automatically propagates routing from the associated Enterprise Edition transit router routing table to the routing table of the ECR instance.</li>
+     * <li>After an ECR connection is created, the ECR connection does not establish route learning or route table associations with any Enterprise Edition transit router route tables by default. 
+     * After the ECR connection establishes a <a href="https://help.aliyun.com/document_detail/468300.html">route learning relationship</a> with an Enterprise Edition transit router route table, the system automatically propagates the routes of the ECR instance to the Enterprise Edition transit router route table.</li>
+     * <li>After an ECR connection is created, the system automatically propagates the routes in the Enterprise Edition transit router route table associated with the ECR connection to the route table of the ECR instance.</li>
      * </ul>
      * <h3>Before you begin</h3>
      * <ul>
      * <li>The Alibaba Cloud account to which the Enterprise Edition transit router belongs and the Alibaba Cloud account to which the ECR instance belongs must belong to the same enterprise. </li>
-     * <li>Enterprise Edition transit routers support connections to ECR instances within the same account or across accounts. Before you create a cross-account ECR connection, obtain authorization for the cross-account ECR instance. For more information, see <a href="https://help.aliyun.com/document_detail/181553.html">Grant permissions on cross-account network instances</a>.</li>
-     * <li><strong>Before you invoke this operation to create an ECR connection, invoke the <a href="https://help.aliyun.com/document_detail/2712082.html">CreateExpressConnectRouterAssociation</a> operation to associate the ECR instance with the Enterprise Edition transit router instance.</strong>
-     * <strong>When you invoke the DeleteTransitRouterEcrAttachment operation to force delete an ECR connection, the system also deletes the association between the ECR instance and the Enterprise Edition transit router instance. You do not need to delete the association separately.</strong></li>
+     * <li>Enterprise Edition transit routers support connections to ECR instances within the same account and across accounts. Before you create a cross-account ECR connection, obtain authorization for the cross-account ECR instance. For more information, see <a href="https://help.aliyun.com/document_detail/181553.html">Cross-account authorization for network instances</a>.</li>
+     * <li><strong>Before you call this operation to create an ECR connection, call the <a href="https://help.aliyun.com/document_detail/2712082.html">CreateExpressConnectRouterAssociation</a> operation to associate the ECR instance with the Enterprise Edition transit router instance.</strong>
+     * <strong>When you call the DeleteTransitRouterEcrAttachment operation to force delete an ECR connection, the system also deletes the association between the ECR instance and the Enterprise Edition transit router instance. You do not need to delete it separately.</strong></li>
      * </ul>
      * 
      * @param request the request parameters of CreateTransitRouterEcrAttachment  CreateTransitRouterEcrAttachmentRequest
@@ -746,16 +746,16 @@ public final class DefaultAsyncClient implements AsyncClient {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>Enterprise Edition transit routers support the following two bandwidth allocation methods:<ul>
-     * <li><strong>Allocate from bandwidth package</strong>:
-     * To use this method, you must first purchase a bandwidth package and allocate bandwidth from the bandwidth package to the inter-region connection. For more information about how to purchase a bandwidth package, see <a href="https://help.aliyun.com/document_detail/65919.html">CreateCenBandwidthPackage</a>.</li>
+     * <li>An Enterprise Edition transit router supports the following bandwidth allocation methods:<ul>
+     * <li><strong>Allocate from a bandwidth plan</strong>:
+     * To use this method, you must first purchase a bandwidth plan and allocate bandwidth to the cross-region connection from the bandwidth plan. For more information about how to purchase a bandwidth plan, see <a href="https://help.aliyun.com/document_detail/65919.html">CreateCenBandwidthPackage</a>.</li>
      * <li><strong>Pay-by-data-transfer</strong>:
-     * To use this method, you must set a bandwidth limit for the inter-region connection. The system charges you based on the actual traffic of the inter-region connection. For more information about billing, see <a href="https://help.aliyun.com/document_detail/337827.html">Inter-region data transfer</a>.</li>
+     * To use this method, you must set a bandwidth limit for the cross-inter-region connection. You are billed based on the actual data transfer of the cross-inter-region connection. For more information about billing, see <a href="https://help.aliyun.com/document_detail/337827.html">Cross-region data transfer</a>.</li>
      * </ul>
      * </li>
-     * <li><strong>CreateTransitRouterPeerAttachment</strong> is an asynchronous operation. After you send a request, the system returns an inter-region connection ID, but the inter-region connection is not yet created. The creation task still runs in the background. You can call the <strong>ListTransitRouterPeerAttachments</strong> operation to query the status of the inter-region connection.<ul>
-     * <li>If the inter-region connection is in the <strong>Attaching</strong> state, the inter-region connection is being created. In this state, you can only query the inter-region connection but cannot perform other operations on it.</li>
-     * <li>If the inter-region connection is in the <strong>Attached</strong> state, the inter-region connection is created.</li>
+     * <li>The <strong>CreateTransitRouterPeerAttachment</strong> operation is asynchronous. The system returns a cross-inter-region connection ID, but the connection is not fully created and the creation task is still running in the background. You can call the <strong>ListTransitRouterPeerAttachments</strong> operation to query the status of the cross-inter-region connection.<ul>
+     * <li>When the cross-region connection is in the <strong>Attaching</strong> state, inter-region connection is being created. In this state, you can only query inter-region connection and cannot perform other operations.</li>
+     * <li>When the cross-region connection is in the <strong>Attached</strong> state, inter-region connection is created.</li>
      * </ul>
      * </li>
      * </ul>
@@ -805,10 +805,10 @@ public final class DefaultAsyncClient implements AsyncClient {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>当前仅企业版转发路由器支持创建策略路由表。关于企业版转发路由器支持的地域和可用区信息，请参见<a href="https://help.aliyun.com/document_detail/181681.html">什么是云企业网</a>。</li>
-     * <li><strong>CreateTransitRouterPolicyTable</strong>接口属于异步接口，即系统会先返回一个策略路由表ID，但该策略路由表并未创建完成，系统后台的创建任务仍在进行。您可以调用<strong>DescribeTransitRouterPolicyTables</strong>接口查询策略路由表的状态。<ul>
-     * <li>当策略路由表处于<strong>Creating</strong>状态时，表示策略路由表正在创建中。在该状态下，您只能执行查询操作，不能执行其他操作。</li>
-     * <li>当策略路由表处于<strong>Active</strong>状态时，表示策略路由表创建完成。</li>
+     * <li>Only Enterprise Edition transit routers support the creation of policy route tables. For information about the regions and zones supported by Enterprise Edition transit routers, see <a href="https://help.aliyun.com/document_detail/181681.html">What is Cloud Enterprise Network?</a>.</li>
+     * <li>The <strong>CreateTransitRouterPolicyTable</strong> operation is asynchronous. After you call this operation, the system returns a policy route table ID, but the policy route table is not yet created and the creation task is still running in the background. You can call the <strong>DescribeTransitRouterPolicyTables</strong> operation to query the status of the policy route table.<ul>
+     * <li>If the policy route table is in the <strong>Creating</strong> state, it indicates that the policy route table is being created. In this state, you can only perform query operations.</li>
+     * <li>If the policy route table is in the <strong>Active</strong> state, it indicates that the policy route table is created.</li>
      * </ul>
      * </li>
      * </ul>
@@ -834,9 +834,9 @@ public final class DefaultAsyncClient implements AsyncClient {
      * <b>description</b> :
      * <p>Before you associate a prefix list with an Enterprise Edition transit router route table, make sure that the following conditions are met:</p>
      * <ul>
-     * <li>You have learned about the limits and routing compatibility information of prefix lists. For more information, see <a href="https://help.aliyun.com/document_detail/445605.html">Prefix lists</a>.</li>
-     * <li>You have created a prefix list. For more information, see <a href="https://help.aliyun.com/document_detail/437367.html">CreateVpcPrefixList</a>.</li>
-     * <li>If you want to associate a cross-account prefix list with an Enterprise Edition transit router route table, make sure that the prefix list has been shared with the Alibaba Cloud account that owns the Enterprise Edition transit router route table. For more information about how to share a prefix list, see <a href="https://help.aliyun.com/document_detail/160622.html">Overview of resource sharing</a> and <a href="https://help.aliyun.com/document_detail/193445.html">API reference (Resource Sharing)</a>.</li>
+     * <li>You understand the usage limits and routing compatibility of prefix lists. For more information, see <a href="https://help.aliyun.com/document_detail/445605.html">Prefix lists</a>.</li>
+     * <li>A prefix list is created. For more information, see <a href="https://help.aliyun.com/document_detail/437367.html">CreateVpcPrefixList</a>.</li>
+     * <li>If the Enterprise Edition transit router route table needs to be associated with a cross-account prefix list, make sure that the prefix list to be associated is shared with the Alibaba Cloud account to which the transit router route table belongs. For more information about how to share a prefix list, see <a href="https://help.aliyun.com/document_detail/160622.html">Resource Sharing overview</a> and <a href="https://help.aliyun.com/document_detail/193445.html">Resource Sharing API reference</a>.</li>
      * </ul>
      * 
      * @param request the request parameters of CreateTransitRouterPrefixListAssociation  CreateTransitRouterPrefixListAssociationRequest
@@ -914,17 +914,17 @@ public final class DefaultAsyncClient implements AsyncClient {
      * <ul>
      * <li>For information about the regions and zones supported by Enterprise Edition transit routers, see <a href="https://help.aliyun.com/document_detail/181681.html">What is Cloud Enterprise Network?</a>.</li>
      * <li>You can create a VBR connection on an Enterprise Edition transit router by using one of the following methods:<ul>
-     * <li>If you have already created an Enterprise Edition transit router instance that can forward and perform routing in the target region, you can create a VBR connection by specifying <strong>VbrId</strong>, <strong>RegionId</strong>, and <strong>TransitRouterId</strong>.</li>
-     * <li>If you have not created an Enterprise Edition transit router instance in the target region, you can create a VBR connection by specifying <strong>VbrId</strong>, <strong>CenId</strong>, and <strong>RegionId</strong>. The system performs automatic creation of an Enterprise Edition transit router instance that can forward and perform routing when the VBR connection is created.</li>
+     * <li>If you have already created an Enterprise Edition transit router instance in the target region, you can create a VBR connection by specifying <strong>VbrId</strong>, <strong>RegionId</strong>, and <strong>TransitRouterId</strong>. The transit router instance will forward traffic and handle routing.</li>
+     * <li>If you do not have an Enterprise Edition transit router instance in the target region, you can create a VBR connection by specifying <strong>VbrId</strong>, <strong>CenId</strong>, and <strong>RegionId</strong>. When creating the VBR connection, the system performs automatic creation of an Enterprise Edition transit router instance for you, which will forward traffic and handle routing.</li>
      * </ul>
      * </li>
-     * <li><strong>CreateTransitRouterVbrAttachment</strong> is an asynchronous operation. The system returns a VBR connection ID, but the VBR connection is not yet created and the creation task is still running in the background. You can call <strong>ListTransitRouterVbrAttachments</strong> to query the status of the VBR connection.<ul>
-     * <li>If the VBR connection is in the <strong>Attaching</strong> state, the VBR connection is being created. In this state, you can only query the VBR connection and cannot perform other operations.</li>
-     * <li>If the VBR connection is in the <strong>Attached</strong> state, the VBR connection is created.</li>
+     * <li>The <strong>CreateTransitRouterVbrAttachment</strong> operation is asynchronous. The system first returns a VBR connection ID, but the VBR connection is not yet created and the creation task is still running in the background. You can call the <strong>ListTransitRouterVbrAttachments</strong> operation to query the status of the VBR connection.<ul>
+     * <li>When the VBR connection is in the <strong>Attaching</strong> state, the VBR connection is being created. In this state, you can only query the VBR connection and cannot perform other operations.</li>
+     * <li>When the VBR connection is in the <strong>Attached</strong> state, the VBR connection is created.</li>
      * </ul>
      * </li>
-     * <li>The Alibaba Cloud account to which the transit router belongs and the Alibaba Cloud account to which the VBR belongs must belong to the same enterprise.</li>
-     * <li>Transit routers support connecting VBRs within the same account and across accounts. Before creating a cross-account VBR connection, obtain authorization for the cross-account VBR. For more information, see <a href="https://help.aliyun.com/document_detail/181553.html">Grant permissions on cross-account network instances</a>.</li>
+     * <li>The Alibaba Cloud account that owns the transit router and the Alibaba Cloud account that owns the VBR must belong to the same enterprise.</li>
+     * <li>Transit routers support connections to VBRs within the same account and across accounts. Before you create a cross-account VBR connection, you must obtain authorization for the cross-account VBR. For more information, see <a href="https://help.aliyun.com/document_detail/181553.html">Grant permissions on cross-account network instances</a>.</li>
      * <li>After a VBR connection is created, the VBR connection does not establish route learning or associated forwarding relationships with any transit router route tables by default.</li>
      * </ul>
      * 
@@ -948,24 +948,24 @@ public final class DefaultAsyncClient implements AsyncClient {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>You can create a VPC attachment for an Enterprise Edition transit router in two ways:<ul>
-     * <li>If you have already created an Enterprise Edition transit router instance in the target region, specify <strong>VpcId</strong>, <strong>ZoneMappings.N.VSwitchId</strong>, <strong>ZoneMappings.N.ZoneId</strong>, <strong>TransitRouterId</strong>, and <strong>RegionId</strong> to create the VPC attachment.</li>
-     * <li>If you have not created an Enterprise Edition transit router instance in the target region, specify <strong>VpcId</strong>, <strong>ZoneMappings.N.VSwitchId</strong>, <strong>ZoneMappings.N.ZoneId</strong>, <strong>CenId</strong>, and <strong>RegionId</strong> to create the VPC attachment. The system uses automatic creation to create an Enterprise Edition transit router instance when you create the VPC attachment.</li>
+     * <li>You can create a VPC connection on an Enterprise Edition transit router by using one of the following methods:<ul>
+     * <li>If you have already created an Enterprise Edition transit router instance in the target region, you can create a VPC connection by specifying <strong>VpcId</strong>, <strong>ZoneMappings.N.VSwitchId</strong>, <strong>ZoneMappings.N.ZoneId</strong>, <strong>TransitRouterId</strong>, and <strong>RegionId</strong>.</li>
+     * <li>If you do not have an Enterprise Edition transit router instance in the target region, you can create a VPC connection by specifying <strong>VpcId</strong>, <strong>ZoneMappings.N.VSwitchId</strong>, <strong>ZoneMappings.N.ZoneId</strong>, <strong>CenId</strong>, and <strong>RegionId</strong>. The system automatically creates an Enterprise Edition transit router instance when you create the VPC connection.</li>
      * </ul>
      * </li>
-     * <li><strong>CreateTransitRouterVpcAttachment</strong> is an asynchronous operation. The system returns a VPC attachment ID before the VPC attachment is created. The creation task runs in the background. Call <a href="https://help.aliyun.com/document_detail/261222.html">ListTransitRouterVpcAttachments</a> to query the status of the VPC attachment.<ul>
-     * <li>When the VPC attachment is in the <strong>Attaching</strong> state, the VPC attachment is being created. In this state, you can only query the VPC attachment and cannot execute other operations.</li>
-     * <li>When the VPC attachment is in the <strong>Attached</strong> state, the VPC attachment is created.</li>
+     * <li>The <strong>CreateTransitRouterVpcAttachment</strong> operation is asynchronous. After you call the operation, the system returns a VPC connection ID, but the VPC connection is not immediately created and the creation task is still running in the background. You can call the <a href="https://help.aliyun.com/document_detail/261222.html">ListTransitRouterVpcAttachments</a> operation to query the status of the VPC connection.<ul>
+     * <li>If the VPC connection is in the <strong>Attaching</strong> state, the VPC connection is being created. In this state, you can only query the VPC connection and cannot perform other operations.</li>
+     * <li>If the VPC connection is in the <strong>Attached</strong> state, the VPC connection is created.</li>
      * </ul>
      * </li>
-     * <li>After a VPC attachment is created, it does not associate with any transit router route table for route learning relationships or forwarding relationships by default.</li>
+     * <li>After a VPC connection is created, it does not establish route learning or associated forwarding relationships with any transit router route tables by default.</li>
      * </ul>
      * <h3>Before you begin</h3>
-     * <p>Before you call this operation to create a VPC attachment, make sure that the following requirements are met:</p>
+     * <p>Before you call this operation to create a VPC connection, make sure that the following conditions are met:</p>
      * <ul>
-     * <li>The VPC instance has at least one vSwitch instance with at least one available IP address in a zone supported by the Enterprise Edition transit router. For information about the regions and zones supported by Enterprise Edition transit routers, see <a href="https://help.aliyun.com/document_detail/181681.html">Regions and zones supported by Enterprise Edition transit routers</a>.</li>
-     * <li>If you want to attach a VPC-connected instance that belongs to a different account, obtain cross-account authorization first. For more information, see <a href="https://help.aliyun.com/document_detail/181553.html">Cross-account VPC-connected instance authorization</a>.</li>
-     * <li>Creating a VPC attachment incurs fees. Make sure that you understand the billing rules. For more information, see <a href="https://help.aliyun.com/document_detail/189836.html">Billing</a>.</li>
+     * <li>The VPC has at least one vSwitch in a zone supported by the Enterprise Edition transit router, and the vSwitch has at least one idle IP address. For more information about the regions and zones supported by the Enterprise Edition transit router, see <a href="https://help.aliyun.com/document_detail/181681.html">Regions and zones supported by Enterprise Edition transit routers</a>.</li>
+     * <li>If you want to connect a VPC-connected instance that belongs to another Alibaba Cloud account, you must first obtain cross-account authorization for the VPC-connected instance. For more information, see <a href="https://help.aliyun.com/document_detail/181553.html">Cross-account VPC-connected instance authorization</a>.</li>
+     * <li>You are charged after a VPC connection is created. Make sure that you understand the billing rules. For more information, see <a href="https://help.aliyun.com/document_detail/189836.html">Billing overview</a>.</li>
      * </ul>
      * 
      * @param request the request parameters of CreateTransitRouterVpcAttachment  CreateTransitRouterVpcAttachmentRequest
@@ -988,14 +988,14 @@ public final class DefaultAsyncClient implements AsyncClient {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>After a VPN connection is created, the VPN connection does not establish route learning or association forwarding relationships with any transit router route table by default.</li>
-     * <li>When you call the <code>CreateTransitRouterVpnAttachment</code> operation, if you specify values for the <strong>CenId</strong> and <strong>RegionId</strong> parameters, you do not need to specify the <strong>TransitRouterId</strong> parameter. If you specify values for the <strong>TransitRouterId</strong> and <strong>RegionId</strong> parameters, you do not need to specify the <strong>CenId</strong> parameter.</li>
+     * <li>After a VPN connection is created, the VPN connection does not establish route learning or associated forwarding relationships with any transit router route tables by default.</li>
+     * <li>When you call the <code>CreateTransitRouterVpnAttachment</code> operation, if you specify the <strong>CenId</strong> and <strong>RegionId</strong> parameters, you do not need to specify the <strong>TransitRouterId</strong> parameter. If you specify the <strong>TransitRouterId</strong> and <strong>RegionId</strong> parameters, you do not need to specify the <strong>CenId</strong> parameter.</li>
      * </ul>
      * <h3>Before you begin</h3>
      * <ul>
-     * <li>Before you create a VPN connection, make sure that you have created an IPsec connection in the region where the transit router instance resides and that the IPsec connection is not bindeded to any resource. For more information, see <a href="https://help.aliyun.com/document_detail/442455.html">CreateVpnAttachment</a>.</li>
-     * <li>If the transit router instance needs to connect to an IPsec connection that belongs to a different Alibaba Cloud account, make sure that the IPsec connection has been authorized to the transit router instance. For more information, see <a href="https://help.aliyun.com/document_detail/417520.html">GrantInstanceToTransitRouter</a>.</li>
-     * <li>Before you create a VPN connection, make sure that you have configured the TR CIDR block for the transit router. For more information, see <a href="https://help.aliyun.com/document_detail/468230.html">CreateTransitRouterCidr</a>.</li>
+     * <li>Before you create a VPN connection, make sure that you have created an IPsec connection in the region where the transit router is deployed and that the IPsec connection is not associated with any resources. For more information, see <a href="https://api.aliyun.com/document/Vpc/2016-04-28/CreateVpnAttachment">CreateVpnAttachment</a>.</li>
+     * <li>If the transit router needs to connect to an IPsec connection that belongs to a different Alibaba Cloud account, make sure that the IPsec connection is authorized to the transit router. For more information, see <a href="https://help.aliyun.com/document_detail/417520.html">GrantInstanceToTransitRouter</a>.</li>
+     * <li>Before you create a VPN connection, make sure that you have configured the CIDR block of the transit router. For more information, see <a href="https://help.aliyun.com/document_detail/468230.html">CreateTransitRouterCidr</a>.</li>
      * </ul>
      * 
      * @param request the request parameters of CreateTransitRouterVpnAttachment  CreateTransitRouterVpnAttachmentRequest
@@ -1042,26 +1042,26 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p><em>DeleteCen</em>* is an asynchronous operation. After you send a request, the system returns a <strong>RequestId</strong>, but the CEN instance is not yet deleted. The deletion task continues to run in the background. You can call the <strong>DescribeCens</strong> operation to query the status of the CEN instance. </p>
+     * <p>The <strong>DeleteCen</strong> operation is asynchronous. The system returns a <strong>RequestId</strong>, but the Cloud Enterprise Network (CEN) instance is not immediately deleted. The deletion task continues to run in the background. You can call the <strong>DescribeCens</strong> operation to query the status of the CEN instance. </p>
      * <ul>
-     * <li>If the CEN instance is in the <strong>Deleting</strong> state, the CEN instance is being deleted. In this state, you can only query the CEN instance. You cannot perform other operations on it.</li>
-     * <li>If the CEN instance cannot be found, the CEN instance is deleted.</li>
+     * <li>If the CEN instance is in the <strong>Deleting</strong> state, the instance is being deleted. In this state, you can only query the instance and cannot perform other operations.</li>
+     * <li>If the specified CEN instance cannot be queried, the instance is deleted.</li>
      * </ul>
      * <h3>Before you begin</h3>
-     * <p>Before you delete a CEN instance, make sure that no bandwidth plans exist under the CEN instance, and that no network instance connections or custom route tables exist under the transit routers of the CEN instance:</p>
+     * <p>Before you delete a CEN instance, make sure that no bandwidth plans are associated with the CEN instance, and no network instance connections or custom route tables exist on the transit routers of the CEN instance:</p>
      * <ul>
-     * <li>To delete network instance connections, see:<ul>
+     * <li>To delete network instance connections, refer to:<ul>
      * <li><a href="https://help.aliyun.com/document_detail/261220.html">DeleteTransitRouterVpcAttachment</a></li>
      * <li><a href="https://help.aliyun.com/document_detail/261223.html">DeleteTransitRouterVbrAttachment</a></li>
-     * <li><a href="https://help.aliyun.com/document_detail/443992.html">DeleteTransitRouterVpnAttachment</a></li>
+     * <li><a href="https://api.aliyun.com/document/Cbn/2017-09-12/DeleteTransitRouterVpnAttachment">DeleteTransitRouterVpnAttachment</a></li>
      * <li><a href="https://help.aliyun.com/document_detail/261227.html">DeleteTransitRouterPeerAttachment</a><blockquote>
-     * <p>To delete network instance connections under a Basic Edition transit router, see <a href="https://help.aliyun.com/document_detail/65915.html">DetachCenChildInstance</a>.</p>
+     * <p>To delete a network instance connection on a Basic Edition transit router, refer to <a href="https://help.aliyun.com/document_detail/65915.html">DetachCenChildInstance</a>.</p>
      * </blockquote>
      * </li>
      * </ul>
      * </li>
-     * <li>To delete custom route tables of an Enterprise Edition transit router, see <a href="https://help.aliyun.com/document_detail/261235.html">DeleteTransitRouterRouteTable</a>.</li>
-     * <li>To disassociate a bandwidth plan from a CEN instance, see <a href="https://help.aliyun.com/document_detail/65935.html">UnassociateCenBandwidthPackage</a>.</li>
+     * <li>To delete a custom route table on an Enterprise Edition transit router, refer to <a href="https://help.aliyun.com/document_detail/261235.html">DeleteTransitRouterRouteTable</a>.</li>
+     * <li>To disassociate a bandwidth plan from a CEN instance, refer to <a href="https://help.aliyun.com/document_detail/65935.html">UnassociateCenBandwidthPackage</a>.</li>
      * </ul>
      * 
      * @param request the request parameters of DeleteCen  DeleteCenRequest
@@ -1163,10 +1163,10 @@ public final class DefaultAsyncClient implements AsyncClient {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>Before you delete a traffic scheduling policy, you must delete all queues except the default queue from the traffic scheduling policy. For more information, see <a href="https://help.aliyun.com/document_detail/419062.html">DeleteCenInterRegionTrafficQosQueue</a>.</li>
-     * <li><strong>DeleteCenInterRegionTrafficQosPolicy</strong> is an asynchronous operation. After you send a request, the system returns a <strong>RequestId</strong> but the traffic scheduling policy is not yet deleted. The deletion task runs in the background. You can call the <strong>ListCenInterRegionTrafficQosPolicies</strong> operation to query the status of the traffic scheduling policy. <ul>
-     * <li>If the traffic scheduling policy is in the <strong>Deleting</strong> state, the traffic scheduling policy is being deleted. In this state, you can only query the traffic scheduling policy but cannot perform other operations on it.</li>
-     * <li>If the traffic scheduling policy cannot be found, the traffic scheduling policy is deleted.</li>
+     * <li>Before deleting a traffic scheduling policy, delete all queues under the policy except the default queue. For more information, see <a href="https://help.aliyun.com/document_detail/419062.html">DeleteCenInterRegionTrafficQosQueue</a>.</li>
+     * <li>The <strong>DeleteCenInterRegionTrafficQosPolicy</strong> operation is asynchronous. After you send the request, the system returns a <strong>RequestId</strong>, but the traffic scheduling policy is not immediately deleted. The deletion task is still running in the background. You can call the <strong>ListCenInterRegionTrafficQosPolicies</strong> operation to query the status of the traffic scheduling policy. <ul>
+     * <li>If the traffic scheduling policy is in the <strong>Deleting</strong> state, the policy is being deleted. In this state, you can only query the policy and cannot perform other operations.</li>
+     * <li>If the specified traffic scheduling policy cannot be queried, the policy is deleted.</li>
      * </ul>
      * </li>
      * </ul>
@@ -1192,7 +1192,7 @@ public final class DefaultAsyncClient implements AsyncClient {
      * <b>description</b> :
      * <ul>
      * <li>The default queue cannot be deleted.</li>
-     * <li><strong>DeleteCenInterRegionTrafficQosQueue</strong> is an asynchronous operation. After you send a request, the system returns a <strong>RequestId</strong> but the queue is not yet deleted because the deletion task is still running in the background. You can call the <strong>ListCenInterRegionTrafficQosPolicies</strong> operation to query the queue information. If the specified queue cannot be found, the queue is deleted.</li>
+     * <li>The <strong>DeleteCenInterRegionTrafficQosQueue</strong> operation is asynchronous. The system returns a <strong>RequestId</strong> before the queue is deleted, and the deletion task continues in the background. You can call the <strong>ListCenInterRegionTrafficQosPolicies</strong> operation to query the queue information. If the specified queue cannot be found, the queue is deleted.</li>
      * </ul>
      * 
      * @param request the request parameters of DeleteCenInterRegionTrafficQosQueue  DeleteCenInterRegionTrafficQosQueueRequest
@@ -1264,12 +1264,12 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>If the route map to be deleted is still associated with any resources, this operation fails.
-     * If route map rules exist under the route map, this operation is not supported.
-     * The <code>DeleteRouteMap</code> operation is asynchronous. The system first returns a <strong>RequestId</strong>, but the route map is not completely deleted. The deletion task is still running in the background. You can call the <code>ListRouteMaps</code> operation to query the status of the route map.</p>
+     * <p>This operation fails if the route map to be deleted is still associated with any resources.
+     * This operation is not supported if the route map contains route map rules.
+     * The <code>DeleteRouteMap</code> operation is asynchronous. The system returns a <strong>RequestId</strong>, but the route map is not completely deleted. The deletion task continues in the background. You can call the <code>ListRouteMaps</code> operation to query the status of the route map.</p>
      * <ul>
-     * <li>When the route map is in the <strong>Deleting</strong> state, it indicates that the route map is being deleted. In this state, you can only perform query operations and cannot perform other operations.</li>
-     * <li>When the route map cannot be queried by calling the <code>ListRouteMaps</code> operation, it indicates that the route map is completely deleted.</li>
+     * <li>If the route map is in the <strong>Deleting</strong> state, the route map is being deleted. In this state, you can only perform query operations.</li>
+     * <li>If the route map cannot be queried by calling the <code>ListRouteMaps</code> operation, the route map is completely deleted.</li>
      * </ul>
      * 
      * @param request the request parameters of DeleteRouteMap  DeleteRouteMapRequest
@@ -1316,10 +1316,10 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p><em>DeleteRouteServiceInCen</em>* is an asynchronous operation. After you send a request, the system returns a <strong>RequestId</strong>, but the operation continues in the background. The system returns a request ID even if you specify an invalid parameter. In this case, the Alibaba Cloud service configuration is not deleted. You can call the <strong>DescribeRouteServicesInCen</strong> operation to query the status of the Alibaba Cloud service.</p>
+     * <p><em>DeleteRouteServiceInCen</em>* is an asynchronous operation. The system returns a <strong>RequestId</strong> before the cloud service configuration is deleted, and the deletion task continues to run in the background. If you specify invalid parameter values, the system still returns a RequestId, but the cloud service configuration is not deleted. You can call the <strong>DescribeRouteServicesInCen</strong> operation to query the status of the cloud service. </p>
      * <ul>
-     * <li>If the Alibaba Cloud service is in the <strong>Deleting</strong> state, you can only query its configuration. You cannot perform other operations.</li>
-     * <li>If the specified Alibaba Cloud service configuration is not found, the configuration has been deleted.</li>
+     * <li>If the cloud service is in the <strong>Deleting</strong> state, the cloud service configuration is being deleted. In this state, you can only query the cloud service configuration and cannot perform other operations.</li>
+     * <li>If the specified cloud service configuration cannot be found, the cloud service configuration is deleted.</li>
      * </ul>
      * 
      * @param request the request parameters of DeleteRouteServiceInCen  DeleteRouteServiceInCenRequest
@@ -1539,9 +1539,9 @@ public final class DefaultAsyncClient implements AsyncClient {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>The <strong>DeleteTransitRouterPolicyBasedRoute</strong> operation is asynchronous. After you call this operation, the system returns a <strong>RequestId</strong>, but the policy-based route is not immediately deleted. The deletion task is still running in the background. You can call the <strong>DescribeTransitRouterPolicyBasedRoutes</strong> operation to query the status of the policy-based route. <ul>
-     * <li>If the policy-based route is in the <strong>Deleting</strong> state, the policy-based route is being deleted. In this state, you can only query the policy-based route and cannot perform other operations.</li>
-     * <li>If the specified policy-based route cannot be queried, the policy-based route is deleted.</li>
+     * <li>The <strong>DeleteTransitRouterPolicyBasedRoute</strong> operation is asynchronous. After you call this operation, the system returns a <strong>RequestId</strong>, but the policy-based routing rule is not immediately deleted. The deletion task is still running in the background. You can call the <strong>DescribeTransitRouterPolicyBasedRoutes</strong> operation to query the status of the policy-based routing rule. <ul>
+     * <li>If the policy-based routing rule is in the <strong>Deleting</strong> state, it is being deleted. In this state, you can only query the policy-based routing rule and cannot perform other operations.</li>
+     * <li>If the specified policy-based routing rule cannot be queried, it is deleted.</li>
      * </ul>
      * </li>
      * </ul>
@@ -1566,9 +1566,9 @@ public final class DefaultAsyncClient implements AsyncClient {
     /**
      * <b>description</b> :
      * <ul>
-     * <li><strong>DeleteTransitRouterPolicyTable</strong>接口属于异步接口，即系统会先返回一个<strong>RequestId</strong>，但策略路由表并未删除完成，系统后台的删除任务仍在进行。您可以调用<strong>DescribeTransitRouterPolicyTables</strong>接口查询策略路由表的状态。 <ul>
-     * <li>当策略路由表处于Deleting状态时，表示策略路由表正在删除中。在该状态下，您只能对策略路由表执行查询操作，不能执行其他操作。</li>
-     * <li>当查询不到指定策略路由表时，表示该策略路由表删除完成。</li>
+     * <li>The <strong>DeleteTransitRouterPolicyTable</strong> operation is asynchronous. After you call this operation, the system returns a <strong>RequestId</strong>, but the policy route table is not immediately deleted. The deletion task runs in the background. You can call the <strong>DescribeTransitRouterPolicyTables</strong> operation to query the status of the policy route table. <ul>
+     * <li>If the policy route table is in the Deleting state, the policy route table is being deleted. In this state, you can only query the policy route table and cannot perform other operations.</li>
+     * <li>If the specified policy route table cannot be found, the policy route table is deleted.</li>
      * </ul>
      * </li>
      * </ul>
@@ -1679,11 +1679,11 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p><em>DeleteTransitRouterVbrAttachment</em>* is an asynchronous operation. After you send a request, the system returns a <strong>RequestId</strong> but the VBR connection is not yet deleted. The deletion task continues to run in the background. You can call <strong>ListTransitRouterVbrAttachments</strong> to query the status of the VBR connection. </p>
+     * <p><em>DeleteTransitRouterVbrAttachment</em>* is an asynchronous operation. The system returns a <strong>RequestId</strong>, but the VBR connection is not immediately deleted. The deletion task continues in the background. You can call <strong>ListTransitRouterVbrAttachments</strong> to query the status of the VBR connection. </p>
      * <ul>
-     * <li>If the VBR connection is in the <strong>Detaching</strong> state, the VBR connection is being deleted. In this state, you can only query the VBR connection but cannot perform other operations on it.</li>
-     * <li>If the specified VBR connection cannot be found, the VBR connection is deleted.
-     * When calling the DeleteTransitRouterVbrAttachment operation, make sure that the parameter values you specify are correct. If you specify incorrect parameter values, the system still returns a RequestId but does not delete the VBR connection from the Enterprise Edition transit router.</li>
+     * <li>If the VBR connection is in the <strong>Detaching</strong> state, the VBR connection is being deleted. In this state, you can only query the VBR connection and cannot perform other operations.</li>
+     * <li>If the specified VBR connection cannot be queried, the VBR connection is deleted.
+     * Make sure that the input parameters are correct when you call the DeleteTransitRouterVbrAttachment operation. If the parameters are incorrect, the system still returns a RequestId, but the VBR connection is not deleted from the Enterprise Edition transit router.</li>
      * </ul>
      * 
      * @param request the request parameters of DeleteTransitRouterVbrAttachment  DeleteTransitRouterVbrAttachmentRequest
@@ -1732,6 +1732,9 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Make sure that the parameter values are correct when you call the <strong>DeleteTransitRouterVpnAttachment</strong> operation. If you specify invalid parameters, the operation still returns a <strong>RequestId</strong>, but the VPN connection is not deleted.</p>
+     * 
      * @param request the request parameters of DeleteTransitRouterVpnAttachment  DeleteTransitRouterVpnAttachmentRequest
      * @return DeleteTransitRouterVpnAttachmentResponse
      */
@@ -2027,7 +2030,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>CEN supports different regions for different network instance types. You can specify the ProductType parameter to query the regions supported by CEN for a specific network instance type. If you do not specify the ProductType parameter, the system queries the regions supported by CEN for all network instance types by default.</p>
+     * <p>The regions supported by CEN vary based on the network instance type. You can specify the ProductType parameter to query the regions supported by CEN for a specific network instance type. If you do not specify the ProductType parameter, the system queries the regions supported by CEN for all network instance types by default.</p>
      * 
      * @param request the request parameters of DescribeChildInstanceRegions  DescribeChildInstanceRegionsRequest
      * @return DescribeChildInstanceRegionsResponse
@@ -2288,7 +2291,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>The <strong>DetachCenChildInstance</strong> operation supports detaching only specified network instances from Basic Edition transit routers.</p>
+     * <p>The <strong>DetachCenChildInstance</strong> operation only supports detaching specified network instances from Basic Edition transit routers.</p>
      * 
      * @param request the request parameters of DetachCenChildInstance  DetachCenChildInstanceRequest
      * @return DetachCenChildInstanceResponse
@@ -2384,7 +2387,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>The <strong>DisassociateTransitRouterPolicyTable</strong> operation is asynchronous. The system first returns a request ID, but the transit router policy routing table association is not immediately deleted. The deletion node continues to run in the background. You can invoke the <strong>DescribeTransitRouterPolicyTableAssociations</strong> operation to query the status of the transit router policy routing table association.</p>
+     * <p>The <strong>DisassociateTransitRouterPolicyTable</strong> operation is asynchronous. The system first returns a request ID, but the transit router policy routing table association is not completely deleted. The background deletion node continues to run. You can invoke the <strong>DescribeTransitRouterPolicyTableAssociations</strong> operation to query the status of the transit router policy routing table association.</p>
      * <ul>
      * <li>When the transit router policy routing table association is in the <strong>Dissociating</strong> state, the association is being deleted. In this state, you can only execute query operations and cannot execute other operations.</li>
      * <li>If the <strong>DescribeTransitRouterPolicyTableAssociations</strong> operation cannot query the association between the network instance connection and the transit router policy routing table, the association is successfully dissociated.</li>
@@ -2551,9 +2554,9 @@ public final class DefaultAsyncClient implements AsyncClient {
      * <p>When you call the <strong>ListCenInterRegionTrafficQosPolicies</strong> operation:</p>
      * <ul>
      * <li>Specify at least one of the <strong>TransitRouterId</strong> and <strong>TrafficQosPolicyId</strong> parameters.</li>
-     * <li>If you do not specify a traffic scheduling policy ID (that is, you do not specify the <strong>TrafficQosPolicyId</strong> parameter), the operation returns only the traffic scheduling policy information based on the values of the <strong>TransitRouterId</strong>, <strong>TransitRouterAttachmentId</strong>, <strong>TrafficQosPolicyName</strong>, and <strong>TrafficQosPolicyDescription</strong> parameters. The queue information under the traffic scheduling policy is not returned (that is, the response does not include the <strong>TrafficQosQueues</strong> field).</li>
-     * <li>If you specify a traffic scheduling policy ID (that is, you specify the <strong>TrafficQosPolicyId</strong> parameter), the operation returns the traffic scheduling policy information and the queue information under the traffic scheduling policy (that is, the response includes the <strong>TrafficQosQueues</strong> field). If the <strong>TrafficQosQueues</strong> field is an empty array, only the default queue exists under the traffic scheduling policy.</li>
-     * <li>Make sure that the parameter values you specify are correct. If you specify incorrect parameter values, the operation still returns a RequestId but does not return traffic scheduling policy information.</li>
+     * <li>If you do not specify a traffic scheduling policy ID (that is, you do not specify the <strong>TrafficQosPolicyId</strong> parameter), the operation returns only the information about the traffic scheduling policies based on the <strong>TransitRouterId</strong>, <strong>TransitRouterAttachmentId</strong>, <strong>TrafficQosPolicyName</strong>, and <strong>TrafficQosPolicyDescription</strong> parameters. It does not query the information about the queues under the traffic scheduling policies (that is, the response does not include the <strong>TrafficQosQueues</strong> field).</li>
+     * <li>If you specify a traffic scheduling policy ID (that is, you specify the <strong>TrafficQosPolicyId</strong> parameter), the operation returns the information about the traffic scheduling policy and the queues under the policy (that is, the response includes the <strong>TrafficQosQueues</strong> field). If the <strong>TrafficQosQueues</strong> field is an empty array, it indicates that only the default queue exists under the current traffic scheduling policy.</li>
+     * <li>Make sure that the parameter values you specify are valid. If you specify invalid parameter values, the operation still returns a RequestId, but does not return the information about the traffic scheduling policies.</li>
      * </ul>
      * 
      * @param request the request parameters of ListCenInterRegionTrafficQosPolicies  ListCenInterRegionTrafficQosPoliciesRequest
@@ -2575,8 +2578,8 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>When you call this operation, specify at least one of the following parameters: <strong>TransitRouterId</strong>, <strong>TrafficQosPolicyId</strong>, or <strong>TrafficQosQueueId</strong>.
-     * Make sure that the parameter values you specify are correct. If you specify incorrect parameter values, the system returns a <strong>RequestId</strong> but does not return information about traffic scheduling policies.</p>
+     * <p>When you call this operation, make sure that you specify at least one of the <strong>TransitRouterId</strong>, <strong>TrafficQosPolicyId</strong>, and <strong>TrafficQosQueueId</strong> parameters.
+     * When you call this operation, make sure that the specified parameter values are correct. If you specify invalid parameter values, the operation still returns a <strong>RequestId</strong>, but does not return the information about the traffic scheduling policy.</p>
      * 
      * @param request the request parameters of ListCenInterRegionTrafficQosQueues  ListCenInterRegionTrafficQosQueuesRequest
      * @return ListCenInterRegionTrafficQosQueuesResponse
@@ -2641,11 +2644,11 @@ public final class DefaultAsyncClient implements AsyncClient {
      * <b>description</b> :
      * <h2>Request description</h2>
      * <ul>
-     * <li>RouteMapId: specifies the route map to which the rules to be queried belong.</li>
-     * <li>RouteMapRuleIds: the list of rule IDs to query. This parameter and filter conditions can be used together for matching, and the relationship is OR.</li>
+     * <li>RouteMapId: specifies the ID of the route map whose rules you want to query.</li>
+     * <li>RouteMapRuleIds: the list of rule IDs to query. You can use this parameter together with filter conditions. The logical relationship between them is OR.</li>
      * <li>Filter: the filter conditions. You can filter by attributes such as direction. Supported filter conditions include Status and Direction.</li>
      * <li>DryRun: specifies whether to enable the dry run mode. Default value: false.
-     * You must specify at least one of RouteMapId and RouteMapRuleIds. If both are provided, a joint query is performed based on these two parameters. If only RouteMapId is provided, all rules under the route map are returned. If only RouteMapRuleIds is provided, the details of these rules are returned.</li>
+     * You must specify at least one of RouteMapId and RouteMapRuleIds. If you specify both, the system performs a joint query based on the two parameters. If you specify only RouteMapId, all rules under the route map are returned. If you specify only RouteMapRuleIds, the details of the specified rules are returned.</li>
      * </ul>
      * 
      * @param request the request parameters of ListRouteMapRules  ListRouteMapRulesRequest
@@ -2669,12 +2672,12 @@ public final class DefaultAsyncClient implements AsyncClient {
      * <b>description</b> :
      * <h2>Request description</h2>
      * <ul>
-     * <li><strong>RouteMapIds</strong>: Optional. The IDs of the route maps to query. If you do not specify this parameter, all route maps are queried.</li>
+     * <li><strong>RouteMapIds</strong>: Optional. The list of IDs of one or more route maps to query. If you do not specify this parameter, all route maps are queried by default.</li>
      * <li><strong>Filter</strong>: Optional. The filter conditions used to filter route maps based on specific attributes such as name and direction.</li>
      * <li><strong>ResourceGroupId</strong>: Optional. The ID of the resource group used to further filter the results.</li>
-     * <li><strong>DryRun</strong>: Optional. Specifies whether to perform a dry run.</li>
-     * <li><strong>MaxResults</strong> and <strong>NextToken</strong>: The pagination parameters used to control the number of returned results and retrieve the next page.
-     * Note: If you specify both RouteMapIds and Filter, the logical OR operator is used. A route map that meets either condition is returned.</li>
+     * <li><strong>DryRun</strong>: Optional. Specifies whether to precheck the request without actually performing the operation.</li>
+     * <li><strong>MaxResults</strong> and <strong>NextToken</strong>: Pagination parameters used to control the number of returned results and obtain the next page of data.
+     * Note: When both RouteMapIds and Filter are used, they have an OR relationship. A route map is returned if it meets either condition.</li>
      * </ul>
      * 
      * @param request the request parameters of ListRouteMaps  ListRouteMapsRequest
@@ -2698,11 +2701,11 @@ public final class DefaultAsyncClient implements AsyncClient {
      * <b>description</b> :
      * <p>When you call the ListTagResources operation, you must specify at least one of the <strong>ResourceId.N</strong> and <strong>Tag.N.Key</strong> request parameters:</p>
      * <ul>
-     * <li>If you specify only <strong>ResourceId.N</strong>, the system queries the tags associated with the specified CEN instances.</li>
-     * <li>If you specify only <strong>Tag.N.Key</strong>, the system queries all CEN instances associated with the specified tag key.</li>
-     * <li>If you specify both <strong>ResourceId.N</strong> and <strong>Tag.N.Key</strong>, the system queries the specified tags associated with the specified CEN instances.<ul>
+     * <li>If you specify only <strong>ResourceId.N</strong>, the system queries the tags attached to the specified resources.</li>
+     * <li>If you specify only <strong>Tag.N.Key</strong>, the system queries all resources to which the specified tag key is attached.</li>
+     * <li>If you specify both <strong>ResourceId.N</strong> and <strong>Tag.N.Key</strong>, the system queries the specified tags attached to the specified resources.<ul>
      * <li>Make sure that the values of <strong>ResourceId.N</strong> and <strong>Tag.N.Key</strong> correspond to each other. Otherwise, an empty result is returned.</li>
-     * <li>If you specify multiple tag keys, the logical <strong>AND</strong> relation is applied to the tag keys.</li>
+     * <li>If you specify multiple tag keys, the tag keys are evaluated by using the <strong>AND</strong> logical operator.</li>
      * </ul>
      * </li>
      * </ul>
@@ -2729,8 +2732,8 @@ public final class DefaultAsyncClient implements AsyncClient {
      * <p>When you call the <strong>ListTrafficMarkingPolicies</strong> operation:</p>
      * <ul>
      * <li>You must specify at least one of the <strong>TransitRouterId</strong> and <strong>TrafficMarkingPolicyId</strong> parameters.</li>
-     * <li>If you do not specify a traffic marking policy ID (that is, you do not specify a value for the <strong>TrafficMarkingPolicyId</strong> parameter), the operation returns only the traffic marking policy information based on the values of the <strong>TransitRouterId</strong>, <strong>TrafficMarkingPolicyName</strong>, and <strong>TrafficMarkingPolicyDescription</strong> parameters. The traffic classification rule information under the traffic marking policy is not returned (that is, the response does not contain the <strong>TrafficMatchRules</strong> field).</li>
-     * <li>If you specify a traffic marking policy ID (that is, you specify a value for the <strong>TrafficMarkingPolicyId</strong> parameter), the operation returns the traffic marking policy information and the traffic classification rule information under the traffic marking policy (that is, the response contains the <strong>TrafficMatchRules</strong> field).
+     * <li>If you do not specify the traffic marking policy ID (the <strong>TrafficMarkingPolicyId</strong> parameter), the operation returns only the information about the traffic marking policies based on the <strong>TransitRouterId</strong>, <strong>TrafficMarkingPolicyName</strong>, and <strong>TrafficMarkingPolicyDescription</strong> parameters. The information about the traffic classification rules under the traffic marking policies (the <strong>TrafficMatchRules</strong> field) is not returned.</li>
+     * <li>If you specify the traffic marking policy ID (the <strong>TrafficMarkingPolicyId</strong> parameter), the operation returns the information about the specified traffic marking policy and the traffic classification rules under the policy (the <strong>TrafficMatchRules</strong> field).
      * If the <strong>TrafficMatchRules</strong> field is an empty array, no traffic classification rules exist under the current traffic marking policy.</li>
      * </ul>
      * 
@@ -2948,8 +2951,8 @@ public final class DefaultAsyncClient implements AsyncClient {
      * <b>description</b> :
      * <p>You can query the information about inter-region connections under an Enterprise Edition transit router in the following two ways:</p>
      * <ul>
-     * <li>Query the information about all inter-region connections under the Enterprise Edition transit router by using instance ID of the Enterprise Edition transit router.</li>
-     * <li>Query the information about all inter-region connections under the Enterprise Edition transit router by using instance ID of the Cloud Enterprise Network (CEN) instance and the region ID of the Enterprise Edition transit router.</li>
+     * <li>Query the information about all inter-region connections under the Enterprise Edition transit router by using instance ID of the transit router.</li>
+     * <li>Query the information about all inter-region connections under the Enterprise Edition transit router by using instance ID of the Cloud Enterprise Network (CEN) instance and the region ID of the transit router.</li>
      * </ul>
      * 
      * @param request the request parameters of ListTransitRouterPeerAttachments  ListTransitRouterPeerAttachmentsRequest
@@ -3075,11 +3078,11 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>You can query information about virtual border router (VBR) connections on an Enterprise Edition transit router in the following ways:</p>
+     * <p>You can query the forward and routing information about VBR connections under an Enterprise Edition transit router in the following three ways:</p>
      * <ul>
-     * <li>Query information about all VBR connections on an Enterprise Edition transit router by specifying the transit router instance ID.</li>
-     * <li>Query information about all VBR connections on an Enterprise Edition transit router by specifying the Cloud Enterprise Network (CEN) instance ID and the region ID of the transit router instance.</li>
-     * <li>Query information about a VBR connection by specifying only the TransitRouterAttachmentId parameter.</li>
+     * <li>Query the information about all VBR connections under the instance by using the Enterprise Edition transit router instance ID.</li>
+     * <li>Query the information about all VBR connections under the instance by using the Cloud Enterprise Network (CEN) instance ID and the region ID of the Enterprise Edition transit router instance.</li>
+     * <li>You can perform a parameter query by using only the TransitRouterAttachmentId to query VBR connection information.</li>
      * </ul>
      * 
      * @param request the request parameters of ListTransitRouterVbrAttachments  ListTransitRouterVbrAttachmentsRequest
@@ -3101,11 +3104,11 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>You can query information about VPC connections under an Enterprise Edition transit router in the following three ways:</p>
+     * <p>You can query VPC connections under an Enterprise Edition transit router in the following three ways:</p>
      * <ul>
-     * <li>Query information about all VPC connections under an Enterprise Edition transit router instance by specifying the transit router instance ID.</li>
-     * <li>Query information about all VPC connections under an Enterprise Edition transit router instance by specifying the Cloud Enterprise Network (CEN) instance ID and the region ID of the Enterprise Edition transit router instance.</li>
-     * <li>Query information about all VPC connections in a region by specifying the region ID of the Enterprise Edition transit router instance.</li>
+     * <li>Query all VPC connections under the Enterprise Edition transit router by using the transit router instance ID.</li>
+     * <li>Query all VPC connections under the Enterprise Edition transit router by using the Cloud Enterprise Network (CEN) instance ID and the region ID of the transit router.</li>
+     * <li>Query all VPC connections in a region by using the region ID of the transit router.</li>
      * </ul>
      * 
      * @param request the request parameters of ListTransitRouterVpcAttachments  ListTransitRouterVpcAttachmentsRequest
@@ -3126,6 +3129,15 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <p>When you call the ListTransitRouterVpnAttachments operation, the following three query methods are supported:</p>
+     * <ul>
+     * <li>If you specify only <strong>TransitRouterAttachmentId</strong>, the information about the specified VPN connection is queried.</li>
+     * <li>If you specify only <strong>TransitRouterId</strong>, the information about all VPN connections associated with the transit router is queried.</li>
+     * <li>If you specify <strong>CenId</strong> and <strong>RegionId</strong>, the information about VPN connections in the specified region of the Cloud Enterprise Network (CEN) instance is queried.
+     * Make sure that the parameter values you specify are valid when you call the <strong>ListTransitRouterVpnAttachments</strong> operation. If you specify invalid parameter values, the operation still returns information such as <strong>RequestId</strong>, but the information about the target VPN connections is not returned.</li>
+     * </ul>
+     * 
      * @param request the request parameters of ListTransitRouterVpnAttachments  ListTransitRouterVpnAttachmentsRequest
      * @return ListTransitRouterVpnAttachmentsResponse
      */
@@ -3164,6 +3176,28 @@ public final class DefaultAsyncClient implements AsyncClient {
             return this.handler.execute(params);
         } catch (Exception e) {
             CompletableFuture<ListTransitRoutersResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Invoke this operation to query the details of transit router connections associated with a specified VPC. Transit routers forward routing traffic between networks. When making a request, you must specify the region ID (RegionId) of the transit router and the VPC instance ID (ResourceId). You can use Status and TrInstanceId to filter connections.
+     * This operation supports paging. In a paged query, MaxResults specifies the maximum number of entries to return per page. For the first query, you can omit NextToken or pass an empty character string. If NextToken in the response is not empty, pass it as is in the next request. An empty character string indicates that the query is complete.</p>
+     * 
+     * @param request the request parameters of ListVpcRelatedTransitRouterAttachments  ListVpcRelatedTransitRouterAttachmentsRequest
+     * @return ListVpcRelatedTransitRouterAttachmentsResponse
+     */
+    @Override
+    public CompletableFuture<ListVpcRelatedTransitRouterAttachmentsResponse> listVpcRelatedTransitRouterAttachments(ListVpcRelatedTransitRouterAttachmentsRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("ListVpcRelatedTransitRouterAttachments").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(ListVpcRelatedTransitRouterAttachmentsResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<ListVpcRelatedTransitRouterAttachmentsResponse> future = new CompletableFuture<>();
             future.completeExceptionally(e);
             return future;
         }
@@ -3232,10 +3266,10 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>The <code>ModifyCenRouteMap</code> operation is asynchronous. After you send a request, the system returns a <strong>RequestId</strong> but the routing policy has not been modified yet. The modification task runs in the background. You can call the <code>DescribeCenRouteMaps</code> operation to query the status of the routing policy.</p>
+     * <p>The <code>ModifyCenRouteMap</code> operation is asynchronous. The system returns a <strong>RequestId</strong>, but the route map is not immediately modified. The modification task continues to run in the background. You can call the <code>DescribeCenRouteMaps</code> operation to query the status of the route map.</p>
      * <ul>
-     * <li>If the routing policy is in the <strong>Modifying</strong> state, the routing policy is being modified. In this state, you can only perform query operations.</li>
-     * <li>If the routing policy is in the <strong>Active</strong> state, the routing policy has been modified.</li>
+     * <li>If the route map is in the <strong>Modifying</strong> state, the route map is being modified. In this state, you can only perform query operations.</li>
+     * <li>If the route map is in the <strong>Active</strong> state, the route map is modified.</li>
      * </ul>
      * 
      * @param request the request parameters of ModifyCenRouteMap  ModifyCenRouteMapRequest
@@ -3257,10 +3291,10 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>The <code>ModifyFlowLogAttribute</code> operation is asynchronous. After you call this operation, the system returns a <strong>RequestId</strong>, but the modification has not been completed. The modification continues in the background. You can call the <code>DescribeFlowlogs</code> operation to query the status of the flow log.</p>
+     * <p>The ModifyFlowLogAttribute operation is asynchronous. The system returns a <strong>RequestId</strong>, but the modification is not complete and continues in the background. You can call the DescribeFlowlogs operation to query the status of the flow log.</p>
      * <ul>
-     * <li>If the flow log is in the <strong>Modifying</strong> state, the flow log is being modified. In this state, you can only perform query operations.</li>
-     * <li>If the flow log is in the <strong>Active</strong> state, the flow log has been modified.</li>
+     * <li>When the flow log is in the <strong>Modifying</strong> state, it is being modified. In this state, you can only perform query operations.</li>
+     * <li>When the flow log is in the <strong>Active</strong> state, the modification is complete.</li>
      * </ul>
      * 
      * @param request the request parameters of ModifyFlowLogAttribute  ModifyFlowLogAttributeRequest
@@ -3678,10 +3712,10 @@ public final class DefaultAsyncClient implements AsyncClient {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>Only network instance connections under an Enterprise Edition transit router support changing the associated transit router route table.</li>
-     * <li><strong>ReplaceTransitRouterRouteTableAssociation</strong> is an asynchronous operation. After you send a request, the system returns a <strong>RequestId</strong>, but the transit router route table associated with the network instance connection has not been replaced yet. The replacement task is still running in the background. You can call <strong>ListTransitRouterRouteTableAssociations</strong> to query the association forwarding status between the network instance connection and the new transit router route table.<ul>
-     * <li>If the association forwarding status is <strong>Replacing</strong>, the network instance connection is changing the associated transit router route table. In this state, you can only query the association forwarding relationship between the network instance connection and the transit router route table. You cannot perform other operations.</li>
-     * <li>If the association forwarding status is <strong>Active</strong>, the network instance connection has successfully changed the associated transit router route table.</li>
+     * <li>Only network instance connections on Enterprise Edition transit routers support changing the associated transit router route table.</li>
+     * <li>The <strong>ReplaceTransitRouterRouteTableAssociation</strong> operation is asynchronous. After you call the operation, the system returns a <strong>RequestId</strong>, but the transit router route table associated with the network instance connection is not immediately changed. The system runs a background task to change the association. You can call the <strong>ListTransitRouterRouteTableAssociations</strong> operation to query the association status between the network instance connection and the new transit router route table.<ul>
+     * <li>If the association status is <strong>Replacing</strong>, the transit router route table associated with the network instance connection is being changed. In this state, you can only query the association between the network instance connection and the transit router route table. You cannot perform other operations.</li>
+     * <li>If the association status is <strong>Active</strong>, the transit router route table associated with the network instance connection is successfully changed.</li>
      * </ul>
      * </li>
      * </ul>
@@ -3705,22 +3739,22 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Cloud services refer to Alibaba Cloud products that provide services by using the cloud service CIDR block 100.64.0.0/10, such as Object Storage Service (OSS), Simple Log Service (SLS), and Data Transmission Service (DTS). If your on-premises network needs to access cloud services, you must load the virtual border router (VBR) instance that handles routing or the Cloud Connect Network (CCN) instance associated with the on-premises network to a Cloud Enterprise Network (CEN) instance. You must also load a VPC-connected instance in the region where the cloud services are deployed to the CEN instance. After the instances are loaded, your on-premises network can access the VPC-connected instance in the region where the cloud services are deployed through the CEN instance, and then access the cloud services through the VPC-connected instance.</p>
+     * <p>Cloud services refer to Alibaba Cloud services that use the 100.64.0.0/10 CIDR block, such as Object Storage Service (OSS), Simple Log Service (SLS), and Data Transmission Service (DTS). If your on-premises network needs to access a cloud service, you must load the virtual border routing device (VBR) instance or Cloud Connect Network (CCN) instance associated with the on-premises network to a Cloud Enterprise Network (CEN) instance, and load a VPC-connected instance in the region where the cloud service is deployed to the CEN instance. After the instances are loaded, your on-premises network can access the VPC-connected instance in the region of the cloud service through the CEN instance, and then access the cloud service through the VPC-connected instance.</p>
      * <ul>
-     * <li>Limits: This operation is applicable only to Basic Edition transit routers that forward traffic. An on-premises network associated with a VBR instance can access only cloud services in the same region through the CEN instance.
-     *   For example, if the cloud services are deployed in the China (Beijing) region, only the on-premises networks associated with VBR instances in the China (Beijing) region can access the cloud services.</li>
-     * <li>The <strong>ResolveAndRouteServiceInCen</strong> operation is asynchronous. After you invoke this operation, the system returns a <strong>RequestId</strong>, but the cloud service configurations are not completely added. The addition task is still running in the background. You can invoke the <strong>DescribeRouteServicesInCen</strong> operation to query the status of the cloud services. <ul>
-     * <li>If the cloud services are in the <strong>Creating</strong> state, the cloud service configurations are being added. In this state, you can only execute query operations on the cloud service configurations and cannot execute other operations.</li>
-     * <li>If the cloud services are in the <strong>Active</strong> state, the cloud service configurations are added.</li>
-     * <li>If the cloud services are in the <strong>Failed</strong> state, the cloud service configurations fail to be added.</li>
+     * <li>Limits: This operation is applicable only to Basic Edition transit routers. An on-premises network associated with a VBR instance can access only cloud services in the same region through the CEN instance.
+     *   For example, if the cloud service is deployed in the China (Beijing) region, only the on-premises networks associated with VBR instances in the China (Beijing) region can access the cloud service.</li>
+     * <li>The <strong>ResolveAndRouteServiceInCen</strong> operation is asynchronous. After you invoke this operation, the system returns a <strong>RequestId</strong>, but the cloud service configuration is not yet added. The system continues to process the addition node in the background. You can invoke the <strong>DescribeRouteServicesInCen</strong> operation to query the status of the cloud service. <ul>
+     * <li>If the cloud service is in the <strong>Creating</strong> state, the cloud service configuration is being added. In this state, you can only execute query operations on the cloud service configuration and cannot execute other operations.</li>
+     * <li>If the cloud service is in the <strong>Active</strong> state, the cloud service configuration is added.</li>
+     * <li>If the cloud service is in the <strong>Failed</strong> state, the cloud service configuration fails to be added.</li>
      * </ul>
      * </li>
      * </ul>
      * <h3>Before you begin</h3>
      * <p>Before you invoke the ResolveAndRouteServiceInCen operation, make sure that the following conditions are met:</p>
      * <ul>
-     * <li>The VBR or CCN instance that has network connectivity to your on-premises network is loaded to the CEN instance.</li>
-     * <li>A VPC-connected instance in the region where the cloud services are deployed is loaded to the CEN instance. For more information, see <a href="https://help.aliyun.com/document_detail/65902.html">AttachCenChildInstance</a>.</li>
+     * <li>The VBR or CCN instance with network connectivity to your on-premises network is loaded to the CEN instance.</li>
+     * <li>A VPC-connected instance in the region where the cloud service is deployed is loaded to the CEN instance. For more information, see <a href="https://help.aliyun.com/document_detail/65902.html">AttachCenChildInstance</a>.</li>
      * </ul>
      * 
      * @param request the request parameters of ResolveAndRouteServiceInCen  ResolveAndRouteServiceInCenRequest
@@ -3742,16 +3776,16 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>The <code>RevokeInstanceFromTransitRouter</code> operation only supports revoking the permissions that allow a transit router to connect to cross-account Virtual Private Cloud (VPC) instances, Virtual Border Router (VBR) instances, IPsec connections, and Express Connect Router (ECR) instances.
-     * To revoke the permissions that allow a transit router to connect to a cross-account Cloud Connect Network (CCN) instance, call the <a href="https://help.aliyun.com/document_detail/126142.html">RevokeInstanceFromCbn</a> operation.</p>
+     * <p>The <code>RevokeInstanceFromTransitRouter</code> operation only supports revoking the permissions for a transit router to connect to cross-account virtual private cloud (VPC) instances, virtual border router (VBR) instances, IPsec connections, and Express Connect Router (ECR) instances.
+     * To revoke the permissions for a transit router to connect to a cross-account Cloud Connect Network (CCN) instance, call the <a href="https://help.aliyun.com/document_detail/126142.html">RevokeInstanceFromCbn</a> operation.</p>
      * <h3>Before you begin</h3>
-     * <p>Before you call the <code>RevokeInstanceFromTransitRouter</code> operation, make sure that the connection between the transit router and the VPC-connected instance is deleted.</p>
+     * <p>Before you call the <code>RevokeInstanceFromTransitRouter</code> operation, make sure that the VPC-connected instance is detached from the transit router.</p>
      * <ul>
-     * <li>To delete the connection between an Enterprise Edition transit router and a VPC instance, see <a href="https://help.aliyun.com/document_detail/261220.html">DeleteTransitRouterVpcAttachment</a>.</li>
-     * <li>To delete the connection between an Enterprise Edition transit router and a VBR instance, see <a href="https://help.aliyun.com/document_detail/261223.html">DeleteTransitRouterVbrAttachment</a>.</li>
-     * <li>To delete the connection between an Enterprise Edition transit router and an IPsec connection, see <a href="https://help.aliyun.com/document_detail/443992.html">DeleteTransitRouterVpnAttachment</a>.</li>
-     * <li>To delete the connection between an Enterprise Edition transit router and an ECR instance, see <a href="https://help.aliyun.com/document_detail/443992.html">DeleteTransitRouterEcrAttachment</a>.</li>
-     * <li>To delete the connection between a Basic Edition transit router and a VPC-connected instance, see <a href="https://help.aliyun.com/document_detail/65915.html">DetachCenChildInstance</a>.</li>
+     * <li>To detach a VPC instance from an Enterprise Edition transit router, see <a href="https://help.aliyun.com/document_detail/261220.html">DeleteTransitRouterVpcAttachment</a>.</li>
+     * <li>To detach a VBR instance from an Enterprise Edition transit router, see <a href="https://help.aliyun.com/document_detail/261223.html">DeleteTransitRouterVbrAttachment</a>.</li>
+     * <li>To detach an IPsec connection from an Enterprise Edition transit router, see <a href="https://api.aliyun.com/document/Cbn/2017-09-12/DeleteTransitRouterVpnAttachment">DeleteTransitRouterVpnAttachment</a>.</li>
+     * <li>To detach an ECR instance from an Enterprise Edition transit router, see <a href="https://help.aliyun.com/document_detail/2715447.html">DeleteTransitRouterEcrAttachment</a>.</li>
+     * <li>To detach a VPC-connected instance from a Basic Edition transit router, see <a href="https://help.aliyun.com/document_detail/65915.html">DetachCenChildInstance</a>.</li>
      * </ul>
      * 
      * @param request the request parameters of RevokeInstanceFromTransitRouter  RevokeInstanceFromTransitRouterRequest
@@ -4003,7 +4037,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>The <code>UpdateRouteMap</code> operation is asynchronous. After you call this operation, the system returns a <strong>RequestId</strong>, but the route map is not immediately updated. The update task continues to run in the background. You can call the <code>ListRouteMaps</code> operation to query the status of the route map.</p>
+     * <p>The <code>UpdateRouteMap</code> operation is asynchronous. After you call this operation, the system returns a <strong>RequestId</strong>, but the route map is not immediately updated. The update task runs in the background. You can call the <code>ListRouteMaps</code> operation to query the status of the route map.</p>
      * <ul>
      * <li>If the route map is in the <strong>Updating</strong> state, the route map is being updated. In this state, you can only perform query operations.</li>
      * <li>If the route map is in the <strong>Active</strong> state, the route map is updated.</li>
@@ -4030,10 +4064,10 @@ public final class DefaultAsyncClient implements AsyncClient {
      * <b>description</b> :
      * <h2>Request description</h2>
      * <ul>
-     * <li><code>RouteMapRuleId</code> specifies the route map rule to be updated.</li>
-     * <li><code>Name</code>, <code>Description</code>, and <code>Priority</code> are used to update the name, description, and priority of the rule. Rule priorities under the same route map must be unique.</li>
-     * <li><code>MatchConditions</code> is used to update the match conditions of the rule, and <code>SetActions</code> is used to update the actions to be executed after a route meets the match conditions.</li>
-     * <li><code>DryRun</code> is an optional parameter used to precheck the request without actually updating the route map rule.</li>
+     * <li>RouteMapRuleId specifies the route map rule to update.</li>
+     * <li>Name, Description, and Priority are used to update the name, description, and priority of the rule. Rule priorities under the same route map must be unique.</li>
+     * <li>MatchConditions is used to update the match conditions of the rule, and SetActions is used to update the actions to perform when a route meets the match conditions.</li>
+     * <li>DryRun is an optional parameter used to precheck the request without actually updating the route map rule.</li>
      * </ul>
      * 
      * @param request the request parameters of UpdateRouteMapRule  UpdateRouteMapRuleRequest

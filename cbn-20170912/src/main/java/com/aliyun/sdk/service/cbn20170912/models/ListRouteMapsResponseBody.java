@@ -117,10 +117,10 @@ public class ListRouteMapsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The token that is used to retrieve the next page of results. Valid values:</p>
+         * <p>The token for the next query. Valid values:</p>
          * <ul>
-         * <li>If NextToken is empty, no subsequent query is to be sent.</li>
-         * <li>If NextToken is returned, the value indicates the token used to start the next query.</li>
+         * <li>If <strong>NextToken</strong> is empty, no next query is available.</li>
+         * <li>If <strong>NextToken</strong> returns a value, the value is the token for the next query.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -132,7 +132,7 @@ public class ListRouteMapsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the request.</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>B2063B16-852B-5B66-B73D-4ED4D1A5E5C2</p>
@@ -143,7 +143,7 @@ public class ListRouteMapsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The information about the route maps.</p>
+         * <p>The route map information.</p>
          */
         public Builder routeMaps(java.util.List<RouteMaps> routeMaps) {
             this.routeMaps = routeMaps;
@@ -406,7 +406,7 @@ public class ListRouteMapsResponseBody extends TeaModel {
 
             /**
              * <p>The time when the route map was created.</p>
-             * <p>The time follows the ISO 8601 standard in the <code>YYYY-MM-DDThh:mmZ</code> format. The time is displayed in UTC.</p>
+             * <p>The time is displayed in UTC and follows the ISO 8601 standard in the YYYY-MM-DDThh:mmZ format.</p>
              * <p>Use the UTC time format: yyyy-MM-ddTHH:mm:ssZ</p>
              * 
              * <strong>example:</strong>
@@ -429,10 +429,10 @@ public class ListRouteMapsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The direction of the route map. Valid values: </p>
+             * <p>The direction of the route map. Valid values:</p>
              * <ul>
-             * <li><strong>Inbound</strong>: inbound.</li>
-             * <li><strong>Outbound</strong>: outbound.</li>
+             * <li>Inbound: inbound.</li>
+             * <li>Outbound: outbound.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -490,10 +490,10 @@ public class ListRouteMapsResponseBody extends TeaModel {
             /**
              * <p>The status of the route map. Valid values:</p>
              * <ul>
-             * <li><strong>Creating</strong>: creating.</li>
-             * <li><strong>Updating</strong>: updating.</li>
-             * <li><strong>Active</strong>: active.</li>
-             * <li><strong>Deleting</strong>: deleting.</li>
+             * <li><strong>Creating</strong>: The route map is being created.</li>
+             * <li><strong>Updating</strong>: The route map is being updated.</li>
+             * <li><strong>Active</strong>: The route map is available.</li>
+             * <li><strong>Deleting</strong>: The route map is being deleted.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -513,8 +513,8 @@ public class ListRouteMapsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The version number of the route map configuration.
-             * The version number increases each time the route map and its associated route map rules are modified.</p>
+             * <p>The version number of the route map configuration.</p>
+             * <p>The version number increases each time the route map and its associated route map rules are modified.</p>
              * 
              * <strong>example:</strong>
              * <p>7</p>

@@ -208,7 +208,7 @@ public class ResolveAndRouteServiceInCenRequest extends Request {
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>cn-hangzhou</p>
+         * <p>[&quot;cn-hangzhou&quot;]</p>
          */
         public Builder accessRegionIds(java.util.List<String> accessRegionIds) {
             this.putQueryParameter("AccessRegionIds", accessRegionIds);
@@ -217,7 +217,7 @@ public class ResolveAndRouteServiceInCenRequest extends Request {
         }
 
         /**
-         * <p>The instance ID of the CEN.</p>
+         * <p>The instance ID of the Cloud Enterprise Network (CEN).</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

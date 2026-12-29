@@ -131,9 +131,9 @@ public class ModifyTransitRouterCapacityReservationsRequest extends Request {
 
         /**
          * <p>The client token that is used to ensure the idempotence of the request.</p>
-         * <p>You can generate the token on your client to ensure that the token is unique across different requests. The client token only supports ASCII characters.</p>
+         * <p>You can generate the token value on your client and ensure that the value is unique across different requests. The client token can contain only ASCII characters.</p>
          * <blockquote>
-         * <p>If you do not specify this parameter, the system automatically uses the request ID of the API request as the client token. The request ID may be different for each API request.</p>
+         * <p>If you do not specify this parameter, the system automatically uses the RequestId of the API request as the client token. The RequestId of each API request may be different.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -146,7 +146,7 @@ public class ModifyTransitRouterCapacityReservationsRequest extends Request {
         }
 
         /**
-         * <p>The deployment set information for the capacity reservation.</p>
+         * <p>The deployment sets specified for the capacity reservation.</p>
          */
         public Builder deploymentSets(java.util.List<DeploymentSets> deploymentSets) {
             String deploymentSetsShrink = shrink(deploymentSets, "DeploymentSets", "json");
@@ -156,7 +156,7 @@ public class ModifyTransitRouterCapacityReservationsRequest extends Request {
         }
 
         /**
-         * <p>The reserved capacity for each zone in the capacity reservation.</p>
+         * <p>The reserved capacity information for each zone.</p>
          */
         public Builder minimumTransitRouterCapacities(java.util.List<MinimumTransitRouterCapacities> minimumTransitRouterCapacities) {
             String minimumTransitRouterCapacitiesShrink = shrink(minimumTransitRouterCapacities, "MinimumTransitRouterCapacities", "json");
@@ -166,7 +166,7 @@ public class ModifyTransitRouterCapacityReservationsRequest extends Request {
         }
 
         /**
-         * <p>Cancels capacity reservations.</p>
+         * <p>The capacity reservations to be canceled.</p>
          */
         public Builder resetCapacityReservations(java.util.List<ResetCapacityReservations> resetCapacityReservations) {
             String resetCapacityReservationsShrink = shrink(resetCapacityReservations, "ResetCapacityReservations", "json");
@@ -176,7 +176,7 @@ public class ModifyTransitRouterCapacityReservationsRequest extends Request {
         }
 
         /**
-         * <p>The ID of the transit router instance for forward routing.</p>
+         * <p>The transit router instance ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -257,7 +257,7 @@ public class ModifyTransitRouterCapacityReservationsRequest extends Request {
             } 
 
             /**
-             * <p>The ID of the deployment set instance used.</p>
+             * <p>The deployment set instance ID used.</p>
              * 
              * <strong>example:</strong>
              * <p>ds-badxcs*****</p>
@@ -270,7 +270,7 @@ public class ModifyTransitRouterCapacityReservationsRequest extends Request {
             /**
              * <p>The zone for which to modify the deployment set of the capacity reservation.</p>
              * <ul>
-             * <li>To cancel the deployment set, specify the zone and leave the deployment set ID empty.</li>
+             * <li>To remove the deployment set, specify the zone and leave the deployment set ID empty.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -398,7 +398,7 @@ public class ModifyTransitRouterCapacityReservationsRequest extends Request {
             } 
 
             /**
-             * <p>The reserved capacity for the specified zone.</p>
+             * <p>The reserved capacity information for the specified zone.</p>
              */
             public Builder dataProcessGbps(DataProcessGbps dataProcessGbps) {
                 this.dataProcessGbps = dataProcessGbps;
@@ -406,7 +406,7 @@ public class ModifyTransitRouterCapacityReservationsRequest extends Request {
             }
 
             /**
-             * <p>The ID of the zone.</p>
+             * <p>The zone ID for the capacity reservation.</p>
              * 
              * <strong>example:</strong>
              * <p>cn-shanghai-l</p>

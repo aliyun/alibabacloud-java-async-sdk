@@ -87,8 +87,7 @@ public class DescribeTransitRouterPolicyTableAssociationsRequest extends Request
         } 
 
         /**
-         * <p>The information about filter conditions. </p>
-         * <p>You can specify up to five filter conditions at a time.</p>
+         * <p>The information about the filter conditions. You can specify up to five filter conditions at a time.</p>
          */
         public Builder filter(java.util.List<Filter> filter) {
             this.putQueryParameter("Filter", filter);
@@ -97,7 +96,7 @@ public class DescribeTransitRouterPolicyTableAssociationsRequest extends Request
         }
 
         /**
-         * <p>The number of entries to return per page in a paginated query. Valid values: 1 to 100.</p>
+         * <p>The number of entries to return per page in a paged query. Valid values: 1 to 100.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -112,7 +111,7 @@ public class DescribeTransitRouterPolicyTableAssociationsRequest extends Request
          * <p>The token for the next query. Valid values:</p>
          * <ul>
          * <li>If <strong>NextToken</strong> is empty, it indicates that no next query is available.</li>
-         * <li>If <strong>NextToken</strong> returns a value, the value is the token for the next query.</li>
+         * <li>If <strong>NextToken</strong> returns a value, the value indicates the token used to start the next query.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -186,11 +185,11 @@ public class DescribeTransitRouterPolicyTableAssociationsRequest extends Request
             /**
              * <p>The filter condition. Valid values:</p>
              * <ul>
-             * <li><strong>PolicyTableId</strong>: The instance ID of the policy routing table.</li>
-             * <li><strong>AttachmentId</strong>: The instance ID of the network connectivity instance.</li>
-             * <li><strong>AssociationId</strong>: The instance ID of the policy routing table associate relationship.</li>
+             * <li><strong>PolicyTableId</strong>: the ID of the policy route table.</li>
+             * <li><strong>AttachmentId</strong>: the instance ID of the network connectivity instance.</li>
+             * <li><strong>AssociationId</strong>: the ID of the instance to associate with the policy route table.</li>
              * </ul>
-             * <p>By default, multiple filter conditions are connected by the <strong>AND</strong> operator. A match is found only when all filter conditions are met.</p>
+             * <p>By default, multiple filter conditions are evaluated by using the <strong>AND</strong> operator. Only the resources that match all filter conditions are returned.</p>
              * <p>You can specify up to five filter conditions at a time.</p>
              * 
              * <strong>example:</strong>
@@ -203,8 +202,8 @@ public class DescribeTransitRouterPolicyTableAssociationsRequest extends Request
 
             /**
              * <p>The value of the filter condition.</p>
-             * <p>Specify the filter value based on <strong>Key</strong>. You can specify multiple filter values for a single <strong>Key</strong>. Multiple filter values are connected by the <strong>OR</strong> operator. A match is found when any of the filter values is met.</p>
-             * <p>You can specify up to five filter values for a single filter condition.</p>
+             * <p>Specify the value based on the <strong>Key</strong>. You can specify multiple values for a <strong>Key</strong>. Multiple values are evaluated by using the <strong>OR</strong> operator. If a resource matches one of the values, the resource matches the filter condition.</p>
+             * <p>You can specify up to five values for a filter condition.</p>
              */
             public Builder value(java.util.List<String> value) {
                 this.value = value;

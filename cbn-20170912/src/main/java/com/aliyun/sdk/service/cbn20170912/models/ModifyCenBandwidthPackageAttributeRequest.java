@@ -158,10 +158,10 @@ public class ModifyCenBandwidthPackageAttributeRequest extends Request {
 
         /**
          * <p>The new description of the bandwidth plan instance.  </p>
-         * <p>The description can be empty or 1 to 256 characters in length and cannot start with http:// or https://.</p>
+         * <p>The description can be empty or 1 to 256 characters in length. It cannot start with http:// or https://.</p>
          * 
          * <strong>example:</strong>
-         * <p>Bandwidth package</p>
+         * <p>Bandwidth plan</p>
          */
         public Builder description(String description) {
             this.putQueryParameter("Description", description);
@@ -171,7 +171,7 @@ public class ModifyCenBandwidthPackageAttributeRequest extends Request {
 
         /**
          * <p>The new name of the bandwidth plan instance.</p>
-         * <p>The name can be empty or 1 to 128 characters in length and cannot start with http:// or https://.</p>
+         * <p>The name can be empty or 1 to 128 characters in length. It cannot start with http:// or https://.</p>
          * 
          * <strong>example:</strong>
          * <p>test</p>

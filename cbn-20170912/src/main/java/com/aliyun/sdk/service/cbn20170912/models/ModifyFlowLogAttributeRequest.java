@@ -201,7 +201,7 @@ public class ModifyFlowLogAttributeRequest extends Request {
         } 
 
         /**
-         * <p>The Cloud Enterprise Network (CEN) instance ID.</p>
+         * <p>The instance ID of the Cloud Enterprise Network (CEN).</p>
          * 
          * <strong>example:</strong>
          * <p>cen-7qthudw0ll6jmc****</p>
@@ -214,9 +214,9 @@ public class ModifyFlowLogAttributeRequest extends Request {
 
         /**
          * <p>The client token that is used to ensure the idempotence of the request.</p>
-         * <p>You can use the client to generate the token, but you must make sure that the token is unique among different requests. The ClientToken value can contain only ASCII characters.</p>
+         * <p>You can generate a parameter value on your client to ensure that the value is unique across different requests. The ClientToken parameter supports only ASCII characters.</p>
          * <blockquote>
-         * <p>If you do not specify this parameter, the system uses the <strong>RequestId</strong> of the API request as the <strong>ClientToken</strong>. The <strong>RequestId</strong> may be different for each API request.</p>
+         * <p>If you do not specify this parameter, the system automatically uses the RequestId of the API request as the ClientToken. The RequestId of each API request may be different.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -230,7 +230,7 @@ public class ModifyFlowLogAttributeRequest extends Request {
 
         /**
          * <p>The new description of the flow log.</p>
-         * <p>The description can be empty or 1 to 256 characters in length and cannot start with http:// or https://.</p>
+         * <p>The description can be empty or 1 to 256 characters in length. It cannot start with http:// or https://.</p>
          * 
          * <strong>example:</strong>
          * <p>myFlowlog</p>
@@ -242,7 +242,7 @@ public class ModifyFlowLogAttributeRequest extends Request {
         }
 
         /**
-         * <p>The flow log ID.</p>
+         * <p>The ID of the flow log.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -256,7 +256,7 @@ public class ModifyFlowLogAttributeRequest extends Request {
 
         /**
          * <p>The new name of the flow log.</p>
-         * <p>The name can be empty or 1 to 128 characters in length and cannot start with http:// or https://.</p>
+         * <p>The name can be empty or 1 to 128 characters in length. It cannot start with http:// or https://.</p>
          * 
          * <strong>example:</strong>
          * <p>myFlowlog</p>
@@ -268,7 +268,7 @@ public class ModifyFlowLogAttributeRequest extends Request {
         }
 
         /**
-         * <p>The capture window duration for the flow log. Unit: seconds. Valid values: <strong>60</strong> or <strong>600</strong>. Default value: <strong>600</strong>.</p>
+         * <p>The duration of the capture window for the flow log to capture traffic. Unit: seconds. Valid values: <strong>60</strong> and <strong>600</strong>. Default value: <strong>600</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>600</p>
@@ -299,7 +299,7 @@ public class ModifyFlowLogAttributeRequest extends Request {
 
         /**
          * <p>The region ID of the flow log.</p>
-         * <p>You can call the <a href="https://help.aliyun.com/document_detail/132080.html">DescribeChildInstanceRegions</a> operation to query the region ID.</p>
+         * <p>You can call the <a href="https://help.aliyun.com/document_detail/132080.html">DescribeChildInstanceRegions</a> operation to query region IDs.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

@@ -106,7 +106,10 @@ public class ListTransitRouterVpnAttachmentsResponseBody extends TeaModel {
         } 
 
         /**
-         * MaxResults.
+         * <p>The number of entries returned per page in a paging query.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>20</p>
          */
         public Builder maxResults(Integer maxResults) {
             this.maxResults = maxResults;
@@ -114,7 +117,14 @@ public class ListTransitRouterVpnAttachmentsResponseBody extends TeaModel {
         }
 
         /**
-         * NextToken.
+         * <p>The token that is used for the next query. Valid values:</p>
+         * <ul>
+         * <li>If <strong>NextToken</strong> is empty, no next query is required.</li>
+         * <li>If <strong>NextToken</strong> is returned, the value indicates the token that is used to start the next query.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>FFmyTO70tTpLG6I3FmYAXGKPd****</p>
          */
         public Builder nextToken(String nextToken) {
             this.nextToken = nextToken;
@@ -122,7 +132,10 @@ public class ListTransitRouterVpnAttachmentsResponseBody extends TeaModel {
         }
 
         /**
-         * RequestId.
+         * <p>The request ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>3D5530D2-3BBB-524E-8E98-59AB06A250E4</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -130,7 +143,10 @@ public class ListTransitRouterVpnAttachmentsResponseBody extends TeaModel {
         }
 
         /**
-         * TotalCount.
+         * <p>The total number of entries.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
          */
         public Builder totalCount(Integer totalCount) {
             this.totalCount = totalCount;
@@ -138,7 +154,7 @@ public class ListTransitRouterVpnAttachmentsResponseBody extends TeaModel {
         }
 
         /**
-         * TransitRouterAttachments.
+         * <p>The list of VPN connections.</p>
          */
         public Builder transitRouterAttachments(java.util.List<TransitRouterAttachments> transitRouterAttachments) {
             this.transitRouterAttachments = transitRouterAttachments;
@@ -204,7 +220,10 @@ public class ListTransitRouterVpnAttachmentsResponseBody extends TeaModel {
             } 
 
             /**
-             * Key.
+             * <p>The tag key.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>test</p>
              */
             public Builder key(String key) {
                 this.key = key;
@@ -212,7 +231,10 @@ public class ListTransitRouterVpnAttachmentsResponseBody extends TeaModel {
             }
 
             /**
-             * Value.
+             * <p>The tag value.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>value_A1</p>
              */
             public Builder value(String value) {
                 this.value = value;
@@ -266,7 +288,11 @@ public class ListTransitRouterVpnAttachmentsResponseBody extends TeaModel {
             } 
 
             /**
-             * ZoneId.
+             * <p>The zone ID.</p>
+             * <p>You can call the <a href="https://help.aliyun.com/document_detail/36064.html">DescribeZones</a> operation to query the information about the zone that corresponds to the zone ID.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>cn-hangzhou-h</p>
              */
             public Builder zoneId(String zoneId) {
                 this.zoneId = zoneId;
@@ -515,7 +541,14 @@ public class ListTransitRouterVpnAttachmentsResponseBody extends TeaModel {
             } 
 
             /**
-             * AutoPublishRouteEnabled.
+             * <p>Specifies whether to allow the transit router instance, which is used to forward traffic and manage routing, to automatically publish route entry to the IPsec connection. Valid values:</p>
+             * <ul>
+             * <li><strong>true</strong>: Yes.</li>
+             * <li><strong>false</strong>: No.</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>true</p>
              */
             public Builder autoPublishRouteEnabled(Boolean autoPublishRouteEnabled) {
                 this.autoPublishRouteEnabled = autoPublishRouteEnabled;
@@ -523,7 +556,10 @@ public class ListTransitRouterVpnAttachmentsResponseBody extends TeaModel {
             }
 
             /**
-             * CenId.
+             * <p>The instance ID of the Cloud Enterprise Network (CEN).</p>
+             * 
+             * <strong>example:</strong>
+             * <p>cen-j3jzhw1zpau2km****</p>
              */
             public Builder cenId(String cenId) {
                 this.cenId = cenId;
@@ -531,7 +567,11 @@ public class ListTransitRouterVpnAttachmentsResponseBody extends TeaModel {
             }
 
             /**
-             * ChargeType.
+             * <p>The billing method of the VPN connection.</p>
+             * <p>Set the value to POSTPAY, which indicates pay-as-you-go.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>POSTPAY</p>
              */
             public Builder chargeType(String chargeType) {
                 this.chargeType = chargeType;
@@ -539,7 +579,11 @@ public class ListTransitRouterVpnAttachmentsResponseBody extends TeaModel {
             }
 
             /**
-             * CreationTime.
+             * <p>The time when the VPN connection was created.</p>
+             * <p>The time follows the ISO 8601 standard in the YYYY-MM-DDThh:mmZ format. The time is displayed in UTC.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>2022-07-08T08:45Z</p>
              */
             public Builder creationTime(String creationTime) {
                 this.creationTime = creationTime;
@@ -547,7 +591,14 @@ public class ListTransitRouterVpnAttachmentsResponseBody extends TeaModel {
             }
 
             /**
-             * OrderType.
+             * <p>The payer of the network instance. Valid values:</p>
+             * <ul>
+             * <li><strong>PayByCenOwner</strong>: The Alibaba Cloud account to which the CEN instance belongs pays the fees.</li>
+             * <li><strong>PayByResourceOwner</strong>: The Alibaba Cloud account to which the network instance belongs pays the fees.</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>PayByCenOwner</p>
              */
             public Builder orderType(String orderType) {
                 this.orderType = orderType;
@@ -555,7 +606,11 @@ public class ListTransitRouterVpnAttachmentsResponseBody extends TeaModel {
             }
 
             /**
-             * ResourceType.
+             * <p>The resource type of the VPN connection.</p>
+             * <p>Set the value to <strong>VPN</strong>, which indicates that the transit router is connected to an IPsec connection.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>VPN</p>
              */
             public Builder resourceType(String resourceType) {
                 this.resourceType = resourceType;
@@ -563,7 +618,15 @@ public class ListTransitRouterVpnAttachmentsResponseBody extends TeaModel {
             }
 
             /**
-             * Status.
+             * <p>The status of the VPN connection. Valid values:</p>
+             * <ul>
+             * <li><strong>Attached</strong>: Attached.</li>
+             * <li><strong>Attaching</strong>: Attaching.</li>
+             * <li><strong>Detaching</strong>: Detaching.</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>Attached</p>
              */
             public Builder status(String status) {
                 this.status = status;
@@ -571,7 +634,7 @@ public class ListTransitRouterVpnAttachmentsResponseBody extends TeaModel {
             }
 
             /**
-             * Tags.
+             * <p>The list of tags.</p>
              */
             public Builder tags(java.util.List<Tags> tags) {
                 this.tags = tags;
@@ -579,7 +642,10 @@ public class ListTransitRouterVpnAttachmentsResponseBody extends TeaModel {
             }
 
             /**
-             * TransitRouterAttachmentDescription.
+             * <p>The description of the VPN connection.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>desctest</p>
              */
             public Builder transitRouterAttachmentDescription(String transitRouterAttachmentDescription) {
                 this.transitRouterAttachmentDescription = transitRouterAttachmentDescription;
@@ -587,7 +653,10 @@ public class ListTransitRouterVpnAttachmentsResponseBody extends TeaModel {
             }
 
             /**
-             * TransitRouterAttachmentId.
+             * <p>The ID of the VPN connection.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>tr-attach-a6p8voaodog5c0****</p>
              */
             public Builder transitRouterAttachmentId(String transitRouterAttachmentId) {
                 this.transitRouterAttachmentId = transitRouterAttachmentId;
@@ -595,7 +664,10 @@ public class ListTransitRouterVpnAttachmentsResponseBody extends TeaModel {
             }
 
             /**
-             * TransitRouterAttachmentName.
+             * <p>The name of the VPN connection.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>nametest</p>
              */
             public Builder transitRouterAttachmentName(String transitRouterAttachmentName) {
                 this.transitRouterAttachmentName = transitRouterAttachmentName;
@@ -603,7 +675,10 @@ public class ListTransitRouterVpnAttachmentsResponseBody extends TeaModel {
             }
 
             /**
-             * TransitRouterId.
+             * <p>The instance ID of the transit router, which is used to forward traffic and manage routing.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>tr-p0wm740vjnbaprv0m****</p>
              */
             public Builder transitRouterId(String transitRouterId) {
                 this.transitRouterId = transitRouterId;
@@ -611,7 +686,10 @@ public class ListTransitRouterVpnAttachmentsResponseBody extends TeaModel {
             }
 
             /**
-             * VpnId.
+             * <p>The ID of the IPsec connection.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>vco-p0wtu1xgd0l7fjo7k****</p>
              */
             public Builder vpnId(String vpnId) {
                 this.vpnId = vpnId;
@@ -619,7 +697,10 @@ public class ListTransitRouterVpnAttachmentsResponseBody extends TeaModel {
             }
 
             /**
-             * VpnOwnerId.
+             * <p>The ID of the Alibaba Cloud account to which the IPsec connection belongs.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1210123456123456</p>
              */
             public Builder vpnOwnerId(Long vpnOwnerId) {
                 this.vpnOwnerId = vpnOwnerId;
@@ -627,7 +708,11 @@ public class ListTransitRouterVpnAttachmentsResponseBody extends TeaModel {
             }
 
             /**
-             * VpnRegionId.
+             * <p>The region ID of the IPsec connection.</p>
+             * <p>You can call the <a href="https://help.aliyun.com/document_detail/36063.html">DescribeRegions</a> operation to query region IDs.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>cn-hangzhou</p>
              */
             public Builder vpnRegionId(String vpnRegionId) {
                 this.vpnRegionId = vpnRegionId;
@@ -635,7 +720,7 @@ public class ListTransitRouterVpnAttachmentsResponseBody extends TeaModel {
             }
 
             /**
-             * Zones.
+             * <p>The list of zones where the VPN connection is deployed.</p>
              */
             public Builder zones(java.util.List<Zones> zones) {
                 this.zones = zones;

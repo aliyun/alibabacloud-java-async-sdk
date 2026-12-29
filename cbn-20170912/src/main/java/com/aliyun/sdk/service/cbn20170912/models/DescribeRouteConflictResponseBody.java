@@ -117,7 +117,7 @@ public class DescribeRouteConflictResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The number of entries returned per page in a paged query. This parameter is used for paging.</p>
+         * <p>The number of entries returned on each page.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>

@@ -31,6 +31,10 @@ public class DescribeTransitRouterPolicyTablesRequest extends Request {
     private String nextToken;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("Tag")
+    private java.util.List<Tag> tag;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("TransitRouterId")
     private String transitRouterId;
 
@@ -39,6 +43,7 @@ public class DescribeTransitRouterPolicyTablesRequest extends Request {
         this.filter = builder.filter;
         this.maxResults = builder.maxResults;
         this.nextToken = builder.nextToken;
+        this.tag = builder.tag;
         this.transitRouterId = builder.transitRouterId;
     }
 
@@ -77,6 +82,13 @@ public class DescribeTransitRouterPolicyTablesRequest extends Request {
     }
 
     /**
+     * @return tag
+     */
+    public java.util.List<Tag> getTag() {
+        return this.tag;
+    }
+
+    /**
      * @return transitRouterId
      */
     public String getTransitRouterId() {
@@ -87,6 +99,7 @@ public class DescribeTransitRouterPolicyTablesRequest extends Request {
         private java.util.List<Filter> filter; 
         private Integer maxResults; 
         private String nextToken; 
+        private java.util.List<Tag> tag; 
         private String transitRouterId; 
 
         private Builder() {
@@ -98,6 +111,7 @@ public class DescribeTransitRouterPolicyTablesRequest extends Request {
             this.filter = request.filter;
             this.maxResults = request.maxResults;
             this.nextToken = request.nextToken;
+            this.tag = request.tag;
             this.transitRouterId = request.transitRouterId;
         } 
 
@@ -124,11 +138,9 @@ public class DescribeTransitRouterPolicyTablesRequest extends Request {
         }
 
         /**
-         * <p>The token for the next query. Valid values:</p>
-         * <ul>
-         * <li>If this is the first query or no subsequent query is required, you do not need to specify this parameter.</li>
-         * <li>If a subsequent query is required, set the value to the NextToken value returned from the previous API call.</li>
-         * </ul>
+         * <p>The token that is used to retrieve the next page of results. Valid values:</p>
+         * <p>If this is your first request or no subsequent request is to be sent, you do not need to specify this parameter.
+         * If a subsequent request is to be sent, set the value to the NextToken value returned from the previous API call.</p>
          * 
          * <strong>example:</strong>
          * <p>dd20****</p>
@@ -136,6 +148,16 @@ public class DescribeTransitRouterPolicyTablesRequest extends Request {
         public Builder nextToken(String nextToken) {
             this.putQueryParameter("NextToken", nextToken);
             this.nextToken = nextToken;
+            return this;
+        }
+
+        /**
+         * <p>The tag information.</p>
+         * <p>You can specify up to 20 tags at a time.</p>
+         */
+        public Builder tag(java.util.List<Tag> tag) {
+            this.putQueryParameter("Tag", tag);
+            this.tag = tag;
             return this;
         }
 
@@ -213,7 +235,7 @@ public class DescribeTransitRouterPolicyTablesRequest extends Request {
             /**
              * <p>The filter condition. Valid values:</p>
              * <p>PolicyTableId: the ID of the Cloud Enterprise Network (CEN) instance.
-             * By default, multiple filter conditions are combined with the AND operator. A resource is considered a match only if it meets all the filter conditions.</p>
+             * By default, multiple filter conditions are connected by the AND operator. A resource matches the filter conditions only if it meets all of them.</p>
              * <p>You can specify up to 5 filter conditions at a time.</p>
              * 
              * <strong>example:</strong>
@@ -226,8 +248,8 @@ public class DescribeTransitRouterPolicyTablesRequest extends Request {
 
             /**
              * <p>The value of the filter condition.</p>
-             * <p>Specify the filter value based on the key. You can specify multiple values for a single key. Multiple values are combined with the OR operator. A resource is considered a match if it meets any of the values.</p>
-             * <p>You can specify up to 5 values for each filter condition.</p>
+             * <p>Specify the filter value based on the Key parameter. You can specify multiple filter values for a single key. Multiple filter values are connected by the OR operator. A resource matches the filter condition if it meets any of the filter values.</p>
+             * <p>You can specify up to 5 filter values for a single filter condition.</p>
              */
             public Builder value(java.util.List<String> value) {
                 this.value = value;
@@ -236,6 +258,91 @@ public class DescribeTransitRouterPolicyTablesRequest extends Request {
 
             public Filter build() {
                 return new Filter(this);
+            } 
+
+        } 
+
+    }
+    /**
+     * 
+     * {@link DescribeTransitRouterPolicyTablesRequest} extends {@link TeaModel}
+     *
+     * <p>DescribeTransitRouterPolicyTablesRequest</p>
+     */
+    public static class Tag extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("Key")
+        private String key;
+
+        @com.aliyun.core.annotation.NameInMap("Value")
+        private String value;
+
+        private Tag(Builder builder) {
+            this.key = builder.key;
+            this.value = builder.value;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static Tag create() {
+            return builder().build();
+        }
+
+        /**
+         * @return key
+         */
+        public String getKey() {
+            return this.key;
+        }
+
+        /**
+         * @return value
+         */
+        public String getValue() {
+            return this.value;
+        }
+
+        public static final class Builder {
+            private String key; 
+            private String value; 
+
+            private Builder() {
+            } 
+
+            private Builder(Tag model) {
+                this.key = model.key;
+                this.value = model.value;
+            } 
+
+            /**
+             * <p>The tag key of the resource.</p>
+             * <p>The tag key cannot be an empty string. It can be up to 64 characters in length, and cannot start with aliyun or acs:. It cannot contain http:// or https://.</p>
+             * <p>You can specify up to 20 tag keys at a time.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>test</p>
+             */
+            public Builder key(String key) {
+                this.key = key;
+                return this;
+            }
+
+            /**
+             * <p>The tag value of the resource.</p>
+             * <p>The tag value can be an empty string or a string up to 128 characters in length. It cannot start with aliyun or acs:, and cannot contain http:// or https://.</p>
+             * <p>Each tag key corresponds to a tag value. You can specify up to 20 tag values at a time.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>test</p>
+             */
+            public Builder value(String value) {
+                this.value = value;
+                return this;
+            }
+
+            public Tag build() {
+                return new Tag(this);
             } 
 
         } 

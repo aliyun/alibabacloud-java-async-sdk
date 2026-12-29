@@ -54,7 +54,10 @@ public class DeleteTransitRouterVpnAttachmentResponseBody extends TeaModel {
         } 
 
         /**
-         * RequestId.
+         * <p>The ID of the request.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>FA43C571-E88B-56C0-8FF8-5646D9B96297</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;

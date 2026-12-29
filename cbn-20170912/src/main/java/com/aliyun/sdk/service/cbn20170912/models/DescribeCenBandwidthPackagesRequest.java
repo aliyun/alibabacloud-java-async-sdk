@@ -199,7 +199,7 @@ public class DescribeCenBandwidthPackagesRequest extends Request {
         } 
 
         /**
-         * <p>The filter conditions.</p>
+         * <p>The filter information.</p>
          */
         public Builder filter(java.util.List<Filter> filter) {
             this.putQueryParameter("Filter", filter);
@@ -226,11 +226,11 @@ public class DescribeCenBandwidthPackagesRequest extends Request {
         }
 
         /**
-         * <p>The logical relationship between filter conditions. Valid values:</p>
+         * <p>The relationship between filter conditions. Valid values:</p>
          * <ul>
-         * <li><p><strong>false</strong> (default): The filter conditions have an <strong>AND</strong> relationship. A match occurs only when all filter conditions are met.</p>
+         * <li><p><strong>false</strong> (default): The relationship between filter conditions is <strong>AND</strong>. A result is considered a match only if it meets all filter conditions.</p>
          * </li>
-         * <li><p><strong>true</strong>: The filter conditions have an <strong>OR</strong> relationship. A match occurs when any of the filter conditions is met.</p>
+         * <li><p><strong>true</strong>: The relationship between filter conditions is <strong>OR</strong>. A result is considered a match if it meets any of the filter conditions.</p>
          * </li>
          * </ul>
          * 
@@ -274,7 +274,7 @@ public class DescribeCenBandwidthPackagesRequest extends Request {
         }
 
         /**
-         * <p>The number of entries per page for a paged query. Maximum value: <strong>50</strong>. Default value: <strong>10</strong>.</p>
+         * <p>The number of entries per page in a paged query. Maximum value: <strong>50</strong>. Default value: <strong>10</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>2</p>
@@ -316,8 +316,7 @@ public class DescribeCenBandwidthPackagesRequest extends Request {
         }
 
         /**
-         * <p>The list of tag information.</p>
-         * <p>You can specify up to 20 tags at a time.</p>
+         * <p>The list of tag information. You can specify up to 20 tags at a time.</p>
          */
         public Builder tag(java.util.List<Tag> tag) {
             this.putQueryParameter("Tag", tag);
@@ -385,15 +384,14 @@ public class DescribeCenBandwidthPackagesRequest extends Request {
             } 
 
             /**
-             * <p>The filter condition.
-             * You can use filter conditions to filter the bandwidth plan instances to be viewed. The system supports the following filter conditions:</p>
+             * <p>The filter condition. You can use filter conditions to filter the bandwidth plan instances to view. The system supports the following filter conditions:</p>
              * <ul>
              * <li><p><strong>CenId</strong>: The ID of the Cloud Enterprise Network (CEN) instance.</p>
              * </li>
              * <li><p><strong>Status</strong>: The status of the bandwidth plan instance. Valid values:</p>
              * <ul>
-             * <li><strong>Idle</strong>: Unbound.</li>
-             * <li><strong>InUse</strong>: Bound.</li>
+             * <li><strong>Idle</strong>: Not associated.</li>
+             * <li><strong>InUse</strong>: Associated.</li>
              * </ul>
              * </li>
              * <li><p><strong>CenBandwidthPackageId</strong>: The ID of the bandwidth plan.</p>
@@ -412,10 +410,10 @@ public class DescribeCenBandwidthPackagesRequest extends Request {
             }
 
             /**
-             * <p>The filter value specified based on <strong>Key</strong>. You can specify multiple filter values for a single <strong>Key</strong>. The filter values have an <strong>OR</strong> relationship. A match occurs when any of the filter values is met.</p>
+             * <p>The filter value specified based on <strong>Key</strong>. A single <strong>Key</strong> supports multiple filter values. The relationship between multiple filter values is <strong>OR</strong>. If a value matches any of the filter values, the filter condition is met.</p>
              * 
              * <strong>example:</strong>
-             * <p>Idle</p>
+             * <p>[&quot;cen-xxjsjfkffkfkfjkf****&quot;]</p>
              */
             public Builder value(java.util.List<String> value) {
                 this.value = value;
@@ -482,9 +480,7 @@ public class DescribeCenBandwidthPackagesRequest extends Request {
             } 
 
             /**
-             * <p>The tag key of the resource.</p>
-             * <p>This parameter cannot be an empty string once specified. It can be up to 64 characters in length, and cannot start with <code>aliyun</code> or <code>acs:</code>, or contain <code>http://</code> or <code>https://</code>.</p>
-             * <p>You can specify up to 20 tag keys at a time.</p>
+             * <p>The tag key of the resource. If this parameter is specified, it cannot be an empty string. The tag key can be up to 64 characters in length and cannot start with <code>aliyun</code> or <code>acs:</code>. It cannot contain <code>http://</code> or <code>https://</code>. You can specify up to 20 tag keys at a time.</p>
              * 
              * <strong>example:</strong>
              * <p>TagKey</p>
@@ -495,9 +491,7 @@ public class DescribeCenBandwidthPackagesRequest extends Request {
             }
 
             /**
-             * <p>The tag value of the resource.</p>
-             * <p>The tag value can be empty or a string of up to 128 characters. It cannot start with <code>aliyun</code> or <code>acs:</code>, or contain <code>http://</code> or <code>https://</code>.</p>
-             * <p>Each tag key corresponds to a tag value. You can specify up to 20 tag values at a time.</p>
+             * <p>The tag value of the resource. The tag value can be empty or a string of up to 128 characters in length. It cannot start with <code>aliyun</code> or <code>acs:</code> and cannot contain <code>http://</code> or <code>https://</code>. Each tag key corresponds to a tag value. You can specify up to 20 tag values at a time.</p>
              * 
              * <strong>example:</strong>
              * <p>TagValue</p>

@@ -67,7 +67,10 @@ public class CreateTransitRouterPolicyTableResponseBody extends TeaModel {
         } 
 
         /**
-         * PolicyTableId.
+         * <p>The ID of the policy route table.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>ptbl-44m0p68spvlrqq****</p>
          */
         public Builder policyTableId(String policyTableId) {
             this.policyTableId = policyTableId;
@@ -75,7 +78,10 @@ public class CreateTransitRouterPolicyTableResponseBody extends TeaModel {
         }
 
         /**
-         * RequestId.
+         * <p>The request ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2BFA6822-240E-4E27-B4C8-AA400EF7474D</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;

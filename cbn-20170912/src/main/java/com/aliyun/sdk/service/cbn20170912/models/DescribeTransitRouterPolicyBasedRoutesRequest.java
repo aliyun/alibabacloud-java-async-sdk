@@ -102,7 +102,7 @@ public class DescribeTransitRouterPolicyBasedRoutesRequest extends Request {
         } 
 
         /**
-         * <p>The filter conditions.</p>
+         * <p>The information about the filter conditions.</p>
          * <p>You can specify up to 5 filter conditions at a time.</p>
          */
         public Builder filter(java.util.List<Filter> filter) {

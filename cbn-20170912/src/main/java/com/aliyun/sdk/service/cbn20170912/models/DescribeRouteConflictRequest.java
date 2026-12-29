@@ -203,7 +203,7 @@ public class DescribeRouteConflictRequest extends Request {
         } 
 
         /**
-         * <p>The instance ID of the network instance to query.</p>
+         * <p>The ID of the network instance to query.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -230,7 +230,7 @@ public class DescribeRouteConflictRequest extends Request {
         }
 
         /**
-         * <p>The route table ID of the network instance to query.</p>
+         * <p>The ID of the route table of the network instance to query.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -245,11 +245,11 @@ public class DescribeRouteConflictRequest extends Request {
         /**
          * <p>The type of the network instance. Valid values:</p>
          * <ul>
-         * <li><p><strong>VPC</strong>: VPC.</p>
+         * <li><p><strong>VPC</strong>: virtual private cloud (VPC).</p>
          * </li>
-         * <li><p><strong>VBR</strong>: VBR.</p>
+         * <li><p><strong>VBR</strong>: virtual border router (VBR).</p>
          * </li>
-         * <li><p><strong>CCN</strong>: Cloud Connect Network.</p>
+         * <li><p><strong>CCN</strong>: Cloud Connect Network (CCN).</p>
          * </li>
          * </ul>
          * <p>This parameter is required.</p>
@@ -306,7 +306,7 @@ public class DescribeRouteConflictRequest extends Request {
         }
 
         /**
-         * <p>The number of entries to return per page in a paged query. This parameter is used for paging. Default value: <strong>10</strong>. Valid values: <strong>1</strong> to <strong>50</strong>.</p>
+         * <p>The number of entries to return on each page. Default value: <strong>10</strong>. Valid values: <strong>1</strong> to <strong>50</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>

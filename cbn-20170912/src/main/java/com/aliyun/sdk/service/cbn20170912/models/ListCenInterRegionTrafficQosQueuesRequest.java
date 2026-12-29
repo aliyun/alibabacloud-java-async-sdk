@@ -227,7 +227,7 @@ public class ListCenInterRegionTrafficQosQueuesRequest extends Request {
         } 
 
         /**
-         * <p>Filters results by the actual effective bandwidth value. Only positive integers are allowed. Unit: Mbit/s.</p>
+         * <p>Filters results by the actual effective bandwidth. Only positive integers are allowed. Unit: Mbit/s.</p>
          */
         public Builder effectiveBandwidthFilter(EffectiveBandwidthFilter effectiveBandwidthFilter) {
             this.putQueryParameter("EffectiveBandwidthFilter", effectiveBandwidthFilter);
@@ -236,7 +236,7 @@ public class ListCenInterRegionTrafficQosQueuesRequest extends Request {
         }
 
         /**
-         * <p>The number of entries per page for a paged query. Valid values: 1 to 100. Default value: 20.</p>
+         * <p>The number of entries to return on each page. Valid values: 1 to 100. Default value: 20.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -248,10 +248,10 @@ public class ListCenInterRegionTrafficQosQueuesRequest extends Request {
         }
 
         /**
-         * <p>The token that determines the start point of the next query. Valid values:</p>
+         * <p>The token for the next query.</p>
          * <ul>
-         * <li>If <strong>NextToken</strong> is empty, no next query exists.</li>
-         * <li>If a value is returned for <strong>NextToken</strong>, the value indicates the token that is used for the next query.</li>
+         * <li>If <strong>NextToken</strong> is empty, no next query is available.</li>
+         * <li>If <strong>NextToken</strong> returns a value, the value is the token used for the next query.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -313,7 +313,7 @@ public class ListCenInterRegionTrafficQosQueuesRequest extends Request {
 
         /**
          * <p>The description of the traffic scheduling policy queue.</p>
-         * <p>The description can be empty or 1 to 256 characters in length and cannot start with http:// or https://.</p>
+         * <p>The description can be empty or 1 to 256 characters in length, and cannot start with http:// or https://.</p>
          * 
          * <strong>example:</strong>
          * <p>qosQueueDescription</p>
@@ -338,7 +338,7 @@ public class ListCenInterRegionTrafficQosQueuesRequest extends Request {
 
         /**
          * <p>The name of the traffic scheduling policy queue.</p>
-         * <p>The name can be empty or 1 to 128 characters in length and cannot start with http:// or https://.</p>
+         * <p>The name can be empty or 1 to 128 characters in length, and cannot start with http:// or https://.</p>
          * 
          * <strong>example:</strong>
          * <p>qosQueueName</p>
@@ -362,7 +362,7 @@ public class ListCenInterRegionTrafficQosQueuesRequest extends Request {
         }
 
         /**
-         * <p>The ID of the transit router instance.</p>
+         * <p>The ID of the transit router instance used for forward routing.</p>
          * 
          * <strong>example:</strong>
          * <p>tr-bp1rmwxnk221e3fas****</p>
@@ -433,7 +433,7 @@ public class ListCenInterRegionTrafficQosQueuesRequest extends Request {
             } 
 
             /**
-             * <p>The actual effective bandwidth is greater than or equal to the specified bandwidth value.</p>
+             * <p>The minimum actual effective bandwidth.</p>
              * 
              * <strong>example:</strong>
              * <p>50</p>
@@ -444,7 +444,7 @@ public class ListCenInterRegionTrafficQosQueuesRequest extends Request {
             }
 
             /**
-             * <p>The actual effective bandwidth is less than or equal to the specified bandwidth value.</p>
+             * <p>The maximum actual effective bandwidth.</p>
              * 
              * <strong>example:</strong>
              * <p>20</p>
