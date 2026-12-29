@@ -17,6 +17,14 @@ import com.aliyun.sdk.gateway.pop.models.*;
  * <p>UpdateKeywordLibRequest</p>
  */
 public class UpdateKeywordLibRequest extends Request {
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("DistanceEnabled")
+    private Boolean distanceEnabled;
+
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("DistanceValue")
+    private Integer distanceValue;
+
     @com.aliyun.core.annotation.Body
     @com.aliyun.core.annotation.NameInMap("LibId")
     private String libId;
@@ -24,6 +32,10 @@ public class UpdateKeywordLibRequest extends Request {
     @com.aliyun.core.annotation.Body
     @com.aliyun.core.annotation.NameInMap("LibName")
     private String libName;
+
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("MatchMode")
+    private String matchMode;
 
     @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("RegionId")
@@ -35,8 +47,11 @@ public class UpdateKeywordLibRequest extends Request {
 
     private UpdateKeywordLibRequest(Builder builder) {
         super(builder);
+        this.distanceEnabled = builder.distanceEnabled;
+        this.distanceValue = builder.distanceValue;
         this.libId = builder.libId;
         this.libName = builder.libName;
+        this.matchMode = builder.matchMode;
         this.regionId = builder.regionId;
         this.tenantCode = builder.tenantCode;
     }
@@ -55,6 +70,20 @@ public class UpdateKeywordLibRequest extends Request {
     }
 
     /**
+     * @return distanceEnabled
+     */
+    public Boolean getDistanceEnabled() {
+        return this.distanceEnabled;
+    }
+
+    /**
+     * @return distanceValue
+     */
+    public Integer getDistanceValue() {
+        return this.distanceValue;
+    }
+
+    /**
      * @return libId
      */
     public String getLibId() {
@@ -66,6 +95,13 @@ public class UpdateKeywordLibRequest extends Request {
      */
     public String getLibName() {
         return this.libName;
+    }
+
+    /**
+     * @return matchMode
+     */
+    public String getMatchMode() {
+        return this.matchMode;
     }
 
     /**
@@ -83,8 +119,11 @@ public class UpdateKeywordLibRequest extends Request {
     }
 
     public static final class Builder extends Request.Builder<UpdateKeywordLibRequest, Builder> {
+        private Boolean distanceEnabled; 
+        private Integer distanceValue; 
         private String libId; 
         private String libName; 
+        private String matchMode; 
         private String regionId; 
         private String tenantCode; 
 
@@ -94,14 +133,38 @@ public class UpdateKeywordLibRequest extends Request {
 
         private Builder(UpdateKeywordLibRequest request) {
             super(request);
+            this.distanceEnabled = request.distanceEnabled;
+            this.distanceValue = request.distanceValue;
             this.libId = request.libId;
             this.libName = request.libName;
+            this.matchMode = request.matchMode;
             this.regionId = request.regionId;
             this.tenantCode = request.tenantCode;
         } 
 
         /**
-         * <p>The keyword library ID.</p>
+         * <p>Specifies whether to enable the distance limit for combined words. If this parameter is not specified, the configuration is not modified.</p>
+         */
+        public Builder distanceEnabled(Boolean distanceEnabled) {
+            this.putQueryParameter("DistanceEnabled", distanceEnabled);
+            this.distanceEnabled = distanceEnabled;
+            return this;
+        }
+
+        /**
+         * <p>The distance between combined words, which is the maximum number of characters allowed between keywords in a combined word (&amp;). Valid values: 1 to 20000. This parameter takes effect only when DistanceEnabled is set to true. If this parameter is not specified, the configuration is not modified.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>20</p>
+         */
+        public Builder distanceValue(Integer distanceValue) {
+            this.putQueryParameter("DistanceValue", distanceValue);
+            this.distanceValue = distanceValue;
+            return this;
+        }
+
+        /**
+         * <p>The ID of the keyword library.</p>
          * 
          * <strong>example:</strong>
          * <p>custom_6.2193748597</p>
@@ -113,14 +176,26 @@ public class UpdateKeywordLibRequest extends Request {
         }
 
         /**
-         * <p>The keyword library name.</p>
+         * <p>The name of the keyword library.</p>
          * 
          * <strong>example:</strong>
-         * <p>TestLibrary.</p>
+         * <p>Test library</p>
          */
         public Builder libName(String libName) {
             this.putBodyParameter("LibName", libName);
             this.libName = libName;
+            return this;
+        }
+
+        /**
+         * <p>The matching mode of the keyword library. A value of sentence indicates exact match, where a hit occurs only when the text is exactly the same as the keyword. A value of contain indicates inclusion match, where a hit occurs when the text contains the keyword. If this parameter is not specified, the configuration is not modified. The default value is contain.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>contain</p>
+         */
+        public Builder matchMode(String matchMode) {
+            this.putQueryParameter("MatchMode", matchMode);
+            this.matchMode = matchMode;
             return this;
         }
 
@@ -137,9 +212,9 @@ public class UpdateKeywordLibRequest extends Request {
         }
 
         /**
-         * <p>The keyword library code.</p>
+         * <p>The tenant code.</p>
          * <ul>
-         * <li>desensitize: desensitization keyword library</li>
+         * <li>desensitize: desensitization library.</li>
          * </ul>
          * 
          * <strong>example:</strong>

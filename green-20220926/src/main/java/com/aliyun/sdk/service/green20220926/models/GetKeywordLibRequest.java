@@ -125,7 +125,7 @@ public class GetKeywordLibRequest extends Request {
         }
 
         /**
-         * <p>The service code. This parameter is required when you query the preprocessing configurations (PreprocessList) of the library.</p>
+         * <p>The service code. This parameter is required when querying the preprocessing configurations (PreprocessList) of the library.</p>
          * 
          * <strong>example:</strong>
          * <p>ugc_moderation_byllm_pro</p>
@@ -137,9 +137,9 @@ public class GetKeywordLibRequest extends Request {
         }
 
         /**
-         * <p>The code of the keyword library.</p>
+         * <p>The library code.</p>
          * <ul>
-         * <li>desensitize: Desensitization keyword library.</li>
+         * <li>desensitize: desensitization library</li>
          * </ul>
          * 
          * <strong>example:</strong>

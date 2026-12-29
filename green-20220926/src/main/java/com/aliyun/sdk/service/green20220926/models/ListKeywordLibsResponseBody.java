@@ -170,6 +170,12 @@ public class ListKeywordLibsResponseBody extends TeaModel {
      * <p>ListKeywordLibsResponseBody</p>
      */
     public static class Data extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("DistanceEnabled")
+        private Boolean distanceEnabled;
+
+        @com.aliyun.core.annotation.NameInMap("DistanceValue")
+        private Integer distanceValue;
+
         @com.aliyun.core.annotation.NameInMap("GmtModified")
         private String gmtModified;
 
@@ -182,6 +188,9 @@ public class ListKeywordLibsResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("LibName")
         private String libName;
 
+        @com.aliyun.core.annotation.NameInMap("MatchMode")
+        private String matchMode;
+
         @com.aliyun.core.annotation.NameInMap("PreprocessList")
         private java.util.List<String> preprocessList;
 
@@ -192,10 +201,13 @@ public class ListKeywordLibsResponseBody extends TeaModel {
         private String uid;
 
         private Data(Builder builder) {
+            this.distanceEnabled = builder.distanceEnabled;
+            this.distanceValue = builder.distanceValue;
             this.gmtModified = builder.gmtModified;
             this.keywordCount = builder.keywordCount;
             this.libId = builder.libId;
             this.libName = builder.libName;
+            this.matchMode = builder.matchMode;
             this.preprocessList = builder.preprocessList;
             this.serviceCodes = builder.serviceCodes;
             this.uid = builder.uid;
@@ -207,6 +219,20 @@ public class ListKeywordLibsResponseBody extends TeaModel {
 
         public static Data create() {
             return builder().build();
+        }
+
+        /**
+         * @return distanceEnabled
+         */
+        public Boolean getDistanceEnabled() {
+            return this.distanceEnabled;
+        }
+
+        /**
+         * @return distanceValue
+         */
+        public Integer getDistanceValue() {
+            return this.distanceValue;
         }
 
         /**
@@ -238,6 +264,13 @@ public class ListKeywordLibsResponseBody extends TeaModel {
         }
 
         /**
+         * @return matchMode
+         */
+        public String getMatchMode() {
+            return this.matchMode;
+        }
+
+        /**
          * @return preprocessList
          */
         public java.util.List<String> getPreprocessList() {
@@ -259,10 +292,13 @@ public class ListKeywordLibsResponseBody extends TeaModel {
         }
 
         public static final class Builder {
+            private Boolean distanceEnabled; 
+            private Integer distanceValue; 
             private String gmtModified; 
             private String keywordCount; 
             private String libId; 
             private String libName; 
+            private String matchMode; 
             private java.util.List<String> preprocessList; 
             private String serviceCodes; 
             private String uid; 
@@ -271,17 +307,39 @@ public class ListKeywordLibsResponseBody extends TeaModel {
             } 
 
             private Builder(Data model) {
+                this.distanceEnabled = model.distanceEnabled;
+                this.distanceValue = model.distanceValue;
                 this.gmtModified = model.gmtModified;
                 this.keywordCount = model.keywordCount;
                 this.libId = model.libId;
                 this.libName = model.libName;
+                this.matchMode = model.matchMode;
                 this.preprocessList = model.preprocessList;
                 this.serviceCodes = model.serviceCodes;
                 this.uid = model.uid;
             } 
 
             /**
-             * <p>The modification time.</p>
+             * <p>Specifies whether to enable the distance limit for combined words.</p>
+             */
+            public Builder distanceEnabled(Boolean distanceEnabled) {
+                this.distanceEnabled = distanceEnabled;
+                return this;
+            }
+
+            /**
+             * <p>The distance between combined words, which is the maximum number of characters allowed between keywords in a combined word (&amp;). Valid values: 1 to 20000. If the distance limit is enabled but not explicitly set, the default value is 20. If the distance limit is disabled, the value is null.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>20</p>
+             */
+            public Builder distanceValue(Integer distanceValue) {
+                this.distanceValue = distanceValue;
+                return this;
+            }
+
+            /**
+             * <p>The update time.</p>
              * 
              * <strong>example:</strong>
              * <p>2022-11-30 16:30:29</p>
@@ -303,7 +361,7 @@ public class ListKeywordLibsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the library.</p>
+             * <p>The library ID.</p>
              * 
              * <strong>example:</strong>
              * <p>custom_xxxxx</p>
@@ -314,7 +372,7 @@ public class ListKeywordLibsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the library.</p>
+             * <p>The library name.</p>
              * 
              * <strong>example:</strong>
              * <p>Test</p>
@@ -325,7 +383,18 @@ public class ListKeywordLibsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The preprocessing list of the library. If ServiceCode is not specified or not configured, an empty array is returned.</p>
+             * <p>The match mode. A value of sentence indicates an exact match, where a hit occurs only when the text exactly matches the keyword. A value of contain indicates a partial match, where a hit occurs when the text contains the keyword. Default value: contain.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>contain</p>
+             */
+            public Builder matchMode(String matchMode) {
+                this.matchMode = matchMode;
+                return this;
+            }
+
+            /**
+             * <p>The library preprocessing list. If ServiceCode is not specified or not configured, an empty array is returned.</p>
              */
             public Builder preprocessList(java.util.List<String> preprocessList) {
                 this.preprocessList = preprocessList;
@@ -344,7 +413,7 @@ public class ListKeywordLibsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The UID.</p>
+             * <p>The Alibaba Cloud account UID.</p>
              * 
              * <strong>example:</strong>
              * <p>19964*****086772</p>
