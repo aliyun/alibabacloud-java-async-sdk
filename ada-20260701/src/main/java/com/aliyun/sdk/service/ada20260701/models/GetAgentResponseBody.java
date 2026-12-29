@@ -65,6 +65,9 @@ public class GetAgentResponseBody extends TeaModel {
     @com.aliyun.core.annotation.NameInMap("SystemPrompt")
     private String systemPrompt;
 
+    @com.aliyun.core.annotation.NameInMap("Tags")
+    private java.util.List<String> tags;
+
     @com.aliyun.core.annotation.NameInMap("Tools")
     private Object tools;
 
@@ -91,6 +94,7 @@ public class GetAgentResponseBody extends TeaModel {
         this.skills = builder.skills;
         this.status = builder.status;
         this.systemPrompt = builder.systemPrompt;
+        this.tags = builder.tags;
         this.tools = builder.tools;
         this.updatedAt = builder.updatedAt;
         this.visibility = builder.visibility;
@@ -221,6 +225,13 @@ public class GetAgentResponseBody extends TeaModel {
     }
 
     /**
+     * @return tags
+     */
+    public java.util.List<String> getTags() {
+        return this.tags;
+    }
+
+    /**
      * @return tools
      */
     public Object getTools() {
@@ -258,6 +269,7 @@ public class GetAgentResponseBody extends TeaModel {
         private Object skills; 
         private String status; 
         private String systemPrompt; 
+        private java.util.List<String> tags; 
         private Object tools; 
         private Long updatedAt; 
         private String visibility; 
@@ -282,6 +294,7 @@ public class GetAgentResponseBody extends TeaModel {
             this.skills = model.skills;
             this.status = model.status;
             this.systemPrompt = model.systemPrompt;
+            this.tags = model.tags;
             this.tools = model.tools;
             this.updatedAt = model.updatedAt;
             this.visibility = model.visibility;
@@ -310,7 +323,7 @@ public class GetAgentResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Specifies whether the current identity can delete the agent.</p>
+         * <p>Indicates whether the current identity can delete the agent.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -321,7 +334,7 @@ public class GetAgentResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Specifies whether the current identity can modify the agent.</p>
+         * <p>Indicates whether the current identity can modify the agent.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -346,7 +359,7 @@ public class GetAgentResponseBody extends TeaModel {
          * <p>The description of the agent. This field may not be returned if it is not configured.</p>
          * 
          * <strong>example:</strong>
-         * <p>Analyzes code changes and generates CR review comments</p>
+         * <p>Analyze code changes and generate CR review comments</p>
          */
         public Builder description(String description) {
             this.description = description;
@@ -357,7 +370,7 @@ public class GetAgentResponseBody extends TeaModel {
          * <p>The display name of the agent. This field may not be returned if it is not configured.</p>
          * 
          * <strong>example:</strong>
-         * <p>CR code review agent</p>
+         * <p>CR Code Review Agent</p>
          */
         public Builder displayName(String displayName) {
             this.displayName = displayName;
@@ -365,7 +378,7 @@ public class GetAgentResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The list of knowledge base references. The list contains at most one element.</p>
+         * <p>The list of knowledge base references. This list contains at most one element.</p>
          * 
          * <strong>example:</strong>
          * <p>[{&quot;name&quot;:&quot;code-review-guidelines&quot;}]</p>
@@ -376,7 +389,7 @@ public class GetAgentResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The display metadata of the agent. For specific fields, see the supplementary description of response parameters.</p>
+         * <p>The display metadata of the agent. For specific fields, refer to the supplementary description of response parameters.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;iconUrl&quot;:&quot;<a href="https://example.com/icons/code-review-agent.png%22%7D">https://example.com/icons/code-review-agent.png&quot;}</a></p>
@@ -387,7 +400,7 @@ public class GetAgentResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The saved model configuration. This information is returned only for official agents. Object arrays are supported, and historical single objects and strings are compatible. An empty array returns [ ]. Object arrays retain the original order, duplicate names, and object fields.</p>
+         * <p>The saved model configuration. This information is returned only for official agents. Supports an array of objects and is compatible with legacy single objects and strings. An empty array returns [ ]. The object array retains the original order, duplicate names, and object fields.</p>
          * 
          * <strong>example:</strong>
          * <p>[{&quot;name&quot;:&quot;base&quot;,&quot;default&quot;:true},{&quot;name&quot;:&quot;base&quot;},{&quot;name&quot;:&quot;base&quot;,&quot;settings&quot;:{&quot;thinking&quot;:false,&quot;topK&quot;:5}}]</p>
@@ -398,7 +411,7 @@ public class GetAgentResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The name of the agent.</p>
+         * <p>The agent name.</p>
          * 
          * <strong>example:</strong>
          * <p>code-review-agent</p>
@@ -409,7 +422,7 @@ public class GetAgentResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Specifies whether the agent is an official agent provided by the platform.</p>
+         * <p>Indicates whether the agent is an official agent provided by the platform.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -431,7 +444,7 @@ public class GetAgentResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The list of skill references. For specific fields, see the supplementary description of response parameters.</p>
+         * <p>The list of skill references. For specific fields, refer to the supplementary description of response parameters.</p>
          * 
          * <strong>example:</strong>
          * <p>[{&quot;name&quot;:&quot;code-review&quot;}]</p>
@@ -456,10 +469,21 @@ public class GetAgentResponseBody extends TeaModel {
          * <p>The system prompt. This field may not be returned if it is not configured.</p>
          * 
          * <strong>example:</strong>
-         * <p>Please check the correctness, security, and maintainability of the code changes in the CR, and provide review comments based on severity</p>
+         * <p>Check the correctness, security, and maintainability of the code changes in the CR, and provide review comments based on severity</p>
          */
         public Builder systemPrompt(String systemPrompt) {
             this.systemPrompt = systemPrompt;
+            return this;
+        }
+
+        /**
+         * <p>The list of tags.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>[&quot;flink&quot;,&quot;sql&quot;]</p>
+         */
+        public Builder tags(java.util.List<String> tags) {
+            this.tags = tags;
             return this;
         }
 

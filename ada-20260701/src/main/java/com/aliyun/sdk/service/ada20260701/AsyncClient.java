@@ -515,9 +515,9 @@ public interface AsyncClient extends SdkAutoCloseable {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>By default, the API returns the official agents provided by the platform and the tenant agents visible to the current identity.</li>
-     * <li>If Scope is set to SYSTEM, only official agents are queried. If Scope is set to CUSTOM, only custom agents are queried.</li>
-     * <li>Supports both cursor-based pagination and page number-based pagination. When using cursor-based pagination, pass the NextToken value exactly as returned in the next request, and keep the calling identity, filter conditions, and MaxResults unchanged.</li>
+     * <li>By default, returns official agents provided by the platform and tenant agents visible to the current identity.</li>
+     * <li>If <code>Scope=SYSTEM</code>, only official agents are queried. If <code>Scope=CUSTOM</code>, only custom agents are queried.</li>
+     * <li>Supports both cursor-based pagination and page number-based pagination. When using cursor-based pagination, pass the <code>NextToken</code> value exactly as returned in the next request, and keep the calling identity, filter conditions, and <code>MaxResults</code> unchanged.</li>
      * </ul>
      * 
      * @param request the request parameters of ListAgents  ListAgentsRequest

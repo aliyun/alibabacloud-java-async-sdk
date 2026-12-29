@@ -56,6 +56,10 @@ public class ListAgentsRequest extends Request {
     private String scope;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("Tag")
+    private String tag;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("Visibility")
     private String visibility;
 
@@ -70,6 +74,7 @@ public class ListAgentsRequest extends Request {
         this.q = builder.q;
         this.requiredRuntime = builder.requiredRuntime;
         this.scope = builder.scope;
+        this.tag = builder.tag;
         this.visibility = builder.visibility;
     }
 
@@ -150,6 +155,13 @@ public class ListAgentsRequest extends Request {
     }
 
     /**
+     * @return tag
+     */
+    public String getTag() {
+        return this.tag;
+    }
+
+    /**
      * @return visibility
      */
     public String getVisibility() {
@@ -166,6 +178,7 @@ public class ListAgentsRequest extends Request {
         private String q; 
         private String requiredRuntime; 
         private String scope; 
+        private String tag; 
         private String visibility; 
 
         private Builder() {
@@ -183,6 +196,7 @@ public class ListAgentsRequest extends Request {
             this.q = request.q;
             this.requiredRuntime = request.requiredRuntime;
             this.scope = request.scope;
+            this.tag = request.tag;
             this.visibility = request.visibility;
         } 
 
@@ -196,7 +210,7 @@ public class ListAgentsRequest extends Request {
         }
 
         /**
-         * <p>Filters agents by the exact creator ID.</p>
+         * <p>Filters the results by the exact creator ID.</p>
          * 
          * <strong>example:</strong>
          * <p>example-user</p>
@@ -220,7 +234,7 @@ public class ListAgentsRequest extends Request {
         }
 
         /**
-         * <p>The next token returned in the previous response.</p>
+         * <p>The next page token returned in the previous response.</p>
          * 
          * <strong>example:</strong>
          * <p>eyJwYWdlIjoyfQ.example</p>
@@ -268,7 +282,7 @@ public class ListAgentsRequest extends Request {
         }
 
         /**
-         * <p>Filters agents by the runtime tag.</p>
+         * <p>Filters the results by runtime tag.</p>
          * 
          * <strong>example:</strong>
          * <p>qwen</p>
@@ -280,7 +294,7 @@ public class ListAgentsRequest extends Request {
         }
 
         /**
-         * <p>The query scope. Valid values: SYSTEM and CUSTOM.</p>
+         * <p>The query scope. Valid values: <code>SYSTEM</code> and <code>CUSTOM</code>.</p>
          * 
          * <strong>example:</strong>
          * <p>CUSTOM</p>
@@ -292,7 +306,19 @@ public class ListAgentsRequest extends Request {
         }
 
         /**
-         * <p>Filters agents by visibility scope. Valid values: user and tenant.</p>
+         * <p>Optional. Specifies a single tag for exact match. Leading and trailing spaces are removed, and the match is case-sensitive, such as flink. A blank value causes a parameter error. This condition intersects with other existing filter conditions such as Q, CreatorId, Visibility, Scope, and RequiredRuntime. If this parameter is not specified, agents are not filtered by tag.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>flink</p>
+         */
+        public Builder tag(String tag) {
+            this.putQueryParameter("Tag", tag);
+            this.tag = tag;
+            return this;
+        }
+
+        /**
+         * <p>Filters the results by visibility scope. Valid values: <code>user</code> and <code>tenant</code>.</p>
          * 
          * <strong>example:</strong>
          * <p>user</p>
