@@ -197,6 +197,9 @@ public class CreateIdentityProviderResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("entityId")
         private String entityId;
 
+        @com.aliyun.core.annotation.NameInMap("jitProvisionStatus")
+        private String jitProvisionStatus;
+
         @com.aliyun.core.annotation.NameInMap("loginUrl")
         private String loginUrl;
 
@@ -206,6 +209,7 @@ public class CreateIdentityProviderResponseBody extends TeaModel {
         private Configuration(Builder builder) {
             this.bindingType = builder.bindingType;
             this.entityId = builder.entityId;
+            this.jitProvisionStatus = builder.jitProvisionStatus;
             this.loginUrl = builder.loginUrl;
             this.ssoStatus = builder.ssoStatus;
         }
@@ -233,6 +237,13 @@ public class CreateIdentityProviderResponseBody extends TeaModel {
         }
 
         /**
+         * @return jitProvisionStatus
+         */
+        public String getJitProvisionStatus() {
+            return this.jitProvisionStatus;
+        }
+
+        /**
          * @return loginUrl
          */
         public String getLoginUrl() {
@@ -249,6 +260,7 @@ public class CreateIdentityProviderResponseBody extends TeaModel {
         public static final class Builder {
             private String bindingType; 
             private String entityId; 
+            private String jitProvisionStatus; 
             private String loginUrl; 
             private String ssoStatus; 
 
@@ -258,6 +270,7 @@ public class CreateIdentityProviderResponseBody extends TeaModel {
             private Builder(Configuration model) {
                 this.bindingType = model.bindingType;
                 this.entityId = model.entityId;
+                this.jitProvisionStatus = model.jitProvisionStatus;
                 this.loginUrl = model.loginUrl;
                 this.ssoStatus = model.ssoStatus;
             } 
@@ -281,6 +294,17 @@ public class CreateIdentityProviderResponseBody extends TeaModel {
              */
             public Builder entityId(String entityId) {
                 this.entityId = entityId;
+                return this;
+            }
+
+            /**
+             * <p>上游实际状态，取值为 Enabled 或 Disabled。</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Enabled</p>
+             */
+            public Builder jitProvisionStatus(String jitProvisionStatus) {
+                this.jitProvisionStatus = jitProvisionStatus;
                 return this;
             }
 
@@ -335,6 +359,9 @@ public class CreateIdentityProviderResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("issuer")
         private String issuer;
 
+        @com.aliyun.core.annotation.NameInMap("jitProvisionEnabled")
+        private Boolean jitProvisionEnabled;
+
         @com.aliyun.core.annotation.NameInMap("jwksUri")
         private String jwksUri;
 
@@ -359,6 +386,7 @@ public class CreateIdentityProviderResponseBody extends TeaModel {
             this.clientId = builder.clientId;
             this.discoveryEndpoint = builder.discoveryEndpoint;
             this.issuer = builder.issuer;
+            this.jitProvisionEnabled = builder.jitProvisionEnabled;
             this.jwksUri = builder.jwksUri;
             this.pkceRequired = builder.pkceRequired;
             this.scopes = builder.scopes;
@@ -411,6 +439,13 @@ public class CreateIdentityProviderResponseBody extends TeaModel {
         }
 
         /**
+         * @return jitProvisionEnabled
+         */
+        public Boolean getJitProvisionEnabled() {
+            return this.jitProvisionEnabled;
+        }
+
+        /**
          * @return jwksUri
          */
         public String getJwksUri() {
@@ -458,6 +493,7 @@ public class CreateIdentityProviderResponseBody extends TeaModel {
             private String clientId; 
             private String discoveryEndpoint; 
             private String issuer; 
+            private Boolean jitProvisionEnabled; 
             private String jwksUri; 
             private Boolean pkceRequired; 
             private java.util.List<String> scopes; 
@@ -474,6 +510,7 @@ public class CreateIdentityProviderResponseBody extends TeaModel {
                 this.clientId = model.clientId;
                 this.discoveryEndpoint = model.discoveryEndpoint;
                 this.issuer = model.issuer;
+                this.jitProvisionEnabled = model.jitProvisionEnabled;
                 this.jwksUri = model.jwksUri;
                 this.pkceRequired = model.pkceRequired;
                 this.scopes = model.scopes;
@@ -534,6 +571,14 @@ public class CreateIdentityProviderResponseBody extends TeaModel {
              */
             public Builder issuer(String issuer) {
                 this.issuer = issuer;
+                return this;
+            }
+
+            /**
+             * <p>首次配置默认关闭，更新省略时保留已保存的值。</p>
+             */
+            public Builder jitProvisionEnabled(Boolean jitProvisionEnabled) {
+                this.jitProvisionEnabled = jitProvisionEnabled;
                 return this;
             }
 
@@ -623,6 +668,9 @@ public class CreateIdentityProviderResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("entityId")
         private String entityId;
 
+        @com.aliyun.core.annotation.NameInMap("jitProvisionEnabled")
+        private Boolean jitProvisionEnabled;
+
         @com.aliyun.core.annotation.NameInMap("loginUrl")
         private String loginUrl;
 
@@ -632,6 +680,7 @@ public class CreateIdentityProviderResponseBody extends TeaModel {
         private Saml(Builder builder) {
             this.bindingType = builder.bindingType;
             this.entityId = builder.entityId;
+            this.jitProvisionEnabled = builder.jitProvisionEnabled;
             this.loginUrl = builder.loginUrl;
             this.x509Certificates = builder.x509Certificates;
         }
@@ -659,6 +708,13 @@ public class CreateIdentityProviderResponseBody extends TeaModel {
         }
 
         /**
+         * @return jitProvisionEnabled
+         */
+        public Boolean getJitProvisionEnabled() {
+            return this.jitProvisionEnabled;
+        }
+
+        /**
          * @return loginUrl
          */
         public String getLoginUrl() {
@@ -675,6 +731,7 @@ public class CreateIdentityProviderResponseBody extends TeaModel {
         public static final class Builder {
             private String bindingType; 
             private String entityId; 
+            private Boolean jitProvisionEnabled; 
             private String loginUrl; 
             private java.util.List<String> x509Certificates; 
 
@@ -684,6 +741,7 @@ public class CreateIdentityProviderResponseBody extends TeaModel {
             private Builder(Saml model) {
                 this.bindingType = model.bindingType;
                 this.entityId = model.entityId;
+                this.jitProvisionEnabled = model.jitProvisionEnabled;
                 this.loginUrl = model.loginUrl;
                 this.x509Certificates = model.x509Certificates;
             } 
@@ -707,6 +765,14 @@ public class CreateIdentityProviderResponseBody extends TeaModel {
              */
             public Builder entityId(String entityId) {
                 this.entityId = entityId;
+                return this;
+            }
+
+            /**
+             * <p>首次配置默认关闭，更新省略时保留已保存的值。</p>
+             */
+            public Builder jitProvisionEnabled(Boolean jitProvisionEnabled) {
+                this.jitProvisionEnabled = jitProvisionEnabled;
                 return this;
             }
 

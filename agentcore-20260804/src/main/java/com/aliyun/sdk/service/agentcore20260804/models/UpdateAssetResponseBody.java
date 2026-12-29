@@ -130,7 +130,7 @@ public class UpdateAssetResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The management attributes, chunking configuration snapshot, and processing status. Metadata is returned based on the effective view. Patches that affect retrieval return the previous effective values until asynchronous publishing is complete. Acceptance does not indicate that the new result is published. Poll the status in GetAsset until it reaches COMPLETED or FAILED. For the cause of failure, refer to lastError.</p>
+         * <p>The asset details, including management attributes, chunking configuration snapshot, and processing status. Metadata is echoed based on the effective view. Patches that affect retrieval return the previous effective values until asynchronous publishing is complete. Acceptance of the request does not indicate that the new result is published. Poll the status of GetAsset until it reaches COMPLETED or FAILED. For the cause of a failure, refer to lastError.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -160,7 +160,7 @@ public class UpdateAssetResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID.</p>
+         * <p>The request tracking ID.</p>
          * 
          * <strong>example:</strong>
          * <p>01A00000-0000-0000-0000-000000000001</p>
@@ -373,7 +373,7 @@ public class UpdateAssetResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Required for the BY_HEADING strategy. The value ranges from 1 to 6. Headings at or above this level are used as boundaries. Deeper headings are retained in the text. Overlong sections fall back to paragraph or sentence chunking. Documents without headings fall back to intelligent chunking. This field is ignored for other strategies and is validated by the backend according to the strategy.</p>
+             * <p>Required for BY_HEADING, with a range of 1 to 6. Headings at or above this level are used as boundaries. Deeper headings are retained in the text. Overlong sections fall back to paragraph or sentence splitting. Documents without headings fall back to intelligent splitting. Ignored for other strategies and validated by the backend according to the strategy.</p>
              * 
              * <strong>example:</strong>
              * <p>2</p>
@@ -384,7 +384,7 @@ public class UpdateAssetResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The maximum chunk size ranges from 1 to 6000 characters. This follows the character length metric of EB and is not the number of tokens. If omitted, the server default value is used.</p>
+             * <p>Ranges from 1 to 6,000 characters. Uses the character length metric of EB, not the token count. If omitted, the server default value is used.</p>
              * 
              * <strong>example:</strong>
              * <p>512</p>
@@ -395,7 +395,7 @@ public class UpdateAssetResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Valid only for the BY_LENGTH strategy. The unit is characters, and the default value is 0. The valid value must be greater than or equal to 0 and less than the valid maxChunkSize. The total length after overlapping must not exceed the maximum chunk size. This field is ignored for other strategies and is validated by the backend according to the strategy.</p>
+             * <p>Takes effect only for BY_LENGTH. The unit is characters, and the default value is 0. The valid value must be greater than or equal to 0 and less than the valid maxChunkSize. The length after overlapping must not exceed the maximum chunk size. Ignored for other strategies and validated by the backend according to the strategy.</p>
              * 
              * <strong>example:</strong>
              * <p>40</p>
@@ -406,7 +406,7 @@ public class UpdateAssetResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The text preprocessing rules applied before chunking.</p>
+             * <p>The text preprocessing rules before chunking.</p>
              */
             public Builder preprocessRules(PreprocessRules preprocessRules) {
                 this.preprocessRules = preprocessRules;
@@ -414,7 +414,7 @@ public class UpdateAssetResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Required and non-empty when the strategy is BY_SEPARATOR. The separator is matched as a whole literal string without using regular expressions. This field is ignored for other strategies.</p>
+             * <p>Required and non-empty for BY_SEPARATOR. Matches the literal string as a whole without using regular expressions. Ignored for other strategies.</p>
              * 
              * <strong>example:</strong>
              * <p>\n\n</p>
@@ -425,7 +425,7 @@ public class UpdateAssetResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The saved chunking strategy. AUTO indicates automatic chunking, and BY_SEPARATOR indicates chunking by separator. BY_LENGTH and BY_HEADING are returned only for compatibility with historical configurations. When creating or updating a configuration in the first phase, only AUTO and BY_SEPARATOR are accepted.</p>
+             * <p>Returns the saved chunking strategy. AUTO indicates automatic chunking, and BY_SEPARATOR indicates delimiter-based chunking. BY_LENGTH and BY_HEADING are returned only for compatibility with historical configurations. When creating or updating a configuration, only AUTO and BY_SEPARATOR are accepted in the first phase.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -496,7 +496,7 @@ public class UpdateAssetResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The stable product error code. It does not return internal task identifiers, call stacks, or storage addresses.</p>
+             * <p>The stable product error code. Internal task IDs, stacks, or storage addresses are not returned.</p>
              * 
              * <strong>example:</strong>
              * <p>ProcessingFailed</p>
@@ -507,7 +507,7 @@ public class UpdateAssetResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The redacted error summary that can be displayed to users.</p>
+             * <p>The data masking error summary that can be displayed to users.</p>
              * 
              * <strong>example:</strong>
              * <p>File parsing failed</p>
@@ -591,7 +591,7 @@ public class UpdateAssetResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The string parsed according to the schema type. If omitted or empty during upload, it indicates that no value is assigned and the field is populated by the schema. In UpdateAsset, if the value is omitted, null, or an empty string, the key is deleted. Unsubmitted keys remain unchanged. For DATETIME, ISO 8601 format with time zone, yyyy-MM-dd HH:mm:ss, or yyyy-MM-dd is accepted.</p>
+             * <p>The string parsed according to the schema type. If omitted or empty during upload, it indicates no value is assigned and is populated by the schema. In UpdateAsset, if omitted, null, or an empty string, the key is deleted. Unsubmitted keys remain unchanged. For DATETIME, ISO 8601 with time zone, yyyy-MM-dd HH:mm:ss, or yyyy-MM-dd is accepted.</p>
              * 
              * <strong>example:</strong>
              * <p>engineering</p>
@@ -675,9 +675,6 @@ public class UpdateAssetResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("status")
         private String status;
 
-        @com.aliyun.core.annotation.NameInMap("tags")
-        private java.util.List<String> tags;
-
         @com.aliyun.core.annotation.NameInMap("updatedAt")
         private String updatedAt;
 
@@ -708,7 +705,6 @@ public class UpdateAssetResponseBody extends TeaModel {
             this.sourceType = builder.sourceType;
             this.sourceUri = builder.sourceUri;
             this.status = builder.status;
-            this.tags = builder.tags;
             this.updatedAt = builder.updatedAt;
             this.videoChunkCount = builder.videoChunkCount;
             this.workspaceId = builder.workspaceId;
@@ -863,13 +859,6 @@ public class UpdateAssetResponseBody extends TeaModel {
         }
 
         /**
-         * @return tags
-         */
-        public java.util.List<String> getTags() {
-            return this.tags;
-        }
-
-        /**
          * @return updatedAt
          */
         public String getUpdatedAt() {
@@ -911,7 +900,6 @@ public class UpdateAssetResponseBody extends TeaModel {
             private String sourceType; 
             private String sourceUri; 
             private String status; 
-            private java.util.List<String> tags; 
             private String updatedAt; 
             private Integer videoChunkCount; 
             private String workspaceId; 
@@ -940,7 +928,6 @@ public class UpdateAssetResponseBody extends TeaModel {
                 this.sourceType = model.sourceType;
                 this.sourceUri = model.sourceUri;
                 this.status = model.status;
-                this.tags = model.tags;
                 this.updatedAt = model.updatedAt;
                 this.videoChunkCount = model.videoChunkCount;
                 this.workspaceId = model.workspaceId;
@@ -977,7 +964,7 @@ public class UpdateAssetResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The total number of chunks in the currently published result. This value is 0 before the first publishing. During re-chunking or editing, the count still reflects the published result.</p>
+             * <p>The total number of chunks in the currently published result. This value is 0 before the first publishing. During re-chunking or editing, the published result is still counted.</p>
              * 
              * <strong>example:</strong>
              * <p>20</p>
@@ -1021,7 +1008,7 @@ public class UpdateAssetResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the asset is enabled. If disabled, the asset is excluded from normal viewing, retrieval, and downloading. Management APIs remain subject to management permissions.</p>
+             * <p>Indicates whether the asset is enabled. If disabled, the asset is excluded from regular viewing, retrieval, and downloading. Management APIs remain subject to management permissions.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -1065,7 +1052,7 @@ public class UpdateAssetResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The data masking error for the current upload or processing. This does not include internal credentials, paths, and run IDs.</p>
+             * <p>The data masking error for the current upload or processing. This error does not contain internal credentials, paths, or run IDs.</p>
              */
             public Builder lastError(LastError lastError) {
                 this.lastError = lastError;
@@ -1073,7 +1060,7 @@ public class UpdateAssetResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The complete list of effective metadata key-value pairs, including constants and system variable results. Patches involving retrieval projections do not overwrite previous effective values until new results are published.</p>
+             * <p>The complete list of effective metadata key-value pairs, including constants and system variable results. Patches related to retrieval projections do not overwrite previous effective values until new results are published.</p>
              * 
              * <strong>example:</strong>
              * <p>[{&quot;key&quot;:&quot;department&quot;,&quot;value&quot;:&quot;engineering&quot;}]</p>
@@ -1095,7 +1082,7 @@ public class UpdateAssetResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the published result is available. This value is true if a published version exists and the asset is neither disabled nor deleted. This value may still be true if re-chunking or editing fails, and is false if the first processing fails.</p>
+             * <p>Indicates whether the published result is available. This value is true when a published version exists and the asset is neither disabled nor deleted. This value may still be true when re-chunking or editing fails, and is false when the first processing fails.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -1128,7 +1115,7 @@ public class UpdateAssetResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The import channel of the asset, such as UPLOAD or OSS. This is recorded by the platform based on the trusted access path and is not used to grant access permissions.</p>
+             * <p>The import channel of the asset, such as UPLOAD or OSS. This value is recorded by the platform based on the trusted access path and is not used to grant access permissions.</p>
              * 
              * <strong>example:</strong>
              * <p>UPLOAD</p>
@@ -1139,7 +1126,7 @@ public class UpdateAssetResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The URI of the original source. This is used only for tracing, does not authorize downloads, and does not trigger server-side fetching.</p>
+             * <p>The URI of the original file source. This URI is used only for tracing. It does not serve as download authorization and does not trigger server-side fetching.</p>
              * 
              * <strong>example:</strong>
              * <p>oss://source-bucket/path/guide.pdf</p>
@@ -1150,24 +1137,13 @@ public class UpdateAssetResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The current upload or processing status of the document. Poll GetAsset for upload, rebuild, and chunk text editing operations. PENDING indicates waiting for processing, PROCESSING indicates processing in progress, COMPLETED indicates that publishing is complete, and FAILED indicates a final failure with the cause returned in lastError. This does not represent the result of a specific historical request. No readable result is available if the first processing fails. During overwrite upload, rebuild, or editing, and after a failure, the published result remains readable if the enabled and deletion statuses allow it.</p>
+             * <p>The current upload or processing status of the document. You can poll GetAsset for the status of uploads, rebuilds, and chunk text edits. PENDING indicates that the task is waiting to be processed. PROCESSING indicates that the task is being processed. COMPLETED indicates that publishing is complete. FAILED indicates that the task ultimately failed, and lastError is returned. This status does not represent the result of a specific historical request. No readable result is available if the first processing fails. During overwrite uploads, rebuilds, or edits, and after a failure, the published result remains readable if the enabled and deletion statuses allow it.</p>
              * 
              * <strong>example:</strong>
              * <p>PROCESSING</p>
              */
             public Builder status(String status) {
                 this.status = status;
-                return this;
-            }
-
-            /**
-             * <p>The currently published tags of the asset. This is an empty array if no tags are added.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>[&quot;设备维护&quot;]</p>
-             */
-            public Builder tags(java.util.List<String> tags) {
-                this.tags = tags;
                 return this;
             }
 

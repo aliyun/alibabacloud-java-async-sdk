@@ -133,7 +133,7 @@ public class ListAssetsRequest extends Request {
         } 
 
         /**
-         * <p>The workspace ID. Magic parses the tenant ID from the trusted gateway call identity and verifies workspace ownership. Knowledge bases are created and accessed within this tenant and workspace. Cross-tenant queries cannot be performed by specifying only knowledgeBaseId.</p>
+         * <p>The system resolves the tenantId from the trusted gateway call identity by using Magic and verifies workspace ownership. Knowledge bases are created or accessed within this tenant and workspace. You cannot perform cross-tenant queries by using only the knowledgeBaseId.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -146,7 +146,7 @@ public class ListAssetsRequest extends Request {
         }
 
         /**
-         * <p>The ID of the knowledge base whose assets you want to list.</p>
+         * <p>The knowledge base whose assets you want to list.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -159,7 +159,7 @@ public class ListAssetsRequest extends Request {
         }
 
         /**
-         * <p>Filters assets by the original file name prefix. The prefix can be up to 255 characters in length. If this parameter is omitted or left empty, no filtering is applied.</p>
+         * <p>Filters assets by the original file name prefix. The maximum length is 255 characters. If this parameter is omitted or left empty, no filtering is applied.</p>
          * 
          * <strong>example:</strong>
          * <p>guide</p>
@@ -171,7 +171,7 @@ public class ListAssetsRequest extends Request {
         }
 
         /**
-         * <p>The maximum number of assets to return per page. Maximum value: 100. If this parameter is omitted or set to 0, the default value 20 is used.</p>
+         * <p>The maximum number of assets to return on a single page. The maximum value is 100. If this parameter is omitted or set to 0, the default value 20 is used.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -183,7 +183,7 @@ public class ListAssetsRequest extends Request {
         }
 
         /**
-         * <p>The opaque pagination token returned in the previous response. This is a composite cursor based on the upload time and asset ID, and is bound to the resource scope and filter conditions. Do not pass this parameter for the first request. If you change the resource or filter conditions, start from the first page. Do not parse or modify the token. If a legacy or cross-scope token is used, an InvalidParameter error is returned. In this case, clear the token and query again. Overwriting an upload changes the sorting position, and pagination does not guarantee cross-page snapshots.</p>
+         * <p>The opaque nextToken returned in the previous response. This is a composite cursor based on the upload time and assetId, and is bound to the resource scope and filter conditions. Do not pass this parameter for the first request. If you change the resource or filter conditions, start from the first page. Do not parse or modify the token. If a legacy or cross-scope token is used, an InvalidParameter error is returned. Clear the token and query again. Overwrite uploads change the sorting position, so pagination does not guarantee cross-page snapshots.</p>
          * 
          * <strong>example:</strong>
          * <p>opaque-next-token</p>
@@ -195,7 +195,7 @@ public class ListAssetsRequest extends Request {
         }
 
         /**
-         * <p>Filters assets by their current processing status. If this parameter is omitted, no filtering is applied. Deleted assets are not included in the list. If this parameter is set to DELETED, an empty list is returned.</p>
+         * <p>Filters assets by their current processing status. If this parameter is omitted, no filtering is applied. Deleted assets are not included in the list. If the status is set to DELETED, an empty list is returned.</p>
          * 
          * <strong>example:</strong>
          * <p>COMPLETED</p>

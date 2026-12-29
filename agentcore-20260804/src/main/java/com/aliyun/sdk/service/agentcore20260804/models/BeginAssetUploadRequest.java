@@ -539,9 +539,6 @@ public class BeginAssetUploadRequest extends Request {
         @com.aliyun.core.annotation.Validation(maxLength = 1024)
         private String sourceUri;
 
-        @com.aliyun.core.annotation.NameInMap("tags")
-        private java.util.List<String> tags;
-
         private BeginAssetUploadRequestBody(Builder builder) {
             this.assetId = builder.assetId;
             this.chunkConfiguration = builder.chunkConfiguration;
@@ -552,7 +549,6 @@ public class BeginAssetUploadRequest extends Request {
             this.sourceETag = builder.sourceETag;
             this.sourceModifiedTime = builder.sourceModifiedTime;
             this.sourceUri = builder.sourceUri;
-            this.tags = builder.tags;
         }
 
         public static Builder builder() {
@@ -626,13 +622,6 @@ public class BeginAssetUploadRequest extends Request {
             return this.sourceUri;
         }
 
-        /**
-         * @return tags
-         */
-        public java.util.List<String> getTags() {
-            return this.tags;
-        }
-
         public static final class Builder {
             private String assetId; 
             private ChunkConfiguration chunkConfiguration; 
@@ -643,7 +632,6 @@ public class BeginAssetUploadRequest extends Request {
             private String sourceETag; 
             private Long sourceModifiedTime; 
             private String sourceUri; 
-            private java.util.List<String> tags; 
 
             private Builder() {
             } 
@@ -658,7 +646,6 @@ public class BeginAssetUploadRequest extends Request {
                 this.sourceETag = model.sourceETag;
                 this.sourceModifiedTime = model.sourceModifiedTime;
                 this.sourceUri = model.sourceUri;
-                this.tags = model.tags;
             } 
 
             /**
@@ -758,17 +745,6 @@ public class BeginAssetUploadRequest extends Request {
              */
             public Builder sourceUri(String sourceUri) {
                 this.sourceUri = sourceUri;
-                return this;
-            }
-
-            /**
-             * <p>当前资产的标签，最多 64 个，每个为 1 至 128 个字符。重复标签会去重。覆盖上传时省略则保留已发布的标签。</p>
-             * 
-             * <strong>example:</strong>
-             * <p>[&quot;设备维护&quot;]</p>
-             */
-            public Builder tags(java.util.List<String> tags) {
-                this.tags = tags;
                 return this;
             }
 

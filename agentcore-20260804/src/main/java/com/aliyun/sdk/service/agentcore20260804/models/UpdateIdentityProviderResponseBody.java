@@ -119,7 +119,7 @@ public class UpdateIdentityProviderResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The business result code. If the request fails, evaluate this code along with the HTTP status code and the message.</p>
+         * <p>The business result code. If the request fails, use this code in combination with the HTTP status code and the message to handle the error.</p>
          * 
          * <strong>example:</strong>
          * <p>SUCCESS</p>
@@ -138,7 +138,7 @@ public class UpdateIdentityProviderResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The processing status of this request, which is not equivalent to the final result of the background task.</p>
+         * <p>The processing status of the current request. This does not indicate the final result of the background task.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -149,7 +149,7 @@ public class UpdateIdentityProviderResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request acceptance or fault message. For asynchronous tasks, check the task result by calling the corresponding query operation.</p>
+         * <p>The request acceptance or fault message. For asynchronous tasks, verify the task result by calling the corresponding query operation.</p>
          * 
          * <strong>example:</strong>
          * <p>success</p>
@@ -160,7 +160,7 @@ public class UpdateIdentityProviderResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID. Retain this ID for troubleshooting if the request fails.</p>
+         * <p>The request ID. Retain this ID to correlate the current call and troubleshoot failures.</p>
          * 
          * <strong>example:</strong>
          * <p>request-example</p>
@@ -171,7 +171,7 @@ public class UpdateIdentityProviderResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the request was successful. A value of true indicates that the request was processed successfully. For asynchronous write operations, you must still query the task result.</p>
+         * <p>Indicates whether the current request is successful. A value of true indicates that the request is processed successfully. For asynchronous write operations, you must still query the task result.</p>
          */
         public Builder success(Boolean success) {
             this.success = success;
@@ -197,6 +197,9 @@ public class UpdateIdentityProviderResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("entityId")
         private String entityId;
 
+        @com.aliyun.core.annotation.NameInMap("jitProvisionStatus")
+        private String jitProvisionStatus;
+
         @com.aliyun.core.annotation.NameInMap("loginUrl")
         private String loginUrl;
 
@@ -206,6 +209,7 @@ public class UpdateIdentityProviderResponseBody extends TeaModel {
         private Configuration(Builder builder) {
             this.bindingType = builder.bindingType;
             this.entityId = builder.entityId;
+            this.jitProvisionStatus = builder.jitProvisionStatus;
             this.loginUrl = builder.loginUrl;
             this.ssoStatus = builder.ssoStatus;
         }
@@ -233,6 +237,13 @@ public class UpdateIdentityProviderResponseBody extends TeaModel {
         }
 
         /**
+         * @return jitProvisionStatus
+         */
+        public String getJitProvisionStatus() {
+            return this.jitProvisionStatus;
+        }
+
+        /**
          * @return loginUrl
          */
         public String getLoginUrl() {
@@ -249,6 +260,7 @@ public class UpdateIdentityProviderResponseBody extends TeaModel {
         public static final class Builder {
             private String bindingType; 
             private String entityId; 
+            private String jitProvisionStatus; 
             private String loginUrl; 
             private String ssoStatus; 
 
@@ -258,6 +270,7 @@ public class UpdateIdentityProviderResponseBody extends TeaModel {
             private Builder(Configuration model) {
                 this.bindingType = model.bindingType;
                 this.entityId = model.entityId;
+                this.jitProvisionStatus = model.jitProvisionStatus;
                 this.loginUrl = model.loginUrl;
                 this.ssoStatus = model.ssoStatus;
             } 
@@ -274,7 +287,7 @@ public class UpdateIdentityProviderResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Required for manual entry. It must be non-empty and contain up to 2,048 characters. The existing configuration does not support replacement. It is different from our entity ID queried by the SP.</p>
+             * <p>Required for manual entry. It must be non-empty and up to 2,048 characters in length. The existing configuration does not support replacement. It is different from our Entity ID queried by the SP.</p>
              * 
              * <strong>example:</strong>
              * <p><a href="https://idp.example.com/entity">https://idp.example.com/entity</a></p>
@@ -285,7 +298,18 @@ public class UpdateIdentityProviderResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Required for manual entry. It must be an absolute HTTPS URL and cannot contain user credentials or fragments.</p>
+             * <p>The actual Just-In-Time (JIT) automatic user creation status for SAML first logon. A value of Enabled indicates that JIT automatic creation is enabled. A value of Disabled indicates shutdown. Query this status by calling GetIdentityProvider. If this field is not returned in the update response, do not assume that JIT is shutdown.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Enabled</p>
+             */
+            public Builder jitProvisionStatus(String jitProvisionStatus) {
+                this.jitProvisionStatus = jitProvisionStatus;
+                return this;
+            }
+
+            /**
+             * <p>Required for manual entry. It must be an absolute HTTPS URL and must not contain user credentials or fragments.</p>
              * 
              * <strong>example:</strong>
              * <p><a href="https://idp.example.com/sso">https://idp.example.com/sso</a></p>
@@ -296,7 +320,7 @@ public class UpdateIdentityProviderResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The actual switch value, which is Enabled or Disabled. This is not equivalent to the expected loginEnabled value saved in AC.</p>
+             * <p>The actual switch value. Valid values: Enabled and Disabled. This value is not equivalent to the expected loginEnabled value saved in AC.</p>
              * 
              * <strong>example:</strong>
              * <p>Enabled</p>
@@ -335,6 +359,9 @@ public class UpdateIdentityProviderResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("issuer")
         private String issuer;
 
+        @com.aliyun.core.annotation.NameInMap("jitProvisionEnabled")
+        private Boolean jitProvisionEnabled;
+
         @com.aliyun.core.annotation.NameInMap("jwksUri")
         private String jwksUri;
 
@@ -359,6 +386,7 @@ public class UpdateIdentityProviderResponseBody extends TeaModel {
             this.clientId = builder.clientId;
             this.discoveryEndpoint = builder.discoveryEndpoint;
             this.issuer = builder.issuer;
+            this.jitProvisionEnabled = builder.jitProvisionEnabled;
             this.jwksUri = builder.jwksUri;
             this.pkceRequired = builder.pkceRequired;
             this.scopes = builder.scopes;
@@ -411,6 +439,13 @@ public class UpdateIdentityProviderResponseBody extends TeaModel {
         }
 
         /**
+         * @return jitProvisionEnabled
+         */
+        public Boolean getJitProvisionEnabled() {
+            return this.jitProvisionEnabled;
+        }
+
+        /**
          * @return jwksUri
          */
         public String getJwksUri() {
@@ -458,6 +493,7 @@ public class UpdateIdentityProviderResponseBody extends TeaModel {
             private String clientId; 
             private String discoveryEndpoint; 
             private String issuer; 
+            private Boolean jitProvisionEnabled; 
             private String jwksUri; 
             private Boolean pkceRequired; 
             private java.util.List<String> scopes; 
@@ -474,6 +510,7 @@ public class UpdateIdentityProviderResponseBody extends TeaModel {
                 this.clientId = model.clientId;
                 this.discoveryEndpoint = model.discoveryEndpoint;
                 this.issuer = model.issuer;
+                this.jitProvisionEnabled = model.jitProvisionEnabled;
                 this.jwksUri = model.jwksUri;
                 this.pkceRequired = model.pkceRequired;
                 this.scopes = model.scopes;
@@ -516,7 +553,7 @@ public class UpdateIdentityProviderResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The OIDC Discovery URL.</p>
+             * <p>The OIDC discovery endpoint.</p>
              * 
              * <strong>example:</strong>
              * <p><a href="https://idp.example.com/.well-known/openid-configuration">https://idp.example.com/.well-known/openid-configuration</a></p>
@@ -527,7 +564,7 @@ public class UpdateIdentityProviderResponseBody extends TeaModel {
             }
 
             /**
-             * <p>OIDC Issuer</p>
+             * <p>The issuer identifier of the OIDC identity provider. This value must match the iss claim in the ID token.</p>
              * 
              * <strong>example:</strong>
              * <p><a href="https://idp.example.com">https://idp.example.com</a></p>
@@ -538,7 +575,18 @@ public class UpdateIdentityProviderResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The JWKS URL.</p>
+             * <p>The saved Just-In-Time (JIT) switch for automatic creation of users upon OIDC first logon. A value of true indicates that the switch is enabled. A value of false indicates that the switch is disabled. Call GetIdentityProvider to query oidcConfiguration.jitProvisionStatus and confirm whether the configuration takes effect.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>true</p>
+             */
+            public Builder jitProvisionEnabled(Boolean jitProvisionEnabled) {
+                this.jitProvisionEnabled = jitProvisionEnabled;
+                return this;
+            }
+
+            /**
+             * <p>The JWKS URI.</p>
              * 
              * <strong>example:</strong>
              * <p><a href="https://idp.example.com/jwks">https://idp.example.com/jwks</a></p>
@@ -549,7 +597,7 @@ public class UpdateIdentityProviderResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Specifies whether to enable PKCE.</p>
+             * <p>Specifies whether to enable Proof Key for Code Exchange (PKCE).</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -560,7 +608,7 @@ public class UpdateIdentityProviderResponseBody extends TeaModel {
             }
 
             /**
-             * <p>OIDC Scopes</p>
+             * <p>The list of scopes for the OIDC logon request. The list must include openid. You can add profile and email as needed.</p>
              * 
              * <strong>example:</strong>
              * <p>[&quot;openid&quot;,&quot;profile&quot;,&quot;email&quot;]</p>
@@ -623,6 +671,9 @@ public class UpdateIdentityProviderResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("entityId")
         private String entityId;
 
+        @com.aliyun.core.annotation.NameInMap("jitProvisionEnabled")
+        private Boolean jitProvisionEnabled;
+
         @com.aliyun.core.annotation.NameInMap("loginUrl")
         private String loginUrl;
 
@@ -632,6 +683,7 @@ public class UpdateIdentityProviderResponseBody extends TeaModel {
         private Saml(Builder builder) {
             this.bindingType = builder.bindingType;
             this.entityId = builder.entityId;
+            this.jitProvisionEnabled = builder.jitProvisionEnabled;
             this.loginUrl = builder.loginUrl;
             this.x509Certificates = builder.x509Certificates;
         }
@@ -659,6 +711,13 @@ public class UpdateIdentityProviderResponseBody extends TeaModel {
         }
 
         /**
+         * @return jitProvisionEnabled
+         */
+        public Boolean getJitProvisionEnabled() {
+            return this.jitProvisionEnabled;
+        }
+
+        /**
          * @return loginUrl
          */
         public String getLoginUrl() {
@@ -675,6 +734,7 @@ public class UpdateIdentityProviderResponseBody extends TeaModel {
         public static final class Builder {
             private String bindingType; 
             private String entityId; 
+            private Boolean jitProvisionEnabled; 
             private String loginUrl; 
             private java.util.List<String> x509Certificates; 
 
@@ -684,6 +744,7 @@ public class UpdateIdentityProviderResponseBody extends TeaModel {
             private Builder(Saml model) {
                 this.bindingType = model.bindingType;
                 this.entityId = model.entityId;
+                this.jitProvisionEnabled = model.jitProvisionEnabled;
                 this.loginUrl = model.loginUrl;
                 this.x509Certificates = model.x509Certificates;
             } 
@@ -700,7 +761,7 @@ public class UpdateIdentityProviderResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Required for manual entry. It must be non-empty and contain up to 2,048 characters. The existing configuration does not support replacement. It is different from our entity ID queried by the SP.</p>
+             * <p>Required for manual entry. It must be non-empty and up to 2,048 characters in length. The existing configuration does not support replacement. It is different from our Entity ID queried by the SP.</p>
              * 
              * <strong>example:</strong>
              * <p><a href="https://idp.example.com/entity">https://idp.example.com/entity</a></p>
@@ -711,7 +772,18 @@ public class UpdateIdentityProviderResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Required for manual entry. It must be an absolute HTTPS URL and cannot contain user credentials or fragments.</p>
+             * <p>The saved Just-In-Time (JIT) switch for automatic creation of users upon SAML first logon. A value of true indicates that the switch is enabled. A value of false indicates that the switch is disabled. Call GetIdentityProvider to query configuration.jitProvisionStatus and confirm whether the configuration takes effect.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>true</p>
+             */
+            public Builder jitProvisionEnabled(Boolean jitProvisionEnabled) {
+                this.jitProvisionEnabled = jitProvisionEnabled;
+                return this;
+            }
+
+            /**
+             * <p>Required for manual entry. It must be an absolute HTTPS URL and must not contain user credentials or fragments.</p>
              * 
              * <strong>example:</strong>
              * <p><a href="https://idp.example.com/sso">https://idp.example.com/sso</a></p>
@@ -722,7 +794,7 @@ public class UpdateIdentityProviderResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Required for manual entry. It must be a non-empty array and use PEM X.509 certificate text. The current validity period is verified. Up to two certificates are allowed after deduplication.</p>
+             * <p>Required for manual entry. It must be a non-empty array using PEM X.509 certificate text. The current validity period is verified. Up to two certificates are allowed after deduplication.</p>
              * 
              * <strong>example:</strong>
              * <p>[&quot;-----BEGIN CERTIFICATE-----\nMIICwDCCAaigAwIBAgIULlsHLfcADyBax5ZtFlj+YGzZVo0wDQYJKoZIhvcNAQEL\nBQAwGjEYMBYGA1UEAwwPaWRwLmV4YW1wbGUuY29tMB4XDTI2MDEwMTAwMDAwMFoX\nDTM2MDEwMTAwMDAwMFowGjEYMBYGA1UEAwwPaWRwLmV4YW1wbGUuY29tMIIBIjAN\nBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAto0DN0W1CrPRzK9QZ9A1aApb4Lg8\noGlp2c0PbN3LokXe/HzwxCMXx65IDnrenttxzTwp9BgUnUN/3LRzWaOL2UQ/vNYN\nW9LFLkI1T64UPyI7eyi28YlALhb41xkYhEp7rz+MjqifBzVZeTDUxBYtbK2hAhbY\nEL1+udwsXEx0KB7xuQ/rbI2OKeqAEAD1tfYg7T/SM2wrXNYhx+o1HtchM4/0I8Ok\nkk27JQ4y3ofzC5sTySmFF1Y7XcpSd+5WSyazedhkAieo8AB01DkJV6nnKfH8sH0E\nBsnH3FP8FhqCLrIeEkjX9B9OcIRLGjiZqx4u/ryW1QhMldnv+pFfNjWy/wIDAQAB\nMA0GCSqGSIb3DQEBCwUAA4IBAQC1hSQG8AwtGOoX2gKBK4Hi5XBrBreij8WlLTUW\nld0FINQ0Rg84f/27CjDthywj6wgxCesCuOVFhpxQa1UacsP/Gcai1aKABtLWImca\nWECRYK5gDkwhTMFKM9mXA26hH1l4v/UR2iTpEK9H78egC4W7bs2LDTpPryuaNKTq\nP2O0tMbNkAHB8yecz5LxHXnxadL9Egow25g2RClvpifWqDnuS9TSbKkIWLcPLjoc\nJj2K9ILpBwhXiXi/BiSgyYTLiYvVvih9vX4s+hKGZNJc0j92YLiOHDF0XH1oxgdV\njfTmRiedeb2VZJZElptD92z0AqFR7z2d5B+OqpPA2gjuMLV5\n-----END CERTIFICATE-----&quot;]</p>
@@ -803,7 +875,7 @@ public class UpdateIdentityProviderResponseBody extends TeaModel {
             }
 
             /**
-             * <p>AllAuthorized: the full authorization scope, which is limited by the application address book authorization. SelectedDepartments: the selected departments and all their sub-departments. When explicitly submitting syncScope, you must provide a valid mode, which is verified by the backend.</p>
+             * <p>AllAuthorized: the full authorization scope, subject to the application directory authorization limits. SelectedDepartments: the selected departments and all their sub-departments. When you explicitly submit syncScope, you must provide a valid mode, which is verified by the backend.</p>
              * 
              * <strong>example:</strong>
              * <p>SelectedDepartments</p>
@@ -977,7 +1049,7 @@ public class UpdateIdentityProviderResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The actual upstream configuration. The actual SAML configuration is read back on demand only in GetIdentityProvider. SCIM queries and preparations return the actual receiving status and URL.</p>
+             * <p>The actual upstream configuration. The actual SAML configuration is read back on demand only by calling GetIdentityProvider. SCIM queries and preparations return the actual receiving status and URL.</p>
              */
             public Builder configuration(Configuration configuration) {
                 this.configuration = configuration;
@@ -996,7 +1068,7 @@ public class UpdateIdentityProviderResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Specifies the expected value of the saved logon switch. Disabling logon retains the existing SAML or OIDC configurations and does not disable SCIM. If an asynchronous update fails, this value alone cannot prove that the upstream configuration has taken effect.</p>
+             * <p>The expected value of the currently saved logon switch. Disabling logon retains the existing SAML or OIDC configuration and does not disable SCIM. If an asynchronous update fails, this value alone cannot prove that the upstream configuration has taken effect.</p>
              */
             public Builder loginEnabled(Boolean loginEnabled) {
                 this.loginEnabled = loginEnabled;
@@ -1023,7 +1095,7 @@ public class UpdateIdentityProviderResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The SAML configuration for CustomSSO. Choose either metadataXml or the four manually entered fields: entityId, loginUrl, bindingType, and x509Certificates. If not submitted, the existing configuration is retained. DingTalk and Feishu do not accept this field.</p>
+             * <p>The SAML configuration for CustomSSO. Choose either metadataXml or the four manual entry fields: entityId, loginUrl, bindingType, and x509Certificates. If not submitted, the existing configuration is retained. DingTalk and Lark do not accept this field.</p>
              */
             public Builder saml(Saml saml) {
                 this.saml = saml;
@@ -1042,7 +1114,7 @@ public class UpdateIdentityProviderResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Specifies the expected value of the address book synchronization switch. WeCom requires an address book callback to receive incremental events. Do not set this parameter to true during CustomSSO initialization. You can only update this value later by calling UpdateIdentityProviderSCIM, and you must determine the result based on operationStatus.</p>
+             * <p>The expected value of the address book synchronization switch. To receive incremental events in WeCom, you must also configure an address book callback. Do not pass true when initializing CustomSSO. You can only update this value later by calling UpdateIdentityProviderSCIM, and determine the result based on operationStatus.</p>
              */
             public Builder syncEnabled(Boolean syncEnabled) {
                 this.syncEnabled = syncEnabled;
@@ -1050,7 +1122,7 @@ public class UpdateIdentityProviderResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The saved synchronization scope for DingTalk or Lark. WeCom does not support synchronization for specified departments.</p>
+             * <p>The saved synchronization scope for DingTalk or Lark. WeCom does not support department-specific synchronization. The default value for valid historical configurations is AllAuthorized. This field may not be returned for corrupted historical configurations.</p>
              */
             public Builder syncScope(SyncScope syncScope) {
                 this.syncScope = syncScope;
@@ -1058,7 +1130,7 @@ public class UpdateIdentityProviderResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Required. The ID of the destination workspace. The region of the request must be the same as the region of the destination workspace.</p>
+             * <p>Required. The identifier of the target workspace. The request region must be the same as the region of the target workspace.</p>
              * 
              * <strong>example:</strong>
              * <p>ws-example</p>
