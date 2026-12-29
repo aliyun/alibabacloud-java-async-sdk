@@ -487,6 +487,12 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<ModifyDedicatedBlockStorageClusterAttributeResponse> modifyDedicatedBlockStorageClusterAttribute(ModifyDedicatedBlockStorageClusterAttributeRequest request);
 
     /**
+     * @param request the request parameters of ModifyDiskPoolAttribute  ModifyDiskPoolAttributeRequest
+     * @return ModifyDiskPoolAttributeResponse
+     */
+    CompletableFuture<ModifyDiskPoolAttributeResponse> modifyDiskPoolAttribute(ModifyDiskPoolAttributeRequest request);
+
+    /**
      * <b>description</b> :
      * <h2>Operation description</h2>
      * <ul>
