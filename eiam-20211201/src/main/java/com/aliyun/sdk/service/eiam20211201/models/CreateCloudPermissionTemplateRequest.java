@@ -68,6 +68,11 @@ public class CreateCloudPermissionTemplateRequest extends Request {
     private String instanceId;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("PermissionEntityType")
+    @com.aliyun.core.annotation.Validation(maxLength = 32)
+    private String permissionEntityType;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("RoleMaxSessionDurationSeconds")
     private Integer roleMaxSessionDurationSeconds;
 
@@ -88,6 +93,7 @@ public class CreateCloudPermissionTemplateRequest extends Request {
         this.cloudPermissionTemplateUsageType = builder.cloudPermissionTemplateUsageType;
         this.description = builder.description;
         this.instanceId = builder.instanceId;
+        this.permissionEntityType = builder.permissionEntityType;
         this.roleMaxSessionDurationSeconds = builder.roleMaxSessionDurationSeconds;
         this.stsTokenDefaultDurationSeconds = builder.stsTokenDefaultDurationSeconds;
     }
@@ -183,6 +189,13 @@ public class CreateCloudPermissionTemplateRequest extends Request {
     }
 
     /**
+     * @return permissionEntityType
+     */
+    public String getPermissionEntityType() {
+        return this.permissionEntityType;
+    }
+
+    /**
      * @return roleMaxSessionDurationSeconds
      */
     public Integer getRoleMaxSessionDurationSeconds() {
@@ -208,6 +221,7 @@ public class CreateCloudPermissionTemplateRequest extends Request {
         private String cloudPermissionTemplateUsageType; 
         private String description; 
         private String instanceId; 
+        private String permissionEntityType; 
         private Integer roleMaxSessionDurationSeconds; 
         private Integer stsTokenDefaultDurationSeconds; 
 
@@ -228,6 +242,7 @@ public class CreateCloudPermissionTemplateRequest extends Request {
             this.cloudPermissionTemplateUsageType = request.cloudPermissionTemplateUsageType;
             this.description = request.description;
             this.instanceId = request.instanceId;
+            this.permissionEntityType = request.permissionEntityType;
             this.roleMaxSessionDurationSeconds = request.roleMaxSessionDurationSeconds;
             this.stsTokenDefaultDurationSeconds = request.stsTokenDefaultDurationSeconds;
         } 
@@ -242,7 +257,7 @@ public class CreateCloudPermissionTemplateRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether users are allowed to apply for the permission template. Default value: true.</p>
+         * <p>Specifies whether to allow users to apply for the permission template. Default value: true.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -263,7 +278,7 @@ public class CreateCloudPermissionTemplateRequest extends Request {
         }
 
         /**
-         * <p>The approval exemption configuration for the template. Valid values: enabled and disabled. Default value: disabled. When this feature is enabled, confirmed high-risk policies are rejected.</p>
+         * <p>The approval exemption configuration for the template. Valid values: enabled and disabled. Default value: disabled. When this parameter is set to enabled, confirmed high-risk policies are rejected.</p>
          * 
          * <strong>example:</strong>
          * <p>disabled</p>
@@ -359,7 +374,19 @@ public class CreateCloudPermissionTemplateRequest extends Request {
         }
 
         /**
-         * <p>The maximum session duration of the role, in seconds. For human users, this parameter specifies the SSO session duration and the upper limit of the cloud role. For machine users, this parameter specifies the upper limit of the STS role. Valid values: 3600 to 43200. The value must be a multiple of 60. Default value for human users: 7200. Default value for machine users: 43200.</p>
+         * <p>The permission entity type. A value of cloud_account_role indicates a cloud role, and a value of cloud_account_user_group indicates a RAM user group. Default value: cloud_account_role.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>cloud_account_user_group</p>
+         */
+        public Builder permissionEntityType(String permissionEntityType) {
+            this.putQueryParameter("PermissionEntityType", permissionEntityType);
+            this.permissionEntityType = permissionEntityType;
+            return this;
+        }
+
+        /**
+         * <p>This parameter is ignored for user group templates. Unit: seconds. For human roles, this parameter specifies the SSO session duration and the upper limit of the cloud role. For machine roles, this parameter specifies the upper limit of the STS role. Valid values: 3600 to 43200. The value must be a multiple of 60. Default value: 7200 for human roles and 43200 for machine roles.</p>
          * 
          * <strong>example:</strong>
          * <p>43200</p>
@@ -371,7 +398,7 @@ public class CreateCloudPermissionTemplateRequest extends Request {
         }
 
         /**
-         * <p>The default validity period of STS tokens for machine users, in seconds. This parameter applies only to machine user templates and cannot be greater than the maximum role session duration. Valid values: 3600 to 43200. The value must be a multiple of 60. Default value: 7200.</p>
+         * <p>This parameter is ignored for user group templates. Unit: seconds. This parameter applies only to machine templates and cannot be greater than the maximum session duration of the role. Valid values: 3600 to 43200. The value must be a multiple of 60. Default value: 7200.</p>
          * 
          * <strong>example:</strong>
          * <p>7200</p>
@@ -490,7 +517,7 @@ public class CreateCloudPermissionTemplateRequest extends Request {
             }
 
             /**
-             * <p>The type of the applicable scope. Valid values: global and custom.</p>
+             * <p>The type of the application scope. Valid values: global and custom.</p>
              * 
              * <strong>example:</strong>
              * <p>global</p>
@@ -501,7 +528,7 @@ public class CreateCloudPermissionTemplateRequest extends Request {
             }
 
             /**
-             * <p>The list of user IDs.</p>
+             * <p>The list of account IDs.</p>
              * 
              * <strong>example:</strong>
              * <p>[&quot;user_d6sbsuumeta4h66ec3il7yxxxx&quot;]</p>

@@ -242,7 +242,7 @@ public class UpdateCloudPermissionTemplateRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether users are allowed to apply for the permission template.</p>
+         * <p>Specifies whether users can apply for the permissions.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -263,7 +263,7 @@ public class UpdateCloudPermissionTemplateRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to exempt the template from approval. Valid values: enabled and disabled. If this parameter is not specified, the original value is retained. Only templates created by administrators can be exempted from approval. Disabling this feature does not restrict the creator type. When you enable or maintain the approval exemption and replace policies, the target policies cannot contain confirmed high-risk policies.</p>
+         * <p>The approval exemption switch for the template. Valid values: enabled and disabled. If this parameter is not specified, the original value is retained. Only templates created by administrators can have this switch enabled. Disabling this switch does not restrict the creator type. When you enable or maintain the approval exemption and replace policies, the target policies cannot contain confirmed high-risk policies.</p>
          * 
          * <strong>example:</strong>
          * <p>disabled</p>
@@ -275,7 +275,7 @@ public class UpdateCloudPermissionTemplateRequest extends Request {
         }
 
         /**
-         * <p>The client token that is used to ensure idempotence.</p>
+         * <p>The idempotency token.</p>
          * 
          * <strong>example:</strong>
          * <p>client-token-example</p>
@@ -309,7 +309,7 @@ public class UpdateCloudPermissionTemplateRequest extends Request {
         }
 
         /**
-         * <p>The ID of the permission template.</p>
+         * <p>The permission template ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -359,7 +359,7 @@ public class UpdateCloudPermissionTemplateRequest extends Request {
         }
 
         /**
-         * <p>The maximum session duration of the role, in seconds. For human users, this is the upper limit for role SSO session duration and cloud role session duration. For machine users, this is the upper limit for Security Token Service (STS) role session duration. Valid values: 3600 to 43200. The value must be a multiple of 60. If this parameter is not specified, the original value is retained.</p>
+         * <p>For human users: the maximum session duration of the role. For machine users: the maximum validity period of the Security Token Service (STS) token.</p>
          * 
          * <strong>example:</strong>
          * <p>43200</p>
@@ -371,7 +371,7 @@ public class UpdateCloudPermissionTemplateRequest extends Request {
         }
 
         /**
-         * <p>The default validity period of STS tokens for machine users, in seconds. This parameter applies only to machine user templates and cannot be greater than the maximum role session duration. Valid values: 3600 to 43200. The value must be a multiple of 60. If this parameter is not specified, the original value is retained.</p>
+         * <p>The default validity period of the STS token for machine users.</p>
          * 
          * <strong>example:</strong>
          * <p>7200</p>
@@ -501,7 +501,7 @@ public class UpdateCloudPermissionTemplateRequest extends Request {
             }
 
             /**
-             * <p>The list of user IDs.</p>
+             * <p>The list of account IDs.</p>
              * 
              * <strong>example:</strong>
              * <p>[&quot;user_d6sbsuumeta4h66ec3il7yxxxx&quot;]</p>
@@ -558,7 +558,7 @@ public class UpdateCloudPermissionTemplateRequest extends Request {
             } 
 
             /**
-             * <p>The ID of the cloud account resource.</p>
+             * <p>The cloud account resource ID.</p>
              * 
              * <strong>example:</strong>
              * <p>car_01lap4os3aaerckla05vftnsl8edo</p>

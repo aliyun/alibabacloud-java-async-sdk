@@ -171,7 +171,7 @@ public class ListCloudAccountsRequest extends Request {
         }
 
         /**
-         * <p>The health status of the cloud account. Valid values: healthy, unhealthy, and unknown. If omitted, this condition is not applied and is intersected with other conditions.</p>
+         * <p>The health status of the cloud account.</p>
          * 
          * <strong>example:</strong>
          * <p>healthy</p>
@@ -183,7 +183,7 @@ public class ListCloudAccountsRequest extends Request {
         }
 
         /**
-         * <p>The prefix of the cloud account name. Matches by name prefix. Wildcards are treated as literal characters. If omitted, this condition is not applied and is intersected with other conditions.</p>
+         * <p>The prefix of the cloud account name.</p>
          * 
          * <strong>example:</strong>
          * <p>prod</p>
@@ -219,8 +219,10 @@ public class ListCloudAccountsRequest extends Request {
         /**
          * <p>The maximum number of entries per page.</p>
          * <ul>
-         * <li>If this parameter is not specified, the default value is 20.</li>
-         * <li>The maximum value is 100.</li>
+         * <li><p>If this parameter is not specified, the default value is 20.</p>
+         * </li>
+         * <li><p>The maximum value is 100.</p>
+         * </li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -235,7 +237,7 @@ public class ListCloudAccountsRequest extends Request {
         /**
          * <p>The token that specifies the starting position of the next page.</p>
          * <ul>
-         * <li>If this parameter is not specified, the query starts from the first page by default.</li>
+         * <li>If this parameter is not specified, the query starts from the first page.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -248,7 +250,7 @@ public class ListCloudAccountsRequest extends Request {
         }
 
         /**
-         * <p>The privilege status. Valid values: enabled and disabled. If omitted, this condition is not applied and is intersected with other conditions.</p>
+         * <p>The privilege status.</p>
          * 
          * <strong>example:</strong>
          * <p>enabled</p>
@@ -335,7 +337,7 @@ public class ListCloudAccountsRequest extends Request {
             }
 
             /**
-             * <p>The list of values for the filter field.</p>
+             * <p>The values of the filter field.</p>
              */
             public Builder value(java.util.List<String> value) {
                 this.value = value;

@@ -114,7 +114,7 @@ public class ListCloudAccountsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The number of entries per page in paging.</p>
+         * <p>The number of entries to return per page during paging in a paged query.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -125,7 +125,7 @@ public class ListCloudAccountsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The token returned for the next query.</p>
+         * <p>The pagination token returned by the current request.</p>
          * 
          * <strong>example:</strong>
          * <p>NTxxxexample</p>
@@ -147,7 +147,7 @@ public class ListCloudAccountsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of entries.</p>
+         * <p>The total number of items.</p>
          * 
          * <strong>example:</strong>
          * <p>100</p>
@@ -310,7 +310,7 @@ public class ListCloudAccountsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The error cause. This field is returned only when the health check status is unhealthy.</p>
+             * <p>The error reason. This field returns a value when the health check status is unhealthy.</p>
              */
             public Builder errorReason(ErrorReason errorReason) {
                 this.errorReason = errorReason;
@@ -318,7 +318,7 @@ public class ListCloudAccountsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time of the last health check. The value is a UNIX timestamp in milliseconds.</p>
+             * <p>The last check time. The value is a UNIX timestamp in milliseconds.</p>
              * 
              * <strong>example:</strong>
              * <p>1649830226000</p>
@@ -331,8 +331,8 @@ public class ListCloudAccountsResponseBody extends TeaModel {
             /**
              * <p>The health check result of the cloud account. Valid values:</p>
              * <ul>
-             * <li>success: success</li>
-             * <li>failed: failed</li>
+             * <li>success: Success</li>
+             * <li>failed: Failure</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -414,7 +414,7 @@ public class ListCloudAccountsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The error message of the failure.</p>
+             * <p>The failure message.</p>
              * 
              * <strong>example:</strong>
              * <p>test message</p>
@@ -426,6 +426,87 @@ public class ListCloudAccountsResponseBody extends TeaModel {
 
             public PrivilegeHostingError build() {
                 return new PrivilegeHostingError(this);
+            } 
+
+        } 
+
+    }
+    /**
+     * 
+     * {@link ListCloudAccountsResponseBody} extends {@link TeaModel}
+     *
+     * <p>ListCloudAccountsResponseBody</p>
+     */
+    public static class UserSsoError extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("Code")
+        private String code;
+
+        @com.aliyun.core.annotation.NameInMap("Message")
+        private String message;
+
+        private UserSsoError(Builder builder) {
+            this.code = builder.code;
+            this.message = builder.message;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static UserSsoError create() {
+            return builder().build();
+        }
+
+        /**
+         * @return code
+         */
+        public String getCode() {
+            return this.code;
+        }
+
+        /**
+         * @return message
+         */
+        public String getMessage() {
+            return this.message;
+        }
+
+        public static final class Builder {
+            private String code; 
+            private String message; 
+
+            private Builder() {
+            } 
+
+            private Builder(UserSsoError model) {
+                this.code = model.code;
+                this.message = model.message;
+            } 
+
+            /**
+             * <p>The error code.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>UserSso.PrepareFailed</p>
+             */
+            public Builder code(String code) {
+                this.code = code;
+                return this;
+            }
+
+            /**
+             * <p>The error reason.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Failed to prepare the user SSO application. Retry preparation.</p>
+             */
+            public Builder message(String message) {
+                this.message = message;
+                return this;
+            }
+
+            public UserSsoError build() {
+                return new UserSsoError(this);
             } 
 
         } 
@@ -486,6 +567,12 @@ public class ListCloudAccountsResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("UpdateTime")
         private Long updateTime;
 
+        @com.aliyun.core.annotation.NameInMap("UserSsoError")
+        private UserSsoError userSsoError;
+
+        @com.aliyun.core.annotation.NameInMap("UserSsoStatus")
+        private String userSsoStatus;
+
         private CloudAccounts(Builder builder) {
             this.cloudAccountExternalId = builder.cloudAccountExternalId;
             this.cloudAccountHealth = builder.cloudAccountHealth;
@@ -503,6 +590,8 @@ public class ListCloudAccountsResponseBody extends TeaModel {
             this.privilegeHostingState = builder.privilegeHostingState;
             this.privilegeStatus = builder.privilegeStatus;
             this.updateTime = builder.updateTime;
+            this.userSsoError = builder.userSsoError;
+            this.userSsoStatus = builder.userSsoStatus;
         }
 
         public static Builder builder() {
@@ -625,6 +714,20 @@ public class ListCloudAccountsResponseBody extends TeaModel {
             return this.updateTime;
         }
 
+        /**
+         * @return userSsoError
+         */
+        public UserSsoError getUserSsoError() {
+            return this.userSsoError;
+        }
+
+        /**
+         * @return userSsoStatus
+         */
+        public String getUserSsoStatus() {
+            return this.userSsoStatus;
+        }
+
         public static final class Builder {
             private String cloudAccountExternalId; 
             private String cloudAccountHealth; 
@@ -642,6 +745,8 @@ public class ListCloudAccountsResponseBody extends TeaModel {
             private String privilegeHostingState; 
             private String privilegeStatus; 
             private Long updateTime; 
+            private UserSsoError userSsoError; 
+            private String userSsoStatus; 
 
             private Builder() {
             } 
@@ -663,6 +768,8 @@ public class ListCloudAccountsResponseBody extends TeaModel {
                 this.privilegeHostingState = model.privilegeHostingState;
                 this.privilegeStatus = model.privilegeStatus;
                 this.updateTime = model.updateTime;
+                this.userSsoError = model.userSsoError;
+                this.userSsoStatus = model.userSsoStatus;
             } 
 
             /**
@@ -679,9 +786,9 @@ public class ListCloudAccountsResponseBody extends TeaModel {
             /**
              * <p>The health status of the cloud account. Valid values:</p>
              * <ul>
-             * <li>healthy: healthy</li>
-             * <li>unhealthy: unhealthy</li>
-             * <li>unknown: unknown</li>
+             * <li>healthy: Healthy</li>
+             * <li>unhealthy: Unhealthy</li>
+             * <li>unknown: Unknown</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -701,7 +808,7 @@ public class ListCloudAccountsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the cloud account.</p>
+             * <p>The cloud account ID.</p>
              * 
              * <strong>example:</strong>
              * <p>ca_01kmegjc11qa1txxxxx</p>
@@ -712,7 +819,7 @@ public class ListCloudAccountsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the cloud account.</p>
+             * <p>The cloud account name.</p>
              * 
              * <strong>example:</strong>
              * <p>cloud_accout_xxxx</p>
@@ -723,7 +830,7 @@ public class ListCloudAccountsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the identity provider.</p>
+             * <p>The identity provider name.</p>
              * 
              * <strong>example:</strong>
              * <p>idaas-eiam-oidc-provider</p>
@@ -734,10 +841,10 @@ public class ListCloudAccountsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The site of the cloud account. Valid values:</p>
+             * <p>The cloud account site. Valid values:</p>
              * <ul>
-             * <li>china_mainland: the Chinese mainland</li>
-             * <li>global: global</li>
+             * <li>china_mainland: The Chinese mainland</li>
+             * <li>global: Global</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -749,9 +856,9 @@ public class ListCloudAccountsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the cloud account. Valid values:</p>
+             * <p>The cloud account type. Valid values:</p>
              * <ul>
-             * <li>alibaba_cloud: Alibaba Cloud.</li>
+             * <li>alibaba_cloud: Alibaba Cloud</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -774,7 +881,7 @@ public class ListCloudAccountsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The description of the cloud account.</p>
+             * <p>The cloud account description.</p>
              * 
              * <strong>example:</strong>
              * <p>cloud_accout_description</p>
@@ -796,7 +903,7 @@ public class ListCloudAccountsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The list of IDs of the associated privilege applications.</p>
+             * <p>The list of associated privilege application IDs.</p>
              */
             public Builder privilegeApplicationIds(java.util.List<String> privilegeApplicationIds) {
                 this.privilegeApplicationIds = privilegeApplicationIds;
@@ -812,14 +919,14 @@ public class ListCloudAccountsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The hosting status of the cloud account. Default value: hosting_unmanaged. Valid values:</p>
+             * <p>The hosting state of the cloud account. Default value: hosting_unmanaged. Valid values:</p>
              * <ul>
              * <li>hosting_unmanaged: Unmanaged. The cloud account has not initiated hosting and is in the initial state.</li>
-             * <li>hosting_pending: Hosting. The hosting task has been submitted and is being executed asynchronously. Wait for the hosting process to complete before it enters the final state.</li>
-             * <li>hosting_completed: Hosting completed. The hosting process of the cloud account is executed successfully, and the relevant permission templates and hosting bindings have taken effect.</li>
+             * <li>hosting_pending: Hosting. The hosting task is submitted and being executed asynchronously. Wait for the hosting process to complete before entering the final state.</li>
+             * <li>hosting_completed: Hosting completed. The hosting process of the cloud account is executed successfully, and the related permission templates and hosting bindings have taken effect.</li>
              * <li>hosting_failed: Hosting failed. The hosting process encounters an exception. You can view the cause of the failure and initiate hosting again.</li>
-             * <li>hosting_removing: Removing. The task to remove hosting has been submitted and is being executed asynchronously. Wait for the removal process to complete before it enters the final state.</li>
-             * <li>hosting_remove_failed: Removal failed. The removal process encounters an exception. You can view the cause of the failure and initiate removal again.</li>
+             * <li>hosting_removing: Removing. The task to remove hosting is submitted and being executed asynchronously. Wait for the removal process to complete before entering the final state.</li>
+             * <li>hosting_remove_failed: Removal failed. The removal process encounters an exception. You can view the cause of the failure and initiate the removal again.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -831,10 +938,10 @@ public class ListCloudAccountsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The status of the privilege switch. Valid values:</p>
+             * <p>The privilege switch status. Valid values:</p>
              * <ul>
-             * <li>enabled: Enabled. The resource is in effect and can be used normally.</li>
-             * <li>disabled: Disabled. The resource is deactivated and no longer takes effect. You can re-enable it to restore the resource.</li>
+             * <li>enabled: Enabled. The resource is in the active state and can be used normally.</li>
+             * <li>disabled: Disabled. The resource is in the stopped state and no longer takes effect. You can re-enable it to restore the resource.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -853,6 +960,25 @@ public class ListCloudAccountsResponseBody extends TeaModel {
              */
             public Builder updateTime(Long updateTime) {
                 this.updateTime = updateTime;
+                return this;
+            }
+
+            /**
+             * <p>The user SSO operation error.</p>
+             */
+            public Builder userSsoError(UserSsoError userSsoError) {
+                this.userSsoError = userSsoError;
+                return this;
+            }
+
+            /**
+             * <p>The user SSO accessed state.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>prepare_failed</p>
+             */
+            public Builder userSsoStatus(String userSsoStatus) {
+                this.userSsoStatus = userSsoStatus;
                 return this;
             }
 

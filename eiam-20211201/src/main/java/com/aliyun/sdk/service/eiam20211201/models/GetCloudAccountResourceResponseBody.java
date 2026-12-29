@@ -196,7 +196,7 @@ public class GetCloudAccountResourceResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The Tencent Cloud CAM policy document in JSON format. This parameter is returned only for Tencent Cloud accounts.</p>
+             * <p>The JSON string of the Tencent Cloud CAM policy document. Returned only for Tencent Cloud accounts.</p>
              * 
              * <strong>example:</strong>
              * <p>{&quot;Version&quot;:&quot;1&quot;,&quot;Statement&quot;:[]}</p>
@@ -207,7 +207,7 @@ public class GetCloudAccountResourceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The Tencent Cloud CAM policy type. Valid values: qcs and local. This parameter is returned only for Tencent Cloud accounts.</p>
+             * <p>The Tencent Cloud CAM policy type. Valid values: qcs, local. Returned only for Tencent Cloud accounts.</p>
              * 
              * <strong>example:</strong>
              * <p>qcs</p>
@@ -218,7 +218,7 @@ public class GetCloudAccountResourceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The AWS IAM policy document in JSON format. This parameter is returned only for AWS cloud accounts.</p>
+             * <p>The JSON string of the AWS IAM policy document. Returned only for AWS cloud accounts.</p>
              * 
              * <strong>example:</strong>
              * <p>{&quot;Version&quot;:&quot;2012-10-17&quot;,&quot;Statement&quot;:[]}</p>
@@ -229,7 +229,7 @@ public class GetCloudAccountResourceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The AWS IAM policy type. Valid values: aws and local. This parameter is returned only for AWS cloud accounts.</p>
+             * <p>The AWS IAM policy type. Valid values: aws, local. Returned only for AWS cloud accounts.</p>
              * 
              * <strong>example:</strong>
              * <p>aws</p>
@@ -240,7 +240,7 @@ public class GetCloudAccountResourceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The RAM policy document in JSON format. This parameter is returned only by the Get operation.</p>
+             * <p>The JSON string of the RAM policy document. Returned only by the Get operation.</p>
              * 
              * <strong>example:</strong>
              * <p>{&quot;Version&quot;:&quot;1&quot;,&quot;Statement&quot;:[]}</p>
@@ -251,7 +251,7 @@ public class GetCloudAccountResourceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The RAM policy type. Valid values: system and custom.</p>
+             * <p>The RAM policy type. Valid values: system, custom.</p>
              * 
              * <strong>example:</strong>
              * <p>custom</p>
@@ -275,6 +275,9 @@ public class GetCloudAccountResourceResponseBody extends TeaModel {
      * <p>GetCloudAccountResourceResponseBody</p>
      */
     public static class CloudAccountResource extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("AccessKeyStatus")
+        private String accessKeyStatus;
+
         @com.aliyun.core.annotation.NameInMap("CloudAccountId")
         private String cloudAccountId;
 
@@ -303,6 +306,7 @@ public class GetCloudAccountResourceResponseBody extends TeaModel {
         private Long updateTime;
 
         private CloudAccountResource(Builder builder) {
+            this.accessKeyStatus = builder.accessKeyStatus;
             this.cloudAccountId = builder.cloudAccountId;
             this.cloudAccountResourceEntityId = builder.cloudAccountResourceEntityId;
             this.cloudAccountResourceEntityType = builder.cloudAccountResourceEntityType;
@@ -320,6 +324,13 @@ public class GetCloudAccountResourceResponseBody extends TeaModel {
 
         public static CloudAccountResource create() {
             return builder().build();
+        }
+
+        /**
+         * @return accessKeyStatus
+         */
+        public String getAccessKeyStatus() {
+            return this.accessKeyStatus;
         }
 
         /**
@@ -386,6 +397,7 @@ public class GetCloudAccountResourceResponseBody extends TeaModel {
         }
 
         public static final class Builder {
+            private String accessKeyStatus; 
             private String cloudAccountId; 
             private String cloudAccountResourceEntityId; 
             private String cloudAccountResourceEntityType; 
@@ -400,6 +412,7 @@ public class GetCloudAccountResourceResponseBody extends TeaModel {
             } 
 
             private Builder(CloudAccountResource model) {
+                this.accessKeyStatus = model.accessKeyStatus;
                 this.cloudAccountId = model.cloudAccountId;
                 this.cloudAccountResourceEntityId = model.cloudAccountResourceEntityId;
                 this.cloudAccountResourceEntityType = model.cloudAccountResourceEntityType;
@@ -410,6 +423,22 @@ public class GetCloudAccountResourceResponseBody extends TeaModel {
                 this.description = model.description;
                 this.updateTime = model.updateTime;
             } 
+
+            /**
+             * <p>Returned only for RAM users. Valid values:</p>
+             * <ul>
+             * <li>active: At least one access key is enabled.</li>
+             * <li>inactive: No access keys are enabled, including the case where no access keys exist.</li>
+             * <li>unknown: The status cannot be confirmed.</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>active</p>
+             */
+            public Builder accessKeyStatus(String accessKeyStatus) {
+                this.accessKeyStatus = accessKeyStatus;
+                return this;
+            }
 
             /**
              * <p>The cloud account ID.</p>
@@ -423,7 +452,7 @@ public class GetCloudAccountResourceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The unique remote identifier of the resource entity.</p>
+             * <p>The resource entity identifier, which is a unique identifier on the remote end.</p>
              * 
              * <strong>example:</strong>
              * <p>System:AliyunIntelligentcockpitReadOnlyAccess</p>

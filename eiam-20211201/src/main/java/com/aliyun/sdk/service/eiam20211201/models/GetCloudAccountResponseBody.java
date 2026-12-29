@@ -238,7 +238,7 @@ public class GetCloudAccountResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The error cause. This field returns a value when the health check status is unhealthy.</p>
+             * <p>The error reason. This field returns a value when the health check status is unhealthy.</p>
              */
             public Builder errorReason(ErrorReason errorReason) {
                 this.errorReason = errorReason;
@@ -259,8 +259,8 @@ public class GetCloudAccountResponseBody extends TeaModel {
             /**
              * <p>The health check result of the cloud account. Valid values:</p>
              * <ul>
-             * <li>success: Succeeded.</li>
-             * <li>failed: Failed.</li>
+             * <li>success: Success</li>
+             * <li>failed: Failed</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -548,6 +548,87 @@ public class GetCloudAccountResponseBody extends TeaModel {
      *
      * <p>GetCloudAccountResponseBody</p>
      */
+    public static class UserSsoError extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("Code")
+        private String code;
+
+        @com.aliyun.core.annotation.NameInMap("Message")
+        private String message;
+
+        private UserSsoError(Builder builder) {
+            this.code = builder.code;
+            this.message = builder.message;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static UserSsoError create() {
+            return builder().build();
+        }
+
+        /**
+         * @return code
+         */
+        public String getCode() {
+            return this.code;
+        }
+
+        /**
+         * @return message
+         */
+        public String getMessage() {
+            return this.message;
+        }
+
+        public static final class Builder {
+            private String code; 
+            private String message; 
+
+            private Builder() {
+            } 
+
+            private Builder(UserSsoError model) {
+                this.code = model.code;
+                this.message = model.message;
+            } 
+
+            /**
+             * <p>The error code.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>UserSso.PrepareFailed</p>
+             */
+            public Builder code(String code) {
+                this.code = code;
+                return this;
+            }
+
+            /**
+             * <p>The error cause.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Failed to prepare the user SSO application. Retry preparation.</p>
+             */
+            public Builder message(String message) {
+                this.message = message;
+                return this;
+            }
+
+            public UserSsoError build() {
+                return new UserSsoError(this);
+            } 
+
+        } 
+
+    }
+    /**
+     * 
+     * {@link GetCloudAccountResponseBody} extends {@link TeaModel}
+     *
+     * <p>GetCloudAccountResponseBody</p>
+     */
     public static class CloudAccount extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("CloudAccountExternalId")
         private String cloudAccountExternalId;
@@ -603,6 +684,12 @@ public class GetCloudAccountResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("UpdateTime")
         private Long updateTime;
 
+        @com.aliyun.core.annotation.NameInMap("UserSsoError")
+        private UserSsoError userSsoError;
+
+        @com.aliyun.core.annotation.NameInMap("UserSsoStatus")
+        private String userSsoStatus;
+
         private CloudAccount(Builder builder) {
             this.cloudAccountExternalId = builder.cloudAccountExternalId;
             this.cloudAccountHealth = builder.cloudAccountHealth;
@@ -622,6 +709,8 @@ public class GetCloudAccountResponseBody extends TeaModel {
             this.privilegeHostingState = builder.privilegeHostingState;
             this.privilegeStatus = builder.privilegeStatus;
             this.updateTime = builder.updateTime;
+            this.userSsoError = builder.userSsoError;
+            this.userSsoStatus = builder.userSsoStatus;
         }
 
         public static Builder builder() {
@@ -758,6 +847,20 @@ public class GetCloudAccountResponseBody extends TeaModel {
             return this.updateTime;
         }
 
+        /**
+         * @return userSsoError
+         */
+        public UserSsoError getUserSsoError() {
+            return this.userSsoError;
+        }
+
+        /**
+         * @return userSsoStatus
+         */
+        public String getUserSsoStatus() {
+            return this.userSsoStatus;
+        }
+
         public static final class Builder {
             private String cloudAccountExternalId; 
             private String cloudAccountHealth; 
@@ -777,6 +880,8 @@ public class GetCloudAccountResponseBody extends TeaModel {
             private String privilegeHostingState; 
             private String privilegeStatus; 
             private Long updateTime; 
+            private UserSsoError userSsoError; 
+            private String userSsoStatus; 
 
             private Builder() {
             } 
@@ -800,6 +905,8 @@ public class GetCloudAccountResponseBody extends TeaModel {
                 this.privilegeHostingState = model.privilegeHostingState;
                 this.privilegeStatus = model.privilegeStatus;
                 this.updateTime = model.updateTime;
+                this.userSsoError = model.userSsoError;
+                this.userSsoStatus = model.userSsoStatus;
             } 
 
             /**
@@ -816,9 +923,9 @@ public class GetCloudAccountResponseBody extends TeaModel {
             /**
              * <p>The health status of the cloud account. Valid values:</p>
              * <ul>
-             * <li>healthy: Healthy.</li>
-             * <li>unhealthy: Unhealthy.</li>
-             * <li>unknown: Unknown.</li>
+             * <li>healthy: Healthy</li>
+             * <li>unhealthy: Unhealthy</li>
+             * <li>unknown: Unknown</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -889,8 +996,8 @@ public class GetCloudAccountResponseBody extends TeaModel {
             /**
              * <p>The cloud account site. Valid values:</p>
              * <ul>
-             * <li>china_mainland: The Chinese mainland.</li>
-             * <li>global: Global.</li>
+             * <li>china_mainland: The Chinese mainland</li>
+             * <li>global: Global</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -904,7 +1011,7 @@ public class GetCloudAccountResponseBody extends TeaModel {
             /**
              * <p>The cloud account type. Valid values:</p>
              * <ul>
-             * <li>alibaba_cloud: Alibaba Cloud.</li>
+             * <li>alibaba_cloud: Alibaba Cloud</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -927,7 +1034,7 @@ public class GetCloudAccountResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The description of the cloud account.</p>
+             * <p>The cloud account description.</p>
              * 
              * <strong>example:</strong>
              * <p>cloud_accout_description</p>
@@ -968,11 +1075,11 @@ public class GetCloudAccountResponseBody extends TeaModel {
              * <p>The hosting state of the cloud account. Default value: hosting_unmanaged. Valid values:</p>
              * <ul>
              * <li>hosting_unmanaged: Unmanaged. The cloud account has not initiated hosting and is in the initial state.</li>
-             * <li>hosting_pending: Hosting. The hosting task has been submitted and is being executed asynchronously. Wait for the hosting process to complete before entering the final state.</li>
+             * <li>hosting_pending: Hosting. The hosting task is submitted and being executed asynchronously. Wait for the hosting process to complete to enter the final state.</li>
              * <li>hosting_completed: Hosting completed. The hosting process of the cloud account is executed successfully, and the related permission templates and hosting bindings have taken effect.</li>
              * <li>hosting_failed: Hosting failed. The hosting process encounters an exception. You can view the cause of the failure and initiate hosting again.</li>
-             * <li>hosting_removing: Removing. The task to remove hosting has been submitted and is being executed asynchronously. Wait for the removal process to complete before entering the final state.</li>
-             * <li>hosting_remove_failed: Removal failed. The removal process encounters an exception. You can view the cause of the failure and initiate the removal again.</li>
+             * <li>hosting_removing: Removing. The task to remove hosting is submitted and being executed asynchronously. Wait for the removal process to complete to enter the final state.</li>
+             * <li>hosting_remove_failed: Removal failed. The process to remove hosting encounters an exception. You can view the cause of the failure and initiate removal again.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -986,8 +1093,8 @@ public class GetCloudAccountResponseBody extends TeaModel {
             /**
              * <p>The privilege switch status. Valid values:</p>
              * <ul>
-             * <li>enabled: Enabled. The resource is in the effective state and can be used normally.</li>
-             * <li>disabled: Disabled. The resource is in the disabled state and no longer takes effect. You can re-enable it to restore it.</li>
+             * <li>enabled: Enabled. The resource is in an active state and can be used normally.</li>
+             * <li>disabled: Disabled. The resource is in a stopped state and no longer takes effect. You can re-enable it to restore the resource.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1006,6 +1113,25 @@ public class GetCloudAccountResponseBody extends TeaModel {
              */
             public Builder updateTime(Long updateTime) {
                 this.updateTime = updateTime;
+                return this;
+            }
+
+            /**
+             * <p>The user SSO operation error.</p>
+             */
+            public Builder userSsoError(UserSsoError userSsoError) {
+                this.userSsoError = userSsoError;
+                return this;
+            }
+
+            /**
+             * <p>The user SSO accessed state. Valid values: init (Not prepared), preparing (Preparing), prepared (Prepared), prepare_failed (Preparation failed), enabling (Enabling), enabled (Enabled), enable_failed (Enabling failed), disabled (Disabled), rolling_back (In backoff), and rollback_failed (Backoff failed). Call GetCloudAccount to query the asynchronous result.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>prepare_failed</p>
+             */
+            public Builder userSsoStatus(String userSsoStatus) {
+                this.userSsoStatus = userSsoStatus;
                 return this;
             }
 

@@ -114,7 +114,7 @@ public class ListCloudAccountResourcesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The maximum number of entries per page for paging in a paged query.</p>
+         * <p>The maximum number of entries returned per page in a paging query.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -125,7 +125,7 @@ public class ListCloudAccountResourcesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The pagination token returned in the current call. You can use this token for the next paginated query.</p>
+         * <p>The pagination token returned in the current call. You can use this token to query the next page.</p>
          * 
          * <strong>example:</strong>
          * <p>NTxxxexample</p>
@@ -147,7 +147,7 @@ public class ListCloudAccountResourcesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of entries returned.</p>
+         * <p>The total number of entries.</p>
          * 
          * <strong>example:</strong>
          * <p>100</p>
@@ -268,7 +268,7 @@ public class ListCloudAccountResourcesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The JSON document of the Tencent Cloud CAM policy. This is returned only for Tencent Cloud accounts.</p>
+             * <p>The JSON string of the Tencent Cloud CAM policy document. Returned only for Tencent Cloud accounts.</p>
              * 
              * <strong>example:</strong>
              * <p>{&quot;Version&quot;:&quot;1&quot;,&quot;Statement&quot;:[]}</p>
@@ -279,7 +279,7 @@ public class ListCloudAccountResourcesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the Tencent Cloud CAM policy. Valid values: qcs and local. This is returned only for Tencent Cloud accounts.</p>
+             * <p>The type of the Tencent Cloud CAM policy. Valid values: qcs, local. Returned only for Tencent Cloud accounts.</p>
              * 
              * <strong>example:</strong>
              * <p>qcs</p>
@@ -290,7 +290,7 @@ public class ListCloudAccountResourcesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The JSON document of the AWS IAM policy. This is returned only for AWS cloud accounts.</p>
+             * <p>The JSON string of the AWS IAM policy document. Returned only for AWS cloud accounts.</p>
              * 
              * <strong>example:</strong>
              * <p>{&quot;Version&quot;:&quot;2012-10-17&quot;,&quot;Statement&quot;:[]}</p>
@@ -301,7 +301,7 @@ public class ListCloudAccountResourcesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the AWS IAM policy. Valid values: aws and local. This is returned only for AWS cloud accounts.</p>
+             * <p>The type of the AWS IAM policy. Valid values: aws, local. Returned only for AWS cloud accounts.</p>
              * 
              * <strong>example:</strong>
              * <p>aws</p>
@@ -312,7 +312,7 @@ public class ListCloudAccountResourcesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The JSON document of the RAM policy. This is returned only by the Get API operation.</p>
+             * <p>The JSON string of the RAM policy document. This is returned only by the Get operation.</p>
              * 
              * <strong>example:</strong>
              * <p>{&quot;Version&quot;:&quot;1&quot;,&quot;Statement&quot;:[]}</p>
@@ -323,7 +323,7 @@ public class ListCloudAccountResourcesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the RAM policy. Valid values: system and custom.</p>
+             * <p>The type of the RAM policy. Valid values: system, custom.</p>
              * 
              * <strong>example:</strong>
              * <p>custom</p>
@@ -347,6 +347,9 @@ public class ListCloudAccountResourcesResponseBody extends TeaModel {
      * <p>ListCloudAccountResourcesResponseBody</p>
      */
     public static class CloudAccountResources extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("AccessKeyStatus")
+        private String accessKeyStatus;
+
         @com.aliyun.core.annotation.NameInMap("CloudAccountId")
         private String cloudAccountId;
 
@@ -375,6 +378,7 @@ public class ListCloudAccountResourcesResponseBody extends TeaModel {
         private Long updateTime;
 
         private CloudAccountResources(Builder builder) {
+            this.accessKeyStatus = builder.accessKeyStatus;
             this.cloudAccountId = builder.cloudAccountId;
             this.cloudAccountResourceEntityId = builder.cloudAccountResourceEntityId;
             this.cloudAccountResourceEntityType = builder.cloudAccountResourceEntityType;
@@ -392,6 +396,13 @@ public class ListCloudAccountResourcesResponseBody extends TeaModel {
 
         public static CloudAccountResources create() {
             return builder().build();
+        }
+
+        /**
+         * @return accessKeyStatus
+         */
+        public String getAccessKeyStatus() {
+            return this.accessKeyStatus;
         }
 
         /**
@@ -458,6 +469,7 @@ public class ListCloudAccountResourcesResponseBody extends TeaModel {
         }
 
         public static final class Builder {
+            private String accessKeyStatus; 
             private String cloudAccountId; 
             private String cloudAccountResourceEntityId; 
             private String cloudAccountResourceEntityType; 
@@ -472,6 +484,7 @@ public class ListCloudAccountResourcesResponseBody extends TeaModel {
             } 
 
             private Builder(CloudAccountResources model) {
+                this.accessKeyStatus = model.accessKeyStatus;
                 this.cloudAccountId = model.cloudAccountId;
                 this.cloudAccountResourceEntityId = model.cloudAccountResourceEntityId;
                 this.cloudAccountResourceEntityType = model.cloudAccountResourceEntityType;
@@ -482,6 +495,22 @@ public class ListCloudAccountResourcesResponseBody extends TeaModel {
                 this.description = model.description;
                 this.updateTime = model.updateTime;
             } 
+
+            /**
+             * <p>Returned only for RAM users. Valid values:</p>
+             * <ul>
+             * <li>active: At least one AccessKey is enabled.</li>
+             * <li>inactive: No AccessKey is enabled, or no AccessKey exists.</li>
+             * <li>unknown: The status cannot be confirmed.</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>active</p>
+             */
+            public Builder accessKeyStatus(String accessKeyStatus) {
+                this.accessKeyStatus = accessKeyStatus;
+                return this;
+            }
 
             /**
              * <p>The ID of the cloud account to which the resource belongs.</p>
@@ -495,7 +524,7 @@ public class ListCloudAccountResourcesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The identifier of the resource entity, which is a unique remote identifier.</p>
+             * <p>The unique identifier of the resource entity on the remote end.</p>
              * 
              * <strong>example:</strong>
              * <p>System:AliyunIntelligentcockpitReadOnlyAccessexample</p>

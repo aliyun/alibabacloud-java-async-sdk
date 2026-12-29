@@ -32,6 +32,10 @@ public class ListCloudAccountResourcesRequest extends Request {
     private String cloudAccountResourceEntityType;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("CloudAccountResourceIds")
+    private java.util.List<String> cloudAccountResourceIds;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("CloudAccountResourceNameContains")
     @com.aliyun.core.annotation.Validation(maxLength = 64)
     private String cloudAccountResourceNameContains;
@@ -59,6 +63,7 @@ public class ListCloudAccountResourcesRequest extends Request {
         this.regionId = builder.regionId;
         this.cloudAccountId = builder.cloudAccountId;
         this.cloudAccountResourceEntityType = builder.cloudAccountResourceEntityType;
+        this.cloudAccountResourceIds = builder.cloudAccountResourceIds;
         this.cloudAccountResourceNameContains = builder.cloudAccountResourceNameContains;
         this.cloudAccountResourceNamePrefix = builder.cloudAccountResourceNamePrefix;
         this.instanceId = builder.instanceId;
@@ -101,6 +106,13 @@ public class ListCloudAccountResourcesRequest extends Request {
     }
 
     /**
+     * @return cloudAccountResourceIds
+     */
+    public java.util.List<String> getCloudAccountResourceIds() {
+        return this.cloudAccountResourceIds;
+    }
+
+    /**
      * @return cloudAccountResourceNameContains
      */
     public String getCloudAccountResourceNameContains() {
@@ -139,6 +151,7 @@ public class ListCloudAccountResourcesRequest extends Request {
         private String regionId; 
         private String cloudAccountId; 
         private String cloudAccountResourceEntityType; 
+        private java.util.List<String> cloudAccountResourceIds; 
         private String cloudAccountResourceNameContains; 
         private String cloudAccountResourceNamePrefix; 
         private String instanceId; 
@@ -154,6 +167,7 @@ public class ListCloudAccountResourcesRequest extends Request {
             this.regionId = request.regionId;
             this.cloudAccountId = request.cloudAccountId;
             this.cloudAccountResourceEntityType = request.cloudAccountResourceEntityType;
+            this.cloudAccountResourceIds = request.cloudAccountResourceIds;
             this.cloudAccountResourceNameContains = request.cloudAccountResourceNameContains;
             this.cloudAccountResourceNamePrefix = request.cloudAccountResourceNamePrefix;
             this.instanceId = request.instanceId;
@@ -196,7 +210,19 @@ public class ListCloudAccountResourcesRequest extends Request {
         }
 
         /**
-         * <p>Fuzzy matches the resource name. This is equivalent to LIKE &quot;%value%&quot;.</p>
+         * <p>The list of CMDB resource IDs. You can specify 1 to 100 CMDB resource IDs. The results are intersected with other filter conditions.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>[&quot;car_mkv7rgt4d7i4u7zqtzev2mxxxx&quot;]</p>
+         */
+        public Builder cloudAccountResourceIds(java.util.List<String> cloudAccountResourceIds) {
+            this.putQueryParameter("CloudAccountResourceIds", cloudAccountResourceIds);
+            this.cloudAccountResourceIds = cloudAccountResourceIds;
+            return this;
+        }
+
+        /**
+         * <p>The keyword used for fuzzy matching the resource name. This is equivalent to the LIKE &quot;%value%&quot; condition.</p>
          * 
          * <strong>example:</strong>
          * <p>sso</p>
@@ -208,7 +234,7 @@ public class ListCloudAccountResourcesRequest extends Request {
         }
 
         /**
-         * <p>Matches resources by the prefix of the resource name.</p>
+         * <p>The prefix of the resource name used for matching.</p>
          * 
          * <strong>example:</strong>
          * <p>eiam-</p>
@@ -233,7 +259,7 @@ public class ListCloudAccountResourcesRequest extends Request {
         }
 
         /**
-         * <p>The maximum number of entries per page for paging in a paged query. Default value: 20. Maximum value: 100.</p>
+         * <p>The maximum number of entries to return per page in a paging query. Default value: 20. Maximum value: 100.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
