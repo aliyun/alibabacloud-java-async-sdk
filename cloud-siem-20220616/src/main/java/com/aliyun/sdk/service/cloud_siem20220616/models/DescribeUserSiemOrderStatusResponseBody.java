@@ -75,7 +75,7 @@ public class DescribeUserSiemOrderStatusResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID.</p>
+         * <p>The ID of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>6276D891-*****-55B2-87B9-74D413F7****</p>
@@ -91,6 +91,123 @@ public class DescribeUserSiemOrderStatusResponseBody extends TeaModel {
 
     } 
 
+    /**
+     * 
+     * {@link DescribeUserSiemOrderStatusResponseBody} extends {@link TeaModel}
+     *
+     * <p>DescribeUserSiemOrderStatusResponseBody</p>
+     */
+    public static class CreditsPostpaidInfo extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("BillingStatus")
+        private Integer billingStatus;
+
+        @com.aliyun.core.annotation.NameInMap("InstanceSource")
+        private String instanceSource;
+
+        @com.aliyun.core.annotation.NameInMap("UserSwitchStatus")
+        private Integer userSwitchStatus;
+
+        private CreditsPostpaidInfo(Builder builder) {
+            this.billingStatus = builder.billingStatus;
+            this.instanceSource = builder.instanceSource;
+            this.userSwitchStatus = builder.userSwitchStatus;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static CreditsPostpaidInfo create() {
+            return builder().build();
+        }
+
+        /**
+         * @return billingStatus
+         */
+        public Integer getBillingStatus() {
+            return this.billingStatus;
+        }
+
+        /**
+         * @return instanceSource
+         */
+        public String getInstanceSource() {
+            return this.instanceSource;
+        }
+
+        /**
+         * @return userSwitchStatus
+         */
+        public Integer getUserSwitchStatus() {
+            return this.userSwitchStatus;
+        }
+
+        public static final class Builder {
+            private Integer billingStatus; 
+            private String instanceSource; 
+            private Integer userSwitchStatus; 
+
+            private Builder() {
+            } 
+
+            private Builder(CreditsPostpaidInfo model) {
+                this.billingStatus = model.billingStatus;
+                this.instanceSource = model.instanceSource;
+                this.userSwitchStatus = model.userSwitchStatus;
+            } 
+
+            /**
+             * <p>The billing status of the instance. Valid values:</p>
+             * <ul>
+             * <li>1: Normal.</li>
+             * <li>2: Suspended due to overdue payment.</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>2</p>
+             */
+            public Builder billingStatus(Integer billingStatus) {
+                this.billingStatus = billingStatus;
+                return this;
+            }
+
+            /**
+             * <p>The source of the instance. Valid values:</p>
+             * <ul>
+             * <li>POSTPAID: Independent pay-as-you-go instance.</li>
+             * <li>SUBSCRIPTION_DEFAULT_PAYG: Default pay-as-you-go instance for subscription.</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>POSTPAID</p>
+             */
+            public Builder instanceSource(String instanceSource) {
+                this.instanceSource = instanceSource;
+                return this;
+            }
+
+            /**
+             * <p>The user switch status. Valid values:</p>
+             * <ul>
+             * <li>1: Enabled.</li>
+             * <li>0: Disabled.</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>1</p>
+             */
+            public Builder userSwitchStatus(Integer userSwitchStatus) {
+                this.userSwitchStatus = userSwitchStatus;
+                return this;
+            }
+
+            public CreditsPostpaidInfo build() {
+                return new CreditsPostpaidInfo(this);
+            } 
+
+        } 
+
+    }
     /**
      * 
      * {@link DescribeUserSiemOrderStatusResponseBody} extends {@link TeaModel}
@@ -115,6 +232,9 @@ public class DescribeUserSiemOrderStatusResponseBody extends TeaModel {
 
         @com.aliyun.core.annotation.NameInMap("CapacityOrderFrom")
         private String capacityOrderFrom;
+
+        @com.aliyun.core.annotation.NameInMap("CreditsPostpaidInfo")
+        private CreditsPostpaidInfo creditsPostpaidInfo;
 
         @com.aliyun.core.annotation.NameInMap("DeliveryCapacity")
         private Integer deliveryCapacity;
@@ -162,6 +282,7 @@ public class DescribeUserSiemOrderStatusResponseBody extends TeaModel {
             this.canBuy = builder.canBuy;
             this.capacity = builder.capacity;
             this.capacityOrderFrom = builder.capacityOrderFrom;
+            this.creditsPostpaidInfo = builder.creditsPostpaidInfo;
             this.deliveryCapacity = builder.deliveryCapacity;
             this.durationDays = builder.durationDays;
             this.endTime = builder.endTime;
@@ -225,6 +346,13 @@ public class DescribeUserSiemOrderStatusResponseBody extends TeaModel {
          */
         public String getCapacityOrderFrom() {
             return this.capacityOrderFrom;
+        }
+
+        /**
+         * @return creditsPostpaidInfo
+         */
+        public CreditsPostpaidInfo getCreditsPostpaidInfo() {
+            return this.creditsPostpaidInfo;
         }
 
         /**
@@ -325,6 +453,7 @@ public class DescribeUserSiemOrderStatusResponseBody extends TeaModel {
             private Boolean canBuy; 
             private Integer capacity; 
             private String capacityOrderFrom; 
+            private CreditsPostpaidInfo creditsPostpaidInfo; 
             private Integer deliveryCapacity; 
             private Long durationDays; 
             private Long endTime; 
@@ -349,6 +478,7 @@ public class DescribeUserSiemOrderStatusResponseBody extends TeaModel {
                 this.canBuy = model.canBuy;
                 this.capacity = model.capacity;
                 this.capacityOrderFrom = model.capacityOrderFrom;
+                this.creditsPostpaidInfo = model.creditsPostpaidInfo;
                 this.deliveryCapacity = model.deliveryCapacity;
                 this.durationDays = model.durationDays;
                 this.endTime = model.endTime;
@@ -365,7 +495,7 @@ public class DescribeUserSiemOrderStatusResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The Agentic SOC Credits instance ID. If SiemOrderFrom is CREDITS_PRE_PAY, this field returns the Credits subscription instance ID for prepaid orders. If SiemOrderFrom is CREDITS_POST_PAY, this field returns the Credits pay-as-you-go instance ID. This field is empty if no Credits instance is found. For legacy orders, the Security Center instance ID is returned by SasInstanceId.</p>
+             * <p>The ID of the Agentic SOC Credits instance. If SiemOrderFrom is CREDITS_PRE_PAY, the ID of the Credits subscription instance is returned. If SiemOrderFrom is CREDITS_POST_PAY, the ID of the Credits pay-as-you-go instance is returned. If no Credits instance is found, this field is empty. The Security Center instance ID for legacy orders is returned by SasInstanceId.</p>
              * 
              * <strong>example:</strong>
              * <p>asoc-instance-xxxxx</p>
@@ -376,7 +506,7 @@ public class DescribeUserSiemOrderStatusResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The end time of the Agentic SOC Credits prepaid subscription, expressed as a 13-digit Unix timestamp in milliseconds. This field is returned only when SiemOrderFrom is CREDITS_PRE_PAY. In other cases, this field is empty.</p>
+             * <p>The end time of the Agentic SOC Credits subscription. The value is a UNIX timestamp in milliseconds (13 digits). This field is returned only when SiemOrderFrom is CREDITS_PRE_PAY. Otherwise, this field is empty.</p>
              * 
              * <strong>example:</strong>
              * <p>1785542400456</p>
@@ -387,7 +517,7 @@ public class DescribeUserSiemOrderStatusResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The start time of the Agentic SOC Credits prepaid subscription, expressed as a 13-digit Unix timestamp in milliseconds. This field is returned only when SiemOrderFrom is CREDITS_PRE_PAY. In other cases, this field is empty.</p>
+             * <p>The start time of the Agentic SOC Credits subscription. The value is a UNIX timestamp in milliseconds (13 digits). This field is returned only when SiemOrderFrom is CREDITS_PRE_PAY. Otherwise, this field is empty.</p>
              * 
              * <strong>example:</strong>
              * <p>1754006400123</p>
@@ -398,10 +528,10 @@ public class DescribeUserSiemOrderStatusResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the current account can perform order operations for threat detection and response. Valid values:</p>
+             * <p>Specifies whether the current account can perform operations on threat analysis orders. Valid values:</p>
              * <ul>
-             * <li>true: The account can purchase, upgrade, or change specifications.</li>
-             * <li>false: The account cannot perform order operations for threat detection and response.</li>
+             * <li>true: The account can purchase, upgrade, or change the configuration of threat analysis.</li>
+             * <li>false: The account cannot perform operations on threat analysis orders.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -413,7 +543,7 @@ public class DescribeUserSiemOrderStatusResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The SLS log storage capacity purchased for threat detection and response, in GB.</p>
+             * <p>The purchased Simple Log Service (SLS) capacity for threat analysis. Unit: GB.</p>
              * 
              * <strong>example:</strong>
              * <p>1024</p>
@@ -426,10 +556,10 @@ public class DescribeUserSiemOrderStatusResponseBody extends TeaModel {
             /**
              * <p>The source of the log storage capacity order. Valid values:</p>
              * <ul>
-             * <li>PRE_PAY_CAPACITY: a prepaid capacity order.</li>
-             * <li>POST_PAY_CAPACITY: a pay-as-you-go capacity order.</li>
+             * <li>PRE_PAY_CAPACITY: Prepaid capacity order.</li>
+             * <li>POST_PAY_CAPACITY: Pay-as-you-go capacity order.</li>
              * </ul>
-             * <p>The capacity order source is independent of the traffic order source indicated by SiemOrderFrom.</p>
+             * <p>The source of the capacity order is independent of the traffic order source represented by SiemOrderFrom.</p>
              * 
              * <strong>example:</strong>
              * <p>PRE_PAY_CAPACITY</p>
@@ -440,7 +570,15 @@ public class DescribeUserSiemOrderStatusResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The SLS log storage capacity purchased for threat detection and response 1.0, in GB.</p>
+             * <p>The information about the Credits pay-as-you-go instance. This field is returned when a Credits pay-as-you-go instance is found, and can be returned simultaneously with a valid legacy traffic order.</p>
+             */
+            public Builder creditsPostpaidInfo(CreditsPostpaidInfo creditsPostpaidInfo) {
+                this.creditsPostpaidInfo = creditsPostpaidInfo;
+                return this;
+            }
+
+            /**
+             * <p>The purchased SLS capacity for Threat Analysis 1.0. Unit: GB.</p>
              * 
              * <strong>example:</strong>
              * <p>1024</p>
@@ -451,7 +589,7 @@ public class DescribeUserSiemOrderStatusResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of days until the threat detection and response service expires.</p>
+             * <p>The number of days until the threat analysis service expires.</p>
              * 
              * <strong>example:</strong>
              * <p>3</p>
@@ -462,7 +600,7 @@ public class DescribeUserSiemOrderStatusResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The expiration time of threat detection and response, expressed as a millisecond-level timestamp.</p>
+             * <p>The expiration time of threat analysis. The value is a UNIX timestamp in milliseconds.</p>
              * 
              * <strong>example:</strong>
              * <p>1669823999000</p>
@@ -473,7 +611,7 @@ public class DescribeUserSiemOrderStatusResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The traffic capacity purchased for threat detection and response, in GB.</p>
+             * <p>The purchased traffic for threat analysis. Unit: GB.</p>
              * 
              * <strong>example:</strong>
              * <p>1024</p>
@@ -484,7 +622,7 @@ public class DescribeUserSiemOrderStatusResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The Alibaba Cloud account ID that purchased threat detection and response.</p>
+             * <p>The Alibaba Cloud account ID that purchased threat analysis.</p>
              * 
              * <strong>example:</strong>
              * <p>123XXXXXX</p>
@@ -495,7 +633,7 @@ public class DescribeUserSiemOrderStatusResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The master account ID of the resource directory.</p>
+             * <p>The ID of the master account in the resource directory.</p>
              * 
              * <strong>example:</strong>
              * <p>123XXXXXX</p>
@@ -506,7 +644,7 @@ public class DescribeUserSiemOrderStatusResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The resource directory ID.</p>
+             * <p>The ID of the resource directory.</p>
              * 
              * <strong>example:</strong>
              * <p>rd-xxxxxx</p>
@@ -517,7 +655,7 @@ public class DescribeUserSiemOrderStatusResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the order is a SIEM public preview order.</p>
+             * <p>Specifies whether the order is a SIEM public preview order.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -541,12 +679,12 @@ public class DescribeUserSiemOrderStatusResponseBody extends TeaModel {
             /**
              * <p>The source of the traffic order. Valid values:</p>
              * <ul>
-             * <li>PRE_PAY_FLOW: a prepaid traffic order for threat detection and response.</li>
-             * <li>POST_PAY_FLOW: a pay-as-you-go traffic order for threat detection and response.</li>
-             * <li>CREDITS_PRE_PAY: an Agentic SOC Credits prepaid subscription.</li>
-             * <li>CREDITS_POST_PAY: an Agentic SOC Credits pay-as-you-go instance.</li>
+             * <li>PRE_PAY_FLOW: Prepaid traffic order for threat analysis.</li>
+             * <li>POST_PAY_FLOW: Pay-as-you-go traffic order for threat analysis.</li>
+             * <li>CREDITS_PRE_PAY: Agentic SOC Credits subscription.</li>
+             * <li>CREDITS_POST_PAY: Agentic SOC Credits pay-as-you-go instance.</li>
              * </ul>
-             * <p>This field describes the traffic order source. The log storage capacity order source is independently indicated by CapacityOrderFrom.</p>
+             * <p>This field describes the source of the traffic order. The source of the log storage capacity order is independently represented by CapacityOrderFrom.</p>
              * 
              * <strong>example:</strong>
              * <p>CREDITS_PRE_PAY</p>
@@ -557,7 +695,7 @@ public class DescribeUserSiemOrderStatusResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether a valid SIEM order exists. Valid values:</p>
+             * <p>Specifies whether there is a valid SIEM order. Valid values:</p>
              * <ul>
              * <li>1: The SIEM order is valid.</li>
              * <li>0: The SIEM order is invalid.</li>

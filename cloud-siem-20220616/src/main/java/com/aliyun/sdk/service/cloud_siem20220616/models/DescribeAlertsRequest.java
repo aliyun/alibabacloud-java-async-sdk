@@ -386,7 +386,7 @@ public class DescribeAlertsRequest extends Request {
         }
 
         /**
-         * <p>The unique ID of the alert.</p>
+         * <p>The ID of the alert associated with the event.</p>
          * 
          * <strong>example:</strong>
          * <p>sas_71e24437d2797ce8fc59692905a4****</p>
@@ -422,7 +422,7 @@ public class DescribeAlertsRequest extends Request {
         }
 
         /**
-         * <p>The page number. The value must be greater than or equal to 1.</p>
+         * <p>The current page number of the list. The value must be greater than or equal to 1.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -435,7 +435,7 @@ public class DescribeAlertsRequest extends Request {
         }
 
         /**
-         * <p>The end of the time range to query. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.</p>
+         * <p>The end time of the query. Unit: milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1577808000000</p>
@@ -471,12 +471,10 @@ public class DescribeAlertsRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether the threat is defended. Valid values:</p>
+         * <p>Specifies whether the threat is blocked. Valid values:</p>
          * <ul>
-         * <li><p><code>0</code>: detected</p>
-         * </li>
-         * <li><p><code>1</code>: blocked</p>
-         * </li>
+         * <li>0: Detected.</li>
+         * <li>1: Blocked.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -489,20 +487,14 @@ public class DescribeAlertsRequest extends Request {
         }
 
         /**
-         * <p>The alert type. Valid values:</p>
+         * <p>The alert query type. Valid values:</p>
          * <ul>
-         * <li><p><code>system</code>: An alert generated from aggregated analysis</p>
-         * </li>
-         * <li><p><code>custom</code>: An alert generated from custom analysis</p>
-         * </li>
-         * <li><p><code>cfw</code>: firewall</p>
-         * </li>
-         * <li><p><code>waf</code>: web application firewall</p>
-         * </li>
-         * <li><p><code>edr</code>: endpoint detection and response</p>
-         * </li>
-         * <li><p><code>other</code>: other</p>
-         * </li>
+         * <li>system: Aggregation analysis alert.</li>
+         * <li>custom: Custom analysis alert.</li>
+         * <li>cfw: Cloud Firewall.</li>
+         * <li>waf: Web Application Firewall.</li>
+         * <li>edr: Endpoint Detection and Response.</li>
+         * <li>other: Other.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -515,14 +507,11 @@ public class DescribeAlertsRequest extends Request {
         }
 
         /**
-         * <p>The threat levels. This parameter is a JSON array. Valid values:</p>
+         * <p>The threat level. The value is a JSON array. Valid values:</p>
          * <ul>
-         * <li><p><code>serious</code>: high</p>
-         * </li>
-         * <li><p><code>suspicious</code>: medium</p>
-         * </li>
-         * <li><p><code>remind</code>: low</p>
-         * </li>
+         * <li>serious: High risk.</li>
+         * <li>suspicious: Medium risk.</li>
+         * <li>remind: Low risk.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -548,12 +537,10 @@ public class DescribeAlertsRequest extends Request {
         }
 
         /**
-         * <p>The region where the data management center of the threat analysis feature resides. You are required to specify this parameter based on the region where your assets reside. Valid values:</p>
+         * <p>The region where the data management center of Threat Analysis is located. Select the region of the management center based on the region where your assets are located. Valid values:</p>
          * <ul>
-         * <li><p><code>cn-hangzhou</code>: Your assets reside in the Chinese mainland or Hong Kong (China).</p>
-         * </li>
-         * <li><p><code>ap-southeast-1</code>: Your assets reside outside the Chinese mainland.</p>
-         * </li>
+         * <li>cn-hangzhou: Assets in the Chinese mainland and Hong Kong (China).</li>
+         * <li>ap-southeast-1: Assets in regions outside China.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -566,7 +553,7 @@ public class DescribeAlertsRequest extends Request {
         }
 
         /**
-         * <p>The ID of the user who is used to switch the account to view the data of the member.</p>
+         * <p>The ID of the user whose view the administrator switches to.</p>
          * 
          * <strong>example:</strong>
          * <p>113091674488****</p>
@@ -578,12 +565,10 @@ public class DescribeAlertsRequest extends Request {
         }
 
         /**
-         * <p>The view type of the alert. Valid values:</p>
+         * <p>The view type. Valid values:</p>
          * <ul>
-         * <li><p><code>0</code>: current account</p>
-         * </li>
-         * <li><p><code>1</code>: all accounts</p>
-         * </li>
+         * <li>0: View of the current Alibaba Cloud account.</li>
+         * <li>1: View of all accounts in the enterprise.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -596,7 +581,7 @@ public class DescribeAlertsRequest extends Request {
         }
 
         /**
-         * <p>The source of the alert.</p>
+         * <p>The source product of the alert associated with the event.</p>
          * 
          * <strong>example:</strong>
          * <p>sas</p>
@@ -608,7 +593,7 @@ public class DescribeAlertsRequest extends Request {
         }
 
         /**
-         * <p>The beginning of the time range to query. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.</p>
+         * <p>The start time of the query. Unit: milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1577808000000</p>
@@ -620,7 +605,7 @@ public class DescribeAlertsRequest extends Request {
         }
 
         /**
-         * <p>The ID of the Alibaba Cloud account that is associated with the alert.</p>
+         * <p>The ID of the Alibaba Cloud account actually associated with the alert.</p>
          * 
          * <strong>example:</strong>
          * <p>176555323***</p>

@@ -116,9 +116,9 @@ public class SetStorageRequest extends Request {
         } 
 
         /**
-         * <p>The log storage region.</p>
-         * <p>If the Data Management center is in cn-hangzhou, the default value of Region is <strong>cn-shanghai</strong>. If the Data Management center is in <strong>ap-southeast-1</strong>, the default value of <strong>Region</strong> is <strong>ap-southeast-1</strong>.</p>
-         * <p>The log storage region cannot be changed. To change the region, contact the Threat Analysis operations team.</p>
+         * <p>The log storage region. </p>
+         * <p>If the data management center is located in <strong>cn-hangzhou</strong>, the default value of <strong>Region</strong> is China (Shanghai) (cn-shanghai). If the data management center is located in <strong>ap-southeast-1</strong>, the default value of <strong>Region</strong> is Singapore (ap-southeast-1).</p>
+         * <p>The log storage region cannot be modified. To modify the region, contact the Threat Analysis operations personnel.</p>
          * 
          * <strong>example:</strong>
          * <p>cn-shanghai</p>
@@ -130,12 +130,10 @@ public class SetStorageRequest extends Request {
         }
 
         /**
-         * <p>The region of the Data Management center for Threat Analysis. Select the region for the Data Management center based on the region of your assets. Valid values:</p>
+         * <p>The region of the data management center for Threat Analysis. Select the region based on the region where your assets are located. Valid values:</p>
          * <ul>
-         * <li><p>cn-hangzhou: Select this value if your assets are in the Chinese mainland or China (Hong Kong).</p>
-         * </li>
-         * <li><p>ap-southeast-1: Select this value if your assets are in a region outside the Chinese mainland.</p>
-         * </li>
+         * <li>cn-hangzhou: Select this value if your assets are located in the Chinese mainland and Hong Kong (China).</li>
+         * <li>ap-southeast-1: Select this value if your assets are located outside China.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -148,7 +146,7 @@ public class SetStorageRequest extends Request {
         }
 
         /**
-         * <p>The user ID of the member. An administrator can use this parameter to switch to the view of a specific member.</p>
+         * <p>The ID of the user whose view the administrator switches to.</p>
          * 
          * <strong>example:</strong>
          * <p>113091674488****</p>
@@ -160,12 +158,10 @@ public class SetStorageRequest extends Request {
         }
 
         /**
-         * <p>The type of the view.</p>
+         * <p>The view type. Valid values:</p>
          * <ul>
-         * <li><p>0: The view of the current Alibaba Cloud account.</p>
-         * </li>
-         * <li><p>1: The view of all accounts in your enterprise.</p>
-         * </li>
+         * <li>0: the view of the current Alibaba Cloud account</li>
+         * <li>1: the view of all accounts in the enterprise</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -178,7 +174,7 @@ public class SetStorageRequest extends Request {
         }
 
         /**
-         * <p>The log storage duration in days. The default value is 180. The minimum value is 30 and the maximum value is 3000.</p>
+         * <p>The log retention period in days. Default value: 180. Valid values: 30 to 3000.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

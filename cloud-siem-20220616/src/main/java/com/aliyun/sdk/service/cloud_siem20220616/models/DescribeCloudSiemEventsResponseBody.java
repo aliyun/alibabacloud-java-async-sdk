@@ -117,7 +117,7 @@ public class DescribeCloudSiemEventsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The return value of the request.</p>
+         * <p>The response data.</p>
          * 
          * <strong>example:</strong>
          * <p>123456</p>
@@ -128,7 +128,7 @@ public class DescribeCloudSiemEventsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The message returned for the request.</p>
+         * <p>The response message.</p>
          * 
          * <strong>example:</strong>
          * <p>success</p>
@@ -150,12 +150,10 @@ public class DescribeCloudSiemEventsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the request was successful. Valid values:</p>
+         * <p>Indicates whether the request is successful. Valid values:</p>
          * <ul>
-         * <li><p>true: successful</p>
-         * </li>
-         * <li><p>false: failed</p>
-         * </li>
+         * <li>true: Successful.</li>
+         * <li>false: Failed.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -238,7 +236,7 @@ public class DescribeCloudSiemEventsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The page number of the returned page.</p>
+             * <p>The current page number.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -343,7 +341,7 @@ public class DescribeCloudSiemEventsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The number of alerts that are associated with the attack stage.</p>
+             * <p>The number of alerts associated with the attack stage.</p>
              * 
              * <strong>example:</strong>
              * <p>21</p>
@@ -354,7 +352,7 @@ public class DescribeCloudSiemEventsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the ATT\&amp;CK attack stage.</p>
+             * <p>The ATT&amp;CK attack stage ID.</p>
              * 
              * <strong>example:</strong>
              * <p>TA0001</p>
@@ -682,7 +680,7 @@ public class DescribeCloudSiemEventsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The number of alerts that are associated with the event.</p>
+             * <p>The number of alerts associated with the event.</p>
              * 
              * <strong>example:</strong>
              * <p>4</p>
@@ -704,7 +702,7 @@ public class DescribeCloudSiemEventsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of assets that are associated with the event.</p>
+             * <p>The number of assets associated with the event.</p>
              * 
              * <strong>example:</strong>
              * <p>4</p>
@@ -715,7 +713,7 @@ public class DescribeCloudSiemEventsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The tags of the ATT\&amp;CK attack technique.</p>
+             * <p>The collection of ATT&amp;CK attack technique tags.</p>
              * 
              * <strong>example:</strong>
              * <p>[&quot;T1595.002 Vulnerability Scanning&quot;]</p>
@@ -734,7 +732,7 @@ public class DescribeCloudSiemEventsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The cloud services that generated the alerts, which are associated with the event.</p>
+             * <p>The products from which the alerts associated with the event originate.</p>
              * 
              * <strong>example:</strong>
              * <p>[sas,waf]</p>
@@ -767,7 +765,7 @@ public class DescribeCloudSiemEventsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The extended information about the event, in the JSON format.</p>
+             * <p>The extended information of the event in JSON format.</p>
              * 
              * <strong>example:</strong>
              * <p>{&quot;event_transfer_type&quot;:&quot;customize_rule&quot;}</p>
@@ -822,12 +820,10 @@ public class DescribeCloudSiemEventsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The event type.</p>
+             * <p>The event type. Valid values:</p>
              * <ul>
-             * <li><p>net-attack: expert rule</p>
-             * </li>
-             * <li><p>graph: graph computing</p>
-             * </li>
+             * <li>net-attack: Expert rule.</li>
+             * <li>graph: Graph computing.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -861,7 +857,7 @@ public class DescribeCloudSiemEventsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The remarks on the event.</p>
+             * <p>The remark for the event.</p>
              * 
              * <strong>example:</strong>
              * <p>dealed</p>
@@ -885,14 +881,10 @@ public class DescribeCloudSiemEventsResponseBody extends TeaModel {
             /**
              * <p>The status of the event. Valid values:</p>
              * <ul>
-             * <li><p>0: unhandled</p>
-             * </li>
-             * <li><p>1: in progress</p>
-             * </li>
-             * <li><p>5: failed</p>
-             * </li>
-             * <li><p>10: handled</p>
-             * </li>
+             * <li>0: Unhandled.</li>
+             * <li>1: Processing.</li>
+             * <li>5: Processing failed.</li>
+             * <li>10: Handled.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -906,12 +898,9 @@ public class DescribeCloudSiemEventsResponseBody extends TeaModel {
             /**
              * <p>The threat level. Valid values:</p>
              * <ul>
-             * <li><p>serious: high</p>
-             * </li>
-             * <li><p>suspicious: medium</p>
-             * </li>
-             * <li><p>remind: low</p>
-             * </li>
+             * <li>serious: High.</li>
+             * <li>suspicious: Medium.</li>
+             * <li>remind: Low.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -923,7 +912,7 @@ public class DescribeCloudSiemEventsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The threat score of the event. The score ranges from 0 to 100. A higher score indicates a higher risk level.</p>
+             * <p>The threat score of the event. Valid values: 0 to 100. A higher score indicates a higher threat level.</p>
              * 
              * <strong>example:</strong>
              * <p>90.2</p>

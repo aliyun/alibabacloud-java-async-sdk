@@ -40,6 +40,14 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Before you call this operation to add a data source, complete the following prerequisites in sequence:</p>
+     * <ol>
+     * <li>Call the AddCloudVendorAccountAK operation of Security Center to add the AccessKey pair configuration of the multi-cloud account.</li>
+     * <li>Call the BindAccount operation to bind the multi-cloud account.</li>
+     * <li>Call this operation (AddDataSource) to add a data source under the bound multi-cloud account.</li>
+     * </ol>
+     * 
      * @param request the request parameters of AddDataSource  AddDataSourceRequest
      * @return AddDataSourceResponse
      */
@@ -58,6 +66,14 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Before calling this operation to add logs for a data source, complete the following prerequisites in sequence:</p>
+     * <ol>
+     * <li>Call the EnableAccessForCloudSiem operation to enable the SIEM service role.</li>
+     * <li>Call the BindAccount operation to bind a multi-cloud account. You must provide the AccessKey of the third-party cloud provider.</li>
+     * <li>Call the AddDataSource operation to create a data source instance and obtain the DataSourceInstanceId.</li>
+     * </ol>
+     * 
      * @param request the request parameters of AddDataSourceLog  AddDataSourceLogRequest
      * @return AddDataSourceLogResponse
      */
@@ -976,6 +992,15 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Call this operation to grant Resource Directory authorization to Threat Detection and Response. The management account of the Resource Directory must complete the following preparations:</p>
+     * <ol>
+     * <li>Log on to the Resource Management console with the management account, activate Resource Directory, and create members or invite Alibaba Cloud accounts to join the Resource Directory.</li>
+     * <li>Confirm that the account used to manage Threat Detection and Response has purchased the Cloud Threat Detection and Response (CTDR) service.</li>
+     * <li>On the <strong>Trusted Services</strong> page of the Resource Directory, add the account as a delegated administrator for <strong>Security Center - Threat Analysis</strong>.
+     * After the preparations are complete, the Resource Directory management account can call this operation to grant the authorization. You can call DescribeServiceStatus to query whether the Resource Directory has granted authorization to Threat Detection and Response. If the current account is a member of the Resource Directory but has not been added as a delegated administrator, the call returns the error code Forbidden.UserDenied.RdAccount.</li>
+     * </ol>
+     * 
      * @param request the request parameters of EnableServiceForCloudSiem  EnableServiceForCloudSiemRequest
      * @return EnableServiceForCloudSiemResponse
      */
@@ -1013,7 +1038,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>The input parameter JsonConfig is a complex JSON configuration. A utility class is provided to help with specific configuration examples. For more information, see <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</p>
+     * <p>The JsonConfig request parameter represents highly complex JSON configurations. To simplify this, we provide a supporting utility class with specific configuration examples. For more information, refer to <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</p>
      * 
      * @param request the request parameters of GetDataStorage  GetDataStorageRequest
      * @return GetDataStorageResponse
@@ -1034,7 +1059,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>The input parameter JsonConfig is a complex JSON configuration. A utility class is provided to assist with specific configuration examples. For more information, refer to <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</p>
+     * <p>The JsonConfig request parameter is a complex JSON configuration. We provide a supporting utility class to help with specific configuration examples. For more information, see <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</p>
      * 
      * @param request the request parameters of GetEntitiyStat  GetEntitiyStatRequest
      * @return GetEntitiyStatResponse
@@ -1054,6 +1079,9 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <p>调用本接口前，需要已购买威胁分析与响应日志存储容量并开通服务。购买后威胁分析与响应会在您的日志服务中自动创建专属 Project（aliyun-cloudsiem-data-&lt;阿里云账号ID&gt;-<RegionID>）和专属 Logstore（cloud_siem），本接口用于获取该存储的存储天数（Ttl）和存储地域（Region）等设置。可调用 DescribeUserBuyStatus 查询当前账号的购买情况。</p>
+     * 
      * @param request the request parameters of GetStorage  GetStorageRequest
      * @return GetStorageResponse
      */
@@ -1072,6 +1100,15 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Before you call this operation to query the list of bound multi-cloud AccessKeys, complete the following prerequisites:</p>
+     * <ol>
+     * <li>Cloud Threat Detection and Response (CTDR) is activated.</li>
+     * <li>Call the EnableAccessForCloudSiem operation to create the service-linked role AliyunServiceRoleForSasCloudSiem.</li>
+     * <li>Call the AddCloudVendorAccountAK operation of Security Center to register the AccessKey credentials of third-party cloud providers such as Huawei Cloud and Tencent Cloud.</li>
+     * <li>Call the BindAccount operation to bind the multi-cloud accounts corresponding to the preceding AccessKeys to CTDR. You can call the ListBindAccount operation to query the BindId of the binding record.</li>
+     * </ol>
+     * 
      * @param request the request parameters of ListAccountAccessId  ListAccountAccessIdRequest
      * @return ListAccountAccessIdResponse
      */
@@ -1090,6 +1127,9 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Before calling this operation to query the list of accounts by log, you must activate the Cloud Threat Detection and Response (CTDR) service. You can activate the service by calling the EnableServiceForCloudSiem operation or through the threat analysis console in Security Center. This operation is unavailable if the service is not activated.</p>
+     * 
      * @param request the request parameters of ListAccountsByLog  ListAccountsByLogRequest
      * @return ListAccountsByLogResponse
      */
@@ -1378,6 +1418,14 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Before calling this operation to modify a bound cloud account, complete the following steps in order:</p>
+     * <ol>
+     * <li>Configure the AccessKey credentials of a third-party cloud provider (Tencent Cloud or Huawei Cloud) in Security Center (SAS).</li>
+     * <li>Call the BindAccount operation to create a binding record and obtain the BindId.</li>
+     * <li>Call this operation (ModifyBindAccount) with the BindId to modify the bound account.</li>
+     * </ol>
+     * 
      * @param request the request parameters of ModifyBindAccount  ModifyBindAccountRequest
      * @return ModifyBindAccountResponse
      */
@@ -1396,6 +1444,16 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Before calling this operation to update a data source, complete the following prerequisites in sequence:</p>
+     * <ol>
+     * <li>Purchase and activate Cloud Threat Detection and Response (CTDR).</li>
+     * <li>Call the EnableAccessForCloudSiem operation to create the service-linked role AliyunServiceRoleForSasCloudSiem.</li>
+     * <li>Call the AddCloudVendorAccountAK operation of Security Center to register the AccessKey credentials of the third-party cloud provider.</li>
+     * <li>Call the BindAccount operation to bind the third-party cloud account.</li>
+     * <li>Call the AddDataSource operation to create a data source instance and obtain the data source ID (DataSourceInstanceId), and then call this operation to update the data source.</li>
+     * </ol>
+     * 
      * @param request the request parameters of ModifyDataSource  ModifyDataSourceRequest
      * @return ModifyDataSourceResponse
      */

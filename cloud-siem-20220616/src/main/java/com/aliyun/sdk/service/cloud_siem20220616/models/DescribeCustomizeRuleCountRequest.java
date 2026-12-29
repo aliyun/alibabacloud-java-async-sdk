@@ -105,7 +105,7 @@ public class DescribeCustomizeRuleCountRequest extends Request {
         }
 
         /**
-         * <p>The user ID of a member. An administrator can use this ID to switch to the member\&quot;s perspective.</p>
+         * <p>The user ID of a member. An administrator can use this ID to switch to the member&quot;s perspective.</p>
          * 
          * <strong>example:</strong>
          * <p>113091674488****</p>

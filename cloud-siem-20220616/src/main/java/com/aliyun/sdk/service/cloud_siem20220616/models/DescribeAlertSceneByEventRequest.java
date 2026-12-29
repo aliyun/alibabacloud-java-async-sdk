@@ -102,7 +102,7 @@ public class DescribeAlertSceneByEventRequest extends Request {
         } 
 
         /**
-         * <p>The event ID.</p>
+         * <p>The incident ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -115,12 +115,10 @@ public class DescribeAlertSceneByEventRequest extends Request {
         }
 
         /**
-         * <p>The region of the Data Management center. Select a region based on the location of your assets. Valid values:</p>
+         * <p>The region where the data management center of Threat Analysis is located. You must select the region of the management center based on the region where your assets are located. Valid values:</p>
          * <ul>
-         * <li><p>cn-hangzhou: Assets are in the Chinese mainland or China (Hong Kong).</p>
-         * </li>
-         * <li><p>ap-southeast-1: Assets are outside China.</p>
-         * </li>
+         * <li>cn-hangzhou: Assets are located in the Chinese mainland and Hong Kong (China).</li>
+         * <li>ap-southeast-1: Assets are located outside China.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -133,7 +131,7 @@ public class DescribeAlertSceneByEventRequest extends Request {
         }
 
         /**
-         * <p>The user ID of the member. This parameter is used when an administrator switches to the perspective of a member.</p>
+         * <p>The ID of the user whose perspective the administrator switches to.</p>
          * 
          * <strong>example:</strong>
          * <p>113091674488****</p>
@@ -145,12 +143,10 @@ public class DescribeAlertSceneByEventRequest extends Request {
         }
 
         /**
-         * <p>The view type.</p>
+         * <p>The view type. Valid values:</p>
          * <ul>
-         * <li><p>0: the view of the current Alibaba Cloud account.</p>
-         * </li>
-         * <li><p>1: the view of all accounts that belong to the enterprise.</p>
-         * </li>
+         * <li>0: The view of the current Alibaba Cloud account.</li>
+         * <li>1: The view of all accounts in the enterprise.</li>
          * </ul>
          * 
          * <strong>example:</strong>

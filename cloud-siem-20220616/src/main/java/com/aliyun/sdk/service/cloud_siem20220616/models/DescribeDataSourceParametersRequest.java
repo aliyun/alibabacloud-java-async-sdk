@@ -89,7 +89,7 @@ public class DescribeDataSourceParametersRequest extends Request {
         } 
 
         /**
-         * <p>The code for the multicloud environment.</p>
+         * <p>The multi-cloud code.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -102,14 +102,11 @@ public class DescribeDataSourceParametersRequest extends Request {
         }
 
         /**
-         * <p>The type of the data source. Valid values:</p>
+         * <p>The type of the connected data source. Valid values:</p>
          * <ul>
-         * <li><p><strong>ckafka</strong>: Tencent Cloud CKafka.</p>
-         * </li>
-         * <li><p><strong>obs</strong>: Huawei Cloud OBS.</p>
-         * </li>
-         * <li><p><strong>wafApi</strong>: Tencent Cloud WAF attack log download API.</p>
-         * </li>
+         * <li><strong>ckafka</strong>: Tencent Cloud CKafka. </li>
+         * <li><strong>obs</strong>: Huawei Cloud OBS. </li>
+         * <li><strong>wafApi</strong>: Tencent Cloud WAF attack log download API.</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 
@@ -123,12 +120,10 @@ public class DescribeDataSourceParametersRequest extends Request {
         }
 
         /**
-         * <p>The region where the Data Management center for threat analysis is deployed. Select a region based on the region where your assets are located. Valid values:</p>
+         * <p>The region of the data management center for Threat Analysis. Select the region of the management center based on the region of your assets. Valid values:</p>
          * <ul>
-         * <li><p>cn-hangzhou: Your assets are in the Chinese mainland or China (Hong Kong).</p>
-         * </li>
-         * <li><p>ap-southeast-1: Your assets are outside China.</p>
-         * </li>
+         * <li>cn-hangzhou: Assets are located in the Chinese mainland and Hong Kong (China).</li>
+         * <li>ap-southeast-1: Assets are located outside China.</li>
          * </ul>
          * 
          * <strong>example:</strong>

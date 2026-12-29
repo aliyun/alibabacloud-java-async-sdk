@@ -101,7 +101,7 @@ public class DescribeCustomizeRuleTestRequest extends Request {
         } 
 
         /**
-         * <p>The ID of the custom rule.</p>
+         * <p>The custom rule ID. Before calling this operation, call PostCustomizeRuleTest to submit a analog data test and set the rule to the analog data test state where Status is 10.</p>
          * 
          * <strong>example:</strong>
          * <p>123456789</p>
@@ -113,12 +113,10 @@ public class DescribeCustomizeRuleTestRequest extends Request {
         }
 
         /**
-         * <p>The region of the Data Management center for Threat Analysis. Select a region based on where your assets are located. Valid values:</p>
+         * <p>The region where the data management center of Threat Analysis is located. Select the region of the management center based on the region of your assets. Valid values:</p>
          * <ul>
-         * <li><p>cn-hangzhou: Your assets are in the Chinese mainland or China (Hong Kong).</p>
-         * </li>
-         * <li><p>ap-southeast-1: Your assets are in regions outside the Chinese mainland.</p>
-         * </li>
+         * <li>cn-hangzhou: Assets are located in the Chinese mainland and Hong Kong (China).</li>
+         * <li>ap-southeast-1: Assets are located outside China.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -131,7 +129,7 @@ public class DescribeCustomizeRuleTestRequest extends Request {
         }
 
         /**
-         * <p>The user ID of the member account to which the administrator switches.</p>
+         * <p>The ID of the user whose perspective the administrator switches to.</p>
          * 
          * <strong>example:</strong>
          * <p>113091674488****</p>
@@ -143,12 +141,10 @@ public class DescribeCustomizeRuleTestRequest extends Request {
         }
 
         /**
-         * <p>The view type.</p>
+         * <p>The view type. Valid values:</p>
          * <ul>
-         * <li><p>0: The view of the current Alibaba Cloud account.</p>
-         * </li>
-         * <li><p>1: The view of all accounts within the enterprise.</p>
-         * </li>
+         * <li>0: view of the current Alibaba Cloud account</li>
+         * <li>1: view of all accounts in the enterprise</li>
          * </ul>
          * 
          * <strong>example:</strong>

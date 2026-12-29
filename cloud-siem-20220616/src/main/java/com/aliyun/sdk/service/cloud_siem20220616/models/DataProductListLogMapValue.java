@@ -145,7 +145,7 @@ public class DataProductListLogMapValue extends TeaModel {
         } 
 
         /**
-         * <p>The code of the log.</p>
+         * <p>The log code.</p>
          * 
          * <strong>example:</strong>
          * <p>cloud_siem_config_log</p>
@@ -156,7 +156,7 @@ public class DataProductListLogMapValue extends TeaModel {
         }
 
         /**
-         * <p>This parameter is deprecated.</p>
+         * <p><strong>[Deprecated]</strong> This parameter is deprecated and can be ignored.</p>
          * 
          * <strong>example:</strong>
          * <p>audit log</p>
@@ -167,7 +167,7 @@ public class DataProductListLogMapValue extends TeaModel {
         }
 
         /**
-         * <p>This parameter is deprecated.</p>
+         * <p><strong>[Deprecated]</strong> This parameter is deprecated and can be ignored.</p>
          * 
          * <strong>example:</strong>
          * <p>audit log</p>
@@ -178,7 +178,7 @@ public class DataProductListLogMapValue extends TeaModel {
         }
 
         /**
-         * <p>The language code of the log that is used to indicate the language in which the log is displayed.</p>
+         * <p>The log language code used to display multilingual names.</p>
          * 
          * <strong>example:</strong>
          * <p>${sas.cloudsiem.prod.cloud_siem_aegis_crack_from_beaver}</p>
@@ -189,10 +189,10 @@ public class DataProductListLogMapValue extends TeaModel {
         }
 
         /**
-         * <p>The status of the log delivery. Valid values:</p>
+         * <p>The log delivery status. Valid values:</p>
          * <ul>
-         * <li>true: The logs are being delivered.</li>
-         * <li>false: The log delivery feature is disabled.</li>
+         * <li>true: Delivering.  </li>
+         * <li>false: Delivery disabled.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -204,10 +204,10 @@ public class DataProductListLogMapValue extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the log delivery feature can be enabled or disabled. The feature can be enabled or disabled only by the administrator of the threat analysis feature. Valid values:</p>
+         * <p>Specifies whether the log delivery switch can be operated. Only the delegated administrator of Threat Analysis can operate the log delivery switch. Valid values:</p>
          * <ul>
-         * <li>true</li>
-         * <li>false</li>
+         * <li>true: The switch can be operated.  </li>
+         * <li>false: The switch cannot be operated.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -219,7 +219,7 @@ public class DataProductListLogMapValue extends TeaModel {
         }
 
         /**
-         * <p>The topic of the log in the Logstore. The value is an index field in the Logstore that can be used to distinguish different logs.</p>
+         * <p>The topic of the log in the Logstore. It is an index field of the Logstore and can be used to distinguish different logs.</p>
          * 
          * <strong>example:</strong>
          * <p>sas_login_event</p>
@@ -230,7 +230,7 @@ public class DataProductListLogMapValue extends TeaModel {
         }
 
         /**
-         * <p>The extended parameter.</p>
+         * <p>The extended parameters.</p>
          */
         public Builder extraParameters(java.util.List<ExtraParameters> extraParameters) {
             this.extraParameters = extraParameters;
@@ -296,7 +296,7 @@ public class DataProductListLogMapValue extends TeaModel {
             } 
 
             /**
-             * <p>The ID of the extended parameter.</p>
+             * <p>The identifier of the extended parameter.</p>
              * 
              * <strong>example:</strong>
              * <p>flag</p>

@@ -144,7 +144,7 @@ public class AddDataSourceRequest extends Request {
         } 
 
         /**
-         * <p>The ID of the Alibaba Cloud account.</p>
+         * <p>The ID of the cloud account.</p>
          * 
          * <strong>example:</strong>
          * <p>123xxxxxxxx</p>
@@ -156,7 +156,7 @@ public class AddDataSourceRequest extends Request {
         }
 
         /**
-         * <p>The code for the multicloud service.</p>
+         * <p>The code of the multi-cloud provider.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -172,7 +172,7 @@ public class AddDataSourceRequest extends Request {
          * <p>The name of the data source.</p>
          * 
          * <strong>example:</strong>
-         * <p>XX-Beijing-Kafka</p>
+         * <p>XX Beijing Kafka</p>
          */
         public Builder dataSourceInstanceName(String dataSourceInstanceName) {
             this.putBodyParameter("DataSourceInstanceName", dataSourceInstanceName);
@@ -181,7 +181,7 @@ public class AddDataSourceRequest extends Request {
         }
 
         /**
-         * <p>The parameters for the data source. The value must be a JSON array.</p>
+         * <p>The parameters of the data source, in JSON array format.</p>
          * 
          * <strong>example:</strong>
          * <p>[{&quot;paraCode&quot;:&quot;region_code&quot;,&quot;paraValue&quot;:&quot;ap-guangzhou&quot;}]</p>
@@ -193,7 +193,7 @@ public class AddDataSourceRequest extends Request {
         }
 
         /**
-         * <p>The remarks on the data source.</p>
+         * <p>The remark for the data source.</p>
          * 
          * <strong>example:</strong>
          * <p>XX Cloud Firewall Shanghai instance</p>
@@ -207,12 +207,9 @@ public class AddDataSourceRequest extends Request {
         /**
          * <p>The type of the data source. Valid values:</p>
          * <ul>
-         * <li><p>obs: Huawei Cloud Object Storage Service (OBS).</p>
-         * </li>
-         * <li><p>wafApi: Tencent Cloud Web Application Firewall (WAF) download API.</p>
-         * </li>
-         * <li><p>ckafka: Tencent Cloud CKafka.</p>
-         * </li>
+         * <li>obs: Huawei Cloud OBS</li>
+         * <li>wafApi: Tencent Cloud WAF download API </li>
+         * <li>ckafka: Tencent Cloud CKafka</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -225,12 +222,10 @@ public class AddDataSourceRequest extends Request {
         }
 
         /**
-         * <p>The region of the data management center for threat analysis. Select a region based on the location of your assets. Valid values:</p>
+         * <p>The location of the data management center for Cloud Threat Detection and Response (CTDR). You must select the location of the management center based on the region where your assets are located. Valid values:</p>
          * <ul>
-         * <li><p>cn-hangzhou: For assets in the Chinese mainland or China (Hong Kong).</p>
-         * </li>
-         * <li><p>ap-southeast-1: For assets in regions outside China.</p>
-         * </li>
+         * <li>cn-hangzhou: Assets are located in the Chinese mainland and Hong Kong (China).</li>
+         * <li>ap-southeast-1: Assets are located outside the Chinese mainland.</li>
          * </ul>
          * 
          * <strong>example:</strong>

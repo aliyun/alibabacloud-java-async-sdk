@@ -106,7 +106,7 @@ public class DescribeAlertSourceResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The status code of the response. A value of 200 indicates success.</p>
+         * <p>The status code of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -117,7 +117,7 @@ public class DescribeAlertSourceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The list of alert sources.</p>
+         * <p>The response data.</p>
          * 
          * <strong>example:</strong>
          * <p>123456</p>
@@ -128,7 +128,7 @@ public class DescribeAlertSourceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The response message.</p>
+         * <p>The message returned in the response.</p>
          * 
          * <strong>example:</strong>
          * <p>success</p>
@@ -152,10 +152,8 @@ public class DescribeAlertSourceResponseBody extends TeaModel {
         /**
          * <p>Indicates whether the request was successful. Valid values:</p>
          * <ul>
-         * <li><p><code>true</code>: The request was successful.</p>
-         * </li>
-         * <li><p><code>false</code>: The request failed.</p>
-         * </li>
+         * <li>true: Successful.</li>
+         * <li>false: Failed.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -246,7 +244,7 @@ public class DescribeAlertSourceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The internal code for the alert source.</p>
+             * <p>The Medusa code of the alert data source name.</p>
              * 
              * <strong>example:</strong>
              * <p>aliyun.siem.alert_datasource.sas</p>
@@ -257,7 +255,7 @@ public class DescribeAlertSourceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the alert source.</p>
+             * <p>The name of the alert data source.</p>
              * 
              * <strong>example:</strong>
              * <p>sas</p>

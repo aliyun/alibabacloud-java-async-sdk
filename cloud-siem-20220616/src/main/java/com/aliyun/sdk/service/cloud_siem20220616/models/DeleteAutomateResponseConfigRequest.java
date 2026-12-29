@@ -113,12 +113,10 @@ public class DeleteAutomateResponseConfigRequest extends Request {
         }
 
         /**
-         * <p>The region where the Data Management hub for threat analysis is located. Select the region based on the location of your assets. Valid values:</p>
+         * <p>The region where the data management center of Threat Analysis is located. Select the region of the management center based on the region where your assets are located. Valid values:</p>
          * <ul>
-         * <li><p>cn-hangzhou: your assets are in the Chinese mainland or Hong Kong (China).</p>
-         * </li>
-         * <li><p>ap-southeast-1: your assets are in a region outside China.</p>
-         * </li>
+         * <li>cn-hangzhou: Assets are located in the Chinese mainland and Hong Kong (China).</li>
+         * <li>ap-southeast-1: Assets are located outside China.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -131,7 +129,7 @@ public class DeleteAutomateResponseConfigRequest extends Request {
         }
 
         /**
-         * <p>The user ID of the member. An administrator can use this ID to switch to the perspective of the member.</p>
+         * <p>The ID of the user whose view the administrator switches to.</p>
          * 
          * <strong>example:</strong>
          * <p>113091674488****</p>
@@ -143,12 +141,10 @@ public class DeleteAutomateResponseConfigRequest extends Request {
         }
 
         /**
-         * <p>The view type.</p>
+         * <p>The view type. Valid values:</p>
          * <ul>
-         * <li><p>0: the view of the current Alibaba Cloud account.</p>
-         * </li>
-         * <li><p>1: the view of all accounts in the enterprise.</p>
-         * </li>
+         * <li>0: The view of the current Alibaba Cloud account.</li>
+         * <li>1: The view of all accounts in the enterprise.</li>
          * </ul>
          * 
          * <strong>example:</strong>

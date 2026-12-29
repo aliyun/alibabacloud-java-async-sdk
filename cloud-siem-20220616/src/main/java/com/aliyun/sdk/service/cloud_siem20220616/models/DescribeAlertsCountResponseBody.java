@@ -106,7 +106,7 @@ public class DescribeAlertsCountResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The HTTP status code returned.</p>
+         * <p>The status code of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -117,10 +117,10 @@ public class DescribeAlertsCountResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The data returned.</p>
+         * <p>The response data.</p>
          * 
          * <strong>example:</strong>
-         * <p>123456</p>
+         * <p>{&quot;High&quot;:25,&quot;Medium&quot;:25,&quot;Low&quot;:25,&quot;All&quot;:75,&quot;ProductNum&quot;:3}</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -128,7 +128,7 @@ public class DescribeAlertsCountResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The message returned.</p>
+         * <p>The message returned by the request.</p>
          * 
          * <strong>example:</strong>
          * <p>success</p>
@@ -150,12 +150,10 @@ public class DescribeAlertsCountResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the request was successful. Valid values:</p>
+         * <p>Indicates whether the request is successful. Valid values:</p>
          * <ul>
-         * <li><p>true: The request was successful.</p>
-         * </li>
-         * <li><p>false: The request failed.</p>
-         * </li>
+         * <li>true: Successful.</li>
+         * <li>false: Failed.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -288,7 +286,10 @@ public class DescribeAlertsCountResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of alerts for each severity level.</p>
+             * <p>The count for each severity level.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>{&quot;key&quot;:12}</p>
              */
             public Builder countMap(java.util.Map<String, Long> countMap) {
                 this.countMap = countMap;
@@ -296,7 +297,7 @@ public class DescribeAlertsCountResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of high-risk alerts.</p>
+             * <p>The number of high-severity alerts.</p>
              * 
              * <strong>example:</strong>
              * <p>25</p>
@@ -307,7 +308,7 @@ public class DescribeAlertsCountResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of low-risk alerts.</p>
+             * <p>The number of low-severity alerts.</p>
              * 
              * <strong>example:</strong>
              * <p>25</p>
@@ -318,7 +319,7 @@ public class DescribeAlertsCountResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of medium-risk alerts.</p>
+             * <p>The number of medium-severity alerts.</p>
              * 
              * <strong>example:</strong>
              * <p>25</p>
@@ -329,7 +330,7 @@ public class DescribeAlertsCountResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of connected products.</p>
+             * <p>The number of onboarded products.</p>
              * 
              * <strong>example:</strong>
              * <p>3</p>

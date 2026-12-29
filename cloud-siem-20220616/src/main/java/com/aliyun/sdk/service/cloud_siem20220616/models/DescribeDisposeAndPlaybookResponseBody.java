@@ -106,7 +106,7 @@ public class DescribeDisposeAndPlaybookResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The response status code.</p>
+         * <p>The request status code.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -120,7 +120,58 @@ public class DescribeDisposeAndPlaybookResponseBody extends TeaModel {
          * <p>The response data.</p>
          * 
          * <strong>example:</strong>
-         * <p>123456</p>
+         * <p>{
+         *   &quot;PageInfo&quot;: {
+         *     &quot;CurrentPage&quot;: 1,
+         *     &quot;PageSize&quot;: 10,
+         *     &quot;TotalCount&quot;: 100
+         *   },
+         *   &quot;ResponseData&quot;: [
+         *     {
+         *       &quot;EntityId&quot;: 0,
+         *       &quot;EntityType&quot;: &quot;ip&quot;,
+         *       &quot;OpcodeMap&quot;: {
+         *         &quot;key&quot;: &quot;{&quot;7&quot;,&quot;2&quot;}&quot;
+         *       },
+         *       &quot;OpcodeSet&quot;: [
+         *         &quot;7&quot;
+         *       ],
+         *       &quot;EntityInfo&quot;: {
+         *         &quot;file_path&quot;: &quot;c:/www/leixi.jsp&quot;,
+         *         &quot;file_hash&quot;: &quot;aa0ca926ad948cd820e0a3d9a18c****&quot;,
+         *         &quot;host_uuid&quot;: &quot;efed2cf7-0b77-45d9-a97b-d2cf246b****&quot;,
+         *         &quot;malware_type&quot;: &quot;${aliyun.siem.sas.alert_tag.webshell}&quot;,
+         *         &quot;host_name&quot;: &quot;launch-advisor-2023****&quot;
+         *       },
+         *       &quot;Dispose&quot;: &quot;192.168.<em>.</em>&quot;,
+         *       &quot;Scope&quot;: [
+         *         &quot;[127608589417****]&quot;
+         *       ],
+         *       &quot;PlaybookList&quot;: [
+         *         {
+         *           &quot;OpCode&quot;: &quot;7&quot;,
+         *           &quot;OpLevel&quot;: &quot;2&quot;,
+         *           &quot;Description&quot;: &quot;WafBlockIP&quot;,
+         *           &quot;DisplayName&quot;: &quot;WafBlockIP&quot;,
+         *           &quot;TaskConfig&quot;: &quot;{&quot;opCode&quot;:&quot;3&quot;}&quot;,
+         *           &quot;Name&quot;: &quot;kill_process_isolate_file&quot;,
+         *           &quot;Uuid&quot;: &quot;kill_process_isolate_file&quot;,
+         *           &quot;ParamConfig&quot;: [
+         *             &quot;{\n\t&quot;ParamConfig&quot;: [\n\t\t{\n\t\t\t&quot;Field&quot;: &quot;dispose&quot;,\n\t\t\t&quot;Necessary&quot;: true,\n\t\t\t&quot;CheckField&quot;: &quot;[{&quot;fieldPath&quot;:&quot;$.ip&quot;,&quot;fieldName&quot;:&quot;ip&quot;}]&quot;\n\t\t},\n\t\t{\n\t\t\t&quot;Field&quot;: &quot;alert&quot;,\n\t\t\t&quot;Necessary&quot;: true,\n\t\t\t&quot;CheckField&quot;: &quot;[{&quot;fieldPath&quot;:&quot;$.host_uuid&quot;,&quot;fieldName&quot;:&quot;host_uuid&quot;}]&quot;\n\t\t},\n\t\t{\n\t\t\t&quot;Field&quot;: &quot;scope&quot;,\n\t\t\t&quot;Necessary&quot;: true,\n\t\t\t&quot;Value&quot;: &quot;$.main_user_id&quot;\n\t\t},\n\t\t{\n\t\t\t&quot;Field&quot;: &quot;startTime&quot;,\n\t\t\t&quot;Necessary&quot;: true\n\t\t},\n\t\t{\n\t\t\t&quot;Field&quot;: &quot;endTime&quot;,\n\t\t\t&quot;Necessary&quot;: true\n\t\t}\n\t]\n}&quot;
+         *           ],
+         *           &quot;WafPlaybook&quot;: false,
+         *           &quot;Available&quot;: &quot;1&quot;,
+         *           &quot;UnAvailableCode&quot;: &quot;PARAM_INVALID&quot;,
+         *           &quot;DisposeStatus&quot;: &quot;200&quot;,
+         *           &quot;ErrorMessage&quot;: &quot;DisposalEntity failed which description is Aegis Quarantine File , return_info failed which description is Check Aegis Process Result , [ERROR DETAIL] *******.php:file not found&quot;
+         *         }
+         *       ],
+         *       &quot;AlertNum&quot;: 1,
+         *       &quot;EntityUuid&quot;: &quot;85ea4241-798f-4684-a876-65d4f0c3****&quot;
+         *     }
+         *   ],
+         *   &quot;Available&quot;: true
+         * }</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -150,7 +201,11 @@ public class DescribeDisposeAndPlaybookResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the request was successful. Valid values:</p>
+         * <p>Indicates whether the request is successful. Valid values:</p>
+         * <ul>
+         * <li>true: Successful.</li>
+         * <li>false: Failed.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -467,7 +522,11 @@ public class DescribeDisposeAndPlaybookResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Indicates whether the playbook is available.</p>
+             * <p>Indicates whether the playbook is available. Valid values:</p>
+             * <ul>
+             * <li>1: Available.</li>
+             * <li>0: Unavailable.</li>
+             * </ul>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -500,7 +559,10 @@ public class DescribeDisposeAndPlaybookResponseBody extends TeaModel {
             }
 
             /**
-             * DisposeStatus.
+             * <p>The handling status.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>200</p>
              */
             public Builder disposeStatus(String disposeStatus) {
                 this.disposeStatus = disposeStatus;
@@ -508,7 +570,10 @@ public class DescribeDisposeAndPlaybookResponseBody extends TeaModel {
             }
 
             /**
-             * ErrorMessage.
+             * <p>The error message for the handling operation.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>DisposalEntity failed which description is Aegis Quarantine File , return_info failed which description is Check Aegis Process Result , [ERROR DETAIL] *******.php:file not found</p>
              */
             public Builder errorMessage(String errorMessage) {
                 this.errorMessage = errorMessage;
@@ -516,7 +581,7 @@ public class DescribeDisposeAndPlaybookResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The playbook name, which is the unique identifier of the playbook.</p>
+             * <p>The name of the playbook, which is the unique identifier of the playbook.</p>
              * 
              * <strong>example:</strong>
              * <p>kill_process_isolate_file</p>
@@ -527,7 +592,7 @@ public class DescribeDisposeAndPlaybookResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The playbook opcode, which corresponds to the recommended playbook opcode for entity disposition.</p>
+             * <p>The playbook opcode, which corresponds to the recommended playbook opcode for handling the entity.</p>
              * 
              * <strong>example:</strong>
              * <p>7</p>
@@ -538,7 +603,11 @@ public class DescribeDisposeAndPlaybookResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Specifies whether the playbook is selected by default for one-click incident disposition. Valid values:</p>
+             * <p>Indicates whether one-click event handling is selected by default. Valid values:</p>
+             * <ul>
+             * <li>2: Selected. </li>
+             * <li>1: Displayed only.</li>
+             * </ul>
              * 
              * <strong>example:</strong>
              * <p>2</p>
@@ -568,11 +637,10 @@ public class DescribeDisposeAndPlaybookResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The code that indicates why the playbook is unavailable.</p>
-             * <p>Valid values:</p>
+             * <p>The code indicating why the playbook is unavailable. Valid values:</p>
              * <ul>
-             * <li>PARAM_INVALID: The input parameters are invalid.</li>
-             * <li>NO_INGESTION: The corresponding product is not connected.</li>
+             * <li>PARAM_INVALID: Invalid input parameters. </li>
+             * <li>NO_INGESTION: The corresponding product is not integrated.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -584,7 +652,7 @@ public class DescribeDisposeAndPlaybookResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The playbook UUID, which is the unique identifier of the playbook.</p>
+             * <p>The UUID of the playbook, which is the unique identifier of the playbook.</p>
              * 
              * <strong>example:</strong>
              * <p>kill_process_isolate_file</p>
@@ -596,6 +664,10 @@ public class DescribeDisposeAndPlaybookResponseBody extends TeaModel {
 
             /**
              * <p>Indicates whether the playbook is a WAF playbook. Valid values:</p>
+             * <ul>
+             * <li>true: Yes.</li>
+             * <li>false: No.</li>
+             * </ul>
              * 
              * <strong>example:</strong>
              * <p>false</p>
@@ -780,7 +852,7 @@ public class DescribeDisposeAndPlaybookResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The disposition object.</p>
+             * <p>The target object.</p>
              * 
              * <strong>example:</strong>
              * <p>192.168.<em>.</em></p>
@@ -815,12 +887,12 @@ public class DescribeDisposeAndPlaybookResponseBody extends TeaModel {
             /**
              * <p>The entity type. Valid values:</p>
              * <ul>
-             * <li>ip: IP address</li>
-             * <li>domain: domain name</li>
-             * <li>url: URL</li>
-             * <li>process: process</li>
-             * <li>file: file</li>
-             * <li>host: host</li>
+             * <li>ip: IP address.</li>
+             * <li>domain: domain name.</li>
+             * <li>url: URL.</li>
+             * <li>process: process.</li>
+             * <li>file: file.</li>
+             * <li>host: host.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -832,7 +904,10 @@ public class DescribeDisposeAndPlaybookResponseBody extends TeaModel {
             }
 
             /**
-             * EntityUuid.
+             * <p>The entity UUID.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>85ea4241-798f-4684-a876-65d4f0c3****</p>
              */
             public Builder entityUuid(String entityUuid) {
                 this.entityUuid = entityUuid;
@@ -840,10 +915,10 @@ public class DescribeDisposeAndPlaybookResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The key-value pairs of opcode and oplevel.</p>
+             * <p>The key-value pairs of opcode and opLevel.</p>
              * 
              * <strong>example:</strong>
-             * <p>12345</p>
+             * <p>{&quot;key&quot;:&quot;{&quot;7&quot;,&quot;2&quot;}&quot;}</p>
              */
             public Builder opcodeMap(java.util.Map<String, String> opcodeMap) {
                 this.opcodeMap = opcodeMap;
@@ -851,7 +926,7 @@ public class DescribeDisposeAndPlaybookResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The recommended playbook opcodes for entity disposition.</p>
+             * <p>The recommended playbook code for entity handling.</p>
              * 
              * <strong>example:</strong>
              * <p>[1,3]</p>
@@ -862,10 +937,10 @@ public class DescribeDisposeAndPlaybookResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The list of playbooks that can dispose of the entity.</p>
+             * <p>The list of playbooks that can handle the entity.</p>
              * 
              * <strong>example:</strong>
-             * <p>[{&quot;name&quot;:&quot;Security Center - Cloud Server Security&quot;,&quot;code&quot;:&quot;1&quot;}]</p>
+             * <p>[{&quot;name&quot;:&quot;Security Center-ECS Security&quot;,&quot;code&quot;:&quot;1&quot;}]</p>
              */
             public Builder playbookList(java.util.List<PlaybookList> playbookList) {
                 this.playbookList = playbookList;
@@ -873,10 +948,10 @@ public class DescribeDisposeAndPlaybookResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The disposition scope, which is the list of user IDs that can perform the disposition.</p>
+             * <p>The handling scope, which is a list of user IDs available for handling.</p>
              * 
              * <strong>example:</strong>
-             * <p>176618589410****</p>
+             * <p>[&quot;[127608589417****]&quot;]</p>
              */
             public Builder scope(java.util.List<?> scope) {
                 this.scope = scope;
@@ -956,10 +1031,7 @@ public class DescribeDisposeAndPlaybookResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Indicates whether the playbook is available.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>1</p>
+             * <p>Indicates whether an available handling playbook exists.</p>
              */
             public Builder available(Boolean available) {
                 this.available = available;

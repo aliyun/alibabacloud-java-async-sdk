@@ -87,12 +87,10 @@ public class ListDeliveryRequest extends Request {
         } 
 
         /**
-         * <p>The region of the data management center for threat analysis. Select the region based on where your assets are located. Valid values:</p>
+         * <p>The region of the data management center for Threat Analysis. Select the region of the management center based on the region where your assets are located. Valid values:</p>
          * <ul>
-         * <li><p>cn-hangzhou: Select this value if your assets are in the Chinese mainland or China (Hong Kong).</p>
-         * </li>
-         * <li><p>ap-southeast-1: Select this value if your assets are in regions outside China.</p>
-         * </li>
+         * <li>cn-hangzhou: Select this value if your assets are located in the Chinese mainland and Hong Kong (China).</li>
+         * <li>ap-southeast-1: Select this value if your assets are located outside China.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -105,7 +103,7 @@ public class ListDeliveryRequest extends Request {
         }
 
         /**
-         * <p>The Alibaba Cloud account ID of a member. An administrator can use this parameter to view data from the perspective of the member.</p>
+         * <p>The ID of the user whose perspective the administrator switches to.</p>
          * 
          * <strong>example:</strong>
          * <p>113091674488****</p>
@@ -117,12 +115,10 @@ public class ListDeliveryRequest extends Request {
         }
 
         /**
-         * <p>The type of view. Valid values:</p>
+         * <p>The view type. Valid values:</p>
          * <ul>
-         * <li><p>0: The view for the current Alibaba Cloud account.</p>
-         * </li>
-         * <li><p>1: The view for all accounts in the enterprise.</p>
-         * </li>
+         * <li>0: The view of the current Alibaba Cloud account.</li>
+         * <li>1: The view of all accounts in the enterprise.</li>
          * </ul>
          * 
          * <strong>example:</strong>

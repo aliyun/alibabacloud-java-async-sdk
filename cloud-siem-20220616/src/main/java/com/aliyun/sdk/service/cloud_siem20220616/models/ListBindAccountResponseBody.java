@@ -222,7 +222,7 @@ public class ListBindAccountResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The AccessKey ID of the account.</p>
+             * <p>The AccessId of the account.</p>
              * 
              * <strong>example:</strong>
              * <p>ABCXXXXXXXX</p>
@@ -233,7 +233,7 @@ public class ListBindAccountResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the cloud account.</p>
+             * <p>The cloud account ID.</p>
              * 
              * <strong>example:</strong>
              * <p>123xxxxxxx</p>
@@ -244,10 +244,10 @@ public class ListBindAccountResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the account.</p>
+             * <p>The account name.</p>
              * 
              * <strong>example:</strong>
-             * <p>XXXX Company</p>
+             * <p>SampleCompany</p>
              */
             public Builder accountName(String accountName) {
                 this.accountName = accountName;
@@ -266,14 +266,11 @@ public class ListBindAccountResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The code of the cloud service provider. Valid values:</p>
+             * <p>The code of the multi-cloud provider. Valid values:</p>
              * <ul>
-             * <li><p>qcloud: Tencent Cloud.</p>
-             * </li>
-             * <li><p>aliyun: Alibaba Cloud.</p>
-             * </li>
-             * <li><p>hcloud: Huawei Cloud.</p>
-             * </li>
+             * <li>qcloud: Tencent Cloud.</li>
+             * <li>aliyun: Alibaba Cloud.</li>
+             * <li>hcloud: Huawei Cloud.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -296,7 +293,7 @@ public class ListBindAccountResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of data sources that are bound to the account.</p>
+             * <p>The number of data sources bound to the account.</p>
              * 
              * <strong>example:</strong>
              * <p>2</p>
@@ -307,7 +304,7 @@ public class ListBindAccountResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the binding was modified.</p>
+             * <p>The modification time. The time is in the YYYY-MM-DD HH:mm:ss format.</p>
              * 
              * <strong>example:</strong>
              * <p>2023-11-10 12:20:35</p>

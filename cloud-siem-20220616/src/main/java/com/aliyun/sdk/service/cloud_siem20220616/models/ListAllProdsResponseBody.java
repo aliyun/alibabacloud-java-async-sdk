@@ -67,7 +67,7 @@ public class ListAllProdsResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The data returned.</p>
+         * <p>The response data.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -183,14 +183,11 @@ public class ListAllProdsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The multicloud code. Valid values:</p>
+             * <p>The code of the cloud service provider. Valid values:</p>
              * <ul>
-             * <li><p>qcloud: Tencent Cloud.</p>
-             * </li>
-             * <li><p>aliyun: Alibaba Cloud.</p>
-             * </li>
-             * <li><p>hcloud: Huawei Cloud.</p>
-             * </li>
+             * <li>qcloud: Tencent Cloud.</li>
+             * <li>aliyun: Alibaba Cloud.</li>
+             * <li>hcloud: Huawei Cloud.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -202,7 +199,7 @@ public class ListAllProdsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of ingested logs for the product.</p>
+             * <p>The number of logs that have been ingested for the product.</p>
              * 
              * <strong>example:</strong>
              * <p>10</p>
@@ -213,7 +210,7 @@ public class ListAllProdsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when logs were last ingested for the product.</p>
+             * <p>The most recent time when logs were ingested for the product. The time is in the YYYY-MM-DD HH:mm:ss format.</p>
              * 
              * <strong>example:</strong>
              * <p>2023-11-23 12:12:12</p>
@@ -224,7 +221,7 @@ public class ListAllProdsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The code of the cloud product.</p>
+             * <p>The product code.</p>
              * 
              * <strong>example:</strong>
              * <p>sas</p>

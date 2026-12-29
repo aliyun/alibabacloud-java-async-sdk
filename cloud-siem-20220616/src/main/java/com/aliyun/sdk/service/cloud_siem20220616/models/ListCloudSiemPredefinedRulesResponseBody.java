@@ -497,7 +497,7 @@ public class ListCloudSiemPredefinedRulesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ATT\&amp;CK technique.</p>
+             * <p>The ATT&amp;CK technique.</p>
              * 
              * <strong>example:</strong>
              * <p>T1595.002 Vulnerability Scanning</p>

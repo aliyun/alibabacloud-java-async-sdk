@@ -67,7 +67,7 @@ public class ListAccountsByLogResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The return value of the request.</p>
+         * <p>The response data.</p>
          */
         public Builder data(java.util.List<Data> data) {
             this.data = data;
@@ -209,7 +209,7 @@ public class ListAccountsByLogResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The ID of the Alibaba Cloud account.</p>
+             * <p>The ID of the cloud account.</p>
              * 
              * <strong>example:</strong>
              * <p>123xxxxxxx</p>
@@ -220,7 +220,7 @@ public class ListAccountsByLogResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the Alibaba Cloud account.</p>
+             * <p>The name of the cloud account.</p>
              * 
              * <strong>example:</strong>
              * <p>sas_account_xxx</p>
@@ -231,9 +231,11 @@ public class ListAccountsByLogResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the account has been added. Valid values:
-             * -1: The account has been added.
-             * -0: The account has not been added.</p>
+             * <p>Indicates whether the account is connected. Valid values:</p>
+             * <ul>
+             * <li>1: Connected.</li>
+             * <li>0: Not connected.</li>
+             * </ul>
              * 
              * <strong>example:</strong>
              * <p>123xxxxxxx</p>
@@ -255,7 +257,7 @@ public class ListAccountsByLogResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the Alibaba Cloud account that is used to purchase Threat Analysis.</p>
+             * <p>The ID of the cloud account that purchased CTDR.</p>
              * 
              * <strong>example:</strong>
              * <p>123XXXXXXXXX</p>
@@ -266,7 +268,7 @@ public class ListAccountsByLogResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The code of the product that corresponds to the log.</p>
+             * <p>The product code corresponding to the log.</p>
              * 
              * <strong>example:</strong>
              * <p>qcloud_waf</p>
@@ -277,7 +279,7 @@ public class ListAccountsByLogResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the Alibaba Cloud account that is used for Threat Analysis.</p>
+             * <p>The ID of the CTDR cloud account.</p>
              * 
              * <strong>example:</strong>
              * <p>123XXXXXXXX</p>

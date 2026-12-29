@@ -117,7 +117,7 @@ public class DescribeAlertsWithEventResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request return value.</p>
+         * <p>The response data.</p>
          * 
          * <strong>example:</strong>
          * <p>123456</p>
@@ -128,7 +128,7 @@ public class DescribeAlertsWithEventResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request return message.</p>
+         * <p>The response message.</p>
          * 
          * <strong>example:</strong>
          * <p>success</p>
@@ -150,7 +150,7 @@ public class DescribeAlertsWithEventResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the request was successful. Valid values:</p>
+         * <p>Indicates whether the request is successful. Valid values:</p>
          * <ul>
          * <li>true: Successful.</li>
          * <li>false: Failed.</li>
@@ -236,7 +236,7 @@ public class DescribeAlertsWithEventResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The current page number of the list.</p>
+             * <p>The current page number.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -247,7 +247,7 @@ public class DescribeAlertsWithEventResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of records returned per page.</p>
+             * <p>The number of records per page.</p>
              * 
              * <strong>example:</strong>
              * <p>10</p>
@@ -352,7 +352,7 @@ public class DescribeAlertsWithEventResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the alert detail.</p>
+             * <p>The name of the alert detail data.</p>
              * 
              * <strong>example:</strong>
              * <p>Trojan Path</p>
@@ -363,7 +363,7 @@ public class DescribeAlertsWithEventResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The value of the alert detail.</p>
+             * <p>The value of the alert detail data.</p>
              * 
              * <strong>example:</strong>
              * <p>/root/test33.php</p>
@@ -949,7 +949,7 @@ public class DescribeAlertsWithEventResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The English description of the alert.</p>
+             * <p>The alert description in English.</p>
              * 
              * <strong>example:</strong>
              * <p>The detection model found a suspicious Webshell file on your server, which may be a backdoor file implanted to maintain permissions after the attacker successfully invaded the website.</p>
@@ -984,9 +984,9 @@ public class DescribeAlertsWithEventResponseBody extends TeaModel {
             /**
              * <p>The threat level. Valid values:</p>
              * <ul>
-             * <li>serious: High.</li>
-             * <li>suspicious: Medium.</li>
-             * <li>remind: Low.</li>
+             * <li>serious: High risk.</li>
+             * <li>suspicious: Medium risk.</li>
+             * <li>remind: Low risk.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1042,7 +1042,7 @@ public class DescribeAlertsWithEventResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The submodule of the source product of the alert associated with the incident.</p>
+             * <p>The source product submodule of the alert associated with the incident.</p>
              * 
              * <strong>example:</strong>
              * <p>waf</p>
@@ -1053,7 +1053,7 @@ public class DescribeAlertsWithEventResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The alert status. Valid values: 0: Pending. 1: Handled. 2: Being handled. 3: Whitelisted, false positive, or rejected. 999: Unknown.</p>
+             * <p>The alert status. Valid values: 0: pending; 1: handled; 2: processing; 3: whitelisted, false positive, or rejected; 999: unknown.</p>
              * 
              * <strong>example:</strong>
              * <p>0</p>
@@ -1075,7 +1075,7 @@ public class DescribeAlertsWithEventResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The English title of the alert.</p>
+             * <p>The alert title in English.</p>
              * 
              * <strong>example:</strong>
              * <p>Scan-Try SNMP weak password</p>
@@ -1108,7 +1108,7 @@ public class DescribeAlertsWithEventResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The English alert type.</p>
+             * <p>The alert type in English.</p>
              * 
              * <strong>example:</strong>
              * <p>Scan</p>
@@ -1190,7 +1190,7 @@ public class DescribeAlertsWithEventResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the alert ended.</p>
+             * <p>The time when the alert ended. The format is YYYY-MM-DD HH:mm:ss.</p>
              * 
              * <strong>example:</strong>
              * <p>2021-01-06 16:37:29</p>
@@ -1223,7 +1223,7 @@ public class DescribeAlertsWithEventResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the alert was stored.</p>
+             * <p>The time when the alert was recorded.</p>
              * 
              * <strong>example:</strong>
              * <p>2021-01-06 16:37:29</p>
@@ -1234,7 +1234,7 @@ public class DescribeAlertsWithEventResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the alert was last updated.</p>
+             * <p>The last update time of the alert.</p>
              * 
              * <strong>example:</strong>
              * <p>2021-01-06 16:37:29</p>
@@ -1270,7 +1270,7 @@ public class DescribeAlertsWithEventResponseBody extends TeaModel {
              * <p>The alert investigation report.</p>
              * 
              * <strong>example:</strong>
-             * <p>{&quot;agent_attack_confidence&quot;: 90, &quot;agent_judgement_category&quot;: &quot;false_positive&quot;, &quot;reason&quot;: &quot;The command line contains \&quot;mediacenter\&quot; which is a normal startup behavior of Lark (Feishu) client, and the process path is in the standard user installation directory.&quot;, &quot;start_time&quot;: 1774929064, &quot;end_time&quot;: 1774929071}</p>
+             * <p>{&quot;agent_attack_confidence&quot;: 90, &quot;agent_judgement_category&quot;: &quot;false_positive&quot;, &quot;reason&quot;: &quot;The command line contains &quot;mediacenter&quot; which is a normal startup behavior of Lark (Feishu) client, and the process path is in the standard user installation directory.&quot;, &quot;start_time&quot;: 1774929064, &quot;end_time&quot;: 1774929071}</p>
              */
             public Builder investigationReport(String investigationReport) {
                 this.investigationReport = investigationReport;
@@ -1278,7 +1278,7 @@ public class DescribeAlertsWithEventResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the threat has been defended against. Valid values:</p>
+             * <p>Indicates whether the threat is blocked. Valid values:</p>
              * <ul>
              * <li>0: Detected.</li>
              * <li>1: Blocked.</li>
@@ -1293,7 +1293,7 @@ public class DescribeAlertsWithEventResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the alert was logged.</p>
+             * <p>The time when the alert was logged. The format is YYYY-MM-DD HH:mm:ss.</p>
              * 
              * <strong>example:</strong>
              * <p>2021-01-06 16:37:29</p>
@@ -1315,7 +1315,7 @@ public class DescribeAlertsWithEventResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the SIEM primary account associated with the alert.</p>
+             * <p>The ID of the main account associated with the alert in SIEM.</p>
              * 
              * <strong>example:</strong>
              * <p>127608589417****</p>
@@ -1326,7 +1326,7 @@ public class DescribeAlertsWithEventResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the alert occurred.</p>
+             * <p>The time when the alert occurred. The format is YYYY-MM-DD HH:mm:ss.</p>
              * 
              * <strong>example:</strong>
              * <p>2021-01-06 16:37:29</p>
@@ -1348,7 +1348,7 @@ public class DescribeAlertsWithEventResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the alert first occurred.</p>
+             * <p>The time when the alert first occurred. The format is YYYY-MM-DD HH:mm:ss.</p>
              * 
              * <strong>example:</strong>
              * <p>2021-01-06 16:37:29</p>
@@ -1359,7 +1359,7 @@ public class DescribeAlertsWithEventResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The Alibaba Cloud account ID that generated the alert.</p>
+             * <p>The ID of the Alibaba Cloud account that triggered the alert.</p>
              * 
              * <strong>example:</strong>
              * <p>176555323***</p>
@@ -1370,7 +1370,7 @@ public class DescribeAlertsWithEventResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The Alibaba Cloud account ID that generated the alert.</p>
+             * <p>The ID of the Alibaba Cloud account that triggered the alert.</p>
              * 
              * <strong>example:</strong>
              * <p>176555323***</p>

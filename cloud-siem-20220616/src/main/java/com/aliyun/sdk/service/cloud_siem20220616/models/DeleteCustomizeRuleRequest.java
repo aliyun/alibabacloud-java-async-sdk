@@ -101,10 +101,10 @@ public class DeleteCustomizeRuleRequest extends Request {
         } 
 
         /**
-         * <p>The region where the product is deployed.</p>
+         * <p>The region where the product is located.</p>
          * 
          * <strong>example:</strong>
-         * <p>cn-shanghai</p>
+         * <p>cn-hangzhou</p>
          */
         public Builder regionId(String regionId) {
             this.putBodyParameter("RegionId", regionId);
@@ -113,7 +113,7 @@ public class DeleteCustomizeRuleRequest extends Request {
         }
 
         /**
-         * <p>The user ID of the member. This parameter is used when an administrator switches to the perspective of a member.</p>
+         * <p>The user ID of the member whose view the administrator switches to. This parameter allows the administrator to switch to the view of a specified member, bypassing the order validity check but still requiring permission verification. The target account must have activated Cloud SIEM, and the caller must have the required RAM permissions.</p>
          * 
          * <strong>example:</strong>
          * <p>113091674488****</p>
@@ -125,12 +125,10 @@ public class DeleteCustomizeRuleRequest extends Request {
         }
 
         /**
-         * <p>The type of the view.</p>
+         * <p>The view type. Valid values:</p>
          * <ul>
-         * <li><p>0: The view of the current Alibaba Cloud account.</p>
-         * </li>
-         * <li><p>1: The view of all accounts in your enterprise.</p>
-         * </li>
+         * <li>0: the view of the current Alibaba Cloud account</li>
+         * <li>1: the view of all accounts in the enterprise</li>
          * </ul>
          * 
          * <strong>example:</strong>

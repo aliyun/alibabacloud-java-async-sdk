@@ -187,7 +187,7 @@ public class ListCustomizeRuleTestResultRequest extends Request {
         } 
 
         /**
-         * <p>The page number. The value must be greater than or equal to 1.</p>
+         * <p>The current page number. The value must be greater than or equal to 1.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -200,7 +200,7 @@ public class ListCustomizeRuleTestResultRequest extends Request {
         }
 
         /**
-         * <p>The ID of the custom rule. You can obtain the rule ID from the rule list.</p>
+         * <p>The ID of the custom rule. You can obtain the rule ID by calling the rule list API operation.</p>
          * 
          * <strong>example:</strong>
          * <p>dr-53np4nguf5jmh1vc****</p>
@@ -212,7 +212,7 @@ public class ListCustomizeRuleTestResultRequest extends Request {
         }
 
         /**
-         * <p>The end time.</p>
+         * <p>The end time. The value is a UNIX timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1731797891000</p>
@@ -236,7 +236,7 @@ public class ListCustomizeRuleTestResultRequest extends Request {
         }
 
         /**
-         * <p>The number of entries per page. The maximum value is 100.</p>
+         * <p>The number of entries per page. Maximum value: 100.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -249,12 +249,10 @@ public class ListCustomizeRuleTestResultRequest extends Request {
         }
 
         /**
-         * <p>The region where the Data Management center of Threat Analysis is located. Select a region based on the region where your assets are deployed. Valid values:</p>
+         * <p>The region where the data management center of Threat Analysis is located. Select the region of the management center based on the region where your assets are located. Valid values:</p>
          * <ul>
-         * <li><p>cn-hangzhou: assets in the Chinese mainland and China (Hong Kong)</p>
-         * </li>
-         * <li><p>ap-southeast-1: assets outside China</p>
-         * </li>
+         * <li>cn-hangzhou: Assets are located in the Chinese mainland and Hong Kong (China).</li>
+         * <li>ap-southeast-1: Assets are located outside the Chinese mainland.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -267,7 +265,7 @@ public class ListCustomizeRuleTestResultRequest extends Request {
         }
 
         /**
-         * <p>The user ID of a member. This parameter is used by an administrator to switch to the perspective of the member.</p>
+         * <p>The ID of the user whose view the administrator switches to.</p>
          * 
          * <strong>example:</strong>
          * <p>113091674488****</p>
@@ -279,12 +277,10 @@ public class ListCustomizeRuleTestResultRequest extends Request {
         }
 
         /**
-         * <p>The type of the view.</p>
+         * <p>The view type. Valid values:</p>
          * <ul>
-         * <li><p>0: the view of the current Alibaba Cloud account.</p>
-         * </li>
-         * <li><p>1: the view of all accounts that belong to the enterprise.</p>
-         * </li>
+         * <li>0: the view of the current Alibaba Cloud account</li>
+         * <li>1: the view of all accounts in the enterprise</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -297,7 +293,7 @@ public class ListCustomizeRuleTestResultRequest extends Request {
         }
 
         /**
-         * <p>The start time.</p>
+         * <p>The start time. The value is a UNIX timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1723057091000</p>
@@ -309,12 +305,10 @@ public class ListCustomizeRuleTestResultRequest extends Request {
         }
 
         /**
-         * <p>The verification result for the accuracy of alert fields based on the alert template.</p>
+         * <p>The verification result of the accuracy of alert fields based on the alert template. Valid values:</p>
          * <ul>
-         * <li><p>true: The verification is passed. Alerts that are generated for enabled rules can be synchronized to the product.</p>
-         * </li>
-         * <li><p>false: The verification failed. Alerts cannot be synchronized to the product.</p>
-         * </li>
+         * <li>true: Passed. Alerts from enabled rules can be synchronized to the product side.</li>
+         * <li>false: Failed. Alerts cannot pass the product-side verification.</li>
          * </ul>
          * 
          * <strong>example:</strong>

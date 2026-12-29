@@ -67,7 +67,7 @@ public class DescribeDataSourceParametersResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The data returned.</p>
+         * <p>The response data.</p>
          */
         public Builder data(java.util.List<Data> data) {
             this.data = data;
@@ -75,7 +75,7 @@ public class DescribeDataSourceParametersResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the request.</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>6276D891-*****-55B2-87B9-74D413F7****</p>
@@ -144,7 +144,7 @@ public class DescribeDataSourceParametersResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The displayed content.</p>
+             * <p>The display content.</p>
              * 
              * <strong>example:</strong>
              * <p>guangzhou</p>
@@ -155,7 +155,7 @@ public class DescribeDataSourceParametersResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The actual value of the parameter.</p>
+             * <p>The actual parameter content.</p>
              * 
              * <strong>example:</strong>
              * <p>ap-guangzhou</p>
@@ -383,14 +383,12 @@ public class DescribeDataSourceParametersResponseBody extends TeaModel {
             /**
              * <p>Indicates whether the parameter is editable. Valid values:</p>
              * <ul>
-             * <li><p><strong>0</strong>: The parameter cannot be modified.</p>
-             * </li>
-             * <li><p><strong>1</strong>: The parameter can be modified.</p>
-             * </li>
+             * <li><strong>0</strong>: Modification is disabled. </li>
+             * <li><strong>1</strong>: Modification is allowed.</li>
              * </ul>
              * 
              * <strong>example:</strong>
-             * <p>wafApi</p>
+             * <p>0</p>
              */
             public Builder canEditted(Integer canEditted) {
                 this.canEditted = canEditted;
@@ -398,14 +396,11 @@ public class DescribeDataSourceParametersResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The code for the multicloud environment. Valid values:</p>
+             * <p>The multi-cloud code. Valid values:</p>
              * <ul>
-             * <li><p><strong>qcloud</strong>: Tencent Cloud.</p>
-             * </li>
-             * <li><p><strong>aliyun</strong>: Alibaba Cloud.</p>
-             * </li>
-             * <li><p><strong>hcloud</strong>: Huawei Cloud.</p>
-             * </li>
+             * <li><strong>qcloud</strong>: Tencent Cloud.</li>
+             * <li><strong>aliyun</strong>: Alibaba Cloud.</li>
+             * <li><strong>hcloud</strong>: Huawei Cloud.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -417,14 +412,11 @@ public class DescribeDataSourceParametersResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the data source. Valid values:</p>
+             * <p>The data source type. Valid values:</p>
              * <ul>
-             * <li><p><strong>obs</strong>: Huawei Cloud OBS.</p>
-             * </li>
-             * <li><p><strong>wafApi</strong>: Tencent Cloud WAF download API.</p>
-             * </li>
-             * <li><p><strong>ckafka</strong>: Tencent Cloud CKafka.</p>
-             * </li>
+             * <li><strong>obs</strong>: Huawei Cloud OBS.</li>
+             * <li><strong>wafApi</strong>: Tencent Cloud WAF download API. </li>
+             * <li><strong>ckafka</strong>: Tencent Cloud CKafka.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -436,7 +428,7 @@ public class DescribeDataSourceParametersResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The default value of the parameter.</p>
+             * <p>The default parameter value.</p>
              * 
              * <strong>example:</strong>
              * <p>wafApi</p>
@@ -447,16 +439,14 @@ public class DescribeDataSourceParametersResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the parameter can be modified. Valid values:</p>
+             * <p>Indicates whether modification is disabled. Valid values:</p>
              * <ul>
-             * <li><p><strong>true</strong>: The parameter cannot be modified.</p>
-             * </li>
-             * <li><p><strong>false</strong>: The parameter can be modified.</p>
-             * </li>
+             * <li><strong>true</strong>: Modification is disabled. </li>
+             * <li><strong>false</strong>: Modification is allowed.</li>
              * </ul>
              * 
              * <strong>example:</strong>
-             * <p>wafApi</p>
+             * <p>true</p>
              */
             public Builder disabled(Boolean disabled) {
                 this.disabled = disabled;
@@ -464,7 +454,7 @@ public class DescribeDataSourceParametersResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The format check method.</p>
+             * <p>The format validation method.</p>
              * 
              * <strong>example:</strong>
              * <p>email</p>
@@ -475,7 +465,7 @@ public class DescribeDataSourceParametersResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Additional information.</p>
+             * <p>The additional description.</p>
              * 
              * <strong>example:</strong>
              * <p>obs docment</p>
@@ -486,7 +476,7 @@ public class DescribeDataSourceParametersResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The code of the parameter.</p>
+             * <p>The parameter code.</p>
              * 
              * <strong>example:</strong>
              * <p>region_code</p>
@@ -497,12 +487,10 @@ public class DescribeDataSourceParametersResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The level of the parameter. Valid values:</p>
+             * <p>The parameter level. Valid values:</p>
              * <ul>
-             * <li><p><strong>1</strong>: data source parameter.</p>
-             * </li>
-             * <li><p><strong>2</strong>: log parameter.</p>
-             * </li>
+             * <li><strong>1</strong>: Data source parameter.</li>
+             * <li><strong>2</strong>: Log parameter.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -514,7 +502,7 @@ public class DescribeDataSourceParametersResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the parameter.</p>
+             * <p>The parameter name.</p>
              * 
              * <strong>example:</strong>
              * <p>region local</p>
@@ -525,7 +513,7 @@ public class DescribeDataSourceParametersResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the parameter.</p>
+             * <p>The parameter type.</p>
              * 
              * <strong>example:</strong>
              * <p>string</p>
@@ -536,7 +524,7 @@ public class DescribeDataSourceParametersResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The list of parameters.</p>
+             * <p>The specific parameter list.</p>
              */
             public Builder paramValue(java.util.List<ParamValue> paramValue) {
                 this.paramValue = paramValue;
@@ -546,14 +534,12 @@ public class DescribeDataSourceParametersResponseBody extends TeaModel {
             /**
              * <p>Indicates whether the parameter is required. Valid values:</p>
              * <ul>
-             * <li><p><strong>1</strong>: The parameter is required.</p>
-             * </li>
-             * <li><p><strong>0</strong>: The parameter is optional.</p>
-             * </li>
+             * <li><strong>1</strong>: Required.</li>
+             * <li><strong>0</strong>: Optional.</li>
              * </ul>
              * 
              * <strong>example:</strong>
-             * <p>string</p>
+             * <p>1</p>
              */
             public Builder required(Integer required) {
                 this.required = required;
@@ -561,7 +547,7 @@ public class DescribeDataSourceParametersResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The prompt for the parameter value.</p>
+             * <p>The parameter value hint.</p>
              * 
              * <strong>example:</strong>
              * <p>obs bucket name</p>

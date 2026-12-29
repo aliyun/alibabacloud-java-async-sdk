@@ -55,6 +55,15 @@ public class DescribeAlertsWithEventRequest extends Request {
     private String entityName;
 
     @com.aliyun.core.annotation.Body
+    @com.aliyun.core.annotation.NameInMap("GroupBy")
+    private String groupBy;
+
+    @com.aliyun.core.annotation.Body
+    @com.aliyun.core.annotation.NameInMap("GroupByValue")
+    @com.aliyun.core.annotation.Validation(maxLength = 300)
+    private String groupByValue;
+
+    @com.aliyun.core.annotation.Body
     @com.aliyun.core.annotation.NameInMap("IncidentUuid")
     private String incidentUuid;
 
@@ -106,6 +115,8 @@ public class DescribeAlertsWithEventRequest extends Request {
         this.endTime = builder.endTime;
         this.entityId = builder.entityId;
         this.entityName = builder.entityName;
+        this.groupBy = builder.groupBy;
+        this.groupByValue = builder.groupByValue;
         this.incidentUuid = builder.incidentUuid;
         this.isDefend = builder.isDefend;
         this.level = builder.level;
@@ -195,6 +206,20 @@ public class DescribeAlertsWithEventRequest extends Request {
     }
 
     /**
+     * @return groupBy
+     */
+    public String getGroupBy() {
+        return this.groupBy;
+    }
+
+    /**
+     * @return groupByValue
+     */
+    public String getGroupByValue() {
+        return this.groupByValue;
+    }
+
+    /**
      * @return incidentUuid
      */
     public String getIncidentUuid() {
@@ -274,6 +299,8 @@ public class DescribeAlertsWithEventRequest extends Request {
         private Long endTime; 
         private String entityId; 
         private String entityName; 
+        private String groupBy; 
+        private String groupByValue; 
         private String incidentUuid; 
         private String isDefend; 
         private java.util.List<String> level; 
@@ -300,6 +327,8 @@ public class DescribeAlertsWithEventRequest extends Request {
             this.endTime = request.endTime;
             this.entityId = request.entityId;
             this.entityName = request.entityName;
+            this.groupBy = request.groupBy;
+            this.groupByValue = request.groupByValue;
             this.incidentUuid = request.incidentUuid;
             this.isDefend = request.isDefend;
             this.level = request.level;
@@ -373,7 +402,7 @@ public class DescribeAlertsWithEventRequest extends Request {
         }
 
         /**
-         * <p>The current page number. The value must be greater than or equal to 1.</p>
+         * <p>The page number of the current page. The value must be greater than or equal to 1.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -422,6 +451,30 @@ public class DescribeAlertsWithEventRequest extends Request {
         }
 
         /**
+         * <p>The aggregation drill-down dimension. Valid values: ALERT_NAME and ALERT_TYPE. This parameter is used together with GroupByValue.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>ALERT_NAME</p>
+         */
+        public Builder groupBy(String groupBy) {
+            this.putBodyParameter("GroupBy", groupBy);
+            this.groupBy = groupBy;
+            return this;
+        }
+
+        /**
+         * <p>The original grouping key returned by DescribeAlertsGroup. The name can contain up to 300 characters, and the type can contain up to 100 characters. Exact match is performed based on the original field.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>network_web_security_rule_10005239</p>
+         */
+        public Builder groupByValue(String groupByValue) {
+            this.putBodyParameter("GroupByValue", groupByValue);
+            this.groupByValue = groupByValue;
+            return this;
+        }
+
+        /**
          * <p>The incident ID.</p>
          * 
          * <strong>example:</strong>
@@ -434,10 +487,10 @@ public class DescribeAlertsWithEventRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether the alert has been defended. Valid values:</p>
+         * <p>Specifies whether the threat is blocked. Valid values:</p>
          * <ul>
-         * <li>0: detected</li>
-         * <li>1: blocked</li>
+         * <li>0: Detected.</li>
+         * <li>1: Blocked.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -450,11 +503,11 @@ public class DescribeAlertsWithEventRequest extends Request {
         }
 
         /**
-         * <p>The threat level in JSON array format. Valid values:</p>
+         * <p>The threat level. The value is formatted as a JSON array. Valid values:</p>
          * <ul>
-         * <li>serious: High.</li>
-         * <li>suspicious: Medium.</li>
-         * <li>remind: Low.</li>
+         * <li>serious: High risk.</li>
+         * <li>suspicious: Medium risk.</li>
+         * <li>remind: Low risk.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -480,10 +533,10 @@ public class DescribeAlertsWithEventRequest extends Request {
         }
 
         /**
-         * <p>The region where the threat analysis data management center resides. Specify the management center based on the region of your assets. Valid values:</p>
+         * <p>The region where the data management center of Threat Analysis is deployed. You must select the region of the management center based on the region where your assets are deployed. Valid values:</p>
          * <ul>
-         * <li>cn-hangzhou: Your assets reside in Chinese mainland or China (Hong Kong).</li>
-         * <li>ap-southeast-1: Your assets reside in regions outside China.</li>
+         * <li>cn-hangzhou: Assets are located in the Chinese mainland and Hong Kong (China).</li>
+         * <li>ap-southeast-1: Assets are located outside the Chinese mainland.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -496,7 +549,7 @@ public class DescribeAlertsWithEventRequest extends Request {
         }
 
         /**
-         * <p>The member account ID of the resource directory.</p>
+         * <p>The ID of the member accounts in the resource folder.</p>
          * 
          * <strong>example:</strong>
          * <p>113091674488****</p>
@@ -510,8 +563,8 @@ public class DescribeAlertsWithEventRequest extends Request {
         /**
          * <p>The view type. Valid values:</p>
          * <ul>
-         * <li>0: the view of the current Alibaba Cloud account.</li>
-         * <li>1: the view of all accounts in the enterprise.</li>
+         * <li>0: The view of the current Alibaba Cloud account.</li>
+         * <li>1: The view of all accounts in the enterprise.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -524,7 +577,7 @@ public class DescribeAlertsWithEventRequest extends Request {
         }
 
         /**
-         * <p>The alert data source.</p>
+         * <p>The data source of the alert.</p>
          * 
          * <strong>example:</strong>
          * <p>sas</p>
@@ -548,7 +601,7 @@ public class DescribeAlertsWithEventRequest extends Request {
         }
 
         /**
-         * <p>The ID of the account associated with the alert.</p>
+         * <p>The ID of the linked account associated with the alert.</p>
          * 
          * <strong>example:</strong>
          * <p>176555323***</p>

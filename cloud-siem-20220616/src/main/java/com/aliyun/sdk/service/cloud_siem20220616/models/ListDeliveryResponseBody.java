@@ -67,7 +67,7 @@ public class ListDeliveryResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The returned data.</p>
+         * <p>The detailed response data.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -144,7 +144,7 @@ public class ListDeliveryResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The key of the additional parameter.</p>
+             * <p>The identifier of the extended parameter.</p>
              * 
              * <strong>example:</strong>
              * <p>flag</p>
@@ -155,7 +155,7 @@ public class ListDeliveryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The value of the additional parameter.</p>
+             * <p>The value of the extended parameter.</p>
              * 
              * <strong>example:</strong>
              * <p>value</p>
@@ -303,12 +303,10 @@ public class ListDeliveryResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Indicates whether the log delivery switch can be operated. Only the delegated administrator for threat analysis can operate the switch. Valid values:</p>
+             * <p>Specifies whether the log delivery switch can be operated. Only the delegated administrator of Threat Analysis can operate the log delivery switch. Valid values:</p>
              * <ul>
-             * <li><p>true: The switch can be operated.</p>
-             * </li>
-             * <li><p>false: The switch cannot be operated.</p>
-             * </li>
+             * <li>true: The switch can be operated.</li>
+             * <li>false: The switch cannot be operated.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -320,7 +318,7 @@ public class ListDeliveryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Additional parameters.</p>
+             * <p>The extended parameters.</p>
              */
             public Builder extraParameters(java.util.List<ExtraParameters> extraParameters) {
                 this.extraParameters = extraParameters;
@@ -339,7 +337,7 @@ public class ListDeliveryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>This parameter is deprecated. You can ignore it.</p>
+             * <p><strong>[Deprecated]</strong> This parameter is deprecated and can be ignored.</p>
              * 
              * <strong>example:</strong>
              * <p>audit log</p>
@@ -350,7 +348,7 @@ public class ListDeliveryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>This parameter is deprecated. You can ignore it.</p>
+             * <p><strong>[Deprecated]</strong> This parameter is deprecated and can be ignored.</p>
              * 
              * <strong>example:</strong>
              * <p>audit log</p>
@@ -361,7 +359,7 @@ public class ListDeliveryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The language key of the log name. This key is used to display the log name in different languages.</p>
+             * <p>The log language code used to display multilingual names.</p>
              * 
              * <strong>example:</strong>
              * <p>${sas.cloudsiem.prod.cloud_siem_aegis_crack_from_beaver}</p>
@@ -374,10 +372,8 @@ public class ListDeliveryResponseBody extends TeaModel {
             /**
              * <p>The log delivery status. Valid values:</p>
              * <ul>
-             * <li><p>true: Delivery is in progress.</p>
-             * </li>
-             * <li><p>false: Delivery is disabled.</p>
-             * </li>
+             * <li>true: Delivering.  </li>
+             * <li>false: Delivery disabled.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -389,7 +385,7 @@ public class ListDeliveryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The topic of the log in the LogStore. This parameter is an index field in the LogStore and is used to differentiate logs.</p>
+             * <p>The topic of the log in the Logstore. It is an index field of the Logstore and can be used to distinguish different logs.</p>
              * 
              * <strong>example:</strong>
              * <p>sas_login_event</p>
@@ -485,7 +481,7 @@ public class ListDeliveryResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>A list of logs for cloud products that do not have subcategories.</p>
+             * <p>The cloud services that do not have finer categories.</p>
              */
             public Builder logList(java.util.List<LogList> logList) {
                 this.logList = logList;
@@ -493,7 +489,10 @@ public class ListDeliveryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>A list of logs that are categorized. For example, Security Center logs are categorized into groups such as Host and Network. The group is the key, and the logs in the group are the value.</p>
+             * <p>The list of logs that have categories. For example, Security Center has groups such as host and network. The group information is the key, and the logs contained in the group are the value.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>{&quot;key&quot;:[{&quot;LogCode&quot;:&quot;cloud_siem_config_log&quot;,&quot;LogName&quot;:&quot;audit log&quot;,&quot;LogNameEn&quot;:&quot;audit log&quot;,&quot;LogNameKey&quot;:&quot;${sas.cloudsiem.prod.cloud_siem_aegis_crack_from_beaver}&quot;,&quot;Status&quot;:true,&quot;CanOperateOrNot&quot;:true,&quot;Topic&quot;:&quot;sas_login_event&quot;,&quot;ExtraParameters&quot;:[{&quot;Key&quot;:&quot;flag&quot;,&quot;Value&quot;:&quot;value&quot;}]}]}</p>
              */
             public Builder logMap(java.util.Map<String, java.util.List<DataProductListLogMapValue>> logMap) {
                 this.logMap = logMap;
@@ -501,54 +500,31 @@ public class ListDeliveryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The code of the cloud product. Valid values:</p>
+             * <p>The code of the cloud service. Valid values:</p>
              * <ul>
-             * <li><p>qcloud_waf</p>
-             * </li>
-             * <li><p>qcloud_cfw</p>
-             * </li>
-             * <li><p>hcloud_waf</p>
-             * </li>
-             * <li><p>hcloud_cfw</p>
-             * </li>
-             * <li><p>ddos</p>
-             * </li>
-             * <li><p>sas</p>
-             * </li>
-             * <li><p>cfw</p>
-             * </li>
-             * <li><p>config</p>
-             * </li>
-             * <li><p>csk</p>
-             * </li>
-             * <li><p>fc</p>
-             * </li>
-             * <li><p>rds</p>
-             * </li>
-             * <li><p>nas</p>
-             * </li>
-             * <li><p>apigateway</p>
-             * </li>
-             * <li><p>cdn</p>
-             * </li>
-             * <li><p>mongodb</p>
-             * </li>
-             * <li><p>eip</p>
-             * </li>
-             * <li><p>slb</p>
-             * </li>
-             * <li><p>vpc</p>
-             * </li>
-             * <li><p>actiontrail</p>
-             * </li>
-             * <li><p>waf</p>
-             * </li>
-             * <li><p>bastionhost</p>
-             * </li>
-             * <li><p>oss</p>
-             * </li>
-             * <li><p>polardb</p>
-             * </li>
+             * <li>qcloud_waf</li>
+             * <li>qlcoud_cfw</li>
+             * <li>hcloud_waf</li>
+             * <li>hcloud_cfw</li>
+             * <li>ddos</li>
+             * <li>sas</li>
+             * <li>cfw</li>
+             * <li>config</li>
+             * <li>csk</li>
+             * <li>fc</li>
+             * <li>rds</li>
+             * <li>nas</li>
+             * <li>apigateway</li>
+             * <li>cdn</li>
+             * <li>mongodb</li>
+             * <li>eip</li>
+             * <li>slb</li>
+             * <li>vpc</li>
+             * <li>actiontrail</li>
+             * <li>waf</li>
+             * <li>bastionhost</li>
+             * <li>oss</li>
+             * <li>polardb</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -560,7 +536,7 @@ public class ListDeliveryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>This parameter is deprecated. You can ignore it.</p>
+             * <p><strong>[Deprecated]</strong> This parameter is deprecated and can be ignored.</p>
              * 
              * <strong>example:</strong>
              * <p>Security Center</p>
@@ -682,7 +658,7 @@ public class ListDeliveryResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The URL of the dashboard on the log analysis page.</p>
+             * <p>The URL for dashboard display on the Log Analysis page.</p>
              * 
              * <strong>example:</strong>
              * <p><a href="https://sls4service.console.aliyun.com/lognext/project/aliyun-cloudsiem-data-127608589417****-cn-shanghai">https://sls4service.console.aliyun.com/lognext/project/aliyun-cloudsiem-data-127608589417****-cn-shanghai</a>
@@ -694,12 +670,10 @@ public class ListDeliveryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether to display the delivery switch. The default value is true. Valid values:</p>
+             * <p>Specifies whether to display the delivery switch. Default value: true. Valid values:</p>
              * <ul>
-             * <li><p>true: The delivery switch is displayed.</p>
-             * </li>
-             * <li><p>false: The delivery switch is hidden.</p>
-             * </li>
+             * <li>true: Display the delivery switch.</li>
+             * <li>false: Hide the delivery switch.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -711,7 +685,7 @@ public class ListDeliveryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of your LogStore for threat analysis. The format is \<code>cloud_siem\\</code>.</p>
+             * <p>The name of the user-side Logstore for Threat Analysis. Format: cloud_siem.</p>
              * 
              * <strong>example:</strong>
              * <p>cloud-siem</p>
@@ -722,7 +696,7 @@ public class ListDeliveryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>A list of products.</p>
+             * <p>The list of products.</p>
              */
             public Builder productList(java.util.List<ProductList> productList) {
                 this.productList = productList;
@@ -730,7 +704,7 @@ public class ListDeliveryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of your Simple Log Service (SLS) project for threat analysis. The format is \<code>aliyun-cloudsiem-data-${aliUid}-${region}\\</code>.</p>
+             * <p>The name of the user-side Simple Log Service project for Threat Analysis. Format: aliyun-cloudsiem-data-${aliUid}-${region}.</p>
              * 
              * <strong>example:</strong>
              * <p>aliyun-cloudsiem-data-127608589417****-cn-shanghai</p>
@@ -741,7 +715,7 @@ public class ListDeliveryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The URL of the Search &amp; Analysis page in the SLS console.</p>
+             * <p>The URL for query and analysis on the Log Analysis page.</p>
              * 
              * <strong>example:</strong>
              * <p><a href="https://sls4service.console.aliyun.com/lognext/project/aliyun-cloudsiem-data-127608589417****-cn-shanghai">https://sls4service.console.aliyun.com/lognext/project/aliyun-cloudsiem-data-127608589417****-cn-shanghai</a>

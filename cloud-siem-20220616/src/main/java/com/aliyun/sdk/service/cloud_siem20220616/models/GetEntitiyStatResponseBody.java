@@ -106,7 +106,7 @@ public class GetEntitiyStatResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The HTTP status code.</p>
+         * <p>The status code.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -120,7 +120,15 @@ public class GetEntitiyStatResponseBody extends TeaModel {
          * <p>The response data.</p>
          * 
          * <strong>example:</strong>
-         * <p>123456</p>
+         * <p>[
+         *   {
+         *     &quot;EntityType&quot;: &quot;ip&quot;,
+         *     &quot;EntityNum&quot;: 3,
+         *     &quot;EntityUuid&quot;: &quot;5cde2118666ffda40783ebd7cec9a60a&quot;,
+         *     &quot;IncidentNum&quot;: 1,
+         *     &quot;AlertNum&quot;: 1
+         *   }
+         * ]</p>
          */
         public Builder data(java.util.List<Data> data) {
             this.data = data;
@@ -128,7 +136,7 @@ public class GetEntitiyStatResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The response message.</p>
+         * <p>The message returned in the response.</p>
          * 
          * <strong>example:</strong>
          * <p>success</p>
@@ -139,7 +147,7 @@ public class GetEntitiyStatResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID.</p>
+         * <p>The ID of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>9AAA9ED9-78F4-5021-86DC-D51C7511****</p>
@@ -262,7 +270,10 @@ public class GetEntitiyStatResponseBody extends TeaModel {
             } 
 
             /**
-             * AlertNum.
+             * <p>The number of alerts associated with the entity.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1</p>
              */
             public Builder alertNum(Long alertNum) {
                 this.alertNum = alertNum;
@@ -281,7 +292,7 @@ public class GetEntitiyStatResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The entity type.</p>
+             * <p>The type of the entity.</p>
              * 
              * <strong>example:</strong>
              * <p>ip</p>
@@ -292,7 +303,7 @@ public class GetEntitiyStatResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The entity UUID.</p>
+             * <p>The UUID of the entity.</p>
              * 
              * <strong>example:</strong>
              * <p>5cde2118666ffda40783ebd7cec9a60a</p>
@@ -303,7 +314,10 @@ public class GetEntitiyStatResponseBody extends TeaModel {
             }
 
             /**
-             * IncidentNum.
+             * <p>The number of incidents associated with the entity.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1</p>
              */
             public Builder incidentNum(Long incidentNum) {
                 this.incidentNum = incidentNum;

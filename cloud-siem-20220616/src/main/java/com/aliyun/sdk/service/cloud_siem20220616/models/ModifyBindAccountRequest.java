@@ -160,7 +160,7 @@ public class ModifyBindAccountRequest extends Request {
         } 
 
         /**
-         * <p>The AccessKey ID of the Alibaba Cloud account.</p>
+         * <p>The AccessKey ID of the cloud account.</p>
          * 
          * <strong>example:</strong>
          * <p>ABCXXXXXXXXX</p>
@@ -172,7 +172,7 @@ public class ModifyBindAccountRequest extends Request {
         }
 
         /**
-         * <p>The ID of the Alibaba Cloud account.</p>
+         * <p>The ID of the cloud account.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -185,7 +185,7 @@ public class ModifyBindAccountRequest extends Request {
         }
 
         /**
-         * <p>The name of the multicloud account.</p>
+         * <p>The name of the multi-cloud account.</p>
          * 
          * <strong>example:</strong>
          * <p>sas_account_xxx</p>
@@ -197,7 +197,7 @@ public class ModifyBindAccountRequest extends Request {
         }
 
         /**
-         * <p>The ID of the binding record. This is the BindId value returned by the ListBindAccount operation.</p>
+         * <p>The ID of the binding record. This is the BindId returned by the ListBindAccount operation.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -210,7 +210,11 @@ public class ModifyBindAccountRequest extends Request {
         }
 
         /**
-         * <p>The code of the multicloud service.</p>
+         * <p>The code of the multi-cloud provider. Valid values:</p>
+         * <ul>
+         * <li><strong>hcloud</strong>: Huawei Cloud.</li>
+         * <li><strong>qcloud</strong>: Tencent Cloud.</li>
+         * </ul>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -223,12 +227,10 @@ public class ModifyBindAccountRequest extends Request {
         }
 
         /**
-         * <p>The region where the Data Management center for threat analysis is located. Select a region based on the location of your assets. Valid values:</p>
+         * <p>The region where the threat detection and response (CTDR) data management center resides. Select the management center based on the region of your assets. Valid values:</p>
          * <ul>
-         * <li><p>cn-hangzhou: Your assets are in the Chinese mainland or China (Hong Kong).</p>
-         * </li>
-         * <li><p>ap-southeast-1: Your assets are outside China.</p>
-         * </li>
+         * <li>cn-hangzhou: The assets belong to the Chinese mainland or Hong Kong (China).</li>
+         * <li>ap-southeast-1: The assets belong to regions outside China.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -241,7 +243,7 @@ public class ModifyBindAccountRequest extends Request {
         }
 
         /**
-         * <p>The user ID of the member. An administrator can specify this parameter to switch to the member\&quot;s view.</p>
+         * <p>The ID of the member account to which the administrator switches the view.</p>
          * 
          * <strong>example:</strong>
          * <p>113091674488****</p>
@@ -253,12 +255,10 @@ public class ModifyBindAccountRequest extends Request {
         }
 
         /**
-         * <p>The view type.</p>
+         * <p>The view type. Valid values:</p>
          * <ul>
-         * <li><p>0: The view of the current Alibaba Cloud account.</p>
-         * </li>
-         * <li><p>1: The view of all accounts in the enterprise.</p>
-         * </li>
+         * <li>0: The view of the current Alibaba Cloud account.</li>
+         * <li>1: The view of all accounts in the enterprise.</li>
          * </ul>
          * 
          * <strong>example:</strong>

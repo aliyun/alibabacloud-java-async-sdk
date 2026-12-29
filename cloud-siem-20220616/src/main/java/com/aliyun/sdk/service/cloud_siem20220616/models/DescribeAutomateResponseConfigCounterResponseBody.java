@@ -106,7 +106,7 @@ public class DescribeAutomateResponseConfigCounterResponseBody extends TeaModel 
         } 
 
         /**
-         * <p>The request status code.</p>
+         * <p>The status code of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -117,7 +117,7 @@ public class DescribeAutomateResponseConfigCounterResponseBody extends TeaModel 
         }
 
         /**
-         * <p>The data returned.</p>
+         * <p>The response data.</p>
          * 
          * <strong>example:</strong>
          * <p>123456</p>
@@ -128,7 +128,7 @@ public class DescribeAutomateResponseConfigCounterResponseBody extends TeaModel 
         }
 
         /**
-         * <p>The message returned.</p>
+         * <p>The message returned by the request.</p>
          * 
          * <strong>example:</strong>
          * <p>success</p>
@@ -150,12 +150,10 @@ public class DescribeAutomateResponseConfigCounterResponseBody extends TeaModel 
         }
 
         /**
-         * <p>Indicates whether the request was successful. Valid values:</p>
+         * <p>Indicates whether the request is successful. Valid values:</p>
          * <ul>
-         * <li><p>true: The request was successful.</p>
-         * </li>
-         * <li><p>false: The request failed.</p>
-         * </li>
+         * <li>true: The request is successful.</li>
+         * <li>false: The request fails.</li>
          * </ul>
          * 
          * <strong>example:</strong>
