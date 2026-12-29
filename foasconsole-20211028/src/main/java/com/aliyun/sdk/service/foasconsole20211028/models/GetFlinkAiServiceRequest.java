@@ -17,7 +17,7 @@ import com.aliyun.sdk.gateway.pop.models.*;
  * <p>GetFlinkAiServiceRequest</p>
  */
 public class GetFlinkAiServiceRequest extends Request {
-    @com.aliyun.core.annotation.Body
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("Region")
     @com.aliyun.core.annotation.Validation(required = true)
     private String region;
@@ -64,10 +64,10 @@ public class GetFlinkAiServiceRequest extends Request {
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>cn-hangzhou</p>
+         * <p>cn-beijing</p>
          */
         public Builder region(String region) {
-            this.putBodyParameter("Region", region);
+            this.putQueryParameter("Region", region);
             this.region = region;
             return this;
         }

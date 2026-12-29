@@ -59,7 +59,7 @@ public class BuyLxCommodityRequest extends Request {
         } 
 
         /**
-         * <p>The parameters for ordering Lingxiao resources.</p>
+         * <p>The request parameters for purchasing Lingxiao resources.</p>
          */
         public Builder buyLxCommodityRequest(BuyLxCommodityRequestBuyLxCommodityRequest buyLxCommodityRequest) {
             this.putBodyParameter("BuyLxCommodityRequest", buyLxCommodityRequest);
@@ -191,7 +191,7 @@ public class BuyLxCommodityRequest extends Request {
             }
 
             /**
-             * <p>The order quantity.</p>
+             * <p>The purchase quantity.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -236,7 +236,7 @@ public class BuyLxCommodityRequest extends Request {
             }
 
             /**
-             * <p>The subscription cycle.</p>
+             * <p>The billing cycle.</p>
              * 
              * <strong>example:</strong>
              * <p>Month</p>

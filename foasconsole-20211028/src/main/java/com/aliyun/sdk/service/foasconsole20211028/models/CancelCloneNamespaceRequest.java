@@ -90,7 +90,7 @@ public class CancelCloneNamespaceRequest extends Request {
         } 
 
         /**
-         * <p>The ID of the source workspace. Set this parameter to the SourceInstanceId value specified when the cloning task was initiated.</p>
+         * <p>The ID of the source workspace. Specify the SourceInstanceId used when the cloning was initiated.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -103,7 +103,7 @@ public class CancelCloneNamespaceRequest extends Request {
         }
 
         /**
-         * <p>The name of the source project workspace. Set this parameter to the SourceNamespace value specified when the cloning task was initiated.</p>
+         * <p>The name of the source project space. Specify the SourceNamespace used when the cloning was initiated.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -116,7 +116,7 @@ public class CancelCloneNamespaceRequest extends Request {
         }
 
         /**
-         * <p>The region ID of the cloning task.</p>
+         * <p>The ID of the region where the cloning task resides.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

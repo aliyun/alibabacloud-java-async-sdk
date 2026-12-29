@@ -17,13 +17,18 @@ import com.aliyun.sdk.gateway.pop.models.*;
  * <p>OpenFlinkAiServiceRequest</p>
  */
 public class OpenFlinkAiServiceRequest extends Request {
-    @com.aliyun.core.annotation.Body
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("BillingMode")
+    private String billingMode;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("Region")
     @com.aliyun.core.annotation.Validation(required = true)
     private String region;
 
     private OpenFlinkAiServiceRequest(Builder builder) {
         super(builder);
+        this.billingMode = builder.billingMode;
         this.region = builder.region;
     }
 
@@ -41,6 +46,13 @@ public class OpenFlinkAiServiceRequest extends Request {
     }
 
     /**
+     * @return billingMode
+     */
+    public String getBillingMode() {
+        return this.billingMode;
+    }
+
+    /**
      * @return region
      */
     public String getRegion() {
@@ -48,6 +60,7 @@ public class OpenFlinkAiServiceRequest extends Request {
     }
 
     public static final class Builder extends Request.Builder<OpenFlinkAiServiceRequest, Builder> {
+        private String billingMode; 
         private String region; 
 
         private Builder() {
@@ -56,18 +69,37 @@ public class OpenFlinkAiServiceRequest extends Request {
 
         private Builder(OpenFlinkAiServiceRequest request) {
             super(request);
+            this.billingMode = request.billingMode;
             this.region = request.region;
         } 
+
+        /**
+         * <p>The billing method. Valid values:</p>
+         * <ul>
+         * <li><p>POSTPAID: pay-as-you-go by token.</p>
+         * </li>
+         * <li><p>POSTPAID_CREDIT: pay-as-you-go by credit.</p>
+         * </li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>POSTPAID_CREDIT</p>
+         */
+        public Builder billingMode(String billingMode) {
+            this.putQueryParameter("BillingMode", billingMode);
+            this.billingMode = billingMode;
+            return this;
+        }
 
         /**
          * <p>The region ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>cn-hangzhou</p>
+         * <p>cn-beijing</p>
          */
         public Builder region(String region) {
-            this.putBodyParameter("Region", region);
+            this.putQueryParameter("Region", region);
             this.region = region;
             return this;
         }

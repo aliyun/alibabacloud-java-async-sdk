@@ -126,7 +126,7 @@ public class CancelCloneNamespaceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the request to stop the cloning task was successfully submitted.</p>
+         * <p>Indicates whether the request to stop cloning was successfully submitted.</p>
          */
         public Builder result(Boolean result) {
             this.result = result;

@@ -160,7 +160,7 @@ public class ModifyInstanceSpecRequest extends Request {
         } 
 
         /**
-         * <p>Specifies whether the workspace has cross-zone high-availability resources.</p>
+         * <p>Specifies whether the workspace has zone-disaster recovery resources.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -172,7 +172,7 @@ public class ModifyInstanceSpecRequest extends Request {
         }
 
         /**
-         * <p>The description of the cross-zone high-availability resources.</p>
+         * <p>The description of zone-disaster recovery resources.</p>
          */
         public Builder haResourceSpec(HaResourceSpec haResourceSpec) {
             String haResourceSpecShrink = shrink(haResourceSpec, "HaResourceSpec", "json");
@@ -182,7 +182,7 @@ public class ModifyInstanceSpecRequest extends Request {
         }
 
         /**
-         * <p>The vSwitch group in the secondary zone for cross-zone high availability.</p>
+         * <p>The vSwitch group in the secondary zone for zone-disaster recovery.</p>
          */
         public Builder haVSwitchIds(java.util.List<String> haVSwitchIds) {
             String haVSwitchIdsShrink = shrink(haVSwitchIds, "HaVSwitchIds", "json");
@@ -205,7 +205,10 @@ public class ModifyInstanceSpecRequest extends Request {
         }
 
         /**
-         * PromotionCode.
+         * <p>The coupon code used for this workspace specification change.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>mock-promotion-code</p>
          */
         public Builder promotionCode(String promotionCode) {
             this.putBodyParameter("PromotionCode", promotionCode);
@@ -238,7 +241,14 @@ public class ModifyInstanceSpecRequest extends Request {
         }
 
         /**
-         * UsePromotionCode.
+         * <p>Specifies whether to use a coupon for this workspace specification change. Valid values:</p>
+         * <ul>
+         * <li>true: Uses a coupon.</li>
+         * <li>false: Does not use a coupon.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder usePromotionCode(Boolean usePromotionCode) {
             this.putBodyParameter("UsePromotionCode", usePromotionCode);

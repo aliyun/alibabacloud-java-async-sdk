@@ -94,7 +94,7 @@ public class StageWithWeight extends TeaModel {
          * <p>The name of the execution stage.</p>
          * 
          * <strong>example:</strong>
-         * <p>开通监控服务</p>
+         * <p>Enable the monitoring service</p>
          */
         public Builder stepName(String stepName) {
             this.stepName = stepName;

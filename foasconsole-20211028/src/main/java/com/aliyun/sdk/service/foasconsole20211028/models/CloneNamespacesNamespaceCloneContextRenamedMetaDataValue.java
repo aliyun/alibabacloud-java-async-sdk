@@ -78,7 +78,7 @@ public class CloneNamespacesNamespaceCloneContextRenamedMetaDataValue extends Te
         }
 
         /**
-         * <p>The new name of the metadata object in the target namespace.</p>
+         * <p>The new name of the metadata object in the target project namespace.</p>
          * 
          * <strong>example:</strong>
          * <p>example-catalog-copy</p>

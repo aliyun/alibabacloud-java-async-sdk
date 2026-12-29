@@ -80,7 +80,7 @@ public class GetFlinkAiServiceResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The data transfer object of the Flink AI service.</p>
+         * <p>The data transfer object for the Flink AI service.</p>
          */
         public Builder flinkAiServiceDTO(FlinkAiServiceDTO flinkAiServiceDTO) {
             this.flinkAiServiceDTO = flinkAiServiceDTO;
@@ -122,6 +122,9 @@ public class GetFlinkAiServiceResponseBody extends TeaModel {
      * <p>GetFlinkAiServiceResponseBody</p>
      */
     public static class FlinkAiServiceDTO extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("BillingMode")
+        private String billingMode;
+
         @com.aliyun.core.annotation.NameInMap("DeletionProtection")
         private Boolean deletionProtection;
 
@@ -138,6 +141,7 @@ public class GetFlinkAiServiceResponseBody extends TeaModel {
         private Long resourceCreateTime;
 
         private FlinkAiServiceDTO(Builder builder) {
+            this.billingMode = builder.billingMode;
             this.deletionProtection = builder.deletionProtection;
             this.flinkAiInstanceStatus = builder.flinkAiInstanceStatus;
             this.mainInstanceId = builder.mainInstanceId;
@@ -151,6 +155,13 @@ public class GetFlinkAiServiceResponseBody extends TeaModel {
 
         public static FlinkAiServiceDTO create() {
             return builder().build();
+        }
+
+        /**
+         * @return billingMode
+         */
+        public String getBillingMode() {
+            return this.billingMode;
         }
 
         /**
@@ -189,6 +200,7 @@ public class GetFlinkAiServiceResponseBody extends TeaModel {
         }
 
         public static final class Builder {
+            private String billingMode; 
             private Boolean deletionProtection; 
             private String flinkAiInstanceStatus; 
             private String mainInstanceId; 
@@ -199,6 +211,7 @@ public class GetFlinkAiServiceResponseBody extends TeaModel {
             } 
 
             private Builder(FlinkAiServiceDTO model) {
+                this.billingMode = model.billingMode;
                 this.deletionProtection = model.deletionProtection;
                 this.flinkAiInstanceStatus = model.flinkAiInstanceStatus;
                 this.mainInstanceId = model.mainInstanceId;
@@ -207,7 +220,24 @@ public class GetFlinkAiServiceResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Indicates whether deletion protection is enabled.</p>
+             * <p>The billing method. Valid values:</p>
+             * <ul>
+             * <li><p>POSTPAID: Pay-as-you-go by token.</p>
+             * </li>
+             * <li><p>POSTPAID_CREDIT: Pay-as-you-go by credit.</p>
+             * </li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>POSTPAID_CREDIT</p>
+             */
+            public Builder billingMode(String billingMode) {
+                this.billingMode = billingMode;
+                return this;
+            }
+
+            /**
+             * <p>Indicates whether release protection is enabled.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -221,7 +251,7 @@ public class GetFlinkAiServiceResponseBody extends TeaModel {
              * <p>The status of the Flink AI instance. Valid values:</p>
              * <ul>
              * <li>CLOSED: Closed or not activated.</li>
-             * <li>WAITING: Waiting for activation after successful payment.</li>
+             * <li>WAITING: Waiting (waiting for activation after successful payment).</li>
              * <li>OPENING: Activating.</li>
              * <li>RUNNING: Activated.</li>
              * <li>CLOSING: Closing.</li>
@@ -259,7 +289,7 @@ public class GetFlinkAiServiceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The activation time of the AI service. The value is a UNIX timestamp in milliseconds.</p>
+             * <p>The activation time of the AI service, in timestamp format (milliseconds).</p>
              * 
              * <strong>example:</strong>
              * <p>1786934292</p>

@@ -132,7 +132,7 @@ public class DescribeCloneNamespaceResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The list of namespace cloning records.</p>
+         * <p>The list of project namespace cloning records.</p>
          */
         public Builder cloneNamespaces(java.util.List<CloneNamespaces> cloneNamespaces) {
             this.cloneNamespaces = cloneNamespaces;
@@ -435,7 +435,7 @@ public class DescribeCloneNamespaceResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The ID of the job in the target namespace.</p>
+             * <p>The ID of the job in the target project namespace.</p>
              * 
              * <strong>example:</strong>
              * <p>58718c99-3b29-4c5e-93bb-c9fc4ec7****</p>
@@ -446,7 +446,7 @@ public class DescribeCloneNamespaceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the job in the target namespace.</p>
+             * <p>The name of the job in the target project namespace.</p>
              * 
              * <strong>example:</strong>
              * <p>flink-stateful-job</p>
@@ -516,7 +516,7 @@ public class DescribeCloneNamespaceResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The ID of the job in the target namespace.</p>
+             * <p>The ID of the job in the target project namespace.</p>
              * 
              * <strong>example:</strong>
              * <p>58718c99-3b29-4c5e-93bb-c9fc4ec6****</p>
@@ -527,7 +527,7 @@ public class DescribeCloneNamespaceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the job in the target namespace.</p>
+             * <p>The name of the job in the target project namespace.</p>
              * 
              * <strong>example:</strong>
              * <p>flink-stateless-job</p>
@@ -675,7 +675,7 @@ public class DescribeCloneNamespaceResponseBody extends TeaModel {
              * <p>The metadata renaming records.</p>
              * 
              * <strong>example:</strong>
-             * <p>CATALOG</p>
+             * <p>{&quot;CATALOG&quot;:[{&quot;OriginalName&quot;:&quot;example-catalog&quot;,&quot;NewName&quot;:&quot;example-catalog-copy&quot;}]}</p>
              */
             public Builder renamedMetaData(java.util.Map<String, java.util.List<CloneNamespacesNamespaceCloneContextRenamedMetaDataValue>> renamedMetaData) {
                 this.renamedMetaData = renamedMetaData;
@@ -790,7 +790,7 @@ public class DescribeCloneNamespaceResponseBody extends TeaModel {
              * <p>The details of cloning failures.</p>
              * 
              * <strong>example:</strong>
-             * <p>catalog-1</p>
+             * <p>{&quot;catalog-1&quot;:&quot;Unexpected error&quot;}</p>
              */
             public Builder failures(java.util.Map<String, String> failures) {
                 this.failures = failures;
@@ -809,7 +809,7 @@ public class DescribeCloneNamespaceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The total number of cloned resources for the resource kind.</p>
+             * <p>The total number of resources for the resource kind.</p>
              * 
              * <strong>example:</strong>
              * <p>4</p>
@@ -1129,7 +1129,7 @@ public class DescribeCloneNamespaceResponseBody extends TeaModel {
              * <p>The reason for the cloning failure.</p>
              * 
              * <strong>example:</strong>
-             * <p>Failed to create a snapshot for the streaming job</p>
+             * <p>Unexpected error</p>
              */
             public Builder failure(String failure) {
                 this.failure = failure;
@@ -1137,7 +1137,7 @@ public class DescribeCloneNamespaceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The namespace cloning configuration.</p>
+             * <p>The project namespace cloning configuration.</p>
              */
             public Builder namespaceCloneConf(NamespaceCloneConf namespaceCloneConf) {
                 this.namespaceCloneConf = namespaceCloneConf;
@@ -1153,7 +1153,7 @@ public class DescribeCloneNamespaceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the namespace cloning record.</p>
+             * <p>The ID of the project namespace cloning record.</p>
              * 
              * <strong>example:</strong>
              * <p>5b95dc6a-4090-40c2-924f-32528197ec8b</p>
@@ -1172,7 +1172,7 @@ public class DescribeCloneNamespaceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the source workspace instance.</p>
+             * <p>The instance ID of the source workspace.</p>
              * 
              * <strong>example:</strong>
              * <p>f-cn-wwo36qj****</p>
@@ -1194,7 +1194,7 @@ public class DescribeCloneNamespaceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the source namespace.</p>
+             * <p>The name of the source project namespace.</p>
              * 
              * <strong>example:</strong>
              * <p>di-59084344584****</p>
@@ -1238,7 +1238,7 @@ public class DescribeCloneNamespaceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the target workspace instance.</p>
+             * <p>The instance ID of the target workspace.</p>
              * 
              * <strong>example:</strong>
              * <p>f-cn-wwo36qk****</p>
@@ -1260,7 +1260,7 @@ public class DescribeCloneNamespaceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the target namespace.</p>
+             * <p>The name of the target project namespace.</p>
              * 
              * <strong>example:</strong>
              * <p>di-59084344585****</p>

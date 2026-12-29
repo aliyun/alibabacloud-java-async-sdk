@@ -288,7 +288,7 @@ public class FlussInstance extends TeaModel {
         } 
 
         /**
-         * <p>The running state information of the cluster.</p>
+         * <p>The running status information of the cluster.</p>
          */
         public Builder clusterState(ClusterState clusterState) {
             this.clusterState = clusterState;
@@ -307,7 +307,7 @@ public class FlussInstance extends TeaModel {
         }
 
         /**
-         * <p>The console access URL of the Fluss instance.</p>
+         * <p>The console URL of the Fluss instance.</p>
          * 
          * <strong>example:</strong>
          * <p><a href="https://fluss.console.aliyun.com">https://fluss.console.aliyun.com</a></p>
@@ -318,7 +318,7 @@ public class FlussInstance extends TeaModel {
         }
 
         /**
-         * <p>The disk size of a single TabletServer node, in GiB.</p>
+         * <p>The disk capacity of a single TabletServer node, in GiB.</p>
          * 
          * <strong>example:</strong>
          * <p>900</p>
@@ -370,7 +370,7 @@ public class FlussInstance extends TeaModel {
         }
 
         /**
-         * <p>The ID of the region where the instance resides.</p>
+         * <p>The region ID of the instance.</p>
          * 
          * <strong>example:</strong>
          * <p>cn-beijing</p>
@@ -381,7 +381,7 @@ public class FlussInstance extends TeaModel {
         }
 
         /**
-         * <p>The creation time of the instance, represented as a UNIX timestamp in milliseconds.</p>
+         * <p>The time when the instance was created. The value is a UNIX timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1629879567394</p>
@@ -392,7 +392,7 @@ public class FlussInstance extends TeaModel {
         }
 
         /**
-         * <p>The time when the instance expires, represented as a UNIX timestamp in milliseconds.</p>
+         * <p>The time when the instance expires. The value is a UNIX timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1637337600000</p>
@@ -403,7 +403,7 @@ public class FlussInstance extends TeaModel {
         }
 
         /**
-         * <p>The TabletServer node specifications.</p>
+         * <p>The node specifications of the TabletServer.</p>
          * 
          * <strong>example:</strong>
          * <p>4 RCU</p>
@@ -436,7 +436,7 @@ public class FlussInstance extends TeaModel {
         }
 
         /**
-         * <p>The upper limit of elastic compute resources for the lake-stream synchronization service, in CUs.</p>
+         * <p>The maximum number of elastic compute resources for the tiering service, in CUs.</p>
          * 
          * <strong>example:</strong>
          * <p>100</p>
@@ -447,7 +447,7 @@ public class FlussInstance extends TeaModel {
         }
 
         /**
-         * <p>The base compute resource count for the lake-stream synchronization service, in CUs.</p>
+         * <p>The baseline compute resource count for the lake-stream synchronization service, in CUs.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>

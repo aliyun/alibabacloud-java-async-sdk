@@ -117,7 +117,7 @@ public class FlussResourceSpec extends TeaModel {
         }
 
         /**
-         * <p>The node specifications of the TabletServer.</p>
+         * <p>The TabletServer node specifications.</p>
          * 
          * <strong>example:</strong>
          * <p>4 RCU</p>
@@ -139,7 +139,7 @@ public class FlussResourceSpec extends TeaModel {
         }
 
         /**
-         * <p>The maximum number of elastic compute resources for the lake-stream synchronization service, in CUs.</p>
+         * <p>The maximum amount of elastic compute resources for the lake-streaming synchronization service, in CUs.</p>
          * 
          * <strong>example:</strong>
          * <p>100</p>
@@ -150,7 +150,7 @@ public class FlussResourceSpec extends TeaModel {
         }
 
         /**
-         * <p>The baseline resource count of the lake-stream synchronization service, in CUs.</p>
+         * <p>The baseline compute resource count for the lake-streaming synchronization service, in CUs.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>

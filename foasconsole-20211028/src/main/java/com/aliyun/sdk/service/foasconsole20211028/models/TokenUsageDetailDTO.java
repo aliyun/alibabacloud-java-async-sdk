@@ -197,7 +197,7 @@ public class TokenUsageDetailDTO extends TeaModel {
         } 
 
         /**
-         * <p>The associated items of the intelligent assistant, such as jobs and deployments.</p>
+         * BizObjects.
          */
         public Builder bizObjects(java.util.List<BizObjects> bizObjects) {
             this.bizObjects = bizObjects;
@@ -205,10 +205,7 @@ public class TokenUsageDetailDTO extends TeaModel {
         }
 
         /**
-         * <p>namespace</p>
-         * 
-         * <strong>example:</strong>
-         * <p>test-default</p>
+         * Namespace.
          */
         public Builder namespace(String namespace) {
             this.namespace = namespace;
@@ -216,10 +213,7 @@ public class TokenUsageDetailDTO extends TeaModel {
         }
 
         /**
-         * <p>The time when the request is initiated, in epoch milliseconds.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>1790651783392</p>
+         * OccurredAt.
          */
         public Builder occurredAt(Long occurredAt) {
             this.occurredAt = occurredAt;
@@ -227,7 +221,7 @@ public class TokenUsageDetailDTO extends TeaModel {
         }
 
         /**
-         * <p>The inspection configuration.</p>
+         * ScopeConfig.
          */
         public Builder scopeConfig(ScopeConfig scopeConfig) {
             this.scopeConfig = scopeConfig;
@@ -235,10 +229,7 @@ public class TokenUsageDetailDTO extends TeaModel {
         }
 
         /**
-         * <p>The inspection type.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>TAG</p>
+         * ScopeType.
          */
         public Builder scopeType(String scopeType) {
             this.scopeType = scopeType;
@@ -246,10 +237,7 @@ public class TokenUsageDetailDTO extends TeaModel {
         }
 
         /**
-         * <p>The session ID shared across multiple requests in the same session.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>conv_1790651642778_azcvjyh</p>
+         * SessionId.
          */
         public Builder sessionId(String sessionId) {
             this.sessionId = sessionId;
@@ -257,10 +245,7 @@ public class TokenUsageDetailDTO extends TeaModel {
         }
 
         /**
-         * <p>The request status.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>SUCCESS</p>
+         * Status.
          */
         public Builder status(String status) {
             this.status = status;
@@ -268,10 +253,7 @@ public class TokenUsageDetailDTO extends TeaModel {
         }
 
         /**
-         * <p>The number of jobs covered by the inspection.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>12</p>
+         * TotalJobs.
          */
         public Builder totalJobs(Integer totalJobs) {
             this.totalJobs = totalJobs;
@@ -279,10 +261,7 @@ public class TokenUsageDetailDTO extends TeaModel {
         }
 
         /**
-         * <p>The number of tokens consumed by this request.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>1287</p>
+         * TotalTokens.
          */
         public Builder totalTokens(Long totalTokens) {
             this.totalTokens = totalTokens;
@@ -290,10 +269,7 @@ public class TokenUsageDetailDTO extends TeaModel {
         }
 
         /**
-         * <p>The request trigger type, such as cron or manual.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>CRON</p>
+         * TriggerSource.
          */
         public Builder triggerSource(String triggerSource) {
             this.triggerSource = triggerSource;
@@ -301,10 +277,7 @@ public class TokenUsageDetailDTO extends TeaModel {
         }
 
         /**
-         * <p>The token consumption scenario.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>ai_assistant</p>
+         * UsageType.
          */
         public Builder usageType(String usageType) {
             this.usageType = usageType;
@@ -312,10 +285,7 @@ public class TokenUsageDetailDTO extends TeaModel {
         }
 
         /**
-         * <p>workspace</p>
-         * 
-         * <strong>example:</strong>
-         * <p>c278e83dff5b41</p>
+         * Workspace.
          */
         public Builder workspace(String workspace) {
             this.workspace = workspace;
@@ -394,10 +364,7 @@ public class TokenUsageDetailDTO extends TeaModel {
             } 
 
             /**
-             * <p>The ID of the associated item.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>4c9102f7-51d2-4494-9ea2-468e3c407ad8</p>
+             * Id.
              */
             public Builder id(String id) {
                 this.id = id;
@@ -405,10 +372,7 @@ public class TokenUsageDetailDTO extends TeaModel {
             }
 
             /**
-             * <p>The type of the associated item.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>deployment</p>
+             * Kind.
              */
             public Builder kind(String kind) {
                 this.kind = kind;
@@ -416,10 +380,7 @@ public class TokenUsageDetailDTO extends TeaModel {
             }
 
             /**
-             * <p>The name of the associated item.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>deployemnt-draft</p>
+             * Name.
              */
             public Builder name(String name) {
                 this.name = name;
@@ -486,7 +447,7 @@ public class TokenUsageDetailDTO extends TeaModel {
             } 
 
             /**
-             * <p>The list of deployments selected for inspection.</p>
+             * DeploymentIds.
              */
             public Builder deploymentIds(java.util.List<String> deploymentIds) {
                 this.deploymentIds = deploymentIds;
@@ -494,7 +455,7 @@ public class TokenUsageDetailDTO extends TeaModel {
             }
 
             /**
-             * <p>The tag configuration selected for inspection.</p>
+             * Tags.
              */
             public Builder tags(java.util.Map<String, java.util.List<String>> tags) {
                 this.tags = tags;
