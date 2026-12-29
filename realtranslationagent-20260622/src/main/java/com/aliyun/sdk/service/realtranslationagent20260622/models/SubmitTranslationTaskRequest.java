@@ -130,7 +130,7 @@ public class SubmitTranslationTaskRequest extends Request {
         } 
 
         /**
-         * <p>The API key for the identity of member accounts. You can obtain the API key from the Ruiyibao console.</p>
+         * <p>The API key that represents the identity of member accounts. You can obtain the API key from the Machine Translation console.</p>
          * 
          * <strong>example:</strong>
          * <p>sk-0123456789ab****0123456789abcdef</p>
@@ -142,9 +142,9 @@ public class SubmitTranslationTaskRequest extends Request {
         }
 
         /**
-         * <p>The ID of a previously submitted translation task. Specify this parameter when you resubmit a translation task.</p>
+         * <p>The ID of a previously submitted translation task. Pass this parameter when you resubmit a translation task.</p>
          * <ul>
-         * <li>Specify either this parameter or TaskId.</li>
+         * <li>You must specify either this parameter or TaskId.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -194,8 +194,8 @@ public class SubmitTranslationTaskRequest extends Request {
         /**
          * <p>The translation task ID.</p>
          * <ul>
-         * <li>The task ID obtained from UploadTranslationFile.</li>
-         * <li>Specify either this parameter or BaseTaskId.</li>
+         * <li>The task ID obtained from the UploadTranslationFile operation.</li>
+         * <li>You must specify either this parameter or BaseTaskId.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -208,7 +208,7 @@ public class SubmitTranslationTaskRequest extends Request {
         }
 
         /**
-         * UseNewCommercialFlow.
+         * <p>Specifies whether to use the new commercial billing. If you set this parameter to true, members without bound seats are allowed to submit translations, and billing occurs when the download link for the translated text is obtained for the first time. If you set this parameter to false or do not pass this parameter, the legacy billing method is used.</p>
          */
         public Builder useNewCommercialFlow(Boolean useNewCommercialFlow) {
             this.putBodyParameter("UseNewCommercialFlow", useNewCommercialFlow);
@@ -223,6 +223,213 @@ public class SubmitTranslationTaskRequest extends Request {
 
     } 
 
+    /**
+     * 
+     * {@link SubmitTranslationTaskRequest} extends {@link TeaModel}
+     *
+     * <p>SubmitTranslationTaskRequest</p>
+     */
+    public static class VideoOutput extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("CustomSubtitleEnabled")
+        private Boolean customSubtitleEnabled;
+
+        @com.aliyun.core.annotation.NameInMap("DubbingEnabled")
+        private Boolean dubbingEnabled;
+
+        @com.aliyun.core.annotation.NameInMap("LipSyncEnabled")
+        private Boolean lipSyncEnabled;
+
+        @com.aliyun.core.annotation.NameInMap("SourceSubtitleErased")
+        private Boolean sourceSubtitleErased;
+
+        @com.aliyun.core.annotation.NameInMap("SubtitleContent")
+        private String subtitleContent;
+
+        @com.aliyun.core.annotation.NameInMap("SubtitleEnabled")
+        private Boolean subtitleEnabled;
+
+        @com.aliyun.core.annotation.NameInMap("SubtitleFileEnabled")
+        private Boolean subtitleFileEnabled;
+
+        @com.aliyun.core.annotation.NameInMap("SubtitlePosition")
+        private String subtitlePosition;
+
+        private VideoOutput(Builder builder) {
+            this.customSubtitleEnabled = builder.customSubtitleEnabled;
+            this.dubbingEnabled = builder.dubbingEnabled;
+            this.lipSyncEnabled = builder.lipSyncEnabled;
+            this.sourceSubtitleErased = builder.sourceSubtitleErased;
+            this.subtitleContent = builder.subtitleContent;
+            this.subtitleEnabled = builder.subtitleEnabled;
+            this.subtitleFileEnabled = builder.subtitleFileEnabled;
+            this.subtitlePosition = builder.subtitlePosition;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static VideoOutput create() {
+            return builder().build();
+        }
+
+        /**
+         * @return customSubtitleEnabled
+         */
+        public Boolean getCustomSubtitleEnabled() {
+            return this.customSubtitleEnabled;
+        }
+
+        /**
+         * @return dubbingEnabled
+         */
+        public Boolean getDubbingEnabled() {
+            return this.dubbingEnabled;
+        }
+
+        /**
+         * @return lipSyncEnabled
+         */
+        public Boolean getLipSyncEnabled() {
+            return this.lipSyncEnabled;
+        }
+
+        /**
+         * @return sourceSubtitleErased
+         */
+        public Boolean getSourceSubtitleErased() {
+            return this.sourceSubtitleErased;
+        }
+
+        /**
+         * @return subtitleContent
+         */
+        public String getSubtitleContent() {
+            return this.subtitleContent;
+        }
+
+        /**
+         * @return subtitleEnabled
+         */
+        public Boolean getSubtitleEnabled() {
+            return this.subtitleEnabled;
+        }
+
+        /**
+         * @return subtitleFileEnabled
+         */
+        public Boolean getSubtitleFileEnabled() {
+            return this.subtitleFileEnabled;
+        }
+
+        /**
+         * @return subtitlePosition
+         */
+        public String getSubtitlePosition() {
+            return this.subtitlePosition;
+        }
+
+        public static final class Builder {
+            private Boolean customSubtitleEnabled; 
+            private Boolean dubbingEnabled; 
+            private Boolean lipSyncEnabled; 
+            private Boolean sourceSubtitleErased; 
+            private String subtitleContent; 
+            private Boolean subtitleEnabled; 
+            private Boolean subtitleFileEnabled; 
+            private String subtitlePosition; 
+
+            private Builder() {
+            } 
+
+            private Builder(VideoOutput model) {
+                this.customSubtitleEnabled = model.customSubtitleEnabled;
+                this.dubbingEnabled = model.dubbingEnabled;
+                this.lipSyncEnabled = model.lipSyncEnabled;
+                this.sourceSubtitleErased = model.sourceSubtitleErased;
+                this.subtitleContent = model.subtitleContent;
+                this.subtitleEnabled = model.subtitleEnabled;
+                this.subtitleFileEnabled = model.subtitleFileEnabled;
+                this.subtitlePosition = model.subtitlePosition;
+            } 
+
+            /**
+             * <p>Specifies whether to use custom subtitles.</p>
+             */
+            public Builder customSubtitleEnabled(Boolean customSubtitleEnabled) {
+                this.customSubtitleEnabled = customSubtitleEnabled;
+                return this;
+            }
+
+            /**
+             * <p>Specifies whether to generate dubbing for the translated text.</p>
+             */
+            public Builder dubbingEnabled(Boolean dubbingEnabled) {
+                this.dubbingEnabled = dubbingEnabled;
+                return this;
+            }
+
+            /**
+             * <p>Specifies whether to enable lip sync.</p>
+             */
+            public Builder lipSyncEnabled(Boolean lipSyncEnabled) {
+                this.lipSyncEnabled = lipSyncEnabled;
+                return this;
+            }
+
+            /**
+             * <p>Specifies whether to erase the subtitles in the original video.</p>
+             */
+            public Builder sourceSubtitleErased(Boolean sourceSubtitleErased) {
+                this.sourceSubtitleErased = sourceSubtitleErased;
+                return this;
+            }
+
+            /**
+             * <p>Specifies whether to display only the translated text or bilingual subtitles.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>TARGET</p>
+             */
+            public Builder subtitleContent(String subtitleContent) {
+                this.subtitleContent = subtitleContent;
+                return this;
+            }
+
+            /**
+             * <p>Specifies whether to display subtitles on the screen.</p>
+             */
+            public Builder subtitleEnabled(Boolean subtitleEnabled) {
+                this.subtitleEnabled = subtitleEnabled;
+                return this;
+            }
+
+            /**
+             * <p>Specifies whether to deliver additional SRT and ASS subtitle files.</p>
+             */
+            public Builder subtitleFileEnabled(Boolean subtitleFileEnabled) {
+                this.subtitleFileEnabled = subtitleFileEnabled;
+                return this;
+            }
+
+            /**
+             * <p>The position of the subtitles.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>BOTTOM</p>
+             */
+            public Builder subtitlePosition(String subtitlePosition) {
+                this.subtitlePosition = subtitlePosition;
+                return this;
+            }
+
+            public VideoOutput build() {
+                return new VideoOutput(this);
+            } 
+
+        } 
+
+    }
     /**
      * 
      * {@link SubmitTranslationTaskRequest} extends {@link TeaModel}
@@ -250,6 +457,9 @@ public class SubmitTranslationTaskRequest extends Request {
         @com.aliyun.core.annotation.Validation(required = true)
         private String targetLanguage;
 
+        @com.aliyun.core.annotation.NameInMap("VideoOutput")
+        private VideoOutput videoOutput;
+
         private Config(Builder builder) {
             this.agent = builder.agent;
             this.agentId = builder.agentId;
@@ -257,6 +467,7 @@ public class SubmitTranslationTaskRequest extends Request {
             this.sourceLanguage = builder.sourceLanguage;
             this.style = builder.style;
             this.targetLanguage = builder.targetLanguage;
+            this.videoOutput = builder.videoOutput;
         }
 
         public static Builder builder() {
@@ -309,6 +520,13 @@ public class SubmitTranslationTaskRequest extends Request {
             return this.targetLanguage;
         }
 
+        /**
+         * @return videoOutput
+         */
+        public VideoOutput getVideoOutput() {
+            return this.videoOutput;
+        }
+
         public static final class Builder {
             private String agent; 
             private String agentId; 
@@ -316,6 +534,7 @@ public class SubmitTranslationTaskRequest extends Request {
             private String sourceLanguage; 
             private String style; 
             private String targetLanguage; 
+            private VideoOutput videoOutput; 
 
             private Builder() {
             } 
@@ -327,10 +546,14 @@ public class SubmitTranslationTaskRequest extends Request {
                 this.sourceLanguage = model.sourceLanguage;
                 this.style = model.style;
                 this.targetLanguage = model.targetLanguage;
+                this.videoOutput = model.videoOutput;
             } 
 
             /**
-             * Agent.
+             * <p>The agent ID explicitly passed to the Agent Console platform.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>app-11111111</p>
              */
             public Builder agent(String agent) {
                 this.agent = agent;
@@ -338,7 +561,7 @@ public class SubmitTranslationTaskRequest extends Request {
             }
 
             /**
-             * <p>The agent ID of the Agent Console platform.</p>
+             * <p>The agent ID explicitly passed to the Agent Console platform.</p>
              * 
              * <strong>example:</strong>
              * <p>app-11111111</p>
@@ -351,8 +574,8 @@ public class SubmitTranslationTaskRequest extends Request {
             /**
              * <p>The font.</p>
              * <ul>
-             * <li>For a new task, obtain the font from UploadTranslationFile.</li>
-             * <li>For a resubmitted historical task, obtain the font from GetTranslationTask.</li>
+             * <li>For a new task, obtain the font from the UploadTranslationFile operation.</li>
+             * <li>For a historical task that is resubmitted for translation, obtain the font from the GetTranslationTask operation.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -395,6 +618,14 @@ public class SubmitTranslationTaskRequest extends Request {
              */
             public Builder targetLanguage(String targetLanguage) {
                 this.targetLanguage = targetLanguage;
+                return this;
+            }
+
+            /**
+             * <p>The video subtitle and dubbing options. This parameter takes effect only for video tasks.</p>
+             */
+            public Builder videoOutput(VideoOutput videoOutput) {
+                this.videoOutput = videoOutput;
                 return this;
             }
 

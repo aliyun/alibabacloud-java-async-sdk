@@ -106,7 +106,7 @@ public class GetTranslationTaskResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The return code.</p>
+         * <p>The response code.</p>
          * 
          * <strong>example:</strong>
          * <p>success</p>
@@ -125,7 +125,7 @@ public class GetTranslationTaskResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The return message.</p>
+         * <p>The response message.</p>
          * 
          * <strong>example:</strong>
          * <p>successful</p>
@@ -169,6 +169,237 @@ public class GetTranslationTaskResponseBody extends TeaModel {
      *
      * <p>GetTranslationTaskResponseBody</p>
      */
+    public static class VideoOutput extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("CustomSubtitleCueCount")
+        private Integer customSubtitleCueCount;
+
+        @com.aliyun.core.annotation.NameInMap("CustomSubtitleEnabled")
+        private Boolean customSubtitleEnabled;
+
+        @com.aliyun.core.annotation.NameInMap("DubbingEnabled")
+        private Boolean dubbingEnabled;
+
+        @com.aliyun.core.annotation.NameInMap("LipSyncEnabled")
+        private Boolean lipSyncEnabled;
+
+        @com.aliyun.core.annotation.NameInMap("SourceSubtitleErased")
+        private Boolean sourceSubtitleErased;
+
+        @com.aliyun.core.annotation.NameInMap("SubtitleContent")
+        private String subtitleContent;
+
+        @com.aliyun.core.annotation.NameInMap("SubtitleEnabled")
+        private Boolean subtitleEnabled;
+
+        @com.aliyun.core.annotation.NameInMap("SubtitleFileEnabled")
+        private Boolean subtitleFileEnabled;
+
+        @com.aliyun.core.annotation.NameInMap("SubtitlePosition")
+        private String subtitlePosition;
+
+        private VideoOutput(Builder builder) {
+            this.customSubtitleCueCount = builder.customSubtitleCueCount;
+            this.customSubtitleEnabled = builder.customSubtitleEnabled;
+            this.dubbingEnabled = builder.dubbingEnabled;
+            this.lipSyncEnabled = builder.lipSyncEnabled;
+            this.sourceSubtitleErased = builder.sourceSubtitleErased;
+            this.subtitleContent = builder.subtitleContent;
+            this.subtitleEnabled = builder.subtitleEnabled;
+            this.subtitleFileEnabled = builder.subtitleFileEnabled;
+            this.subtitlePosition = builder.subtitlePosition;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static VideoOutput create() {
+            return builder().build();
+        }
+
+        /**
+         * @return customSubtitleCueCount
+         */
+        public Integer getCustomSubtitleCueCount() {
+            return this.customSubtitleCueCount;
+        }
+
+        /**
+         * @return customSubtitleEnabled
+         */
+        public Boolean getCustomSubtitleEnabled() {
+            return this.customSubtitleEnabled;
+        }
+
+        /**
+         * @return dubbingEnabled
+         */
+        public Boolean getDubbingEnabled() {
+            return this.dubbingEnabled;
+        }
+
+        /**
+         * @return lipSyncEnabled
+         */
+        public Boolean getLipSyncEnabled() {
+            return this.lipSyncEnabled;
+        }
+
+        /**
+         * @return sourceSubtitleErased
+         */
+        public Boolean getSourceSubtitleErased() {
+            return this.sourceSubtitleErased;
+        }
+
+        /**
+         * @return subtitleContent
+         */
+        public String getSubtitleContent() {
+            return this.subtitleContent;
+        }
+
+        /**
+         * @return subtitleEnabled
+         */
+        public Boolean getSubtitleEnabled() {
+            return this.subtitleEnabled;
+        }
+
+        /**
+         * @return subtitleFileEnabled
+         */
+        public Boolean getSubtitleFileEnabled() {
+            return this.subtitleFileEnabled;
+        }
+
+        /**
+         * @return subtitlePosition
+         */
+        public String getSubtitlePosition() {
+            return this.subtitlePosition;
+        }
+
+        public static final class Builder {
+            private Integer customSubtitleCueCount; 
+            private Boolean customSubtitleEnabled; 
+            private Boolean dubbingEnabled; 
+            private Boolean lipSyncEnabled; 
+            private Boolean sourceSubtitleErased; 
+            private String subtitleContent; 
+            private Boolean subtitleEnabled; 
+            private Boolean subtitleFileEnabled; 
+            private String subtitlePosition; 
+
+            private Builder() {
+            } 
+
+            private Builder(VideoOutput model) {
+                this.customSubtitleCueCount = model.customSubtitleCueCount;
+                this.customSubtitleEnabled = model.customSubtitleEnabled;
+                this.dubbingEnabled = model.dubbingEnabled;
+                this.lipSyncEnabled = model.lipSyncEnabled;
+                this.sourceSubtitleErased = model.sourceSubtitleErased;
+                this.subtitleContent = model.subtitleContent;
+                this.subtitleEnabled = model.subtitleEnabled;
+                this.subtitleFileEnabled = model.subtitleFileEnabled;
+                this.subtitlePosition = model.subtitlePosition;
+            } 
+
+            /**
+             * <p>The number of custom subtitle cues. This parameter is returned only when custom subtitles are enabled.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>20</p>
+             */
+            public Builder customSubtitleCueCount(Integer customSubtitleCueCount) {
+                this.customSubtitleCueCount = customSubtitleCueCount;
+                return this;
+            }
+
+            /**
+             * <p>Specifies whether custom subtitles are used.</p>
+             */
+            public Builder customSubtitleEnabled(Boolean customSubtitleEnabled) {
+                this.customSubtitleEnabled = customSubtitleEnabled;
+                return this;
+            }
+
+            /**
+             * <p>Specifies whether to generate dubbing in the target language.</p>
+             */
+            public Builder dubbingEnabled(Boolean dubbingEnabled) {
+                this.dubbingEnabled = dubbingEnabled;
+                return this;
+            }
+
+            /**
+             * <p>Specifies whether lip sync is enabled for the current task.</p>
+             */
+            public Builder lipSyncEnabled(Boolean lipSyncEnabled) {
+                this.lipSyncEnabled = lipSyncEnabled;
+                return this;
+            }
+
+            /**
+             * <p>Specifies whether to erase the original subtitles in the video.</p>
+             */
+            public Builder sourceSubtitleErased(Boolean sourceSubtitleErased) {
+                this.sourceSubtitleErased = sourceSubtitleErased;
+                return this;
+            }
+
+            /**
+             * <p>Specifies whether to display only the translated text or bilingual subtitles.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>TARGET</p>
+             */
+            public Builder subtitleContent(String subtitleContent) {
+                this.subtitleContent = subtitleContent;
+                return this;
+            }
+
+            /**
+             * <p>Specifies whether to display subtitles on the screen.</p>
+             */
+            public Builder subtitleEnabled(Boolean subtitleEnabled) {
+                this.subtitleEnabled = subtitleEnabled;
+                return this;
+            }
+
+            /**
+             * <p>Specifies whether to deliver additional SRT and ASS subtitle files.</p>
+             */
+            public Builder subtitleFileEnabled(Boolean subtitleFileEnabled) {
+                this.subtitleFileEnabled = subtitleFileEnabled;
+                return this;
+            }
+
+            /**
+             * <p>The position of the subtitles.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>BOTTOM</p>
+             */
+            public Builder subtitlePosition(String subtitlePosition) {
+                this.subtitlePosition = subtitlePosition;
+                return this;
+            }
+
+            public VideoOutput build() {
+                return new VideoOutput(this);
+            } 
+
+        } 
+
+    }
+    /**
+     * 
+     * {@link GetTranslationTaskResponseBody} extends {@link TeaModel}
+     *
+     * <p>GetTranslationTaskResponseBody</p>
+     */
     public static class Config extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("SecurityLevel")
         private String securityLevel;
@@ -185,12 +416,16 @@ public class GetTranslationTaskResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("Template")
         private String template;
 
+        @com.aliyun.core.annotation.NameInMap("VideoOutput")
+        private VideoOutput videoOutput;
+
         private Config(Builder builder) {
             this.securityLevel = builder.securityLevel;
             this.sourceLanguage = builder.sourceLanguage;
             this.style = builder.style;
             this.targetLanguage = builder.targetLanguage;
             this.template = builder.template;
+            this.videoOutput = builder.videoOutput;
         }
 
         public static Builder builder() {
@@ -236,12 +471,20 @@ public class GetTranslationTaskResponseBody extends TeaModel {
             return this.template;
         }
 
+        /**
+         * @return videoOutput
+         */
+        public VideoOutput getVideoOutput() {
+            return this.videoOutput;
+        }
+
         public static final class Builder {
             private String securityLevel; 
             private String sourceLanguage; 
             private String style; 
             private String targetLanguage; 
             private String template; 
+            private VideoOutput videoOutput; 
 
             private Builder() {
             } 
@@ -252,6 +495,7 @@ public class GetTranslationTaskResponseBody extends TeaModel {
                 this.style = model.style;
                 this.targetLanguage = model.targetLanguage;
                 this.template = model.template;
+                this.videoOutput = model.videoOutput;
             } 
 
             /**
@@ -280,10 +524,10 @@ public class GetTranslationTaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The translation style. This setting takes effect only when the translated file is a PPT file. Valid values:</p>
+             * <p>The translation style. This parameter takes effect only when the translated file is a PPT file. Valid values:</p>
              * <ul>
-             * <li>normal: Standard. Complete original information is preserved.</li>
-             * <li>minimal: Minimalist. Information is more concise and the layout is more visually appealing.</li>
+             * <li>normal: Standard. The original information is fully preserved.</li>
+             * <li>minimal: Concise. The information is more concise and the layout is more visually appealing.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -316,6 +560,14 @@ public class GetTranslationTaskResponseBody extends TeaModel {
              */
             public Builder template(String template) {
                 this.template = template;
+                return this;
+            }
+
+            /**
+             * <p>The video subtitle and dubbing options. This parameter takes effect only for video tasks.</p>
+             */
+            public Builder videoOutput(VideoOutput videoOutput) {
+                this.videoOutput = videoOutput;
                 return this;
             }
 
@@ -382,7 +634,7 @@ public class GetTranslationTaskResponseBody extends TeaModel {
              * <p>The source term.</p>
              * 
              * <strong>example:</strong>
-             * <p>puppy</p>
+             * <p>Puppy</p>
              */
             public Builder sourceTerm(String sourceTerm) {
                 this.sourceTerm = sourceTerm;
@@ -450,6 +702,9 @@ public class GetTranslationTaskResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("ExtractedTerms")
         private java.util.List<ExtractedTerms> extractedTerms;
 
+        @com.aliyun.core.annotation.NameInMap("FailureCode")
+        private String failureCode;
+
         @com.aliyun.core.annotation.NameInMap("FileFormat")
         private String fileFormat;
 
@@ -505,6 +760,7 @@ public class GetTranslationTaskResponseBody extends TeaModel {
             this.estimatedCostCredits = builder.estimatedCostCredits;
             this.estimatedTime = builder.estimatedTime;
             this.extractedTerms = builder.extractedTerms;
+            this.failureCode = builder.failureCode;
             this.fileFormat = builder.fileFormat;
             this.fileName = builder.fileName;
             this.finishedAt = builder.finishedAt;
@@ -611,6 +867,13 @@ public class GetTranslationTaskResponseBody extends TeaModel {
          */
         public java.util.List<ExtractedTerms> getExtractedTerms() {
             return this.extractedTerms;
+        }
+
+        /**
+         * @return failureCode
+         */
+        public String getFailureCode() {
+            return this.failureCode;
         }
 
         /**
@@ -724,6 +987,7 @@ public class GetTranslationTaskResponseBody extends TeaModel {
             private Double estimatedCostCredits; 
             private Long estimatedTime; 
             private java.util.List<ExtractedTerms> extractedTerms; 
+            private String failureCode; 
             private String fileFormat; 
             private String fileName; 
             private String finishedAt; 
@@ -755,6 +1019,7 @@ public class GetTranslationTaskResponseBody extends TeaModel {
                 this.estimatedCostCredits = model.estimatedCostCredits;
                 this.estimatedTime = model.estimatedTime;
                 this.extractedTerms = model.extractedTerms;
+                this.failureCode = model.failureCode;
                 this.fileFormat = model.fileFormat;
                 this.fileName = model.fileName;
                 this.finishedAt = model.finishedAt;
@@ -772,7 +1037,7 @@ public class GetTranslationTaskResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The request ID of the agent platform for document body translation. This field is empty if the ID is not obtained. This ID is different from the RequestId of the current query.</p>
+             * <p>The request ID of the agent platform for document body translation. This value is empty if not obtained. It is different from the RequestId of the current query.</p>
              * 
              * <strong>example:</strong>
              * <p>mq-408cc8807278e81cdfab3940af825d03ecc33aa2d9d35d95f57bac406587</p>
@@ -783,7 +1048,7 @@ public class GetTranslationTaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The session ID of the agent used for document body translation. This field is empty if the ID is not obtained.</p>
+             * <p>The session ID of the agent used for document body translation. This value is empty if not obtained.</p>
              * 
              * <strong>example:</strong>
              * <p>word-62199-1797410206185</p>
@@ -794,7 +1059,7 @@ public class GetTranslationTaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The trace ID of the agent platform for document body translation. This field is empty if the ID is not obtained.</p>
+             * <p>The trace ID of the agent platform for document body translation. This value is empty if not obtained.</p>
              * 
              * <strong>example:</strong>
              * <p>cc8e9885-a08c-393a-b9cf-eea9a37a0f74</p>
@@ -805,7 +1070,7 @@ public class GetTranslationTaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the original translation task. This field is returned when a translation task is resubmitted.</p>
+             * <p>The ID of the previously submitted translation task. This parameter is passed when a translation task is resubmitted.</p>
              * 
              * <strong>example:</strong>
              * <p>f9c35b0453b</p>
@@ -824,7 +1089,7 @@ public class GetTranslationTaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of credits consumed by the task.</p>
+             * <p>The number of credits consumed by the current task.</p>
              * 
              * <strong>example:</strong>
              * <p>2.5510</p>
@@ -835,7 +1100,7 @@ public class GetTranslationTaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time consumed, in milliseconds.</p>
+             * <p>The time consumed in milliseconds.</p>
              * 
              * <strong>example:</strong>
              * <p>43</p>
@@ -846,7 +1111,7 @@ public class GetTranslationTaskResponseBody extends TeaModel {
             }
 
             /**
-             * CreditsDeducted.
+             * <p>Specifies whether the credits for the task have been confirmed and deducted.</p>
              */
             public Builder creditsDeducted(Boolean creditsDeducted) {
                 this.creditsDeducted = creditsDeducted;
@@ -854,7 +1119,7 @@ public class GetTranslationTaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The error message returned when the task fails.</p>
+             * <p>The error message when the task fails.</p>
              * 
              * <strong>example:</strong>
              * <p>error</p>
@@ -876,7 +1141,7 @@ public class GetTranslationTaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The estimated translation time, in <strong>seconds</strong>.</p>
+             * <p>The estimated translation time in <strong>seconds</strong>.</p>
              * 
              * <strong>example:</strong>
              * <p>40000</p>
@@ -887,10 +1152,21 @@ public class GetTranslationTaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The terms used in the task.</p>
+             * <p>The terms used in the current task.</p>
              */
             public Builder extractedTerms(java.util.List<ExtractedTerms> extractedTerms) {
                 this.extractedTerms = extractedTerms;
+                return this;
+            }
+
+            /**
+             * <p>The failure code. This parameter has a value only when the task is blocked due to no human voice detected. The value is VIDEO_NO_SPEECH.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>VIDEO_NO_SPEECH</p>
+             */
+            public Builder failureCode(String failureCode) {
+                this.failureCode = failureCode;
                 return this;
             }
 
@@ -906,7 +1182,7 @@ public class GetTranslationTaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the file.</p>
+             * <p>The file name.</p>
              * 
              * <strong>example:</strong>
              * <p>translated_a_file.pptx</p>
@@ -917,7 +1193,7 @@ public class GetTranslationTaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the task was completed. The value is a 13-digit timestamp.</p>
+             * <p>The task completion time. The value is a 13-digit timestamp.</p>
              * 
              * <strong>example:</strong>
              * <p>1774147442</p>
@@ -928,7 +1204,7 @@ public class GetTranslationTaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The languages that support font modification and their corresponding font lists. The key of the map indicates the language. Currently, the supported languages are English, French, Indonesian, and Japanese.</p>
+             * <p>The languages that support font modification and their corresponding font lists. The key of the map indicates the language. Currently supported languages include English, French, Indonesian, and Japanese.</p>
              * 
              * <strong>example:</strong>
              * <p>{
@@ -965,7 +1241,7 @@ public class GetTranslationTaskResponseBody extends TeaModel {
             }
 
             /**
-             * FullPreviewAllowed.
+             * <p>Specifies whether a full preview of the translated text is allowed. In scenarios such as free retranslation, a full preview is allowed even if no fees have been deducted.</p>
              */
             public Builder fullPreviewAllowed(Boolean fullPreviewAllowed) {
                 this.fullPreviewAllowed = fullPreviewAllowed;
@@ -973,7 +1249,7 @@ public class GetTranslationTaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the organization to which the task belongs.</p>
+             * <p>The ID of the organization.</p>
              * 
              * <strong>example:</strong>
              * <p>org_e5b74*****9c94209</p>
@@ -984,7 +1260,7 @@ public class GetTranslationTaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The URL of the source file.</p>
+             * <p>The source file URL.</p>
              * 
              * <strong>example:</strong>
              * <p>translated_a_file.pptx</p>
@@ -1006,7 +1282,7 @@ public class GetTranslationTaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The progress of the task, represented as a percentage.</p>
+             * <p>The progress percentage.</p>
              * 
              * <strong>example:</strong>
              * <p>90</p>
@@ -1017,7 +1293,7 @@ public class GetTranslationTaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The status of the task.</p>
+             * <p>The task status.</p>
              * 
              * <strong>example:</strong>
              * <p>PROCESSING</p>
@@ -1039,7 +1315,7 @@ public class GetTranslationTaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the task. Valid values:</p>
+             * <p>The task type. Valid values:</p>
              * <ul>
              * <li>DOCUMENT: Document.</li>
              * </ul>
@@ -1064,7 +1340,7 @@ public class GetTranslationTaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the workspace to which the task belongs.</p>
+             * <p>The ID of the workspace.</p>
              * 
              * <strong>example:</strong>
              * <p>c2b898f******c985c</p>
