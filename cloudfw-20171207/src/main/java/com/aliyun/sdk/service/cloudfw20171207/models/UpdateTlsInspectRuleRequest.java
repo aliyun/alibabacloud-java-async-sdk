@@ -38,6 +38,10 @@ public class UpdateTlsInspectRuleRequest extends Request {
     private java.util.List<String> domains;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("EchAction")
+    private String echAction;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("ExcludeBuiltInDomains")
     private Boolean excludeBuiltInDomains;
 
@@ -48,6 +52,10 @@ public class UpdateTlsInspectRuleRequest extends Request {
     @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("HandshakeFailPolicy")
     private String handshakeFailPolicy;
+
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("InspectMode")
+    private String inspectMode;
 
     @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("SniVerifyMode")
@@ -77,9 +85,11 @@ public class UpdateTlsInspectRuleRequest extends Request {
         this.clearDomains = builder.clearDomains;
         this.domainMatchMode = builder.domainMatchMode;
         this.domains = builder.domains;
+        this.echAction = builder.echAction;
         this.excludeBuiltInDomains = builder.excludeBuiltInDomains;
         this.handshakeFailBypassTtl = builder.handshakeFailBypassTtl;
         this.handshakeFailPolicy = builder.handshakeFailPolicy;
+        this.inspectMode = builder.inspectMode;
         this.sniVerifyMode = builder.sniVerifyMode;
         this.tlsInspectRuleDescription = builder.tlsInspectRuleDescription;
         this.tlsInspectRuleId = builder.tlsInspectRuleId;
@@ -136,6 +146,13 @@ public class UpdateTlsInspectRuleRequest extends Request {
     }
 
     /**
+     * @return echAction
+     */
+    public String getEchAction() {
+        return this.echAction;
+    }
+
+    /**
      * @return excludeBuiltInDomains
      */
     public Boolean getExcludeBuiltInDomains() {
@@ -154,6 +171,13 @@ public class UpdateTlsInspectRuleRequest extends Request {
      */
     public String getHandshakeFailPolicy() {
         return this.handshakeFailPolicy;
+    }
+
+    /**
+     * @return inspectMode
+     */
+    public String getInspectMode() {
+        return this.inspectMode;
     }
 
     /**
@@ -197,9 +221,11 @@ public class UpdateTlsInspectRuleRequest extends Request {
         private Boolean clearDomains; 
         private String domainMatchMode; 
         private java.util.List<String> domains; 
+        private String echAction; 
         private Boolean excludeBuiltInDomains; 
         private String handshakeFailBypassTtl; 
         private String handshakeFailPolicy; 
+        private String inspectMode; 
         private String sniVerifyMode; 
         private String tlsInspectRuleDescription; 
         private String tlsInspectRuleId; 
@@ -217,9 +243,11 @@ public class UpdateTlsInspectRuleRequest extends Request {
             this.clearDomains = request.clearDomains;
             this.domainMatchMode = request.domainMatchMode;
             this.domains = request.domains;
+            this.echAction = request.echAction;
             this.excludeBuiltInDomains = request.excludeBuiltInDomains;
             this.handshakeFailBypassTtl = request.handshakeFailBypassTtl;
             this.handshakeFailPolicy = request.handshakeFailPolicy;
+            this.inspectMode = request.inspectMode;
             this.sniVerifyMode = request.sniVerifyMode;
             this.tlsInspectRuleDescription = request.tlsInspectRuleDescription;
             this.tlsInspectRuleId = request.tlsInspectRuleId;
@@ -255,12 +283,7 @@ public class UpdateTlsInspectRuleRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to clear the custom domain name list. Valid values:</p>
-         * <ul>
-         * <li>true: Clears the list.</li>
-         * <li>false: Does not actively clear the list, and updates it based on the Domains parameter.
-         * Default value: false. If this parameter is set to true, a non-empty Domains list must not be passed at the same time. This parameter does not modify DomainMatchMode or the built-in domain name exclusion settings.</li>
-         * </ul>
+         * <p>Specifies whether to clear the custom domain name list. Valid values: true (clears the list) and false (does not actively clear the list, and updates the list based on the Domains parameter). Default value: false. If this parameter is set to true, a non-empty Domains list must not be passed at the same time. This parameter does not modify DomainMatchMode or the built-in domain name exclusion settings.</p>
          */
         public Builder clearDomains(Boolean clearDomains) {
             this.putQueryParameter("ClearDomains", clearDomains);
@@ -269,7 +292,7 @@ public class UpdateTlsInspectRuleRequest extends Request {
         }
 
         /**
-         * <p>The matching mode for Domains. Valid values: exclusion (excludes the domain names in the list and performs TLS offloading only on the remaining domain names) and inclusion (performs TLS offloading only on the domain names in the list). If this parameter is not specified, the original value is retained. If an empty string is explicitly passed, the value is reset to exclusion. An empty list does not exclude any custom domain names in exclusion mode, and does not offload any domain names in inclusion mode.</p>
+         * <p>The matching mode for Domains. Valid values: exclusion (excludes the domain names in the list and performs TLS offloading only for the remaining domain names) and inclusion (performs TLS offloading only for the domain names in the list). If this parameter is not specified, the original value is retained. If an empty string is explicitly passed, the value is reset to exclusion. An empty list does not exclude any custom domain names in exclusion mode, and does not offload any domain names in inclusion mode.</p>
          * 
          * <strong>example:</strong>
          * <p>exclusion</p>
@@ -281,7 +304,7 @@ public class UpdateTlsInspectRuleRequest extends Request {
         }
 
         /**
-         * <p>The list of custom domain names for TLS inspection. The domain names are included or excluded based on DomainMatchMode. If this parameter is not specified, the original list is retained. If an empty list is passed, the list is cleared. A maximum of 1,000 domain names are allowed, and exact duplicates are not permitted. If ClearDomains is set to true, a non-empty list must not be passed.</p>
+         * <p>The list of custom domain names for TLS inspection. The domain names are included or excluded based on DomainMatchMode. If this parameter is not specified, the original list is retained. If an empty list is passed, the list is cleared. A maximum of 1,000 domain names are supported, and exact duplicates are not allowed. If ClearDomains is set to true, a non-empty list must not be passed.</p>
          */
         public Builder domains(java.util.List<String> domains) {
             this.putQueryParameter("Domains", domains);
@@ -290,12 +313,24 @@ public class UpdateTlsInspectRuleRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to add built-in domain names to the TLS offloading exclusion list. Valid values:</p>
+         * <p>The processing method of the policy for TLS connections that use Encrypted Client Hello (ECH). Valid values:</p>
          * <ul>
-         * <li>true: Excludes built-in domain names.</li>
-         * <li>false: Does not automatically exclude built-in domain names.
-         * If this parameter is not specified, the original value is retained. This parameter takes effect only when DomainMatchMode is set to exclusion.</li>
+         * <li><strong>block</strong>: Blocks the connection (default).</li>
+         * <li><strong>bypass</strong>: Allows the connection and skips TLS inspection.</li>
          * </ul>
+         * <p>When InspectMode is set to offload, the only valid value is block.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>block</p>
+         */
+        public Builder echAction(String echAction) {
+            this.putQueryParameter("EchAction", echAction);
+            this.echAction = echAction;
+            return this;
+        }
+
+        /**
+         * <p>Specifies whether to add built-in domain names to the TLS offloading exclusion list. Valid values: true (excludes built-in domain names) and false (does not automatically exclude built-in domain names). If this parameter is not specified, the original value is retained. This parameter takes effect only when DomainMatchMode is set to exclusion.</p>
          */
         public Builder excludeBuiltInDomains(Boolean excludeBuiltInDomains) {
             this.putQueryParameter("ExcludeBuiltInDomains", excludeBuiltInDomains);
@@ -316,7 +351,7 @@ public class UpdateTlsInspectRuleRequest extends Request {
         }
 
         /**
-         * <p>The processing policy after a TLS handshake failure. Valid values: securityFirst (prioritizes security and disconnects the session) and businessFirst (prioritizes business and skips TLS offloading for subsequent requests within the bypass validity period). If this parameter is not specified, the original value is retained. If an empty string is explicitly passed, the value is reset to securityFirst. If this parameter is set to businessFirst, HandshakeFailBypassTtl must be greater than 0.</p>
+         * <p>The processing policy after a TLS handshake failure. Valid values: securityFirst (prioritizes security and disconnects the session) and businessFirst (prioritizes business and does not perform TLS offloading for subsequent requests within the bypass validity period). If this parameter is not specified, the original value is retained. If an empty string is explicitly passed, the value is reset to securityFirst. If this parameter is set to businessFirst, HandshakeFailBypassTtl must be greater than 0.</p>
          * 
          * <strong>example:</strong>
          * <p>businessFirst</p>
@@ -328,7 +363,23 @@ public class UpdateTlsInspectRuleRequest extends Request {
         }
 
         /**
-         * <p>The consistency verification mode between the SNI and the server certificate. Valid values: disable (disables verification), enable (returns the SAN information in the certificate to the client when inconsistent), and strict (disconnects the session when inconsistent). If this parameter is not specified, the original value is retained. If an empty string is explicitly passed, the value is reset to disable. If this parameter is set to strict, CertVerifyMode must be set to enable.</p>
+         * <p>The TLS inspection pattern. Valid values: </p>
+         * <ul>
+         * <li><strong>offload</strong>: TLS uninstall and decryption inspection (default).</li>
+         * <li><strong>certOnly</strong>: Inspects only the certificate and does not decrypt service traffic.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>offload</p>
+         */
+        public Builder inspectMode(String inspectMode) {
+            this.putQueryParameter("InspectMode", inspectMode);
+            this.inspectMode = inspectMode;
+            return this;
+        }
+
+        /**
+         * <p>The consistency verification mode between the Server Name Indication (SNI) and the server certificate. Valid values: disable (disables verification), enable (returns the Subject Alternative Name (SAN) information in the certificate to the client if they are inconsistent), and strict (disconnects the session if they are inconsistent). If this parameter is not specified, the original value is retained. If an empty string is explicitly passed, the value is reset to disable. If this parameter is set to strict, CertVerifyMode must be set to enable.</p>
          * 
          * <strong>example:</strong>
          * <p>strict</p>
@@ -340,7 +391,7 @@ public class UpdateTlsInspectRuleRequest extends Request {
         }
 
         /**
-         * <p>The description of the policy, which can be up to 256 bytes in length.</p>
+         * <p>The description of the policy. The maximum length is 256 bytes.</p>
          * 
          * <strong>example:</strong>
          * <p>Description1</p>
@@ -368,7 +419,7 @@ public class UpdateTlsInspectRuleRequest extends Request {
         }
 
         /**
-         * <p>The policy name, which can be up to 256 bytes in length.</p>
+         * <p>The Policy Name. The maximum length is 256 bytes.</p>
          * 
          * <strong>example:</strong>
          * <p>Name1</p>

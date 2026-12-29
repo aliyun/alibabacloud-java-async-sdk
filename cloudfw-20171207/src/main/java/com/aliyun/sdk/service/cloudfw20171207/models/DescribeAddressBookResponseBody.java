@@ -106,7 +106,7 @@ public class DescribeAddressBookResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The list of address books.</p>
+         * <p>The address books.</p>
          */
         public Builder acls(java.util.List<Acls> acls) {
             this.acls = acls;
@@ -216,7 +216,7 @@ public class DescribeAddressBookResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The key of the pod label in the ACK cluster.</p>
+             * <p>The key of the ACK cluster pod label.</p>
              * 
              * <strong>example:</strong>
              * <p>app</p>
@@ -227,7 +227,7 @@ public class DescribeAddressBookResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The value of the pod label in the ACK cluster.</p>
+             * <p>The value of the ACK cluster pod label.</p>
              * 
              * <strong>example:</strong>
              * <p>storage-operator</p>
@@ -297,7 +297,7 @@ public class DescribeAddressBookResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The address information of the address book.</p>
+             * <p>The address information in the address book.</p>
              * 
              * <strong>example:</strong>
              * <p>192.168.0.1/32</p>
@@ -308,7 +308,7 @@ public class DescribeAddressBookResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The description of the individual address.</p>
+             * <p>The single address description.</p>
              * 
              * <strong>example:</strong>
              * <p>Single Address Description</p>
@@ -573,7 +573,7 @@ public class DescribeAddressBookResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The asset type: AIGatewayEIP.</p>
+             * <p>The AIGatewayEIP asset type.</p>
              * 
              * <strong>example:</strong>
              * <p>false</p>
@@ -584,7 +584,7 @@ public class DescribeAddressBookResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The asset type: AlbEIP.</p>
+             * <p>The AlbEIP asset type.</p>
              * 
              * <strong>example:</strong>
              * <p>false</p>
@@ -595,7 +595,7 @@ public class DescribeAddressBookResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The asset type: ApigEIP.</p>
+             * <p>The ApigEIP asset type.</p>
              * 
              * <strong>example:</strong>
              * <p>false</p>
@@ -606,7 +606,7 @@ public class DescribeAddressBookResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The asset type: BastionHostEgressIP.</p>
+             * <p>The BastionHostEgressIP asset type.</p>
              * 
              * <strong>example:</strong>
              * <p>false</p>
@@ -617,7 +617,7 @@ public class DescribeAddressBookResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The asset type: BastionHostIP.</p>
+             * <p>The BastionHostIP asset type.</p>
              * 
              * <strong>example:</strong>
              * <p>false</p>
@@ -628,7 +628,7 @@ public class DescribeAddressBookResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The asset type: BastionHostIngressIP.</p>
+             * <p>The BastionHostIngressIP asset type.</p>
              * 
              * <strong>example:</strong>
              * <p>false</p>
@@ -639,7 +639,7 @@ public class DescribeAddressBookResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The asset type: EIP.</p>
+             * <p>The EIP asset type.</p>
              * 
              * <strong>example:</strong>
              * <p>false</p>
@@ -650,7 +650,7 @@ public class DescribeAddressBookResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The asset type: EcsEIP.</p>
+             * <p>The EcsEIP asset type.</p>
              * 
              * <strong>example:</strong>
              * <p>false</p>
@@ -661,7 +661,7 @@ public class DescribeAddressBookResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The asset type: EcsPublicIP.</p>
+             * <p>The EcsPublicIP asset type.</p>
              * 
              * <strong>example:</strong>
              * <p>false</p>
@@ -672,7 +672,7 @@ public class DescribeAddressBookResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The asset type: EniEIP.</p>
+             * <p>The EniEIP asset type.</p>
              * 
              * <strong>example:</strong>
              * <p>false</p>
@@ -683,7 +683,7 @@ public class DescribeAddressBookResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The asset type: GaEIP.</p>
+             * <p>The GaEIP asset type.</p>
              * 
              * <strong>example:</strong>
              * <p>false</p>
@@ -694,7 +694,7 @@ public class DescribeAddressBookResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The asset type: HAVIP.</p>
+             * <p>The HAVIP asset type.</p>
              * 
              * <strong>example:</strong>
              * <p>false</p>
@@ -705,7 +705,7 @@ public class DescribeAddressBookResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The asset type: NatEIP.</p>
+             * <p>The NatEIP asset type.</p>
              * 
              * <strong>example:</strong>
              * <p>false</p>
@@ -716,7 +716,7 @@ public class DescribeAddressBookResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The asset type: NatPublicIP.</p>
+             * <p>The NatPublicIP asset type.</p>
              * 
              * <strong>example:</strong>
              * <p>false</p>
@@ -727,7 +727,7 @@ public class DescribeAddressBookResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The asset type: NlbEIP.</p>
+             * <p>The NlbEIP asset type.</p>
              * 
              * <strong>example:</strong>
              * <p>false</p>
@@ -738,7 +738,7 @@ public class DescribeAddressBookResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The asset type: SlbEIP.</p>
+             * <p>The SlbEIP asset type.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -749,7 +749,7 @@ public class DescribeAddressBookResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The asset type: SlbPublicIP.</p>
+             * <p>The SlbPublicIP asset type.</p>
              * 
              * <strong>example:</strong>
              * <p>false</p>
@@ -897,7 +897,7 @@ public class DescribeAddressBookResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The asset type: AIGatewayEIPv6.</p>
+             * <p>The AIGatewayEIPv6 asset type.</p>
              * 
              * <strong>example:</strong>
              * <p>false</p>
@@ -908,7 +908,7 @@ public class DescribeAddressBookResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The asset type: AlbIPv6.</p>
+             * <p>The AlbIPv6 asset type.</p>
              * 
              * <strong>example:</strong>
              * <p>false</p>
@@ -919,7 +919,7 @@ public class DescribeAddressBookResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The asset type: ApigEIPv6.</p>
+             * <p>The ApigEIPv6 asset type.</p>
              * 
              * <strong>example:</strong>
              * <p>false</p>
@@ -930,7 +930,7 @@ public class DescribeAddressBookResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The asset type: EcsIPv6.</p>
+             * <p>The EcsIPv6 asset type.</p>
              * 
              * <strong>example:</strong>
              * <p>false</p>
@@ -941,7 +941,7 @@ public class DescribeAddressBookResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The asset type: EniEIPv6.</p>
+             * <p>The EniEIPv6 asset type.</p>
              * 
              * <strong>example:</strong>
              * <p>false</p>
@@ -952,7 +952,7 @@ public class DescribeAddressBookResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The asset type: GaEIPv6.</p>
+             * <p>The GaEIPv6 asset type.</p>
              * 
              * <strong>example:</strong>
              * <p>false</p>
@@ -963,7 +963,7 @@ public class DescribeAddressBookResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The asset type: NlbIPv6.</p>
+             * <p>The NlbIPv6 asset type.</p>
              * 
              * <strong>example:</strong>
              * <p>false</p>
@@ -974,7 +974,7 @@ public class DescribeAddressBookResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The asset type: SlbIPv6.</p>
+             * <p>The SlbIPv6 asset type.</p>
              * 
              * <strong>example:</strong>
              * <p>false</p>
@@ -1119,7 +1119,7 @@ public class DescribeAddressBookResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The region ID of the asset.</p>
+             * <p>The ID of the asset region.</p>
              * 
              * <strong>example:</strong>
              * <p>all</p>
@@ -1508,7 +1508,7 @@ public class DescribeAddressBookResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The list of pod labels in the ACK cluster.</p>
+             * <p>The list of ACK cluster pod labels.</p>
              */
             public Builder ackLabels(java.util.List<AckLabels> ackLabels) {
                 this.ackLabels = ackLabels;
@@ -1516,7 +1516,7 @@ public class DescribeAddressBookResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The list of pod namespaces in the ACK cluster.</p>
+             * <p>The list of ACK cluster pod namespaces.</p>
              */
             public Builder ackNamespaces(java.util.List<String> ackNamespaces) {
                 this.ackNamespaces = ackNamespaces;
@@ -1524,7 +1524,31 @@ public class DescribeAddressBookResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The address list of the address book.</p>
+             * <p>The list of addresses in the address book.</p>
+             * <p>When GroupType is <code>port</code>:</p>
+             * <ul>
+             * <li>Elements are uniformly formatted as <code>start port/end port</code>. A single port is returned as an identical range. For example, if you enter <code>443</code>, <code>443/443</code> is returned. If you enter <code>80</code>, <code>80/80</code> is returned, regardless of whether a range format was used during input.</li>
+             * <li>Elements are returned in ascending order of start ports. <strong>The order is not guaranteed to match the input order</strong>. Multiple ranges with the same start port are returned adjacently, and their relative order is not guaranteed by the API.</li>
+             * <li>Equivalent formats (such as <code>80</code> and <code>80/80</code>) are deduplicated, and only one entry is returned.</li>
+             * </ul>
+             * <p>Input and readback comparison examples:</p>
+             * <table>
+             * <thead>
+             * <tr>
+             * <th>Input AddressList</th>
+             * <th>Returned AddressList</th>
+             * </tr>
+             * </thead>
+             * <tbody><tr>
+             * <td><code>443,8100/8110</code></td>
+             * <td><code>[&quot;443/443&quot;,&quot;8100/8110&quot;]</code></td>
+             * </tr>
+             * <tr>
+             * <td><code>8100/8110,443,9,1000,80,80/80,80/90</code></td>
+             * <td><code>[&quot;9/9&quot;,&quot;80/80&quot;,&quot;80/90&quot;,&quot;443/443&quot;,&quot;1000/1000&quot;,&quot;8100/8110&quot;]</code></td>
+             * </tr>
+             * </tbody></table>
+             * <p>When comparing port sets, callers must use set semantics (ignore element order and normalize single ports to the <code>start/end</code> format before comparison). Do not rely on element order or original formats. Otherwise, differences may be detected even when the content remains unchanged.</p>
              */
             public Builder addressList(java.util.List<String> addressList) {
                 this.addressList = addressList;
@@ -1543,7 +1567,7 @@ public class DescribeAddressBookResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The address list of the address book that includes descriptions for individual addresses.</p>
+             * <p>The list of addresses with single address descriptions in the address book.</p>
              */
             public Builder addresses(java.util.List<Addresses> addresses) {
                 this.addresses = addresses;
@@ -1551,7 +1575,7 @@ public class DescribeAddressBookResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The list of member accounts for the asset address book.</p>
+             * <p>The list of member accounts in the asset address book.</p>
              */
             public Builder assetMemberUids(java.util.List<Long> assetMemberUids) {
                 this.assetMemberUids = assetMemberUids;
@@ -1567,11 +1591,7 @@ public class DescribeAddressBookResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the public IP addresses of ECS instances that match new tags are automatically added to the address book. Valid values:</p>
-             * <ul>
-             * <li><strong>0</strong>: The public IP addresses are not automatically added.</li>
-             * <li><strong>1</strong>: The public IP addresses are automatically added.</li>
-             * </ul>
+             * <p>Specifies whether to automatically add the public IP addresses of ECS instances that match new tags to the address book. This includes newly purchased ECS instances with tags configured and ECS instances with modified tags.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -1637,7 +1657,7 @@ public class DescribeAddressBookResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The region of the ACK cluster connector to which the address book belongs when GroupType is an ACK address book.</p>
+             * <p>The region of the ACK cluster connector to which the address book belongs when GroupType is set to an ACK address book.</p>
              * 
              * <strong>example:</strong>
              * <p>cn-beijing</p>
@@ -1656,11 +1676,7 @@ public class DescribeAddressBookResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The relationship between multiple ECS tags. Valid values:</p>
-             * <ul>
-             * <li><strong>or</strong>: The relationship between multiple tags is OR. The public IP address of an ECS instance that matches any tag is added to the address book.</li>
-             * <li><strong>and</strong>: The relationship between multiple tags is AND. The public IP address of an ECS instance that matches all tags is added to the address book.</li>
-             * </ul>
+             * <p>The relationship between multiple ECS tags.</p>
              * 
              * <strong>example:</strong>
              * <p>and</p>

@@ -67,7 +67,7 @@ public class CreateTlsInspectRuleResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The ID of the request.</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>0DC783F1-B3A7-578D-8A63-*****</p>

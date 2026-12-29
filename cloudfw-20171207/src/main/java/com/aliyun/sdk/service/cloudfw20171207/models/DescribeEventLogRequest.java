@@ -39,6 +39,10 @@ public class DescribeEventLogRequest extends Request {
     private String firewallType;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("HandleRes")
+    private String handleRes;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("Lang")
     private String lang;
 
@@ -87,6 +91,7 @@ public class DescribeEventLogRequest extends Request {
         this.dstIP = builder.dstIP;
         this.endTime = builder.endTime;
         this.firewallType = builder.firewallType;
+        this.handleRes = builder.handleRes;
         this.lang = builder.lang;
         this.logType = builder.logType;
         this.pageSize = builder.pageSize;
@@ -145,6 +150,13 @@ public class DescribeEventLogRequest extends Request {
      */
     public String getFirewallType() {
         return this.firewallType;
+    }
+
+    /**
+     * @return handleRes
+     */
+    public String getHandleRes() {
+        return this.handleRes;
     }
 
     /**
@@ -223,6 +235,7 @@ public class DescribeEventLogRequest extends Request {
         private String dstIP; 
         private String endTime; 
         private String firewallType; 
+        private String handleRes; 
         private String lang; 
         private String logType; 
         private String pageSize; 
@@ -245,6 +258,7 @@ public class DescribeEventLogRequest extends Request {
             this.dstIP = request.dstIP;
             this.endTime = request.endTime;
             this.firewallType = request.firewallType;
+            this.handleRes = request.handleRes;
             this.lang = request.lang;
             this.logType = request.logType;
             this.pageSize = request.pageSize;
@@ -265,17 +279,17 @@ public class DescribeEventLogRequest extends Request {
          * <li><strong>3</strong>: Brute-force attack.</li>
          * <li><strong>4</strong>: Scan.</li>
          * <li><strong>5</strong>: Other.</li>
-         * <li><strong>6</strong>: Information leak.</li>
+         * <li><strong>6</strong>: Information leakage.</li>
          * <li><strong>7</strong>: DoS attack.</li>
          * <li><strong>8</strong>: Overflow attack.</li>
          * <li><strong>9</strong>: Web attack.</li>
          * <li><strong>10</strong>: Trojan backdoor.</li>
-         * <li><strong>11</strong>: Virus and worm.</li>
+         * <li><strong>11</strong>: Virus or worm.</li>
          * <li><strong>12</strong>: Mining behavior.</li>
          * <li><strong>13</strong>: Reverse shell.</li>
          * </ul>
          * <blockquote>
-         * <p>If you do not specify this parameter, events of all attack types are queried.</p>
+         * <p>If you do not specify this parameter, all attack types are queried.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -288,7 +302,7 @@ public class DescribeEventLogRequest extends Request {
         }
 
         /**
-         * <p>The page number.</p>
+         * <p>The page number for a paged query.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -300,7 +314,7 @@ public class DescribeEventLogRequest extends Request {
         }
 
         /**
-         * <p>The destination IP address to query. If you specify this parameter, the intrusion prevention events that involve this destination IP address are queried.</p>
+         * <p>The destination IP address to query. If you specify this parameter, the system queries intrusion prevention events that involve this destination IP address.</p>
          * 
          * <strong>example:</strong>
          * <p>10.0.XX.XX</p>
@@ -328,7 +342,7 @@ public class DescribeEventLogRequest extends Request {
          * <p>The type of Cloud Firewall. Valid values:</p>
          * <ul>
          * <li><strong>VpcFirewall</strong>: VPC firewall.</li>
-         * <li><strong>InternetFirewall</strong> (default): Internet border firewall.</li>
+         * <li><strong>InternetFirewall</strong> (default): Internet firewall.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -341,6 +355,18 @@ public class DescribeEventLogRequest extends Request {
         public Builder firewallType(String firewallType) {
             this.putQueryParameter("FirewallType", firewallType);
             this.firewallType = firewallType;
+            return this;
+        }
+
+        /**
+         * <p>Filters logs precisely by TLS handshake result. This parameter takes effect only when LogType is set to tls and is ignored for other types. Valid values: bypass, alert, and failed. If you do not specify this parameter, records of the bypass, alert, and failed types are returned. Normal traffic with a successful handshake (success) is not returned.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>pass</p>
+         */
+        public Builder handleRes(String handleRes) {
+            this.putQueryParameter("HandleRes", handleRes);
+            this.handleRes = handleRes;
             return this;
         }
 
@@ -369,7 +395,7 @@ public class DescribeEventLogRequest extends Request {
         }
 
         /**
-         * <p>The number of entries to return on each page.</p>
+         * <p>The number of entries to return per page.</p>
          * <p>Default value: <strong>6</strong>, which indicates that 6 entries are returned on each page. Maximum value: <strong>10</strong>.</p>
          * 
          * <strong>example:</strong>
@@ -400,7 +426,7 @@ public class DescribeEventLogRequest extends Request {
          * <li><strong>2</strong>: Block.</li>
          * </ul>
          * <blockquote>
-         * <p>If you do not specify this parameter, events in all defense statuses are queried.</p>
+         * <p>If you do not specify this parameter, all defense statuses are queried.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -438,7 +464,7 @@ public class DescribeEventLogRequest extends Request {
         }
 
         /**
-         * <p>The source IP address to query. If you specify this parameter, the intrusion prevention events that involve this source IP address are queried.</p>
+         * <p>The source IP address to query. If you specify this parameter, the system queries intrusion prevention events that involve this source IP address.</p>
          * 
          * <strong>example:</strong>
          * <p>47.92.x.x</p>

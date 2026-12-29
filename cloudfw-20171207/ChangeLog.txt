@@ -1,3 +1,6 @@
+2026-12-29 Version: 10.0.5
+- Generated java-async 2017-12-07 for Cloudfw.
+
 2026-12-15 Version: 10.0.4
 - Generated java-async 2017-12-07 for Cloudfw.
 

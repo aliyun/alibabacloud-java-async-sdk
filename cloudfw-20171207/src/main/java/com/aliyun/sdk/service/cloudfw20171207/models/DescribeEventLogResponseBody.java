@@ -140,6 +140,15 @@ public class DescribeEventLogResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("DstPort")
         private Integer dstPort;
 
+        @com.aliyun.core.annotation.NameInMap("HandleMsg")
+        private String handleMsg;
+
+        @com.aliyun.core.annotation.NameInMap("HandleRes")
+        private String handleRes;
+
+        @com.aliyun.core.annotation.NameInMap("HandshakeMsg")
+        private String handshakeMsg;
+
         @com.aliyun.core.annotation.NameInMap("HitContent")
         private String hitContent;
 
@@ -204,6 +213,9 @@ public class DescribeEventLogResponseBody extends TeaModel {
             this.direction = builder.direction;
             this.dstIP = builder.dstIP;
             this.dstPort = builder.dstPort;
+            this.handleMsg = builder.handleMsg;
+            this.handleRes = builder.handleRes;
+            this.handshakeMsg = builder.handshakeMsg;
             this.hitContent = builder.hitContent;
             this.hitType = builder.hitType;
             this.ipProtocol = builder.ipProtocol;
@@ -273,6 +285,27 @@ public class DescribeEventLogResponseBody extends TeaModel {
          */
         public Integer getDstPort() {
             return this.dstPort;
+        }
+
+        /**
+         * @return handleMsg
+         */
+        public String getHandleMsg() {
+            return this.handleMsg;
+        }
+
+        /**
+         * @return handleRes
+         */
+        public String getHandleRes() {
+            return this.handleRes;
+        }
+
+        /**
+         * @return handshakeMsg
+         */
+        public String getHandshakeMsg() {
+            return this.handshakeMsg;
         }
 
         /**
@@ -415,6 +448,9 @@ public class DescribeEventLogResponseBody extends TeaModel {
             private String direction; 
             private String dstIP; 
             private Integer dstPort; 
+            private String handleMsg; 
+            private String handleRes; 
+            private String handshakeMsg; 
             private String hitContent; 
             private String hitType; 
             private String ipProtocol; 
@@ -445,6 +481,9 @@ public class DescribeEventLogResponseBody extends TeaModel {
                 this.direction = model.direction;
                 this.dstIP = model.dstIP;
                 this.dstPort = model.dstPort;
+                this.handleMsg = model.handleMsg;
+                this.handleRes = model.handleRes;
+                this.handshakeMsg = model.handshakeMsg;
                 this.hitContent = model.hitContent;
                 this.hitType = model.hitType;
                 this.ipProtocol = model.ipProtocol;
@@ -483,7 +522,7 @@ public class DescribeEventLogResponseBody extends TeaModel {
              * <li><strong>SSH</strong></li>
              * <li><strong>SSL</strong></li>
              * <li><strong>VNC</strong></li>
-             * <li><strong>ANY</strong> (all application types)</li>
+             * <li><strong>ANY</strong>: All application types.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -513,12 +552,12 @@ public class DescribeEventLogResponseBody extends TeaModel {
              * <li><strong>3</strong>: Brute-force attack.</li>
              * <li><strong>4</strong>: Scan.</li>
              * <li><strong>5</strong>: Other.</li>
-             * <li><strong>6</strong>: Information leak.</li>
+             * <li><strong>6</strong>: Information leakage.</li>
              * <li><strong>7</strong>: DoS attack.</li>
              * <li><strong>8</strong>: Overflow attack.</li>
              * <li><strong>9</strong>: Web attack.</li>
              * <li><strong>10</strong>: Trojan backdoor.</li>
-             * <li><strong>11</strong>: Virus and worm.</li>
+             * <li><strong>11</strong>: Virus or worm.</li>
              * <li><strong>12</strong>: Mining behavior.</li>
              * <li><strong>13</strong>: Reverse shell.</li>
              * </ul>
@@ -569,7 +608,40 @@ public class DescribeEventLogResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The matched content.</p>
+             * <p>The TLS handshake result. This parameter is returned only when LogType is set to tls. Valid values: bypass, alert, and failed.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>failed</p>
+             */
+            public Builder handleMsg(String handleMsg) {
+                this.handleMsg = handleMsg;
+                return this;
+            }
+
+            /**
+             * <p>The TLS handshake result. This parameter is returned only when LogType is set to tls. Valid values: bypass, alert, and failed.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>failed</p>
+             */
+            public Builder handleRes(String handleRes) {
+                this.handleRes = handleRes;
+                return this;
+            }
+
+            /**
+             * <p>The TLS handshake result. This parameter is returned only when LogType is set to tls. Valid values: bypass, alert, and failed.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>failed</p>
+             */
+            public Builder handshakeMsg(String handshakeMsg) {
+                this.handshakeMsg = handshakeMsg;
+                return this;
+            }
+
+            /**
+             * <p>The hit content.</p>
              * 
              * <strong>example:</strong>
              * <p><a href="http://www.example.com">www.example.com</a></p>
@@ -580,7 +652,7 @@ public class DescribeEventLogResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The match type.</p>
+             * <p>The hit type.</p>
              * 
              * <strong>example:</strong>
              * <p>domain</p>
@@ -666,7 +738,7 @@ public class DescribeEventLogResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The Server Name Indication (SNI) used when the TLS connection is established.</p>
+             * <p>The SNI used when the TLS connection is established.</p>
              * 
              * <strong>example:</strong>
              * <p><a href="http://www.example.com">www.example.com</a></p>
@@ -732,7 +804,7 @@ public class DescribeEventLogResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The TLS handshake result. For example, success indicates that the handshake is successful.</p>
+             * <p>The TLS handshake result. For example, success indicates a successful handshake.</p>
              * 
              * <strong>example:</strong>
              * <p>success</p>
@@ -776,11 +848,11 @@ public class DescribeEventLogResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The severity level of the intrusion prevention event. Valid values:</p>
+             * <p>The security level of the intrusion prevention event. Valid values:</p>
              * <ul>
-             * <li><strong>1</strong>: Low.</li>
-             * <li><strong>2</strong>: Medium.</li>
-             * <li><strong>3</strong>: High.</li>
+             * <li><strong>1</strong>: Low risk.</li>
+             * <li><strong>2</strong>: Medium risk.</li>
+             * <li><strong>3</strong>: High risk.</li>
              * </ul>
              * 
              * <strong>example:</strong>

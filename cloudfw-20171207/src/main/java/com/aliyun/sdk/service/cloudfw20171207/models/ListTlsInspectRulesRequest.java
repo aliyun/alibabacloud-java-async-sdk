@@ -26,6 +26,10 @@ public class ListTlsInspectRulesRequest extends Request {
     private Integer currentPage;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("InspectMode")
+    private String inspectMode;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("PageSize")
     private Integer pageSize;
 
@@ -57,6 +61,7 @@ public class ListTlsInspectRulesRequest extends Request {
         super(builder);
         this.associationStatus = builder.associationStatus;
         this.currentPage = builder.currentPage;
+        this.inspectMode = builder.inspectMode;
         this.pageSize = builder.pageSize;
         this.source = builder.source;
         this.tlsInspectRuleDescription = builder.tlsInspectRuleDescription;
@@ -91,6 +96,13 @@ public class ListTlsInspectRulesRequest extends Request {
      */
     public Integer getCurrentPage() {
         return this.currentPage;
+    }
+
+    /**
+     * @return inspectMode
+     */
+    public String getInspectMode() {
+        return this.inspectMode;
     }
 
     /**
@@ -145,6 +157,7 @@ public class ListTlsInspectRulesRequest extends Request {
     public static final class Builder extends Request.Builder<ListTlsInspectRulesRequest, Builder> {
         private String associationStatus; 
         private Integer currentPage; 
+        private String inspectMode; 
         private Integer pageSize; 
         private String source; 
         private String tlsInspectRuleDescription; 
@@ -161,6 +174,7 @@ public class ListTlsInspectRulesRequest extends Request {
             super(request);
             this.associationStatus = request.associationStatus;
             this.currentPage = request.currentPage;
+            this.inspectMode = request.inspectMode;
             this.pageSize = request.pageSize;
             this.source = request.source;
             this.tlsInspectRuleDescription = request.tlsInspectRuleDescription;
@@ -171,7 +185,7 @@ public class ListTlsInspectRulesRequest extends Request {
         } 
 
         /**
-         * <p>The firewall association status of the TLS inspection policy. Valid values:</p>
+         * <p>The association status of the firewall for the TLS inspection policy. Valid values:</p>
          * <ul>
          * <li><strong>associated</strong>: Associated.</li>
          * <li><strong>unassociated</strong>: Unassociated.</li>
@@ -187,7 +201,7 @@ public class ListTlsInspectRulesRequest extends Request {
         }
 
         /**
-         * <p>The page number for paging during a paged query. Default value: 1.</p>
+         * <p>The page number for the paging query. Default value: 1.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -199,7 +213,24 @@ public class ListTlsInspectRulesRequest extends Request {
         }
 
         /**
-         * <p>The Settings for paging in a paged query, specifying the number of entries to return on each page. Default value: 20, which indicates 20 entries per page. Maximum value: 50.</p>
+         * <p>The TLS inspection mode. Valid values:</p>
+         * <ul>
+         * <li><strong>offload</strong>: TLS offload decryption inspection (default).</li>
+         * <li><strong>certOnly</strong>: Certificate inspection only. Service traffic is not decrypted.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>offload</p>
+         */
+        public Builder inspectMode(String inspectMode) {
+            this.putQueryParameter("InspectMode", inspectMode);
+            this.inspectMode = inspectMode;
+            return this;
+        }
+
+        /**
+         * <p>The settings for the number of entries to return per page in a paging query.</p>
+         * <p>Default value: 20, which indicates 20 entries per page. Maximum value: 50.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
