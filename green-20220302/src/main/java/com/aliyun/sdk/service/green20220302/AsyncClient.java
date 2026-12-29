@@ -184,7 +184,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>If the API involves fees, add the bold text &quot;<strong>Make sure that you fully understand the billing methods and <a href="https://www.aliyun.com/price/product#/ecs/detail">pricing</a> of the XXX product before you call this API operation.</strong>&quot; as the first sentence.</p>
+     * <p>If the API involves charges, add the bold text &quot;<strong>Make sure that you fully understand the billing methods and pricing of the XXX service before you call this API.</strong>&quot; as the first sentence, where &quot;pricing&quot; is a hyperlink to <a href="https://www.aliyun.com/price/product#/ecs/detail">https://www.aliyun.com/price/product#/ecs/detail</a>.</p>
      * 
      * @param request the request parameters of MultiModalGuardAsyncResult  MultiModalGuardAsyncResultRequest
      * @return MultiModalGuardAsyncResultResponse

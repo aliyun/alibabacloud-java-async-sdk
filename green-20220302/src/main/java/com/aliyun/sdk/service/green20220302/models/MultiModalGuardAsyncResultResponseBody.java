@@ -231,7 +231,7 @@ public class MultiModalGuardAsyncResultResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The confidence score. The value ranges from 0 to 100 and is accurate to two decimal places.</p>
+             * <p>The confidence score. Valid values: 0 to 100. The score is accurate to two decimal places.</p>
              * 
              * <strong>example:</strong>
              * <p>90</p>
@@ -402,12 +402,12 @@ public class MultiModalGuardAsyncResultResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The moderation suggestion. Valid values:</p>
+             * <p>The moderation suggestion.</p>
              * <ul>
              * <li>block: Block.</li>
              * <li>pass: Pass.</li>
-             * <li>watch: Monitor.</li>
-             * <li>mask: Redact.</li>
+             * <li>watch: Watch.</li>
+             * <li>mask: Mask.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -424,7 +424,7 @@ public class MultiModalGuardAsyncResultResponseBody extends TeaModel {
              * <li>contentModeration: Content compliance detection.</li>
              * <li>promptAttack: Prompt attack detection.</li>
              * <li>sensitiveData: Sensitive content detection.</li>
-             * <li>modelHallucination: Model hallucination detection.</li>
+             * <li>modelHallucination: Model hallucination.</li>
              * <li>maliciousFile: Malicious file detection.</li>
              * </ul>
              * 
@@ -578,12 +578,12 @@ public class MultiModalGuardAsyncResultResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The moderation suggestion. Valid values:</p>
+             * <p>The moderation suggestion.</p>
              * <ul>
              * <li>block: Block.</li>
              * <li>pass: Pass.</li>
-             * <li>watch: Monitor.</li>
-             * <li>mask: Redact.</li>
+             * <li>watch: Watch.</li>
+             * <li>mask: Mask.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -817,7 +817,7 @@ public class MultiModalGuardAsyncResultResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The confidence score. The value ranges from 0 to 100 and is accurate to two decimal places.</p>
+             * <p>The confidence score. Valid values: 0 to 100. The score is accurate to two decimal places.</p>
              * 
              * <strong>example:</strong>
              * <p>80</p>
@@ -988,12 +988,12 @@ public class MultiModalGuardAsyncResultResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The moderation suggestion. Valid values:</p>
+             * <p>The moderation suggestion.</p>
              * <ul>
              * <li>block: Block.</li>
              * <li>pass: Pass.</li>
-             * <li>watch: Monitor.</li>
-             * <li>mask: Redact.</li>
+             * <li>watch: Watch.</li>
+             * <li>mask: Mask.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1010,7 +1010,7 @@ public class MultiModalGuardAsyncResultResponseBody extends TeaModel {
              * <li>contentModeration: Content compliance detection.</li>
              * <li>promptAttack: Prompt attack detection.</li>
              * <li>sensitiveData: Sensitive content detection.</li>
-             * <li>modelHallucination: Model hallucination detection.</li>
+             * <li>modelHallucination: Model hallucination.</li>
              * <li>maliciousFile: Malicious file detection.</li>
              * </ul>
              * 
@@ -1177,7 +1177,7 @@ public class MultiModalGuardAsyncResultResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The frame offset.</p>
+             * <p>The frame capture position.</p>
              * 
              * <strong>example:</strong>
              * <p>1.5</p>
@@ -1188,12 +1188,12 @@ public class MultiModalGuardAsyncResultResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The moderation suggestion. Valid values:</p>
+             * <p>The moderation suggestion.</p>
              * <ul>
              * <li>block: Block.</li>
              * <li>pass: Pass.</li>
-             * <li>watch: Monitor.</li>
-             * <li>mask: Redact.</li>
+             * <li>watch: Watch.</li>
+             * <li>mask: Mask.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1318,12 +1318,12 @@ public class MultiModalGuardAsyncResultResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The moderation suggestion. Valid values:</p>
+             * <p>The moderation suggestion.</p>
              * <ul>
              * <li>block: Block.</li>
              * <li>pass: Pass.</li>
-             * <li>watch: Monitor.</li>
-             * <li>mask: Redact.</li>
+             * <li>watch: Watch.</li>
+             * <li>mask: Mask.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1347,9 +1347,222 @@ public class MultiModalGuardAsyncResultResponseBody extends TeaModel {
      *
      * <p>MultiModalGuardAsyncResultResponseBody</p>
      */
+    public static class RedactionSegments extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("EndFrame")
+        private Long endFrame;
+
+        @com.aliyun.core.annotation.NameInMap("EndTime")
+        private Double endTime;
+
+        @com.aliyun.core.annotation.NameInMap("SegmentId")
+        private String segmentId;
+
+        @com.aliyun.core.annotation.NameInMap("StartFrame")
+        private Long startFrame;
+
+        @com.aliyun.core.annotation.NameInMap("StartTime")
+        private Double startTime;
+
+        private RedactionSegments(Builder builder) {
+            this.endFrame = builder.endFrame;
+            this.endTime = builder.endTime;
+            this.segmentId = builder.segmentId;
+            this.startFrame = builder.startFrame;
+            this.startTime = builder.startTime;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static RedactionSegments create() {
+            return builder().build();
+        }
+
+        /**
+         * @return endFrame
+         */
+        public Long getEndFrame() {
+            return this.endFrame;
+        }
+
+        /**
+         * @return endTime
+         */
+        public Double getEndTime() {
+            return this.endTime;
+        }
+
+        /**
+         * @return segmentId
+         */
+        public String getSegmentId() {
+            return this.segmentId;
+        }
+
+        /**
+         * @return startFrame
+         */
+        public Long getStartFrame() {
+            return this.startFrame;
+        }
+
+        /**
+         * @return startTime
+         */
+        public Double getStartTime() {
+            return this.startTime;
+        }
+
+        public static final class Builder {
+            private Long endFrame; 
+            private Double endTime; 
+            private String segmentId; 
+            private Long startFrame; 
+            private Double startTime; 
+
+            private Builder() {
+            } 
+
+            private Builder(RedactionSegments model) {
+                this.endFrame = model.endFrame;
+                this.endTime = model.endTime;
+                this.segmentId = model.segmentId;
+                this.startFrame = model.startFrame;
+                this.startTime = model.startTime;
+            } 
+
+            /**
+             * <p>The end frame number of the redaction segment.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>883</p>
+             */
+            public Builder endFrame(Long endFrame) {
+                this.endFrame = endFrame;
+                return this;
+            }
+
+            /**
+             * <p>The end time of the redaction segment in seconds.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>29.0</p>
+             */
+            public Builder endTime(Double endTime) {
+                this.endTime = endTime;
+                return this;
+            }
+
+            /**
+             * <p>The ID of the redaction segment.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>seg_0001</p>
+             */
+            public Builder segmentId(String segmentId) {
+                this.segmentId = segmentId;
+                return this;
+            }
+
+            /**
+             * <p>The start frame number of the redaction segment.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>853</p>
+             */
+            public Builder startFrame(Long startFrame) {
+                this.startFrame = startFrame;
+                return this;
+            }
+
+            /**
+             * <p>The start time of the redaction segment in seconds.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>28.0</p>
+             */
+            public Builder startTime(Double startTime) {
+                this.startTime = startTime;
+                return this;
+            }
+
+            public RedactionSegments build() {
+                return new RedactionSegments(this);
+            } 
+
+        } 
+
+    }
+    /**
+     * 
+     * {@link MultiModalGuardAsyncResultResponseBody} extends {@link TeaModel}
+     *
+     * <p>MultiModalGuardAsyncResultResponseBody</p>
+     */
+    public static class Video extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("Fps")
+        private Integer fps;
+
+        private Video(Builder builder) {
+            this.fps = builder.fps;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static Video create() {
+            return builder().build();
+        }
+
+        /**
+         * @return fps
+         */
+        public Integer getFps() {
+            return this.fps;
+        }
+
+        public static final class Builder {
+            private Integer fps; 
+
+            private Builder() {
+            } 
+
+            private Builder(Video model) {
+                this.fps = model.fps;
+            } 
+
+            /**
+             * <p>The frames per second (FPS) of the video.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>30</p>
+             */
+            public Builder fps(Integer fps) {
+                this.fps = fps;
+                return this;
+            }
+
+            public Video build() {
+                return new Video(this);
+            } 
+
+        } 
+
+    }
+    /**
+     * 
+     * {@link MultiModalGuardAsyncResultResponseBody} extends {@link TeaModel}
+     *
+     * <p>MultiModalGuardAsyncResultResponseBody</p>
+     */
     public static class RedactResult extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("ProcessType")
         private String processType;
+
+        @com.aliyun.core.annotation.NameInMap("RedactionSegments")
+        private java.util.List<RedactionSegments> redactionSegments;
 
         @com.aliyun.core.annotation.NameInMap("ResultOssBucketName")
         private String resultOssBucketName;
@@ -1369,14 +1582,19 @@ public class MultiModalGuardAsyncResultResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("Status")
         private String status;
 
+        @com.aliyun.core.annotation.NameInMap("Video")
+        private Video video;
+
         private RedactResult(Builder builder) {
             this.processType = builder.processType;
+            this.redactionSegments = builder.redactionSegments;
             this.resultOssBucketName = builder.resultOssBucketName;
             this.resultOssObjectName = builder.resultOssObjectName;
             this.resultOssRegionId = builder.resultOssRegionId;
             this.resultUrl = builder.resultUrl;
             this.sourceUrl = builder.sourceUrl;
             this.status = builder.status;
+            this.video = builder.video;
         }
 
         public static Builder builder() {
@@ -1392,6 +1610,13 @@ public class MultiModalGuardAsyncResultResponseBody extends TeaModel {
          */
         public String getProcessType() {
             return this.processType;
+        }
+
+        /**
+         * @return redactionSegments
+         */
+        public java.util.List<RedactionSegments> getRedactionSegments() {
+            return this.redactionSegments;
         }
 
         /**
@@ -1436,26 +1661,37 @@ public class MultiModalGuardAsyncResultResponseBody extends TeaModel {
             return this.status;
         }
 
+        /**
+         * @return video
+         */
+        public Video getVideo() {
+            return this.video;
+        }
+
         public static final class Builder {
             private String processType; 
+            private java.util.List<RedactionSegments> redactionSegments; 
             private String resultOssBucketName; 
             private String resultOssObjectName; 
             private String resultOssRegionId; 
             private String resultUrl; 
             private String sourceUrl; 
             private String status; 
+            private Video video; 
 
             private Builder() {
             } 
 
             private Builder(RedactResult model) {
                 this.processType = model.processType;
+                this.redactionSegments = model.redactionSegments;
                 this.resultOssBucketName = model.resultOssBucketName;
                 this.resultOssObjectName = model.resultOssObjectName;
                 this.resultOssRegionId = model.resultOssRegionId;
                 this.resultUrl = model.resultUrl;
                 this.sourceUrl = model.sourceUrl;
                 this.status = model.status;
+                this.video = model.video;
             } 
 
             /**
@@ -1466,6 +1702,14 @@ public class MultiModalGuardAsyncResultResponseBody extends TeaModel {
              */
             public Builder processType(String processType) {
                 this.processType = processType;
+                return this;
+            }
+
+            /**
+             * <p>The list of specific time periods for masking. If the storage budget is exceeded, the earlier prefixes are retained.</p>
+             */
+            public Builder redactionSegments(java.util.List<RedactionSegments> redactionSegments) {
+                this.redactionSegments = redactionSegments;
                 return this;
             }
 
@@ -1514,7 +1758,7 @@ public class MultiModalGuardAsyncResultResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The source URL before redaction.</p>
+             * <p>The URL before redaction.</p>
              * 
              * <strong>example:</strong>
              * <p><a href="https://XX">https://XX</a></p>
@@ -1532,6 +1776,14 @@ public class MultiModalGuardAsyncResultResponseBody extends TeaModel {
              */
             public Builder status(String status) {
                 this.status = status;
+                return this;
+            }
+
+            /**
+             * <p>The media information of the redacted output. This field is returned only when the measured frame rate is valid.</p>
+             */
+            public Builder video(Video video) {
+                this.video = video;
                 return this;
             }
 
@@ -1660,7 +1912,7 @@ public class MultiModalGuardAsyncResultResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The segmented results of audio moderation.</p>
+             * <p>The audio moderation segment results.</p>
              */
             public Builder audioResult(AudioResult audioResult) {
                 this.audioResult = audioResult;
@@ -1668,7 +1920,7 @@ public class MultiModalGuardAsyncResultResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The value of dataId passed in the API request. If this parameter is not passed in the request, this field is not returned.</p>
+             * <p>The value of the dataId parameter passed in the API request. This field is not returned if the parameter is not passed in the request.</p>
              * 
              * <strong>example:</strong>
              * <p>data1234</p>
@@ -1706,12 +1958,12 @@ public class MultiModalGuardAsyncResultResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The suggestion. Valid values:</p>
+             * <p>The suggestion.</p>
              * <ul>
              * <li>block: Block.</li>
              * <li>pass: Pass.</li>
-             * <li>watch: Monitor.</li>
-             * <li>mask: Redact.</li>
+             * <li>watch: Watch.</li>
+             * <li>mask: Mask.</li>
              * </ul>
              * 
              * <strong>example:</strong>
