@@ -41,6 +41,9 @@ public class GetAgentSpaceResponseBody extends TeaModel {
     @com.aliyun.core.annotation.NameInMap("requestId")
     private String requestId;
 
+    @com.aliyun.core.annotation.NameInMap("resourceGroupId")
+    private String resourceGroupId;
+
     @com.aliyun.core.annotation.NameInMap("slsProject")
     private String slsProject;
 
@@ -59,6 +62,7 @@ public class GetAgentSpaceResponseBody extends TeaModel {
         this.mseNamespace = builder.mseNamespace;
         this.regionId = builder.regionId;
         this.requestId = builder.requestId;
+        this.resourceGroupId = builder.resourceGroupId;
         this.slsProject = builder.slsProject;
         this.tags = builder.tags;
         this.updateTime = builder.updateTime;
@@ -133,6 +137,13 @@ public class GetAgentSpaceResponseBody extends TeaModel {
     }
 
     /**
+     * @return resourceGroupId
+     */
+    public String getResourceGroupId() {
+        return this.resourceGroupId;
+    }
+
+    /**
      * @return slsProject
      */
     public String getSlsProject() {
@@ -162,6 +173,7 @@ public class GetAgentSpaceResponseBody extends TeaModel {
         private MseNamespace mseNamespace; 
         private String regionId; 
         private String requestId; 
+        private String resourceGroupId; 
         private String slsProject; 
         private java.util.List<Tags> tags; 
         private String updateTime; 
@@ -178,6 +190,7 @@ public class GetAgentSpaceResponseBody extends TeaModel {
             this.mseNamespace = model.mseNamespace;
             this.regionId = model.regionId;
             this.requestId = model.requestId;
+            this.resourceGroupId = model.resourceGroupId;
             this.slsProject = model.slsProject;
             this.tags = model.tags;
             this.updateTime = model.updateTime;
@@ -266,6 +279,17 @@ public class GetAgentSpaceResponseBody extends TeaModel {
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
+            return this;
+        }
+
+        /**
+         * <p>The ID of the resource group.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>rg-acfmzmhzoaad5oq</p>
+         */
+        public Builder resourceGroupId(String resourceGroupId) {
+            this.resourceGroupId = resourceGroupId;
             return this;
         }
 
@@ -375,7 +399,7 @@ public class GetAgentSpaceResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The attach type of the MSE namespace. AutoCreated indicates automatic creation by AgentLoop. UserSelected indicates that you select and attach an existing namespace when creating the AgentSpace.</p>
+             * <p>The attach type of the MSE namespace. AutoCreated indicates automatic creation by AgentLoop. UserSelected indicates that an existing namespace is selected and attached when the AgentSpace is created.</p>
              * 
              * <strong>example:</strong>
              * <p>AutoCreated</p>

@@ -60,7 +60,7 @@ public class GetLoopieAgentRequest extends Request {
         } 
 
         /**
-         * <p>The business name of the Loopie assistant to query. Currently, this parameter is fixed to agentloop_bot.</p>
+         * <p>The business name of the Loopie assistant to query. Currently, set this parameter to agentloop_bot.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

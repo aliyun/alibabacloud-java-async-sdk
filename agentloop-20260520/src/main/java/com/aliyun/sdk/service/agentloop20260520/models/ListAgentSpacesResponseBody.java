@@ -106,7 +106,7 @@ public class ListAgentSpacesResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The AgentSpaces information.</p>
+         * <p>The AgentSpace information.</p>
          */
         public Builder agentSpaces(java.util.List<AgentSpaces> agentSpaces) {
             this.agentSpaces = agentSpaces;
@@ -125,7 +125,7 @@ public class ListAgentSpacesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The pagination token. This parameter is empty if no next page exists.</p>
+         * <p>The pagination token. This parameter is empty if there is no next page.</p>
          * 
          * <strong>example:</strong>
          * <p>b5754ef15c784abc8696d82790d2985c</p>
@@ -229,7 +229,7 @@ public class ListAgentSpacesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The attach method for the MSE namespace. AutoCreated indicates automatic creation by AgentLoop. UserSelected indicates that an existing namespace is selected and attached when the AgentSpace is created.</p>
+             * <p>The binding method of the MSE namespace. AutoCreated indicates that the namespace is automatically created by AgentLoop. UserSelected indicates that an existing namespace is selected and bound during the creation of the AgentSpace.</p>
              * 
              * <strong>example:</strong>
              * <p>AutoCreated</p>
@@ -374,6 +374,9 @@ public class ListAgentSpacesResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("regionId")
         private String regionId;
 
+        @com.aliyun.core.annotation.NameInMap("resourceGroupId")
+        private String resourceGroupId;
+
         @com.aliyun.core.annotation.NameInMap("slsProject")
         private String slsProject;
 
@@ -390,6 +393,7 @@ public class ListAgentSpacesResponseBody extends TeaModel {
             this.description = builder.description;
             this.mseNamespace = builder.mseNamespace;
             this.regionId = builder.regionId;
+            this.resourceGroupId = builder.resourceGroupId;
             this.slsProject = builder.slsProject;
             this.tags = builder.tags;
             this.updateTime = builder.updateTime;
@@ -446,6 +450,13 @@ public class ListAgentSpacesResponseBody extends TeaModel {
         }
 
         /**
+         * @return resourceGroupId
+         */
+        public String getResourceGroupId() {
+            return this.resourceGroupId;
+        }
+
+        /**
          * @return slsProject
          */
         public String getSlsProject() {
@@ -473,6 +484,7 @@ public class ListAgentSpacesResponseBody extends TeaModel {
             private String description; 
             private MseNamespace mseNamespace; 
             private String regionId; 
+            private String resourceGroupId; 
             private String slsProject; 
             private java.util.List<Tags> tags; 
             private String updateTime; 
@@ -487,6 +499,7 @@ public class ListAgentSpacesResponseBody extends TeaModel {
                 this.description = model.description;
                 this.mseNamespace = model.mseNamespace;
                 this.regionId = model.regionId;
+                this.resourceGroupId = model.resourceGroupId;
                 this.slsProject = model.slsProject;
                 this.tags = model.tags;
                 this.updateTime = model.updateTime;
@@ -557,6 +570,17 @@ public class ListAgentSpacesResponseBody extends TeaModel {
             }
 
             /**
+             * <p>The resource group ID.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>rg-aek65sd6g6cmnhi</p>
+             */
+            public Builder resourceGroupId(String resourceGroupId) {
+                this.resourceGroupId = resourceGroupId;
+                return this;
+            }
+
+            /**
              * <p>The name of the Simple Log Service project.</p>
              * 
              * <strong>example:</strong>
@@ -568,7 +592,7 @@ public class ListAgentSpacesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Returns only AgentSpace tags that are active in the current region and match the local instance. An empty array is returned when it is confirmed that no tags exist. This field is omitted for entries in other regions, inactive entries, or entries that do not match the local instance. Omission of this field does not indicate the absence of tags.</p>
+             * <p>Returns only the tags of AgentSpaces that are active in the current region and match the local instance. The value is an empty array if it is confirmed that no tags exist. This field is omitted for entries in other regions, inactive entries, or entries that do not match the local instance. The omission of this field does not indicate the absence of tags.</p>
              * 
              * <strong>example:</strong>
              * <p>[{&quot;key&quot;:&quot;env&quot;,&quot;value&quot;:&quot;test&quot;}]</p>

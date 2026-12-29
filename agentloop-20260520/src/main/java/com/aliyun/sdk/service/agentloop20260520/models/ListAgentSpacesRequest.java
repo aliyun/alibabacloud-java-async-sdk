@@ -34,6 +34,10 @@ public class ListAgentSpacesRequest extends Request {
     private String regionId;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("resourceGroupId")
+    private String resourceGroupId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("tag")
     private java.util.List<Tag> tag;
 
@@ -43,6 +47,7 @@ public class ListAgentSpacesRequest extends Request {
         this.maxResults = builder.maxResults;
         this.nextToken = builder.nextToken;
         this.regionId = builder.regionId;
+        this.resourceGroupId = builder.resourceGroupId;
         this.tag = builder.tag;
     }
 
@@ -88,6 +93,13 @@ public class ListAgentSpacesRequest extends Request {
     }
 
     /**
+     * @return resourceGroupId
+     */
+    public String getResourceGroupId() {
+        return this.resourceGroupId;
+    }
+
+    /**
      * @return tag
      */
     public java.util.List<Tag> getTag() {
@@ -99,6 +111,7 @@ public class ListAgentSpacesRequest extends Request {
         private Integer maxResults; 
         private String nextToken; 
         private String regionId; 
+        private String resourceGroupId; 
         private java.util.List<Tag> tag; 
 
         private Builder() {
@@ -111,6 +124,7 @@ public class ListAgentSpacesRequest extends Request {
             this.maxResults = request.maxResults;
             this.nextToken = request.nextToken;
             this.regionId = request.regionId;
+            this.resourceGroupId = request.resourceGroupId;
             this.tag = request.tag;
         } 
 
@@ -163,7 +177,19 @@ public class ListAgentSpacesRequest extends Request {
         }
 
         /**
-         * <p>Filters only active AgentSpaces in the current region. Multiple conditions are combined with AND, and keys must be unique. Omitting the value matches the existence of the key, and an empty character string is an exact match for an empty value. An empty array is equivalent to not using label filtering and retains the original cross-region resources.</p>
+         * <p>The resource group ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>rg-aek6mczl453i6ny</p>
+         */
+        public Builder resourceGroupId(String resourceGroupId) {
+            this.putQueryParameter("resourceGroupId", resourceGroupId);
+            this.resourceGroupId = resourceGroupId;
+            return this;
+        }
+
+        /**
+         * <p>Filters only active AgentSpaces in the current region. Multiple conditions are combined with the AND operator, and keys cannot be repeated. If the value is omitted, the filter matches the existence of the key. An empty character string is an exact match for an empty value. An empty array is equivalent to not using tag filtering and retains the original cross-region resources.</p>
          * 
          * <strong>example:</strong>
          * <p>[{&quot;key&quot;:&quot;env&quot;,&quot;value&quot;:&quot;test&quot;}]</p>

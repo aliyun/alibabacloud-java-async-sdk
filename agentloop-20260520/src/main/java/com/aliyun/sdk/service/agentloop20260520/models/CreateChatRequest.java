@@ -129,7 +129,7 @@ public class CreateChatRequest extends Request {
         } 
 
         /**
-         * <p>The action type. Set to create to send a new message (default), reconnect to reconnect to a running conversation, stop to stop generation, or interact to submit interaction results and continue execution.</p>
+         * <p>The operation type. create sends a new message (default), reconnect reconnects to a running conversation, stop stops generation, and interact submits interaction results and continues execution.</p>
          * 
          * <strong>example:</strong>
          * <p>create</p>
@@ -141,7 +141,7 @@ public class CreateChatRequest extends Request {
         }
 
         /**
-         * <p><strong>[Deprecated]</strong> Use name.</p>
+         * <p><strong>[Deprecated]</strong> Use name instead.</p>
          * 
          * <strong>example:</strong>
          * <p>agentloop_bot</p>
@@ -153,7 +153,7 @@ public class CreateChatRequest extends Request {
         }
 
         /**
-         * <p>The messages to be sent in this request. When the action is create, you must pass at least one user text message. For other actions, you do not need to send messages repeatedly.</p>
+         * <p>The messages to be sent in this request. At least one user text message must be provided when the action is create. You do not need to resend messages for other operations.</p>
          * 
          * <strong>example:</strong>
          * <p>[{&quot;role&quot;:&quot;user&quot;,&quot;contents&quot;:[{&quot;type&quot;:&quot;text&quot;,&quot;value&quot;:&quot;List the datasets in the current workspace&quot;}]}]</p>
@@ -165,7 +165,7 @@ public class CreateChatRequest extends Request {
         }
 
         /**
-         * <p>The business name of the Loopie assistant. Currently, set this parameter to agentloop_bot, which must be the same as the name used when creating the conversation.</p>
+         * <p>The business name of the Loopie assistant. Currently, this parameter is fixed to agentloop_bot and must be the same as the name used when creating the session.</p>
          * 
          * <strong>example:</strong>
          * <p>agentloop_bot</p>
@@ -177,7 +177,7 @@ public class CreateChatRequest extends Request {
         }
 
         /**
-         * <p>The conversation ID. Required when using a global assistant.</p>
+         * <p>The session ID. Required when using the global assistant.</p>
          * 
          * <strong>example:</strong>
          * <p>thread-abc123</p>
@@ -189,7 +189,7 @@ public class CreateChatRequest extends Request {
         }
 
         /**
-         * <p>The conversation variables. This parameter can be omitted for regular conversations. The server automatically uses the workspace and region bound to the conversation. If you specify agentspace or region, they must match the conversation. Otherwise, a 403 error is returned. When the action is interact, pass the interaction results serialized as a JSON string through userInteractive.</p>
+         * <p>The conversation variables. This parameter can be omitted for regular conversations. The server automatically uses the workspace and region bound to the session. If you specify agentspace or region, the values must match those of the session. Otherwise, a 403 error is returned. When the action is interact, pass the interaction result serialized as a JSON string by using userInteractive.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;agentspace&quot;:&quot;demo-space&quot;,&quot;region&quot;:&quot;cn-beijing&quot;}</p>
@@ -389,7 +389,7 @@ public class CreateChatRequest extends Request {
             }
 
             /**
-             * <p>The role of the sender. Set this parameter to user when sending a user message.</p>
+             * <p>The role of the sender. Set this parameter to user when sending user messages.</p>
              * 
              * <strong>example:</strong>
              * <p>user</p>

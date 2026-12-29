@@ -217,7 +217,7 @@ public class CreateLoopieArtifactUploadTokenResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The expiration time of the upload credential. The value is a UNIX timestamp in seconds.</p>
+         * <p>The expiration time of the upload credential, which is a UNIX timestamp in seconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1796115900</p>

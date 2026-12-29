@@ -119,7 +119,10 @@ public class CreateLoopieAgentResponseBody extends TeaModel {
         } 
 
         /**
-         * createdAt.
+         * <p>The time when the agent was created. This field may be omitted in the creation response. You can call GetLoopieAgent to query it.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2026-12-01T08:00:00Z</p>
          */
         public Builder createdAt(String createdAt) {
             this.createdAt = createdAt;
@@ -127,7 +130,10 @@ public class CreateLoopieAgentResponseBody extends TeaModel {
         }
 
         /**
-         * description.
+         * <p>The description submitted in the current request. After a repeated creation, you can call GetLoopieAgent to query the saved description.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>AgentLoop global assistant</p>
          */
         public Builder description(String description) {
             this.description = description;
@@ -135,7 +141,10 @@ public class CreateLoopieAgentResponseBody extends TeaModel {
         }
 
         /**
-         * name.
+         * <p>The business name of the Loopie assistant. This name is used when creating a session.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>agentloop_bot</p>
          */
         public Builder name(String name) {
             this.name = name;
@@ -143,7 +152,10 @@ public class CreateLoopieAgentResponseBody extends TeaModel {
         }
 
         /**
-         * requestId.
+         * <p>The unique identifier of the request, which is used for troubleshooting.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>7B6B5D4C-3F28-4AE2-9BCF-98B4A7A3C211</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -151,7 +163,10 @@ public class CreateLoopieAgentResponseBody extends TeaModel {
         }
 
         /**
-         * updatedAt.
+         * <p>The time when the agent was last updated. This field may be omitted in the creation response. You can call GetLoopieAgent to query it.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2026-12-01T09:00:00Z</p>
          */
         public Builder updatedAt(String updatedAt) {
             this.updatedAt = updatedAt;
@@ -159,7 +174,10 @@ public class CreateLoopieAgentResponseBody extends TeaModel {
         }
 
         /**
-         * userId.
+         * <p>The ID of the Alibaba Cloud account to which the agent belongs.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1234567890123456</p>
          */
         public Builder userId(String userId) {
             this.userId = userId;

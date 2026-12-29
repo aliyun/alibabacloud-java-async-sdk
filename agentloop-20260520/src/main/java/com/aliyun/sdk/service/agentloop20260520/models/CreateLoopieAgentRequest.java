@@ -73,7 +73,10 @@ public class CreateLoopieAgentRequest extends Request {
         } 
 
         /**
-         * description.
+         * <p>The description of the agent. The existing description is not updated when you repeatedly create the agent.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>AgentLoop global assistant</p>
          */
         public Builder description(String description) {
             this.putBodyParameter("description", description);
@@ -82,7 +85,10 @@ public class CreateLoopieAgentRequest extends Request {
         }
 
         /**
-         * name.
+         * <p>The business name of the Loopie assistant. This parameter is required. Set this parameter to agentloop_bot.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>agentloop_bot</p>
          */
         public Builder name(String name) {
             this.putBodyParameter("name", name);

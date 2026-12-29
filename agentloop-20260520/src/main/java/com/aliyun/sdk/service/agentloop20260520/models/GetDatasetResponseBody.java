@@ -208,7 +208,7 @@ public class GetDatasetResponseBody extends TeaModel {
         }
 
         /**
-         * <p>复制自数据广场时的开源许可证与来源归属快照信息。</p>
+         * <p>The snapshot information of the open-source license and source attribution when copied from the data marketplace.</p>
          */
         public Builder attribution(Attribution attribution) {
             this.attribution = attribution;
@@ -216,7 +216,7 @@ public class GetDatasetResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The time when the resource was created in RFC 3339 format.</p>
+         * <p>The time when the resource was created, in RFC 3339 format.</p>
          * <p>Use the UTC time format: yyyy-MM-ddTHH:mm:ssZ</p>
          * 
          * <strong>example:</strong>
@@ -285,7 +285,7 @@ public class GetDatasetResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the request.</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>D17DE39E-6C62-50E3-9EB7-FDE41BB0D43D</p>
@@ -330,7 +330,7 @@ public class GetDatasetResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The time when the resource was last updated in RFC 3339 format.</p>
+         * <p>The time when the resource was last updated, in RFC 3339 format.</p>
          * <p>Use the UTC time format: yyyy-MM-ddTHH:mm:ssZ</p>
          * 
          * <strong>example:</strong>
@@ -504,7 +504,10 @@ public class GetDatasetResponseBody extends TeaModel {
             } 
 
             /**
-             * author.
+             * <p>The author or publisher of the dataset.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Datacurve AI</p>
              */
             public Builder author(String author) {
                 this.author = author;
@@ -512,7 +515,10 @@ public class GetDatasetResponseBody extends TeaModel {
             }
 
             /**
-             * catalogId.
+             * <p>The ID of the source entry in the data marketplace.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>deepswe</p>
              */
             public Builder catalogId(String catalogId) {
                 this.catalogId = catalogId;
@@ -520,7 +526,10 @@ public class GetDatasetResponseBody extends TeaModel {
             }
 
             /**
-             * license.
+             * <p>The SPDX identifier of the open-source license.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Apache-2.0</p>
              */
             public Builder license(String license) {
                 this.license = license;
@@ -528,7 +537,10 @@ public class GetDatasetResponseBody extends TeaModel {
             }
 
             /**
-             * licenseText.
+             * <p>The full text of the open-source license.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Apache License, Version 2.0</p>
              */
             public Builder licenseText(String licenseText) {
                 this.licenseText = licenseText;
@@ -536,7 +548,10 @@ public class GetDatasetResponseBody extends TeaModel {
             }
 
             /**
-             * name.
+             * <p>The name of the source dataset.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>DeepSWE</p>
              */
             public Builder name(String name) {
                 this.name = name;
@@ -544,7 +559,10 @@ public class GetDatasetResponseBody extends TeaModel {
             }
 
             /**
-             * notice.
+             * <p>The content of the open-source attribution notice.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>DeepSWE by Datacurve AI, licensed under Apache-2.0</p>
              */
             public Builder notice(String notice) {
                 this.notice = notice;
@@ -552,7 +570,10 @@ public class GetDatasetResponseBody extends TeaModel {
             }
 
             /**
-             * releaseId.
+             * <p>The version identifier of the source dataset.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>2026-12-21</p>
              */
             public Builder releaseId(String releaseId) {
                 this.releaseId = releaseId;
@@ -560,7 +581,10 @@ public class GetDatasetResponseBody extends TeaModel {
             }
 
             /**
-             * sha256.
+             * <p>The SHA-256 checksum of the source data package.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef</p>
              */
             public Builder sha256(String sha256) {
                 this.sha256 = sha256;
@@ -568,7 +592,10 @@ public class GetDatasetResponseBody extends TeaModel {
             }
 
             /**
-             * sourceUrl.
+             * <p>The URL of the upstream open-source repository.</p>
+             * 
+             * <strong>example:</strong>
+             * <p><a href="https://github.com/datacurve-ai/deep-swe">https://github.com/datacurve-ai/deep-swe</a></p>
              */
             public Builder sourceUrl(String sourceUrl) {
                 this.sourceUrl = sourceUrl;
@@ -576,7 +603,10 @@ public class GetDatasetResponseBody extends TeaModel {
             }
 
             /**
-             * variantId.
+             * <p>The variant identifier of the source dataset.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>sample-20</p>
              */
             public Builder variantId(String variantId) {
                 this.variantId = variantId;

@@ -88,7 +88,7 @@ public class GetLoopieThreadRequest extends Request {
         }
 
         /**
-         * <p>The session ID. You can obtain this ID from the response of CreateLoopieThread or ListLoopieThreads.</p>
+         * <p>The thread ID. You can obtain this ID from the response of CreateLoopieThread or ListLoopieThreads.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

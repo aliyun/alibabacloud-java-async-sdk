@@ -103,7 +103,7 @@ public class GetLoopieThreadDataRequest extends Request {
         } 
 
         /**
-         * <p>The business name of the Loopie assistant. Currently, set this parameter to agentloop_bot.</p>
+         * <p>The business name of the Loopie assistant. Set this parameter to agentloop_bot.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

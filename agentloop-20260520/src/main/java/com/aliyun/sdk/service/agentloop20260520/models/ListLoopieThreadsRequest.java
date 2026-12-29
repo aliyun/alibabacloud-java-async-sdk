@@ -172,7 +172,7 @@ public class ListLoopieThreadsRequest extends Request {
         } 
 
         /**
-         * <p>The business name of the Loopie assistant. Set this parameter to agentloop_bot.</p>
+         * <p>The business name of the Loopie assistant. Currently, set this parameter to agentloop_bot.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -221,7 +221,7 @@ public class ListLoopieThreadsRequest extends Request {
         }
 
         /**
-         * <p>The pagination token. Omit this parameter in the first query. In subsequent queries, pass the nextToken value from the previous response and keep the filter conditions unchanged.</p>
+         * <p>The pagination token. Omit this parameter in the first query. For subsequent queries, pass the nextToken value from the previous response and keep the filter conditions unchanged.</p>
          * 
          * <strong>example:</strong>
          * <p>token-example-001</p>
