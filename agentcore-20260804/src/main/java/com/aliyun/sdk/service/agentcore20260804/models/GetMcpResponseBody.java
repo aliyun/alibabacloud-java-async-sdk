@@ -237,7 +237,7 @@ public class GetMcpResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Required for virtual MCPs. The definition digest obtained from the ListMcpTools operation or the validation result of the source MCP. The client passes this value back as is without calculating it. This value is used only to manually update the validation baseline and does not freeze the runtime schema.</p>
+             * <p>Required for virtual MCP: the SHA-256 definition digest returned by ListMcpTools or validation results.</p>
              * 
              * <strong>example:</strong>
              * <p>e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855</p>
@@ -248,7 +248,7 @@ public class GetMcpResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Required for virtual MCPs. The name of the source tool.</p>
+             * <p>Required for virtual MCP: the source tool name.</p>
              * 
              * <strong>example:</strong>
              * <p>get-current-time</p>
@@ -318,7 +318,7 @@ public class GetMcpResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Required for virtual MCPs. The ID of the source MCP in the current workspace.</p>
+             * <p>Required for virtual MCP: the source MCP ID of the current workspace.</p>
              * 
              * <strong>example:</strong>
              * <p>mcp-server-source-1</p>
@@ -329,7 +329,7 @@ public class GetMcpResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Required for virtual MCPs. The manually selected tools. Specify at least one tool for each source, up to 100 tools across all sources.</p>
+             * <p>Required for virtual MCP: the manually selected tools. At least one tool must be selected per source, and up to 100 tools can be selected across all sources.</p>
              */
             public Builder tools(java.util.List<Tools> tools) {
                 this.tools = tools;
@@ -383,7 +383,7 @@ public class GetMcpResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Required for virtual MCPs. Specify 1 to 10 different source MCPs.</p>
+             * <p>The source MCPs selected by the virtual MCP.</p>
              */
             public Builder sources(java.util.List<Sources> sources) {
                 this.sources = sources;
@@ -450,7 +450,7 @@ public class GetMcpResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The API key used to verify MCP callers.</p>
+             * <p>The API key used to authenticate the MCP caller.</p>
              * 
              * <strong>example:</strong>
              * <p>example-api-key</p>
@@ -461,7 +461,7 @@ public class GetMcpResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the request header that carries the API key.</p>
+             * <p>The name of the request header that carries the API Key.</p>
              * 
              * <strong>example:</strong>
              * <p>X-API-Key</p>
@@ -662,7 +662,7 @@ public class GetMcpResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the authentication scheme.</p>
+             * <p>The authentication scheme ID.</p>
              * 
              * <strong>example:</strong>
              * <p>mcp-1234567890abcdef</p>
@@ -719,6 +719,9 @@ public class GetMcpResponseBody extends TeaModel {
      * <p>GetMcpResponseBody</p>
      */
     public static class Auth extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("authenticationType")
+        private String authenticationType;
+
         @com.aliyun.core.annotation.NameInMap("codePackage")
         private CodePackage codePackage;
 
@@ -731,11 +734,16 @@ public class GetMcpResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("httpToMcp")
         private java.util.List<HttpToMcp> httpToMcp;
 
+        @com.aliyun.core.annotation.NameInMap("oauth2CredentialId")
+        private String oauth2CredentialId;
+
         private Auth(Builder builder) {
+            this.authenticationType = builder.authenticationType;
             this.codePackage = builder.codePackage;
             this.directProxy = builder.directProxy;
             this.enabled = builder.enabled;
             this.httpToMcp = builder.httpToMcp;
+            this.oauth2CredentialId = builder.oauth2CredentialId;
         }
 
         public static Builder builder() {
@@ -744,6 +752,13 @@ public class GetMcpResponseBody extends TeaModel {
 
         public static Auth create() {
             return builder().build();
+        }
+
+        /**
+         * @return authenticationType
+         */
+        public String getAuthenticationType() {
+            return this.authenticationType;
         }
 
         /**
@@ -774,24 +789,46 @@ public class GetMcpResponseBody extends TeaModel {
             return this.httpToMcp;
         }
 
+        /**
+         * @return oauth2CredentialId
+         */
+        public String getOauth2CredentialId() {
+            return this.oauth2CredentialId;
+        }
+
         public static final class Builder {
+            private String authenticationType; 
             private CodePackage codePackage; 
             private DirectProxy directProxy; 
             private Boolean enabled; 
             private java.util.List<HttpToMcp> httpToMcp; 
+            private String oauth2CredentialId; 
 
             private Builder() {
             } 
 
             private Builder(Auth model) {
+                this.authenticationType = model.authenticationType;
                 this.codePackage = model.codePackage;
                 this.directProxy = model.directProxy;
                 this.enabled = model.enabled;
                 this.httpToMcp = model.httpToMcp;
+                this.oauth2CredentialId = model.oauth2CredentialId;
             } 
 
             /**
-             * <p>The caller API key authentication configuration for the code-deployed MCP.</p>
+             * <p>The authentication method for direct connection.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>OAUTH2</p>
+             */
+            public Builder authenticationType(String authenticationType) {
+                this.authenticationType = authenticationType;
+                return this;
+            }
+
+            /**
+             * <p>The caller API Key authentication configuration for code deployment MCP.</p>
              */
             public Builder codePackage(CodePackage codePackage) {
                 this.codePackage = codePackage;
@@ -799,7 +836,7 @@ public class GetMcpResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The authentication configuration for the direct proxy.</p>
+             * <p>The authentication configuration for direct proxy.</p>
              */
             public Builder directProxy(DirectProxy directProxy) {
                 this.directProxy = directProxy;
@@ -815,10 +852,21 @@ public class GetMcpResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The list of authentication configurations for HTTP_TO_MCP.</p>
+             * <p>The list of HTTP-to-MCP authentication configurations.</p>
              */
             public Builder httpToMcp(java.util.List<HttpToMcp> httpToMcp) {
                 this.httpToMcp = httpToMcp;
+                return this;
+            }
+
+            /**
+             * <p>The ID of the OAuth2 credential.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>cred-123456789d3c4efbbc7db5677856744a</p>
+             */
+            public Builder oauth2CredentialId(String oauth2CredentialId) {
+                this.oauth2CredentialId = oauth2CredentialId;
                 return this;
             }
 
@@ -898,7 +946,7 @@ public class GetMcpResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The ID of the AgentCore credential referenced when mode is set to CREDENTIAL.</p>
+             * <p>The AgentCore credential referenced when the mode is CREDENTIAL.</p>
              * 
              * <strong>example:</strong>
              * <p>credential-id</p>
@@ -917,7 +965,7 @@ public class GetMcpResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The access control mode. ANONYMOUS indicates anonymous access, and CREDENTIAL indicates the use of AgentCore access credentials.</p>
+             * <p>The access control mode. ANONYMOUS indicates anonymous access. CREDENTIAL indicates the use of AgentCore access credentials.</p>
              * 
              * <strong>example:</strong>
              * <p>CREDENTIAL</p>
@@ -1013,7 +1061,7 @@ public class GetMcpResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Specifies whether authorization is enabled.</p>
+             * <p>Specifies whether to enable authorization.</p>
              */
             public Builder authorizationEnabled(Boolean authorizationEnabled) {
                 this.authorizationEnabled = authorizationEnabled;
@@ -1021,7 +1069,7 @@ public class GetMcpResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ARN of the credential provider.</p>
+             * <p>The credential provider ARN.</p>
              * 
              * <strong>example:</strong>
              * <p>acs:agentidentity:cn-hangzhou:1234567890123456:provider/example</p>
@@ -1032,7 +1080,7 @@ public class GetMcpResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the credential provider.</p>
+             * <p>The credential provider type.</p>
              * 
              * <strong>example:</strong>
              * <p>oauth2</p>
@@ -1043,7 +1091,7 @@ public class GetMcpResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Specifies whether Agent identity is enabled.</p>
+             * <p>Specifies whether to enable agent identity.</p>
              */
             public Builder enabled(Boolean enabled) {
                 this.enabled = enabled;
@@ -1168,7 +1216,7 @@ public class GetMcpResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The code package runtime. Valid values: python3.13, nodejs22, and java17.</p>
+             * <p>The runtime environment for the code package, such as python3.13, nodejs22, or java17.</p>
              * 
              * <strong>example:</strong>
              * <p>python3.13</p>
@@ -1179,7 +1227,7 @@ public class GetMcpResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the OSS bucket that belongs to the current Alibaba Cloud account, is in the same region as the workspace, and starts with agentcore-. This prefix matches the default oss:GetObject authorization scope of AliyunServiceRoleForAgentCore. This parameter must be provided together with ossObjectName and is mutually exclusive with codePackageToken. Explicitly specifying this parameter during an update triggers a new deployment generation. The value is returned as-is in queries, and the platform does not store a copy.</p>
+             * <p>The name of the customer-owned OSS bucket.</p>
              * 
              * <strong>example:</strong>
              * <p>agentcore-my-bucket-hz</p>
@@ -1190,7 +1238,7 @@ public class GetMcpResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The relative object key of the ZIP code package in the customer-owned OSS bucket in the same region. The key must end with .zip and cannot start with / or . This parameter must be provided together with ossBucketName. Explicitly specifying this parameter during an update triggers a new deployment generation. The value is returned as-is in queries.</p>
+             * <p>The object key of the code package in the customer-owned OSS bucket.</p>
              * 
              * <strong>example:</strong>
              * <p>mcp/releases/server-v1.zip</p>
@@ -1260,7 +1308,7 @@ public class GetMcpResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The image registry password. The password is encrypted and stored on the server, and is not returned in query responses. Omit this field during updates to retain the existing password.</p>
+             * <p>The password for the image registry.</p>
              * 
              * <strong>example:</strong>
              * <p>example-password</p>
@@ -1271,7 +1319,7 @@ public class GetMcpResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The image registry username.</p>
+             * <p>The username for the image registry.</p>
              * 
              * <strong>example:</strong>
              * <p>puller</p>
@@ -1341,12 +1389,7 @@ public class GetMcpResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Specifies whether to skip the verification of the image registry TLS certificate. Valid values:</p>
-             * <ul>
-             * <li>true: The verification is skipped.</li>
-             * <li>false: The verification is not skipped.
-             * Default value: false.</li>
-             * </ul>
+             * <p>Specifies whether to skip certificate verification.</p>
              * 
              * <strong>example:</strong>
              * <p>false</p>
@@ -1357,7 +1400,7 @@ public class GetMcpResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The Base64-encoded root CA certificate of the image registry, used to verify self-signed certificates.</p>
+             * <p>The root certificate.</p>
              * 
              * <strong>example:</strong>
              * <p>LS0tLS1CRUdJTi...</p>
@@ -1440,7 +1483,7 @@ public class GetMcpResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The ID of the security group used to pull images.</p>
+             * <p>The ID of the security group.</p>
              * 
              * <strong>example:</strong>
              * <p>sg-example</p>
@@ -1451,7 +1494,7 @@ public class GetMcpResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the vSwitch used to pull images.</p>
+             * <p>The ID of the vSwitch.</p>
              * 
              * <strong>example:</strong>
              * <p>vsw-example</p>
@@ -1462,7 +1505,7 @@ public class GetMcpResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the VPC where the image registry is located.</p>
+             * <p>VPC ID</p>
              * 
              * <strong>example:</strong>
              * <p>vpc-example</p>
@@ -1545,7 +1588,7 @@ public class GetMcpResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The image registry authentication configuration. Specify this field when the image registry requires username and password authentication.</p>
+             * <p>The authentication configuration for the image registry.</p>
              */
             public Builder authConfig(AuthConfig authConfig) {
                 this.authConfig = authConfig;
@@ -1553,7 +1596,7 @@ public class GetMcpResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The TLS certificate verification configuration for the image registry.</p>
+             * <p>The certificate configuration for the image registry.</p>
              */
             public Builder certConfig(CertConfig certConfig) {
                 this.certConfig = certConfig;
@@ -1561,7 +1604,7 @@ public class GetMcpResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The network configuration for image pulling. Specify this field only when the image registry is accessible only within a VPC. Function Compute (FC) pulls images through this network.</p>
+             * <p>The network configuration for pulling images.</p>
              */
             public Builder networkConfig(NetworkConfig networkConfig) {
                 this.networkConfig = networkConfig;
@@ -1706,7 +1749,7 @@ public class GetMcpResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The ACR instance ID.</p>
+             * <p>The ID of the ACR instance.</p>
              * 
              * <strong>example:</strong>
              * <p>cri-example</p>
@@ -1725,7 +1768,7 @@ public class GetMcpResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The container entrypoint parameters.</p>
+             * <p>The entrypoint arguments for the container.</p>
              */
             public Builder entrypoint(java.util.List<String> entrypoint) {
                 this.entrypoint = entrypoint;
@@ -1733,7 +1776,7 @@ public class GetMcpResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The container image URI.</p>
+             * <p>The address of the container image.</p>
              * 
              * <strong>example:</strong>
              * <p>registry.cn-hangzhou.aliyuncs.com/example/mcp:1.0.0</p>
@@ -1744,7 +1787,7 @@ public class GetMcpResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The image registry type.</p>
+             * <p>The type of the image registry.</p>
              * 
              * <strong>example:</strong>
              * <p>ACR</p>
@@ -1755,7 +1798,7 @@ public class GetMcpResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The MCP runtime mode. Custom containers must currently expose the standard MCP themselves. Set the value to SELF_HOSTED.</p>
+             * <p>The MCP runtime mode. Custom containers must currently expose the standard MCP themselves. The value is SELF_HOSTED.</p>
              * 
              * <strong>example:</strong>
              * <p>SELF_HOSTED</p>
@@ -1766,7 +1809,7 @@ public class GetMcpResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The custom image registry configuration. This configuration takes effect only when ImageRegistryType is set to CUSTOM. It is used to configure image pull authentication, TLS certificate verification, and the private network for image pulling.</p>
+             * <p>The configuration of the custom image registry.</p>
              */
             public Builder registryConfig(RegistryConfig registryConfig) {
                 this.registryConfig = registryConfig;
@@ -1774,7 +1817,7 @@ public class GetMcpResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The container source type. Currently fixed to CONTAINER_IMAGE.</p>
+             * <p>The container source type. Currently, this value is fixed as CONTAINER_IMAGE.</p>
              * 
              * <strong>example:</strong>
              * <p>CONTAINER_IMAGE</p>
@@ -1909,7 +1952,7 @@ public class GetMcpResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The API version of the hook.</p>
+             * <p>The hook API version.</p>
              * 
              * <strong>example:</strong>
              * <p>1.0</p>
@@ -1920,10 +1963,10 @@ public class GetMcpResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The description of the hook.</p>
+             * <p>The hook description.</p>
              * 
              * <strong>example:</strong>
-             * <p>Record MCP tool invoke</p>
+             * <p>Log MCP tool invocation</p>
              */
             public Builder description(String description) {
                 this.description = description;
@@ -1931,7 +1974,7 @@ public class GetMcpResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Specifies whether the hook is enabled.</p>
+             * <p>Specifies whether to enable the hook.</p>
              */
             public Builder enabled(Boolean enabled) {
                 this.enabled = enabled;
@@ -1939,7 +1982,7 @@ public class GetMcpResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The event that triggers the hook.</p>
+             * <p>The hook event.</p>
              * 
              * <strong>example:</strong>
              * <p>PRE_CALL_TOOL</p>
@@ -1950,7 +1993,7 @@ public class GetMcpResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The request headers of the hook.</p>
+             * <p>The hook request headers.</p>
              */
             public Builder headers(java.util.Map<String, String> headers) {
                 this.headers = headers;
@@ -1958,7 +2001,7 @@ public class GetMcpResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The timeout period of the hook, in milliseconds.</p>
+             * <p>The hook timeout in milliseconds.</p>
              * 
              * <strong>example:</strong>
              * <p>3000</p>
@@ -1969,7 +2012,7 @@ public class GetMcpResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The callback URL of the hook.</p>
+             * <p>The hook callback URL.</p>
              * 
              * <strong>example:</strong>
              * <p><a href="https://example.com/mcp-hook">https://example.com/mcp-hook</a></p>
@@ -2026,7 +2069,7 @@ public class GetMcpResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The ordered list of hooks. The system executes the PRE_LIST_TOOLS, PRE_CALL_TOOL, POST_LIST_TOOLS, and POST_CALL_TOOL hooks in the array order.</p>
+             * <p>Executes the PRE_LIST_TOOLS, PRE_CALL_TOOL, POST_LIST_TOOLS, and POST_CALL_TOOL hooks in the order of the array.</p>
              */
             public Builder hooks(java.util.List<Hooks> hooks) {
                 this.hooks = hooks;
@@ -2148,7 +2191,7 @@ public class GetMcpResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The Function Compute log splitting start rule.</p>
+             * <p>The start rule for Function Compute log splitting.</p>
              * 
              * <strong>example:</strong>
              * <p>DefaultRegex</p>
@@ -2290,7 +2333,7 @@ public class GetMcpResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of concurrent sessions per instance. This value is currently fixed at 1.</p>
+             * <p>The maximum number of concurrent sessions per instance. Currently fixed at 1.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -2301,7 +2344,7 @@ public class GetMcpResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The session idle timeout in seconds. Default value: 1800.</p>
+             * <p>The session idle timeout, in seconds. Default value: 1800.</p>
              * 
              * <strong>example:</strong>
              * <p>1800</p>
@@ -2312,7 +2355,7 @@ public class GetMcpResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The maximum session lifetime in seconds. Default value: 21600.</p>
+             * <p>The maximum session lifetime, in seconds. Default value: 21600.</p>
              * 
              * <strong>example:</strong>
              * <p>21600</p>
@@ -2323,7 +2366,7 @@ public class GetMcpResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Applies only to StreamableHTTP. The default value is STATEFUL upon creation. If omitted during an update, the original value is retained. STATELESS disables Function Compute session affinity, and the stdio gateway does not enable stateful mode. Native HTTP services must support stateless MCP.</p>
+             * <p>The session mode.</p>
              * 
              * <strong>example:</strong>
              * <p>STATEFUL</p>
@@ -2425,7 +2468,7 @@ public class GetMcpResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The NAS service address.</p>
+             * <p>The NAS server address.</p>
              * 
              * <strong>example:</strong>
              * <p>example.cn-hangzhou.nas.aliyuncs.com</p>
@@ -2508,7 +2551,7 @@ public class GetMcpResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The user group ID.</p>
+             * <p>The group ID.</p>
              * 
              * <strong>example:</strong>
              * <p>1000</p>
@@ -2634,7 +2677,7 @@ public class GetMcpResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The security group ID.</p>
+             * <p>The ID of the security group.</p>
              * 
              * <strong>example:</strong>
              * <p>sg-example</p>
@@ -2773,7 +2816,7 @@ public class GetMcpResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The path in the OSS bucket.</p>
+             * <p>The OSS bucket path.</p>
              * 
              * <strong>example:</strong>
              * <p>/data</p>
@@ -2784,7 +2827,7 @@ public class GetMcpResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The OSS service endpoint.</p>
+             * <p>The OSS endpoint.</p>
              * 
              * <strong>example:</strong>
              * <p><a href="https://oss-cn-hangzhou.aliyuncs.com">https://oss-cn-hangzhou.aliyuncs.com</a></p>
@@ -2940,7 +2983,7 @@ public class GetMcpResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Specifies whether parameter transformation and result enhancement are enabled.</p>
+             * <p>Specifies whether to enable parameter transformation and result enhancement.</p>
              */
             public Builder enabled(Boolean enabled) {
                 this.enabled = enabled;
@@ -2948,7 +2991,7 @@ public class GetMcpResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The reserved reference to the parameter transformation and result enhancement rule set.</p>
+             * <p>The reserved reference for the parameter transformation and result enhancement rule set.</p>
              * 
              * <strong>example:</strong>
              * <p>rules-1</p>
@@ -2959,7 +3002,7 @@ public class GetMcpResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The version of the transformation rule.</p>
+             * <p>The transformation rule version.</p>
              * 
              * <strong>example:</strong>
              * <p>1.0</p>
@@ -3016,7 +3059,7 @@ public class GetMcpResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Specifies whether the MCP proxy is enabled.</p>
+             * <p>Specifies whether to enable the MCP proxy.</p>
              */
             public Builder enabled(Boolean enabled) {
                 this.enabled = enabled;
@@ -3161,7 +3204,7 @@ public class GetMcpResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The CPU specification, in cores. Default value: 0.25.</p>
+             * <p>The CPU size, in cores. Default value: 0.25.</p>
              * 
              * <strong>example:</strong>
              * <p>0.25</p>
@@ -3172,7 +3215,7 @@ public class GetMcpResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The temporary disk size, in MB. Valid values: 512 and 10240.</p>
+             * <p>The ephemeral disk size, in MB. Valid values: 512 and 10240.</p>
              * 
              * <strong>example:</strong>
              * <p>512</p>
@@ -3191,7 +3234,7 @@ public class GetMcpResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ARN of the RAM role used when user code accesses downstream Alibaba Cloud resources.</p>
+             * <p>The ARN of the RAM role used by user code to access downstream Alibaba Cloud resources.</p>
              * 
              * <strong>example:</strong>
              * <p>acs:ram::1234567890123456:role/agentcore-mcp-execution</p>
@@ -3213,7 +3256,7 @@ public class GetMcpResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The memory specification, in MB. Default value: 512.</p>
+             * <p>The memory size, in MB. Default value: 512.</p>
              * 
              * <strong>example:</strong>
              * <p>512</p>
@@ -3470,7 +3513,7 @@ public class GetMcpResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The Agent identity configuration.</p>
+             * <p>The agent identity configuration.</p>
              */
             public Builder agentIdentityConfiguration(AgentIdentityConfiguration agentIdentityConfiguration) {
                 this.agentIdentityConfiguration = agentIdentityConfiguration;
@@ -3478,7 +3521,7 @@ public class GetMcpResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The artifact type. Code indicates a ZIP code package, and Container indicates a custom container.</p>
+             * <p>The artifact type. Code indicates a ZIP code package. Container indicates a custom container.</p>
              * 
              * <strong>example:</strong>
              * <p>Code</p>
@@ -3589,6 +3632,81 @@ public class GetMcpResponseBody extends TeaModel {
      *
      * <p>GetMcpResponseBody</p>
      */
+    public static class HeaderPassthrough extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("enabled")
+        private Boolean enabled;
+
+        @com.aliyun.core.annotation.NameInMap("headerNames")
+        private java.util.List<String> headerNames;
+
+        private HeaderPassthrough(Builder builder) {
+            this.enabled = builder.enabled;
+            this.headerNames = builder.headerNames;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static HeaderPassthrough create() {
+            return builder().build();
+        }
+
+        /**
+         * @return enabled
+         */
+        public Boolean getEnabled() {
+            return this.enabled;
+        }
+
+        /**
+         * @return headerNames
+         */
+        public java.util.List<String> getHeaderNames() {
+            return this.headerNames;
+        }
+
+        public static final class Builder {
+            private Boolean enabled; 
+            private java.util.List<String> headerNames; 
+
+            private Builder() {
+            } 
+
+            private Builder(HeaderPassthrough model) {
+                this.enabled = model.enabled;
+                this.headerNames = model.headerNames;
+            } 
+
+            /**
+             * <p>Specifies whether to enable request header pass-through for direct connection MCP. A value of true indicates that the request headers specified in headerNames are passed through. A value of false indicates that pass-through is disabled. This switch is independent of the backend authentication switch.</p>
+             */
+            public Builder enabled(Boolean enabled) {
+                this.enabled = enabled;
+                return this;
+            }
+
+            /**
+             * <p>The names of the headers to be passed through.</p>
+             */
+            public Builder headerNames(java.util.List<String> headerNames) {
+                this.headerNames = headerNames;
+                return this;
+            }
+
+            public HeaderPassthrough build() {
+                return new HeaderPassthrough(this);
+            } 
+
+        } 
+
+    }
+    /**
+     * 
+     * {@link GetMcpResponseBody} extends {@link TeaModel}
+     *
+     * <p>GetMcpResponseBody</p>
+     */
     public static class CurrentDefinition extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("inputSchema")
         private String inputSchema;
@@ -3662,7 +3780,7 @@ public class GetMcpResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The JSON schema for input parameters.</p>
+             * <p>The JSON Schema for input parameters.</p>
              * 
              * <strong>example:</strong>
              * <p>{&quot;type&quot;:&quot;object&quot;,&quot;properties&quot;:{}}</p>
@@ -3673,7 +3791,7 @@ public class GetMcpResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The JSON schema for output results.</p>
+             * <p>The JSON Schema for output results.</p>
              * 
              * <strong>example:</strong>
              * <p>{&quot;type&quot;:&quot;object&quot;,&quot;properties&quot;:{&quot;time&quot;:{&quot;type&quot;:&quot;string&quot;}}}</p>
@@ -3804,7 +3922,7 @@ public class GetMcpResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The current definition. This field is not returned if the read fails or the tool does not exist.</p>
+             * <p>The current definition. This field is not returned if reading fails or the tool does not exist.</p>
              */
             public Builder currentDefinition(CurrentDefinition currentDefinition) {
                 this.currentDefinition = currentDefinition;
@@ -3834,7 +3952,7 @@ public class GetMcpResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The digest saved at the time of selection.</p>
+             * <p>The digest saved when the tool was selected.</p>
              * 
              * <strong>example:</strong>
              * <p>e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855</p>
@@ -3845,7 +3963,7 @@ public class GetMcpResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The status of the tool: UNCHANGED, CHANGED, REMOVED, or UNKNOWN. The status is compared with the digest baseline at the time of saving. CHANGED does not necessarily mean that the current schema of the gateway is out of sync. UNKNOWN indicates a read failure and must not be treated as a deletion.</p>
+             * <p>The tool status. Valid values: UNCHANGED, CHANGED, REMOVED, and UNKNOWN.</p>
              * 
              * <strong>example:</strong>
              * <p>UNCHANGED</p>
@@ -3986,7 +4104,7 @@ public class GetMcpResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the source MCP.</p>
+             * <p>The source MCP ID.</p>
              * 
              * <strong>example:</strong>
              * <p>mcp-server-source-1</p>
@@ -3997,7 +4115,7 @@ public class GetMcpResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The reason code indicating why the source is unreadable. A read failure is not treated as a tool deletion.</p>
+             * <p>The reason code for an unreadable source. Read failures are not treated as tool deletions.</p>
              * 
              * <strong>example:</strong>
              * <p>SourceUnavailable</p>
@@ -4008,7 +4126,7 @@ public class GetMcpResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The read status of the source. Valid values: AVAILABLE and UNKNOWN.</p>
+             * <p>The read status of the source: AVAILABLE or UNKNOWN.</p>
              * 
              * <strong>example:</strong>
              * <p>AVAILABLE</p>
@@ -4099,7 +4217,7 @@ public class GetMcpResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The virtual MCP revision number read by the server when the validation is submitted.</p>
+             * <p>The revision number checked in this validation.</p>
              * 
              * <strong>example:</strong>
              * <p>3</p>
@@ -4118,7 +4236,7 @@ public class GetMcpResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the checked virtual MCP, used to associate with the mcpIds in the request.</p>
+             * <p>The ID of the checked virtual MCP.</p>
              * 
              * <strong>example:</strong>
              * <p>mcp-server-virtual-1</p>
@@ -4253,7 +4371,7 @@ public class GetMcpResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The time when the validation was submitted, in UTC ISO 8601 format.</p>
+             * <p>The submission time of the validation, in UTC ISO 8601 format.</p>
              * 
              * <strong>example:</strong>
              * <p>2026-11-25T10:00:00Z</p>
@@ -4264,12 +4382,7 @@ public class GetMcpResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Returned only when the status is FAILED. Valid values:</p>
-             * <ul>
-             * <li>Workspace.NotFound: The workspace no longer exists during execution.</li>
-             * <li>ValidationFailed: An exception occurred during task execution.
-             * Source MCP read failures are returned through items.sources.reasonCode, and the corresponding task status is PARTIAL_FAILED.</li>
-             * </ul>
+             * <p>The reason code for the task failure.</p>
              * 
              * <strong>example:</strong>
              * <p>ValidationFailed</p>
@@ -4280,7 +4393,7 @@ public class GetMcpResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The secure reason description returned only when the status is FAILED. It does not contain internal exceptions, credentials, or upstream raw responses. When querying a failed task, the API itself still returns a success response. You must read data.status and this field to obtain the failure details.</p>
+             * <p>The description of the reason for the task failure.</p>
              * 
              * <strong>example:</strong>
              * <p>Failed to validate virtual MCP tools.</p>
@@ -4291,7 +4404,7 @@ public class GetMcpResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Returned only when the status is COMPLETED, PARTIAL_FAILED, FAILED, or CANCELED. The time is in UTC ISO 8601 format. This field is not returned when the status is PENDING, RUNNING, or PAUSED.</p>
+             * <p>The completion time of the validation, in UTC ISO 8601 format.</p>
              * 
              * <strong>example:</strong>
              * <p>2026-11-25T10:00:05Z</p>
@@ -4302,7 +4415,7 @@ public class GetMcpResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The itemized validation report for the selected tools. It does not automatically modify the selection or enumerate new unselected tools. New candidate tools are obtained through the ListMcpTools operation of the source MCP.</p>
+             * <p>The itemized validation report. Tool selection is not modified.</p>
              */
             public Builder items(java.util.List<Items> items) {
                 this.items = items;
@@ -4310,17 +4423,7 @@ public class GetMcpResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The status of the validation task. Valid values:</p>
-             * <ul>
-             * <li>PENDING: Waiting to be executed.</li>
-             * <li>RUNNING: Executing, including waiting for retries.</li>
-             * <li>PAUSED: Paused and not yet finished.</li>
-             * <li>COMPLETED: The check is finished, but CHANGED or REMOVED items may still exist.</li>
-             * <li>PARTIAL_FAILED: UNKNOWN items exist, and all sources may be unreadable. Successful items are not guaranteed.</li>
-             * <li>FAILED: The task execution failed.</li>
-             * <li>CANCELED: The task is canceled.
-             * The terminal states are COMPLETED, PARTIAL_FAILED, FAILED, and CANCELED. The internal SUCCESS state is mapped to COMPLETED or PARTIAL_FAILED and is not directly returned.</li>
-             * </ul>
+             * <p>The status of the validation task.</p>
              * 
              * <strong>example:</strong>
              * <p>COMPLETED</p>
@@ -4388,7 +4491,7 @@ public class GetMcpResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The ID of the MCP marketplace template.</p>
+             * <p>The MCP marketplace template ID.</p>
              * 
              * <strong>example:</strong>
              * <p>market-1</p>
@@ -4497,7 +4600,7 @@ public class GetMcpResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Returns only bounded diagnostic codes and does not return the original error body from the origin.</p>
+             * <p>The diagnostic error code.</p>
              * 
              * <strong>example:</strong>
              * <p>PROBE_TIMEOUT</p>
@@ -4508,7 +4611,7 @@ public class GetMcpResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The trimmed and desensitized necessary diagnostics, which do not include credentials or original responses.</p>
+             * <p>The diagnostic message.</p>
              * 
              * <strong>example:</strong>
              * <p>The probe deadline was exceeded.</p>
@@ -4519,7 +4622,7 @@ public class GetMcpResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether it is suitable to retry according to the restricted policy. It does not trigger automatic retries.</p>
+             * <p>Indicates whether the error is retryable.</p>
              */
             public Builder retryable(Boolean retryable) {
                 this.retryable = retryable;
@@ -4527,7 +4630,7 @@ public class GetMcpResponseBody extends TeaModel {
             }
 
             /**
-             * <p>MAGIC, ROUTER, NETWORK, ORIGIN, or UNKNOWN. It is determined solely based on actual evidence.</p>
+             * <p>The error source.</p>
              * 
              * <strong>example:</strong>
              * <p>UNKNOWN</p>
@@ -4538,7 +4641,7 @@ public class GetMcpResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The detection or release stage where the error occurred.</p>
+             * <p>The error stage.</p>
              * 
              * <strong>example:</strong>
              * <p>INITIALIZE</p>
@@ -4660,7 +4763,7 @@ public class GetMcpResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The desensitized error of the current release operation. Gateway or formal link failures after the origin passes are expressed by this field.</p>
+             * <p>The publish error.</p>
              */
             public Builder error(Error error) {
                 this.error = error;
@@ -4668,7 +4771,7 @@ public class GetMcpResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The identifier of the current or most recent release operation.</p>
+             * <p>The publish operation ID.</p>
              * 
              * <strong>example:</strong>
              * <p>3541f1af-87cc-45d1-a28e-94ec5633b931</p>
@@ -4679,7 +4782,7 @@ public class GetMcpResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Compute deployment, origin verification, summary saving, gateway release, ingress credential synchronization, formal link verification, or deployment submission. Old tasks retain their original stage semantics.</p>
+             * <p>The publish stage.</p>
              * 
              * <strong>example:</strong>
              * <p>VALIDATE_ORIGIN</p>
@@ -4690,7 +4793,7 @@ public class GetMcpResponseBody extends TeaModel {
             }
 
             /**
-             * <p>PENDING, RUNNING, SUCCEEDED, or FAILED.</p>
+             * <p>The operation status.</p>
              * 
              * <strong>example:</strong>
              * <p>RUNNING</p>
@@ -4701,7 +4804,7 @@ public class GetMcpResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Currently PUBLISH.</p>
+             * <p>The operation type.</p>
              * 
              * <strong>example:</strong>
              * <p>PUBLISH</p>
@@ -4712,7 +4815,7 @@ public class GetMcpResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time in ISO 8601 UTC format.</p>
+             * <p>The operation update time.</p>
              * 
              * <strong>example:</strong>
              * <p>2026-11-19T08:30:00Z</p>
@@ -4808,7 +4911,7 @@ public class GetMcpResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The verified legacy or modern policy. It is empty when unconfirmed.</p>
+             * <p>The actual backend MCP protocol strategy.</p>
              * 
              * <strong>example:</strong>
              * <p>modern</p>
@@ -4819,7 +4922,7 @@ public class GetMcpResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The verified SSE or StreamableHTTP. It is empty when unconfirmed.</p>
+             * <p>The actual MCP transport.</p>
              * 
              * <strong>example:</strong>
              * <p>StreamableHTTP</p>
@@ -4830,7 +4933,7 @@ public class GetMcpResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The actual negotiated or selected and verified date version. It is empty when unconfirmed.</p>
+             * <p>The actual MCP protocol version.</p>
              * 
              * <strong>example:</strong>
              * <p>2025-03-26</p>
@@ -4841,7 +4944,7 @@ public class GetMcpResponseBody extends TeaModel {
             }
 
             /**
-             * <p>STATEFUL, STATELESS, or NOT_APPLICABLE. It is empty when unconfirmed.</p>
+             * <p>The actual session mode.</p>
              * 
              * <strong>example:</strong>
              * <p>STATELESS</p>
@@ -4950,7 +5053,7 @@ public class GetMcpResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Returns only bounded diagnostic codes and does not return the original error body from the origin.</p>
+             * <p>The diagnostic error code.</p>
              * 
              * <strong>example:</strong>
              * <p>PROBE_TIMEOUT</p>
@@ -4961,7 +5064,7 @@ public class GetMcpResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The trimmed and desensitized necessary diagnostics, which do not include credentials or original responses.</p>
+             * <p>The diagnostic message.</p>
              * 
              * <strong>example:</strong>
              * <p>The probe deadline was exceeded.</p>
@@ -4972,7 +5075,7 @@ public class GetMcpResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether it is suitable to retry according to the restricted policy. It does not trigger automatic retries.</p>
+             * <p>Indicates whether the error is retryable.</p>
              */
             public Builder retryable(Boolean retryable) {
                 this.retryable = retryable;
@@ -4980,7 +5083,7 @@ public class GetMcpResponseBody extends TeaModel {
             }
 
             /**
-             * <p>MAGIC, ROUTER, NETWORK, ORIGIN, or UNKNOWN. It is determined solely based on actual evidence.</p>
+             * <p>The error source.</p>
              * 
              * <strong>example:</strong>
              * <p>UNKNOWN</p>
@@ -4991,7 +5094,7 @@ public class GetMcpResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The detection or release stage where the error occurred.</p>
+             * <p>The error stage.</p>
              * 
              * <strong>example:</strong>
              * <p>INITIALIZE</p>
@@ -5100,7 +5203,7 @@ public class GetMcpResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The actual configuration confirmed by evidence in this verification. It is empty when no confirmed information is available and is not inferred from the expected configuration.</p>
+             * <p>The actual protocol combination.</p>
              */
             public Builder actualConfiguration(ActualConfiguration actualConfiguration) {
                 this.actualConfiguration = actualConfiguration;
@@ -5108,7 +5211,7 @@ public class GetMcpResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Empty upon success. It only saves the desensitized diagnostics required for this verification.</p>
+             * <p>The probe error.</p>
              */
             public Builder error(LastResultError error) {
                 this.error = error;
@@ -5116,7 +5219,7 @@ public class GetMcpResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time of this origin verification, in ISO 8601 UTC format.</p>
+             * <p>The probe time.</p>
              * 
              * <strong>example:</strong>
              * <p>2026-11-19T08:30:00Z</p>
@@ -5127,7 +5230,7 @@ public class GetMcpResponseBody extends TeaModel {
             }
 
             /**
-             * <p>CONNECT, DISCOVER, INITIALIZE, SESSION_CHECK, CLEANUP, or COMPLETE.</p>
+             * <p>The probe stage.</p>
              * 
              * <strong>example:</strong>
              * <p>COMPLETE</p>
@@ -5138,7 +5241,7 @@ public class GetMcpResponseBody extends TeaModel {
             }
 
             /**
-             * <p>SUCCESS or FAILED. The status is SUCCESS if the protocol and applicable session checks pass. Not declaring any capabilities does not affect the passing status.</p>
+             * <p>The probe result.</p>
              * 
              * <strong>example:</strong>
              * <p>SUCCESS</p>
@@ -5195,7 +5298,7 @@ public class GetMcpResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Returned only for CODE_PACKAGE. It is cleared when a new task starts and is empty if no verification has been performed or if the old task did not perform verification. If a subsequent release fails, this summary is retained, which does not indicate real-time health or the active version status.</p>
+             * <p>The latest origin server probe summary.</p>
              */
             public Builder lastResult(LastResult lastResult) {
                 this.lastResult = lastResult;
@@ -5323,7 +5426,7 @@ public class GetMcpResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The version of the template schema.</p>
+             * <p>The template schema version.</p>
              * 
              * <strong>example:</strong>
              * <p>1.0</p>
@@ -5334,7 +5437,7 @@ public class GetMcpResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The input schema of the template, represented as a JSON Schema string.</p>
+             * <p>The template input schema, represented as a JSON Schema string.</p>
              * 
              * <strong>example:</strong>
              * <p>{&quot;type&quot;:&quot;object&quot;,&quot;properties&quot;:{&quot;addresses&quot;:{&quot;type&quot;:&quot;array&quot;,&quot;items&quot;:{&quot;type&quot;:&quot;string&quot;}}}}</p>
@@ -5345,7 +5448,7 @@ public class GetMcpResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Specifies whether an updated template version is available.</p>
+             * <p>Indicates whether an updated template version is available.</p>
              */
             public Builder updateAvailable(Boolean updateAvailable) {
                 this.updateAvailable = updateAvailable;
@@ -5412,7 +5515,7 @@ public class GetMcpResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Required for virtual MCPs. The definition digest obtained from the ListMcpTools operation or the validation result of the source MCP. The client passes this value back as is without calculating it. This value is used only to manually update the validation baseline and does not freeze the runtime schema.</p>
+             * <p>Required for virtual MCP: the SHA-256 definition digest returned by ListMcpTools or validation results.</p>
              * 
              * <strong>example:</strong>
              * <p>e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855</p>
@@ -5423,7 +5526,7 @@ public class GetMcpResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Required for virtual MCPs. The name of the source tool.</p>
+             * <p>Required for virtual MCP: the source tool name.</p>
              * 
              * <strong>example:</strong>
              * <p>get-current-time</p>
@@ -5493,7 +5596,7 @@ public class GetMcpResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Required for virtual MCPs. The ID of the source MCP in the current workspace.</p>
+             * <p>Required for virtual MCP: the source MCP ID of the current workspace.</p>
              * 
              * <strong>example:</strong>
              * <p>mcp-server-source-1</p>
@@ -5504,7 +5607,7 @@ public class GetMcpResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Required for virtual MCPs. The manually selected tools. Specify at least one tool for each source, up to 100 tools across all sources.</p>
+             * <p>Required for virtual MCP: the manually selected tools. At least one tool must be selected per source, and up to 100 tools can be selected across all sources.</p>
              */
             public Builder tools(java.util.List<VirtualConfigSourcesTools> tools) {
                 this.tools = tools;
@@ -5558,7 +5661,7 @@ public class GetMcpResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Required for virtual MCPs. Specify 1 to 10 different source MCPs.</p>
+             * <p>The source MCPs selected by the virtual MCP.</p>
              */
             public Builder sources(java.util.List<VirtualConfigSources> sources) {
                 this.sources = sources;
@@ -5611,6 +5714,9 @@ public class GetMcpResponseBody extends TeaModel {
 
         @com.aliyun.core.annotation.NameInMap("functionName")
         private String functionName;
+
+        @com.aliyun.core.annotation.NameInMap("headerPassthrough")
+        private HeaderPassthrough headerPassthrough;
 
         @com.aliyun.core.annotation.NameInMap("lastValidation")
         private LastValidation lastValidation;
@@ -5705,6 +5811,7 @@ public class GetMcpResponseBody extends TeaModel {
             this.description = builder.description;
             this.endpoint = builder.endpoint;
             this.functionName = builder.functionName;
+            this.headerPassthrough = builder.headerPassthrough;
             this.lastValidation = builder.lastValidation;
             this.lastValidationId = builder.lastValidationId;
             this.marketSource = builder.marketSource;
@@ -5817,6 +5924,13 @@ public class GetMcpResponseBody extends TeaModel {
          */
         public String getFunctionName() {
             return this.functionName;
+        }
+
+        /**
+         * @return headerPassthrough
+         */
+        public HeaderPassthrough getHeaderPassthrough() {
+            return this.headerPassthrough;
         }
 
         /**
@@ -6020,6 +6134,7 @@ public class GetMcpResponseBody extends TeaModel {
             private String description; 
             private String endpoint; 
             private String functionName; 
+            private HeaderPassthrough headerPassthrough; 
             private LastValidation lastValidation; 
             private String lastValidationId; 
             private MarketSource marketSource; 
@@ -6063,6 +6178,7 @@ public class GetMcpResponseBody extends TeaModel {
                 this.description = model.description;
                 this.endpoint = model.endpoint;
                 this.functionName = model.functionName;
+                this.headerPassthrough = model.headerPassthrough;
                 this.lastValidation = model.lastValidation;
                 this.lastValidationId = model.lastValidationId;
                 this.marketSource = model.marketSource;
@@ -6112,7 +6228,7 @@ public class GetMcpResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The applied sources and tool selection.</p>
+             * <p>The applied source and tool selection.</p>
              */
             public Builder appliedVirtualConfig(AppliedVirtualConfig appliedVirtualConfig) {
                 this.appliedVirtualConfig = appliedVirtualConfig;
@@ -6120,7 +6236,7 @@ public class GetMcpResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The backend authentication configuration. enabled specifies whether the configuration is enabled. directProxy specifies the custom authentication header for the direct proxy. httpToMcp specifies the list of OpenAPI credentials for HTTP_TO_MCP.</p>
+             * <p>The backend authentication configuration. The enabled field specifies whether authentication is enabled. directProxy specifies custom authentication headers for direct proxy. httpToMcp specifies the list of OpenAPI credentials for HTTP_TO_MCP.</p>
              */
             public Builder auth(Auth auth) {
                 this.auth = auth;
@@ -6128,7 +6244,7 @@ public class GetMcpResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The saved legacy or modern backend policy, which is separate from the transport indicated by the protocol and does not indicate verification. This field is not saved for newly created CODE_PACKAGE. For historical CODE_PACKAGE, the existing value does not control Function Compute session affinity or gateway protocol. For the actual protocol, refer to OriginProbe.LastResult.ActualConfiguration.BackendMcpProtocol. This field returns null for historically unspecified values and HTTP_TO_MCP.</p>
+             * <p>The backend MCP protocol strategy.</p>
              * 
              * <strong>example:</strong>
              * <p>modern</p>
@@ -6158,7 +6274,7 @@ public class GetMcpResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The deployment configuration for code-deployed MCP.</p>
+             * <p>The deployment configuration for the code-deployed MCP.</p>
              */
             public Builder deploymentConfig(DeploymentConfig deploymentConfig) {
                 this.deploymentConfig = deploymentConfig;
@@ -6169,7 +6285,7 @@ public class GetMcpResponseBody extends TeaModel {
              * <p>The description.</p>
              * 
              * <strong>example:</strong>
-             * <p>A sample description used to illustrate the purpose of the resource</p>
+             * <p>A sample description used to explain the purpose of the resource</p>
              */
             public Builder description(String description) {
                 this.description = description;
@@ -6177,7 +6293,7 @@ public class GetMcpResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The MCP endpoint that can be called by users or agents. It is empty before deployment is completed.</p>
+             * <p>The MCP endpoint that can be called by users or agents. This field is empty before the deployment is completed.</p>
              * 
              * <strong>example:</strong>
              * <p><a href="https://example.com/mcp">https://example.com/mcp</a></p>
@@ -6188,7 +6304,7 @@ public class GetMcpResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the Function Compute function corresponding to the CODE_PACKAGE MCP. This field is empty before the deployment is complete, and is also empty for other types.</p>
+             * <p>The name of the Function Compute function corresponding to the CODE_PACKAGE MCP. This field is empty before deployment is complete or for other types.</p>
              * 
              * <strong>example:</strong>
              * <p>agentcore-mcp-example</p>
@@ -6199,7 +6315,15 @@ public class GetMcpResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The validation progress, end time, failure cause, and tool details for the current target assembly. For batch submissions, the items field contains only the results for the current MCP. After a new assembly is saved, the old validation details are no longer returned.</p>
+             * <p>The header pass-through configuration for direct connection MCP.</p>
+             */
+            public Builder headerPassthrough(HeaderPassthrough headerPassthrough) {
+                this.headerPassthrough = headerPassthrough;
+                return this;
+            }
+
+            /**
+             * <p>The details of the last tool validation.</p>
              */
             public Builder lastValidation(LastValidation lastValidation) {
                 this.lastValidation = lastValidation;
@@ -6207,7 +6331,7 @@ public class GetMcpResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the last tool validation for the current target assembly.</p>
+             * <p>The ID of the last tool validation.</p>
              * 
              * <strong>example:</strong>
              * <p>val-1234567890</p>
@@ -6226,7 +6350,7 @@ public class GetMcpResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The server-side configuration of the MCP.</p>
+             * <p>The MCP server configuration.</p>
              * 
              * <strong>example:</strong>
              * <p>{&quot;type&quot;:&quot;object&quot;}</p>
@@ -6259,7 +6383,7 @@ public class GetMcpResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The official usage tag, which is managed by the server.</p>
+             * <p>The official usage tag managed by the server.</p>
              * 
              * <strong>example:</strong>
              * <p>KNOWLEDGE_BASE</p>
@@ -6270,7 +6394,7 @@ public class GetMcpResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Reuses the read-only progress of existing release tasks. It does not change the primary status of the resource and is empty when there is no historical operation information.</p>
+             * <p>The publish operation progress.</p>
              */
             public Builder operation(Operation operation) {
                 this.operation = operation;
@@ -6278,7 +6402,7 @@ public class GetMcpResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the most recent virtual MCP publishing task. You can use this ID to query and locate the results of the asynchronous publishing task.</p>
+             * <p>The ID of the publish task.</p>
              * 
              * <strong>example:</strong>
              * <p>task-1234567890</p>
@@ -6289,7 +6413,7 @@ public class GetMcpResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Returns the minimal origin verification summary of the most recent task only for code deployment. It is empty for direct connection and HTTP to MCP. Queries do not trigger probing.</p>
+             * <p>The origin server probe summary.</p>
              */
             public Builder originProbe(OriginProbe originProbe) {
                 this.originProbe = originProbe;
@@ -6297,7 +6421,7 @@ public class GetMcpResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The optional saved metadata for the origin MCP protocol date display, in YYYY-MM-DD format. It can be specified during creation and modified during updates. If omitted during an update, the current value is retained. This field only saves and displays information. It is not a software version, does not restrict the external gateway protocol, does not control backend requests, and does not indicate that real-time verification has passed. It returns null if omitted during creation and not updated, if historically missing, or for HTTP_TO_MCP. There is no default value.</p>
+             * <p>The origin server MCP protocol date version.</p>
              * 
              * <strong>example:</strong>
              * <p>2025-03-26</p>
@@ -6308,7 +6432,7 @@ public class GetMcpResponseBody extends TeaModel {
             }
 
             /**
-             * <p>PUBLIC indicates public access. CONTROLLED indicates that access is controlled based on permission rules.</p>
+             * <p>The access permission mode. PUBLIC indicates public access. CONTROLLED indicates that access is controlled based on permission rules.</p>
              * 
              * <strong>example:</strong>
              * <p>CONTROLLED</p>
@@ -6330,7 +6454,7 @@ public class GetMcpResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Read-only. Records the image URI and digest retrieved from Function Compute (FC) for the active deployment. The deployment still uses the tag specified in deploymentConfig.containerConfiguration.image. This field is not used as an input parameter for deployment. It is empty if the deployment is not yet active or the image digest has not been obtained.</p>
+             * <p>The immutable address of the current active image.</p>
              * 
              * <strong>example:</strong>
              * <p>registry.example.com/mcp@sha256:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef</p>
@@ -6385,7 +6509,7 @@ public class GetMcpResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The security reason code for the virtual MCP publishing failure.</p>
+             * <p>The reason code for the publish failure.</p>
              * 
              * <strong>example:</strong>
              * <p>PublishFailed</p>
@@ -6407,7 +6531,7 @@ public class GetMcpResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The template schema for the bound version of the usage MCP. This field is not returned for regular MCPs.</p>
+             * <p>The template schema for the bound version of the usage MCP. This is not returned for regular MCPs.</p>
              */
             public Builder template(Template template) {
                 this.template = template;
@@ -6437,7 +6561,7 @@ public class GetMcpResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The last update time of the MCP, in ISO 8601 UTC format.</p>
+             * <p>The time when the MCP was last updated, in ISO 8601 UTC format.</p>
              * 
              * <strong>example:</strong>
              * <p>2026-08-23T01:00:00Z</p>
@@ -6467,7 +6591,7 @@ public class GetMcpResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The target sources and tool selection.</p>
+             * <p>The target source and tool selection.</p>
              */
             public Builder virtualConfig(VirtualConfig virtualConfig) {
                 this.virtualConfig = virtualConfig;

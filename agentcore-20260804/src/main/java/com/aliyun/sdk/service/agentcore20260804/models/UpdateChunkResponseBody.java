@@ -130,7 +130,7 @@ public class UpdateChunkResponseBody extends TeaModel {
         }
 
         /**
-         * <p>For pure enable or disable operations, COMPLETED and the final state of each item are returned synchronously, indicating that the current write operation has ended. This does not change the original processing status of the asset or guarantee that concurrently published new results inherit the modifications. No polling is required. When content is included, poll the current status of GetAsset until it reaches COMPLETED or FAILED. For the cause of failure, see lastError. GetAsset does not accept clientToken or return chunkUpdate. ACCEPTED does not indicate completion.</p>
+         * <p>For pure enable or disable operations, COMPLETED and the final state of each item are returned synchronously, indicating that the current write operation is complete. This does not change the original processing status of the asset or guarantee that concurrently published new results inherit the modifications. Polling is not required. When the content parameter is included, poll the current status returned by GetAsset until it reaches COMPLETED or FAILED. For the cause of failure, see lastError. GetAsset does not accept clientToken or return chunkUpdate. ACCEPTED does not indicate completion.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -171,7 +171,11 @@ public class UpdateChunkResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the request was successfully processed or accepted. A value of true indicates success. For pure enable or disable operations, check the final result of each item. For content editing, you must wait for the asynchronous final state. A value of false indicates that the entire request was rejected due to token expiration, authentication failure, or resource status issues.</p>
+         * <p>Indicates whether the request is successfully processed or accepted. Valid values:</p>
+         * <ul>
+         * <li>true: The request is successfully processed or accepted. For pure enable or disable operations, check the final result of each item. For content editing, wait for the asynchronous final state.</li>
+         * <li>false: The entire request is rejected due to token expiration, authentication failure, or resource status issues.</li>
+         * </ul>
          */
         public Builder success(Boolean success) {
             this.success = success;
@@ -285,7 +289,12 @@ public class UpdateChunkResponseBody extends TeaModel {
             }
 
             /**
-             * <p>ACCEPTED indicates that the content editing has been accepted but not completed. SUCCEEDED indicates that the pure enable or disable operation has been written to the target determined at the beginning of the request, or the content editing has been published. It is not guaranteed that concurrently published new results will inherit the enable or disable operations. FAILED indicates that the item was not completed.</p>
+             * <p>The status of the item. Valid values:</p>
+             * <ul>
+             * <li>ACCEPTED: The content editing is accepted but not completed.</li>
+             * <li>SUCCEEDED: The pure enable or disable operation has been written to the target determined at the beginning of the request, or the content editing has been published. It is not guaranteed that concurrently published new results inherit the enable or disable operations.</li>
+             * <li>FAILED: The item is not completed.</li>
+             * </ul>
              * 
              * <strong>example:</strong>
              * <p>ACCEPTED</p>
@@ -296,7 +305,12 @@ public class UpdateChunkResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Returned only in the final state. A value of true is returned for SUCCEEDED, and a value of false is returned for FAILED. This field is not returned for ACCEPTED, and an accepted state cannot be considered a successful write. This field is independent of the top-level success parameter that indicates whether the request was accepted or queried successfully.</p>
+             * <p>Indicates whether the item is successfully executed. This parameter is returned only in the final state. Valid values:</p>
+             * <ul>
+             * <li>true: The status is SUCCEEDED.</li>
+             * <li>false: The status is FAILED.
+             * This parameter is not returned when the status is ACCEPTED. An accepted status does not indicate a successful write operation. This parameter is independent of the top-level success parameter that indicates request acceptance or query success.</li>
+             * </ul>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -405,7 +419,7 @@ public class UpdateChunkResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Only asynchronous content editing returns the clientToken of the original UpdateChunk for idempotent retries. GetAsset does not accept or return the clientToken. Pure enable or disable operations do not create asynchronous receipts. If the same token is reused with different parameters within the same asset, IdempotencyConflict is returned.</p>
+             * <p>The clientToken of the original UpdateChunk request. This parameter is returned only for asynchronous content editing and is used for idempotent retries. GetAsset does not accept or return clientToken. Pure enable or disable operations do not create asynchronous receipts. If the same token is reused with different parameters within the same asset, IdempotencyConflict is returned.</p>
              * 
              * <strong>example:</strong>
              * <p>chunk-update-001</p>
@@ -416,7 +430,7 @@ public class UpdateChunkResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The reserved expiration time for idempotent result retention. This field is not currently output and is not used as a basis for document status queries or automatic retries.</p>
+             * <p>The reserved expiration time for retaining idempotent results. This parameter is not currently output and is not used as the basis for document status queries or automatic retries.</p>
              * 
              * <strong>example:</strong>
              * <p>2026-11-03T02:05:00Z</p>
@@ -427,7 +441,7 @@ public class UpdateChunkResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of failed items in this request. When asynchronous content editing is still in the ACCEPTED state, a value of 0 cannot be considered a successful modification.</p>
+             * <p>The number of failed items in this request. When asynchronous content editing is still in the ACCEPTED state, a value of 0 does not indicate that the modification is successful.</p>
              * 
              * <strong>example:</strong>
              * <p>0</p>
@@ -438,7 +452,7 @@ public class UpdateChunkResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The itemized results of the current UpdateChunk or UpdateChunks request. Pure enable or disable operations synchronously return SUCCEEDED or FAILED, and batch operations allow partial success. Content editing first returns ACCEPTED, and idempotent replays may return recorded processing results. You can determine whether the current document is completed by checking the status returned by GetAsset. The itemized results are independent of the top-level success parameter.</p>
+             * <p>The itemized results of the current UpdateChunk or UpdateChunks request. Synchronous enable or disable operations return SUCCEEDED or FAILED, and batch operations allow partial success. Content editing first returns ACCEPTED, and idempotent replays may return recorded processing results. You can determine whether the current document is completed by checking the status returned by GetAsset. The itemized results are independent of the top-level success parameter.</p>
              */
             public Builder results(java.util.List<Results> results) {
                 this.results = results;
@@ -446,7 +460,7 @@ public class UpdateChunkResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of chunks submitted in this request. The value is 1 for UpdateChunk, and 1 to 100 for UpdateChunks.</p>
+             * <p>The number of chunks submitted in this request. The value is 1 for UpdateChunk and 1 to 100 for UpdateChunks.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -686,7 +700,7 @@ public class UpdateChunkResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The itemized results returned by UpdateChunk or UpdateChunks. Synchronous enable or disable operations directly return the final results. Asynchronous content editing returns the acceptance results, and idempotent replays return the recorded request results. You can query the current status of the document by calling GetAsset. GetAsset does not return this field. The itemized results are not represented by the top-level success parameter of the API operation.</p>
+             * <p>The itemized results returned by UpdateChunk or UpdateChunks. Synchronous enable or disable operations directly return the final results. Asynchronous content editing returns the acceptance results, and idempotent replays return the recorded request results. You can query the current status of the document by calling GetAsset. GetAsset does not return this field. The itemized results are not represented by the top-level success parameter of the operation.</p>
              */
             public Builder chunkUpdate(ChunkUpdate chunkUpdate) {
                 this.chunkUpdate = chunkUpdate;
@@ -705,7 +719,7 @@ public class UpdateChunkResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The desensitized error summary of the current processing.</p>
+             * <p>The desensitized summary of the current processing error.</p>
              */
             public Builder lastError(LastError lastError) {
                 this.lastError = lastError;
@@ -713,7 +727,7 @@ public class UpdateChunkResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The availability of the published result after considering disabled states and tombstones.</p>
+             * <p>Indicates whether the published results are available after considering disabled items and tombstones.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -724,7 +738,7 @@ public class UpdateChunkResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The acceptance or execution result of UpdateChunk or UpdateChunks. The COMPLETED status in the synchronous chunk enable or disable response only indicates that the current write operation has ended, and does not change the original processing status of the asset. The acceptance and idempotent replay results of asynchronous content editing do not represent the current status of the document. You can query the document status by calling GetAsset.</p>
+             * <p>The acceptance or execution result of UpdateChunk or UpdateChunks. The COMPLETED status in the synchronous response for enabling or disabling a chunk only indicates that the current write operation is complete and does not change the original processing status of the asset. The acceptance and idempotent replay results of asynchronous content editing do not represent the current status of the document. You can query the document status by calling GetAsset.</p>
              * 
              * <strong>example:</strong>
              * <p>PENDING</p>

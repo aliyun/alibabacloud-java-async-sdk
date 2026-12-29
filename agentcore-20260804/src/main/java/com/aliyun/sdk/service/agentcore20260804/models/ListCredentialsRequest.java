@@ -42,6 +42,10 @@ public class ListCredentialsRequest extends Request {
     @com.aliyun.core.annotation.NameInMap("nextToken")
     private String nextToken;
 
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("skip")
+    private Integer skip;
+
     private ListCredentialsRequest(Builder builder) {
         super(builder);
         this.workspaceId = builder.workspaceId;
@@ -50,6 +54,7 @@ public class ListCredentialsRequest extends Request {
         this.name = builder.name;
         this.nameLike = builder.nameLike;
         this.nextToken = builder.nextToken;
+        this.skip = builder.skip;
     }
 
     public static Builder builder() {
@@ -107,6 +112,13 @@ public class ListCredentialsRequest extends Request {
         return this.nextToken;
     }
 
+    /**
+     * @return skip
+     */
+    public Integer getSkip() {
+        return this.skip;
+    }
+
     public static final class Builder extends Request.Builder<ListCredentialsRequest, Builder> {
         private String workspaceId; 
         private String credentialType; 
@@ -114,6 +126,7 @@ public class ListCredentialsRequest extends Request {
         private String name; 
         private String nameLike; 
         private String nextToken; 
+        private Integer skip; 
 
         private Builder() {
             super();
@@ -127,6 +140,7 @@ public class ListCredentialsRequest extends Request {
             this.name = request.name;
             this.nameLike = request.nameLike;
             this.nextToken = request.nextToken;
+            this.skip = request.skip;
         } 
 
         /**
@@ -179,7 +193,7 @@ public class ListCredentialsRequest extends Request {
         }
 
         /**
-         * <p>The fuzzy match condition for filtering credentials by name.</p>
+         * <p>The filter condition for fuzzy matching by credential name.</p>
          * 
          * <strong>example:</strong>
          * <p>model</p>
@@ -191,7 +205,7 @@ public class ListCredentialsRequest extends Request {
         }
 
         /**
-         * <p>The cursor for querying the next page. Do not specify this parameter for the first call. For subsequent calls, specify the nextToken value returned in the previous response.</p>
+         * <p>The cursor for querying the next page. Do not specify this parameter in the first call. In subsequent calls, specify the nextToken value returned in the previous response.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -199,6 +213,18 @@ public class ListCredentialsRequest extends Request {
         public Builder nextToken(String nextToken) {
             this.putQueryParameter("nextToken", nextToken);
             this.nextToken = nextToken;
+            return this;
+        }
+
+        /**
+         * <p>The number of records to skip during a paging query. For example, a value of 10 indicates that the first 10 records are skipped and the response starts from the 11th record.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>10</p>
+         */
+        public Builder skip(Integer skip) {
+            this.putQueryParameter("skip", skip);
+            this.skip = skip;
             return this;
         }
 

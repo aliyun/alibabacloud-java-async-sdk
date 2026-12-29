@@ -162,7 +162,7 @@ public class UpdateMcpRequest extends Request {
         }
 
         /**
-         * <p>The reserved query request identifier. The current console backend does not read this parameter and does not provide idempotency guarantees for deduplication or restoring the original acceptance result based on this identifier.</p>
+         * <p>The reserved query request identifier. The console backend does not read this parameter and does not provide idempotency guarantees, such as deduplication or result recovery, based on this identifier.</p>
          * 
          * <strong>example:</strong>
          * <p>123e4567-e89b-12d3-a456-426614174000</p>
@@ -233,7 +233,7 @@ public class UpdateMcpRequest extends Request {
             } 
 
             /**
-             * <p>The API key used to validate the MCP caller.</p>
+             * <p>The API key used to verify MCP callers.</p>
              * 
              * <strong>example:</strong>
              * <p>example-api-key</p>
@@ -244,7 +244,7 @@ public class UpdateMcpRequest extends Request {
             }
 
             /**
-             * <p>The name of the header that carries the API key.</p>
+             * <p>The name of the request header that carries the API key.</p>
              * 
              * <strong>example:</strong>
              * <p>X-API-Key</p>
@@ -467,7 +467,7 @@ public class UpdateMcpRequest extends Request {
             }
 
             /**
-             * <p>The position of the credential.</p>
+             * <p>The location of the credential.</p>
              * 
              * <strong>example:</strong>
              * <p>header</p>
@@ -502,6 +502,9 @@ public class UpdateMcpRequest extends Request {
      * <p>UpdateMcpRequest</p>
      */
     public static class Auth extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("authenticationType")
+        private String authenticationType;
+
         @com.aliyun.core.annotation.NameInMap("codePackage")
         private CodePackage codePackage;
 
@@ -514,11 +517,16 @@ public class UpdateMcpRequest extends Request {
         @com.aliyun.core.annotation.NameInMap("httpToMcp")
         private java.util.List<HttpToMcp> httpToMcp;
 
+        @com.aliyun.core.annotation.NameInMap("oauth2CredentialId")
+        private String oauth2CredentialId;
+
         private Auth(Builder builder) {
+            this.authenticationType = builder.authenticationType;
             this.codePackage = builder.codePackage;
             this.directProxy = builder.directProxy;
             this.enabled = builder.enabled;
             this.httpToMcp = builder.httpToMcp;
+            this.oauth2CredentialId = builder.oauth2CredentialId;
         }
 
         public static Builder builder() {
@@ -527,6 +535,13 @@ public class UpdateMcpRequest extends Request {
 
         public static Auth create() {
             return builder().build();
+        }
+
+        /**
+         * @return authenticationType
+         */
+        public String getAuthenticationType() {
+            return this.authenticationType;
         }
 
         /**
@@ -557,21 +572,43 @@ public class UpdateMcpRequest extends Request {
             return this.httpToMcp;
         }
 
+        /**
+         * @return oauth2CredentialId
+         */
+        public String getOauth2CredentialId() {
+            return this.oauth2CredentialId;
+        }
+
         public static final class Builder {
+            private String authenticationType; 
             private CodePackage codePackage; 
             private DirectProxy directProxy; 
             private Boolean enabled; 
             private java.util.List<HttpToMcp> httpToMcp; 
+            private String oauth2CredentialId; 
 
             private Builder() {
             } 
 
             private Builder(Auth model) {
+                this.authenticationType = model.authenticationType;
                 this.codePackage = model.codePackage;
                 this.directProxy = model.directProxy;
                 this.enabled = model.enabled;
                 this.httpToMcp = model.httpToMcp;
+                this.oauth2CredentialId = model.oauth2CredentialId;
             } 
+
+            /**
+             * <p>The direct authentication method.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>OAUTH2</p>
+             */
+            public Builder authenticationType(String authenticationType) {
+                this.authenticationType = authenticationType;
+                return this;
+            }
 
             /**
              * <p>The caller API key authentication configuration for a code-deployed MCP.</p>
@@ -602,6 +639,17 @@ public class UpdateMcpRequest extends Request {
              */
             public Builder httpToMcp(java.util.List<HttpToMcp> httpToMcp) {
                 this.httpToMcp = httpToMcp;
+                return this;
+            }
+
+            /**
+             * <p>The OAuth2 credential ID.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>cred-123456789d3c4efbbc7db5677856744a</p>
+             */
+            public Builder oauth2CredentialId(String oauth2CredentialId) {
+                this.oauth2CredentialId = oauth2CredentialId;
                 return this;
             }
 
@@ -681,7 +729,7 @@ public class UpdateMcpRequest extends Request {
             } 
 
             /**
-             * <p>References an AgentCore credential when mode is set to CREDENTIAL.</p>
+             * <p>The AgentCore credential referenced when the mode is CREDENTIAL.</p>
              * 
              * <strong>example:</strong>
              * <p>credential-id</p>
@@ -692,7 +740,7 @@ public class UpdateMcpRequest extends Request {
             }
 
             /**
-             * <p>Specifies whether to enable entry access control.</p>
+             * <p>Specifies whether to enable ingress access control.</p>
              */
             public Builder enabled(Boolean enabled) {
                 this.enabled = enabled;
@@ -700,7 +748,7 @@ public class UpdateMcpRequest extends Request {
             }
 
             /**
-             * <p>ANONYMOUS indicates anonymous access. CREDENTIAL indicates the use of AgentCore access credentials.</p>
+             * <p>The access control mode. ANONYMOUS indicates anonymous access, and CREDENTIAL indicates access using AgentCore credentials.</p>
              * 
              * <strong>example:</strong>
              * <p>CREDENTIAL</p>
@@ -804,7 +852,7 @@ public class UpdateMcpRequest extends Request {
             }
 
             /**
-             * <p>The credential provider ARN.</p>
+             * <p>The ARN of the credential provider.</p>
              * 
              * <strong>example:</strong>
              * <p>acs:agentidentity:cn-hangzhou:1234567890123456:provider/example</p>
@@ -815,7 +863,7 @@ public class UpdateMcpRequest extends Request {
             }
 
             /**
-             * <p>The credential provider type.</p>
+             * <p>The type of the credential provider.</p>
              * 
              * <strong>example:</strong>
              * <p>oauth2</p>
@@ -951,7 +999,7 @@ public class UpdateMcpRequest extends Request {
             }
 
             /**
-             * <p>The code package runtime. Valid values: python3.13, nodejs22, and java17.</p>
+             * <p>The runtime environment for the code package, such as python3.13, nodejs22, or java17.</p>
              * 
              * <strong>example:</strong>
              * <p>python3.13</p>
@@ -962,7 +1010,7 @@ public class UpdateMcpRequest extends Request {
             }
 
             /**
-             * <p>The name of the OSS bucket that belongs to the current Alibaba Cloud account, is in the same region as the workspace, and starts with agentcore- (matching the default oss:GetObject authorization scope of AliyunServiceRoleForAgentCore). This parameter must be provided in pairs with ossObjectName and is mutually exclusive with codePackageToken. Explicitly passing this parameter during an update triggers a new deployment generation. The value is returned as-is during queries, and the platform does not retain a copy.</p>
+             * <p>The name of the customer-owned OSS bucket.</p>
              * 
              * <strong>example:</strong>
              * <p>agentcore-my-bucket-hz</p>
@@ -973,7 +1021,7 @@ public class UpdateMcpRequest extends Request {
             }
 
             /**
-             * <p>The relative object key of the ZIP code package in the customer&quot;s OSS bucket in the same region. The key must end with .zip and cannot start with / or . This parameter must be provided in pairs with ossBucketName. Explicitly passing this parameter during an update triggers a new deployment generation. The value is returned as-is during queries.</p>
+             * <p>The object key of the code package in the customer-owned OSS bucket.</p>
              * 
              * <strong>example:</strong>
              * <p>mcp/releases/server-v1.zip</p>
@@ -1043,7 +1091,7 @@ public class UpdateMcpRequest extends Request {
             } 
 
             /**
-             * <p>The image registry password. It is encrypted and stored by the server, and is not returned in queries. Omit this field during updates to retain the existing password.</p>
+             * <p>The password for the image registry.</p>
              * 
              * <strong>example:</strong>
              * <p>example-password</p>
@@ -1054,7 +1102,7 @@ public class UpdateMcpRequest extends Request {
             }
 
             /**
-             * <p>The image registry username.</p>
+             * <p>The username for the image registry.</p>
              * 
              * <strong>example:</strong>
              * <p>puller</p>
@@ -1124,7 +1172,7 @@ public class UpdateMcpRequest extends Request {
             } 
 
             /**
-             * <p>Specifies whether to skip the verification of the image registry TLS certificate. Default value: false.</p>
+             * <p>Specifies whether to skip certificate verification.</p>
              * 
              * <strong>example:</strong>
              * <p>false</p>
@@ -1135,7 +1183,7 @@ public class UpdateMcpRequest extends Request {
             }
 
             /**
-             * <p>The Base64-encoded root CA certificate of the image registry, used to verify self-signed certificates.</p>
+             * <p>The root certificate.</p>
              * 
              * <strong>example:</strong>
              * <p>LS0tLS1CRUdJTi...</p>
@@ -1218,7 +1266,7 @@ public class UpdateMcpRequest extends Request {
             } 
 
             /**
-             * <p>The ID of the security group used to pull images.</p>
+             * <p>The ID of the security group.</p>
              * 
              * <strong>example:</strong>
              * <p>sg-example</p>
@@ -1229,7 +1277,7 @@ public class UpdateMcpRequest extends Request {
             }
 
             /**
-             * <p>The ID of the vSwitch used to pull images.</p>
+             * <p>The ID of the vSwitch.</p>
              * 
              * <strong>example:</strong>
              * <p>vsw-example</p>
@@ -1240,7 +1288,7 @@ public class UpdateMcpRequest extends Request {
             }
 
             /**
-             * <p>The ID of the VPC where the image registry is located.</p>
+             * <p>VPC ID</p>
              * 
              * <strong>example:</strong>
              * <p>vpc-example</p>
@@ -1323,7 +1371,7 @@ public class UpdateMcpRequest extends Request {
             } 
 
             /**
-             * <p>The image registry authentication configuration. Specify this when the image registry requires username and password authentication.</p>
+             * <p>The authentication configuration for the image registry.</p>
              */
             public Builder authConfig(AuthConfig authConfig) {
                 this.authConfig = authConfig;
@@ -1331,7 +1379,7 @@ public class UpdateMcpRequest extends Request {
             }
 
             /**
-             * <p>The image registry TLS certificate verification configuration.</p>
+             * <p>The certificate configuration for the image registry.</p>
              */
             public Builder certConfig(CertConfig certConfig) {
                 this.certConfig = certConfig;
@@ -1339,7 +1387,7 @@ public class UpdateMcpRequest extends Request {
             }
 
             /**
-             * <p>The image pull network configuration. Specify this when the image registry is accessible only within a VPC. Function Compute (FC) pulls images through this network.</p>
+             * <p>The network configuration for pulling images.</p>
              */
             public Builder networkConfig(NetworkConfig networkConfig) {
                 this.networkConfig = networkConfig;
@@ -1484,7 +1532,7 @@ public class UpdateMcpRequest extends Request {
             } 
 
             /**
-             * <p>The ACR instance ID.</p>
+             * <p>The ID of the ACR instance.</p>
              * 
              * <strong>example:</strong>
              * <p>cri-example</p>
@@ -1503,7 +1551,7 @@ public class UpdateMcpRequest extends Request {
             }
 
             /**
-             * <p>The container entrypoint parameters.</p>
+             * <p>The entrypoint parameters for the container.</p>
              */
             public Builder entrypoint(java.util.List<String> entrypoint) {
                 this.entrypoint = entrypoint;
@@ -1511,7 +1559,7 @@ public class UpdateMcpRequest extends Request {
             }
 
             /**
-             * <p>The container image address.</p>
+             * <p>The address of the container image.</p>
              * 
              * <strong>example:</strong>
              * <p>registry.cn-hangzhou.aliyuncs.com/example/mcp:1.0.0</p>
@@ -1522,7 +1570,7 @@ public class UpdateMcpRequest extends Request {
             }
 
             /**
-             * <p>The image registry type.</p>
+             * <p>The type of the image registry.</p>
              * 
              * <strong>example:</strong>
              * <p>ACR</p>
@@ -1544,7 +1592,7 @@ public class UpdateMcpRequest extends Request {
             }
 
             /**
-             * <p>The custom image registry configuration. This takes effect only when ImageRegistryType is set to CUSTOM. It is used to configure image pull authentication, TLS certificate verification, and the private network for image pulling.</p>
+             * <p>The configuration of the custom image registry.</p>
              */
             public Builder registryConfig(RegistryConfig registryConfig) {
                 this.registryConfig = registryConfig;
@@ -1687,7 +1735,7 @@ public class UpdateMcpRequest extends Request {
             } 
 
             /**
-             * <p>The hook API version.</p>
+             * <p>The API version of the hook.</p>
              * 
              * <strong>example:</strong>
              * <p>1.0</p>
@@ -1698,10 +1746,10 @@ public class UpdateMcpRequest extends Request {
             }
 
             /**
-             * <p>The hook description.</p>
+             * <p>The description of the hook.</p>
              * 
              * <strong>example:</strong>
-             * <p>Log MCP tool invoke</p>
+             * <p>Record MCP tool invocation</p>
              */
             public Builder description(String description) {
                 this.description = description;
@@ -1728,7 +1776,7 @@ public class UpdateMcpRequest extends Request {
             }
 
             /**
-             * <p>The hook request headers.</p>
+             * <p>The request headers of the hook.</p>
              */
             public Builder headers(java.util.Map<String, String> headers) {
                 this.headers = headers;
@@ -1736,7 +1784,7 @@ public class UpdateMcpRequest extends Request {
             }
 
             /**
-             * <p>The timeout period in milliseconds.</p>
+             * <p>The timeout period of the hook, in milliseconds.</p>
              * 
              * <strong>example:</strong>
              * <p>3000</p>
@@ -1747,7 +1795,7 @@ public class UpdateMcpRequest extends Request {
             }
 
             /**
-             * <p>The hook callback URL.</p>
+             * <p>The callback URL of the hook.</p>
              * 
              * <strong>example:</strong>
              * <p><a href="https://example.com/mcp-hook">https://example.com/mcp-hook</a></p>
@@ -1804,7 +1852,7 @@ public class UpdateMcpRequest extends Request {
             } 
 
             /**
-             * <p>Executes the PRE_LIST_TOOLS, PRE_CALL_TOOL, POST_LIST_TOOLS, and POST_CALL_TOOL hooks in the array order.</p>
+             * <p>Executes the PRE_LIST_TOOLS, PRE_CALL_TOOL, POST_LIST_TOOLS, and POST_CALL_TOOL hooks in the order they appear in the array.</p>
              */
             public Builder hooks(java.util.List<Hooks> hooks) {
                 this.hooks = hooks;
@@ -1926,7 +1974,7 @@ public class UpdateMcpRequest extends Request {
             }
 
             /**
-             * <p>The start rule for Function Compute log segmentation.</p>
+             * <p>The start rule for Function Compute log splitting.</p>
              * 
              * <strong>example:</strong>
              * <p>DefaultRegex</p>
@@ -2057,7 +2105,7 @@ public class UpdateMcpRequest extends Request {
             } 
 
             /**
-             * <p>The MCP endpoint path, such as /mcp or /sse.</p>
+             * <p>Example: /mcp or /sse.</p>
              * 
              * <strong>example:</strong>
              * <p>/mcp</p>
@@ -2068,7 +2116,7 @@ public class UpdateMcpRequest extends Request {
             }
 
             /**
-             * <p>The session concurrency per instance. This value is currently fixed at 1.</p>
+             * <p>The value is currently fixed at 1.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -2079,7 +2127,7 @@ public class UpdateMcpRequest extends Request {
             }
 
             /**
-             * <p>The session idle timeout in seconds. Default value: 1800.</p>
+             * <p>Unit: seconds. Default value: 1800.</p>
              * 
              * <strong>example:</strong>
              * <p>1800</p>
@@ -2090,7 +2138,7 @@ public class UpdateMcpRequest extends Request {
             }
 
             /**
-             * <p>The maximum session lifetime in seconds. Default value: 21600.</p>
+             * <p>Unit: seconds. Default value: 21600.</p>
              * 
              * <strong>example:</strong>
              * <p>21600</p>
@@ -2101,7 +2149,7 @@ public class UpdateMcpRequest extends Request {
             }
 
             /**
-             * <p>Applies only to StreamableHTTP. Defaults to STATEFUL upon creation. If omitted during an update, the original value is retained. STATELESS disables Function Compute session affinity and prevents the stdio gateway from enabling stateful mode. Native HTTP services must natively support stateless MCP.</p>
+             * <p>The session mode.</p>
              * 
              * <strong>example:</strong>
              * <p>STATEFUL</p>
@@ -2203,7 +2251,7 @@ public class UpdateMcpRequest extends Request {
             }
 
             /**
-             * <p>The NAS server address.</p>
+             * <p>The NAS service address.</p>
              * 
              * <strong>example:</strong>
              * <p>example.cn-hangzhou.nas.aliyuncs.com</p>
@@ -2431,7 +2479,7 @@ public class UpdateMcpRequest extends Request {
             }
 
             /**
-             * <p>The ID of the virtual private cloud (VPC).</p>
+             * <p>The VPC ID.</p>
              * 
              * <strong>example:</strong>
              * <p>vpc-example</p>
@@ -2551,7 +2599,7 @@ public class UpdateMcpRequest extends Request {
             }
 
             /**
-             * <p>The path of the OSS bucket.</p>
+             * <p>The path in the OSS bucket.</p>
              * 
              * <strong>example:</strong>
              * <p>/data</p>
@@ -2562,7 +2610,7 @@ public class UpdateMcpRequest extends Request {
             }
 
             /**
-             * <p>The OSS endpoint.</p>
+             * <p>The OSS service endpoint.</p>
              * 
              * <strong>example:</strong>
              * <p><a href="https://oss-cn-hangzhou.aliyuncs.com">https://oss-cn-hangzhou.aliyuncs.com</a></p>
@@ -2726,7 +2774,7 @@ public class UpdateMcpRequest extends Request {
             }
 
             /**
-             * <p>The reserved reference to the parameter transformation and result enhancement rule set.</p>
+             * <p>The reserved parameter transformation and result enhancement rule set reference.</p>
              * 
              * <strong>example:</strong>
              * <p>rules-1</p>
@@ -2737,7 +2785,7 @@ public class UpdateMcpRequest extends Request {
             }
 
             /**
-             * <p>The transformation rule version.</p>
+             * <p>The version of the transformation rule.</p>
              * 
              * <strong>example:</strong>
              * <p>1.0</p>
@@ -2939,7 +2987,7 @@ public class UpdateMcpRequest extends Request {
             } 
 
             /**
-             * <p>The CPU specification, in cores. Default value: 0.25.</p>
+             * <p>The CPU specifications, in cores. Default value: 0.25.</p>
              * 
              * <strong>example:</strong>
              * <p>0.25</p>
@@ -2950,7 +2998,7 @@ public class UpdateMcpRequest extends Request {
             }
 
             /**
-             * <p>The temporary disk size, in MB. Valid values: 512 and 10240.</p>
+             * <p>The size of the temporary disk, in MB. Valid values: 512 and 10240.</p>
              * 
              * <strong>example:</strong>
              * <p>512</p>
@@ -2991,7 +3039,7 @@ public class UpdateMcpRequest extends Request {
             }
 
             /**
-             * <p>The memory specification, in MB. Default value: 512.</p>
+             * <p>The memory specifications, in MB. Default value: 512.</p>
              * 
              * <strong>example:</strong>
              * <p>512</p>
@@ -3002,7 +3050,7 @@ public class UpdateMcpRequest extends Request {
             }
 
             /**
-             * <p>The service port. Default value: 9000.</p>
+             * <p>Default value: 9000.</p>
              * 
              * <strong>example:</strong>
              * <p>9000</p>
@@ -3013,7 +3061,7 @@ public class UpdateMcpRequest extends Request {
             }
 
             /**
-             * <p>The function timeout period, in seconds. Default value: 300.</p>
+             * <p>The timeout period for the function, in seconds. Default value: 300.</p>
              * 
              * <strong>example:</strong>
              * <p>300</p>
@@ -3240,7 +3288,7 @@ public class UpdateMcpRequest extends Request {
             } 
 
             /**
-             * <p>The MCP entry access control.</p>
+             * <p>The MCP ingress access control.</p>
              */
             public Builder accessControl(AccessControl accessControl) {
                 this.accessControl = accessControl;
@@ -3367,6 +3415,81 @@ public class UpdateMcpRequest extends Request {
      *
      * <p>UpdateMcpRequest</p>
      */
+    public static class HeaderPassthrough extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("enabled")
+        private Boolean enabled;
+
+        @com.aliyun.core.annotation.NameInMap("headerNames")
+        private java.util.List<String> headerNames;
+
+        private HeaderPassthrough(Builder builder) {
+            this.enabled = builder.enabled;
+            this.headerNames = builder.headerNames;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static HeaderPassthrough create() {
+            return builder().build();
+        }
+
+        /**
+         * @return enabled
+         */
+        public Boolean getEnabled() {
+            return this.enabled;
+        }
+
+        /**
+         * @return headerNames
+         */
+        public java.util.List<String> getHeaderNames() {
+            return this.headerNames;
+        }
+
+        public static final class Builder {
+            private Boolean enabled; 
+            private java.util.List<String> headerNames; 
+
+            private Builder() {
+            } 
+
+            private Builder(HeaderPassthrough model) {
+                this.enabled = model.enabled;
+                this.headerNames = model.headerNames;
+            } 
+
+            /**
+             * <p>Specifies whether to enable request header passthrough for direct MCP. A value of true indicates that the request headers specified in headerNames are passed through. A value of false indicates that passthrough is disabled. This switch is independent of the backend authentication switch. When modifying only the passthrough configuration, omit body.auth to retain the original authentication configuration.</p>
+             */
+            public Builder enabled(Boolean enabled) {
+                this.enabled = enabled;
+                return this;
+            }
+
+            /**
+             * <p>The names of the headers to pass through.</p>
+             */
+            public Builder headerNames(java.util.List<String> headerNames) {
+                this.headerNames = headerNames;
+                return this;
+            }
+
+            public HeaderPassthrough build() {
+                return new HeaderPassthrough(this);
+            } 
+
+        } 
+
+    }
+    /**
+     * 
+     * {@link UpdateMcpRequest} extends {@link TeaModel}
+     *
+     * <p>UpdateMcpRequest</p>
+     */
     public static class Tools extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("expectedDigest")
         private String expectedDigest;
@@ -3414,7 +3537,7 @@ public class UpdateMcpRequest extends Request {
             } 
 
             /**
-             * <p>Required for virtual MCP. The definition digest obtained from the ListMcpTools operation or validation result of the source MCP. The client passes it back as-is without calculating it. It is used only as a validation baseline for manual updates and does not freeze the runtime schema.</p>
+             * <p>Required for virtual MCP. The SHA-256 definition digest returned by ListMcpTools or the validation result.</p>
              * 
              * <strong>example:</strong>
              * <p>e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855</p>
@@ -3506,7 +3629,7 @@ public class UpdateMcpRequest extends Request {
             }
 
             /**
-             * <p>Required for virtual MCP. The manually selected tools. Specify at least one tool for each source, and up to 100 tools in total across all sources.</p>
+             * <p>Required for virtual MCP. The manually selected tools. You must select at least one tool per source, and the total number of tools across all sources cannot exceed 100.</p>
              */
             public Builder tools(java.util.List<Tools> tools) {
                 this.tools = tools;
@@ -3560,7 +3683,7 @@ public class UpdateMcpRequest extends Request {
             } 
 
             /**
-             * <p>Required for virtual MCP. Specify 1 to 10 different source MCPs.</p>
+             * <p>The source MCPs selected for the virtual MCP.</p>
              */
             public Builder sources(java.util.List<Sources> sources) {
                 this.sources = sources;
@@ -3602,6 +3725,9 @@ public class UpdateMcpRequest extends Request {
         @com.aliyun.core.annotation.NameInMap("expectedRevision")
         private Long expectedRevision;
 
+        @com.aliyun.core.annotation.NameInMap("headerPassthrough")
+        private HeaderPassthrough headerPassthrough;
+
         @com.aliyun.core.annotation.NameInMap("originProtocolVersion")
         private String originProtocolVersion;
 
@@ -3625,6 +3751,7 @@ public class UpdateMcpRequest extends Request {
             this.deploymentConfig = builder.deploymentConfig;
             this.description = builder.description;
             this.expectedRevision = builder.expectedRevision;
+            this.headerPassthrough = builder.headerPassthrough;
             this.originProtocolVersion = builder.originProtocolVersion;
             this.permissionMode = builder.permissionMode;
             this.protocol = builder.protocol;
@@ -3690,6 +3817,13 @@ public class UpdateMcpRequest extends Request {
         }
 
         /**
+         * @return headerPassthrough
+         */
+        public HeaderPassthrough getHeaderPassthrough() {
+            return this.headerPassthrough;
+        }
+
+        /**
          * @return originProtocolVersion
          */
         public String getOriginProtocolVersion() {
@@ -3732,6 +3866,7 @@ public class UpdateMcpRequest extends Request {
             private DeploymentConfig deploymentConfig; 
             private String description; 
             private Long expectedRevision; 
+            private HeaderPassthrough headerPassthrough; 
             private String originProtocolVersion; 
             private String permissionMode; 
             private String protocol; 
@@ -3749,6 +3884,7 @@ public class UpdateMcpRequest extends Request {
                 this.deploymentConfig = model.deploymentConfig;
                 this.description = model.description;
                 this.expectedRevision = model.expectedRevision;
+                this.headerPassthrough = model.headerPassthrough;
                 this.originProtocolVersion = model.originProtocolVersion;
                 this.permissionMode = model.permissionMode;
                 this.protocol = model.protocol;
@@ -3765,7 +3901,7 @@ public class UpdateMcpRequest extends Request {
             }
 
             /**
-             * <p>The backend authentication configuration. When enabled is set to true: for DIRECT_PROXY, specify directProxy (name and value); for HTTP_TO_MCP, specify the httpToMcp array (each item includes id, type, and credential; apiKey also requires position and name). Multiple authentication objects are supported, and the first one is the default upstream credential. HTTP_TO_MCP credentials are merged into the securitySchemes of Swagger.</p>
+             * <p>The backend authentication configuration. When enabled is set to true, specify directProxy (name and value) for DIRECT_PROXY. For HTTP_TO_MCP, specify the httpToMcp array. Each item requires id, type, and credential, and apiKey also requires position and name. Multiple authentication objects are supported, and the first one is used as the default upstream credential. HTTP_TO_MCP credentials are merged into the securitySchemes of Swagger.</p>
              */
             public Builder auth(Auth auth) {
                 this.auth = auth;
@@ -3773,7 +3909,7 @@ public class UpdateMcpRequest extends Request {
             }
 
             /**
-             * <p>Optional. Valid values: legacy and modern. This is used only for DIRECT_PROXY. If omitted for direct connection, the current value is retained and validated against the existing protocol of the resource. modern is incompatible with SSE. The update is rejected if it breaks existing client access contracts. For CODE_PACKAGE, this parameter is not required. Valid inputs are ignored, existing field values are not changed, and no publication or change to Function Compute (FC) session affinity is triggered. FC session affinity is configured only based on protocol and DeploymentConfig.McpConfiguration.SessionMode. The gateway protocol is determined by the result of successful probing after FC deployment. For HTTP_TO_MCP, valid values are ignored and not saved.</p>
+             * <p>The backend MCP protocol policy.</p>
              * 
              * <strong>example:</strong>
              * <p>modern</p>
@@ -3784,7 +3920,7 @@ public class UpdateMcpRequest extends Request {
             }
 
             /**
-             * <p>The custom tags. Multiple tags are supported. Pass an empty list to clear the tags.</p>
+             * <p>The custom tags. You can specify multiple tags. Pass an empty list to clear the tags.</p>
              */
             public Builder customTags(java.util.List<String> customTags) {
                 this.customTags = customTags;
@@ -3792,7 +3928,7 @@ public class UpdateMcpRequest extends Request {
             }
 
             /**
-             * <p>The deployment configuration patch for CODE_PACKAGE MCP. Object fields are merged hierarchically. To retain the current code package, omit CodeConfiguration.CodePackageToken, and the server reuses the currently deployed code package. To replace the code package, pass a new non-empty token. CodePackageUrl is only supported in CreateMcp and is not supported during updates.</p>
+             * <p>The deployment configuration patch for CODE_PACKAGE MCP, where object fields are merged hierarchically. If you do not replace the code package, omit CodeConfiguration.CodePackageToken, and the server reuses the currently deployed code package. If you replace the code package, pass a new non-empty token. CodePackageUrl is only supported in CreateMcp and is not supported during updates.</p>
              */
             public Builder deploymentConfig(DeploymentConfig deploymentConfig) {
                 this.deploymentConfig = deploymentConfig;
@@ -3811,7 +3947,7 @@ public class UpdateMcpRequest extends Request {
             }
 
             /**
-             * <p>The current revision that must be passed when updating virtualConfig. If it does not match, a conflict is returned. Modifying the source or tool selection is not allowed during the CREATING or UPDATING state, and McpServer.Publish.InProgress is returned. However, you can still modify only the description and tags.</p>
+             * <p>The current revision that must be passed when updating virtualConfig. A conflict is returned if the revision does not match.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -3822,7 +3958,15 @@ public class UpdateMcpRequest extends Request {
             }
 
             /**
-             * <p>Optional. The format is YYYY-MM-DD. It can be specified during creation and modified during updates. If omitted during an update, the current value is retained. It only saves and displays the origin protocol date metadata. It is not a software version, does not restrict the external gateway protocol, does not control backend requests, does not indicate that real-time validation has passed, and does not trigger deployment. No default value is set, and the date is not restricted by legacy or modern. For HTTP_TO_MCP, valid dates are ignored and not saved.</p>
+             * <p>The header passthrough configuration for direct MCP.</p>
+             */
+            public Builder headerPassthrough(HeaderPassthrough headerPassthrough) {
+                this.headerPassthrough = headerPassthrough;
+                return this;
+            }
+
+            /**
+             * <p>The date version of the origin MCP protocol.</p>
              * 
              * <strong>example:</strong>
              * <p>2025-03-26</p>
@@ -3844,7 +3988,7 @@ public class UpdateMcpRequest extends Request {
             }
 
             /**
-             * <p>Optional. Valid values: SSE and StreamableHTTP. If omitted or set to the current value, the original protocol is retained. Actual modification is allowed only when the initial origin probing for CODE_PACKAGE fails and the status is CREATE_PROBE_FAILED. After the server verifies that there are no successfully published versions, no gateway publications, and no pending tasks, a new compute deployment and origin probing are initiated, and the status returns to CREATING. Protocol modification is not allowed for update failures after a successful publication.</p>
+             * <p>The MCP protocol.</p>
              * 
              * <strong>example:</strong>
              * <p>StreamableHTTP</p>
@@ -3866,7 +4010,7 @@ public class UpdateMcpRequest extends Request {
             }
 
             /**
-             * <p>The source and tool selection for a virtual MCP. This is used only for VIRTUAL type, and the tool list is updated only manually.</p>
+             * <p>The source and tool selection for a virtual MCP. This is used only for the VIRTUAL type, and the tool list is updated manually.</p>
              */
             public Builder virtualConfig(VirtualConfig virtualConfig) {
                 this.virtualConfig = virtualConfig;

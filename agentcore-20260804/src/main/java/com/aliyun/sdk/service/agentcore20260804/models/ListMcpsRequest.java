@@ -234,7 +234,7 @@ public class ListMcpsRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to return the full configuration of the virtual MCP. Default value: false. If this parameter is set to false, only the revision number, status, source, and number of tools are returned. To obtain the full configuration, call GetMcp or explicitly set this parameter to true.</p>
+         * <p>Specifies whether to return the full configuration of the virtual MCP.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -306,7 +306,7 @@ public class ListMcpsRequest extends Request {
         }
 
         /**
-         * <p>Filters the results by MCP type. If this parameter is not specified, all types are returned.</p>
+         * <p>Filters the results by MCP type. If omitted, all types are returned.</p>
          * 
          * <strong>example:</strong>
          * <p>VIRTUAL</p>
@@ -318,7 +318,7 @@ public class ListMcpsRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether the service is still subject to the official template usage constraints.</p>
+         * <p>Specifies whether the service is still constrained by the official template usage.</p>
          */
         public Builder usageActive(Boolean usageActive) {
             this.putQueryParameter("usageActive", usageActive);

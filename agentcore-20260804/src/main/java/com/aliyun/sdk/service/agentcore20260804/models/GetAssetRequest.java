@@ -90,7 +90,7 @@ public class GetAssetRequest extends Request {
         } 
 
         /**
-         * <p>The ID of the AgentCore workspace. Magic resolves the tenant ID from the trusted gateway identity and verifies workspace ownership. Knowledge bases are created or accessed within this tenant and workspace. Cross-tenant queries are not supported by specifying only the knowledgeBaseId.</p>
+         * <p>The ID of the AgentCore workspace. Magic resolves the tenant ID from the trusted gateway and verifies workspace ownership. Knowledge bases are created or accessed within this tenant and workspace. You cannot perform cross-tenant queries by specifying only the knowledgeBaseId parameter.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -103,7 +103,7 @@ public class GetAssetRequest extends Request {
         }
 
         /**
-         * <p>The knowledge base to which the asset belongs.</p>
+         * <p>The ID of the knowledge base to which the asset belongs.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

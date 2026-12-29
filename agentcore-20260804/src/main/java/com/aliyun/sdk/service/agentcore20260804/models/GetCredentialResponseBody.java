@@ -594,7 +594,7 @@ public class GetCredentialResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The credential type. Valid values: apiKey (API key) and mcpHeader (MCP request header).</p>
+             * <p>The credential type. Supported values are apiKey (API key) and mcpHeader (MCP request header).</p>
              * 
              * <strong>example:</strong>
              * <p>apiKey</p>
@@ -605,7 +605,7 @@ public class GetCredentialResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The credential description. The length cannot exceed 256 characters.</p>
+             * <p>The credential description. The description can be up to 256 characters in length.</p>
              * 
              * <strong>example:</strong>
              * <p>API key used to call the model service in the production environment</p>
@@ -646,7 +646,7 @@ public class GetCredentialResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The applicable scope of the credential. ALL indicates the entire scope, and SPECIFIED indicates specified MCP services.</p>
+             * <p>The applicable scope of the credential. ALL indicates all scopes, and SPECIFIED indicates specified MCP services.</p>
              * 
              * <strong>example:</strong>
              * <p>ALL</p>
@@ -657,7 +657,7 @@ public class GetCredentialResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time of the last modification. The time is in UTC and follows the RFC 3339 format.</p>
+             * <p>The last update time. The time is in UTC and follows the RFC 3339 format.</p>
              * 
              * <strong>example:</strong>
              * <p>2026-08-12T03:04:05Z</p>

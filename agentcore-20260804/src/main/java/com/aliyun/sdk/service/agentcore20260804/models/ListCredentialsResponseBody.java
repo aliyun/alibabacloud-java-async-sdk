@@ -555,7 +555,7 @@ public class ListCredentialsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The creation time. The time is in UTC and follows the RFC 3339 format.</p>
+             * <p>The creation time in UTC format based on RFC 3339.</p>
              * 
              * <strong>example:</strong>
              * <p>2026-08-12T03:04:05Z</p>
@@ -577,7 +577,7 @@ public class ListCredentialsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The desensitized credential content. For the apiKey type, a key mask is returned. For the mcpHeader type, only the header name is returned, and the value is not returned.</p>
+             * <p>The desensitized result of the credential content. For the apiKey type, a key mask is returned. For the mcpHeader type, only the header name is returned, and the value is not returned.</p>
              * 
              * <strong>example:</strong>
              * <p>{&quot;apiKey&quot;:&quot;****************&quot;}</p>
@@ -602,7 +602,7 @@ public class ListCredentialsResponseBody extends TeaModel {
              * <p>The credential description. The description can be up to 256 characters in length.</p>
              * 
              * <strong>example:</strong>
-             * <p>API key used to call model services in the production environment</p>
+             * <p>API key used to call the model service in the production environment</p>
              */
             public Builder description(String description) {
                 this.description = description;
@@ -640,7 +640,7 @@ public class ListCredentialsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The applicable scope of the credential. A value of ALL indicates all scopes, and a value of SPECIFIED indicates specified MCP services.</p>
+             * <p>The application scope of the credential. A value of ALL indicates all scopes, and a value of SPECIFIED indicates specified MCP services.</p>
              * 
              * <strong>example:</strong>
              * <p>ALL</p>
@@ -651,7 +651,7 @@ public class ListCredentialsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time of the last modification. The time is in UTC and follows the RFC 3339 format.</p>
+             * <p>The time of the last modification in UTC format based on RFC 3339.</p>
              * 
              * <strong>example:</strong>
              * <p>2026-08-12T03:04:05Z</p>

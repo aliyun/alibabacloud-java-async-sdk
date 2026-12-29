@@ -130,7 +130,7 @@ public class CreateCredentialResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The information about the created credential.</p>
+         * <p>The created credential information.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -272,7 +272,7 @@ public class CreateCredentialResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The resource type. Currently, only mcpServer is supported, which indicates an MCP service.</p>
+             * <p>The resource type. Set this parameter to mcpServer, which indicates an MCP service.</p>
              * 
              * <strong>example:</strong>
              * <p>mcpServer</p>
@@ -514,7 +514,7 @@ public class CreateCredentialResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The credential name. The name must be unique within the workspace, contain only letters, digits, periods, underscores, and hyphens, and be 3 to 99 characters in length. Runtime reserved names are not allowed.</p>
+             * <p>The credential name. The name must be unique within the workspace, contain only letters, digits, periods, underscores, and hyphens, and be 3 to 99 characters in length. Runtime reserved names cannot be used.</p>
              * 
              * <strong>example:</strong>
              * <p>model-api-key</p>

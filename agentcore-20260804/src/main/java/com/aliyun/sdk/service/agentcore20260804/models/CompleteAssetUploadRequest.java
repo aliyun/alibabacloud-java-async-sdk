@@ -105,7 +105,7 @@ public class CompleteAssetUploadRequest extends Request {
         } 
 
         /**
-         * <p>The workspace ID. Magic resolves the tenant ID from the trusted gateway call identity to verify workspace ownership. Knowledge bases are created or accessed within this tenant and workspace. Cross-tenant queries cannot be performed solely by using the knowledgeBaseId.</p>
+         * <p>The ID of the tenant resolved from the trusted gateway call identity by Magic to verify workspace ownership. Knowledge bases are created or accessed within this tenant and workspace. Cross-tenant queries cannot be performed by using only the knowledgeBaseId.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -118,7 +118,7 @@ public class CompleteAssetUploadRequest extends Request {
         }
 
         /**
-         * <p>The ID of the knowledge base to which the asset belongs.</p>
+         * <p>The knowledge base to which the asset belongs.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -131,7 +131,7 @@ public class CompleteAssetUploadRequest extends Request {
         }
 
         /**
-         * <p>The ID of the asset to which the upload to be confirmed belongs.</p>
+         * <p>The asset to which the upload to be confirmed belongs.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

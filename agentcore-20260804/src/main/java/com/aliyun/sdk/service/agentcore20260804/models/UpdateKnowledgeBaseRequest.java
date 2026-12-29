@@ -104,7 +104,7 @@ public class UpdateKnowledgeBaseRequest extends Request {
         } 
 
         /**
-         * <p>The ID of the AgentCore workspace. The system resolves the tenant ID from the trusted gateway identity and verifies workspace ownership. A knowledge base is created or accessed within this tenant and workspace. Cross-tenant queries are not supported by using only the knowledge base ID.</p>
+         * <p>Magic resolves the tenantId from the trusted gateway call identity and verifies workspace ownership. The knowledge base is created or accessed within the tenant and workspace, and cannot be queried across tenants solely by knowledgeBaseId.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -130,7 +130,7 @@ public class UpdateKnowledgeBaseRequest extends Request {
         }
 
         /**
-         * <p>The request body for updating a knowledge base. You must specify at least one field to update. Unspecified fields remain unchanged. To clear the description, pass an empty string to the description field. If the description field is omitted, the description is not modified.</p>
+         * <p>Provide at least one field to be updated. Unprovided fields remain unchanged. For the description field, passing an empty string clears the description, while omitting it leaves the description unmodified.</p>
          * <p>This parameter is required.</p>
          */
         public Builder body(UpdateKnowledgeBaseRequestBody body) {
@@ -141,7 +141,7 @@ public class UpdateKnowledgeBaseRequest extends Request {
         }
 
         /**
-         * <p>Optional. The client token for idempotency. If a retry is performed on the same knowledge base with the same client token and the same update content, the accepted result is returned without further modifications. If the content is different, an IdempotencyConflict error is returned.</p>
+         * <p>Optional. For the same knowledge base, a retry with the same clientToken and identical update content returns the accepted result without further modification. If the content differs, an IdempotencyConflict error is returned.</p>
          * 
          * <strong>example:</strong>
          * <p>kb-update-001</p>
@@ -348,7 +348,7 @@ public class UpdateKnowledgeBaseRequest extends Request {
             } 
 
             /**
-             * <p>The heading level used as chunk boundaries. This parameter is required when the strategy is set to BY_HEADING. Valid values: 1 to 6. Headings with a level less than or equal to this value are used as boundaries. Deeper headings are retained in the body text. Overlong sections fall back to paragraph or sentence chunking. Documents without headings fall back to intelligent chunking. This parameter is ignored for other strategies and is validated by the backend based on the strategy.</p>
+             * <p>Required under BY_HEADING, with a range of 1 to 6. Headings at or above this level serve as boundaries. Deeper headings are retained in the body text. Overlong sections fall back to paragraph or sentence chunking. Documents without headings fall back to intelligent chunking. Ignored for other strategies and validated by the backend according to the strategy.</p>
              * 
              * <strong>example:</strong>
              * <p>2</p>
@@ -359,7 +359,7 @@ public class UpdateKnowledgeBaseRequest extends Request {
             }
 
             /**
-             * <p>The maximum number of characters in a chunk. Valid values: 1 to 6000. The length is measured in characters rather than tokens. If omitted, the server-side default value is used.</p>
+             * <p>Ranges from 1 to 6000 characters, following the character length metric of EB, not the token count. If omitted, the server-side default value is used.</p>
              * 
              * <strong>example:</strong>
              * <p>512</p>
@@ -370,7 +370,7 @@ public class UpdateKnowledgeBaseRequest extends Request {
             }
 
             /**
-             * <p>The number of overlapping characters between adjacent chunks. This parameter takes effect only when the strategy is set to BY_LENGTH. The unit is characters. Default value: 0. Valid values: 0 to a value less than the effective maxChunkSize, ensuring that the total length after overlapping does not exceed the maximum chunk size. This parameter is ignored for other strategies and is validated by the backend based on the strategy.</p>
+             * <p>Applicable only to BY_LENGTH, in characters, with a default of 0. The valid value must be greater than or equal to 0 and less than the valid maxChunkSize, ensuring the total length after overlapping does not exceed the maximum chunk size. Ignored for other strategies and validated by the backend according to the strategy.</p>
              * 
              * <strong>example:</strong>
              * <p>40</p>
@@ -389,7 +389,7 @@ public class UpdateKnowledgeBaseRequest extends Request {
             }
 
             /**
-             * <p>The separator. This parameter is required and cannot be empty when the strategy is set to BY_SEPARATOR. The system matches the separator as a literal string without using regular expressions. This parameter is ignored for other strategies.</p>
+             * <p>Required and non-empty under BY_SEPARATOR. Matches the literal string as a whole without using regular expressions. Ignored for other strategies.</p>
              * 
              * <strong>example:</strong>
              * <p>\n\n</p>
@@ -400,7 +400,7 @@ public class UpdateKnowledgeBaseRequest extends Request {
             }
 
             /**
-             * <p>The saved chunking strategy. AUTO indicates automatic chunking, and BY_SEPARATOR indicates chunking by separator. BY_LENGTH and BY_HEADING are returned only for backward compatibility with historical configurations. Only AUTO and BY_SEPARATOR are accepted when you create or update a configuration in the first phase.</p>
+             * <p>Returns the saved chunking strategy. AUTO indicates automatic chunking, and BY_SEPARATOR indicates chunking by separator. BY_LENGTH and BY_HEADING are returned only for backward compatibility with historical configurations. Only AUTO and BY_SEPARATOR are accepted in phase 1 when creating or updating configurations.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -413,6 +413,88 @@ public class UpdateKnowledgeBaseRequest extends Request {
 
             public ChunkConfiguration build() {
                 return new ChunkConfiguration(this);
+            } 
+
+        } 
+
+    }
+    /**
+     * 
+     * {@link UpdateKnowledgeBaseRequest} extends {@link TeaModel}
+     *
+     * <p>UpdateKnowledgeBaseRequest</p>
+     */
+    public static class Audio extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("chunkStrategy")
+        private String chunkStrategy;
+
+        @com.aliyun.core.annotation.NameInMap("segmentSeconds")
+        @com.aliyun.core.annotation.Validation(maximum = 600, minimum = 1)
+        private Integer segmentSeconds;
+
+        private Audio(Builder builder) {
+            this.chunkStrategy = builder.chunkStrategy;
+            this.segmentSeconds = builder.segmentSeconds;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static Audio create() {
+            return builder().build();
+        }
+
+        /**
+         * @return chunkStrategy
+         */
+        public String getChunkStrategy() {
+            return this.chunkStrategy;
+        }
+
+        /**
+         * @return segmentSeconds
+         */
+        public Integer getSegmentSeconds() {
+            return this.segmentSeconds;
+        }
+
+        public static final class Builder {
+            private String chunkStrategy; 
+            private Integer segmentSeconds; 
+
+            private Builder() {
+            } 
+
+            private Builder(Audio model) {
+                this.chunkStrategy = model.chunkStrategy;
+                this.segmentSeconds = model.segmentSeconds;
+            } 
+
+            /**
+             * <p>AUTO chunks automatically based on audio content. FIXED_DURATION chunks by a fixed duration. If omitted, the current chunking method is retained.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>FIXED_DURATION</p>
+             */
+            public Builder chunkStrategy(String chunkStrategy) {
+                this.chunkStrategy = chunkStrategy;
+                return this;
+            }
+
+            /**
+             * <p>An integer ranging from 1 to 600, in seconds. This parameter must be specified when switching to FIXED_DURATION. If currently chunking by a fixed duration, this parameter can be modified independently. This parameter cannot be passed when using AUTO.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>6</p>
+             */
+            public Builder segmentSeconds(Integer segmentSeconds) {
+                this.segmentSeconds = segmentSeconds;
+                return this;
+            }
+
+            public Audio build() {
+                return new Audio(this);
             } 
 
         } 
@@ -458,7 +540,7 @@ public class UpdateKnowledgeBaseRequest extends Request {
             } 
 
             /**
-             * <p>The image chunking strategy. Valid values: AUTO (the system automatically chunks images) and SINGLE_IMAGE (each image is processed as a single chunk).</p>
+             * <p>AUTO allows the system to chunk automatically. SINGLE_IMAGE creates one chunk per image.</p>
              * 
              * <strong>example:</strong>
              * <p>SINGLE_IMAGE</p>
@@ -663,7 +745,7 @@ public class UpdateKnowledgeBaseRequest extends Request {
             } 
 
             /**
-             * <p>The heading level used as chunk boundaries. This parameter takes effect only when the strategy is set to BY_HEADING. Valid values: 1 to 6. Headings with a level less than or equal to this value are used as chunk boundaries.</p>
+             * <p>Applicable only to BY_HEADING. The heading level ranges from 1 to 6. Headings with a level number less than or equal to this value serve as chunk boundaries.</p>
              * 
              * <strong>example:</strong>
              * <p>2</p>
@@ -674,7 +756,7 @@ public class UpdateKnowledgeBaseRequest extends Request {
             }
 
             /**
-             * <p>The maximum number of characters in a chunk. Valid values: 1 to 6000. Default value: 512.</p>
+             * <p>The maximum number of characters per chunk ranges from 1 to 6000, with a default of 512.</p>
              * 
              * <strong>example:</strong>
              * <p>1024</p>
@@ -685,7 +767,7 @@ public class UpdateKnowledgeBaseRequest extends Request {
             }
 
             /**
-             * <p>The number of overlapping characters between adjacent chunks. This parameter takes effect only when the strategy is set to BY_LENGTH. Valid values: 0 to a value less than maxChunkSize. Default value: 0.</p>
+             * <p>Applicable only to BY_LENGTH. The number of overlapping characters between adjacent chunks. The value must be greater than or equal to 0 and less than maxChunkSize. Defaults to 0.</p>
              * 
              * <strong>example:</strong>
              * <p>40</p>
@@ -704,7 +786,7 @@ public class UpdateKnowledgeBaseRequest extends Request {
             }
 
             /**
-             * <p>The separator. This parameter is required and cannot be empty when the strategy is set to BY_SEPARATOR. The system matches the separator as a literal string without using regular expressions. This parameter is ignored for other strategies.</p>
+             * <p>Required and non-empty under BY_SEPARATOR. Matches the literal string as a whole without using regular expressions. Ignored for other strategies.</p>
              * 
              * <strong>example:</strong>
              * <p>\n\n</p>
@@ -715,7 +797,7 @@ public class UpdateKnowledgeBaseRequest extends Request {
             }
 
             /**
-             * <p>The chunking strategy. If omitted, the default value is AUTO, which chunks text automatically based on content. BY_SEPARATOR chunks text based on separators.</p>
+             * <p>Defaults to AUTO if omitted, which chunks content automatically. BY_SEPARATOR indicates chunking by separator.</p>
              * 
              * <strong>example:</strong>
              * <p>AUTO</p>
@@ -772,7 +854,7 @@ public class UpdateKnowledgeBaseRequest extends Request {
             } 
 
             /**
-             * <p>The default chunking configuration for documents. This configuration can be modified only in custom mode.</p>
+             * <p>The default chunking configuration for documents. Modifiable only in custom mode.</p>
              */
             public Builder chunkConfiguration(TextChunkConfiguration chunkConfiguration) {
                 this.chunkConfiguration = chunkConfiguration;
@@ -840,7 +922,7 @@ public class UpdateKnowledgeBaseRequest extends Request {
             } 
 
             /**
-             * <p>The video chunking strategy. Valid values: AUTO (chunks videos automatically based on content) and FIXED_DURATION (chunks videos based on a fixed duration). If omitted, the current chunking strategy is retained.</p>
+             * <p>AUTO chunks automatically based on video content. FIXED_DURATION chunks by a fixed duration. If omitted, the current chunking method is retained.</p>
              * 
              * <strong>example:</strong>
              * <p>FIXED_DURATION</p>
@@ -851,7 +933,7 @@ public class UpdateKnowledgeBaseRequest extends Request {
             }
 
             /**
-             * <p>The duration of each video segment, in seconds. Valid values: integers from 1 to 600. This parameter is required when the strategy is switched to FIXED_DURATION. If the current strategy is already FIXED_DURATION, you can modify this parameter independently. Do not specify this parameter when the strategy is set to AUTO.</p>
+             * <p>An integer ranging from 1 to 600, in seconds. This parameter must be specified when switching to FIXED_DURATION. If currently chunking by a fixed duration, this parameter can be modified independently. This parameter cannot be passed when using AUTO.</p>
              * 
              * <strong>example:</strong>
              * <p>6</p>
@@ -875,6 +957,9 @@ public class UpdateKnowledgeBaseRequest extends Request {
      * <p>UpdateKnowledgeBaseRequest</p>
      */
     public static class Multimodal extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("audio")
+        private Audio audio;
+
         @com.aliyun.core.annotation.NameInMap("image")
         private Image image;
 
@@ -885,6 +970,7 @@ public class UpdateKnowledgeBaseRequest extends Request {
         private Video video;
 
         private Multimodal(Builder builder) {
+            this.audio = builder.audio;
             this.image = builder.image;
             this.text = builder.text;
             this.video = builder.video;
@@ -896,6 +982,13 @@ public class UpdateKnowledgeBaseRequest extends Request {
 
         public static Multimodal create() {
             return builder().build();
+        }
+
+        /**
+         * @return audio
+         */
+        public Audio getAudio() {
+            return this.audio;
         }
 
         /**
@@ -920,6 +1013,7 @@ public class UpdateKnowledgeBaseRequest extends Request {
         }
 
         public static final class Builder {
+            private Audio audio; 
             private Image image; 
             private Text text; 
             private Video video; 
@@ -928,13 +1022,22 @@ public class UpdateKnowledgeBaseRequest extends Request {
             } 
 
             private Builder(Multimodal model) {
+                this.audio = model.audio;
                 this.image = model.image;
                 this.text = model.text;
                 this.video = model.video;
             } 
 
             /**
-             * <p>Modifies the chunking strategy for embedded and standalone images in documents.</p>
+             * <p>The audio chunking method or duration can be modified only when the assetTypes of the knowledge base includes AUDIO.</p>
+             */
+            public Builder audio(Audio audio) {
+                this.audio = audio;
+                return this;
+            }
+
+            /**
+             * <p>Modifies the chunking method for inline and standalone images in documents.</p>
              */
             public Builder image(Image image) {
                 this.image = image;
@@ -950,7 +1053,7 @@ public class UpdateKnowledgeBaseRequest extends Request {
             }
 
             /**
-             * <p>The video processing configuration. You can modify the video chunking strategy or segment duration only when the assetTypes parameter of the knowledge base includes VIDEO.</p>
+             * <p>The video chunking method or duration can be modified only when the assetTypes of the knowledge base includes VIDEO.</p>
              */
             public Builder video(Video video) {
                 this.video = video;
@@ -1084,7 +1187,7 @@ public class UpdateKnowledgeBaseRequest extends Request {
             } 
 
             /**
-             * <p>The retrieve mode. KEYWORD indicates keyword retrieve, VECTOR indicates vector retrieve, and HYBRID indicates hybrid retrieve. The request parameter takes precedence over the knowledge base configuration. If neither is configured, HYBRID is used.</p>
+             * <p>The search mode. KEYWORD indicates keyword retrieve, VECTOR indicates vector retrieve, and HYBRID indicates hybrid retrieve. The request parameter takes precedence over the knowledge base configuration. If neither is configured, HYBRID is used.</p>
              * 
              * <strong>example:</strong>
              * <p>HYBRID</p>
@@ -1095,7 +1198,7 @@ public class UpdateKnowledgeBaseRequest extends Request {
             }
 
             /**
-             * <p>The fusion algorithm. RRF indicates reciprocal rank fusion, and WEIGHTED indicates weighted normalization fusion. This parameter takes effect only when the search mode is HYBRID. The default value is RRF.</p>
+             * <p>The rank fusion algorithm. RRF indicates reciprocal rank fusion, and WEIGHTED indicates weighted normalization fusion. This parameter takes effect only in HYBRID mode. The default value is RRF.</p>
              * 
              * <strong>example:</strong>
              * <p>RRF</p>
@@ -1106,7 +1209,7 @@ public class UpdateKnowledgeBaseRequest extends Request {
             }
 
             /**
-             * <p>Specifies whether reranking is enabled by default. This parameter applies to all three search modes. If explicitly specified in the request, the request parameter overrides this configuration. If neither is configured, the default value is false.</p>
+             * <p>Specifies whether to enable reranking by default. This parameter applies to all three search modes. If explicitly specified in the request, it overrides this configuration. If neither is configured, the default value is false.</p>
              * 
              * <strong>example:</strong>
              * <p>false</p>
@@ -1139,7 +1242,7 @@ public class UpdateKnowledgeBaseRequest extends Request {
             }
 
             /**
-             * <p>The default number of results to return. A maximum of 100 results can be returned. The request parameter takes precedence over the knowledge base configuration. If neither is configured, 10 is used. The actual number of returned results may be less than this value after filtering by permissions and published versions.</p>
+             * <p>The default number of results to return. A maximum of 100 results can be returned. The request parameter takes precedence over the knowledge base configuration. If neither is configured, 10 is used. The actual number of results may be less than this value after filtering by permissions and published versions.</p>
              * 
              * <strong>example:</strong>
              * <p>20</p>
@@ -1150,7 +1253,7 @@ public class UpdateKnowledgeBaseRequest extends Request {
             }
 
             /**
-             * <p>The vector path weight for WEIGHTED. The default value is 0.7. The keyword path weight is 1 minus this value.</p>
+             * <p>The vector path weight for WEIGHTED fusion. The default value is 0.7. The keyword path weight is 1 minus this value.</p>
              * 
              * <strong>example:</strong>
              * <p>0.7</p>
@@ -1262,7 +1365,7 @@ public class UpdateKnowledgeBaseRequest extends Request {
             } 
 
             /**
-             * <p>The valid configuration with parsed default values. This configuration affects only subsequently uploaded or explicitly reprocessed assets.</p>
+             * <p>The valid configuration with parsed default values. Affects only subsequently newly uploaded or explicitly reprocessed assets.</p>
              */
             public Builder chunkConfiguration(ChunkConfiguration chunkConfiguration) {
                 this.chunkConfiguration = chunkConfiguration;
@@ -1281,7 +1384,7 @@ public class UpdateKnowledgeBaseRequest extends Request {
             }
 
             /**
-             * <p>The multimodal configuration. This configuration can be modified only in custom mode (CUSTOM). Use multimodal.text.chunkConfiguration to set text chunking rules, multimodal.image.chunkStrategy to set the image chunking strategy, and multimodal.video.chunkStrategy and multimodal.video.segmentSeconds to set the video chunking strategy and segment duration.</p>
+             * <p>Modifiable only in custom mode (CUSTOM). multimodal.text.chunkConfiguration sets the text chunking rules, multimodal.image.chunkStrategy sets the image chunking method, and chunkStrategy and segmentSeconds under multimodal.audio or multimodal.video set the audio or video chunking method and duration.</p>
              */
             public Builder multimodal(Multimodal multimodal) {
                 this.multimodal = multimodal;
@@ -1300,7 +1403,7 @@ public class UpdateKnowledgeBaseRequest extends Request {
             }
 
             /**
-             * <p>Updates the default search configuration at the knowledge base level, which takes effect immediately for subsequent search requests. If omitted, the configuration is not modified.</p>
+             * <p>The default search configuration at the knowledge base level. Updates take effect immediately for subsequent search requests. If omitted, the configuration is not modified.</p>
              */
             public Builder searchConfiguration(SearchConfiguration searchConfiguration) {
                 this.searchConfiguration = searchConfiguration;

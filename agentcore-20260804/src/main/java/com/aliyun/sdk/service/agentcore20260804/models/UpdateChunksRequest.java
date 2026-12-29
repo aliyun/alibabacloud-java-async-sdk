@@ -105,7 +105,7 @@ public class UpdateChunksRequest extends Request {
         } 
 
         /**
-         * <p>The workspace ID. Magic resolves the tenantId from the trusted gateway and validates the workspace ownership. Knowledge bases are created or accessed within this tenant and workspace. Cross-tenant queries cannot be performed solely based on knowledgeBaseId.</p>
+         * <p>The tenant ID is parsed and the workspace ownership is validated by Magic through identity calls from the trusted gateway. Knowledge bases are created or accessed within this tenant and workspace. Cross-tenant queries cannot be performed solely based on knowledgeBaseId.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -230,7 +230,7 @@ public class UpdateChunksRequest extends Request {
             } 
 
             /**
-             * <p>The logical sequence number of the chunk within the asset, starting from 1. This number must be returned together with the chunkToken of the item.</p>
+             * <p>The logical sequence number of the chunk within the asset, starting from 1. This number must be passed back together with the chunkToken of the item.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -242,7 +242,7 @@ public class UpdateChunksRequest extends Request {
             }
 
             /**
-             * <p>The chunk token returned by the query. Pass this value back as is. If the token has expired at the start of the request, Chunk.VersionConflict is returned.</p>
+             * <p>The chunkToken returned by the query, passed back as is. If the token has expired at the start of the request, Chunk.VersionConflict is returned.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -254,7 +254,7 @@ public class UpdateChunksRequest extends Request {
             }
 
             /**
-             * <p>Specifies whether to enable the chunk. Valid values:</p>
+             * <p>Specifies whether the chunk is enabled. Valid values:</p>
              * <ul>
              * <li>true: Enabled.</li>
              * <li>false: Disabled.
@@ -318,7 +318,7 @@ public class UpdateChunksRequest extends Request {
             } 
 
             /**
-             * <p>The list of chunks. 1 to 100 items are supported, and chunkSeq must be unique. All tokens are validated and write targets are fixed based on the published results read at the start of the request.</p>
+             * <p>1 to 100 items. chunkSeq must be unique. All tokens are validated and write targets are fixed based on the published results read at the start of the request.</p>
              * <p>This parameter is required.</p>
              */
             public Builder chunks(java.util.List<Chunks> chunks) {
