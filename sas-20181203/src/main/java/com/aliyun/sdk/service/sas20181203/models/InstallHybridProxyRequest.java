@@ -26,6 +26,10 @@ public class InstallHybridProxyRequest extends Request {
     private String installCode;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("YundunUuids")
     private java.util.List<String> yundunUuids;
 
@@ -33,6 +37,7 @@ public class InstallHybridProxyRequest extends Request {
         super(builder);
         this.clusterName = builder.clusterName;
         this.installCode = builder.installCode;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.yundunUuids = builder.yundunUuids;
     }
 
@@ -64,6 +69,13 @@ public class InstallHybridProxyRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return yundunUuids
      */
     public java.util.List<String> getYundunUuids() {
@@ -73,6 +85,7 @@ public class InstallHybridProxyRequest extends Request {
     public static final class Builder extends Request.Builder<InstallHybridProxyRequest, Builder> {
         private String clusterName; 
         private String installCode; 
+        private Long resourceDirectoryAccountId; 
         private java.util.List<String> yundunUuids; 
 
         private Builder() {
@@ -83,6 +96,7 @@ public class InstallHybridProxyRequest extends Request {
             super(request);
             this.clusterName = request.clusterName;
             this.installCode = request.installCode;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.yundunUuids = request.yundunUuids;
         } 
 
@@ -109,6 +123,15 @@ public class InstallHybridProxyRequest extends Request {
         public Builder installCode(String installCode) {
             this.putQueryParameter("InstallCode", installCode);
             this.installCode = installCode;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

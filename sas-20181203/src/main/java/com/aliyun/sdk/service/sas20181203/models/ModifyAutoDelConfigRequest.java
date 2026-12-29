@@ -21,9 +21,14 @@ public class ModifyAutoDelConfigRequest extends Request {
     @com.aliyun.core.annotation.NameInMap("Days")
     private Integer days;
 
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private String resourceDirectoryAccountId;
+
     private ModifyAutoDelConfigRequest(Builder builder) {
         super(builder);
         this.days = builder.days;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
     }
 
     public static Builder builder() {
@@ -46,8 +51,16 @@ public class ModifyAutoDelConfigRequest extends Request {
         return this.days;
     }
 
+    /**
+     * @return resourceDirectoryAccountId
+     */
+    public String getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
     public static final class Builder extends Request.Builder<ModifyAutoDelConfigRequest, Builder> {
         private Integer days; 
+        private String resourceDirectoryAccountId; 
 
         private Builder() {
             super();
@@ -56,6 +69,7 @@ public class ModifyAutoDelConfigRequest extends Request {
         private Builder(ModifyAutoDelConfigRequest request) {
             super(request);
             this.days = request.days;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
         } 
 
         /**
@@ -72,6 +86,15 @@ public class ModifyAutoDelConfigRequest extends Request {
         public Builder days(Integer days) {
             this.putQueryParameter("Days", days);
             this.days = days;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(String resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

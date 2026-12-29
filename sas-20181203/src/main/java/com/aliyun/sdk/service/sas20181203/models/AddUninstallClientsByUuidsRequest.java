@@ -30,6 +30,10 @@ public class AddUninstallClientsByUuidsRequest extends Request {
     private String region;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("SourceIp")
     private String sourceIp;
 
@@ -43,6 +47,7 @@ public class AddUninstallClientsByUuidsRequest extends Request {
         this.callMethod = builder.callMethod;
         this.feedback = builder.feedback;
         this.region = builder.region;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.sourceIp = builder.sourceIp;
         this.uuids = builder.uuids;
     }
@@ -82,6 +87,13 @@ public class AddUninstallClientsByUuidsRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return sourceIp
      */
     public String getSourceIp() {
@@ -99,6 +111,7 @@ public class AddUninstallClientsByUuidsRequest extends Request {
         private String callMethod; 
         private String feedback; 
         private String region; 
+        private Long resourceDirectoryAccountId; 
         private String sourceIp; 
         private String uuids; 
 
@@ -111,6 +124,7 @@ public class AddUninstallClientsByUuidsRequest extends Request {
             this.callMethod = request.callMethod;
             this.feedback = request.feedback;
             this.region = request.region;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.sourceIp = request.sourceIp;
             this.uuids = request.uuids;
         } 
@@ -148,6 +162,15 @@ public class AddUninstallClientsByUuidsRequest extends Request {
         public Builder region(String region) {
             this.putQueryParameter("Region", region);
             this.region = region;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

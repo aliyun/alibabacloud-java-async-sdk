@@ -22,6 +22,10 @@ public class DescribeAgentInstallStatusRequest extends Request {
     private String lang;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("SourceIp")
     private String sourceIp;
 
@@ -33,6 +37,7 @@ public class DescribeAgentInstallStatusRequest extends Request {
     private DescribeAgentInstallStatusRequest(Builder builder) {
         super(builder);
         this.lang = builder.lang;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.sourceIp = builder.sourceIp;
         this.uuids = builder.uuids;
     }
@@ -58,6 +63,13 @@ public class DescribeAgentInstallStatusRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return sourceIp
      */
     public String getSourceIp() {
@@ -73,6 +85,7 @@ public class DescribeAgentInstallStatusRequest extends Request {
 
     public static final class Builder extends Request.Builder<DescribeAgentInstallStatusRequest, Builder> {
         private String lang; 
+        private Long resourceDirectoryAccountId; 
         private String sourceIp; 
         private String uuids; 
 
@@ -83,6 +96,7 @@ public class DescribeAgentInstallStatusRequest extends Request {
         private Builder(DescribeAgentInstallStatusRequest request) {
             super(request);
             this.lang = request.lang;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.sourceIp = request.sourceIp;
             this.uuids = request.uuids;
         } 
@@ -100,6 +114,15 @@ public class DescribeAgentInstallStatusRequest extends Request {
         public Builder lang(String lang) {
             this.putQueryParameter("Lang", lang);
             this.lang = lang;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

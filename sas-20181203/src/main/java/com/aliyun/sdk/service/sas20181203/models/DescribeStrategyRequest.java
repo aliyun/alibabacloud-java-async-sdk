@@ -26,6 +26,10 @@ public class DescribeStrategyRequest extends Request {
     private String lang;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private String resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("SourceIp")
     private String sourceIp;
 
@@ -37,6 +41,7 @@ public class DescribeStrategyRequest extends Request {
         super(builder);
         this.customType = builder.customType;
         this.lang = builder.lang;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.sourceIp = builder.sourceIp;
         this.strategyIds = builder.strategyIds;
     }
@@ -69,6 +74,13 @@ public class DescribeStrategyRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public String getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return sourceIp
      */
     public String getSourceIp() {
@@ -85,6 +97,7 @@ public class DescribeStrategyRequest extends Request {
     public static final class Builder extends Request.Builder<DescribeStrategyRequest, Builder> {
         private String customType; 
         private String lang; 
+        private String resourceDirectoryAccountId; 
         private String sourceIp; 
         private String strategyIds; 
 
@@ -96,15 +109,16 @@ public class DescribeStrategyRequest extends Request {
             super(request);
             this.customType = request.customType;
             this.lang = request.lang;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.sourceIp = request.sourceIp;
             this.strategyIds = request.strategyIds;
         } 
 
         /**
-         * <p>The type of the strategies to query. Valid values:</p>
+         * <p>The type of the policies to query. Valid values:</p>
          * <ul>
-         * <li><strong>common</strong>: standard strategy</li>
-         * <li><strong>custom</strong>: custom strategy</li>
+         * <li><strong>common</strong>: standard policy</li>
+         * <li><strong>custom</strong>: custom policy</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -133,7 +147,22 @@ public class DescribeStrategyRequest extends Request {
         }
 
         /**
-         * <p>The source IP address of the request.</p>
+         * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
+         */
+        public Builder resourceDirectoryAccountId(String resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+            return this;
+        }
+
+        /**
+         * <p>The source IP address.</p>
          * 
          * <strong>example:</strong>
          * <p>1.2.X.X</p>
@@ -145,7 +174,7 @@ public class DescribeStrategyRequest extends Request {
         }
 
         /**
-         * <p>The IDs of the strategies to query. Separate multiple IDs with commas (,).</p>
+         * <p>The IDs of the policies to query. Separate multiple IDs with commas (,).</p>
          * 
          * <strong>example:</strong>
          * <p>8164248</p>

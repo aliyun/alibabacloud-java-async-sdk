@@ -18,6 +18,10 @@ import com.aliyun.sdk.gateway.pop.models.*;
  */
 public class DeleteTagWithUuidRequest extends Request {
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("TagName")
     @com.aliyun.core.annotation.Validation(required = true)
     private String tagName;
@@ -28,6 +32,7 @@ public class DeleteTagWithUuidRequest extends Request {
 
     private DeleteTagWithUuidRequest(Builder builder) {
         super(builder);
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.tagName = builder.tagName;
         this.uuidList = builder.uuidList;
     }
@@ -46,6 +51,13 @@ public class DeleteTagWithUuidRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return tagName
      */
     public String getTagName() {
@@ -60,6 +72,7 @@ public class DeleteTagWithUuidRequest extends Request {
     }
 
     public static final class Builder extends Request.Builder<DeleteTagWithUuidRequest, Builder> {
+        private Long resourceDirectoryAccountId; 
         private String tagName; 
         private String uuidList; 
 
@@ -69,12 +82,28 @@ public class DeleteTagWithUuidRequest extends Request {
 
         private Builder(DeleteTagWithUuidRequest request) {
             super(request);
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.tagName = request.tagName;
             this.uuidList = request.uuidList;
         } 
 
         /**
-         * <p>The tag name.</p>
+         * <p>The ID of the member accounts in the resource folder. The ID is an Alibaba Cloud account ID.</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain the value of this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+            return this;
+        }
+
+        /**
+         * <p>The name of the tag.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -87,9 +116,9 @@ public class DeleteTagWithUuidRequest extends Request {
         }
 
         /**
-         * <p>The list of server UUIDs.</p>
+         * <p>The UUIDs of the servers.</p>
          * <blockquote>
-         * <p>If UuidList is specified, Security Center deletes the tag only from the servers specified in UuidList when you call this operation. If UuidList is empty, Security Center deletes the tag from all servers.</p>
+         * <p>If UuidList is specified, Security Center deletes the tag only from the servers specified in UuidList when you call this operation. If UuidList is left empty, Security Center deletes the tag from all servers.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>

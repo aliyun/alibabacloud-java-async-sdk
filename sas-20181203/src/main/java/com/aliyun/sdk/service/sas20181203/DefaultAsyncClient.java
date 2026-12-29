@@ -454,7 +454,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Security Center provides asset importance tags and custom tags. You can call the AddTagWithUuid operation to add only a custom tag to assets.</p>
+     * <p>Asset tags are divided into asset importance tags and custom tags. When you call this operation, only custom tags bound to assets are supported.</p>
      * 
      * @param request the request parameters of AddTagWithUuid  AddTagWithUuidRequest
      * @return AddTagWithUuidResponse
@@ -3121,7 +3121,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Asset tags are categorized into importance tags and custom tags. This operation only deletes custom tags bound to assets and does not support deleting importance tags.</p>
+     * <p>Asset tags are classified into asset importance tags and custom tags. When you call this operation, you can only delete custom tags bound to assets. Asset importance tags cannot be deleted.</p>
      * 
      * @param request the request parameters of DeleteTagWithUuid  DeleteTagWithUuidRequest
      * @return DeleteTagWithUuidResponse
@@ -8785,7 +8785,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>A download link is returned when the status of the export task is success.</p>
+     * <p>Returns a download link when the export task status is success.</p>
      * 
      * @param request the request parameters of DescribeVulExportInfo  DescribeVulExportInfoRequest
      * @return DescribeVulExportInfoResponse
@@ -10175,6 +10175,42 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * @param request the request parameters of GetAttackSurfaceBillingStatistics  GetAttackSurfaceBillingStatisticsRequest
+     * @return GetAttackSurfaceBillingStatisticsResponse
+     */
+    @Override
+    public CompletableFuture<GetAttackSurfaceBillingStatisticsResponse> getAttackSurfaceBillingStatistics(GetAttackSurfaceBillingStatisticsRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("GetAttackSurfaceBillingStatistics").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(GetAttackSurfaceBillingStatisticsResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<GetAttackSurfaceBillingStatisticsResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of GetAttackSurfaceConfig  GetAttackSurfaceConfigRequest
+     * @return GetAttackSurfaceConfigResponse
+     */
+    @Override
+    public CompletableFuture<GetAttackSurfaceConfigResponse> getAttackSurfaceConfig(GetAttackSurfaceConfigRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("GetAttackSurfaceConfig").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(GetAttackSurfaceConfigResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<GetAttackSurfaceConfigResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
      * @param request the request parameters of GetAttackSurfaceStatistics  GetAttackSurfaceStatisticsRequest
      * @return GetAttackSurfaceStatisticsResponse
      */
@@ -11354,7 +11390,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Before you begin: The UUID must belong to an existing third-party cloud vendor asset under the current account. You can invoke the DescribeCloudCenterInstances operation to query the asset. The Vendor parameter of the asset cannot be ALIYUN, OUT, or IDC. This operation does not support Alibaba Cloud ECS instances or on-premises IDC/OUT assets. If you pass the UUID of such an asset, the system returns IllegalParameter. The installation code is generated based on the vendor, operating system, and group of the asset. You do not need to invoke the AddInstallCode operation in advance. If the asset does not have a valid installation code, the system automatically creates and returns one.</p>
+     * <p>Prerequisites: The Uuid must belong to an existing third-party cloud provider asset under the current account. You can query this by invoking the DescribeCloudCenterInstances operation, where the Vendor is not ALIYUN, OUT, or IDC. This operation does not support Alibaba Cloud ECS or on-premises IDC/OUT assets. If you pass the UUID of such an asset, the system returns IllegalParameter. The installation code is generated based on the vendor, operating system, and group of the asset. You do not need to invoke AddInstallCode in advance. If the asset does not have a valid installation code, the system automatically creates and returns it.</p>
      * 
      * @param request the request parameters of GetInstallCodeForUuid  GetInstallCodeForUuidRequest
      * @return GetInstallCodeForUuidResponse
@@ -15238,9 +15274,9 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>This operation modifies the group of one or more servers. You can use this operation to change the group to which one or more servers belong. After you create a group by calling the <a href="~~CreateOrUpdateAssetGroup~~">CreateOrUpdateAssetGroup</a> operation, you can call this operation to change the group of a server.</p>
-     * <h3>QPS limit</h3>
-     * <p>The QPS limit for a single user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable rate.</p>
+     * <p>This operation modifies the group of one or more servers. After you create a group by calling the <a href="~~CreateOrUpdateAssetGroup~~">CreateOrUpdateAssetGroup</a> operation, you can call this operation to change the group to which servers belong.</p>
+     * <h3>QPS limits</h3>
+     * <p>The QPS limit per user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call this operation at a reasonable frequency.</p>
      * 
      * @param request the request parameters of ModifyAssetGroup  ModifyAssetGroupRequest
      * @return ModifyAssetGroupResponse
@@ -15272,6 +15308,24 @@ public final class DefaultAsyncClient implements AsyncClient {
             return this.handler.execute(params);
         } catch (Exception e) {
             CompletableFuture<ModifyAssetImportantResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of ModifyAttackSurfacePaidSwitch  ModifyAttackSurfacePaidSwitchRequest
+     * @return ModifyAttackSurfacePaidSwitchResponse
+     */
+    @Override
+    public CompletableFuture<ModifyAttackSurfacePaidSwitchResponse> modifyAttackSurfacePaidSwitch(ModifyAttackSurfacePaidSwitchRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("ModifyAttackSurfacePaidSwitch").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(ModifyAttackSurfacePaidSwitchResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<ModifyAttackSurfacePaidSwitchResponse> future = new CompletableFuture<>();
             future.completeExceptionally(e);
             return future;
         }
@@ -15656,6 +15710,24 @@ public final class DefaultAsyncClient implements AsyncClient {
             return this.handler.execute(params);
         } catch (Exception e) {
             CompletableFuture<ModifyCycleTaskResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of ModifyDeleteVulWhitelist  ModifyDeleteVulWhitelistRequest
+     * @return ModifyDeleteVulWhitelistResponse
+     */
+    @Override
+    public CompletableFuture<ModifyDeleteVulWhitelistResponse> modifyDeleteVulWhitelist(ModifyDeleteVulWhitelistRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("ModifyDeleteVulWhitelist").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(ModifyDeleteVulWhitelistResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<ModifyDeleteVulWhitelistResponse> future = new CompletableFuture<>();
             future.completeExceptionally(e);
             return future;
         }

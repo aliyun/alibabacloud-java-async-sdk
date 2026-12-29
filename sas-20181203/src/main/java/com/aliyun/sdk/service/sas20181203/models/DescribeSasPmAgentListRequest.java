@@ -22,6 +22,10 @@ public class DescribeSasPmAgentListRequest extends Request {
     private String lang;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("Uuids")
     @com.aliyun.core.annotation.Validation(required = true)
     private String uuids;
@@ -29,6 +33,7 @@ public class DescribeSasPmAgentListRequest extends Request {
     private DescribeSasPmAgentListRequest(Builder builder) {
         super(builder);
         this.lang = builder.lang;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.uuids = builder.uuids;
     }
 
@@ -53,6 +58,13 @@ public class DescribeSasPmAgentListRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return uuids
      */
     public String getUuids() {
@@ -61,6 +73,7 @@ public class DescribeSasPmAgentListRequest extends Request {
 
     public static final class Builder extends Request.Builder<DescribeSasPmAgentListRequest, Builder> {
         private String lang; 
+        private Long resourceDirectoryAccountId; 
         private String uuids; 
 
         private Builder() {
@@ -70,11 +83,12 @@ public class DescribeSasPmAgentListRequest extends Request {
         private Builder(DescribeSasPmAgentListRequest request) {
             super(request);
             this.lang = request.lang;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.uuids = request.uuids;
         } 
 
         /**
-         * <p>Sets the language type for requests and received messages. Default value: <strong>zh</strong>. Valid values:</p>
+         * <p>Specifies the language of the request and response messages. Default value: <strong>zh</strong>. Valid values:</p>
          * <ul>
          * <li><strong>zh</strong>: Chinese</li>
          * <li><strong>en</strong>: English</li>
@@ -86,6 +100,21 @@ public class DescribeSasPmAgentListRequest extends Request {
         public Builder lang(String lang) {
             this.putQueryParameter("Lang", lang);
             this.lang = lang;
+            return this;
+        }
+
+        /**
+         * <p>The ID of the member account in the resource directory (Alibaba Cloud account).</p>
+         * <blockquote>
+         * <p>You can call the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

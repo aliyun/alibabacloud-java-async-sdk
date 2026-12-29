@@ -25,10 +25,15 @@ public class GetModuleConfigRequest extends Request {
     @com.aliyun.core.annotation.NameInMap("PageSize")
     private String pageSize;
 
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private String resourceDirectoryAccountId;
+
     private GetModuleConfigRequest(Builder builder) {
         super(builder);
         this.currentPage = builder.currentPage;
         this.pageSize = builder.pageSize;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
     }
 
     public static Builder builder() {
@@ -58,9 +63,17 @@ public class GetModuleConfigRequest extends Request {
         return this.pageSize;
     }
 
+    /**
+     * @return resourceDirectoryAccountId
+     */
+    public String getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
     public static final class Builder extends Request.Builder<GetModuleConfigRequest, Builder> {
         private String currentPage; 
         private String pageSize; 
+        private String resourceDirectoryAccountId; 
 
         private Builder() {
             super();
@@ -70,10 +83,11 @@ public class GetModuleConfigRequest extends Request {
             super(request);
             this.currentPage = request.currentPage;
             this.pageSize = request.pageSize;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
         } 
 
         /**
-         * <p>The page number of the current page in a paging query.</p>
+         * <p>The page number of the current page for a paged query during paging.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -85,7 +99,7 @@ public class GetModuleConfigRequest extends Request {
         }
 
         /**
-         * <p>The number of asset fingerprint entries for account assets to return on each page in a paging query. Default value: <strong>10</strong>, which indicates that 10 entries are returned on each page.</p>
+         * <p>The Settings for the number of asset fingerprint entries to return on each page for a paged query during paging. Default value: <strong>10</strong>, which indicates that 10 asset fingerprint entries are displayed on each page.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -93,6 +107,18 @@ public class GetModuleConfigRequest extends Request {
         public Builder pageSize(String pageSize) {
             this.putQueryParameter("PageSize", pageSize);
             this.pageSize = pageSize;
+            return this;
+        }
+
+        /**
+         * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account). You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
+         */
+        public Builder resourceDirectoryAccountId(String resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

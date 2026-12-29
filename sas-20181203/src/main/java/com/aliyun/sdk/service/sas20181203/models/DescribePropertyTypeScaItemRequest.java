@@ -29,11 +29,16 @@ public class DescribePropertyTypeScaItemRequest extends Request {
     @com.aliyun.core.annotation.NameInMap("PageSize")
     private Integer pageSize;
 
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
     private DescribePropertyTypeScaItemRequest(Builder builder) {
         super(builder);
         this.currentPage = builder.currentPage;
         this.lang = builder.lang;
         this.pageSize = builder.pageSize;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
     }
 
     public static Builder builder() {
@@ -70,10 +75,18 @@ public class DescribePropertyTypeScaItemRequest extends Request {
         return this.pageSize;
     }
 
+    /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
     public static final class Builder extends Request.Builder<DescribePropertyTypeScaItemRequest, Builder> {
         private Integer currentPage; 
         private String lang; 
         private Integer pageSize; 
+        private Long resourceDirectoryAccountId; 
 
         private Builder() {
             super();
@@ -84,6 +97,7 @@ public class DescribePropertyTypeScaItemRequest extends Request {
             this.currentPage = request.currentPage;
             this.lang = request.lang;
             this.pageSize = request.pageSize;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
         } 
 
         /**
@@ -99,7 +113,7 @@ public class DescribePropertyTypeScaItemRequest extends Request {
         }
 
         /**
-         * <p>The language of the request and response. Valid values:</p>
+         * <p>The language of the request and response messages. Valid values:</p>
          * <ul>
          * <li><strong>zh</strong>: Chinese</li>
          * <li><strong>en</strong>: English</li>
@@ -115,9 +129,9 @@ public class DescribePropertyTypeScaItemRequest extends Request {
         }
 
         /**
-         * <p>The paging size, which specifies the maximum number of entries to return per page in a paged query. Default value: 20. If you leave this parameter empty, 20 entries are returned.</p>
+         * <p>The maximum number of entries to return on each page during paging. In a paged query, the default value is 20. If you leave this parameter empty, 20 entries are returned by default.</p>
          * <blockquote>
-         * <p>Specify a value for this parameter.</p>
+         * <p>Specify a value for PageSize.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -126,6 +140,21 @@ public class DescribePropertyTypeScaItemRequest extends Request {
         public Builder pageSize(Integer pageSize) {
             this.putQueryParameter("PageSize", pageSize);
             this.pageSize = pageSize;
+            return this;
+        }
+
+        /**
+         * <p>The ID of the member accounts in the resource folder. The member accounts are Alibaba Cloud accounts.</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain the value of this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

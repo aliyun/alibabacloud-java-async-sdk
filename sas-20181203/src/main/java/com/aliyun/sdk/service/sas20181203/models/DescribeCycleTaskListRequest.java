@@ -30,6 +30,10 @@ public class DescribeCycleTaskListRequest extends Request {
     private Integer pageSize;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("TaskName")
     private String taskName;
 
@@ -42,6 +46,7 @@ public class DescribeCycleTaskListRequest extends Request {
         this.configId = builder.configId;
         this.currentPage = builder.currentPage;
         this.pageSize = builder.pageSize;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.taskName = builder.taskName;
         this.taskType = builder.taskType;
     }
@@ -81,6 +86,13 @@ public class DescribeCycleTaskListRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return taskName
      */
     public String getTaskName() {
@@ -98,6 +110,7 @@ public class DescribeCycleTaskListRequest extends Request {
         private String configId; 
         private Integer currentPage; 
         private Integer pageSize; 
+        private Long resourceDirectoryAccountId; 
         private String taskName; 
         private String taskType; 
 
@@ -110,6 +123,7 @@ public class DescribeCycleTaskListRequest extends Request {
             this.configId = request.configId;
             this.currentPage = request.currentPage;
             this.pageSize = request.pageSize;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.taskName = request.taskName;
             this.taskType = request.taskType;
         } 
@@ -117,7 +131,7 @@ public class DescribeCycleTaskListRequest extends Request {
         /**
          * <p>The ID of the configuration.</p>
          * <blockquote>
-         * <p>You can obtain this parameter by calling the <a href="~~CreateCycleTask~~">CreateCycleTask</a> operation.</p>
+         * <p>You can call the <a href="~~CreateCycleTask~~">CreateCycleTask</a> operation to obtain this parameter.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -130,7 +144,7 @@ public class DescribeCycleTaskListRequest extends Request {
         }
 
         /**
-         * <p>The page number of the current page for a paging query.</p>
+         * <p>The page number of the current page in a paging query.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -142,7 +156,7 @@ public class DescribeCycleTaskListRequest extends Request {
         }
 
         /**
-         * <p>The maximum number of entries to return on each page for a paging query. Default value: 20.</p>
+         * <p>The maximum number of entries to return on each page in a paging query. Default value: 20.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -154,10 +168,25 @@ public class DescribeCycleTaskListRequest extends Request {
         }
 
         /**
-         * <p>The task name. Valid values:</p>
+         * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+            return this;
+        }
+
+        /**
+         * <p>The node name. Valid values:</p>
          * <ul>
          * <li><strong>VIRUS_VUL_SCHEDULE_SCAN</strong>: virus scanning.</li>
-         * <li><strong>IMAGE_SCAN</strong>: image scan.</li>
+         * <li><strong>IMAGE_SCAN</strong>: image scanning.</li>
          * <li><strong>EMG_VUL_SCHEDULE_SCAN</strong>: emergency vulnerability scanning.</li>
          * </ul>
          * 
@@ -171,10 +200,10 @@ public class DescribeCycleTaskListRequest extends Request {
         }
 
         /**
-         * <p>The task type. Valid values:</p>
+         * <p>The node type. Valid values:</p>
          * <ul>
          * <li><strong>VIRUS_VUL_SCHEDULE_SCAN</strong>: virus scanning.</li>
-         * <li><strong>IMAGE_SCAN</strong>: image scan.</li>
+         * <li><strong>IMAGE_SCAN</strong>: image scanning.</li>
          * <li><strong>EMG_VUL_SCHEDULE_SCAN</strong>: emergency vulnerability scanning.</li>
          * </ul>
          * 

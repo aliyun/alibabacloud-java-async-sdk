@@ -22,12 +22,17 @@ public class ModifyAssetImportantRequest extends Request {
     private Integer importantCode;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("UuidList")
     private String uuidList;
 
     private ModifyAssetImportantRequest(Builder builder) {
         super(builder);
         this.importantCode = builder.importantCode;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.uuidList = builder.uuidList;
     }
 
@@ -52,6 +57,13 @@ public class ModifyAssetImportantRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return uuidList
      */
     public String getUuidList() {
@@ -60,6 +72,7 @@ public class ModifyAssetImportantRequest extends Request {
 
     public static final class Builder extends Request.Builder<ModifyAssetImportantRequest, Builder> {
         private Integer importantCode; 
+        private Long resourceDirectoryAccountId; 
         private String uuidList; 
 
         private Builder() {
@@ -69,6 +82,7 @@ public class ModifyAssetImportantRequest extends Request {
         private Builder(ModifyAssetImportantRequest request) {
             super(request);
             this.importantCode = request.importantCode;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.uuidList = request.uuidList;
         } 
 
@@ -86,6 +100,15 @@ public class ModifyAssetImportantRequest extends Request {
         public Builder importantCode(Integer importantCode) {
             this.putQueryParameter("ImportantCode", importantCode);
             this.importantCode = importantCode;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

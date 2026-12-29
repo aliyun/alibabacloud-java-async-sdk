@@ -31,6 +31,10 @@ public class ModifyVulConfigRequest extends Request {
     private Boolean dryRun;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private String resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("Type")
     private String type;
 
@@ -39,6 +43,7 @@ public class ModifyVulConfigRequest extends Request {
         this.clientToken = builder.clientToken;
         this.config = builder.config;
         this.dryRun = builder.dryRun;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.type = builder.type;
     }
 
@@ -77,6 +82,13 @@ public class ModifyVulConfigRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public String getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return type
      */
     public String getType() {
@@ -87,6 +99,7 @@ public class ModifyVulConfigRequest extends Request {
         private String clientToken; 
         private String config; 
         private Boolean dryRun; 
+        private String resourceDirectoryAccountId; 
         private String type; 
 
         private Builder() {
@@ -98,6 +111,7 @@ public class ModifyVulConfigRequest extends Request {
             this.clientToken = request.clientToken;
             this.config = request.config;
             this.dryRun = request.dryRun;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.type = request.type;
         } 
 
@@ -146,6 +160,15 @@ public class ModifyVulConfigRequest extends Request {
         public Builder dryRun(Boolean dryRun) {
             this.putQueryParameter("DryRun", dryRun);
             this.dryRun = dryRun;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(String resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

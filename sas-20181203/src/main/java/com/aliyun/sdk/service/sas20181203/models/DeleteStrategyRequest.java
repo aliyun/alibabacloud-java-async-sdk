@@ -27,6 +27,10 @@ public class DeleteStrategyRequest extends Request {
     private String lang;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private String resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("SourceIp")
     private String sourceIp;
 
@@ -34,6 +38,7 @@ public class DeleteStrategyRequest extends Request {
         super(builder);
         this.id = builder.id;
         this.lang = builder.lang;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.sourceIp = builder.sourceIp;
     }
 
@@ -65,6 +70,13 @@ public class DeleteStrategyRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public String getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return sourceIp
      */
     public String getSourceIp() {
@@ -74,6 +86,7 @@ public class DeleteStrategyRequest extends Request {
     public static final class Builder extends Request.Builder<DeleteStrategyRequest, Builder> {
         private String id; 
         private String lang; 
+        private String resourceDirectoryAccountId; 
         private String sourceIp; 
 
         private Builder() {
@@ -84,6 +97,7 @@ public class DeleteStrategyRequest extends Request {
             super(request);
             this.id = request.id;
             this.lang = request.lang;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.sourceIp = request.sourceIp;
         } 
 
@@ -113,6 +127,15 @@ public class DeleteStrategyRequest extends Request {
         public Builder lang(String lang) {
             this.putQueryParameter("Lang", lang);
             this.lang = lang;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(String resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

@@ -22,9 +22,14 @@ public class DeleteCycleTaskRequest extends Request {
     @com.aliyun.core.annotation.Validation(required = true)
     private String configId;
 
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
     private DeleteCycleTaskRequest(Builder builder) {
         super(builder);
         this.configId = builder.configId;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
     }
 
     public static Builder builder() {
@@ -47,8 +52,16 @@ public class DeleteCycleTaskRequest extends Request {
         return this.configId;
     }
 
+    /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
     public static final class Builder extends Request.Builder<DeleteCycleTaskRequest, Builder> {
         private String configId; 
+        private Long resourceDirectoryAccountId; 
 
         private Builder() {
             super();
@@ -57,10 +70,14 @@ public class DeleteCycleTaskRequest extends Request {
         private Builder(DeleteCycleTaskRequest request) {
             super(request);
             this.configId = request.configId;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
         } 
 
         /**
-         * <p>The ID of the configuration. You can call the <a href="~~DescribeCycleTaskList~~">DescribeCycleTaskList</a> operation to query the value of this parameter.</p>
+         * <p>The ID of the configuration.</p>
+         * <blockquote>
+         * <p>You can call the <a href="~~DescribeCycleTaskList~~">DescribeCycleTaskList</a> operation to query this parameter.</p>
+         * </blockquote>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -69,6 +86,21 @@ public class DeleteCycleTaskRequest extends Request {
         public Builder configId(String configId) {
             this.putQueryParameter("ConfigId", configId);
             this.configId = configId;
+            return this;
+        }
+
+        /**
+         * <p>The ID of the member accounts in the resource folder, which is an Alibaba Cloud account.</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to query this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

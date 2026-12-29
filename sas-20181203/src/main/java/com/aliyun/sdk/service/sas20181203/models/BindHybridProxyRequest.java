@@ -23,6 +23,10 @@ public class BindHybridProxyRequest extends Request {
     private String clusterName;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("YundunUuids")
     @com.aliyun.core.annotation.Validation(required = true)
     private java.util.List<String> yundunUuids;
@@ -30,6 +34,7 @@ public class BindHybridProxyRequest extends Request {
     private BindHybridProxyRequest(Builder builder) {
         super(builder);
         this.clusterName = builder.clusterName;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.yundunUuids = builder.yundunUuids;
     }
 
@@ -54,6 +59,13 @@ public class BindHybridProxyRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return yundunUuids
      */
     public java.util.List<String> getYundunUuids() {
@@ -62,6 +74,7 @@ public class BindHybridProxyRequest extends Request {
 
     public static final class Builder extends Request.Builder<BindHybridProxyRequest, Builder> {
         private String clusterName; 
+        private Long resourceDirectoryAccountId; 
         private java.util.List<String> yundunUuids; 
 
         private Builder() {
@@ -71,6 +84,7 @@ public class BindHybridProxyRequest extends Request {
         private Builder(BindHybridProxyRequest request) {
             super(request);
             this.clusterName = request.clusterName;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.yundunUuids = request.yundunUuids;
         } 
 
@@ -88,7 +102,22 @@ public class BindHybridProxyRequest extends Request {
         }
 
         /**
-         * <p>The UUIDs of the servers connected to the proxy.</p>
+         * <p>The ID of the member accounts in the resource folder. The member accounts are Alibaba Cloud accounts.</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to query the value of this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+            return this;
+        }
+
+        /**
+         * <p>The UUIDs of the machines to connect to the proxy.</p>
          * <p>This parameter is required.</p>
          */
         public Builder yundunUuids(java.util.List<String> yundunUuids) {

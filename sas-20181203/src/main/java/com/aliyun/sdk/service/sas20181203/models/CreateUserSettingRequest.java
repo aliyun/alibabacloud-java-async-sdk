@@ -26,6 +26,10 @@ public class CreateUserSettingRequest extends Request {
     private Integer invalidWarningKeepDays;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private String resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("SourceIp")
     private String sourceIp;
 
@@ -33,6 +37,7 @@ public class CreateUserSettingRequest extends Request {
         super(builder);
         this.alertLevels = builder.alertLevels;
         this.invalidWarningKeepDays = builder.invalidWarningKeepDays;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.sourceIp = builder.sourceIp;
     }
 
@@ -64,6 +69,13 @@ public class CreateUserSettingRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public String getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return sourceIp
      */
     public String getSourceIp() {
@@ -73,6 +85,7 @@ public class CreateUserSettingRequest extends Request {
     public static final class Builder extends Request.Builder<CreateUserSettingRequest, Builder> {
         private String alertLevels; 
         private Integer invalidWarningKeepDays; 
+        private String resourceDirectoryAccountId; 
         private String sourceIp; 
 
         private Builder() {
@@ -83,6 +96,7 @@ public class CreateUserSettingRequest extends Request {
             super(request);
             this.alertLevels = request.alertLevels;
             this.invalidWarningKeepDays = request.invalidWarningKeepDays;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.sourceIp = request.sourceIp;
         } 
 
@@ -107,6 +121,21 @@ public class CreateUserSettingRequest extends Request {
         public Builder invalidWarningKeepDays(Integer invalidWarningKeepDays) {
             this.putQueryParameter("InvalidWarningKeepDays", invalidWarningKeepDays);
             this.invalidWarningKeepDays = invalidWarningKeepDays;
+            return this;
+        }
+
+        /**
+         * <p>The ID of the member accounts in the resource folder. The ID is an Alibaba Cloud account ID.</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
+         */
+        public Builder resourceDirectoryAccountId(String resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

@@ -18,11 +18,16 @@ import com.aliyun.sdk.gateway.pop.models.*;
  */
 public class DescribeVulTargetStatisticsRequest extends Request {
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private String resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("Type")
     private String type;
 
     private DescribeVulTargetStatisticsRequest(Builder builder) {
         super(builder);
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.type = builder.type;
     }
 
@@ -40,6 +45,13 @@ public class DescribeVulTargetStatisticsRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public String getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return type
      */
     public String getType() {
@@ -47,6 +59,7 @@ public class DescribeVulTargetStatisticsRequest extends Request {
     }
 
     public static final class Builder extends Request.Builder<DescribeVulTargetStatisticsRequest, Builder> {
+        private String resourceDirectoryAccountId; 
         private String type; 
 
         private Builder() {
@@ -55,8 +68,18 @@ public class DescribeVulTargetStatisticsRequest extends Request {
 
         private Builder(DescribeVulTargetStatisticsRequest request) {
             super(request);
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.type = request.type;
         } 
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(String resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+            return this;
+        }
 
         /**
          * <p>The type of the vulnerability to query. Valid values:</p>

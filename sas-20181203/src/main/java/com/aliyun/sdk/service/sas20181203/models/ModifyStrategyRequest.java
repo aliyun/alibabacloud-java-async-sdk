@@ -46,6 +46,10 @@ public class ModifyStrategyRequest extends Request {
     private String name;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private String resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("RiskCustomParams")
     private String riskCustomParams;
 
@@ -76,6 +80,7 @@ public class ModifyStrategyRequest extends Request {
         this.endTime = builder.endTime;
         this.id = builder.id;
         this.name = builder.name;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.riskCustomParams = builder.riskCustomParams;
         this.riskSubTypeName = builder.riskSubTypeName;
         this.sourceIp = builder.sourceIp;
@@ -139,6 +144,13 @@ public class ModifyStrategyRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public String getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return riskCustomParams
      */
     public String getRiskCustomParams() {
@@ -180,6 +192,7 @@ public class ModifyStrategyRequest extends Request {
         private String endTime; 
         private String id; 
         private String name; 
+        private String resourceDirectoryAccountId; 
         private String riskCustomParams; 
         private String riskSubTypeName; 
         private String sourceIp; 
@@ -198,6 +211,7 @@ public class ModifyStrategyRequest extends Request {
             this.endTime = request.endTime;
             this.id = request.id;
             this.name = request.name;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.riskCustomParams = request.riskCustomParams;
             this.riskSubTypeName = request.riskSubTypeName;
             this.sourceIp = request.sourceIp;
@@ -206,7 +220,7 @@ public class ModifyStrategyRequest extends Request {
         } 
 
         /**
-         * <p>The policy type. Valid values:</p>
+         * <p>The type of the policy. Valid values:</p>
          * <ul>
          * <li><strong>custom</strong>: custom policy.</li>
          * <li><strong>common</strong>: standard policy.</li>
@@ -223,7 +237,7 @@ public class ModifyStrategyRequest extends Request {
         }
 
         /**
-         * <p>The cycle of the baseline check. Valid values:</p>
+         * <p>The cycle for the baseline check. Valid values:</p>
          * <ul>
          * <li><strong>1</strong>: Every 1 day.</li>
          * <li><strong>3</strong>: Every 3 days.</li>
@@ -244,15 +258,15 @@ public class ModifyStrategyRequest extends Request {
         /**
          * <p>The start time of the baseline check. Valid values:</p>
          * <ul>
-         * <li><strong>0</strong>: The baseline check starts between 00:00 and 06:00.</li>
-         * <li><strong>6</strong>: The baseline check starts between 06:00 and 12:00.</li>
-         * <li><strong>12</strong>: The baseline check starts between 12:00 and 18:00.</li>
-         * <li><strong>18</strong>: The baseline check starts between 18:00 and 24:00.</li>
+         * <li><strong>0</strong>: The baseline check starts at 00:00 and ends at 06:00.</li>
+         * <li><strong>6</strong>: The baseline check starts at 06:00 and ends at 12:00.</li>
+         * <li><strong>12</strong>: The baseline check starts at 12:00 and ends at 18:00.</li>
+         * <li><strong>18</strong>: The baseline check starts at 18:00 and ends at 24:00.</li>
          * </ul>
          * <blockquote>
          * <p>This parameter is deprecated.</p>
          * </blockquote>
-         * <p>The value indicates the start hour of the daily check period, in hours.</p>
+         * <p>This value indicates the start hour of the daily check period, in hours.</p>
          * 
          * <strong>example:</strong>
          * <p>18</p>
@@ -264,7 +278,7 @@ public class ModifyStrategyRequest extends Request {
         }
 
         /**
-         * <p>The end time of the policy execution. Format: hh:mm:ss.</p>
+         * <p>The end time of the policy execution. The format is hh:mm:ss.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -277,7 +291,7 @@ public class ModifyStrategyRequest extends Request {
         }
 
         /**
-         * <p>The ID of the baseline check policy.</p>
+         * <p>The ID of the baseline policy.</p>
          * 
          * <strong>example:</strong>
          * <p>245</p>
@@ -302,22 +316,37 @@ public class ModifyStrategyRequest extends Request {
         }
 
         /**
-         * <p>The custom configuration of baseline check items. The value is in JSON format and contains the following parameters:</p>
+         * <p>The ID of the member accounts in the resource folder. The member accounts are Alibaba Cloud accounts.</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain the parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
+         */
+        public Builder resourceDirectoryAccountId(String resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+            return this;
+        }
+
+        /**
+         * <p>The custom configurations for baseline check items. The value is in JSON format and includes the following parameters:</p>
          * <ul>
-         * <li><p><strong>typeName</strong>: The baseline name.</p>
+         * <li><p><strong>typeName</strong>: The name of the baseline.</p>
          * </li>
          * <li><p><strong>checkDetails</strong>: The check details. The value is in JSON format.</p>
          * <ul>
          * <li><p><strong>checkId</strong>: The ID of the check item.</p>
          * </li>
-         * <li><p><strong>rules</strong>: The policy configuration. The value is in JSON format.</p>
+         * <li><p><strong>rules</strong>: The policy configurations. The value is in JSON format.</p>
          * <ul>
          * <li><p><strong>ruleId</strong>: The ID of the policy configuration.</p>
          * </li>
-         * <li><p><strong>paramList</strong>: The collection of policy parameter settings. The value is in JSON format.</p>
+         * <li><p><strong>paramList</strong>: The policy parameter configurations. The value is in JSON format.</p>
          * <ul>
-         * <li><strong>paramName</strong>: The parameter name.</li>
-         * <li><strong>value</strong>: The parameter settings value.</li>
+         * <li><strong>paramName</strong>: The name of the parameter.</li>
+         * <li><strong>value</strong>: The value of the parameter settings.</li>
          * </ul>
          * </li>
          * </ul>
@@ -336,7 +365,7 @@ public class ModifyStrategyRequest extends Request {
         }
 
         /**
-         * <p>The subtype of the check item. You can call the <a href="~~DescribeRiskType~~">DescribeRiskType</a> operation to obtain the subtype.</p>
+         * <p>The subtype of the check item. You can call the <a href="~~DescribeRiskType~~">DescribeRiskType</a> operation to obtain the value.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -349,7 +378,7 @@ public class ModifyStrategyRequest extends Request {
         }
 
         /**
-         * <p>The source IP address of the request.</p>
+         * <p>The source IP address.</p>
          * 
          * <strong>example:</strong>
          * <p>192.168.X.X</p>
@@ -361,7 +390,7 @@ public class ModifyStrategyRequest extends Request {
         }
 
         /**
-         * <p>The start time of the policy execution. Format: hh:mm:ss.</p>
+         * <p>The start time of the policy execution. The format is hh:mm:ss.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -376,8 +405,8 @@ public class ModifyStrategyRequest extends Request {
         /**
          * <p>The scan method of the policy. Valid values:</p>
          * <ul>
-         * <li><strong>groupId</strong>: group-based scan.</li>
-         * <li><strong>uuid</strong>: asset-based scan.</li>
+         * <li><strong>groupId</strong>: group scan.</li>
+         * <li><strong>uuid</strong>: asset scan.</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 

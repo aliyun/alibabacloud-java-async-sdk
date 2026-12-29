@@ -37,6 +37,10 @@ public class ModifyImageRegistryRequest extends Request {
     @com.aliyun.core.annotation.NameInMap("RegistryHostIp")
     private String registryHostIp;
 
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
     @com.aliyun.core.annotation.Body
     @com.aliyun.core.annotation.NameInMap("TransPerHour")
     private Integer transPerHour;
@@ -52,6 +56,7 @@ public class ModifyImageRegistryRequest extends Request {
         this.password = builder.password;
         this.port = builder.port;
         this.registryHostIp = builder.registryHostIp;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.transPerHour = builder.transPerHour;
         this.userName = builder.userName;
     }
@@ -105,6 +110,13 @@ public class ModifyImageRegistryRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return transPerHour
      */
     public Integer getTransPerHour() {
@@ -124,6 +136,7 @@ public class ModifyImageRegistryRequest extends Request {
         private String password; 
         private Integer port; 
         private String registryHostIp; 
+        private Long resourceDirectoryAccountId; 
         private Integer transPerHour; 
         private String userName; 
 
@@ -138,6 +151,7 @@ public class ModifyImageRegistryRequest extends Request {
             this.password = request.password;
             this.port = request.port;
             this.registryHostIp = request.registryHostIp;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.transPerHour = request.transPerHour;
             this.userName = request.userName;
         } 
@@ -155,7 +169,7 @@ public class ModifyImageRegistryRequest extends Request {
         }
 
         /**
-         * <p>The ID of the image registry. You can call the <a href="https://help.aliyun.com/document_detail/471986.html">PageImageRegistry</a> operation to obtain the ID.</p>
+         * <p>The ID of the image registry. You can obtain the image registry ID by calling the <a href="https://help.aliyun.com/document_detail/471986.html">PageImageRegistry</a> operation.</p>
          * 
          * <strong>example:</strong>
          * <p>390103286</p>
@@ -199,6 +213,21 @@ public class ModifyImageRegistryRequest extends Request {
         public Builder registryHostIp(String registryHostIp) {
             this.putQueryParameter("RegistryHostIp", registryHostIp);
             this.registryHostIp = registryHostIp;
+            return this;
+        }
+
+        /**
+         * <p>The ID of the member account in the resource folder (Alibaba Cloud account).</p>
+         * <blockquote>
+         * <p>You can call the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

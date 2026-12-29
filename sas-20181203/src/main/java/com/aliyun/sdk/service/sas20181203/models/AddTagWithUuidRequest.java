@@ -18,6 +18,10 @@ import com.aliyun.sdk.gateway.pop.models.*;
  */
 public class AddTagWithUuidRequest extends Request {
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("TagName")
     @com.aliyun.core.annotation.Validation(required = true)
     private String tagName;
@@ -28,6 +32,7 @@ public class AddTagWithUuidRequest extends Request {
 
     private AddTagWithUuidRequest(Builder builder) {
         super(builder);
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.tagName = builder.tagName;
         this.uuidList = builder.uuidList;
     }
@@ -46,6 +51,13 @@ public class AddTagWithUuidRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return tagName
      */
     public String getTagName() {
@@ -60,6 +72,7 @@ public class AddTagWithUuidRequest extends Request {
     }
 
     public static final class Builder extends Request.Builder<AddTagWithUuidRequest, Builder> {
+        private Long resourceDirectoryAccountId; 
         private String tagName; 
         private String uuidList; 
 
@@ -69,12 +82,28 @@ public class AddTagWithUuidRequest extends Request {
 
         private Builder(AddTagWithUuidRequest request) {
             super(request);
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.tagName = request.tagName;
             this.uuidList = request.uuidList;
         } 
 
         /**
-         * <p>The name of the tag.</p>
+         * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+            return this;
+        }
+
+        /**
+         * <p>The tag name.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -87,9 +116,9 @@ public class AddTagWithUuidRequest extends Request {
         }
 
         /**
-         * <p>The UUIDs of the servers. Separate multiple UUIDs with commas (,).</p>
+         * <p>The list of server UUIDs. Separate multiple UUIDs with commas (,).</p>
          * <blockquote>
-         * <p>You can call the <a href="~~DescribeCloudCenterInstances~~">DescribeCloudCenterInstances</a> operation to query the UUIDs of servers.</p>
+         * <p>You can call the <a href="~~DescribeCloudCenterInstances~~">DescribeCloudCenterInstances</a> operation to obtain this parameter.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>

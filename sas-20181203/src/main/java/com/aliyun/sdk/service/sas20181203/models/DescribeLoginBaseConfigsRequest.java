@@ -26,6 +26,10 @@ public class DescribeLoginBaseConfigsRequest extends Request {
     private Integer pageSize;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("Target")
     private String target;
 
@@ -38,6 +42,7 @@ public class DescribeLoginBaseConfigsRequest extends Request {
         super(builder);
         this.currentPage = builder.currentPage;
         this.pageSize = builder.pageSize;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.target = builder.target;
         this.type = builder.type;
     }
@@ -70,6 +75,13 @@ public class DescribeLoginBaseConfigsRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return target
      */
     public String getTarget() {
@@ -86,6 +98,7 @@ public class DescribeLoginBaseConfigsRequest extends Request {
     public static final class Builder extends Request.Builder<DescribeLoginBaseConfigsRequest, Builder> {
         private Integer currentPage; 
         private Integer pageSize; 
+        private Long resourceDirectoryAccountId; 
         private String target; 
         private String type; 
 
@@ -97,12 +110,13 @@ public class DescribeLoginBaseConfigsRequest extends Request {
             super(request);
             this.currentPage = request.currentPage;
             this.pageSize = request.pageSize;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.target = request.target;
             this.type = request.type;
         } 
 
         /**
-         * <p>The page number of the page to return. Default value: <strong>1</strong>, which indicates that the first page is returned.</p>
+         * <p>The page number of the page to return. Default value: <strong>1</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -114,7 +128,7 @@ public class DescribeLoginBaseConfigsRequest extends Request {
         }
 
         /**
-         * <p>Settings for paged query. The number of logon configuration entries to display on each page during paging. Default value: <strong>5</strong>, which indicates that five logon configuration entries are displayed on each page.</p>
+         * <p>The Settings for the number of logon configurations to return on each page during paging in a paged query. Default value: <strong>5</strong>, which indicates that 5 logon configurations are displayed on each page.</p>
          * 
          * <strong>example:</strong>
          * <p>5</p>
@@ -126,18 +140,33 @@ public class DescribeLoginBaseConfigsRequest extends Request {
         }
 
         /**
-         * <p>The selection mode for the assets on which the policy takes effect. This parameter is in JSON format and contains the following fields:</p>
+         * <p>The ID of the member accounts in the Resource Directory folder (Alibaba Cloud account).</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+            return this;
+        }
+
+        /**
+         * <p>The selection mode of the assets to which the policy applies. This parameter is in JSON format and contains the following fields:</p>
          * <ul>
-         * <li><strong>Target</strong>: the UUID of the server to add or delete, or the ID of the server group.</li>
+         * <li><strong>Target</strong>: the UUID of the server to add or remove, or the ID of the server group to which the server belongs.</li>
          * </ul>
          * <blockquote>
-         * <p>If the targetType parameter is set to uuid, this parameter specifies the UUID of the server. If the targetType parameter is set to groupId, this parameter specifies the ID of the server group. If the targetType parameter is set to global, this parameter is set to a hyphen (-).</p>
+         * <p>If the targetType parameter is set to uuid, set this parameter to the UUID of the server. If the targetType parameter is set to groupId, set this parameter to the ID of the server group. If the targetType parameter is set to global, set this parameter to a hyphen (-).</p>
          * </blockquote>
          * <ul>
-         * <li><strong>targetType</strong>: the selection mode for the assets on which the policy takes effect. Valid values:<ul>
-         * <li><strong>uuid</strong>: queries by individual server.</li>
-         * <li><strong>groupId</strong>: queries by server group.</li>
-         * <li><strong>global</strong>: queries all servers.</li>
+         * <li><strong>targetType</strong>: the selection mode of the assets to which the policy applies. Valid values:<ul>
+         * <li><strong>uuid</strong>: Queries by server.</li>
+         * <li><strong>groupId</strong>: Queries by server group.</li>
+         * <li><strong>global</strong>: Queries all servers.</li>
          * </ul>
          * </li>
          * </ul>
@@ -152,12 +181,12 @@ public class DescribeLoginBaseConfigsRequest extends Request {
         }
 
         /**
-         * <p>The type of logon configuration to query. Valid values:</p>
+         * <p>The type of the logon configuration to query. Valid values:</p>
          * <ul>
-         * <li><strong>login_common_location</strong>: common logon location.</li>
-         * <li><strong>login_common_ip</strong>: common logon IP address.</li>
-         * <li><strong>login_common_time</strong>: common logon time.</li>
-         * <li><strong>login_common_account</strong>: common logon account.</li>
+         * <li><strong>login_common_location</strong>: Common logon location.</li>
+         * <li><strong>login_common_ip</strong>: Common logon IP address.</li>
+         * <li><strong>login_common_time</strong>: Common logon time.</li>
+         * <li><strong>login_common_account</strong>: Common logon account.</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 

@@ -27,6 +27,10 @@ public class DescribeStrategyDetailRequest extends Request {
     private String lang;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private String resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("SourceIp")
     private String sourceIp;
 
@@ -34,6 +38,7 @@ public class DescribeStrategyDetailRequest extends Request {
         super(builder);
         this.id = builder.id;
         this.lang = builder.lang;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.sourceIp = builder.sourceIp;
     }
 
@@ -65,6 +70,13 @@ public class DescribeStrategyDetailRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public String getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return sourceIp
      */
     public String getSourceIp() {
@@ -74,6 +86,7 @@ public class DescribeStrategyDetailRequest extends Request {
     public static final class Builder extends Request.Builder<DescribeStrategyDetailRequest, Builder> {
         private String id; 
         private String lang; 
+        private String resourceDirectoryAccountId; 
         private String sourceIp; 
 
         private Builder() {
@@ -84,6 +97,7 @@ public class DescribeStrategyDetailRequest extends Request {
             super(request);
             this.id = request.id;
             this.lang = request.lang;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.sourceIp = request.sourceIp;
         } 
 
@@ -117,7 +131,22 @@ public class DescribeStrategyDetailRequest extends Request {
         }
 
         /**
-         * <p>The IP address of the access source.</p>
+         * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
+         */
+        public Builder resourceDirectoryAccountId(String resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+            return this;
+        }
+
+        /**
+         * <p>The source IP address.</p>
          * 
          * <strong>example:</strong>
          * <p>192.168.XX.XX</p>

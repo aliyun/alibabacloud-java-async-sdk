@@ -91,7 +91,7 @@ public class DescribeVulTargetConfigResponseBody extends TeaModel {
         }
 
         /**
-         * <p>An array that consists of the configurations.</p>
+         * <p>The list of server vulnerability configurations.</p>
          */
         public Builder targetConfigs(java.util.List<TargetConfigs> targetConfigs) {
             this.targetConfigs = targetConfigs;
@@ -99,7 +99,7 @@ public class DescribeVulTargetConfigResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of entries returned.</p>
+         * <p>The total number of returned results.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -181,7 +181,7 @@ public class DescribeVulTargetConfigResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Indicates whether the vulnerability scan feature is enabled for the server.</p>
+             * <p>The vulnerability switch for the server. Valid values:</p>
              * <ul>
              * <li><strong>off</strong>: disabled</li>
              * <li><strong>on</strong>: enabled</li>
@@ -196,7 +196,7 @@ public class DescribeVulTargetConfigResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the vulnerability scan feature is enabled for all servers. Valid values:</p>
+             * <p>The global switch. Valid values:</p>
              * <ul>
              * <li><strong>off</strong>: disabled</li>
              * <li><strong>on</strong>: enabled</li>
@@ -211,12 +211,12 @@ public class DescribeVulTargetConfigResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the vulnerability. Valid values:</p>
+             * <p>The type of vulnerability to query. Valid values:</p>
              * <ul>
              * <li><strong>cve</strong>: Linux software vulnerability</li>
              * <li><strong>sys</strong>: Windows system vulnerability</li>
              * <li><strong>cms</strong>: Web-CMS vulnerability</li>
-             * <li><strong>emg</strong>: urgent vulnerability</li>
+             * <li><strong>emg</strong>: emergency vulnerability</li>
              * </ul>
              * 
              * <strong>example:</strong>

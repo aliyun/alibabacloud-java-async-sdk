@@ -43,6 +43,10 @@ public class ModifyCycleTaskRequest extends Request {
     private String periodUnit;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("TargetEndTime")
     private Integer targetEndTime;
 
@@ -66,6 +70,7 @@ public class ModifyCycleTaskRequest extends Request {
         this.intervalPeriod = builder.intervalPeriod;
         this.param = builder.param;
         this.periodUnit = builder.periodUnit;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.targetEndTime = builder.targetEndTime;
         this.targetStartTime = builder.targetStartTime;
         this.taskName = builder.taskName;
@@ -128,6 +133,13 @@ public class ModifyCycleTaskRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return targetEndTime
      */
     public Integer getTargetEndTime() {
@@ -162,6 +174,7 @@ public class ModifyCycleTaskRequest extends Request {
         private Integer intervalPeriod; 
         private String param; 
         private String periodUnit; 
+        private Long resourceDirectoryAccountId; 
         private Integer targetEndTime; 
         private Integer targetStartTime; 
         private String taskName; 
@@ -179,6 +192,7 @@ public class ModifyCycleTaskRequest extends Request {
             this.intervalPeriod = request.intervalPeriod;
             this.param = request.param;
             this.periodUnit = request.periodUnit;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.targetEndTime = request.targetEndTime;
             this.targetStartTime = request.targetStartTime;
             this.taskName = request.taskName;
@@ -186,7 +200,10 @@ public class ModifyCycleTaskRequest extends Request {
         } 
 
         /**
-         * <p>The ID of the configuration. You can call the <a href="~~DescribeCycleTaskList~~">DescribeCycleTaskList</a> operation to query the value of this parameter.</p>
+         * <p>The ID of the configuration.</p>
+         * <blockquote>
+         * <p>You can call the <a href="~~DescribeCycleTaskList~~">DescribeCycleTaskList</a> operation to obtain this parameter.</p>
+         * </blockquote>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -201,8 +218,8 @@ public class ModifyCycleTaskRequest extends Request {
         /**
          * <p>Specifies whether to enable the task. Valid values:</p>
          * <ul>
-         * <li><strong>1</strong>: enabled</li>
-         * <li><strong>0</strong>: disabled</li>
+         * <li><strong>1</strong>: enabled.</li>
+         * <li><strong>0</strong>: disabled.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -266,8 +283,8 @@ public class ModifyCycleTaskRequest extends Request {
         /**
          * <p>The unit of the scan cycle. Valid values:</p>
          * <ul>
-         * <li><strong>day</strong>: day</li>
-         * <li><strong>hour</strong>: hour</li>
+         * <li><strong>day</strong>: day.</li>
+         * <li><strong>hour</strong>: hour.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -276,6 +293,21 @@ public class ModifyCycleTaskRequest extends Request {
         public Builder periodUnit(String periodUnit) {
             this.putQueryParameter("PeriodUnit", periodUnit);
             this.periodUnit = periodUnit;
+            return this;
+        }
+
+        /**
+         * <p>The ID of the member accounts of the resource folder (Alibaba Cloud account).</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 
@@ -304,11 +336,11 @@ public class ModifyCycleTaskRequest extends Request {
         }
 
         /**
-         * <p>The name of the node. Valid values:</p>
+         * <p>The name of the task. Valid values:</p>
          * <ul>
-         * <li><strong>VIRUS_VUL_SCHEDULE_SCAN</strong>: virus scanning</li>
-         * <li><strong>IMAGE_SCAN</strong>: image scanning</li>
-         * <li><strong>EMG_VUL_SCHEDULE_SCAN</strong>: emergency vulnerability scanning</li>
+         * <li><strong>VIRUS_VUL_SCHEDULE_SCAN</strong>: virus scanning.</li>
+         * <li><strong>IMAGE_SCAN</strong>: image scanning.</li>
+         * <li><strong>EMG_VUL_SCHEDULE_SCAN</strong>: emergency vulnerability scanning.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -321,11 +353,11 @@ public class ModifyCycleTaskRequest extends Request {
         }
 
         /**
-         * <p>The type of the node. Valid values:</p>
+         * <p>The type of the task. Valid values:</p>
          * <ul>
-         * <li><strong>VIRUS_VUL_SCHEDULE_SCAN</strong>: virus scanning</li>
-         * <li><strong>IMAGE_SCAN</strong>: image scanning</li>
-         * <li><strong>EMG_VUL_SCHEDULE_SCAN</strong>: emergency vulnerability scanning</li>
+         * <li><strong>VIRUS_VUL_SCHEDULE_SCAN</strong>: virus scanning.</li>
+         * <li><strong>IMAGE_SCAN</strong>: image scanning.</li>
+         * <li><strong>EMG_VUL_SCHEDULE_SCAN</strong>: emergency vulnerability scanning.</li>
          * </ul>
          * 
          * <strong>example:</strong>

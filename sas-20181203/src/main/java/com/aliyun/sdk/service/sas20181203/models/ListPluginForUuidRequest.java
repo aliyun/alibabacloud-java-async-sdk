@@ -18,6 +18,10 @@ import com.aliyun.sdk.gateway.pop.models.*;
  */
 public class ListPluginForUuidRequest extends Request {
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("Types")
     private java.util.List<String> types;
 
@@ -28,6 +32,7 @@ public class ListPluginForUuidRequest extends Request {
 
     private ListPluginForUuidRequest(Builder builder) {
         super(builder);
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.types = builder.types;
         this.uuid = builder.uuid;
     }
@@ -46,6 +51,13 @@ public class ListPluginForUuidRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return types
      */
     public java.util.List<String> getTypes() {
@@ -60,6 +72,7 @@ public class ListPluginForUuidRequest extends Request {
     }
 
     public static final class Builder extends Request.Builder<ListPluginForUuidRequest, Builder> {
+        private Long resourceDirectoryAccountId; 
         private java.util.List<String> types; 
         private String uuid; 
 
@@ -69,9 +82,25 @@ public class ListPluginForUuidRequest extends Request {
 
         private Builder(ListPluginForUuidRequest request) {
             super(request);
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.types = request.types;
             this.uuid = request.uuid;
         } 
+
+        /**
+         * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+         * <blockquote>
+         * <p>Invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+            return this;
+        }
 
         /**
          * <p>The list of plug-in types.</p>

@@ -22,6 +22,10 @@ public class DescribeRiskTypeRequest extends Request {
     private String lang;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private String resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("Source")
     private String source;
 
@@ -32,6 +36,7 @@ public class DescribeRiskTypeRequest extends Request {
     private DescribeRiskTypeRequest(Builder builder) {
         super(builder);
         this.lang = builder.lang;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.source = builder.source;
         this.sourceIp = builder.sourceIp;
     }
@@ -57,6 +62,13 @@ public class DescribeRiskTypeRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public String getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return source
      */
     public String getSource() {
@@ -72,6 +84,7 @@ public class DescribeRiskTypeRequest extends Request {
 
     public static final class Builder extends Request.Builder<DescribeRiskTypeRequest, Builder> {
         private String lang; 
+        private String resourceDirectoryAccountId; 
         private String source; 
         private String sourceIp; 
 
@@ -82,6 +95,7 @@ public class DescribeRiskTypeRequest extends Request {
         private Builder(DescribeRiskTypeRequest request) {
             super(request);
             this.lang = request.lang;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.source = request.source;
             this.sourceIp = request.sourceIp;
         } 
@@ -99,6 +113,21 @@ public class DescribeRiskTypeRequest extends Request {
         public Builder lang(String lang) {
             this.putQueryParameter("Lang", lang);
             this.lang = lang;
+            return this;
+        }
+
+        /**
+         * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to query this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
+         */
+        public Builder resourceDirectoryAccountId(String resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

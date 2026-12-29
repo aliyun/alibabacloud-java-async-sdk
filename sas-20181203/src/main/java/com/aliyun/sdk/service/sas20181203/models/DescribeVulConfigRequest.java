@@ -18,6 +18,10 @@ import com.aliyun.sdk.gateway.pop.models.*;
  */
 public class DescribeVulConfigRequest extends Request {
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private String resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("SourceIp")
     private String sourceIp;
 
@@ -27,6 +31,7 @@ public class DescribeVulConfigRequest extends Request {
 
     private DescribeVulConfigRequest(Builder builder) {
         super(builder);
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.sourceIp = builder.sourceIp;
         this.type = builder.type;
     }
@@ -45,6 +50,13 @@ public class DescribeVulConfigRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public String getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return sourceIp
      */
     public String getSourceIp() {
@@ -59,6 +71,7 @@ public class DescribeVulConfigRequest extends Request {
     }
 
     public static final class Builder extends Request.Builder<DescribeVulConfigRequest, Builder> {
+        private String resourceDirectoryAccountId; 
         private String sourceIp; 
         private String type; 
 
@@ -68,9 +81,25 @@ public class DescribeVulConfigRequest extends Request {
 
         private Builder(DescribeVulConfigRequest request) {
             super(request);
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.sourceIp = request.sourceIp;
             this.type = request.type;
         } 
+
+        /**
+         * <p>The ID of the member account in the Resource Directory (Alibaba Cloud account).</p>
+         * <blockquote>
+         * <p>You can call the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
+         */
+        public Builder resourceDirectoryAccountId(String resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+            return this;
+        }
 
         /**
          * <p>The source IP address of the request.</p>
@@ -90,11 +119,11 @@ public class DescribeVulConfigRequest extends Request {
          * <li><strong>cve</strong>: Linux software vulnerability</li>
          * <li><strong>sys</strong>: Windows system vulnerability</li>
          * <li><strong>cms</strong>: Web-CMS vulnerability</li>
-         * <li><strong>app</strong>: Application vulnerability (web scanner)</li>
-         * <li><strong>emg</strong>: Emergency vulnerability</li>
-         * <li><strong>scanMode</strong>: Show actual risk vulnerabilities</li>
-         * <li><strong>imageVulClean</strong>: Vulnerability retention period</li>
-         * <li><strong>yum</strong>: Prioritize Alibaba Cloud repositories for vulnerability fixing</li>
+         * <li><strong>app</strong>: application vulnerability (web scanner)</li>
+         * <li><strong>emg</strong>: emergency vulnerability</li>
+         * <li><strong>scanMode</strong>: display real-risk vulnerabilities</li>
+         * <li><strong>imageVulClean</strong>: vulnerability retention period</li>
+         * <li><strong>yum</strong>: prioritize Alibaba Cloud repositories for vulnerability fixing</li>
          * </ul>
          * 
          * <strong>example:</strong>

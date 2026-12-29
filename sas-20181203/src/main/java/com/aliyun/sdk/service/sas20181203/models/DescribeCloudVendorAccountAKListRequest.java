@@ -34,6 +34,10 @@ public class DescribeCloudVendorAccountAKListRequest extends Request {
     private Integer pageSize;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("Status")
     private Integer status;
 
@@ -55,6 +59,7 @@ public class DescribeCloudVendorAccountAKListRequest extends Request {
         this.currentPage = builder.currentPage;
         this.lang = builder.lang;
         this.pageSize = builder.pageSize;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.status = builder.status;
         this.subAccountName = builder.subAccountName;
         this.vendor = builder.vendor;
@@ -103,6 +108,13 @@ public class DescribeCloudVendorAccountAKListRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return status
      */
     public Integer getStatus() {
@@ -135,6 +147,7 @@ public class DescribeCloudVendorAccountAKListRequest extends Request {
         private Integer currentPage; 
         private String lang; 
         private Integer pageSize; 
+        private Long resourceDirectoryAccountId; 
         private Integer status; 
         private String subAccountName; 
         private String vendor; 
@@ -150,6 +163,7 @@ public class DescribeCloudVendorAccountAKListRequest extends Request {
             this.currentPage = request.currentPage;
             this.lang = request.lang;
             this.pageSize = request.pageSize;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.status = request.status;
             this.subAccountName = request.subAccountName;
             this.vendor = request.vendor;
@@ -209,6 +223,21 @@ public class DescribeCloudVendorAccountAKListRequest extends Request {
         }
 
         /**
+         * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
+            return this;
+        }
+
+        /**
          * <p>The status of the AK. Valid values:</p>
          * <ul>
          * <li><strong>0</strong>: Enabled.</li>
@@ -225,7 +254,7 @@ public class DescribeCloudVendorAccountAKListRequest extends Request {
         }
 
         /**
-         * <p>The username of the sub-account of the cloud provider to which the AK belongs.</p>
+         * <p>The username of the sub-account of the cloud vendor to which the AK belongs.</p>
          * 
          * <strong>example:</strong>
          * <p>AlibabaCloud_***</p>
@@ -237,10 +266,10 @@ public class DescribeCloudVendorAccountAKListRequest extends Request {
         }
 
         /**
-         * <p>The cloud asset provider. Valid values:</p>
+         * <p>The cloud asset vendor. Valid values:</p>
          * <ul>
          * <li><strong>Tencent</strong>: Tencent Cloud.</li>
-         * <li><strong>HUAWEICLOUD</strong>: HUAWEI CLOUD.</li>
+         * <li><strong>HUAWEICLOUD</strong>: Huawei Cloud.</li>
          * <li><strong>Azure</strong>: Azure.</li>
          * <li><strong>AWS</strong>: AWS.</li>
          * <li><strong>VOLCENGINE</strong>: Volcengine.</li>
@@ -253,7 +282,7 @@ public class DescribeCloudVendorAccountAKListRequest extends Request {
          * <li><strong>BaiduCloud</strong>: Baidu AI Cloud.</li>
          * <li><strong>WIZ</strong>: Wiz.</li>
          * <li><strong>OracleCloud</strong>: Oracle Cloud.</li>
-         * <li><strong>StateCloud</strong>: CTYun.</li>
+         * <li><strong>StateCloud</strong>: e-Surfing Cloud.</li>
          * </ul>
          * 
          * <strong>example:</strong>

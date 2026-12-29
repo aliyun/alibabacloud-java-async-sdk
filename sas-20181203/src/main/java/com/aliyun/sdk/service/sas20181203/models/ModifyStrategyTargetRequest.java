@@ -23,6 +23,10 @@ public class ModifyStrategyTargetRequest extends Request {
     private String config;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private String resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("SourceIp")
     private String sourceIp;
 
@@ -39,6 +43,7 @@ public class ModifyStrategyTargetRequest extends Request {
     private ModifyStrategyTargetRequest(Builder builder) {
         super(builder);
         this.config = builder.config;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.sourceIp = builder.sourceIp;
         this.target = builder.target;
         this.type = builder.type;
@@ -65,6 +70,13 @@ public class ModifyStrategyTargetRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public String getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return sourceIp
      */
     public String getSourceIp() {
@@ -87,6 +99,7 @@ public class ModifyStrategyTargetRequest extends Request {
 
     public static final class Builder extends Request.Builder<ModifyStrategyTargetRequest, Builder> {
         private String config; 
+        private String resourceDirectoryAccountId; 
         private String sourceIp; 
         private String target; 
         private String type; 
@@ -98,6 +111,7 @@ public class ModifyStrategyTargetRequest extends Request {
         private Builder(ModifyStrategyTargetRequest request) {
             super(request);
             this.config = request.config;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.sourceIp = request.sourceIp;
             this.target = request.target;
             this.type = request.type;
@@ -116,6 +130,15 @@ public class ModifyStrategyTargetRequest extends Request {
         public Builder config(String config) {
             this.putQueryParameter("Config", config);
             this.config = config;
+            return this;
+        }
+
+        /**
+         * ResourceDirectoryAccountId.
+         */
+        public Builder resourceDirectoryAccountId(String resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

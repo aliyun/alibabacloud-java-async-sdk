@@ -23,6 +23,10 @@ public class ModifyAssetGroupRequest extends Request {
     private Long groupId;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private Long resourceDirectoryAccountId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("SourceIp")
     private String sourceIp;
 
@@ -34,6 +38,7 @@ public class ModifyAssetGroupRequest extends Request {
     private ModifyAssetGroupRequest(Builder builder) {
         super(builder);
         this.groupId = builder.groupId;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
         this.sourceIp = builder.sourceIp;
         this.uuids = builder.uuids;
     }
@@ -59,6 +64,13 @@ public class ModifyAssetGroupRequest extends Request {
     }
 
     /**
+     * @return resourceDirectoryAccountId
+     */
+    public Long getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
+    /**
      * @return sourceIp
      */
     public String getSourceIp() {
@@ -74,6 +86,7 @@ public class ModifyAssetGroupRequest extends Request {
 
     public static final class Builder extends Request.Builder<ModifyAssetGroupRequest, Builder> {
         private Long groupId; 
+        private Long resourceDirectoryAccountId; 
         private String sourceIp; 
         private String uuids; 
 
@@ -84,14 +97,15 @@ public class ModifyAssetGroupRequest extends Request {
         private Builder(ModifyAssetGroupRequest request) {
             super(request);
             this.groupId = request.groupId;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
             this.sourceIp = request.sourceIp;
             this.uuids = request.uuids;
         } 
 
         /**
-         * <p>The ID of the new server group.</p>
+         * <p>The ID of the new group for the servers.</p>
          * <blockquote>
-         * <p>You can call the <a href="~~DescribeAllGroups~~">DescribeAllGroups</a> operation to query the ID of the server group.</p>
+         * <p>You can call the <a href="~~DescribeAllGroups~~">DescribeAllGroups</a> operation to obtain the group ID.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -101,6 +115,21 @@ public class ModifyAssetGroupRequest extends Request {
         public Builder groupId(Long groupId) {
             this.putQueryParameter("GroupId", groupId);
             this.groupId = groupId;
+            return this;
+        }
+
+        /**
+         * <p>The ID of the member accounts in the resource folder. The ID is an Alibaba Cloud account ID.</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain the value of this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
+         */
+        public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 
@@ -117,9 +146,9 @@ public class ModifyAssetGroupRequest extends Request {
         }
 
         /**
-         * <p>The UUIDs of the servers whose groups you want to change. Separate multiple UUIDs with commas (,).</p>
+         * <p>The UUIDs of the servers whose group you want to change. Separate multiple UUIDs with commas (,).</p>
          * <blockquote>
-         * <p>You can call the <a href="~~DescribeCloudCenterInstances~~">DescribeCloudCenterInstances</a> operation to query the UUIDs of the servers.</p>
+         * <p>You can call the <a href="~~DescribeCloudCenterInstances~~">DescribeCloudCenterInstances</a> operation to obtain the UUIDs of the servers.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 

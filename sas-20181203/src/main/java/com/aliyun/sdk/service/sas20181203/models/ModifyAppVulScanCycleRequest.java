@@ -21,9 +21,14 @@ public class ModifyAppVulScanCycleRequest extends Request {
     @com.aliyun.core.annotation.NameInMap("Cycle")
     private String cycle;
 
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ResourceDirectoryAccountId")
+    private String resourceDirectoryAccountId;
+
     private ModifyAppVulScanCycleRequest(Builder builder) {
         super(builder);
         this.cycle = builder.cycle;
+        this.resourceDirectoryAccountId = builder.resourceDirectoryAccountId;
     }
 
     public static Builder builder() {
@@ -46,8 +51,16 @@ public class ModifyAppVulScanCycleRequest extends Request {
         return this.cycle;
     }
 
+    /**
+     * @return resourceDirectoryAccountId
+     */
+    public String getResourceDirectoryAccountId() {
+        return this.resourceDirectoryAccountId;
+    }
+
     public static final class Builder extends Request.Builder<ModifyAppVulScanCycleRequest, Builder> {
         private String cycle; 
+        private String resourceDirectoryAccountId; 
 
         private Builder() {
             super();
@@ -56,10 +69,11 @@ public class ModifyAppVulScanCycleRequest extends Request {
         private Builder(ModifyAppVulScanCycleRequest request) {
             super(request);
             this.cycle = request.cycle;
+            this.resourceDirectoryAccountId = request.resourceDirectoryAccountId;
         } 
 
         /**
-         * <p>The scan cycle for application vulnerabilities.</p>
+         * <p>The application vulnerability scanning epoch. Valid values:</p>
          * <ul>
          * <li>1week</li>
          * <li>2weeks</li>
@@ -72,6 +86,21 @@ public class ModifyAppVulScanCycleRequest extends Request {
         public Builder cycle(String cycle) {
             this.putQueryParameter("Cycle", cycle);
             this.cycle = cycle;
+            return this;
+        }
+
+        /**
+         * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+         * <blockquote>
+         * <p>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to retrieve this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
+         */
+        public Builder resourceDirectoryAccountId(String resourceDirectoryAccountId) {
+            this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
+            this.resourceDirectoryAccountId = resourceDirectoryAccountId;
             return this;
         }
 

@@ -67,7 +67,7 @@ public class OperateAgentClientInstallResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The result of the agent installation request.</p>
+         * <p>The result of the request to install the agent.</p>
          */
         public Builder aegisCelintInstallResposeList(java.util.List<AegisCelintInstallResposeList> aegisCelintInstallResposeList) {
             this.aegisCelintInstallResposeList = aegisCelintInstallResposeList;
