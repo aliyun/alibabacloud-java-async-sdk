@@ -2643,6 +2643,9 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<DescribeSnapshotPackageResponse> describeSnapshotPackage(DescribeSnapshotPackageRequest request);
 
     /**
+     * <b>description</b> :
+     * <p>Before calling this operation, read <a href="https://www.alibabacloud.com/help/en/ecs/user-guide/public-preview-snapshot-prefetch">Snapshot warm-up</a> carefully.</p>
+     * 
      * @param request the request parameters of DescribeSnapshotWarmups  DescribeSnapshotWarmupsRequest
      * @return DescribeSnapshotWarmupsResponse
      */

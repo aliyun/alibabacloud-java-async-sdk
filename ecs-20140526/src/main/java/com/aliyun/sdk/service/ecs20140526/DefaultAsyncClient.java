@@ -5291,6 +5291,9 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Before calling this operation, read <a href="https://www.alibabacloud.com/help/en/ecs/user-guide/public-preview-snapshot-prefetch">Snapshot warm-up</a> carefully.</p>
+     * 
      * @param request the request parameters of DescribeSnapshotWarmups  DescribeSnapshotWarmupsRequest
      * @return DescribeSnapshotWarmupsResponse
      */
