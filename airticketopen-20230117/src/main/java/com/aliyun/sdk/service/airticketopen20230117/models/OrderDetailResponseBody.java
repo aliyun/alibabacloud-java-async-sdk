@@ -564,16 +564,7 @@ public class OrderDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The credential type. Valid values:</p>
-             * <ul>
-             * <li>0: ID card.</li>
-             * <li>1: passport.</li>
-             * <li>4: Home Return Permit.</li>
-             * <li>5: Mainland Travel Permit for Taiwan Residents.</li>
-             * <li>6: Exit-Entry Permit for Hong Kong and Macao Residents.</li>
-             * <li>12: Taiwan Travel Permit.</li>
-             * <li>19: no credential.</li>
-             * </ul>
+             * <p>The credential type. Valid values: 0: ID card. 1: Passport. 4: Home Return Permit. 5: Mainland Travel Permit for Taiwan Residents. 6: Exit-Entry Permit for Travelling to and from Hong Kong and Macao. 12: Exit-Entry Permit for Travelling to and from Taiwan. 19: No credential.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -1287,16 +1278,7 @@ public class OrderDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The credential type. Valid values:</p>
-             * <ul>
-             * <li>0: ID card.</li>
-             * <li>1: passport.</li>
-             * <li>4: Home Return Permit.</li>
-             * <li>5: Mainland Travel Permit for Taiwan Residents.</li>
-             * <li>6: Exit-Entry Permit for Hong Kong and Macao Residents.</li>
-             * <li>12: Taiwan Travel Permit.</li>
-             * <li>19: no credential.</li>
-             * </ul>
+             * <p>The credential type. Valid values: 0: ID card. 1: Passport. 4: Home Return Permit. 5: Mainland Travel Permit for Taiwan Residents. 6: Exit-Entry Permit for Travelling to and from Hong Kong and Macao. 12: Exit-Entry Permit for Travelling to and from Taiwan. 19: No credential.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -1863,16 +1845,7 @@ public class OrderDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The credential type. Valid values:</p>
-             * <ul>
-             * <li>0: ID card.</li>
-             * <li>1: passport.</li>
-             * <li>4: Home Return Permit.</li>
-             * <li>5: Mainland Travel Permit for Taiwan Residents.</li>
-             * <li>6: Exit-Entry Permit for Hong Kong and Macao Residents.</li>
-             * <li>12: Taiwan Travel Permit.</li>
-             * <li>19: no credential.</li>
-             * </ul>
+             * <p>The credential type. Valid values: 0: ID card. 1: Passport. 4: Home Return Permit. 5: Mainland Travel Permit for Taiwan Residents. 6: Exit-Entry Permit for Travelling to and from Hong Kong and Macao. 12: Exit-Entry Permit for Travelling to and from Taiwan. 19: No credential.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -2512,7 +2485,7 @@ public class OrderDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of remaining seats.</p>
+             * <p>The number of available seats. Valid values: 1, 2, 3, 4, 5, 6, 7, 8, 9, and A. A indicates that more than 9 seats are available.</p>
              * 
              * <strong>example:</strong>
              * <p>7</p>
@@ -3081,7 +3054,7 @@ public class OrderDetailResponseBody extends TeaModel {
             } 
 
             /**
-             * issue_ticket_type.
+             * <p>The ticketing type. Valid values: 1: After payment. 2: Before departure. -1: Unknown.</p>
              */
             public Builder issueTicketType(Integer issueTicketType) {
                 this.issueTicketType = issueTicketType;
@@ -3089,7 +3062,7 @@ public class OrderDetailResponseBody extends TeaModel {
             }
 
             /**
-             * issue_time_limit.
+             * <p>The estimated ticketing time in minutes.</p>
              */
             public Builder issueTimeLimit(Integer issueTimeLimit) {
                 this.issueTimeLimit = issueTimeLimit;
@@ -3156,7 +3129,7 @@ public class OrderDetailResponseBody extends TeaModel {
             } 
 
             /**
-             * issue_time_info.
+             * <p>The ticketing time information.</p>
              */
             public Builder issueTimeInfo(IssueTimeInfo issueTimeInfo) {
                 this.issueTimeInfo = issueTimeInfo;
@@ -3164,7 +3137,7 @@ public class OrderDetailResponseBody extends TeaModel {
             }
 
             /**
-             * supply_source_type.
+             * <p>The type of the supply source. Valid values: 1: Self-operated. 2: Agent. 3: Flagship store.</p>
              */
             public Builder supplySourceType(String supplySourceType) {
                 this.supplySourceType = supplySourceType;
@@ -3459,7 +3432,7 @@ public class OrderDetailResponseBody extends TeaModel {
             }
 
             /**
-             * solution_attribute.
+             * <p>The quote attributes.</p>
              */
             public Builder solutionAttribute(SolutionAttribute solutionAttribute) {
                 this.solutionAttribute = solutionAttribute;
@@ -3791,14 +3764,7 @@ public class OrderDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The order status. Valid values:</p>
-             * <ul>
-             * <li>1: Booking in progress.</li>
-             * <li>2: Booking succeeded.</li>
-             * <li>3: Order paid.</li>
-             * <li>4: Order succeeded.</li>
-             * <li>5: Order closed.</li>
-             * </ul>
+             * <p>The order status. Valid values: 1: Booking in progress. 2: Booking successful. 3: Order paid. 4: Order successful. 5: Order closed.</p>
              * 
              * <strong>example:</strong>
              * <p>4</p>
@@ -3828,13 +3794,7 @@ public class OrderDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The payment status. Valid values:</p>
-             * <ul>
-             * <li>0: Initialized.</li>
-             * <li>1: Created.</li>
-             * <li>2: Payment succeeded.</li>
-             * <li>4: Transaction closed.</li>
-             * </ul>
+             * <p>The payment status. Valid values: 0: Initialized. 1: Created. 2: Payment successful. 4: Transaction closed.</p>
              * 
              * <strong>example:</strong>
              * <p>2</p>

@@ -249,7 +249,7 @@ public class DataBaggageAllowanceMapValue extends TeaModel {
         } 
 
         /**
-         * <p>The number of checked baggage pieces.</p>
+         * <p>The number of pieces of checked baggage</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -260,7 +260,7 @@ public class DataBaggageAllowanceMapValue extends TeaModel {
         }
 
         /**
-         * <p>The weight of checked baggage.</p>
+         * <p>The weight of checked baggage</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -271,7 +271,7 @@ public class DataBaggageAllowanceMapValue extends TeaModel {
         }
 
         /**
-         * <p>The unit of the weight of checked baggage.</p>
+         * <p>The unit of weight for checked baggage.</p>
          * 
          * <strong>example:</strong>
          * <p>KG</p>
@@ -282,7 +282,7 @@ public class DataBaggageAllowanceMapValue extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the weight applies to all checked baggage.</p>
+         * <p>Indicates whether this is the weight of all checked baggage</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -293,7 +293,7 @@ public class DataBaggageAllowanceMapValue extends TeaModel {
         }
 
         /**
-         * <p>The number of carry-on baggage pieces.</p>
+         * <p>The number of pieces of carry-on baggage</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -304,7 +304,7 @@ public class DataBaggageAllowanceMapValue extends TeaModel {
         }
 
         /**
-         * <p>The weight of carry-on baggage.</p>
+         * <p>The weight of carry-on baggage</p>
          * 
          * <strong>example:</strong>
          * <p>5</p>
@@ -315,7 +315,7 @@ public class DataBaggageAllowanceMapValue extends TeaModel {
         }
 
         /**
-         * <p>The unit of the weight of carry-on baggage.</p>
+         * <p>The unit of weight for carry-on baggage.</p>
          * 
          * <strong>example:</strong>
          * <p>KG</p>
@@ -326,7 +326,7 @@ public class DataBaggageAllowanceMapValue extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the weight applies to all carry-on baggage.</p>
+         * <p>Indicates whether this is the weight of all carry-on baggage</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -337,7 +337,10 @@ public class DataBaggageAllowanceMapValue extends TeaModel {
         }
 
         /**
-         * carry_length.
+         * <p>The length limit for carry-on baggage in centimeters.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>55</p>
          */
         public Builder carryLength(Integer carryLength) {
             this.carryLength = carryLength;
@@ -345,7 +348,10 @@ public class DataBaggageAllowanceMapValue extends TeaModel {
         }
 
         /**
-         * carry_width.
+         * <p>The width limit for carry-on baggage in centimeters.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>40</p>
          */
         public Builder carryWidth(Integer carryWidth) {
             this.carryWidth = carryWidth;
@@ -353,7 +359,10 @@ public class DataBaggageAllowanceMapValue extends TeaModel {
         }
 
         /**
-         * carry_height.
+         * <p>The height limit for carry-on baggage in centimeters.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>20</p>
          */
         public Builder carryHeight(Integer carryHeight) {
             this.carryHeight = carryHeight;
@@ -361,7 +370,10 @@ public class DataBaggageAllowanceMapValue extends TeaModel {
         }
 
         /**
-         * carry_sum_of_length_width_height.
+         * <p>The sum of the length, width, and height limits for carry-on baggage in centimeters.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>115</p>
          */
         public Builder carrySumOfLengthWidthHeight(Integer carrySumOfLengthWidthHeight) {
             this.carrySumOfLengthWidthHeight = carrySumOfLengthWidthHeight;
@@ -369,7 +381,10 @@ public class DataBaggageAllowanceMapValue extends TeaModel {
         }
 
         /**
-         * length.
+         * <p>The length limit for checked baggage in centimeters.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>60</p>
          */
         public Builder length(Integer length) {
             this.length = length;
@@ -377,7 +392,10 @@ public class DataBaggageAllowanceMapValue extends TeaModel {
         }
 
         /**
-         * width.
+         * <p>The width limit for checked baggage in centimeters.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>40</p>
          */
         public Builder width(Integer width) {
             this.width = width;
@@ -385,7 +403,10 @@ public class DataBaggageAllowanceMapValue extends TeaModel {
         }
 
         /**
-         * height.
+         * <p>The height limit for checked baggage in centimeters.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>60</p>
          */
         public Builder height(Integer height) {
             this.height = height;
@@ -393,7 +414,10 @@ public class DataBaggageAllowanceMapValue extends TeaModel {
         }
 
         /**
-         * sum_of_length_width_height.
+         * <p>The sum of the length, width, and height limits for checked baggage in centimeters.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>200</p>
          */
         public Builder sumOfLengthWidthHeight(Integer sumOfLengthWidthHeight) {
             this.sumOfLengthWidthHeight = sumOfLengthWidthHeight;

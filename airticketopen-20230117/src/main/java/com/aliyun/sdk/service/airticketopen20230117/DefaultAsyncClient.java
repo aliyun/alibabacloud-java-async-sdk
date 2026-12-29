@@ -221,7 +221,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Collects lowest-price flight information.</p>
+     * <p>The data collection for low-cost flight information.</p>
      * 
      * @param request the request parameters of CollectFlightLowestPrice  CollectFlightLowestPriceRequest
      * @return CollectFlightLowestPriceResponse
@@ -317,7 +317,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Queries luggage through-check information for an itinerary. Provide itinerary information as input, and the API returns whether luggage through-check is supported for the itinerary. Luggage through-check applies to transfer and stopover scenarios.</p>
+     * <p>Queries baggage through-check information for an itinerary. The operation takes itinerary details as input and returns whether the itinerary supports baggage through-check. Baggage through-check applies to transit and stopover scenarios.</p>
      * 
      * @param request the request parameters of LuggageDirect  LuggageDirectRequest
      * @return LuggageDirectResponse
@@ -1219,6 +1219,168 @@ public final class DefaultAsyncClient implements AsyncClient {
             return this.handler.execute(params);
         } catch (Exception e) {
             CompletableFuture<SearchHotelListResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of travelokaBook  TravelokaBookRequest
+     * @return TravelokaBookResponse
+     */
+    @Override
+    public CompletableFuture<TravelokaBookResponse> travelokaBook(TravelokaBookRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("travelokaBook").setMethod(HttpMethod.POST).setPathRegex("/traveloka/book").setBodyType(BodyType.JSON).setBodyIsForm(true).setReqBodyType(BodyType.FORM).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(TravelokaBookResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<TravelokaBookResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of travelokaBookingSummary  TravelokaBookingSummaryRequest
+     * @return TravelokaBookingSummaryResponse
+     */
+    @Override
+    public CompletableFuture<TravelokaBookingSummaryResponse> travelokaBookingSummary(TravelokaBookingSummaryRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("travelokaBookingSummary").setMethod(HttpMethod.POST).setPathRegex("/traveloka/booking-summary").setBodyType(BodyType.JSON).setBodyIsForm(true).setReqBodyType(BodyType.FORM).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(TravelokaBookingSummaryResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<TravelokaBookingSummaryResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of travelokaBulkRoomList  TravelokaBulkRoomListRequest
+     * @return TravelokaBulkRoomListResponse
+     */
+    @Override
+    public CompletableFuture<TravelokaBulkRoomListResponse> travelokaBulkRoomList(TravelokaBulkRoomListRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("travelokaBulkRoomList").setMethod(HttpMethod.POST).setPathRegex("/traveloka/bulk-room-list").setBodyType(BodyType.JSON).setBodyIsForm(true).setReqBodyType(BodyType.FORM).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(TravelokaBulkRoomListResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<TravelokaBulkRoomListResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of travelokaCancel  TravelokaCancelRequest
+     * @return TravelokaCancelResponse
+     */
+    @Override
+    public CompletableFuture<TravelokaCancelResponse> travelokaCancel(TravelokaCancelRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("travelokaCancel").setMethod(HttpMethod.POST).setPathRegex("/traveloka/cancel").setBodyType(BodyType.JSON).setBodyIsForm(true).setReqBodyType(BodyType.FORM).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(TravelokaCancelResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<TravelokaCancelResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of travelokaHotelList  TravelokaHotelListRequest
+     * @return TravelokaHotelListResponse
+     */
+    @Override
+    public CompletableFuture<TravelokaHotelListResponse> travelokaHotelList(TravelokaHotelListRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("travelokaHotelList").setMethod(HttpMethod.POST).setPathRegex("/traveloka/hotel-list").setBodyType(BodyType.JSON).setBodyIsForm(true).setReqBodyType(BodyType.FORM).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(TravelokaHotelListResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<TravelokaHotelListResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of travelokaHotelOperationV2  TravelokaHotelOperationV2Request
+     * @return TravelokaHotelOperationV2Response
+     */
+    @Override
+    public CompletableFuture<TravelokaHotelOperationV2Response> travelokaHotelOperationV2(TravelokaHotelOperationV2Request request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("travelokaHotelOperationV2").setMethod(HttpMethod.POST).setPathRegex("/traveloka/hotel-operation-v2").setBodyType(BodyType.JSON).setBodyIsForm(true).setReqBodyType(BodyType.FORM).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(TravelokaHotelOperationV2Response.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<TravelokaHotelOperationV2Response> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of travelokaIssue  TravelokaIssueRequest
+     * @return TravelokaIssueResponse
+     */
+    @Override
+    public CompletableFuture<TravelokaIssueResponse> travelokaIssue(TravelokaIssueRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("travelokaIssue").setMethod(HttpMethod.POST).setPathRegex("/traveloka/issue").setBodyType(BodyType.JSON).setBodyIsForm(true).setReqBodyType(BodyType.FORM).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(TravelokaIssueResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<TravelokaIssueResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of travelokaIssueCheck  TravelokaIssueCheckRequest
+     * @return TravelokaIssueCheckResponse
+     */
+    @Override
+    public CompletableFuture<TravelokaIssueCheckResponse> travelokaIssueCheck(TravelokaIssueCheckRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("travelokaIssueCheck").setMethod(HttpMethod.POST).setPathRegex("/traveloka/issue-check").setBodyType(BodyType.JSON).setBodyIsForm(true).setReqBodyType(BodyType.FORM).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(TravelokaIssueCheckResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<TravelokaIssueCheckResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of travelokaRoomList  TravelokaRoomListRequest
+     * @return TravelokaRoomListResponse
+     */
+    @Override
+    public CompletableFuture<TravelokaRoomListResponse> travelokaRoomList(TravelokaRoomListRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("travelokaRoomList").setMethod(HttpMethod.POST).setPathRegex("/traveloka/room-list").setBodyType(BodyType.JSON).setBodyIsForm(true).setReqBodyType(BodyType.FORM).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(TravelokaRoomListResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<TravelokaRoomListResponse> future = new CompletableFuture<>();
             future.completeExceptionally(e);
             return future;
         }

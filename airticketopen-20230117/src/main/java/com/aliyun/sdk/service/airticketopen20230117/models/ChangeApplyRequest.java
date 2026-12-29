@@ -625,7 +625,7 @@ public class ChangeApplyRequest extends Request {
             }
 
             /**
-             * <p>(Deprecated) The arrival date and time of the flight. The value is a UTC timestamp.</p>
+             * <p>(This attribute is deprecated) The arrival date and time of the flight, in UTC timestamp.</p>
              * 
              * <strong>example:</strong>
              * <p>1677232999000</p>
@@ -636,7 +636,7 @@ public class ChangeApplyRequest extends Request {
             }
 
             /**
-             * <p>(Required) The arrival date and time of the flight. Format: yyyy-MM-dd HH:mm:ss.</p>
+             * <p>(Required) The arrival date and time of the flight (the travel time of the flight), in the yyyy-MM-dd HH:mm:ss format.</p>
              * 
              * <strong>example:</strong>
              * <p>2024-03-20 12:30:00</p>
@@ -681,11 +681,7 @@ public class ChangeApplyRequest extends Request {
             }
 
             /**
-             * <p>The departure date (for example, yyyyMMdd).
-             * <a href="Deprecated">_single.params.changed_journeys.items.segment_list.items.departure_time.desc</a> The departure date and time of the flight, in UTC timestamp.
-             * <a href="Required">_single.params.changed_journeys.items.segment_list.items.departure_time_str.desc</a> The departure date and time of the flight, in local travel time. Format: yyyy-MM-dd HH:mm:ss.
-             * <a href="Deprecated">_single.params.changed_journeys.items.segment_list.items.arrive_time.desc</a> The arrival date and time of the flight, in UTC timestamp.
-             * <a href="Required">_single.params.changed_journeys.items.segment_list.items.arrive_time_str.desc</a> The arrival date and time of the flight, in local travel time. Format: yyyy-MM-dd HH:mm:ss.</p>
+             * <p>The departure date (for example, yyyyMMdd).</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -708,7 +704,7 @@ public class ChangeApplyRequest extends Request {
             }
 
             /**
-             * <p>(Deprecated) The departure date of the flight. The value is a UTC timestamp.</p>
+             * <p>(This attribute is deprecated) The departure date of the flight, in UTC timestamp.</p>
              * 
              * <strong>example:</strong>
              * <p>1677232998000</p>
@@ -719,7 +715,7 @@ public class ChangeApplyRequest extends Request {
             }
 
             /**
-             * <p>(Required) The departure date and time of the flight. Format: yyyy-MM-dd HH:mm:ss.</p>
+             * <p>(Required) The departure date and time of the flight (the travel time of the flight), in the yyyy-MM-dd HH:mm:ss format.</p>
              * 
              * <strong>example:</strong>
              * <p>2024-03-20 09:30:00</p>

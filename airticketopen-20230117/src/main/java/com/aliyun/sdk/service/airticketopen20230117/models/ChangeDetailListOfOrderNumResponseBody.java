@@ -132,7 +132,10 @@ public class ChangeDetailListOfOrderNumResponseBody extends TeaModel {
         } 
 
         /**
-         * RequestId.
+         * <p>The request ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>51593418-8C73-5E47-8BA8-3F1D4A00CC0B</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -298,7 +301,7 @@ public class ChangeDetailListOfOrderNumResponseBody extends TeaModel {
             }
 
             /**
-             * suez_service_fee.
+             * <p>The Suez change service fee.</p>
              */
             public Builder suezServiceFee(Double suezServiceFee) {
                 this.suezServiceFee = suezServiceFee;

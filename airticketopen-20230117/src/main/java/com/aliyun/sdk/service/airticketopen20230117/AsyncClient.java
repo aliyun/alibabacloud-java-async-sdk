@@ -81,7 +81,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Collects lowest-price flight information.</p>
+     * <p>The data collection for low-cost flight information.</p>
      * 
      * @param request the request parameters of CollectFlightLowestPrice  CollectFlightLowestPriceRequest
      * @return CollectFlightLowestPriceResponse
@@ -117,7 +117,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Queries luggage through-check information for an itinerary. Provide itinerary information as input, and the API returns whether luggage through-check is supported for the itinerary. Luggage through-check applies to transfer and stopover scenarios.</p>
+     * <p>Queries baggage through-check information for an itinerary. The operation takes itinerary details as input and returns whether the itinerary supports baggage through-check. Baggage through-check applies to transit and stopover scenarios.</p>
      * 
      * @param request the request parameters of LuggageDirect  LuggageDirectRequest
      * @return LuggageDirectResponse
@@ -423,6 +423,60 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return SearchHotelListResponse
      */
     CompletableFuture<SearchHotelListResponse> searchHotelList(SearchHotelListRequest request);
+
+    /**
+     * @param request the request parameters of travelokaBook  TravelokaBookRequest
+     * @return TravelokaBookResponse
+     */
+    CompletableFuture<TravelokaBookResponse> travelokaBook(TravelokaBookRequest request);
+
+    /**
+     * @param request the request parameters of travelokaBookingSummary  TravelokaBookingSummaryRequest
+     * @return TravelokaBookingSummaryResponse
+     */
+    CompletableFuture<TravelokaBookingSummaryResponse> travelokaBookingSummary(TravelokaBookingSummaryRequest request);
+
+    /**
+     * @param request the request parameters of travelokaBulkRoomList  TravelokaBulkRoomListRequest
+     * @return TravelokaBulkRoomListResponse
+     */
+    CompletableFuture<TravelokaBulkRoomListResponse> travelokaBulkRoomList(TravelokaBulkRoomListRequest request);
+
+    /**
+     * @param request the request parameters of travelokaCancel  TravelokaCancelRequest
+     * @return TravelokaCancelResponse
+     */
+    CompletableFuture<TravelokaCancelResponse> travelokaCancel(TravelokaCancelRequest request);
+
+    /**
+     * @param request the request parameters of travelokaHotelList  TravelokaHotelListRequest
+     * @return TravelokaHotelListResponse
+     */
+    CompletableFuture<TravelokaHotelListResponse> travelokaHotelList(TravelokaHotelListRequest request);
+
+    /**
+     * @param request the request parameters of travelokaHotelOperationV2  TravelokaHotelOperationV2Request
+     * @return TravelokaHotelOperationV2Response
+     */
+    CompletableFuture<TravelokaHotelOperationV2Response> travelokaHotelOperationV2(TravelokaHotelOperationV2Request request);
+
+    /**
+     * @param request the request parameters of travelokaIssue  TravelokaIssueRequest
+     * @return TravelokaIssueResponse
+     */
+    CompletableFuture<TravelokaIssueResponse> travelokaIssue(TravelokaIssueRequest request);
+
+    /**
+     * @param request the request parameters of travelokaIssueCheck  TravelokaIssueCheckRequest
+     * @return TravelokaIssueCheckResponse
+     */
+    CompletableFuture<TravelokaIssueCheckResponse> travelokaIssueCheck(TravelokaIssueCheckRequest request);
+
+    /**
+     * @param request the request parameters of travelokaRoomList  TravelokaRoomListRequest
+     * @return TravelokaRoomListResponse
+     */
+    CompletableFuture<TravelokaRoomListResponse> travelokaRoomList(TravelokaRoomListRequest request);
 
     /**
      * @param request the request parameters of validatePrice  ValidatePriceRequest

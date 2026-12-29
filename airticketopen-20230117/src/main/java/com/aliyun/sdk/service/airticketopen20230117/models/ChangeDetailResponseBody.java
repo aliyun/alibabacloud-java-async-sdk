@@ -301,7 +301,7 @@ public class ChangeDetailResponseBody extends TeaModel {
             }
 
             /**
-             * suez_service_fee.
+             * <p>The Suez rescheduling service fee.</p>
              */
             public Builder suezServiceFee(Double suezServiceFee) {
                 this.suezServiceFee = suezServiceFee;

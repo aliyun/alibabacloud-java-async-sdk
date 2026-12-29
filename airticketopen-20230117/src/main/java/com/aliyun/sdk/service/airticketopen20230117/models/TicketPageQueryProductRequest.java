@@ -102,7 +102,7 @@ public class TicketPageQueryProductRequest extends Request {
         } 
 
         /**
-         * <p>The account number of the distributor.</p>
+         * <p>The distributor account.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -127,7 +127,7 @@ public class TicketPageQueryProductRequest extends Request {
         }
 
         /**
-         * <p>The number of entries per page.</p>
+         * <p>The page size.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -139,7 +139,7 @@ public class TicketPageQueryProductRequest extends Request {
         }
 
         /**
-         * <p>The ID of the scenic spot.</p>
+         * <p>The scenic spot ID.</p>
          * 
          * <strong>example:</strong>
          * <p>123456</p>
