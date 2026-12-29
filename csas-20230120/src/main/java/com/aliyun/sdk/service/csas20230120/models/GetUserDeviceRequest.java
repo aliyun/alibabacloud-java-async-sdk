@@ -60,10 +60,10 @@ public class GetUserDeviceRequest extends Request {
         } 
 
         /**
-         * <p>The ID of the terminal device. Valid values:</p>
+         * <p>The terminal device ID. Valid values:</p>
          * <ul>
          * <li><a href="~~GetUserDevice~~">GetUserDevice</a>: Queries the details of a user terminal device.</li>
-         * <li><a href="~~ListUserDevices~~">ListUserDevices</a>: Queries user terminal devices in batches.</li>
+         * <li><a href="~~ListUserDevices~~">ListUserDevices</a>: Queries multiple user terminal devices.</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 

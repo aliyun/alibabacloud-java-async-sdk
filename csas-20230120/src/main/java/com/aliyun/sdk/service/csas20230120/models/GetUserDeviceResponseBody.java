@@ -97,6 +97,139 @@ public class GetUserDeviceResponseBody extends TeaModel {
      *
      * <p>GetUserDeviceResponseBody</p>
      */
+    public static class GraphicsAdapterInfo extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("DriverVersion")
+        private String driverVersion;
+
+        @com.aliyun.core.annotation.NameInMap("Memory")
+        private String memory;
+
+        @com.aliyun.core.annotation.NameInMap("Name")
+        private String name;
+
+        @com.aliyun.core.annotation.NameInMap("Type")
+        private String type;
+
+        private GraphicsAdapterInfo(Builder builder) {
+            this.driverVersion = builder.driverVersion;
+            this.memory = builder.memory;
+            this.name = builder.name;
+            this.type = builder.type;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static GraphicsAdapterInfo create() {
+            return builder().build();
+        }
+
+        /**
+         * @return driverVersion
+         */
+        public String getDriverVersion() {
+            return this.driverVersion;
+        }
+
+        /**
+         * @return memory
+         */
+        public String getMemory() {
+            return this.memory;
+        }
+
+        /**
+         * @return name
+         */
+        public String getName() {
+            return this.name;
+        }
+
+        /**
+         * @return type
+         */
+        public String getType() {
+            return this.type;
+        }
+
+        public static final class Builder {
+            private String driverVersion; 
+            private String memory; 
+            private String name; 
+            private String type; 
+
+            private Builder() {
+            } 
+
+            private Builder(GraphicsAdapterInfo model) {
+                this.driverVersion = model.driverVersion;
+                this.memory = model.memory;
+                this.name = model.name;
+                this.type = model.type;
+            } 
+
+            /**
+             * <p>The version number of the graphics adapter driver.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>32.0.15.6603</p>
+             */
+            public Builder driverVersion(String driverVersion) {
+                this.driverVersion = driverVersion;
+                return this;
+            }
+
+            /**
+             * <p>The video memory capacity or memory sharing method of the graphics adapter. For example, 8 GB indicates a video memory capacity of 8 GB, shared indicates shared memory, and unified indicates unified memory.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>8 GB</p>
+             */
+            public Builder memory(String memory) {
+                this.memory = memory;
+                return this;
+            }
+
+            /**
+             * <p>The model of the graphics adapter.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>NVIDIA GeForce RTX 4060 Laptop GPU</p>
+             */
+            public Builder name(String name) {
+                this.name = name;
+                return this;
+            }
+
+            /**
+             * <p>The type of the graphics adapter. Valid values:</p>
+             * <ul>
+             * <li><strong>integrated</strong>: Integrated graphics.</li>
+             * <li><strong>discrete</strong>: Discrete graphics.</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>discrete</p>
+             */
+            public Builder type(String type) {
+                this.type = type;
+                return this;
+            }
+
+            public GraphicsAdapterInfo build() {
+                return new GraphicsAdapterInfo(this);
+            } 
+
+        } 
+
+    }
+    /**
+     * 
+     * {@link GetUserDeviceResponseBody} extends {@link TeaModel}
+     *
+     * <p>GetUserDeviceResponseBody</p>
+     */
     public static class HistoryUsers extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("SaseUserId")
         private String saseUserId;
@@ -179,15 +312,39 @@ public class GetUserDeviceResponseBody extends TeaModel {
      * <p>GetUserDeviceResponseBody</p>
      */
     public static class NetInterfaceInfo extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("IP")
+        private String ip;
+
+        @com.aliyun.core.annotation.NameInMap("InterfaceName")
+        private String interfaceName;
+
+        @com.aliyun.core.annotation.NameInMap("IsPrimary")
+        private Boolean isPrimary;
+
         @com.aliyun.core.annotation.NameInMap("Mac")
         private String mac;
+
+        @com.aliyun.core.annotation.NameInMap("Model")
+        private String model;
 
         @com.aliyun.core.annotation.NameInMap("Name")
         private String name;
 
+        @com.aliyun.core.annotation.NameInMap("Status")
+        private String status;
+
+        @com.aliyun.core.annotation.NameInMap("Type")
+        private String type;
+
         private NetInterfaceInfo(Builder builder) {
+            this.ip = builder.ip;
+            this.interfaceName = builder.interfaceName;
+            this.isPrimary = builder.isPrimary;
             this.mac = builder.mac;
+            this.model = builder.model;
             this.name = builder.name;
+            this.status = builder.status;
+            this.type = builder.type;
         }
 
         public static Builder builder() {
@@ -199,10 +356,38 @@ public class GetUserDeviceResponseBody extends TeaModel {
         }
 
         /**
+         * @return ip
+         */
+        public String getIp() {
+            return this.ip;
+        }
+
+        /**
+         * @return interfaceName
+         */
+        public String getInterfaceName() {
+            return this.interfaceName;
+        }
+
+        /**
+         * @return isPrimary
+         */
+        public Boolean getIsPrimary() {
+            return this.isPrimary;
+        }
+
+        /**
          * @return mac
          */
         public String getMac() {
             return this.mac;
+        }
+
+        /**
+         * @return model
+         */
+        public String getModel() {
+            return this.model;
         }
 
         /**
@@ -212,17 +397,76 @@ public class GetUserDeviceResponseBody extends TeaModel {
             return this.name;
         }
 
+        /**
+         * @return status
+         */
+        public String getStatus() {
+            return this.status;
+        }
+
+        /**
+         * @return type
+         */
+        public String getType() {
+            return this.type;
+        }
+
         public static final class Builder {
+            private String ip; 
+            private String interfaceName; 
+            private Boolean isPrimary; 
             private String mac; 
+            private String model; 
             private String name; 
+            private String status; 
+            private String type; 
 
             private Builder() {
             } 
 
             private Builder(NetInterfaceInfo model) {
+                this.ip = model.ip;
+                this.interfaceName = model.interfaceName;
+                this.isPrimary = model.isPrimary;
                 this.mac = model.mac;
+                this.model = model.model;
                 this.name = model.name;
+                this.status = model.status;
+                this.type = model.type;
             } 
+
+            /**
+             * <p>The IPv4 address of the network interface.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>192.168.XX.XX</p>
+             */
+            public Builder ip(String ip) {
+                this.ip = ip;
+                return this;
+            }
+
+            /**
+             * <p>The alias of the network interface in Windows.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Ethernet</p>
+             */
+            public Builder interfaceName(String interfaceName) {
+                this.interfaceName = interfaceName;
+                return this;
+            }
+
+            /**
+             * <p>Indicates whether the network adapter is the primary network adapter. A value of true indicates that the network adapter is the primary network adapter, and a value of false indicates that it is not. If this field is not returned, you cannot determine whether the network adapter is the primary network adapter.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>true</p>
+             */
+            public Builder isPrimary(Boolean isPrimary) {
+                this.isPrimary = isPrimary;
+                return this;
+            }
 
             /**
              * <p>The MAC address of the network interface.</p>
@@ -236,13 +480,55 @@ public class GetUserDeviceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the network interface. Windows returns the device description of the network interface, while macOS and Linux return the network interface name.</p>
+             * <p>The model of the NIC in macOS or Linux.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Intel Ethernet Controller I225-V</p>
+             */
+            public Builder model(String model) {
+                this.model = model;
+                return this;
+            }
+
+            /**
+             * <p>The name of the network interface. Windows returns the device description of the NIC, while macOS and Linux return the network interface name.</p>
              * 
              * <strong>example:</strong>
              * <p>eth0</p>
              */
             public Builder name(String name) {
                 this.name = name;
+                return this;
+            }
+
+            /**
+             * <p>The connection status of the network adapter. Valid values:</p>
+             * <ul>
+             * <li><strong>connected</strong>: Connected.</li>
+             * <li><strong>disconnected</strong>: Disconnected.</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>connected</p>
+             */
+            public Builder status(String status) {
+                this.status = status;
+                return this;
+            }
+
+            /**
+             * <p>The type of the network interface. Valid values:</p>
+             * <ul>
+             * <li><strong>wired</strong>: Wired NIC.</li>
+             * <li><strong>wifi</strong>: Wireless NIC.</li>
+             * <li><strong>virtual</strong>: Virtual NIC.</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>wired</p>
+             */
+            public Builder type(String type) {
+                this.type = type;
                 return this;
             }
 
@@ -354,7 +640,7 @@ public class GetUserDeviceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The memory usage of the process. Unit: MB.</p>
+             * <p>The memory usage of the process, in MB.</p>
              * 
              * <strong>example:</strong>
              * <p>233</p>
@@ -479,6 +765,9 @@ public class GetUserDeviceResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("EdrStatus")
         private String edrStatus;
 
+        @com.aliyun.core.annotation.NameInMap("GraphicsAdapterInfo")
+        private java.util.List<GraphicsAdapterInfo> graphicsAdapterInfo;
+
         @com.aliyun.core.annotation.NameInMap("HistoryUsers")
         private java.util.List<HistoryUsers> historyUsers;
 
@@ -551,6 +840,12 @@ public class GetUserDeviceResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("TerminalInfoCollectTime")
         private Long terminalInfoCollectTime;
 
+        @com.aliyun.core.annotation.NameInMap("TunnelDisabledUntil")
+        private Long tunnelDisabledUntil;
+
+        @com.aliyun.core.annotation.NameInMap("TunnelStatus")
+        private String tunnelStatus;
+
         @com.aliyun.core.annotation.NameInMap("UpdateTime")
         private String updateTime;
 
@@ -591,6 +886,7 @@ public class GetUserDeviceResponseBody extends TeaModel {
             this.diskUsed = builder.diskUsed;
             this.dlpStatus = builder.dlpStatus;
             this.edrStatus = builder.edrStatus;
+            this.graphicsAdapterInfo = builder.graphicsAdapterInfo;
             this.historyUsers = builder.historyUsers;
             this.hostname = builder.hostname;
             this.iaStatus = builder.iaStatus;
@@ -615,6 +911,8 @@ public class GetUserDeviceResponseBody extends TeaModel {
             this.snSystem = builder.snSystem;
             this.srcIP = builder.srcIP;
             this.terminalInfoCollectTime = builder.terminalInfoCollectTime;
+            this.tunnelDisabledUntil = builder.tunnelDisabledUntil;
+            this.tunnelStatus = builder.tunnelStatus;
             this.updateTime = builder.updateTime;
             this.username = builder.username;
             this.workshop = builder.workshop;
@@ -839,6 +1137,13 @@ public class GetUserDeviceResponseBody extends TeaModel {
         }
 
         /**
+         * @return graphicsAdapterInfo
+         */
+        public java.util.List<GraphicsAdapterInfo> getGraphicsAdapterInfo() {
+            return this.graphicsAdapterInfo;
+        }
+
+        /**
          * @return historyUsers
          */
         public java.util.List<HistoryUsers> getHistoryUsers() {
@@ -1007,6 +1312,20 @@ public class GetUserDeviceResponseBody extends TeaModel {
         }
 
         /**
+         * @return tunnelDisabledUntil
+         */
+        public Long getTunnelDisabledUntil() {
+            return this.tunnelDisabledUntil;
+        }
+
+        /**
+         * @return tunnelStatus
+         */
+        public String getTunnelStatus() {
+            return this.tunnelStatus;
+        }
+
+        /**
          * @return updateTime
          */
         public String getUpdateTime() {
@@ -1058,6 +1377,7 @@ public class GetUserDeviceResponseBody extends TeaModel {
             private Integer diskUsed; 
             private String dlpStatus; 
             private String edrStatus; 
+            private java.util.List<GraphicsAdapterInfo> graphicsAdapterInfo; 
             private java.util.List<HistoryUsers> historyUsers; 
             private String hostname; 
             private String iaStatus; 
@@ -1082,6 +1402,8 @@ public class GetUserDeviceResponseBody extends TeaModel {
             private String snSystem; 
             private String srcIP; 
             private Long terminalInfoCollectTime; 
+            private Long tunnelDisabledUntil; 
+            private String tunnelStatus; 
             private String updateTime; 
             private String username; 
             private String workshop; 
@@ -1120,6 +1442,7 @@ public class GetUserDeviceResponseBody extends TeaModel {
                 this.diskUsed = model.diskUsed;
                 this.dlpStatus = model.dlpStatus;
                 this.edrStatus = model.edrStatus;
+                this.graphicsAdapterInfo = model.graphicsAdapterInfo;
                 this.historyUsers = model.historyUsers;
                 this.hostname = model.hostname;
                 this.iaStatus = model.iaStatus;
@@ -1144,13 +1467,15 @@ public class GetUserDeviceResponseBody extends TeaModel {
                 this.snSystem = model.snSystem;
                 this.srcIP = model.srcIP;
                 this.terminalInfoCollectTime = model.terminalInfoCollectTime;
+                this.tunnelDisabledUntil = model.tunnelDisabledUntil;
+                this.tunnelStatus = model.tunnelStatus;
                 this.updateTime = model.updateTime;
                 this.username = model.username;
                 this.workshop = model.workshop;
             } 
 
             /**
-             * <p>The client status. Valid values:</p>
+             * <p>The status of the client. Valid values:</p>
              * <ul>
              * <li><strong>Online</strong>: Online.</li>
              * <li><strong>Offline</strong>: Offline.</li>
@@ -1178,9 +1503,9 @@ public class GetUserDeviceResponseBody extends TeaModel {
             /**
              * <p>The passwordless logon status of the device. Valid values:</p>
              * <ul>
-             * <li>Enabled: Active.</li>
-             * <li>Disabled: Inactive.</li>
-             * <li>Unprovisioned: Not enabled.</li>
+             * <li><strong>Enabled</strong>: Enabled.</li>
+             * <li><strong>Disabled</strong>: Disabled.</li>
+             * <li><strong>Unprovisioned</strong>: Unprovisioned.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1338,7 +1663,7 @@ public class GetUserDeviceResponseBody extends TeaModel {
              * <p>The department to which the user belongs.</p>
              * 
              * <strong>example:</strong>
-             * <p>Test Department</p>
+             * <p>Testing Department</p>
              */
             public Builder department(String department) {
                 this.department = department;
@@ -1378,7 +1703,7 @@ public class GetUserDeviceResponseBody extends TeaModel {
              * <li><strong>Offline</strong>: Offline.</li>
              * <li><strong>LongTermOffline</strong>: Long-term offline.</li>
              * <li><strong>Locked</strong>: Locked.</li>
-             * <li><strong>Lost</strong>: Reported as lost.</li>
+             * <li><strong>Lost</strong>: Lost.</li>
              * <li><strong>Unbound</strong>: Unbound.</li>
              * </ul>
              * 
@@ -1443,7 +1768,7 @@ public class GetUserDeviceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The available disk space. Unit: GB.</p>
+             * <p>The available disk space, in GB.</p>
              * 
              * <strong>example:</strong>
              * <p>200</p>
@@ -1454,7 +1779,7 @@ public class GetUserDeviceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The disk encryption status of the endpoint device. Valid values: Unsupported (encryption not supported), Unencrypted (not encrypted), Encrypting (encrypting), Encrypted (encrypted), and EncryptFailed (encryption failed). If the status is not reported, null, or unknown, Unencrypted is returned.</p>
+             * <p>The disk encryption status of the endpoint device. Valid values: Unsupported (encryption is not supported), Unencrypted (not encrypted), Encrypting (encrypting), Encrypted (encrypted), and EncryptFailed (encryption failed). Unreported, null, and unknown statuses are uniformly returned as Unencrypted.</p>
              * 
              * <strong>example:</strong>
              * <p>Unsupported</p>
@@ -1465,7 +1790,7 @@ public class GetUserDeviceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The reason why disk encryption failed or is not supported on the endpoint device. This reason is returned only when DiskEncryptStatus is Unsupported or EncryptFailed. For other statuses, an empty string is returned. Maximum length: 512 characters.</p>
+             * <p>The reason why disk encryption failed or is not supported on the user terminal device. This reason is returned only when DiskEncryptStatus is Unsupported or EncryptFailed. An empty string is returned for other statuses. Maximum length: 512 characters.</p>
              * 
              * <strong>example:</strong>
              * <p>The current operating system version does not support BitLocker</p>
@@ -1476,7 +1801,7 @@ public class GetUserDeviceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The used disk space. Unit: GB.</p>
+             * <p>The used disk space, in GB.</p>
              * 
              * <strong>example:</strong>
              * <p>103</p>
@@ -1490,9 +1815,9 @@ public class GetUserDeviceResponseBody extends TeaModel {
              * <p>The office data protection status. Valid values:</p>
              * <ul>
              * <li><strong>Enabled</strong>: Enabled.</li>
-             * <li><strong>Disabled</strong>: Shutdown.</li>
+             * <li><strong>Disabled</strong>: Disabled.</li>
              * <li><strong>Unprovisioned</strong>: Unprovisioned.</li>
-             * <li><strong>Unauthorized</strong>: No authorization.</li>
+             * <li><strong>Unauthorized</strong>: Unauthorized.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1519,6 +1844,14 @@ public class GetUserDeviceResponseBody extends TeaModel {
             }
 
             /**
+             * <p>The list of graphics adapters for the user terminal device. Each element represents a graphics adapter. This field may not be returned if graphics adapter information is not reported.</p>
+             */
+            public Builder graphicsAdapterInfo(java.util.List<GraphicsAdapterInfo> graphicsAdapterInfo) {
+                this.graphicsAdapterInfo = graphicsAdapterInfo;
+                return this;
+            }
+
+            /**
              * <p>The collection of historical users of the endpoint device.</p>
              */
             public Builder historyUsers(java.util.List<HistoryUsers> historyUsers) {
@@ -1527,7 +1860,7 @@ public class GetUserDeviceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The hostname of the endpoint device.</p>
+             * <p>The name of the endpoint device.</p>
              * 
              * <strong>example:</strong>
              * <p>win10-64bit</p>
@@ -1565,7 +1898,7 @@ public class GetUserDeviceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Specifies whether the endpoint is joined to an Active Directory (AD) domain.</p>
+             * <p>Indicates whether the terminal is joined to an Active Directory (AD) domain.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -1587,7 +1920,7 @@ public class GetUserDeviceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The collection of matched device group IDs.</p>
+             * <p>The IDs of the matched device groups.</p>
              */
             public Builder matchDeviceGroupIds(java.util.List<String> matchDeviceGroupIds) {
                 this.matchDeviceGroupIds = matchDeviceGroupIds;
@@ -1595,7 +1928,7 @@ public class GetUserDeviceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The memory capacity of the endpoint. Unit: GB.</p>
+             * <p>The memory capacity of the endpoint device. Unit: GB.</p>
              * 
              * <strong>example:</strong>
              * <p>16</p>
@@ -1622,7 +1955,7 @@ public class GetUserDeviceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The list of network interfaces on the endpoint.</p>
+             * <p>The list of network interfaces of the endpoint device.</p>
              */
             public Builder netInterfaceInfo(java.util.List<NetInterfaceInfo> netInterfaceInfo) {
                 this.netInterfaceInfo = netInterfaceInfo;
@@ -1646,7 +1979,7 @@ public class GetUserDeviceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The list of running processes on the endpoint.</p>
+             * <p>The list of processes running on the terminal.</p>
              */
             public Builder processes(java.util.List<Processes> processes) {
                 this.processes = processes;
@@ -1698,10 +2031,10 @@ public class GetUserDeviceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Specifies whether sharing is enabled for the device. Valid values:</p>
+             * <p>Indicates whether sharing is enabled for the device. Valid values:</p>
              * <ul>
-             * <li><strong>true</strong>: Sharing is enabled.</li>
-             * <li><strong>false</strong>: Sharing is disabled.</li>
+             * <li><strong>true</strong>: Enabled.</li>
+             * <li><strong>false</strong>: Disabled.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1735,7 +2068,7 @@ public class GetUserDeviceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The serial number of the disk drive.</p>
+             * <p>The serial number of the hard disk.</p>
              * 
              * <strong>example:</strong>
              * <p>WD-WXR1A99A****</p>
@@ -1768,7 +2101,7 @@ public class GetUserDeviceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The logon IP address of the endpoint.</p>
+             * <p>The logon IP address of the endpoint device.</p>
              * 
              * <strong>example:</strong>
              * <p>106.14.XX.XX</p>
@@ -1779,7 +2112,7 @@ public class GetUserDeviceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The timestamp when the endpoint process information was collected.</p>
+             * <p>The timestamp when the terminal process information was collected.</p>
              * 
              * <strong>example:</strong>
              * <p>1775096714</p>
@@ -1790,7 +2123,33 @@ public class GetUserDeviceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The last online time of the endpoint. Format: YYYY-MM-DD HH:mm:ss.</p>
+             * <p>The expiration time for temporarily disabling network access control, represented as a UNIX timestamp in seconds. A value of 0 is returned if temporary disablement is not configured, is enabled in advance, or has expired.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>0</p>
+             */
+            public Builder tunnelDisabledUntil(Long tunnelDisabledUntil) {
+                this.tunnelDisabledUntil = tunnelDisabledUntil;
+                return this;
+            }
+
+            /**
+             * <p>The network access control configuration status of the user terminal device. This field only reflects the configuration and cannot be used to determine the actual connection status of the client. Network access control applies only to Windows, macOS, and Linux clients, and does not affect mobile devices. Valid values:</p>
+             * <ul>
+             * <li><strong>Enabled</strong>: Enabled. The terminal connects according to the original policy.</li>
+             * <li><strong>Disabled</strong>: Temporarily disabled. It will be automatically enabled after expiration.</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>Enabled</p>
+             */
+            public Builder tunnelStatus(String tunnelStatus) {
+                this.tunnelStatus = tunnelStatus;
+                return this;
+            }
+
+            /**
+             * <p>The last online time of the endpoint device. Format: YYYY-MM-DD HH:mm:ss.</p>
              * 
              * <strong>example:</strong>
              * <p>2023-08-24 19:04:42</p>
