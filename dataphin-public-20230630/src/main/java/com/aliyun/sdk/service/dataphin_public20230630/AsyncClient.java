@@ -171,7 +171,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>创建原生原子指标草稿。为已上线业务实体的每种所需时效提供一条计算逻辑。来源是事件事实表时可省略时间字段，流程事实表需提供事件时间字段，维度表和快照事实表还要提供时间格式。创建后用 Data.AtomicIndexId 调用 UpdateAtomicIndex 或 SubmitAtomicIndex。</p>
+     * <p>Creates a draft of a native atomic metric. Provide one computing logic for each required time granularity of an online business entity. The time field can be omitted when the source is an event fact table. An event time field is required for a process fact table. A time format is also required for dimension tables and snapshot fact tables. After creation, call UpdateAtomicIndex or SubmitAtomicIndex by using Data.AtomicIndexId.</p>
      * 
      * @param request the request parameters of CreateAtomicIndex  CreateAtomicIndexRequest
      * @return CreateAtomicIndexResponse
@@ -1194,7 +1194,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Queries the statistical granularity of an aggregate logical table. Recursive objects are referenced by ID. Logical tree node IDs are valid only within the currently returned tree.</p>
+     * <p>Queries the statistical granularity of a summary logical table. Recursive objects are referenced by ID. Logical tree node IDs are valid only within the currently returned tree.</p>
      * 
      * @param request the request parameters of GetGranularityBySummaryId  GetGranularityBySummaryIdRequest
      * @return GetGranularityBySummaryIdResponse
@@ -2590,7 +2590,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>提交事实表的当前草稿。适用于事实逻辑表。有调度的表请先保存有效依赖。若需审批，等待审批完成后再查询。提交成功后检查 PublishRequired，值为 true 时还需另行发布。调用成功只表示已受理。用同一租户、操作用户和 ProjectId，将 Data.SubmissionId 原样传给 GetModelAsyncResult 查询结果。RUNNING 时稍后重查，不要重复发起操作。</p>
+     * <p>Submits the current draft of a fact table. This operation applies to logical fact tables. For tables with scheduling, save valid dependencies first. If approval is required, wait for the approval to complete before querying. After a successful submission, check PublishRequired. If the value is true, you must publish the table separately. A successful call only indicates that the request is accepted. To query the result, pass Data.SubmissionId as is to GetModelAsyncResult along with the same tenant, operation user, and ProjectId. If the status is RUNNING, retry the query later. Do not initiate the operation repeatedly.</p>
      * 
      * @param request the request parameters of SubmitFactTable  SubmitFactTableRequest
      * @return SubmitFactTableResponse
@@ -2859,7 +2859,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>保存事件、快照或流程事实表的工作版本。只改基本信息或调度时省略 Attributes 和 Sources。调整结构前先用 GetFactTable 查询草稿并保留原字段 ID。来源变更后可用 ParseLogicalTableDependency 重新解析并保存调度依赖。保存后调用 SubmitFactTable。不支持多事务事实表。</p>
+     * <p>Saves the working version of an event, snapshot, or process fact table. Omit Attributes and Sources when modifying only basic information or scheduling configurations. Before adjusting the structure, call GetFactTable to query the draft and retain the original field IDs. After changing sources, you can call ParseLogicalTableDependency to reparse and save scheduling dependencies. Call SubmitFactTable after saving. Multi-transaction fact tables are not supported.</p>
      * 
      * @param request the request parameters of UpdateFactTable  UpdateFactTableRequest
      * @return UpdateFactTableResponse

@@ -3834,7 +3834,7 @@ public class GetDimTableResponseBody extends TeaModel {
              * <p>The description of the enumeration value.</p>
              * 
              * <strong>example:</strong>
-             * <p>已支付</p>
+             * <p>Paid</p>
              */
             public Builder enumDesc(String enumDesc) {
                 this.enumDesc = enumDesc;

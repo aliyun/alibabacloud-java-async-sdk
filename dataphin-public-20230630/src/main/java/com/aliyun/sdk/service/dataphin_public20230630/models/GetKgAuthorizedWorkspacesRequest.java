@@ -110,7 +110,7 @@ public class GetKgAuthorizedWorkspacesRequest extends Request {
         }
 
         /**
-         * <p>The ID of the specified operator.</p>
+         * <p>The ID of the specified user.</p>
          * 
          * <strong>example:</strong>
          * <p>30012011</p>

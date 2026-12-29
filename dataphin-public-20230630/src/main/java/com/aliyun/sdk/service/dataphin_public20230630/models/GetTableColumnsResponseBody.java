@@ -130,7 +130,7 @@ public class GetTableColumnsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The list of columns in the asset table.</p>
+         * <p>The list of asset table columns.</p>
          */
         public Builder columnList(java.util.List<ColumnList> columnList) {
             this.columnList = columnList;
@@ -149,7 +149,7 @@ public class GetTableColumnsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The details of the backend response exception.</p>
+         * <p>The backend exception details.</p>
          * 
          * <strong>example:</strong>
          * <p>internal error</p>
@@ -171,7 +171,7 @@ public class GetTableColumnsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Specifies whether the request is successful.</p>
+         * <p>Indicates whether the request is successful.</p>
          */
         public Builder success(Boolean success) {
             this.success = success;
@@ -184,6 +184,159 @@ public class GetTableColumnsResponseBody extends TeaModel {
 
     } 
 
+    /**
+     * 
+     * {@link GetTableColumnsResponseBody} extends {@link TeaModel}
+     *
+     * <p>GetTableColumnsResponseBody</p>
+     */
+    public static class StandardRuleInfo extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("Code")
+        private String code;
+
+        @com.aliyun.core.annotation.NameInMap("Env")
+        private String env;
+
+        @com.aliyun.core.annotation.NameInMap("Id")
+        private Long id;
+
+        @com.aliyun.core.annotation.NameInMap("Name")
+        private String name;
+
+        @com.aliyun.core.annotation.NameInMap("StandardSetId")
+        private Long standardSetId;
+
+        private StandardRuleInfo(Builder builder) {
+            this.code = builder.code;
+            this.env = builder.env;
+            this.id = builder.id;
+            this.name = builder.name;
+            this.standardSetId = builder.standardSetId;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static StandardRuleInfo create() {
+            return builder().build();
+        }
+
+        /**
+         * @return code
+         */
+        public String getCode() {
+            return this.code;
+        }
+
+        /**
+         * @return env
+         */
+        public String getEnv() {
+            return this.env;
+        }
+
+        /**
+         * @return id
+         */
+        public Long getId() {
+            return this.id;
+        }
+
+        /**
+         * @return name
+         */
+        public String getName() {
+            return this.name;
+        }
+
+        /**
+         * @return standardSetId
+         */
+        public Long getStandardSetId() {
+            return this.standardSetId;
+        }
+
+        public static final class Builder {
+            private String code; 
+            private String env; 
+            private Long id; 
+            private String name; 
+            private Long standardSetId; 
+
+            private Builder() {
+            } 
+
+            private Builder(StandardRuleInfo model) {
+                this.code = model.code;
+                this.env = model.env;
+                this.id = model.id;
+                this.name = model.name;
+                this.standardSetId = model.standardSetId;
+            } 
+
+            /**
+             * <p>The code of the standard.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>PHONE</p>
+             */
+            public Builder code(String code) {
+                this.code = code;
+                return this;
+            }
+
+            /**
+             * <p>The stage of the standard. Valid values: PROD and DEV. This parameter corresponds to the StandardStage parameter in the GetStandard operation.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>PROD</p>
+             */
+            public Builder env(String env) {
+                this.env = env;
+                return this;
+            }
+
+            /**
+             * <p>The ID of the standard. You can use this ID to query the standard details.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>123</p>
+             */
+            public Builder id(Long id) {
+                this.id = id;
+                return this;
+            }
+
+            /**
+             * <p>The name of the standard.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Mobile Phone Number</p>
+             */
+            public Builder name(String name) {
+                this.name = name;
+                return this;
+            }
+
+            /**
+             * <p>The ID of the standard set.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>456</p>
+             */
+            public Builder standardSetId(Long standardSetId) {
+                this.standardSetId = standardSetId;
+                return this;
+            }
+
+            public StandardRuleInfo build() {
+                return new StandardRuleInfo(this);
+            } 
+
+        } 
+
+    }
     /**
      * 
      * {@link GetTableColumnsResponseBody} extends {@link TeaModel}
@@ -254,6 +407,9 @@ public class GetTableColumnsResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("SeqNumber")
         private Integer seqNumber;
 
+        @com.aliyun.core.annotation.NameInMap("StandardRuleInfo")
+        private java.util.List<StandardRuleInfo> standardRuleInfo;
+
         @com.aliyun.core.annotation.NameInMap("TableGuid")
         private String tableGuid;
 
@@ -285,6 +441,7 @@ public class GetTableColumnsResponseBody extends TeaModel {
             this.name = builder.name;
             this.nullable = builder.nullable;
             this.seqNumber = builder.seqNumber;
+            this.standardRuleInfo = builder.standardRuleInfo;
             this.tableGuid = builder.tableGuid;
             this.tableName = builder.tableName;
             this.visitCount30d = builder.visitCount30d;
@@ -446,6 +603,13 @@ public class GetTableColumnsResponseBody extends TeaModel {
         }
 
         /**
+         * @return standardRuleInfo
+         */
+        public java.util.List<StandardRuleInfo> getStandardRuleInfo() {
+            return this.standardRuleInfo;
+        }
+
+        /**
          * @return tableGuid
          */
         public String getTableGuid() {
@@ -488,6 +652,7 @@ public class GetTableColumnsResponseBody extends TeaModel {
             private String name; 
             private Boolean nullable; 
             private Integer seqNumber; 
+            private java.util.List<StandardRuleInfo> standardRuleInfo; 
             private String tableGuid; 
             private String tableName; 
             private Long visitCount30d; 
@@ -517,13 +682,14 @@ public class GetTableColumnsResponseBody extends TeaModel {
                 this.name = model.name;
                 this.nullable = model.nullable;
                 this.seqNumber = model.seqNumber;
+                this.standardRuleInfo = model.standardRuleInfo;
                 this.tableGuid = model.tableGuid;
                 this.tableName = model.tableName;
                 this.visitCount30d = model.visitCount30d;
             } 
 
             /**
-             * <p>The data classification ID.</p>
+             * <p>The ID of the data classification.</p>
              * 
              * <strong>example:</strong>
              * <p>12345</p>
@@ -534,7 +700,7 @@ public class GetTableColumnsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The data classification name.</p>
+             * <p>The name of the data classification.</p>
              * 
              * <strong>example:</strong>
              * <p>test</p>
@@ -556,7 +722,7 @@ public class GetTableColumnsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The creation time, in the YYYY-MM-DD HH:mm:ss format.</p>
+             * <p>The creation time. The format is YYYY-MM-DD HH:mm:ss.</p>
              * 
              * <strong>example:</strong>
              * <p>2025-06-30 00:00:00</p>
@@ -578,7 +744,7 @@ public class GetTableColumnsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The data source ID.</p>
+             * <p>The ID of the data source.</p>
              * 
              * <strong>example:</strong>
              * <p>3301</p>
@@ -589,7 +755,7 @@ public class GetTableColumnsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The data source type.</p>
+             * <p>The type of the data source.</p>
              * 
              * <strong>example:</strong>
              * <p>MAX_COMPUTE</p>
@@ -633,7 +799,7 @@ public class GetTableColumnsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The environment to which the table belongs. Valid values: dev and prod.</p>
+             * <p>The environment to which the column belongs. Valid values: dev and prod.</p>
              * 
              * <strong>example:</strong>
              * <p>dev</p>
@@ -655,7 +821,7 @@ public class GetTableColumnsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Specifies whether the column is a foreign key.</p>
+             * <p>Indicates whether the field is a foreign key.</p>
              */
             public Builder isForeignKey(Boolean isForeignKey) {
                 this.isForeignKey = isForeignKey;
@@ -663,7 +829,7 @@ public class GetTableColumnsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Specifies whether the column is a partition key.</p>
+             * <p>Indicates whether the field is a partition key.</p>
              */
             public Builder isPartitionColumn(Boolean isPartitionColumn) {
                 this.isPartitionColumn = isPartitionColumn;
@@ -671,7 +837,7 @@ public class GetTableColumnsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Specifies whether the column is a primary key.</p>
+             * <p>Indicates whether the field is a primary key.</p>
              */
             public Builder isPrimaryKey(Boolean isPrimaryKey) {
                 this.isPrimaryKey = isPrimaryKey;
@@ -679,7 +845,7 @@ public class GetTableColumnsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The last modifier.</p>
+             * <p>The user who last modified the field.</p>
              * 
              * <strong>example:</strong>
              * <p>30012011</p>
@@ -690,7 +856,7 @@ public class GetTableColumnsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The abbreviation of the data classification level.</p>
+             * <p>The abbreviation of the data level.</p>
              * 
              * <strong>example:</strong>
              * <p>L1</p>
@@ -701,7 +867,7 @@ public class GetTableColumnsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The modification time, in the YYYY-MM-DD HH:mm:ss format.</p>
+             * <p>The update time. The format is YYYY-MM-DD HH:mm:ss.</p>
              * 
              * <strong>example:</strong>
              * <p>2025-06-30 00:00:00</p>
@@ -712,7 +878,7 @@ public class GetTableColumnsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The field name.</p>
+             * <p>The name of the field.</p>
              * 
              * <strong>example:</strong>
              * <p>age</p>
@@ -723,7 +889,7 @@ public class GetTableColumnsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Specifies whether the column can be null.</p>
+             * <p>Indicates whether the field is nullable.</p>
              */
             public Builder nullable(Boolean nullable) {
                 this.nullable = nullable;
@@ -731,13 +897,21 @@ public class GetTableColumnsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ordinal number.</p>
+             * <p>The sequence number.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
              */
             public Builder seqNumber(Integer seqNumber) {
                 this.seqNumber = seqNumber;
+                return this;
+            }
+
+            /**
+             * <p>The summary of the standard associated with the field. If the query is not enabled, this parameter is empty. If the query is enabled but no standard is associated, an empty array is returned.</p>
+             */
+            public Builder standardRuleInfo(java.util.List<StandardRuleInfo> standardRuleInfo) {
+                this.standardRuleInfo = standardRuleInfo;
                 return this;
             }
 

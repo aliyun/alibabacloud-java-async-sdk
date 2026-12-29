@@ -119,7 +119,7 @@ public class CreateAtomicIndexResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>请求结果码。请求失败时结合 Message 排查参数、权限或业务校验错误。</p>
+         * <p>The result code of the request. If the request fails, check Message to troubleshoot parameter, permission, or business validation errors.</p>
          * 
          * <strong>example:</strong>
          * <p>OK</p>
@@ -130,7 +130,7 @@ public class CreateAtomicIndexResponseBody extends TeaModel {
         }
 
         /**
-         * <p>本次保存的原子指标草稿标识。</p>
+         * <p>The identifier of the saved atomic metric draft.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -138,7 +138,7 @@ public class CreateAtomicIndexResponseBody extends TeaModel {
         }
 
         /**
-         * <p>本次请求的 HTTP 状态码。业务是否成功以 Success 和具体操作结果为准。</p>
+         * <p>The HTTP status code of the request. The success of the business operation depends on Success and the specific operation result.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -149,7 +149,7 @@ public class CreateAtomicIndexResponseBody extends TeaModel {
         }
 
         /**
-         * <p>请求结果说明。请求失败时请结合 Code 和 RequestId 定位问题。</p>
+         * <p>The result message of the request. If the request fails, use Code and RequestId to locate the issue.</p>
          * 
          * <strong>example:</strong>
          * <p>successful</p>
@@ -160,7 +160,7 @@ public class CreateAtomicIndexResponseBody extends TeaModel {
         }
 
         /**
-         * <p>本次请求的追踪 ID。排查接口错误时提供此值，不可用作模型 ID 或异步查询凭证。</p>
+         * <p>The trace ID of the request. Provide this value when troubleshooting API errors. Do not use it as a model ID or an asynchronous query credential.</p>
          * 
          * <strong>example:</strong>
          * <p>75DD06F8-1661-5A6E-B0A6-7E23133BDC60</p>
@@ -171,7 +171,7 @@ public class CreateAtomicIndexResponseBody extends TeaModel {
         }
 
         /**
-         * <p>本次请求是否成功。false 时检查 Code 和 Message。true 时读取 Data。</p>
+         * <p>Indicates whether the request is successful. If the value is false, check Code and Message. If the value is true, read Data.</p>
          */
         public Builder success(Boolean success) {
             this.success = success;
@@ -224,7 +224,7 @@ public class CreateAtomicIndexResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>原子指标 ID。调用 SubmitAtomicIndex 时传给 AtomicIndexId。</p>
+             * <p>The atomic metric ID. Pass it to AtomicIndexId when calling SubmitAtomicIndex.</p>
              * 
              * <strong>example:</strong>
              * <p>223528</p>

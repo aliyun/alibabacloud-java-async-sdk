@@ -26,6 +26,10 @@ public class GetTableColumnsRequest extends Request {
     private String catalog;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("IncludeStandards")
+    private Boolean includeStandards;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("OpTenantId")
     @com.aliyun.core.annotation.Validation(required = true)
     private Long opTenantId;
@@ -46,6 +50,7 @@ public class GetTableColumnsRequest extends Request {
         super(builder);
         this.regionId = builder.regionId;
         this.catalog = builder.catalog;
+        this.includeStandards = builder.includeStandards;
         this.opTenantId = builder.opTenantId;
         this.opUserId = builder.opUserId;
         this.tableGuid = builder.tableGuid;
@@ -80,6 +85,13 @@ public class GetTableColumnsRequest extends Request {
     }
 
     /**
+     * @return includeStandards
+     */
+    public Boolean getIncludeStandards() {
+        return this.includeStandards;
+    }
+
+    /**
      * @return opTenantId
      */
     public Long getOpTenantId() {
@@ -110,6 +122,7 @@ public class GetTableColumnsRequest extends Request {
     public static final class Builder extends Request.Builder<GetTableColumnsRequest, Builder> {
         private String regionId; 
         private String catalog; 
+        private Boolean includeStandards; 
         private Long opTenantId; 
         private String opUserId; 
         private String tableGuid; 
@@ -123,6 +136,7 @@ public class GetTableColumnsRequest extends Request {
             super(request);
             this.regionId = request.regionId;
             this.catalog = request.catalog;
+            this.includeStandards = request.includeStandards;
             this.opTenantId = request.opTenantId;
             this.opUserId = request.opUserId;
             this.tableGuid = request.tableGuid;
@@ -139,7 +153,7 @@ public class GetTableColumnsRequest extends Request {
         }
 
         /**
-         * <p>The catalog of the asset table, which is the name of the business unit or project space.</p>
+         * <p>The catalog of the asset table, which is the name of the business unit or project.</p>
          * 
          * <strong>example:</strong>
          * <p>LD_test01_dev</p>
@@ -147,6 +161,18 @@ public class GetTableColumnsRequest extends Request {
         public Builder catalog(String catalog) {
             this.putQueryParameter("Catalog", catalog);
             this.catalog = catalog;
+            return this;
+        }
+
+        /**
+         * <p>Specifies whether to return the standards associated with the fields. Default value: false. Standards are queried only when this parameter is set to true.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>false</p>
+         */
+        public Builder includeStandards(Boolean includeStandards) {
+            this.putQueryParameter("IncludeStandards", includeStandards);
+            this.includeStandards = includeStandards;
             return this;
         }
 
@@ -164,7 +190,7 @@ public class GetTableColumnsRequest extends Request {
         }
 
         /**
-         * <p>The ID of the operating user.</p>
+         * <p>The ID of the operator.</p>
          * 
          * <strong>example:</strong>
          * <p>30001011</p>
@@ -176,7 +202,7 @@ public class GetTableColumnsRequest extends Request {
         }
 
         /**
-         * <p>The GUID of the table. If this parameter is specified, it is used for priority query, and the Catalog and TableName parameters are not required and will be ignored even if specified.</p>
+         * <p>The GUID of the table. If this parameter is specified, it takes precedence, and the Catalog and TableName parameters are ignored even if they are specified.</p>
          * 
          * <strong>example:</strong>
          * <p>dp_ds_table_xxx</p>

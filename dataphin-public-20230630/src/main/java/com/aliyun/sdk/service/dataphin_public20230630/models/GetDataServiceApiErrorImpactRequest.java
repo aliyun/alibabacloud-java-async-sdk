@@ -180,7 +180,7 @@ public class GetDataServiceApiErrorImpactRequest extends Request {
         }
 
         /**
-         * <p>The ID of the data service project.</p>
+         * <p>The data service project ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

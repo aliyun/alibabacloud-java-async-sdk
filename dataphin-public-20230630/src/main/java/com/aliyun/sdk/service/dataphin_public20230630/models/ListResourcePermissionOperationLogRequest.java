@@ -237,7 +237,7 @@ public class ListResourcePermissionOperationLogRequest extends Request {
              * <p>The search keyword.</p>
              * 
              * <strong>example:</strong>
-             * <p>xxTest</p>
+             * <p>xx test</p>
              */
             public Builder searchText(String searchText) {
                 this.searchText = searchText;
@@ -245,11 +245,7 @@ public class ListResourcePermissionOperationLogRequest extends Request {
             }
 
             /**
-             * <p>The tab type. Valid values:</p>
-             * <ul>
-             * <li>TABLE: table.</li>
-             * <li>DATASOURCE: data source.</li>
-             * </ul>
+             * <p>The tab name. Valid values: TABLE: table. DATASOURCE: data source.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>

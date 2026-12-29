@@ -119,7 +119,7 @@ public class GetGranularityBySummaryIdResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The error code. OK indicates that the request is successful.</p>
+         * <p>The error code of the request. A value of OK indicates that the request is normal.</p>
          * 
          * <strong>example:</strong>
          * <p>OK</p>
@@ -149,7 +149,7 @@ public class GetGranularityBySummaryIdResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The error message.</p>
+         * <p>The error message of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>successful</p>
