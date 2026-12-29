@@ -6555,8 +6555,8 @@ public final class DefaultAsyncClient implements AsyncClient {
      * <b>description</b> :
      * <h2>Request description</h2>
      * <ul>
-     * <li>Retrieves information about all plugins in a specified application, including built-in and user-installed plugins.</li>
-     * <li>You can use the PluginList parameter to request information about specific plugins. If this parameter is not provided, details of all plugins are returned.</li>
+     * <li>This API retrieves information about all plugins under a specified application, including built-in and user-installed plugins.</li>
+     * <li>You can use the <code>PluginList</code> parameter to selectively request information about specific plugins. If this parameter is not provided, details of all plugins are returned.</li>
      * </ul>
      * 
      * @param request the request parameters of DescribePolarClawPlugins  DescribePolarClawPluginsRequest
@@ -6690,7 +6690,7 @@ public final class DefaultAsyncClient implements AsyncClient {
     /**
      * <b>description</b> :
      * <h2>Before you begin</h2>
-     * <p>This section explains that the TaskId is returned by asynchronous operation APIs such as LoginPolarClawChannel and provides a complete call chain example: DescribeApplications → DescribePolarClawChannels → LoginPolarClawChannel → DescribePolarClawTask.</p>
+     * <p>The TaskId is returned by asynchronous operation APIs such as LoginPolarClawChannel. The following is a complete call chain example: DescribeApplications → DescribePolarClawChannels → LoginPolarClawChannel → DescribePolarClawTask.</p>
      * 
      * @param request the request parameters of DescribePolarClawTask  DescribePolarClawTaskRequest
      * @return DescribePolarClawTaskResponse
