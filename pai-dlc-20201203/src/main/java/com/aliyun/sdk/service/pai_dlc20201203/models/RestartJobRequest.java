@@ -87,7 +87,7 @@ public class RestartJobRequest extends Request {
         }
 
         /**
-         * <p>The restart reason.</p>
+         * <p>The reason for the restart.</p>
          * 
          * <strong>example:</strong>
          * <p>Suspected node failure, manual restart</p>

@@ -86,6 +86,9 @@ public class JobSettings extends TeaModel {
     @com.aliyun.core.annotation.NameInMap("OversoldType")
     private String oversoldType;
 
+    @com.aliyun.core.annotation.NameInMap("PerfTracker")
+    private PerfTracker perfTracker;
+
     @com.aliyun.core.annotation.NameInMap("PipelineId")
     private String pipelineId;
 
@@ -125,6 +128,7 @@ public class JobSettings extends TeaModel {
         this.jobReservedPolicy = builder.jobReservedPolicy;
         this.modelConfig = builder.modelConfig;
         this.oversoldType = builder.oversoldType;
+        this.perfTracker = builder.perfTracker;
         this.pipelineId = builder.pipelineId;
         this.sanityCheckArgs = builder.sanityCheckArgs;
         this.shell = builder.shell;
@@ -306,6 +310,13 @@ public class JobSettings extends TeaModel {
     }
 
     /**
+     * @return perfTracker
+     */
+    public PerfTracker getPerfTracker() {
+        return this.perfTracker;
+    }
+
+    /**
      * @return pipelineId
      */
     public String getPipelineId() {
@@ -364,6 +375,7 @@ public class JobSettings extends TeaModel {
         private String jobReservedPolicy; 
         private ModelConfig modelConfig; 
         private String oversoldType; 
+        private PerfTracker perfTracker; 
         private String pipelineId; 
         private String sanityCheckArgs; 
         private String shell; 
@@ -397,6 +409,7 @@ public class JobSettings extends TeaModel {
             this.jobReservedPolicy = model.jobReservedPolicy;
             this.modelConfig = model.modelConfig;
             this.oversoldType = model.oversoldType;
+            this.perfTracker = model.perfTracker;
             this.pipelineId = model.pipelineId;
             this.sanityCheckArgs = model.sanityCheckArgs;
             this.shell = model.shell;
@@ -427,7 +440,7 @@ public class JobSettings extends TeaModel {
         }
 
         /**
-         * <p>Specifies whether to allow the job to be scheduled to nodes that are marked as unschedulable or included in the workspace blacklist. If enabled, node status checks are skipped and corresponding bypass configurations are applied.</p>
+         * <p>Specifies whether to allow the job to be scheduled to nodes that are marked as unschedulable or included in the workspace blacklist. When enabled, node status checks are skipped and the corresponding bypass configurations are applied.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -438,7 +451,7 @@ public class JobSettings extends TeaModel {
         }
 
         /**
-         * <p>The ID of the user associated with the job.</p>
+         * <p>The ID of the business user associated with the job.</p>
          * 
          * <strong>example:</strong>
          * <p>16****</p>
@@ -468,7 +481,7 @@ public class JobSettings extends TeaModel {
          *     &quot;VpcId&quot;: &quot;vpc-xxx&quot;,
          *     &quot;SwitchId&quot;: &quot;vsw-xxx&quot;,
          *     &quot;SecurityGroupId&quot;: &quot;sg-xxx&quot;,
-         *     &quot;RoleChain&quot;: &quot;[{&quot;roleType&quot;:&quot;service&quot;,&quot;roleArn&quot;:&quot;acs:ram::BailianResourceAccountUID:role/bailiantodlcrole&quot;,&quot;assumeRoleFor&quot;:&quot;BailianResourceAccountUID&quot;},{&quot;roleType&quot;:&quot;user&quot;,&quot;roleArn&quot;:&quot;acs:ram::BailianServiceAccountUID:role/roletoassumecustomerrole&quot;},{&quot;roleType&quot;:&quot;service&quot;,&quot;roleArn&quot;:&quot;acs:ram::EndUserUID:role/user-role&quot;,&quot;assumeRoleFor&quot;:&quot;EndUserUID&quot;}]&quot;,
+         *     &quot;RoleChain&quot;: &quot;[{&quot;roleType&quot;:&quot;service&quot;,&quot;roleArn&quot;:&quot;acs:ram::Bailian resource account UID:role/bailiantodlcrole&quot;,&quot;assumeRoleFor&quot;:&quot;Bailian resource account UID&quot;},{&quot;roleType&quot;:&quot;user&quot;,&quot;roleArn&quot;:&quot;acs:ram::Bailian service account UID:role/roletoassumecustomerrole&quot;},{&quot;roleType&quot;:&quot;service&quot;,&quot;roleArn&quot;:&quot;acs:ram::End user UID:role/user-role&quot;,&quot;assumeRoleFor&quot;:&quot;End user UID&quot;}]&quot;,
          *     &quot;ExtendedCIDRs&quot;: [
          *       &quot;192.168.0.0/24&quot;,
          *       &quot;192.168.1.0/24&quot;
@@ -538,7 +551,7 @@ public class JobSettings extends TeaModel {
         }
 
         /**
-         * <p>Specifies whether to enable the DSW development mode for the job. If enabled, a sidecar container is injected into the pod.</p>
+         * <p>Specifies whether to enable the DSW development mode for the job. When enabled, a sidecar container is injected into the pod.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -650,7 +663,7 @@ public class JobSettings extends TeaModel {
         }
 
         /**
-         * <p>The retention duration after the job ends, in minutes.</p>
+         * <p>The retention duration after the job is completed, in minutes.</p>
          * 
          * <strong>example:</strong>
          * <p>30</p>
@@ -661,7 +674,7 @@ public class JobSettings extends TeaModel {
         }
 
         /**
-         * <p>The retention policy after the job ends.</p>
+         * <p>The retention policy after the job is completed.</p>
          * 
          * <strong>example:</strong>
          * <p>Always</p>
@@ -680,13 +693,21 @@ public class JobSettings extends TeaModel {
         }
 
         /**
-         * <p>The oversold resource usage mode for the job, such as not accepted, accepted, or only accepted.</p>
+         * <p>The oversold resource usage mode for the job (not accepted, accepted, or only accepted).</p>
          * 
          * <strong>example:</strong>
          * <p>AcceptQuotaOverSold</p>
          */
         public Builder oversoldType(String oversoldType) {
             this.oversoldType = oversoldType;
+            return this;
+        }
+
+        /**
+         * <p>The performance collection configuration for training jobs, which is used to control whether to enable PerfTracker and configure the collection step range and other collection parameters. Only PyTorchJob-type jobs are supported.</p>
+         */
+        public Builder perfTracker(PerfTracker perfTracker) {
+            this.perfTracker = perfTracker;
             return this;
         }
 
@@ -713,7 +734,7 @@ public class JobSettings extends TeaModel {
         }
 
         /**
-         * <p>The shell used to execute job commands. Valid values: /bin/sh and /bin/bash.</p>
+         * <p>The shell used to execute job commands, which can be /bin/sh or /bin/bash.</p>
          * 
          * <strong>example:</strong>
          * <p>/bin/bash</p>
@@ -751,4 +772,130 @@ public class JobSettings extends TeaModel {
 
     } 
 
+    /**
+     * 
+     * {@link JobSettings} extends {@link TeaModel}
+     *
+     * <p>JobSettings</p>
+     */
+    public static class PerfTracker extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("Enabled")
+        private Boolean enabled;
+
+        @com.aliyun.core.annotation.NameInMap("EndStep")
+        private Long endStep;
+
+        @com.aliyun.core.annotation.NameInMap("Params")
+        private String params;
+
+        @com.aliyun.core.annotation.NameInMap("StartStep")
+        private Long startStep;
+
+        private PerfTracker(Builder builder) {
+            this.enabled = builder.enabled;
+            this.endStep = builder.endStep;
+            this.params = builder.params;
+            this.startStep = builder.startStep;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static PerfTracker create() {
+            return builder().build();
+        }
+
+        /**
+         * @return enabled
+         */
+        public Boolean getEnabled() {
+            return this.enabled;
+        }
+
+        /**
+         * @return endStep
+         */
+        public Long getEndStep() {
+            return this.endStep;
+        }
+
+        /**
+         * @return params
+         */
+        public String getParams() {
+            return this.params;
+        }
+
+        /**
+         * @return startStep
+         */
+        public Long getStartStep() {
+            return this.startStep;
+        }
+
+        public static final class Builder {
+            private Boolean enabled; 
+            private Long endStep; 
+            private String params; 
+            private Long startStep; 
+
+            private Builder() {
+            } 
+
+            private Builder(PerfTracker model) {
+                this.enabled = model.enabled;
+                this.endStep = model.endStep;
+                this.params = model.params;
+                this.startStep = model.startStep;
+            } 
+
+            /**
+             * <p>Specifies whether to enable PerfTracker performance collection. A value of true indicates that the collection is enabled, and a value of false indicates that the collection is disabled. Default value: false. If the collection is enabled but no collection policy is configured, you can manually trigger the collection during job execution.</p>
+             */
+            public Builder enabled(Boolean enabled) {
+                this.enabled = enabled;
+                return this;
+            }
+
+            /**
+             * <p>The training step at which performance collection ends, excluding this step. The value must be greater than the actual start step of the collection. This parameter is not required in continuous collection mode.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>13</p>
+             */
+            public Builder endStep(Long endStep) {
+                this.endStep = endStep;
+                return this;
+            }
+
+            /**
+             * <p>The additional startup parameters for PerfTracker. Separate multiple parameters with spaces. You can use this parameter to specify the rank for collection, continuous collection mode, and more. You cannot use this parameter to repeatedly specify the start and end steps for collection.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>--rank=0</p>
+             */
+            public Builder params(String params) {
+                this.params = params;
+                return this;
+            }
+
+            /**
+             * <p>The training step at which performance collection starts, including this step. The value must be an integer greater than or equal to 1. If this parameter is set to 1, the collection actually starts from step 2.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>8</p>
+             */
+            public Builder startStep(Long startStep) {
+                this.startStep = startStep;
+                return this;
+            }
+
+            public PerfTracker build() {
+                return new PerfTracker(this);
+            } 
+
+        } 
+
+    }
 }
