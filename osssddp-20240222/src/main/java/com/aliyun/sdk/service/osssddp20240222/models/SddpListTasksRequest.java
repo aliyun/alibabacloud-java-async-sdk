@@ -141,7 +141,7 @@ public class SddpListTasksRequest extends Request {
         }
 
         /**
-         * <p>The language of the localizable text in the response. Common values include zh_cn for Simplified Chinese and en_us for English.</p>
+         * <p>The language of the localizable text in the response. Common values are zh_cn (Simplified Chinese) and en_us (English).</p>
          * 
          * <strong>example:</strong>
          * <p>zh_cn</p>
@@ -153,7 +153,7 @@ public class SddpListTasksRequest extends Request {
         }
 
         /**
-         * <p>The task name used for fuzzy match. The task name typically corresponds to the bucket name.</p>
+         * <p>The keyword used to filter tasks by fuzzy match on the task name. The task name usually corresponds to the bucket name.</p>
          * 
          * <strong>example:</strong>
          * <p>example</p>
@@ -165,7 +165,7 @@ public class SddpListTasksRequest extends Request {
         }
 
         /**
-         * <p>The number of entries to return per page. Valid values: 1 to 100. Default value: 10.</p>
+         * <p>The maximum number of entries to return per page. Valid values: 1 to 100. Default value: 10.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>

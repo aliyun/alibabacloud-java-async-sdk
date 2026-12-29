@@ -188,7 +188,7 @@ public class SddpModifyTaskRequest extends Request {
         }
 
         /**
-         * <p>The ID of the region where the OSS bucket resides. Specify this region when you call the operation.</p>
+         * <p>The ID of the region where the bucket resides. Specify this region when you call the operation.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -201,7 +201,7 @@ public class SddpModifyTaskRequest extends Request {
         }
 
         /**
-         * <p>The new scan concurrency. The value must be a positive integer. If this parameter is omitted, the existing configuration is used.</p>
+         * <p>The new scan concurrency. The value must be a positive integer. If omitted, the existing configuration is used.</p>
          * 
          * <strong>example:</strong>
          * <p>4</p>
@@ -225,7 +225,7 @@ public class SddpModifyTaskRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to scan based on the incremental window. Set this parameter to true if the periodic task only needs to check new or modified objects within the window. Set this parameter to false or leave it empty if you want to scan the configured scope in each cycle. The sampling rate and directory depth specified in UnStructIdentifyRange still apply.</p>
+         * <p>Specifies whether to scan based on the incremental window. Set this parameter to true if the periodic task only needs to check newly added or modified objects within the window. Set this parameter to false or omit it to scan the configured scope in each cycle. The sampling rate and directory depth still take effect based on UnStructIdentifyRange.</p>
          */
         public Builder incrementScan(Boolean incrementScan) {
             this.putQueryParameter("IncrementScan", incrementScan);
@@ -234,7 +234,7 @@ public class SddpModifyTaskRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to start the first scan as soon as possible. Set this parameter to true if you enable the identification feature for the first time and want to obtain results as soon as possible. Set this parameter to false or leave it empty if you want the scan to start at the scheduled time.</p>
+         * <p>Specifies whether to start the first scan as soon as possible. Set this parameter to true when you enable identification for the first time and want to obtain results as soon as possible. Set this parameter to false or omit it to start the scan at the scheduled time.</p>
          */
         public Builder instantlyScan(Boolean instantlyScan) {
             this.putQueryParameter("InstantlyScan", instantlyScan);
@@ -243,7 +243,7 @@ public class SddpModifyTaskRequest extends Request {
         }
 
         /**
-         * <p>The language of the localizable text in the response. Common values are zh_cn for Simplified Chinese and en_us for English.</p>
+         * <p>The language of the localizable text in the response. Common values include zh_cn for Simplified Chinese and en_us for English.</p>
          * 
          * <strong>example:</strong>
          * <p>zh_cn</p>
@@ -275,13 +275,13 @@ public class SddpModifyTaskRequest extends Request {
          * <td><code>runHour</code></td>
          * <td>integer</td>
          * <td>Yes</td>
-         * <td>The hour for the scheduled execution. Valid values: 0 to 23.</td>
+         * <td>The hour for the scheduled run, from 0 to 23.</td>
          * </tr>
          * <tr>
          * <td><code>runMinute</code></td>
          * <td>integer</td>
          * <td>Yes</td>
-         * <td>The minute for the scheduled execution. Valid values: 0 to 59.</td>
+         * <td>The minute for the scheduled run, from 0 to 59.</td>
          * </tr>
          * <tr>
          * <td><code>intervalDate</code></td>
@@ -291,9 +291,9 @@ public class SddpModifyTaskRequest extends Request {
          * </tr>
          * </tbody></table>
          * <ul>
-         * <li>EveryDay: Schedules the task at the specified time every day. This is suitable for buckets that are updated frequently. You can omit intervalDate.</li>
-         * <li>EveryWeek: Schedules the task on the selected days of the week. This is suitable for objects that are aggregated weekly. Valid values for intervalDate: 1 to 7, which correspond to Monday to Sunday.</li>
-         * <li>EveryMonth: Schedules the task on the selected days of the month. This is suitable for monthly archiving. Valid values for intervalDate: 1 to 28.</li>
+         * <li><code>EveryDay</code>: Schedules the task at the specified time every day. This is suitable for buckets with high-frequency updates. <code>intervalDate</code> can be omitted.</li>
+         * <li><code>EveryWeek</code>: Schedules the task on the selected days of the week. This is suitable for weekly aggregated objects. <code>intervalDate</code> ranges from 1 to 7, which correspond to Monday to Sunday.</li>
+         * <li><code>EveryMonth</code>: Schedules the task on the selected days of the month. This is suitable for monthly archiving. <code>intervalDate</code> ranges from 1 to 28.</li>
          * </ul>
          * <p>For example, schedule the task at 02:00 every Monday.</p>
          * <pre><code class="language-json">{
@@ -315,7 +315,7 @@ public class SddpModifyTaskRequest extends Request {
         }
 
         /**
-         * <p>The scan scope. Pass a serialized JSON object string when you call the operation. For bucketList, specify only the bucket defined by BucketName.</p>
+         * <p>The scan scope. Pass a serialized JSON object string when you call the operation. For <code>bucketList</code>, specify only the bucket defined by <code>BucketName</code>.</p>
          * <table>
          * <thead>
          * <tr>
@@ -329,7 +329,7 @@ public class SddpModifyTaskRequest extends Request {
          * <td><code>type</code></td>
          * <td>integer</td>
          * <td>Yes</td>
-         * <td><code>0</code>: Scans the entire bucket. This is suitable for unified identification by bucket. <code>1</code>: Selects objects based on include and exclude rules. This is suitable for limiting business directories or excluding archive directories.</td>
+         * <td><code>0</code>: Scans the entire bucket. This is suitable for unified identification by bucket. <code>1</code>: Selects objects based on <code>include</code> and <code>exclude</code>. This is suitable for limiting business directories or excluding archive directories.</td>
          * </tr>
          * <tr>
          * <td><code>bucketList</code></td>
@@ -341,13 +341,13 @@ public class SddpModifyTaskRequest extends Request {
          * <td><code>include</code></td>
          * <td>object</td>
          * <td>No</td>
-         * <td>Optional when <code>type</code> is set to <code>1</code>. Retains only objects that meet the configured inclusion conditions. If omitted, no inclusion scope is specified.</td>
+         * <td>Optional when <code>type</code> is set to <code>1</code>. Retains only objects that meet the configured inclusion conditions. If omitted, the inclusion scope is not limited.</td>
          * </tr>
          * <tr>
          * <td><code>exclude</code></td>
          * <td>object</td>
          * <td>No</td>
-         * <td>Optional when <code>type</code> is set to <code>1</code>. Excludes objects that match any configured exclusion condition. If omitted, no objects are excluded.</td>
+         * <td>Optional when <code>type</code> is set to <code>1</code>. Excludes objects that match any configured exclusion conditions. If omitted, no objects are excluded.</td>
          * </tr>
          * <tr>
          * <td><code>sampleRate</code></td>
@@ -359,10 +359,10 @@ public class SddpModifyTaskRequest extends Request {
          * <td><code>depth</code></td>
          * <td>integer</td>
          * <td>No</td>
-         * <td>The maximum scan depth. Valid values: 1 to 10. The depth of root-level objects is 1, and the depth of <code>reports/a.pdf</code> is 2. If omitted, all levels are scanned.</td>
+         * <td>The maximum scan depth, ranging from 1 to 10. The depth of root-level objects is 1, and the depth of <code>reports/a.pdf</code> is 2. If omitted, all levels are scanned.</td>
          * </tr>
          * </tbody></table>
-         * <p>The include and exclude rules use the same filtering structure. The following three keys are optional strings. Separate multiple values with commas, such as <code>&quot;.pdf,.csv&quot;</code>.</p>
+         * <p><code>include</code> and <code>exclude</code> use the same filtering structure. The following three keys are optional strings. Separate multiple values with commas, such as <code>&quot;.pdf,.csv&quot;</code>.</p>
          * <table>
          * <thead>
          * <tr>
@@ -383,7 +383,7 @@ public class SddpModifyTaskRequest extends Request {
          * </tr>
          * <tr>
          * <td><code>fileType</code></td>
-         * <td>Matches the file name suffix. Use a suffix with a period to restrict the file extension.</td>
+         * <td>Matches the file name suffix. Use a suffix with a period to limit the file extension.</td>
          * <td><code>&quot;.pdf,.csv&quot;</code></td>
          * </tr>
          * </tbody></table>

@@ -125,7 +125,7 @@ public class SddpUpdateTemplateRuleStatusRequest extends Request {
         }
 
         /**
-         * <p>The ID of the recognition model. You can obtain the ID by calling SddpGetTemplate.</p>
+         * <p>The ID of the recognition model. You can obtain this ID by calling SddpGetTemplate.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -150,7 +150,7 @@ public class SddpUpdateTemplateRuleStatusRequest extends Request {
         }
 
         /**
-         * <p>The AI recognition switch. A value of <code>1</code> indicates that AI recognition is enabled for the model, and a value of <code>0</code> indicates that AI recognition is disabled. The model switch is managed separately by Status. If you only want to modify the model switch, you can omit this parameter to retain the existing setting.</p>
+         * <p>The AI recognition switch. A value of <code>1</code> indicates that AI recognition is enabled for the model, and a value of <code>0</code> indicates that AI recognition is disabled. The model switch is managed separately by Status. If you only modify the model switch, you can omit this field to retain the existing setting.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -162,7 +162,7 @@ public class SddpUpdateTemplateRuleStatusRequest extends Request {
         }
 
         /**
-         * <p>The model switch. A value of <code>1</code> indicates that the model is enabled for recognition, and a value of <code>0</code> indicates that the model is disabled. This parameter can be used to adjust the data categories covered by the fixed recognition template for OSS. If you only want to modify the AI recognition switch, you can omit this parameter to retain the existing setting.</p>
+         * <p>The model switch. A value of <code>1</code> indicates that the model is enabled for recognition, and a value of <code>0</code> indicates that the model is disabled. You can use this parameter to adjust the data categories covered by the fixed recognition template for OSS. If you only modify the AI recognition switch, you can omit this field to retain the existing setting.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>

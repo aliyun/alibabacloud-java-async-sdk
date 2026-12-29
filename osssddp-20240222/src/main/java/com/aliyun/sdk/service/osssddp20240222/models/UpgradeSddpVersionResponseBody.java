@@ -67,7 +67,7 @@ public class UpgradeSddpVersionResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The Sensitive Data Discovery and Protection version number.</p>
+         * <p>The version number of Sensitive Data Protection.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>

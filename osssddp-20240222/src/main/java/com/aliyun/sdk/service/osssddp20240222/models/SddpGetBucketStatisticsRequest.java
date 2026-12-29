@@ -18,6 +18,10 @@ import com.aliyun.sdk.gateway.pop.models.*;
  */
 public class SddpGetBucketStatisticsRequest extends Request {
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("AsyncQuery")
+    private Boolean asyncQuery;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("BucketName")
     @com.aliyun.core.annotation.Validation(required = true)
     private String bucketName;
@@ -33,6 +37,7 @@ public class SddpGetBucketStatisticsRequest extends Request {
 
     private SddpGetBucketStatisticsRequest(Builder builder) {
         super(builder);
+        this.asyncQuery = builder.asyncQuery;
         this.bucketName = builder.bucketName;
         this.bucketRegionId = builder.bucketRegionId;
         this.lang = builder.lang;
@@ -49,6 +54,13 @@ public class SddpGetBucketStatisticsRequest extends Request {
 @Override
     public Builder toBuilder() {
         return new Builder(this);
+    }
+
+    /**
+     * @return asyncQuery
+     */
+    public Boolean getAsyncQuery() {
+        return this.asyncQuery;
     }
 
     /**
@@ -73,6 +85,7 @@ public class SddpGetBucketStatisticsRequest extends Request {
     }
 
     public static final class Builder extends Request.Builder<SddpGetBucketStatisticsRequest, Builder> {
+        private Boolean asyncQuery; 
         private String bucketName; 
         private String bucketRegionId; 
         private String lang; 
@@ -83,10 +96,20 @@ public class SddpGetBucketStatisticsRequest extends Request {
 
         private Builder(SddpGetBucketStatisticsRequest request) {
             super(request);
+            this.asyncQuery = request.asyncQuery;
             this.bucketName = request.bucketName;
             this.bucketRegionId = request.bucketRegionId;
             this.lang = request.lang;
         } 
+
+        /**
+         * <p>Specifies whether to query asynchronously. The default value is synchronous query. If you set this parameter to true and the SyncStatus is Processing, poll the operation with the same parameters.</p>
+         */
+        public Builder asyncQuery(Boolean asyncQuery) {
+            this.putQueryParameter("AsyncQuery", asyncQuery);
+            this.asyncQuery = asyncQuery;
+            return this;
+        }
 
         /**
          * <p>The name of the OSS bucket.</p>

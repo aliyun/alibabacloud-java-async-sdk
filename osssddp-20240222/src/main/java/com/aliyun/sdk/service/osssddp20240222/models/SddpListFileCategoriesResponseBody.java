@@ -67,7 +67,7 @@ public class SddpListFileCategoriesResponseBody extends TeaModel {
         } 
 
         /**
-         * FileCategoryList.
+         * <p>The list of file categories.</p>
          */
         public Builder fileCategoryList(java.util.List<FileCategoryList> fileCategoryList) {
             this.fileCategoryList = fileCategoryList;
@@ -75,7 +75,10 @@ public class SddpListFileCategoriesResponseBody extends TeaModel {
         }
 
         /**
-         * RequestId.
+         * <p>The unique identifier of the request. You can use it to query call records.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>7C1D2A98-8B6C-4213-9139-861EDF84EE39</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -141,7 +144,10 @@ public class SddpListFileCategoriesResponseBody extends TeaModel {
             } 
 
             /**
-             * Code.
+             * <p>The file category code. You can obtain it by calling SddpListFileCategories.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>3</p>
              */
             public Builder code(Long code) {
                 this.code = code;
@@ -149,7 +155,10 @@ public class SddpListFileCategoriesResponseBody extends TeaModel {
             }
 
             /**
-             * Name.
+             * <p>The name of the file category.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Document</p>
              */
             public Builder name(String name) {
                 this.name = name;

@@ -33,7 +33,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>角色不存在时 Exists 返回 false。可调用 SddpCreateServiceLinkedRole 创建角色。</p>
+     * <p>If the role does not exist, Exists returns false. Call SddpCreateServiceLinkedRole to create the role.</p>
      * 
      * @param request the request parameters of SddpCheckServiceLinkedRole  SddpCheckServiceLinkedRoleRequest
      * @return SddpCheckServiceLinkedRoleResponse
@@ -51,7 +51,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>The scan configuration applies to the bucket specified in the request. If the bucket already has a task of this type, the operation returns the existing task ID. You can call SddpGetTask to query the task, or call SddpModifyTask to modify the scan scope and scheduling configuration.</p>
+     * <p>The scan configuration applies to the bucket specified in the request. If the bucket already has a task of this type, the operation returns the existing task ID. You can call SddpGetTask to query the task or call SddpModifyTask to modify the scan scope and scheduling configuration.</p>
      * 
      * @param request the request parameters of SddpCreateTask  SddpCreateTaskRequest
      * @return SddpCreateTaskResponse
@@ -60,7 +60,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Deleting a task also clears its associated subtasks and execution records. If the bucket does not have a corresponding task, the API operation still returns a success response. To temporarily stop scheduling, use SddpUpdateTaskStatus.</p>
+     * <p>Deleting a task also clears associated subtasks and execution records. If the bucket does not have a corresponding task, the API operation still returns a success response. To temporarily suspend scheduling, use SddpUpdateTaskStatus.</p>
      * 
      * @param request the request parameters of SddpDeleteTask  SddpDeleteTaskRequest
      * @return SddpDeleteTaskResponse
@@ -78,7 +78,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>This operation queries bucket metadata from OSS by using a service-linked role. Use the returned RegionId to call subsequent recognition task or dashboard operations.</p>
+     * <p>This operation queries bucket metadata from OSS by using a service-linked role. Use the returned RegionId to call subsequent recognition tasks or dashboard operations.</p>
      * 
      * @param request the request parameters of SddpGetBucketInfo  SddpGetBucketInfoRequest
      * @return SddpGetBucketInfoResponse
@@ -87,7 +87,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Calculated based on the OSS recognition results in the specified region, where each object is subject to the latest recognition result. Usage is calculated in UTC+8, comparing the cumulative total of the current month with the previous full calendar month. The unit of textDetectSize is bytes, and the units of aiTextUsed and aiImageUsed are the number of calls. If available is false, the usage data is temporarily unavailable.</p>
+     * <p>Calculated based on the OSS recognition results in the specified region, where each object is subject to its latest recognition result. Usage is calculated in UTC+8, comparing the cumulative usage of the current month with that of the previous full calendar month. The unit of textDetectSize is bytes, and the units of aiTextUsed and aiImageUsed are the number of calls. If available is false, the usage data is temporarily unavailable.</p>
      * 
      * @param request the request parameters of SddpGetBucketStatistics  SddpGetBucketStatisticsRequest
      * @return SddpGetBucketStatisticsResponse
@@ -96,7 +96,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Calculates data based on OSS recognition results in the specified region. Each object uses its latest recognition result. The aggregation scope is the specified region. Usage is calculated in UTC+8, comparing the cumulative total of the current month with the previous full calendar month. The unit of textDetectSize is bytes, and the units of aiTextUsed and aiImageUsed are API calls. If available is false, usage data is temporarily unavailable.</p>
+     * <p>Calculates data based on OSS recognition results in the specified region. Each object is evaluated based on its latest recognition result. The aggregation scope is the specified region. Usage is calculated in UTC+8, comparing the cumulative usage of the current month with that of the previous full calendar month. The unit of textDetectSize is bytes. The units of aiTextUsed and aiImageUsed are API calls. If available is false, usage data is temporarily unavailable.</p>
      * 
      * @param request the request parameters of SddpGetDataDashboard  SddpGetDataDashboardRequest
      * @return SddpGetDataDashboardResponse
@@ -114,7 +114,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Locates a recognition task by region and bucket. If no corresponding task has been created, the task details are empty. If an ID is provided, it must match the task of the specified bucket.</p>
+     * <p>Locates a recognition task by region and bucket. If no corresponding task is created, the task details are empty. If an ID is provided, it must match the task of the specified bucket.</p>
      * 
      * @param request the request parameters of SddpGetTask  SddpGetTaskRequest
      * @return SddpGetTaskResponse
@@ -123,7 +123,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Returns the categories and recognition models in the built-in OSS template. You can use the model ID to call SddpUpdateTemplateRuleStatus to modify the model switch or the AI recognition switch.</p>
+     * <p>Returns the categories and recognition models in the fixed OSS template. You can call SddpUpdateTemplateRuleStatus by using a model ID to modify the model switch or the AI recognition switch.</p>
      * 
      * @param request the request parameters of SddpGetTemplate  SddpGetTemplateRequest
      * @return SddpGetTemplateResponse
@@ -132,7 +132,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>The authorization status is based on whether a recognition task exists for the bucket. Paused tasks still retain authorization. For newly created buckets, you can call SddpSyncAssets to trigger asset synchronization and then query the synchronized records.</p>
+     * <p>The authorization status is based on whether an OSS identification task exists for the bucket. Paused tasks still retain authorization. For newly created buckets, you can call SddpSyncAssets to trigger asset synchronization and then query the synchronized records.</p>
      * 
      * @param request the request parameters of SddpListBucketStatus  SddpListBucketStatusRequest
      * @return SddpListBucketStatusResponse
@@ -141,7 +141,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>根据指定地域的 OSS 识别结果计算，每个对象以最新一次识别结果为准。筛选在按 Bucket 聚合之后应用。分页偏移量（CurrentPage 减 1 后乘以 PageSize）不得超过 1000000。</p>
+     * <p>Calculates based on the OSS recognition results in the specified region. Each object is subject to its latest recognition result. Filters are applied after aggregation by bucket. The pagination offset, which is calculated by subtracting 1 from CurrentPage and then multiplying by PageSize, must not exceed 1,000,000.</p>
      * 
      * @param request the request parameters of SddpListDashboardBuckets  SddpListDashboardBucketsRequest
      * @return SddpListDashboardBucketsResponse
@@ -150,7 +150,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>将返回的 Code 用作 SddpListObjects 的 FileCategoryCode，可按文件分类筛选对象。</p>
+     * <p>Use the returned Code as the FileCategoryCode for SddpListObjects to filter objects by file category.</p>
      * 
      * @param request the request parameters of SddpListFileCategories  SddpListFileCategoriesRequest
      * @return SddpListFileCategoriesResponse
@@ -159,7 +159,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>The results are calculated based on the OSS recognition results in the specified region. Each object is subject to its latest recognition result. If no sort field is specified, the results are sorted in descending order of scan time, and objects with the same scan time are sorted in ascending order of object name. If Truncated is true, you can add 1 to CurrentPage to query the next page. The pagination offset, which is calculated by subtracting 1 from CurrentPage and then multiplying the result by PageSize, cannot exceed 1,000,000.</p>
+     * <p>The results are calculated based on the OSS recognition results in the specified region. For each object, the latest recognition result prevails. If no sort field is specified, the results are sorted in descending order by scan time. Objects with the same scan time are sorted in ascending order by object name. If Truncated is true, you can add 1 to CurrentPage to query the next page. The pagination offset, which is calculated by subtracting 1 from CurrentPage and then multiplying the result by PageSize, must not exceed 1,000,000.</p>
      * 
      * @param request the request parameters of SddpListObjects  SddpListObjectsRequest
      * @return SddpListObjectsResponse
@@ -168,7 +168,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>The results are sorted in descending order of the number of buckets. If the number of buckets is the same, the results are sorted in ascending order of region ID. Regions that are not synchronized to asset records do not appear in the results.</p>
+     * <p>Results are sorted in descending order by bucket count. If the bucket count is the same, results are sorted in ascending order by region ID. Regions without synchronized asset records are not included in the results.</p>
      * 
      * @param request the request parameters of SddpListRegion  SddpListRegionRequest
      * @return SddpListRegionResponse
@@ -183,7 +183,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>The bucket must already have an identification task. The request must include the complete periodic configuration and scan scope. To pause or resume the task, call SddpUpdateTaskStatus.</p>
+     * <p>The bucket must have an existing identification task. The request must include the complete periodic configuration and scan scope. To pause or resume the task, call SddpUpdateTaskStatus.</p>
      * 
      * @param request the request parameters of SddpModifyTask  SddpModifyTaskRequest
      * @return SddpModifyTaskResponse
@@ -192,7 +192,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Accepted indicates that the synchronization request is accepted. You can call SddpListRegion to view the regions of existing assets and then call SddpListBucketStatus to query the buckets in each region.</p>
+     * <p>Accepted indicates that the synchronization request is accepted. You can call SddpListRegion to view the regions of existing assets, and then call SddpListBucketStatus to query the buckets in each region.</p>
      * 
      * @param request the request parameters of SddpSyncAssets  SddpSyncAssetsRequest
      * @return SddpSyncAssetsResponse
@@ -201,7 +201,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Pausing prevents subsequent periodic scheduling and stops subtasks that are still being created or running. After resumption, subsequent tasks continue to be scheduled based on the original cycle.</p>
+     * <p>Pausing prevents subsequent periodic runs and stops subtasks that are still being created or running. After resumption, subsequent tasks continue to be scheduled based on the original cycle.</p>
      * 
      * @param request the request parameters of SddpUpdateTaskStatus  SddpUpdateTaskStatusRequest
      * @return SddpUpdateTaskStatusResponse
@@ -210,7 +210,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Use SddpGetTemplate to obtain the model ID whose CategoryType is 1. Specify at least one of Status and LlmStatus. If you specify only one of them, the other switch retains its existing settings.</p>
+     * <p>Call SddpGetTemplate to obtain the model ID whose CategoryType is 1. You must specify at least one of Status and LlmStatus. If you specify only one of them, the other switch retains its existing setting.</p>
      * 
      * @param request the request parameters of SddpUpdateTemplateRuleStatus  SddpUpdateTemplateRuleStatusRequest
      * @return SddpUpdateTemplateRuleStatusResponse

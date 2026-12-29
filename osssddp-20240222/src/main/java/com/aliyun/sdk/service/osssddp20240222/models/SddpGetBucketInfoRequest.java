@@ -124,7 +124,7 @@ public class SddpGetBucketInfoRequest extends Request {
         }
 
         /**
-         * <p>The region hint used to query bucket metadata. If you omit this parameter, the region where the service is deployed is used.</p>
+         * <p>The region hint used to query bucket metadata. If omitted, the region where the service is deployed is used.</p>
          * 
          * <strong>example:</strong>
          * <p>cn-hangzhou</p>
@@ -136,7 +136,7 @@ public class SddpGetBucketInfoRequest extends Request {
         }
 
         /**
-         * <p>The language for localizable text in the response. Common values are zh_cn (Simplified Chinese) and en_us (English).</p>
+         * <p>The language for localizable text in the response. Common values are zh_cn for Simplified Chinese and en_us for English.</p>
          * 
          * <strong>example:</strong>
          * <p>zh_cn</p>

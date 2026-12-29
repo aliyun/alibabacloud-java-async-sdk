@@ -82,7 +82,7 @@ public class SddpGetTemplateRequest extends Request {
         }
 
         /**
-         * <p>The language of the localizable text in the response. Common values are zh_cn (Simplified Chinese) and en_us (English).</p>
+         * <p>The language of the localizable text in the response. Common values include zh_cn for Simplified Chinese and en_us for English.</p>
          * 
          * <strong>example:</strong>
          * <p>zh_cn</p>

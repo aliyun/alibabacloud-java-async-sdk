@@ -74,7 +74,7 @@ public class UpgradeSddpVersionRequest extends Request {
         } 
 
         /**
-         * <p>The idempotency parameter. <strong>[Deprecated]</strong></p>
+         * <p>The idempotence parameter. <strong>[Deprecated]</strong></p>
          * 
          * <strong>example:</strong>
          * <ul>

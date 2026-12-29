@@ -67,11 +67,7 @@ public class SddpCreateServiceLinkedRoleResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>Indicates whether the service-linked role is successfully activated. Valid values:</p>
-         * <ul>
-         * <li>true: Activated.</li>
-         * <li>false: Not activated.</li>
-         * </ul>
+         * <p>Indicates whether the service-linked role is successfully activated. A value of true indicates that the role is activated. A value of false indicates that the role is not activated.</p>
          */
         public Builder hasPermission(Boolean hasPermission) {
             this.hasPermission = hasPermission;
@@ -79,7 +75,7 @@ public class SddpCreateServiceLinkedRoleResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The unique ID of the request. You can use the ID to query call records.</p>
+         * <p>The unique identifier of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>7C1D2A98-8B6C-4213-9139-861EDF84EE39</p>

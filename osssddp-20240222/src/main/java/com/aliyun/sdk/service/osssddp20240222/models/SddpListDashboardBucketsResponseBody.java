@@ -29,6 +29,9 @@ public class SddpListDashboardBucketsResponseBody extends TeaModel {
     @com.aliyun.core.annotation.NameInMap("RequestId")
     private String requestId;
 
+    @com.aliyun.core.annotation.NameInMap("SyncStatus")
+    private String syncStatus;
+
     @com.aliyun.core.annotation.NameInMap("TotalCount")
     private Long totalCount;
 
@@ -37,6 +40,7 @@ public class SddpListDashboardBucketsResponseBody extends TeaModel {
         this.items = builder.items;
         this.pageSize = builder.pageSize;
         this.requestId = builder.requestId;
+        this.syncStatus = builder.syncStatus;
         this.totalCount = builder.totalCount;
     }
 
@@ -81,6 +85,13 @@ public class SddpListDashboardBucketsResponseBody extends TeaModel {
     }
 
     /**
+     * @return syncStatus
+     */
+    public String getSyncStatus() {
+        return this.syncStatus;
+    }
+
+    /**
      * @return totalCount
      */
     public Long getTotalCount() {
@@ -92,6 +103,7 @@ public class SddpListDashboardBucketsResponseBody extends TeaModel {
         private java.util.List<Items> items; 
         private Integer pageSize; 
         private String requestId; 
+        private String syncStatus; 
         private Long totalCount; 
 
         private Builder() {
@@ -102,11 +114,15 @@ public class SddpListDashboardBucketsResponseBody extends TeaModel {
             this.items = model.items;
             this.pageSize = model.pageSize;
             this.requestId = model.requestId;
+            this.syncStatus = model.syncStatus;
             this.totalCount = model.totalCount;
         } 
 
         /**
-         * CurrentPage.
+         * <p>The current page number returned.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
          */
         public Builder currentPage(Integer currentPage) {
             this.currentPage = currentPage;
@@ -114,7 +130,7 @@ public class SddpListDashboardBucketsResponseBody extends TeaModel {
         }
 
         /**
-         * Items.
+         * <p>The recognition statistics for each bucket on the current page.</p>
          */
         public Builder items(java.util.List<Items> items) {
             this.items = items;
@@ -122,7 +138,10 @@ public class SddpListDashboardBucketsResponseBody extends TeaModel {
         }
 
         /**
-         * PageSize.
+         * <p>The number of records per page used for the current pagination.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>10</p>
          */
         public Builder pageSize(Integer pageSize) {
             this.pageSize = pageSize;
@@ -130,7 +149,10 @@ public class SddpListDashboardBucketsResponseBody extends TeaModel {
         }
 
         /**
-         * RequestId.
+         * <p>The unique identifier of the request, which can be used to query call records.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>7C1D2A98-8B6C-4213-9139-861EDF84EE39</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -138,7 +160,21 @@ public class SddpListDashboardBucketsResponseBody extends TeaModel {
         }
 
         /**
-         * TotalCount.
+         * <p>The status of the asynchronous query. Processing indicates that the query is in progress, and Completed indicates that the results are ready.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Completed</p>
+         */
+        public Builder syncStatus(String syncStatus) {
+            this.syncStatus = syncStatus;
+            return this;
+        }
+
+        /**
+         * <p>The total number of records that meet the current query conditions.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>12</p>
          */
         public Builder totalCount(Long totalCount) {
             this.totalCount = totalCount;
@@ -204,7 +240,10 @@ public class SddpListDashboardBucketsResponseBody extends TeaModel {
             } 
 
             /**
-             * Id.
+             * <p>The model tag ID.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>101</p>
              */
             public Builder id(Long id) {
                 this.id = id;
@@ -212,7 +251,10 @@ public class SddpListDashboardBucketsResponseBody extends TeaModel {
             }
 
             /**
-             * Name.
+             * <p>The model tag name. Available only when the name is included in the response.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Sensitive data</p>
              */
             public Builder name(String name) {
                 this.name = name;
@@ -409,7 +451,10 @@ public class SddpListDashboardBucketsResponseBody extends TeaModel {
             } 
 
             /**
-             * CountDetails.
+             * <p>The number of objects at each risk level, corresponding to S0 to S10 in sequence, separated by commas (,).</p>
+             * 
+             * <strong>example:</strong>
+             * <p>22,0,8,0,0,0,0,0,0,0,0</p>
              */
             public Builder countDetails(String countDetails) {
                 this.countDetails = countDetails;
@@ -417,7 +462,10 @@ public class SddpListDashboardBucketsResponseBody extends TeaModel {
             }
 
             /**
-             * Id.
+             * <p>The bucket identifier, which is the same as the Name.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>example-archive</p>
              */
             public Builder id(String id) {
                 this.id = id;
@@ -425,7 +473,10 @@ public class SddpListDashboardBucketsResponseBody extends TeaModel {
             }
 
             /**
-             * LastFinishTime.
+             * <p>The latest scan time among the recognized objects in the bucket, in the format of a UNIX timestamp in milliseconds.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1797552000000</p>
              */
             public Builder lastFinishTime(Long lastFinishTime) {
                 this.lastFinishTime = lastFinishTime;
@@ -433,7 +484,7 @@ public class SddpListDashboardBucketsResponseBody extends TeaModel {
             }
 
             /**
-             * ModelTags.
+             * <p>The list of model tags matched in the latest recognition results of the bucket.</p>
              */
             public Builder modelTags(java.util.List<ModelTags> modelTags) {
                 this.modelTags = modelTags;
@@ -441,7 +492,10 @@ public class SddpListDashboardBucketsResponseBody extends TeaModel {
             }
 
             /**
-             * Name.
+             * <p>The bucket name.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>example-archive</p>
              */
             public Builder name(String name) {
                 this.name = name;
@@ -449,7 +503,10 @@ public class SddpListDashboardBucketsResponseBody extends TeaModel {
             }
 
             /**
-             * ProductCode.
+             * <p>The asset type code. OSS is returned for OSS buckets.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>OSS</p>
              */
             public Builder productCode(String productCode) {
                 this.productCode = productCode;
@@ -457,7 +514,10 @@ public class SddpListDashboardBucketsResponseBody extends TeaModel {
             }
 
             /**
-             * RegionId.
+             * <p>The ID of the OSS region.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>cn-hangzhou</p>
              */
             public Builder regionId(String regionId) {
                 this.regionId = regionId;
@@ -465,7 +525,10 @@ public class SddpListDashboardBucketsResponseBody extends TeaModel {
             }
 
             /**
-             * RegionName.
+             * <p>The name of the OSS region.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>China (Hangzhou)</p>
              */
             public Builder regionName(String regionName) {
                 this.regionName = regionName;
@@ -473,7 +536,10 @@ public class SddpListDashboardBucketsResponseBody extends TeaModel {
             }
 
             /**
-             * RiskLevelId.
+             * <p>The highest risk level of the recognized objects in the bucket. The risk level ID. ID <code>1</code> corresponds to <code>S0</code>, and IDs <code>2</code> to <code>11</code> correspond to <code>S1</code> to <code>S10</code> in sequence. A larger number indicates a higher risk level.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>3</p>
              */
             public Builder riskLevelId(Long riskLevelId) {
                 this.riskLevelId = riskLevelId;
@@ -481,7 +547,10 @@ public class SddpListDashboardBucketsResponseBody extends TeaModel {
             }
 
             /**
-             * SensitiveCount.
+             * <p>The number of objects in the bucket that match at least one piece of sensitive data.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>8</p>
              */
             public Builder sensitiveCount(Long sensitiveCount) {
                 this.sensitiveCount = sensitiveCount;
@@ -489,7 +558,10 @@ public class SddpListDashboardBucketsResponseBody extends TeaModel {
             }
 
             /**
-             * TemplateId.
+             * <p>The ID of the recognition template used by OSS.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>99</p>
              */
             public Builder templateId(Long templateId) {
                 this.templateId = templateId;
@@ -497,7 +569,10 @@ public class SddpListDashboardBucketsResponseBody extends TeaModel {
             }
 
             /**
-             * TotalCount.
+             * <p>The number of objects included in the recognition result statistics for the bucket.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>30</p>
              */
             public Builder totalCount(Long totalCount) {
                 this.totalCount = totalCount;

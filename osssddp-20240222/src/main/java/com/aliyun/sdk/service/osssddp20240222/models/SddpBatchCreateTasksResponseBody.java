@@ -112,7 +112,7 @@ public class SddpBatchCreateTasksResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The unique identifier of the request. You can use this ID to query the call records.</p>
+         * <p>The unique identifier of the request, which can be used to query the call history.</p>
          * 
          * <strong>example:</strong>
          * <p>7C1D2A98-8B6C-4213-9139-861EDF84EE39</p>
@@ -123,7 +123,7 @@ public class SddpBatchCreateTasksResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The number of successfully processed buckets, including buckets for which an existing task ID is returned.</p>
+         * <p>The number of buckets that were successfully processed, including buckets for which an existing task ID is returned.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -242,7 +242,7 @@ public class SddpBatchCreateTasksResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The error code returned when the processing of the bucket fails.</p>
+             * <p>The error code returned when the bucket fails to be processed.</p>
              * 
              * <strong>example:</strong>
              * <p>oss_task_create_failed</p>
@@ -253,7 +253,7 @@ public class SddpBatchCreateTasksResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The error message returned when the processing of the bucket fails.</p>
+             * <p>The error message returned when the bucket fails to be processed.</p>
              * 
              * <strong>example:</strong>
              * <p>The OSS task could not be created. Please retry.</p>
@@ -264,7 +264,7 @@ public class SddpBatchCreateTasksResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the bucket is processed. A value of true indicates that a task ID is returned. A value of false indicates that the processing failed.</p>
+             * <p>Indicates whether the bucket was successfully processed. A value of true indicates that a task ID is returned. A value of false indicates that the processing failed.</p>
              */
             public Builder success(Boolean success) {
                 this.success = success;
@@ -272,7 +272,7 @@ public class SddpBatchCreateTasksResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The task ID returned when the processing is successful. You can use this ID to query or manage the task for the bucket.</p>
+             * <p>The task ID returned when the processing is successful. You can use it to query or manage the task for the bucket.</p>
              * 
              * <strong>example:</strong>
              * <p>452801</p>

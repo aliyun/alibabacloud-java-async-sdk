@@ -18,6 +18,10 @@ import com.aliyun.sdk.gateway.pop.models.*;
  */
 public class SddpGetDataDashboardRequest extends Request {
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("AsyncQuery")
+    private Boolean asyncQuery;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("BucketName")
     private String bucketName;
 
@@ -32,6 +36,7 @@ public class SddpGetDataDashboardRequest extends Request {
 
     private SddpGetDataDashboardRequest(Builder builder) {
         super(builder);
+        this.asyncQuery = builder.asyncQuery;
         this.bucketName = builder.bucketName;
         this.bucketRegionId = builder.bucketRegionId;
         this.lang = builder.lang;
@@ -48,6 +53,13 @@ public class SddpGetDataDashboardRequest extends Request {
 @Override
     public Builder toBuilder() {
         return new Builder(this);
+    }
+
+    /**
+     * @return asyncQuery
+     */
+    public Boolean getAsyncQuery() {
+        return this.asyncQuery;
     }
 
     /**
@@ -72,6 +84,7 @@ public class SddpGetDataDashboardRequest extends Request {
     }
 
     public static final class Builder extends Request.Builder<SddpGetDataDashboardRequest, Builder> {
+        private Boolean asyncQuery; 
         private String bucketName; 
         private String bucketRegionId; 
         private String lang; 
@@ -82,13 +95,23 @@ public class SddpGetDataDashboardRequest extends Request {
 
         private Builder(SddpGetDataDashboardRequest request) {
             super(request);
+            this.asyncQuery = request.asyncQuery;
             this.bucketName = request.bucketName;
             this.bucketRegionId = request.bucketRegionId;
             this.lang = request.lang;
         } 
 
         /**
-         * <p>A compatibility parameter. The region-level dashboard queries the entire region by default. Passing this value does not filter the results by bucket.</p>
+         * <p>Specifies whether to query asynchronously. The default value is synchronous query. If you set this parameter to true and the SyncStatus is Processing, poll the API with the same parameters.</p>
+         */
+        public Builder asyncQuery(Boolean asyncQuery) {
+            this.putQueryParameter("AsyncQuery", asyncQuery);
+            this.asyncQuery = asyncQuery;
+            return this;
+        }
+
+        /**
+         * <p>A compatibility parameter. The region-level dashboard queries the entire region by default. Passing this value does not filter results by bucket.</p>
          * 
          * <strong>example:</strong>
          * <p>example-archive</p>
@@ -113,7 +136,7 @@ public class SddpGetDataDashboardRequest extends Request {
         }
 
         /**
-         * <p>The language of the localizable text in the response. Common values are zh_cn (Simplified Chinese) and en_us (English).</p>
+         * <p>The language of the localizable text in the response. Common values are zh_cn for Simplified Chinese and en_us for English.</p>
          * 
          * <strong>example:</strong>
          * <p>zh_cn</p>

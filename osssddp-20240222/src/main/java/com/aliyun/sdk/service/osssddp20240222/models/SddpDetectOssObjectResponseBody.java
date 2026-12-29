@@ -106,7 +106,7 @@ public class SddpDetectOssObjectResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The cause returned when the identification task fails.</p>
+         * <p>The cause returned when the recognition task fails.</p>
          * 
          * <strong>example:</strong>
          * <p>The file scan timed out. Please submit a new scan.</p>
@@ -117,7 +117,7 @@ public class SddpDetectOssObjectResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The unique identifier of the request. You can use the ID to query call records.</p>
+         * <p>The unique identifier of the request. You can use this ID to query call records.</p>
          * 
          * <strong>example:</strong>
          * <p>7C1D2A98-8B6C-4213-9139-861EDF84EE39</p>
@@ -128,7 +128,7 @@ public class SddpDetectOssObjectResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The single-file identification results. This parameter is returned only when State is SUCCESS.</p>
+         * <p>The single-file recognition results. This parameter is returned only when State is SUCCESS.</p>
          */
         public Builder result(Result result) {
             this.result = result;
@@ -136,7 +136,7 @@ public class SddpDetectOssObjectResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The result ID of the identification task. Pass this ID back as the ResultId request parameter when you query the results.</p>
+         * <p>The result ID of the recognition task. Pass this value back as the ResultId request parameter when you query the results.</p>
          * 
          * <strong>example:</strong>
          * <p>6ba7b811-9dad-41d1-80b4-00c04fd430c8</p>
@@ -147,11 +147,11 @@ public class SddpDetectOssObjectResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The asynchronous status of the single-file identification task. This status determines whether to continue querying the results. Valid values:</p>
+         * <p>The asynchronous status of the single-file recognition task. This parameter determines whether to continue querying the results. Valid values:</p>
          * <ul>
          * <li><code>PROCESSING</code>: The task is submitted or being processed. Retain the ResultId and continue to query the results by using the same region, bucket, and object name.</li>
-         * <li><code>SUCCESS</code>: The identification task is complete. Read Result to obtain the hit data and risk level.</li>
-         * <li><code>FAILED</code>: The identification task failed. Read ErrorMessage and check object access or file format, or resubmit the task based on the cause.</li>
+         * <li><code>SUCCESS</code>: The recognition task is complete. Read Result to obtain the hit data and risk level.</li>
+         * <li><code>FAILED</code>: The recognition task failed. Read ErrorMessage to check object access and file format, or resubmit the task based on the cause.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -314,7 +314,7 @@ public class SddpDetectOssObjectResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the identification rule associated with the hit entry.</p>
+             * <p>The ID of the recognition rule associated with the hit entry.</p>
              * 
              * <strong>example:</strong>
              * <p>2601</p>
@@ -549,7 +549,7 @@ public class SddpDetectOssObjectResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The file format ID determined by the identification engine.</p>
+             * <p>The file format ID determined by the recognition engine.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -560,7 +560,7 @@ public class SddpDetectOssObjectResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The file category code. You can call SddpListFileCategories to obtain this code.</p>
+             * <p>The file category code. You can obtain this code by calling the SddpListFileCategories operation.</p>
              * 
              * <strong>example:</strong>
              * <p>3</p>
@@ -582,7 +582,7 @@ public class SddpDetectOssObjectResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Specifies whether sensitive data is identified. A value of true indicates that sensitive data is identified.</p>
+             * <p>Indicates whether sensitive data is recognized. A value of true indicates that sensitive data is recognized.</p>
              */
             public Builder isSensitive(Boolean isSensitive) {
                 this.isSensitive = isSensitive;
@@ -623,7 +623,7 @@ public class SddpDetectOssObjectResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of identification rules hit by the object.</p>
+             * <p>The number of recognition rules hit by the object.</p>
              * 
              * <strong>example:</strong>
              * <p>3</p>
@@ -645,7 +645,7 @@ public class SddpDetectOssObjectResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The hit sensitive data entries, including the identification rules and hit information.</p>
+             * <p>The sensitive data entries that are hit, including the recognition rules and hit information.</p>
              */
             public Builder sensitiveData(java.util.List<SensitiveData> sensitiveData) {
                 this.sensitiveData = sensitiveData;
@@ -653,7 +653,7 @@ public class SddpDetectOssObjectResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The size of the object. Unit: bytes.</p>
+             * <p>The size of the object, in bytes.</p>
              * 
              * <strong>example:</strong>
              * <p>1048576</p>
@@ -664,7 +664,7 @@ public class SddpDetectOssObjectResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the identification template used for OSS.</p>
+             * <p>The ID of the recognition template used by OSS.</p>
              * 
              * <strong>example:</strong>
              * <p>99</p>

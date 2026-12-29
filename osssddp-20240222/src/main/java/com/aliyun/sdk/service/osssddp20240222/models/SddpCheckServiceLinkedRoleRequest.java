@@ -82,7 +82,10 @@ public class SddpCheckServiceLinkedRoleRequest extends Request {
         }
 
         /**
-         * Lang.
+         * <p>The language of the localizable text in the response. Common values are zh_cn for Simplified Chinese and en_us for English.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>zh_cn</p>
          */
         public Builder lang(String lang) {
             this.putQueryParameter("Lang", lang);
