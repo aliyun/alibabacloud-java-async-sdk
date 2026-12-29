@@ -80,7 +80,7 @@ public class WithdrawQuotaApplicationResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The ID of the quota application.</p>
+         * <p>The ID of the quota increase application.</p>
          * 
          * <strong>example:</strong>
          * <p>d314d6ae-867d-484c-9009-3d421a80****</p>
@@ -102,10 +102,10 @@ public class WithdrawQuotaApplicationResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Specifies whether the call is successful. Valid values:</p>
+         * <p>Indicates whether the call is successful. Valid values:</p>
          * <ul>
          * <li>true: The call is successful.</li>
-         * <li>false: The call fails.</li>
+         * <li>false: The call failed.</li>
          * </ul>
          * 
          * <strong>example:</strong>

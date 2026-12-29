@@ -117,6 +117,12 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<GetQuotaApplicationApprovalResponse> getQuotaApplicationApproval(GetQuotaApplicationApprovalRequest request);
 
     /**
+     * @param request the request parameters of GetQuotaApplicationProgressInfo  GetQuotaApplicationProgressInfoRequest
+     * @return GetQuotaApplicationProgressInfoResponse
+     */
+    CompletableFuture<GetQuotaApplicationProgressInfoResponse> getQuotaApplicationProgressInfo(GetQuotaApplicationProgressInfoRequest request);
+
+    /**
      * <b>description</b> :
      * <p>The default status of a quota template is unset (that is, <code>ServiceStatus</code> is <code>0</code>). You can use the features of the quota template only when its status is enabled (that is, <code>ServiceStatus</code> is <code>1</code>).</p>
      * 
