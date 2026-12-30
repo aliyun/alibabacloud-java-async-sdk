@@ -125,7 +125,7 @@ public class GetAssetAttributesRequest extends Request {
         }
 
         /**
-         * <p>The ID of the operator user.</p>
+         * <p>The user ID of the operator.</p>
          * 
          * <strong>example:</strong>
          * <p>30001011</p>
@@ -137,7 +137,7 @@ public class GetAssetAttributesRequest extends Request {
         }
 
         /**
-         * <p>The query instruction.</p>
+         * <p>The query command.</p>
          * <p>This parameter is required.</p>
          */
         public Builder queryCommand(QueryCommand queryCommand) {
@@ -208,7 +208,7 @@ public class GetAssetAttributesRequest extends Request {
             } 
 
             /**
-             * <p>The list of property codes to return. If this parameter is not specified, all custom properties of the asset are returned.</p>
+             * <p>Specifies the list of attribute codes to return. If not specified, all custom attributes of the asset are returned.</p>
              */
             public Builder attributeCodeList(java.util.List<String> attributeCodeList) {
                 this.attributeCodeList = attributeCodeList;

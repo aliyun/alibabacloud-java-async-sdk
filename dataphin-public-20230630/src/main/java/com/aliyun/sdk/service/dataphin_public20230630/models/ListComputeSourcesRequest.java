@@ -112,7 +112,7 @@ public class ListComputeSourcesRequest extends Request {
         }
 
         /**
-         * <p>The query conditions.</p>
+         * <p>The search criteria.</p>
          * <p>This parameter is required.</p>
          */
         public Builder listQuery(ListQuery listQuery) {

@@ -119,7 +119,7 @@ public class GetComputeSourceResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The error code. OK indicates that the request is successful.</p>
+         * <p>The error code of the request. OK indicates that the request is successful.</p>
          * 
          * <strong>example:</strong>
          * <p>OK</p>
@@ -193,6 +193,87 @@ public class GetComputeSourceResponseBody extends TeaModel {
      *
      * <p>GetComputeSourceResponseBody</p>
      */
+    public static class ConfigList extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("Key")
+        private String key;
+
+        @com.aliyun.core.annotation.NameInMap("Value")
+        private String value;
+
+        private ConfigList(Builder builder) {
+            this.key = builder.key;
+            this.value = builder.value;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static ConfigList create() {
+            return builder().build();
+        }
+
+        /**
+         * @return key
+         */
+        public String getKey() {
+            return this.key;
+        }
+
+        /**
+         * @return value
+         */
+        public String getValue() {
+            return this.value;
+        }
+
+        public static final class Builder {
+            private String key; 
+            private String value; 
+
+            private Builder() {
+            } 
+
+            private Builder(ConfigList model) {
+                this.key = model.key;
+                this.value = model.value;
+            } 
+
+            /**
+             * <p>The name of the configuration item.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>database</p>
+             */
+            public Builder key(String key) {
+                this.key = key;
+                return this;
+            }
+
+            /**
+             * <p>The value of the configuration item.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>analytics</p>
+             */
+            public Builder value(String value) {
+                this.value = value;
+                return this;
+            }
+
+            public ConfigList build() {
+                return new ConfigList(this);
+            } 
+
+        } 
+
+    }
+    /**
+     * 
+     * {@link GetComputeSourceResponseBody} extends {@link TeaModel}
+     *
+     * <p>GetComputeSourceResponseBody</p>
+     */
     public static class ComputeSourceInfo extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("BindProject")
         private Boolean bindProject;
@@ -202,6 +283,9 @@ public class GetComputeSourceResponseBody extends TeaModel {
 
         @com.aliyun.core.annotation.NameInMap("BindProjectName")
         private String bindProjectName;
+
+        @com.aliyun.core.annotation.NameInMap("ConfigList")
+        private java.util.List<ConfigList> configList;
 
         @com.aliyun.core.annotation.NameInMap("Creator")
         private String creator;
@@ -240,6 +324,7 @@ public class GetComputeSourceResponseBody extends TeaModel {
             this.bindProject = builder.bindProject;
             this.bindProjectId = builder.bindProjectId;
             this.bindProjectName = builder.bindProjectName;
+            this.configList = builder.configList;
             this.creator = builder.creator;
             this.creatorName = builder.creatorName;
             this.description = builder.description;
@@ -280,6 +365,13 @@ public class GetComputeSourceResponseBody extends TeaModel {
          */
         public String getBindProjectName() {
             return this.bindProjectName;
+        }
+
+        /**
+         * @return configList
+         */
+        public java.util.List<ConfigList> getConfigList() {
+            return this.configList;
         }
 
         /**
@@ -363,6 +455,7 @@ public class GetComputeSourceResponseBody extends TeaModel {
             private Boolean bindProject; 
             private Long bindProjectId; 
             private String bindProjectName; 
+            private java.util.List<ConfigList> configList; 
             private String creator; 
             private String creatorName; 
             private String description; 
@@ -382,6 +475,7 @@ public class GetComputeSourceResponseBody extends TeaModel {
                 this.bindProject = model.bindProject;
                 this.bindProjectId = model.bindProjectId;
                 this.bindProjectName = model.bindProjectName;
+                this.configList = model.configList;
                 this.creator = model.creator;
                 this.creatorName = model.creatorName;
                 this.description = model.description;
@@ -425,6 +519,14 @@ public class GetComputeSourceResponseBody extends TeaModel {
              */
             public Builder bindProjectName(String bindProjectName) {
                 this.bindProjectName = bindProjectName;
+                return this;
+            }
+
+            /**
+             * <p>The effective configurations of the compute source. Viewing these configurations requires tenant-level permissions. Credentials such as passwords and keys are masked. Provide the target credentials when copying.</p>
+             */
+            public Builder configList(java.util.List<ConfigList> configList) {
+                this.configList = configList;
                 return this;
             }
 

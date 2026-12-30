@@ -224,7 +224,7 @@ public class PublishObjectListResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The list of pending publish record IDs.</p>
+             * <p>The list of submit record IDs.</p>
              */
             public Builder submitIdList(java.util.List<Long> submitIdList) {
                 this.submitIdList = submitIdList;

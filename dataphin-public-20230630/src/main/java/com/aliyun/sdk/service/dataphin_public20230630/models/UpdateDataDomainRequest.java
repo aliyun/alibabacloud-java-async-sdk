@@ -169,6 +169,9 @@ public class UpdateDataDomainRequest extends Request {
         @com.aliyun.core.annotation.Validation(required = true)
         private Long bizUnitId;
 
+        @com.aliyun.core.annotation.NameInMap("ClearParent")
+        private Boolean clearParent;
+
         @com.aliyun.core.annotation.NameInMap("DataDomainId")
         @com.aliyun.core.annotation.Validation(required = true)
         private Long dataDomainId;
@@ -190,6 +193,7 @@ public class UpdateDataDomainRequest extends Request {
         private UpdateCommand(Builder builder) {
             this.abbreviation = builder.abbreviation;
             this.bizUnitId = builder.bizUnitId;
+            this.clearParent = builder.clearParent;
             this.dataDomainId = builder.dataDomainId;
             this.description = builder.description;
             this.displayName = builder.displayName;
@@ -217,6 +221,13 @@ public class UpdateDataDomainRequest extends Request {
          */
         public Long getBizUnitId() {
             return this.bizUnitId;
+        }
+
+        /**
+         * @return clearParent
+         */
+        public Boolean getClearParent() {
+            return this.clearParent;
         }
 
         /**
@@ -257,6 +268,7 @@ public class UpdateDataDomainRequest extends Request {
         public static final class Builder {
             private String abbreviation; 
             private Long bizUnitId; 
+            private Boolean clearParent; 
             private Long dataDomainId; 
             private String description; 
             private String displayName; 
@@ -269,6 +281,7 @@ public class UpdateDataDomainRequest extends Request {
             private Builder(UpdateCommand model) {
                 this.abbreviation = model.abbreviation;
                 this.bizUnitId = model.bizUnitId;
+                this.clearParent = model.clearParent;
                 this.dataDomainId = model.dataDomainId;
                 this.description = model.description;
                 this.displayName = model.displayName;
@@ -297,6 +310,17 @@ public class UpdateDataDomainRequest extends Request {
              */
             public Builder bizUnitId(Long bizUnitId) {
                 this.bizUnitId = bizUnitId;
+                return this;
+            }
+
+            /**
+             * <p>Specifies whether to clear the parent relationship. If you omit this parameter or set it to false, the parent relationship is not cleared. If you set it to true, the data domain is moved to the root level. In this case, you must omit ParentId. Otherwise, the request fails.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>true</p>
+             */
+            public Builder clearParent(Boolean clearParent) {
+                this.clearParent = clearParent;
                 return this;
             }
 

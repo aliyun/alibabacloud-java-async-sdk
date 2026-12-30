@@ -125,7 +125,7 @@ public class PublishObjectListRequest extends Request {
         }
 
         /**
-         * <p>The ID of the operator.</p>
+         * <p>The operator user ID.</p>
          * 
          * <strong>example:</strong>
          * <p>30001011</p>
@@ -161,6 +161,9 @@ public class PublishObjectListRequest extends Request {
      * <p>PublishObjectListRequest</p>
      */
     public static class PublishCommand extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("ApplyReason")
+        private String applyReason;
+
         @com.aliyun.core.annotation.NameInMap("Comment")
         @com.aliyun.core.annotation.Validation(required = true)
         private String comment;
@@ -177,6 +180,7 @@ public class PublishObjectListRequest extends Request {
         private java.util.List<Long> submitIdList;
 
         private PublishCommand(Builder builder) {
+            this.applyReason = builder.applyReason;
             this.comment = builder.comment;
             this.openPublishApprove = builder.openPublishApprove;
             this.projectId = builder.projectId;
@@ -189,6 +193,13 @@ public class PublishObjectListRequest extends Request {
 
         public static PublishCommand create() {
             return builder().build();
+        }
+
+        /**
+         * @return applyReason
+         */
+        public String getApplyReason() {
+            return this.applyReason;
         }
 
         /**
@@ -220,6 +231,7 @@ public class PublishObjectListRequest extends Request {
         }
 
         public static final class Builder {
+            private String applyReason; 
             private String comment; 
             private Boolean openPublishApprove; 
             private Long projectId; 
@@ -229,6 +241,7 @@ public class PublishObjectListRequest extends Request {
             } 
 
             private Builder(PublishCommand model) {
+                this.applyReason = model.applyReason;
                 this.comment = model.comment;
                 this.openPublishApprove = model.openPublishApprove;
                 this.projectId = model.projectId;
@@ -236,7 +249,18 @@ public class PublishObjectListRequest extends Request {
             } 
 
             /**
-             * <p>The publish information. The maximum length of the string is 1,024 characters.</p>
+             * <p>The publish remark.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Publish</p>
+             */
+            public Builder applyReason(String applyReason) {
+                this.applyReason = applyReason;
+                return this;
+            }
+
+            /**
+             * <p>The publish comment. The maximum string length is 1,024 characters.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -271,7 +295,7 @@ public class PublishObjectListRequest extends Request {
             }
 
             /**
-             * <p>The list of pending publish record IDs to be published. The maximum number of submit IDs is 50.</p>
+             * <p>The list of IDs for the pending submit records to be published. A maximum of 50 submit IDs are supported.</p>
              * <p>This parameter is required.</p>
              */
             public Builder submitIdList(java.util.List<Long> submitIdList) {

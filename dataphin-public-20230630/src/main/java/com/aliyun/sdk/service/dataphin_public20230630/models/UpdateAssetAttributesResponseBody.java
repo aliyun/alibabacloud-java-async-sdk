@@ -130,7 +130,7 @@ public class UpdateAssetAttributesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The result of updating asset property values.</p>
+         * <p>The result of updating the asset attribute values.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -149,7 +149,7 @@ public class UpdateAssetAttributesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The backend exception details.</p>
+         * <p>The details of the backend exception.</p>
          * 
          * <strong>example:</strong>
          * <p>internal error</p>
@@ -171,7 +171,7 @@ public class UpdateAssetAttributesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the request was successful.</p>
+         * <p>Indicates whether the request is successful.</p>
          */
         public Builder success(Boolean success) {
             this.success = success;
@@ -263,7 +263,7 @@ public class UpdateAssetAttributesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The error code returned when the update fails. This value is empty when the update succeeds.</p>
+             * <p>The error code returned when the update fails. This parameter is empty when the update is successful.</p>
              * 
              * <strong>example:</strong>
              * <p>AssetNotFound</p>
@@ -274,7 +274,7 @@ public class UpdateAssetAttributesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The error message returned when the update fails. This value is empty when the update succeeds.</p>
+             * <p>The error message returned when the update fails. This parameter is empty when the update is successful.</p>
              * 
              * <strong>example:</strong>
              * <p>Asset does not exist: odps.project_a.table_not_exist</p>
@@ -285,7 +285,7 @@ public class UpdateAssetAttributesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The globally unique identifier (GUID) of the asset.</p>
+             * <p>The GUID of the asset.</p>
              * 
              * <strong>example:</strong>
              * <p>odps.project_a.table_orders</p>
@@ -296,7 +296,7 @@ public class UpdateAssetAttributesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the asset was updated successfully.</p>
+             * <p>Indicates whether the asset is successfully updated.</p>
              */
             public Builder success(Boolean success) {
                 this.success = success;
@@ -389,7 +389,7 @@ public class UpdateAssetAttributesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The number of assets that failed to be updated.</p>
+             * <p>The number of assets that fail to be updated.</p>
              * 
              * <strong>example:</strong>
              * <p>0</p>
@@ -400,7 +400,7 @@ public class UpdateAssetAttributesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The update results for each asset.</p>
+             * <p>The itemized update results. A successful request does not mean that every item is successfully updated. Check the Success and ErrorCode fields by GUID.</p>
              */
             public Builder resultList(java.util.List<ResultList> resultList) {
                 this.resultList = resultList;
@@ -408,7 +408,7 @@ public class UpdateAssetAttributesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of assets that were updated successfully.</p>
+             * <p>The number of assets that are successfully updated.</p>
              * 
              * <strong>example:</strong>
              * <p>2</p>

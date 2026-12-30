@@ -130,7 +130,7 @@ public class ListAssetDirectoriesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The paginated result of asset topic folders.</p>
+         * <p>The paged results of asset topic directories.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -171,7 +171,7 @@ public class ListAssetDirectoriesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the request was successful.</p>
+         * <p>Indicates whether the request is successful.</p>
          */
         public Builder success(Boolean success) {
             this.success = success;
@@ -251,7 +251,7 @@ public class ListAssetDirectoriesResponseBody extends TeaModel {
              * <p>The username.</p>
              * 
              * <strong>example:</strong>
-             * <p>John</p>
+             * <p>Zhang San</p>
              */
             public Builder userName(String userName) {
                 this.userName = userName;
@@ -435,10 +435,10 @@ public class ListAssetDirectoriesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The folder description.</p>
+             * <p>The directory description.</p>
              * 
              * <strong>example:</strong>
-             * <p>Core metrics asset folder</p>
+             * <p>Core metric asset directory</p>
              */
             public Builder directoryDescription(String directoryDescription) {
                 this.directoryDescription = directoryDescription;
@@ -446,7 +446,7 @@ public class ListAssetDirectoriesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The folder ID.</p>
+             * <p>The directory ID.</p>
              * 
              * <strong>example:</strong>
              * <p>8223183275</p>
@@ -457,10 +457,10 @@ public class ListAssetDirectoriesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The folder name.</p>
+             * <p>The directory name.</p>
              * 
              * <strong>example:</strong>
-             * <p>Core Metrics</p>
+             * <p>Core metrics</p>
              */
             public Builder directoryName(String directoryName) {
                 this.directoryName = directoryName;
@@ -479,7 +479,7 @@ public class ListAssetDirectoriesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID path from the top level to the current folder.</p>
+             * <p>The ID path from the top level to the current directory.</p>
              */
             public Builder fullPathIds(java.util.List<Long> fullPathIds) {
                 this.fullPathIds = fullPathIds;
@@ -487,7 +487,7 @@ public class ListAssetDirectoriesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name path from the top level to the current folder.</p>
+             * <p>The name path from the top level to the current directory.</p>
              */
             public Builder fullPathNames(java.util.List<String> fullPathNames) {
                 this.fullPathNames = fullPathNames;
@@ -495,7 +495,7 @@ public class ListAssetDirectoriesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether published direct child folders exist.</p>
+             * <p>Indicates whether published direct child directories exist.</p>
              */
             public Builder hasChildren(Boolean hasChildren) {
                 this.hasChildren = hasChildren;
@@ -503,7 +503,7 @@ public class ListAssetDirectoriesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The absolute level of the folder.</p>
+             * <p>The absolute level of the directory.</p>
              * 
              * <strong>example:</strong>
              * <p>7120213</p>
@@ -522,7 +522,7 @@ public class ListAssetDirectoriesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The last modified time.</p>
+             * <p>The last modification time. The format is YYYY-MM-DD HH:mm:ss.</p>
              * 
              * <strong>example:</strong>
              * <p>2025-06-30 00:00:00</p>
@@ -533,7 +533,7 @@ public class ListAssetDirectoriesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The parent folder ID.</p>
+             * <p>The parent directory ID.</p>
              * 
              * <strong>example:</strong>
              * <p>-292276281678</p>
@@ -566,6 +566,9 @@ public class ListAssetDirectoriesResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("TopicName")
         private String topicName;
 
+        @com.aliyun.core.annotation.NameInMap("TopicStatus")
+        private String topicStatus;
+
         @com.aliyun.core.annotation.NameInMap("TotalCount")
         private Long totalCount;
 
@@ -573,6 +576,7 @@ public class ListAssetDirectoriesResponseBody extends TeaModel {
             this.directoryList = builder.directoryList;
             this.topicId = builder.topicId;
             this.topicName = builder.topicName;
+            this.topicStatus = builder.topicStatus;
             this.totalCount = builder.totalCount;
         }
 
@@ -606,6 +610,13 @@ public class ListAssetDirectoriesResponseBody extends TeaModel {
         }
 
         /**
+         * @return topicStatus
+         */
+        public String getTopicStatus() {
+            return this.topicStatus;
+        }
+
+        /**
          * @return totalCount
          */
         public Long getTotalCount() {
@@ -616,6 +627,7 @@ public class ListAssetDirectoriesResponseBody extends TeaModel {
             private java.util.List<DirectoryList> directoryList; 
             private Long topicId; 
             private String topicName; 
+            private String topicStatus; 
             private Long totalCount; 
 
             private Builder() {
@@ -625,11 +637,12 @@ public class ListAssetDirectoriesResponseBody extends TeaModel {
                 this.directoryList = model.directoryList;
                 this.topicId = model.topicId;
                 this.topicName = model.topicName;
+                this.topicStatus = model.topicStatus;
                 this.totalCount = model.totalCount;
             } 
 
             /**
-             * <p>The folder list.</p>
+             * <p>The directory list.</p>
              */
             public Builder directoryList(java.util.List<DirectoryList> directoryList) {
                 this.directoryList = directoryList;
@@ -659,7 +672,18 @@ public class ListAssetDirectoriesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The total number of records that match the conditions.</p>
+             * <p>The status of the associated topic. Valid values: DRAFT, IN_PUBLISH, and PUBLISHED.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>DRAFT</p>
+             */
+            public Builder topicStatus(String topicStatus) {
+                this.topicStatus = topicStatus;
+                return this;
+            }
+
+            /**
+             * <p>The total number of records that meet the specified conditions.</p>
              * 
              * <strong>example:</strong>
              * <p>-165955346599</p>

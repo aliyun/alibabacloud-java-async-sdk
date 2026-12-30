@@ -340,7 +340,7 @@ public class ListAlertNotificationsRequest extends Request {
             } 
 
             /**
-             * <p>The list of alert reasons.</p>
+             * <p>The list of alert causes.</p>
              */
             public Builder alertReasonList(java.util.List<String> alertReasonList) {
                 this.alertReasonList = alertReasonList;

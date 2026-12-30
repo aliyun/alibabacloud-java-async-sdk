@@ -149,7 +149,7 @@ public class ListAssetTopicsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The details of the backend exception.</p>
+         * <p>The backend exception details.</p>
          * 
          * <strong>example:</strong>
          * <p>internal error</p>
@@ -171,7 +171,7 @@ public class ListAssetTopicsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the request was successful.</p>
+         * <p>Indicates whether the request is successful.</p>
          */
         public Builder success(Boolean success) {
             this.success = success;
@@ -251,7 +251,7 @@ public class ListAssetTopicsResponseBody extends TeaModel {
              * <p>The username.</p>
              * 
              * <strong>example:</strong>
-             * <p>John</p>
+             * <p>Zhang San</p>
              */
             public Builder userName(String userName) {
                 this.userName = userName;
@@ -413,7 +413,7 @@ public class ListAssetTopicsResponseBody extends TeaModel {
              * <p>The username.</p>
              * 
              * <strong>example:</strong>
-             * <p>Jane</p>
+             * <p>Li Si</p>
              */
             public Builder userName(String userName) {
                 this.userName = userName;
@@ -443,6 +443,9 @@ public class ListAssetTopicsResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("Owners")
         private java.util.List<Owners> owners;
 
+        @com.aliyun.core.annotation.NameInMap("Status")
+        private String status;
+
         @com.aliyun.core.annotation.NameInMap("TopicDescription")
         private String topicDescription;
 
@@ -465,6 +468,7 @@ public class ListAssetTopicsResponseBody extends TeaModel {
             this.assetType = builder.assetType;
             this.modifyTime = builder.modifyTime;
             this.owners = builder.owners;
+            this.status = builder.status;
             this.topicDescription = builder.topicDescription;
             this.topicId = builder.topicId;
             this.topicName = builder.topicName;
@@ -500,6 +504,13 @@ public class ListAssetTopicsResponseBody extends TeaModel {
          */
         public java.util.List<Owners> getOwners() {
             return this.owners;
+        }
+
+        /**
+         * @return status
+         */
+        public String getStatus() {
+            return this.status;
         }
 
         /**
@@ -548,6 +559,7 @@ public class ListAssetTopicsResponseBody extends TeaModel {
             private String assetType; 
             private String modifyTime; 
             private java.util.List<Owners> owners; 
+            private String status; 
             private String topicDescription; 
             private Long topicId; 
             private String topicName; 
@@ -562,6 +574,7 @@ public class ListAssetTopicsResponseBody extends TeaModel {
                 this.assetType = model.assetType;
                 this.modifyTime = model.modifyTime;
                 this.owners = model.owners;
+                this.status = model.status;
                 this.topicDescription = model.topicDescription;
                 this.topicId = model.topicId;
                 this.topicName = model.topicName;
@@ -582,7 +595,7 @@ public class ListAssetTopicsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The last modified time.</p>
+             * <p>The last modification time. Format: YYYY-MM-DD HH:mm:ss.</p>
              * 
              * <strong>example:</strong>
              * <p>2025-06-30 00:00:00</p>
@@ -597,6 +610,17 @@ public class ListAssetTopicsResponseBody extends TeaModel {
              */
             public Builder owners(java.util.List<Owners> owners) {
                 this.owners = owners;
+                return this;
+            }
+
+            /**
+             * <p>The topic status. Valid values: DRAFT, IN_PUBLISH, and PUBLISHED.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>DRAFT</p>
+             */
+            public Builder status(String status) {
+                this.status = status;
                 return this;
             }
 
@@ -634,7 +658,7 @@ public class ListAssetTopicsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The visibility scope. Valid values: PUBLIC, SPECIFIED.</p>
+             * <p>The visibility scope. Valid values: PUBLIC and SPECIFIED.</p>
              * 
              * <strong>example:</strong>
              * <p>SPECIFIED</p>
@@ -720,7 +744,7 @@ public class ListAssetTopicsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The list of topics.</p>
+             * <p>The topic list.</p>
              */
             public Builder topicList(java.util.List<TopicList> topicList) {
                 this.topicList = topicList;
@@ -728,7 +752,7 @@ public class ListAssetTopicsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The total number of records that match the query conditions.</p>
+             * <p>The total number of records that meet the conditions.</p>
              * 
              * <strong>example:</strong>
              * <p>-599403204152</p>

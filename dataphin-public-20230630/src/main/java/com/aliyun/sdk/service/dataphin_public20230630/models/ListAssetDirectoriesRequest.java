@@ -136,7 +136,7 @@ public class ListAssetDirectoriesRequest extends Request {
         }
 
         /**
-         * <p>The ID of the operator user.</p>
+         * <p>The operator user ID.</p>
          * 
          * <strong>example:</strong>
          * <p>30001011</p>
@@ -176,6 +176,9 @@ public class ListAssetDirectoriesRequest extends Request {
         @com.aliyun.core.annotation.NameInMap("ParentDirectoryId")
         private Long parentDirectoryId;
 
+        @com.aliyun.core.annotation.NameInMap("SearchScope")
+        private String searchScope;
+
         @com.aliyun.core.annotation.NameInMap("TopicId")
         @com.aliyun.core.annotation.Validation(required = true)
         private Long topicId;
@@ -186,6 +189,7 @@ public class ListAssetDirectoriesRequest extends Request {
             this.page = builder.page;
             this.pageSize = builder.pageSize;
             this.parentDirectoryId = builder.parentDirectoryId;
+            this.searchScope = builder.searchScope;
             this.topicId = builder.topicId;
         }
 
@@ -233,6 +237,13 @@ public class ListAssetDirectoriesRequest extends Request {
         }
 
         /**
+         * @return searchScope
+         */
+        public String getSearchScope() {
+            return this.searchScope;
+        }
+
+        /**
          * @return topicId
          */
         public Long getTopicId() {
@@ -245,6 +256,7 @@ public class ListAssetDirectoriesRequest extends Request {
             private Integer page; 
             private Integer pageSize; 
             private Long parentDirectoryId; 
+            private String searchScope; 
             private Long topicId; 
 
             private Builder() {
@@ -256,14 +268,15 @@ public class ListAssetDirectoriesRequest extends Request {
                 this.page = model.page;
                 this.pageSize = model.pageSize;
                 this.parentDirectoryId = model.parentDirectoryId;
+                this.searchScope = model.searchScope;
                 this.topicId = model.topicId;
             } 
 
             /**
-             * <p>The folder name keyword. Maximum length: 128 characters.</p>
+             * <p>The keyword for the directory name. Maximum length: 128 characters.</p>
              * 
              * <strong>example:</strong>
-             * <p>Core Metrics</p>
+             * <p>Core metrics</p>
              */
             public Builder keyword(String keyword) {
                 this.keyword = keyword;
@@ -304,13 +317,24 @@ public class ListAssetDirectoriesRequest extends Request {
             }
 
             /**
-             * <p>The parent folder ID. This parameter takes effect only in browse mode.</p>
+             * <p>The ID of the parent directory. This parameter takes effect only in browse mode.</p>
              * 
              * <strong>example:</strong>
              * <p>466096149777</p>
              */
             public Builder parentDirectoryId(Long parentDirectoryId) {
                 this.parentDirectoryId = parentDirectoryId;
+                return this;
+            }
+
+            /**
+             * <p>The keyword scope. Default value: NAME. Valid values: NAME, NAME_AND_DESCRIPTION.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>NAME</p>
+             */
+            public Builder searchScope(String searchScope) {
+                this.searchScope = searchScope;
                 return this;
             }
 

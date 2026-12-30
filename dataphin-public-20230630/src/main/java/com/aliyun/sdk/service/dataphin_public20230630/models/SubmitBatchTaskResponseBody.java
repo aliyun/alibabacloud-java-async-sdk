@@ -119,7 +119,7 @@ public class SubmitBatchTaskResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The error code. OK indicates that the request is successful.</p>
+         * <p>The error code returned. A value of OK indicates that the request is normal.</p>
          * 
          * <strong>example:</strong>
          * <p>OK</p>
@@ -141,7 +141,7 @@ public class SubmitBatchTaskResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The error message.</p>
+         * <p>The error message returned.</p>
          * 
          * <strong>example:</strong>
          * <p>successful</p>
@@ -152,7 +152,7 @@ public class SubmitBatchTaskResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID.</p>
+         * <p>The ID of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>75DD06F8-1661-5A6E-B0A6-7E23133BDC60</p>
@@ -237,7 +237,7 @@ public class SubmitBatchTaskResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The ID of the task scheduling node.</p>
+             * <p>The ID of the scheduling node.</p>
              * 
              * <strong>example:</strong>
              * <p>n_12113111</p>

@@ -149,7 +149,7 @@ public class GetAssetAttributesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The details of the backend exception.</p>
+         * <p>The backend exception details.</p>
          * 
          * <strong>example:</strong>
          * <p>internal error</p>
@@ -171,7 +171,7 @@ public class GetAssetAttributesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the request was successful.</p>
+         * <p>Indicates whether the request is successful.</p>
          */
         public Builder success(Boolean success) {
             this.success = success;
@@ -263,7 +263,7 @@ public class GetAssetAttributesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The property code.</p>
+             * <p>The attribute code.</p>
              * 
              * <strong>example:</strong>
              * <p>data_level</p>
@@ -274,10 +274,10 @@ public class GetAssetAttributesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The display name of the property.</p>
+             * <p>The display name of the attribute.</p>
              * 
              * <strong>example:</strong>
-             * <p>Data Level</p>
+             * <p>Data level</p>
              */
             public Builder attributeName(String attributeName) {
                 this.attributeName = attributeName;
@@ -285,7 +285,7 @@ public class GetAssetAttributesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the property is required.</p>
+             * <p>Indicates whether the attribute is required.</p>
              */
             public Builder required(Boolean required) {
                 this.required = required;
@@ -293,7 +293,7 @@ public class GetAssetAttributesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The list of property values.</p>
+             * <p>The list of attribute values.</p>
              */
             public Builder values(java.util.List<String> values) {
                 this.values = values;
@@ -421,7 +421,7 @@ public class GetAssetAttributesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The list of property values.</p>
+             * <p>The list of attribute values.</p>
              */
             public Builder attributeList(java.util.List<AttributeList> attributeList) {
                 this.attributeList = attributeList;
@@ -440,7 +440,7 @@ public class GetAssetAttributesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The last modified time, in the format of yyyy-MM-dd HH:mm:ss.</p>
+             * <p>The last modified time, in the yyyy-MM-dd HH:mm:ss format.</p>
              * 
              * <strong>example:</strong>
              * <p>2026-06-01 10:30:00</p>
@@ -497,7 +497,7 @@ public class GetAssetAttributesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The list of asset properties.</p>
+             * <p>The list of asset attributes.</p>
              */
             public Builder assetAttributeList(java.util.List<AssetAttributeList> assetAttributeList) {
                 this.assetAttributeList = assetAttributeList;

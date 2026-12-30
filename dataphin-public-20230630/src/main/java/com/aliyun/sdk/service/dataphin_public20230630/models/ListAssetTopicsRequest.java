@@ -174,11 +174,15 @@ public class ListAssetTopicsRequest extends Request {
         @com.aliyun.core.annotation.NameInMap("PageSize")
         private Integer pageSize;
 
+        @com.aliyun.core.annotation.NameInMap("Status")
+        private String status;
+
         private ListQuery(Builder builder) {
             this.assetType = builder.assetType;
             this.keyword = builder.keyword;
             this.page = builder.page;
             this.pageSize = builder.pageSize;
+            this.status = builder.status;
         }
 
         public static Builder builder() {
@@ -217,11 +221,19 @@ public class ListAssetTopicsRequest extends Request {
             return this.pageSize;
         }
 
+        /**
+         * @return status
+         */
+        public String getStatus() {
+            return this.status;
+        }
+
         public static final class Builder {
             private String assetType; 
             private String keyword; 
             private Integer page; 
             private Integer pageSize; 
+            private String status; 
 
             private Builder() {
             } 
@@ -231,10 +243,11 @@ public class ListAssetTopicsRequest extends Request {
                 this.keyword = model.keyword;
                 this.page = model.page;
                 this.pageSize = model.pageSize;
+                this.status = model.status;
             } 
 
             /**
-             * <p>The asset type. Valid values: TABLE, INDEX, API, DASHBOARD.</p>
+             * <p>The asset type. Valid values: TABLE, INDEX, API, and DASHBOARD.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -249,7 +262,7 @@ public class ListAssetTopicsRequest extends Request {
              * <p>The keyword for the topic name. Maximum length: 256 characters.</p>
              * 
              * <strong>example:</strong>
-             * <p>Core Metrics</p>
+             * <p>Core metrics</p>
              */
             public Builder keyword(String keyword) {
                 this.keyword = keyword;
@@ -275,6 +288,17 @@ public class ListAssetTopicsRequest extends Request {
              */
             public Builder pageSize(Integer pageSize) {
                 this.pageSize = pageSize;
+                return this;
+            }
+
+            /**
+             * <p>The topic status. If this parameter is not specified, topics in all statuses are returned. Valid values: DRAFT, IN_PUBLISH, and PUBLISHED.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>DRAFT</p>
+             */
+            public Builder status(String status) {
+                this.status = status;
                 return this;
             }
 

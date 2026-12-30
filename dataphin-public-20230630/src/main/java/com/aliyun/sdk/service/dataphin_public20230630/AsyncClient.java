@@ -2712,6 +2712,9 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<UpdateBizConditionResponse> updateBizCondition(UpdateBizConditionRequest request);
 
     /**
+     * <b>description</b> :
+     * <p>Synchronously updates a business object or business activity by business entity ID. Pass BizObject when Type is BIZ_OBJECT, and pass BizProcess when Type is BIZ_PROCESS. If you only change the display name, pass the original values for other required fields and omit optional fields. Avoid explicitly passing null when calling the CLI. To remove the inheritance relationship of a common business object, set ClearParent to true in BizObject and omit ParentId. Use Success to determine whether the update is successful.</p>
+     * 
      * @param request the request parameters of UpdateBizEntity  UpdateBizEntityRequest
      * @return UpdateBizEntityResponse
      */
@@ -2763,6 +2766,9 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<UpdateDataAssetsGovernObjectStatusResponse> updateDataAssetsGovernObjectStatus(UpdateDataAssetsGovernObjectStatusRequest request);
 
     /**
+     * <b>description</b> :
+     * <p>Synchronously updates a data domain based on the business unit and data domain ID. When you only change the display name, pass the original values for other required fields. You can omit ParentId and ClearParent to retain the original parent. To change the parent, pass ParentId. To move the data domain to the root level, set only ClearParent to true. When you call this operation by using the CLI, omit optional fields that do not need to be modified instead of explicitly passing null. Check the Success field to determine whether the update is successful.</p>
+     * 
      * @param request the request parameters of UpdateDataDomain  UpdateDataDomainRequest
      * @return UpdateDataDomainResponse
      */
@@ -2907,6 +2913,85 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return UpdatePipelineByAsyncResponse
      */
     CompletableFuture<UpdatePipelineByAsyncResponse> updatePipelineByAsync(UpdatePipelineByAsyncRequest request);
+
+    /**
+     * <b>description</b> :
+     * <p>A successful request indicates only that the update is being processed asynchronously. Use the returned Data value as the AsyncId parameter for GetPipelineAsyncResult to query the result. Execute dependent operations only after you confirm the final status.
+     * This operation applies to existing integration pipelines and workflows. Workflows support only BASIC projects. The system verifies permissions and configurable items based on the actual task type. You cannot change the task type or configuration mode by using this operation.</p>
+     * <ul>
+     * <li>Specify only one identifier among PipelineId, FileId, and NodeId in NodeInfo. To change the directory of a task, specify an existing target directory path in NodeInfo.Directory. You can rename the task, modify the configuration, or submit the task in the same request.</li>
+     * <li>Pass only the fields that you want to change. ScheduleConfig and Settings are JSON object strings. Objects are recursively merged by key, arrays are replaced as a whole, and null values do not clear configurations.</li>
+     * <li>You can modify only cronExpression within the same scheduling cycle. When you switch cycles, pass both scheduleIntervalType and the matching cronExpression. For custom time periods, you must also configure customIntervalConfigs. For tasks whose scheduling time is managed by using basic templates, modify the settings in the templates.</li>
+     * <li>In graph mode, a non-empty PipelineConfig replaces all steps and hops as a whole. For example, when you delete an input, you must pass all the steps and hops that you want to retain. Workflows use only graph mode. For integration pipelines in script mode, PipelineJson replaces the entire script. You cannot update both configurations at the same time.</li>
+     * <li>When you only move a task, the configuration is not saved and no new version is generated. When you modify the configuration, only the draft is saved by default. If Submit is set to true, the system performs submission verification and attempts to submit the task. For dual-environment projects, you must still publish the task according to the release process.
+     * For example, to postpone a regular daily schedule from 01:00 to 04:00 every day while keeping other settings unchanged, use the following business parameter snippet. Pass the tenant and Context parameters separately, and replace the task identifier.</li>
+     * </ul>
+     * <pre><code class="language-json">{&quot;UpdateCommand&quot;:{&quot;NodeInfo&quot;:{&quot;PipelineId&quot;:12345},&quot;ScheduleConfig&quot;:&quot;{\\&quot;cronExpression\\&quot;:\\&quot;0 0 4 * * ?\\&quot;}&quot;,&quot;Submit&quot;:false}}
+     * </code></pre>
+     * <p>For example, if the first request returns 56789 for Data, use the following parameter query for GetPipelineAsyncResult.</p>
+     * <pre><code class="language-json">{
+     *   &quot;AsyncId&quot;: 56789
+     * }
+     * </code></pre>
+     * <p><strong>Move a task and change the scheduling time at the same time</strong>
+     * The following example moves the task to /orders and changes the daily scheduling time to 04:00. The target directory must already exist.</p>
+     * <pre><code class="language-json">{
+     *   &quot;UpdateCommand&quot;: {
+     *     &quot;NodeInfo&quot;: {
+     *       &quot;PipelineId&quot;: 12345,
+     *       &quot;Directory&quot;: &quot;/orders&quot;
+     *     },
+     *     &quot;ScheduleConfig&quot;: &quot;{\\&quot;cronExpression\\&quot;:\\&quot;0 0 4 * * ?\\&quot;}&quot;,
+     *     &quot;Submit&quot;: false
+     *   }
+     * }
+     * </code></pre>
+     * <p>For combined updates, the system saves or submits the changes first, and then moves the task. If the save or submission fails, the task is not moved. If the move fails, the system does not automatically roll back the completed save or submission. Check the task directory and version first. If necessary, retry only the move to avoid duplicate submissions.
+     * <strong>Construct a scheduling increment</strong>
+     * Java callers can use the following method to generate a string that contains only one scheduling field.</p>
+     * <pre><code class="language-java">String scheduleConfig = OAScheduleConfig.incrementalBuilder()
+     *     .cronExpression(&quot;0 0 4 * * ?&quot;)
+     *     .build()
+     *     .toJsonString();
+     * </code></pre>
+     * <p><strong>Construct steps in graph mode</strong>
+     * The following snippet shows a MySQL input step. Replace the data source ID, table name, and column definitions, and provide other steps and hops required by the actual task. PluginConfig is a string in the outer request.</p>
+     * <pre><code class="language-json">{
+     *   &quot;StepName&quot;: &quot;read_orders&quot;,
+     *   &quot;StepType&quot;: &quot;input&quot;,
+     *   &quot;Key&quot;: &quot;mysqlinput&quot;,
+     *   &quot;PluginConfig&quot;: &quot;{\\&quot;column\\&quot;:[{\\&quot;name\\&quot;:\\&quot;id\\&quot;,\\&quot;type\\&quot;:\\&quot;BIGINT\\&quot;}],\\&quot;dataSourceCategory\\&quot;:\\&quot;DATA_SOURCE\\&quot;,\\&quot;dsId\\&quot;:\\&quot;123\\&quot;,\\&quot;multiTable\\&quot;:false,\\&quot;prefix\\&quot;:\\&quot;orders\\&quot;,\\&quot;tables\\&quot;:[\\&quot;orders\\&quot;],\\&quot;timeZoneFrom\\&quot;:\\&quot;datasource\\&quot;}&quot;
+     * }
+     * </code></pre>
+     * <p>Java callers can use OAStepConfig.builder().stepName(&quot;read_orders&quot;).pluginConfig(input).build(), where input is an OAMysqlInputConfig instance with the data source, table, and columns populated. This method automatically populates StepType, Key, and PluginConfig. For other languages, assemble the fields according to the preceding structure. For example, the traditional and simplified Chinese conversion operator in a workflow uses com.alibaba.dataphin.pipeline.common.facade.openapi.model.plugin.unstructured.neuron.OAChineseConversionNeuronConfig, where StepType is text and Key is chinese_conversion.
+     * <strong>Combination rules for scheduling fields</strong>
+     * The following fields are located in ScheduleConfig. The field names are case-sensitive. When you only modify the scheduling configuration, omit PipelineConfig and PipelineJson.</p>
+     * <ul>
+     * <li>To pause scheduling, pass {&quot;paused&quot;:true}. A nodeStatus of 1 indicates normal, 2 indicates paused, and 3 indicates dry run. If both are specified, only status 2 corresponds to paused being true.</li>
+     * <li>opsOwnerList and developOwnerList are string arrays of user IDs for O&amp;M and development owners. At least one person must be retained. If owner or developOwner is also passed, it must match the first item in the corresponding list.</li>
+     * <li>rerunable is the switch for allowing reruns. followSystem in executeRerunConfig specifies whether to follow the system settings. customRerunTimes and customRerunInterval specify the custom number of reruns and the rerun interval. Both are represented as strings. Refer to VdmExecuteRerunConfig.</li>
+     * <li>validPeriod is the effective period. beginTimeMillis and endTimeMillis use positive integer millisecond timestamps. If a complete period already exists, you can modify only one end. After merging, the start time cannot be later than the end time. Refer to VdmValidPeriod.</li>
+     * <li>When you newly enable custom time points or time periods, scheduleIntervalType must be HOURLY. When customIntervalConfigType is CUSTOM_TIME_PERIOD, the merged customIntervalConfigs cannot be empty. Populate startTime, endTime, customInterval, and customIntervalUnit for each time period according to VdmCustomIntervalConfig.</li>
+     * <li>After you modify the main cronExpression, conditions where followScheduleParam is true in conditionScheduleParamDTOList are updated synchronously. Independent conditions retain their own expressions. Refer to VdmConditionScheduleParam for the condition structure.</li>
+     * <li>Pass the complete upstream dependency array for taskUpstreamNodes. For regular manual dependencies, populate nodeId. For self-dependencies, set selfDepend to true and ensure that the task has outputs. nodeOutputNameList is a string array of output names for the task. Passing an empty array for the dependency list clears the dependencies. Omit this list when you only change the scheduling time. The system reparses dependencies when the graph or script is replaced at the same time. Refer to com.alibaba.dataphin.pipeline.common.facade.openapi.model.OAUpStreamConfig for dependency items.
+     * The preceding types that start with Vdm are located in the com.alibaba.dataphin.pipeline.common.facade.openapi.vdm package.
+     * The following business parameter snippet sets the custom number of reruns to 4 and the concurrency to 5, while retaining the original rerun interval.</li>
+     * </ul>
+     * <pre><code class="language-json">{
+     *   &quot;UpdateCommand&quot;: {
+     *     &quot;NodeInfo&quot;: {
+     *       &quot;PipelineId&quot;: 12345
+     *     },
+     *     &quot;ScheduleConfig&quot;: &quot;{\\&quot;executeRerunConfig\\&quot;:{\\&quot;followSystem\\&quot;:false,\\&quot;customRerunTimes\\&quot;:\\&quot;4\\&quot;}}&quot;,
+     *     &quot;Settings&quot;: &quot;{\\&quot;speed\\&quot;:{\\&quot;concurrent\\&quot;:5}}&quot;
+     *   }
+     * }
+     * </code></pre>
+     * 
+     * @param request the request parameters of UpdatePipelineIncrementallyByAsync  UpdatePipelineIncrementallyByAsyncRequest
+     * @return UpdatePipelineIncrementallyByAsyncResponse
+     */
+    CompletableFuture<UpdatePipelineIncrementallyByAsyncResponse> updatePipelineIncrementallyByAsync(UpdatePipelineIncrementallyByAsyncRequest request);
 
     /**
      * @param request the request parameters of UpdateProjectMember  UpdateProjectMemberRequest

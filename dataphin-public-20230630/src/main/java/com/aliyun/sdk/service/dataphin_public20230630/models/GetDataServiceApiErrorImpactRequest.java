@@ -168,7 +168,7 @@ public class GetDataServiceApiErrorImpactRequest extends Request {
         }
 
         /**
-         * <p>The ID of the operator.</p>
+         * <p>The operator user ID.</p>
          * 
          * <strong>example:</strong>
          * <p>30001011</p>
@@ -180,7 +180,7 @@ public class GetDataServiceApiErrorImpactRequest extends Request {
         }
 
         /**
-         * <p>The data service project ID.</p>
+         * <p>The Data Service project ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

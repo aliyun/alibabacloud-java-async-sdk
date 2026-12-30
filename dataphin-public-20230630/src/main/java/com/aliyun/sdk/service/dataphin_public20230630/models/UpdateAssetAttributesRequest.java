@@ -125,7 +125,7 @@ public class UpdateAssetAttributesRequest extends Request {
         }
 
         /**
-         * <p>The ID of the operator.</p>
+         * <p>The ID of the user who performs the operation.</p>
          * 
          * <strong>example:</strong>
          * <p>30001011</p>
@@ -209,7 +209,7 @@ public class UpdateAssetAttributesRequest extends Request {
             } 
 
             /**
-             * <p>The property code. This value must match the AttributeCode returned by the GetAssetTypeAttributeCodes operation.</p>
+             * <p>The attribute code. The code is case-sensitive. You can query common attributes by calling GetAssetTypeAttributeCodes. The codes for the asset visibility scope options, user IDs, and user group IDs are shelve_view_scope_type, shelve_view_scope_user_ids, and shelve_view_scope_user_groups. The codes for the data profiling report visibility scope are profiling_report_view_scope_type, profiling_report_view_scope_user_ids, and profiling_report_view_scope_user_groups. The attribute code must match the AttributeCode returned by GetAssetTypeAttributeCodes.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -221,7 +221,7 @@ public class UpdateAssetAttributesRequest extends Request {
             }
 
             /**
-             * <p>The list of property values. For a single-value property, pass one element. For a multi-value property, pass multiple elements. Pass an empty array [] to clear the property value.</p>
+             * <p>The list of attribute values. Pass values for common attributes according to the original rules. Pass only one value for scope options. Both assets and reports support ALL_USERS_CAN_VIEW (visible to all users) and PART_USERS_CAN_VIEW (visible to some users). Only assets support PART_USERS_CAN_NOT_VIEW (invisible to some users). Only reports support ALL_USERS_CAN_NOT_VIEW (invisible to all users). The list for each group is replaced as a whole. Omitting the user or user group list is equivalent to passing an empty array [], which clears the corresponding list. For the partial users option, you must specify at least one user or user group, with a maximum of 500 items in total for each group. The all users option does not allow a non-empty list. For single-value attributes, pass one element. For multi-value attributes, you can pass multiple elements. Pass an empty array [] to clear the attribute value.</p>
              * <p>This parameter is required.</p>
              */
             public Builder values(java.util.List<String> values) {
@@ -291,7 +291,7 @@ public class UpdateAssetAttributesRequest extends Request {
             } 
 
             /**
-             * <p>The list of properties to update.</p>
+             * <p>The list of attributes to update. The same attribute code cannot be repeated. Asset and profiling report attributes are configured separately. When you modify one group, you must pass the scope options for that group. The unmodified group retains its original values.</p>
              * <p>This parameter is required.</p>
              */
             public Builder attributeList(java.util.List<AttributeList> attributeList) {
@@ -300,7 +300,7 @@ public class UpdateAssetAttributesRequest extends Request {
             }
 
             /**
-             * <p>The globally unique identifier (GUID) of the asset. You can obtain this value by calling operations such as ListCatalogAssets and GetTableColumnByTableGuids.</p>
+             * <p>The globally unique identifier (GUID) of the asset. You can obtain the GUID by calling operations such as ListCatalogAssets and GetTableColumnByTableGuids.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -359,7 +359,7 @@ public class UpdateAssetAttributesRequest extends Request {
             } 
 
             /**
-             * <p>The list of asset property updates. A maximum of 50 entries can be specified in a single request.</p>
+             * <p>The list of asset attributes to update. You can update up to 50 assets at a time.</p>
              * <p>This parameter is required.</p>
              */
             public Builder assetAttributeUpdateList(java.util.List<AssetAttributeUpdateList> assetAttributeUpdateList) {

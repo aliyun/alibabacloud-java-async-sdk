@@ -119,7 +119,7 @@ public class GetDataServiceApiErrorImpactResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The backend status code.</p>
+         * <p>The backend response code.</p>
          * 
          * <strong>example:</strong>
          * <p>OK</p>
@@ -130,7 +130,7 @@ public class GetDataServiceApiErrorImpactResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The summary of invocation error impacts.</p>
+         * <p>The exception impact summary.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -149,7 +149,7 @@ public class GetDataServiceApiErrorImpactResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The backend error details.</p>
+         * <p>The backend exception details.</p>
          * 
          * <strong>example:</strong>
          * <p>internal error</p>
@@ -191,16 +191,21 @@ public class GetDataServiceApiErrorImpactResponseBody extends TeaModel {
      * <p>GetDataServiceApiErrorImpactResponseBody</p>
      */
     public static class ErrorApiList extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("ApiId")
+        private Long apiId;
+
         @com.aliyun.core.annotation.NameInMap("ApiName")
         private String apiName;
 
         @com.aliyun.core.annotation.NameInMap("AppId")
+        @Deprecated
         private Long appId;
 
         @com.aliyun.core.annotation.NameInMap("ErrorCount")
         private Long errorCount;
 
         private ErrorApiList(Builder builder) {
+            this.apiId = builder.apiId;
             this.apiName = builder.apiName;
             this.appId = builder.appId;
             this.errorCount = builder.errorCount;
@@ -212,6 +217,13 @@ public class GetDataServiceApiErrorImpactResponseBody extends TeaModel {
 
         public static ErrorApiList create() {
             return builder().build();
+        }
+
+        /**
+         * @return apiId
+         */
+        public Long getApiId() {
+            return this.apiId;
         }
 
         /**
@@ -236,6 +248,7 @@ public class GetDataServiceApiErrorImpactResponseBody extends TeaModel {
         }
 
         public static final class Builder {
+            private Long apiId; 
             private String apiName; 
             private Long appId; 
             private Long errorCount; 
@@ -244,10 +257,22 @@ public class GetDataServiceApiErrorImpactResponseBody extends TeaModel {
             } 
 
             private Builder(ErrorApiList model) {
+                this.apiId = model.apiId;
                 this.apiName = model.apiName;
                 this.appId = model.appId;
                 this.errorCount = model.errorCount;
             } 
+
+            /**
+             * <p>The API code.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>2012</p>
+             */
+            public Builder apiId(Long apiId) {
+                this.apiId = apiId;
+                return this;
+            }
 
             /**
              * <p>The name of the API.</p>
@@ -261,7 +286,7 @@ public class GetDataServiceApiErrorImpactResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The code of the API.</p>
+             * <p>The API code.</p>
              * 
              * <strong>example:</strong>
              * <p>2012</p>
@@ -272,7 +297,7 @@ public class GetDataServiceApiErrorImpactResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of errors for the API.</p>
+             * <p>The number of exceptions for the API.</p>
              * 
              * <strong>example:</strong>
              * <p>100</p>
@@ -401,7 +426,7 @@ public class GetDataServiceApiErrorImpactResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of errors for the application.</p>
+             * <p>The number of exceptions for the application.</p>
              * 
              * <strong>example:</strong>
              * <p>10</p>
@@ -471,7 +496,7 @@ public class GetDataServiceApiErrorImpactResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The APIs impacted by errors.</p>
+             * <p>The APIs affected by exceptions.</p>
              */
             public Builder errorApiList(java.util.List<ErrorApiList> errorApiList) {
                 this.errorApiList = errorApiList;
@@ -479,7 +504,7 @@ public class GetDataServiceApiErrorImpactResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The applications impacted by errors.</p>
+             * <p>The applications affected by exceptions.</p>
              */
             public Builder errorAppList(java.util.List<ErrorAppList> errorAppList) {
                 this.errorAppList = errorAppList;

@@ -271,7 +271,7 @@ public class ApplyResourcePermissionRequest extends Request {
             }
 
             /**
-             * <p>The type of the permission validity period.</p>
+             * <p>The permission validity period type.</p>
              * 
              * <strong>example:</strong>
              * <p>DAYS_30</p>
@@ -282,7 +282,7 @@ public class ApplyResourcePermissionRequest extends Request {
             }
 
             /**
-             * <p>The project ID of the production account. This parameter is required when the account type is PRODUCE.</p>
+             * <p>The project ID of the production account. Required when the account type is set to PRODUCE.</p>
              * 
              * <strong>example:</strong>
              * <p>7298904510790528</p>
@@ -317,7 +317,67 @@ public class ApplyResourcePermissionRequest extends Request {
      *
      * <p>ApplyResourcePermissionRequest</p>
      */
+    public static class Children extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("ResourceId")
+        private String resourceId;
+
+        private Children(Builder builder) {
+            this.resourceId = builder.resourceId;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static Children create() {
+            return builder().build();
+        }
+
+        /**
+         * @return resourceId
+         */
+        public String getResourceId() {
+            return this.resourceId;
+        }
+
+        public static final class Builder {
+            private String resourceId; 
+
+            private Builder() {
+            } 
+
+            private Builder(Children model) {
+                this.resourceId = model.resourceId;
+            } 
+
+            /**
+             * <p>Required when submitting child resources of a rule.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>101</p>
+             */
+            public Builder resourceId(String resourceId) {
+                this.resourceId = resourceId;
+                return this;
+            }
+
+            public Children build() {
+                return new Children(this);
+            } 
+
+        } 
+
+    }
+    /**
+     * 
+     * {@link ApplyResourcePermissionRequest} extends {@link TeaModel}
+     *
+     * <p>ApplyResourcePermissionRequest</p>
+     */
     public static class ResourceList extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("Children")
+        private java.util.List<Children> children;
+
         @com.aliyun.core.annotation.NameInMap("ColumnList")
         private java.util.List<String> columnList;
 
@@ -326,6 +386,7 @@ public class ApplyResourcePermissionRequest extends Request {
         private String resourceId;
 
         private ResourceList(Builder builder) {
+            this.children = builder.children;
             this.columnList = builder.columnList;
             this.resourceId = builder.resourceId;
         }
@@ -336,6 +397,13 @@ public class ApplyResourcePermissionRequest extends Request {
 
         public static ResourceList create() {
             return builder().build();
+        }
+
+        /**
+         * @return children
+         */
+        public java.util.List<Children> getChildren() {
+            return this.children;
         }
 
         /**
@@ -353,6 +421,7 @@ public class ApplyResourcePermissionRequest extends Request {
         }
 
         public static final class Builder {
+            private java.util.List<Children> children; 
             private java.util.List<String> columnList; 
             private String resourceId; 
 
@@ -360,12 +429,21 @@ public class ApplyResourcePermissionRequest extends Request {
             } 
 
             private Builder(ResourceList model) {
+                this.children = model.children;
                 this.columnList = model.columnList;
                 this.resourceId = model.resourceId;
             } 
 
             /**
-             * <p>The list of column names specified for column-level permissions. This parameter is required when the granularity is COLUMN.</p>
+             * <p>The selected child resources of the rule. Required only for row-level permission applications.</p>
+             */
+            public Builder children(java.util.List<Children> children) {
+                this.children = children;
+                return this;
+            }
+
+            /**
+             * <p>The list of column names specified for column-level permissions. Required when the granularity is set to COLUMN.</p>
              */
             public Builder columnList(java.util.List<String> columnList) {
                 this.columnList = columnList;
@@ -373,7 +451,7 @@ public class ApplyResourcePermissionRequest extends Request {
             }
 
             /**
-             * <p>The resource ID, which is the GUID of the table metadata.</p>
+             * <p>The resource ID. If you apply for row-level permissions, specify the row permission object ID. For tables, this is the table metadata GUID.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -403,7 +481,6 @@ public class ApplyResourcePermissionRequest extends Request {
         private java.util.List<GrantToUsers> grantToUsers;
 
         @com.aliyun.core.annotation.NameInMap("Granularity")
-        @com.aliyun.core.annotation.Validation(required = true)
         private String granularity;
 
         @com.aliyun.core.annotation.NameInMap("OperateList")
@@ -413,6 +490,9 @@ public class ApplyResourcePermissionRequest extends Request {
         @com.aliyun.core.annotation.NameInMap("Reason")
         @com.aliyun.core.annotation.Validation(required = true)
         private String reason;
+
+        @com.aliyun.core.annotation.NameInMap("ResourceEnv")
+        private String resourceEnv;
 
         @com.aliyun.core.annotation.NameInMap("ResourceList")
         @com.aliyun.core.annotation.Validation(required = true)
@@ -427,6 +507,7 @@ public class ApplyResourcePermissionRequest extends Request {
             this.granularity = builder.granularity;
             this.operateList = builder.operateList;
             this.reason = builder.reason;
+            this.resourceEnv = builder.resourceEnv;
             this.resourceList = builder.resourceList;
             this.resourceType = builder.resourceType;
         }
@@ -468,6 +549,13 @@ public class ApplyResourcePermissionRequest extends Request {
         }
 
         /**
+         * @return resourceEnv
+         */
+        public String getResourceEnv() {
+            return this.resourceEnv;
+        }
+
+        /**
          * @return resourceList
          */
         public java.util.List<ResourceList> getResourceList() {
@@ -486,6 +574,7 @@ public class ApplyResourcePermissionRequest extends Request {
             private String granularity; 
             private java.util.List<String> operateList; 
             private String reason; 
+            private String resourceEnv; 
             private java.util.List<ResourceList> resourceList; 
             private String resourceType; 
 
@@ -497,6 +586,7 @@ public class ApplyResourcePermissionRequest extends Request {
                 this.granularity = model.granularity;
                 this.operateList = model.operateList;
                 this.reason = model.reason;
+                this.resourceEnv = model.resourceEnv;
                 this.resourceList = model.resourceList;
                 this.resourceType = model.resourceType;
             } 
@@ -511,8 +601,7 @@ public class ApplyResourcePermissionRequest extends Request {
             }
 
             /**
-             * <p>The permission granularity. Valid values: TABLE (table-level permissions) and COLUMN (column-level permissions).</p>
-             * <p>This parameter is required.</p>
+             * <p>The permission granularity. Required for table resources. Valid values: TABLE for table-level permissions, and COLUMN for column-level permissions.</p>
              * 
              * <strong>example:</strong>
              * <p>TABLE</p>
@@ -532,7 +621,7 @@ public class ApplyResourcePermissionRequest extends Request {
             }
 
             /**
-             * <p>The reason for the application. This parameter is required and cannot be empty or contain only whitespace characters.</p>
+             * <p>The reason for the application. Required. It cannot be empty or contain only whitespace characters.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -540,6 +629,17 @@ public class ApplyResourcePermissionRequest extends Request {
              */
             public Builder reason(String reason) {
                 this.reason = reason;
+                return this;
+            }
+
+            /**
+             * <p>The resource environment. Required for function resources. Valid values: DEV and PROD.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>PROD</p>
+             */
+            public Builder resourceEnv(String resourceEnv) {
+                this.resourceEnv = resourceEnv;
                 return this;
             }
 
