@@ -80,7 +80,7 @@ public class DescribeComputeResourceUsageResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The HTTP status code.</p>
+         * <p>The status code or POP error code.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -91,7 +91,7 @@ public class DescribeComputeResourceUsageResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The queried resource usage.</p>
+         * <p>The returned data.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -168,11 +168,11 @@ public class DescribeComputeResourceUsageResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The resource usage metric. Valid values:</p>
+             * <p>The status of the corresponding metric value. Valid values:</p>
              * <ul>
-             * <li><code>TotalAcuNumber</code>: the total number of ACUs.</li>
-             * <li><code>ReservedAcuNumber</code>: the number of ACUs for the reserved resources.</li>
-             * <li><code>ReservedAcuUsageNumber</code>: the number of ACUs for the reserved resources that are used.</li>
+             * <li><code>TotalAcuNumber</code>: The total number of ACU resources.</li>
+             * <li><code>ReservedAcuNumber</code>: The number of reserved ACU resources.</li>
+             * <li><code>ReservedAcuUsageNumber</code>: The number of used reserved ACU resources.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -184,7 +184,7 @@ public class DescribeComputeResourceUsageResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The values of the metric at specific points in time.</p>
+             * <p>The list of values for the corresponding metric at each time point.</p>
              */
             public Builder values(java.util.List<String> values) {
                 this.values = values;
@@ -303,7 +303,7 @@ public class DescribeComputeResourceUsageResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The AnalyticDB compute unit (ACU) usage of the cluster.</p>
+             * <p>The ACU resource usage of the cluster.</p>
              */
             public Builder acuInfo(java.util.List<AcuInfo> acuInfo) {
                 this.acuInfo = acuInfo;
@@ -322,7 +322,7 @@ public class DescribeComputeResourceUsageResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The end time of the query. The time follows the ISO 8601 standard in the <em>yyyy-MM-ddTHH:mm:ssZ</em> format. The time is displayed in UTC.</p>
+             * <p>The end time of the query. Format: <i>yyyy-MM-ddTHH:mmZ</i>.</p>
              * 
              * <strong>example:</strong>
              * <p>2023-06-07T02:37:00Z</p>
@@ -355,7 +355,7 @@ public class DescribeComputeResourceUsageResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The start time of the query. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.</p>
+             * <p>The start time of the query. Format: yyyy-MM-ddTHH:mmZ.</p>
              * 
              * <strong>example:</strong>
              * <p>2023-04-24T07:00:00Z</p>

@@ -90,7 +90,7 @@ public class DeleteSemanticViewRequest extends Request {
         } 
 
         /**
-         * <p>The ADB cluster ID.</p>
+         * <p>The ID of the ADB cluster.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -116,7 +116,7 @@ public class DeleteSemanticViewRequest extends Request {
         }
 
         /**
-         * <p>The semantic view name.</p>
+         * <p>The name of the semantic view.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

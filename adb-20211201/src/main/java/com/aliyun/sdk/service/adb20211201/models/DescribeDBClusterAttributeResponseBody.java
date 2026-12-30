@@ -629,6 +629,9 @@ public class DescribeDBClusterAttributeResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("MaintainTime")
         private String maintainTime;
 
+        @com.aliyun.core.annotation.NameInMap("McpAccessEnabled")
+        private Boolean mcpAccessEnabled;
+
         @com.aliyun.core.annotation.NameInMap("Mode")
         private String mode;
 
@@ -735,6 +738,7 @@ public class DescribeDBClusterAttributeResponseBody extends TeaModel {
             this.lockMode = builder.lockMode;
             this.lockReason = builder.lockReason;
             this.maintainTime = builder.maintainTime;
+            this.mcpAccessEnabled = builder.mcpAccessEnabled;
             this.mode = builder.mode;
             this.payType = builder.payType;
             this.port = builder.port;
@@ -938,6 +942,13 @@ public class DescribeDBClusterAttributeResponseBody extends TeaModel {
          */
         public String getMaintainTime() {
             return this.maintainTime;
+        }
+
+        /**
+         * @return mcpAccessEnabled
+         */
+        public Boolean getMcpAccessEnabled() {
+            return this.mcpAccessEnabled;
         }
 
         /**
@@ -1154,6 +1165,7 @@ public class DescribeDBClusterAttributeResponseBody extends TeaModel {
             private String lockMode; 
             private String lockReason; 
             private String maintainTime; 
+            private Boolean mcpAccessEnabled; 
             private String mode; 
             private String payType; 
             private Integer port; 
@@ -1210,6 +1222,7 @@ public class DescribeDBClusterAttributeResponseBody extends TeaModel {
                 this.lockMode = model.lockMode;
                 this.lockReason = model.lockReason;
                 this.maintainTime = model.maintainTime;
+                this.mcpAccessEnabled = model.mcpAccessEnabled;
                 this.mode = model.mode;
                 this.payType = model.payType;
                 this.port = model.port;
@@ -1432,6 +1445,14 @@ public class DescribeDBClusterAttributeResponseBody extends TeaModel {
             }
 
             /**
+             * <p>部署在 ASI 上的普通实例返回 MCP 访问开关。true 表示已开启，false 表示已关闭。</p>
+             */
+            public Builder mcpAccessEnabled(Boolean mcpAccessEnabled) {
+                this.mcpAccessEnabled = mcpAccessEnabled;
+                return this;
+            }
+
+            /**
              * Mode.
              */
             public Builder mode(String mode) {
@@ -1568,7 +1589,7 @@ public class DescribeDBClusterAttributeResponseBody extends TeaModel {
             }
 
             /**
-             * SupportedFeatures.
+             * <p>实例支持的功能。McpAccess 与 AutoMC、ClickhouseEngine 取值格式相同。true 表示该普通实例部署在 ASI 上，支持 MCP；false 表示不支持。当前开关状态见 McpAccessEnabled。</p>
              */
             public Builder supportedFeatures(java.util.Map<String, String> supportedFeatures) {
                 this.supportedFeatures = supportedFeatures;

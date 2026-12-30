@@ -59,6 +59,14 @@ public class ModifyDBClusterRequest extends Request {
     private String reservedNodeSize;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("RoutingControllerNodeCountPaid")
+    private Integer routingControllerNodeCountPaid;
+
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("RoutingControllerNodeSize")
+    private String routingControllerNodeSize;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("StorageResource")
     private String storageResource;
 
@@ -74,6 +82,8 @@ public class ModifyDBClusterRequest extends Request {
         this.regionId = builder.regionId;
         this.reservedNodeCount = builder.reservedNodeCount;
         this.reservedNodeSize = builder.reservedNodeSize;
+        this.routingControllerNodeCountPaid = builder.routingControllerNodeCountPaid;
+        this.routingControllerNodeSize = builder.routingControllerNodeSize;
         this.storageResource = builder.storageResource;
     }
 
@@ -161,6 +171,20 @@ public class ModifyDBClusterRequest extends Request {
     }
 
     /**
+     * @return routingControllerNodeCountPaid
+     */
+    public Integer getRoutingControllerNodeCountPaid() {
+        return this.routingControllerNodeCountPaid;
+    }
+
+    /**
+     * @return routingControllerNodeSize
+     */
+    public String getRoutingControllerNodeSize() {
+        return this.routingControllerNodeSize;
+    }
+
+    /**
      * @return storageResource
      */
     public String getStorageResource() {
@@ -178,6 +202,8 @@ public class ModifyDBClusterRequest extends Request {
         private String regionId; 
         private Integer reservedNodeCount; 
         private String reservedNodeSize; 
+        private Integer routingControllerNodeCountPaid; 
+        private String routingControllerNodeSize; 
         private String storageResource; 
 
         private Builder() {
@@ -196,6 +222,8 @@ public class ModifyDBClusterRequest extends Request {
             this.regionId = request.regionId;
             this.reservedNodeCount = request.reservedNodeCount;
             this.reservedNodeSize = request.reservedNodeSize;
+            this.routingControllerNodeCountPaid = request.routingControllerNodeCountPaid;
+            this.routingControllerNodeSize = request.routingControllerNodeSize;
             this.storageResource = request.storageResource;
         } 
 
@@ -224,9 +252,9 @@ public class ModifyDBClusterRequest extends Request {
         }
 
         /**
-         * <p>The reserved compute resources. Valid values: 0 ACU to 4096 ACU. Step: 16. 1 ACU is approximately equal to 1 core and 4 GB of memory.</p>
+         * <p>The reserved computing resources. Valid values: 0 ACU to 4096 ACU. Step size: 16. 1 ACU is approximately equal to 1 core and 4 GB of memory.</p>
          * <blockquote>
-         * <p>Include the unit when you specify this parameter.</p>
+         * <p>Specify the unit when you set this parameter.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -255,7 +283,7 @@ public class ModifyDBClusterRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to allocate all reserved compute resources to the default resource group (user_default). Valid values:</p>
+         * <p>Specifies whether to allocate all reserved computing resources to the default resource group (user_default). Valid values:</p>
          * <ul>
          * <li>true (default): Yes.</li>
          * <li>false: No.</li>
@@ -287,7 +315,7 @@ public class ModifyDBClusterRequest extends Request {
         }
 
         /**
-         * <p>The target product version. When you switch from LegacyForm to IntegrationForm Enterprise Edition in-place, set this parameter to enterprise_version and specify ProductForm, ReservedNodeSize, and ReservedNodeCount at the same time.</p>
+         * <p>The target product edition. When you switch from LegacyForm to IntegrationForm Enterprise Edition in-place, set this parameter to enterprise_version, and specify ProductForm, ReservedNodeSize, and ReservedNodeCount at the same time.</p>
          * 
          * <strong>example:</strong>
          * <p>enterprise_version</p>
@@ -316,9 +344,9 @@ public class ModifyDBClusterRequest extends Request {
         /**
          * <p>The number of reserved nodes. </p>
          * <ul>
-         * <li>For Enterprise Edition, the default value is 3 and the step is 3.</li>
+         * <li>For Enterprise Edition, the default value is 3, and the step size is 3.</li>
          * <li>For Basic Edition, the default value is 1.<blockquote>
-         * <p>Specify this parameter only when ProductForm is set to IntegrationForm.</p>
+         * <p>This parameter is required only when ProductForm is set to IntegrationForm.</p>
          * </blockquote>
          * </li>
          * </ul>
@@ -335,7 +363,7 @@ public class ModifyDBClusterRequest extends Request {
         /**
          * <p>The node specifications for reserved storage resources. Valid values: 8 ACU, 12 ACU, and 16 ACU.</p>
          * <blockquote>
-         * <p>Include the unit when you specify this parameter. Specify this parameter only when ProductForm is set to IntegrationForm.</p>
+         * <p>Specify the unit when you set this parameter. This parameter is required only when ProductForm is set to IntegrationForm.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -348,9 +376,33 @@ public class ModifyDBClusterRequest extends Request {
         }
 
         /**
-         * <p>The reserved storage resources. Valid values: 0 ACU to 2064 ACU. Step: 24. 1 ACU is approximately equal to 1 core and 4 GB of memory.</p>
+         * <p>The total number of paid routing controller (RC) nodes after the specification change. Valid values: 0 to 128. The actual available quantity is subject to instance limits. You can set this parameter to 0 when applicable, and free nodes are calculated separately. You can omit this parameter if you do not want to change the quantity. When you migrate a Data Warehouse Edition cluster to Enterprise Edition, you must purchase at least one paid routing controller node and specify this parameter together with RoutingControllerNodeSize.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2</p>
+         */
+        public Builder routingControllerNodeCountPaid(Integer routingControllerNodeCountPaid) {
+            this.putQueryParameter("RoutingControllerNodeCountPaid", routingControllerNodeCountPaid);
+            this.routingControllerNodeCountPaid = routingControllerNodeCountPaid;
+            return this;
+        }
+
+        /**
+         * <p>The target specification of a single routing controller (RC) node after the specification change, in ACUs. Pass a pure numeric string. For example, <code>4</code> indicates 4 ACUs. The available specifications are subject to the sales configurations in the region where the instance resides. You can omit this parameter if you do not want to change the specification. When you migrate a Data Warehouse Edition cluster to Enterprise Edition, you must specify this parameter together with RoutingControllerNodeCountPaid.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>4</p>
+         */
+        public Builder routingControllerNodeSize(String routingControllerNodeSize) {
+            this.putQueryParameter("RoutingControllerNodeSize", routingControllerNodeSize);
+            this.routingControllerNodeSize = routingControllerNodeSize;
+            return this;
+        }
+
+        /**
+         * <p>The reserved storage resources. Valid values: 0 ACU to 2064 ACU. Step size: 24. 1 ACU is approximately equal to 1 core and 4 GB of memory.</p>
          * <blockquote>
-         * <p>Include the unit when you specify this parameter.</p>
+         * <p>Specify the unit when you set this parameter.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>

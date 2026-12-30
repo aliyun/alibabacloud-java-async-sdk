@@ -527,12 +527,10 @@ public class CreateApsSlsADBJobRequest extends Request {
         }
 
         /**
-         * <p>The advanced configuration.</p>
+         * <p>The advanced configurations.</p>
          * 
          * <strong>example:</strong>
-         * <ul>
-         * <li></li>
-         * </ul>
+         * <p>test.adv.config=value</p>
          */
         public Builder advancedConfig(String advancedConfig) {
             this.putBodyParameter("AdvancedConfig", advancedConfig);
@@ -618,7 +616,7 @@ public class CreateApsSlsADBJobRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether exactly-once semantics is enabled.</p>
+         * <p>Specifies whether exactly-once consistency is enabled.</p>
          * 
          * <strong>example:</strong>
          * <p>false</p>
@@ -642,12 +640,10 @@ public class CreateApsSlsADBJobRequest extends Request {
         }
 
         /**
-         * <p>The Hudi advanced configuration.</p>
+         * <p>The Hudi advanced configurations.</p>
          * 
          * <strong>example:</strong>
-         * <ul>
-         * <li></li>
-         * </ul>
+         * <p>hoodie.keep.min.commits=20</p>
          */
         public Builder hudiAdvancedConfig(String hudiAdvancedConfig) {
             this.putBodyParameter("HudiAdvancedConfig", hudiAdvancedConfig);
@@ -692,7 +688,7 @@ public class CreateApsSlsADBJobRequest extends Request {
         }
 
         /**
-         * <p>The OSS location.</p>
+         * <p>The OSS endpoint.</p>
          * 
          * <strong>example:</strong>
          * <p>oss://test*</p>
@@ -707,9 +703,7 @@ public class CreateApsSlsADBJobRequest extends Request {
          * <p>The output format.</p>
          * 
          * <strong>example:</strong>
-         * <ul>
-         * <li></li>
-         * </ul>
+         * <p>HUDI</p>
          */
         public Builder outputFormat(String outputFormat) {
             this.putBodyParameter("OutputFormat", outputFormat);
@@ -747,9 +741,7 @@ public class CreateApsSlsADBJobRequest extends Request {
          * <p>The primary key definition.</p>
          * 
          * <strong>example:</strong>
-         * <ul>
-         * <li></li>
-         * </ul>
+         * <p>{&quot;Strategy&quot;:&quot;uuid&quot;}</p>
          */
         public Builder primaryKeyDefinition(String primaryKeyDefinition) {
             this.putBodyParameter("PrimaryKeyDefinition", primaryKeyDefinition);
@@ -820,7 +812,7 @@ public class CreateApsSlsADBJobRequest extends Request {
         }
 
         /**
-         * <p>The SLS store.</p>
+         * <p>The SLS Logstore name.</p>
          * 
          * <strong>example:</strong>
          * <p>test</p>
@@ -845,7 +837,7 @@ public class CreateApsSlsADBJobRequest extends Request {
         }
 
         /**
-         * <p>The destination generation rule.</p>
+         * <p><strong>[Deprecated]</strong> The destination generation rule. The backend no longer uses this parameter. The system processes it based on default rules. You do not need to pass this parameter.</p>
          * 
          * <strong>example:</strong>
          * <ul>
@@ -1028,7 +1020,7 @@ public class CreateApsSlsADBJobRequest extends Request {
             }
 
             /**
-             * <p>The data type of the column.</p>
+             * <p>The column data type.</p>
              * 
              * <strong>example:</strong>
              * <p>bigint</p>
@@ -1133,7 +1125,7 @@ public class CreateApsSlsADBJobRequest extends Request {
             }
 
             /**
-             * <p>Specifies whether to enable the conversion.</p>
+             * <p>Specifies whether the conversion is enabled.</p>
              * 
              * <strong>example:</strong>
              * <p>false</p>

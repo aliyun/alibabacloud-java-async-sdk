@@ -207,7 +207,7 @@ public class DescribeLakeCacheSizeResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The size of the lake storage acceleration cache space, in GB.</p>
+             * <p>The size of the lake storage acceleration cache space. Unit: GB.</p>
              * 
              * <strong>example:</strong>
              * <p>100</p>
@@ -229,7 +229,7 @@ public class DescribeLakeCacheSizeResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The used capacity of the lake storage cache space, in GB.</p>
+             * <p>The used capacity of the lake storage cache space. Unit: GB.</p>
              * 
              * <strong>example:</strong>
              * <p>100</p>

@@ -163,7 +163,7 @@ public class ListApsWebhookResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the request was successful.</p>
+         * <p>Indicates whether the request is successful.</p>
          * 
          * <strong>example:</strong>
          * <p>True</p>
@@ -174,7 +174,7 @@ public class ListApsWebhookResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The webhook array.</p>
+         * <p>The array of webhooks.</p>
          */
         public Builder webhook(java.util.List<Webhook> webhook) {
             this.webhook = webhook;
@@ -312,7 +312,7 @@ public class ListApsWebhookResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The webhook ID.</p>
+             * <p>The ID of the webhook to be deleted.</p>
              * 
              * <strong>example:</strong>
              * <p><strong>35</strong>*</p>

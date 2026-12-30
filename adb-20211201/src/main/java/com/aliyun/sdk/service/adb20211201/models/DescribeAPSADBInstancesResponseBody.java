@@ -180,10 +180,10 @@ public class DescribeAPSADBInstancesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The list of items.</p>
+         * <p>The list.</p>
          * 
          * <strong>example:</strong>
-         * <p>[{&quot;DBClusterId&quot;:&quot;amv-example&quot;,&quot;DBClusterDescription&quot;:&quot;Example cluster&quot;}]</p>
+         * <p>[{&quot;DBClusterId&quot;:&quot;amv-example&quot;,&quot;DBClusterDescription&quot;:&quot;Sample cluster&quot;}]</p>
          */
         public Builder items(java.util.List<Items> items) {
             this.items = items;
@@ -254,7 +254,7 @@ public class DescribeAPSADBInstancesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of returned entries.</p>
+         * <p>The total number of entries returned.</p>
          * 
          * <strong>example:</strong>
          * <p>100</p>
@@ -446,7 +446,7 @@ public class DescribeAPSADBInstancesResponseBody extends TeaModel {
              * <p>The specifications of reserved storage resources.</p>
              * 
              * <strong>example:</strong>
-             * <p>24ACU</p>
+             * <p>24</p>
              */
             public Builder storageResource(Long storageResource) {
                 this.storageResource = storageResource;
@@ -454,7 +454,7 @@ public class DescribeAPSADBInstancesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The zone ID of the cluster.</p>
+             * <p>The ID of the zone where the cluster is deployed.</p>
              * 
              * <strong>example:</strong>
              * <p>cn-hangzhou-h</p>

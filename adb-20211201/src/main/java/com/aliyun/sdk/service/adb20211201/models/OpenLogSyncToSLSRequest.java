@@ -162,7 +162,7 @@ public class OpenLogSyncToSLSRequest extends Request {
         }
 
         /**
-         * <p>The Simple Log Service LogStore.</p>
+         * <p>The Simple Log Service Logstore.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

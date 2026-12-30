@@ -119,7 +119,7 @@ public class CreateApsHiveJobResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The API status code or POP error code.</p>
+         * <p>The operation status code or POP error code.</p>
          * 
          * <strong>example:</strong>
          * <p>InvalidInput</p>
@@ -133,9 +133,7 @@ public class CreateApsHiveJobResponseBody extends TeaModel {
          * <p>The data returned for the workload.</p>
          * 
          * <strong>example:</strong>
-         * <ul>
-         * <li></li>
-         * </ul>
+         * <p>1</p>
          */
         public Builder data(String data) {
             this.data = data;
@@ -143,7 +141,7 @@ public class CreateApsHiveJobResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The HTTP status code. A value of 200 indicates that the request was successful.</p>
+         * <p>The HTTP status code returned for the request. A status code of 200 indicates that the request was successful.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -154,10 +152,10 @@ public class CreateApsHiveJobResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The additional information about the result. Valid values:</p>
+         * <p>The additional information about the call result. Valid values:</p>
          * <ul>
-         * <li>If the request was successful, <strong>Success</strong> is returned.</li>
-         * <li>If the request failed, the specific error code is returned.</li>
+         * <li>If the request is successful, Success is returned.</li>
+         * <li>If an exception occurs, a specific error code is returned.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -169,7 +167,7 @@ public class CreateApsHiveJobResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID.</p>
+         * <p>The ID of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>2895BB82-B2C1-408E-AA73-DB8D59******</p>

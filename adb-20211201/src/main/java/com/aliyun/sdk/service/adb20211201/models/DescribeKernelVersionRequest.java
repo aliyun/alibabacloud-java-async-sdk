@@ -130,10 +130,10 @@ public class DescribeKernelVersionRequest extends Request {
         } 
 
         /**
-         * <p>The ID of the cluster.</p>
+         * <p>The cluster ID.</p>
          * <blockquote>
          * <ul>
-         * <li>You can call the <a href="https://help.aliyun.com/document_detail/98094.html">DescribeDBClusters</a> operation to query the information about all clusters in a specified region, including cluster IDs.</li>
+         * <li>You can call the <a href="https://help.aliyun.com/document_detail/98094.html">DescribeDBClusters</a> operation to query information about all clusters in a region, including cluster IDs.</li>
          * </ul>
          * </blockquote>
          * <p>This parameter is required.</p>

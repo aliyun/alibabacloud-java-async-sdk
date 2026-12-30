@@ -203,7 +203,7 @@ public class DescribePerformanceViewAttributeResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The details of the monitoring view.</p>
+         * <p>The monitoring view details.</p>
          */
         public Builder viewDetail(ViewDetail viewDetail) {
             this.viewDetail = viewDetail;
@@ -319,7 +319,12 @@ public class DescribePerformanceViewAttributeResponseBody extends TeaModel {
             } 
 
             /**
-             * EnableAutoMc.
+             * <p>The multi-cluster automatic scaling (AutoMC) status of the resource groups to which the monitoring metrics apply.</p>
+             * <ul>
+             * <li><code>true</code>: matches resource groups with AutoMC enabled.</li>
+             * <li><code>false</code>: matches resource groups with AutoMC disabled.</li>
+             * </ul>
+             * <p>If this field is not returned, the metrics are not filtered by AutoMC status. The chart for this metric is displayed only when <code>Selected</code> is <code>true</code> and all configured filter conditions are met.</p>
              */
             public Builder enableAutoMc(Boolean enableAutoMc) {
                 this.enableAutoMc = enableAutoMc;

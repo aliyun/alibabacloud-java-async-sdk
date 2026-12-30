@@ -67,7 +67,7 @@ public class DescribeResourceGroupSpecResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The request ID.</p>
+         * <p>requestId</p>
          * 
          * <strong>example:</strong>
          * <p>10226189-4391-5B10-97AF-5CA5XXXXXXX</p>
@@ -78,7 +78,7 @@ public class DescribeResourceGroupSpecResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The queried specifications.</p>
+         * <p>The list of specifications.</p>
          */
         public Builder specs(java.util.List<Specs> specs) {
             this.specs = specs;
@@ -170,7 +170,7 @@ public class DescribeResourceGroupSpecResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The allocation units supported by this specification.</p>
+             * <p>The list of allocation units supported by the specification.</p>
              */
             public Builder allocateUnits(java.util.List<String> allocateUnits) {
                 this.allocateUnits = allocateUnits;
@@ -178,7 +178,7 @@ public class DescribeResourceGroupSpecResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The maximum number of resource groups that can be used with this specification.</p>
+             * <p>The maximum quantity that can be used for the specification.</p>
              * 
              * <strong>example:</strong>
              * <p>8</p>

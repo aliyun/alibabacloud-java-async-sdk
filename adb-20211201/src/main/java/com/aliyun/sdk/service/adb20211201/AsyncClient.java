@@ -39,7 +39,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>For the endpoint of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</p>
+     * <p>For the service registration endpoint of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</p>
      * 
      * @param request the request parameters of AllocateClusterPublicConnection  AllocateClusterPublicConnectionRequest
      * @return AllocateClusterPublicConnectionResponse
@@ -48,7 +48,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>For the endpoint of the current service, refer to <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</p>
+     * <p>For the service registration address of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</p>
      * 
      * @param request the request parameters of ApplyAdviceById  ApplyAdviceByIdRequest
      * @return ApplyAdviceByIdResponse
@@ -75,7 +75,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>For the service registration address of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</p>
+     * <p>For the service registration endpoint of this service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</p>
      * 
      * @param request the request parameters of BindAccount  BindAccountRequest
      * @return BindAccountResponse
@@ -84,12 +84,18 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>For the service registration address of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</p>
+     * <p>For the service registration address of the current service, refer to <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</p>
      * 
      * @param request the request parameters of BindDBResourceGroupWithUser  BindDBResourceGroupWithUserRequest
      * @return BindDBResourceGroupWithUserResponse
      */
     CompletableFuture<BindDBResourceGroupWithUserResponse> bindDBResourceGroupWithUser(BindDBResourceGroupWithUserRequest request);
+
+    /**
+     * @param request the request parameters of CancelOperatorTask  CancelOperatorTaskRequest
+     * @return CancelOperatorTaskResponse
+     */
+    CompletableFuture<CancelOperatorTaskResponse> cancelOperatorTask(CancelOperatorTaskRequest request);
 
     /**
      * @param request the request parameters of CancelSparkReplStatement  CancelSparkReplStatementRequest
@@ -102,7 +108,7 @@ public interface AsyncClient extends SdkAutoCloseable {
      * <ul>
      * <li>The public endpoint for the region: <code>adb.&lt;region-id&gt;.aliyuncs.com</code>. Example: <code>adb.cn-hangzhou.aliyuncs.com</code>.</li>
      * <li>The VPC endpoint for the region: <code>adb-vpc.&lt;region-id&gt;.aliyuncs.com</code>. Example: <code>adb-vpc.cn-hangzhou.aliyuncs.com</code>.<blockquote>
-     * <p>If you encounter a 409 fault when initiating requests from China (Qingdao), China (Shenzhen), China (Guangzhou), or Hong Kong (China), contact technical support.</p>
+     * <p>If you encounter a 409 fault when initiating requests in China (Qingdao), China (Shenzhen), China (Guangzhou), or Hong Kong (China), contact technical support.</p>
      * </blockquote>
      * </li>
      * </ul>
@@ -121,7 +127,7 @@ public interface AsyncClient extends SdkAutoCloseable {
      * <ul>
      * <li>Only reports with <code>CancelAvailable</code> set to <code>true</code> can be canceled.</li>
      * <li>Completed, failed, or expired reports cannot be canceled.</li>
-     * <li>If you repeatedly cancel an already canceled report, <code>Canceled</code> still returns <code>true</code>, and <code>CancelTime</code> remains the time of the first cancellation.</li>
+     * <li>If you cancel an already canceled report again, <code>Canceled</code> still returns <code>true</code>, and <code>CancelTime</code> remains the time of the first cancellation.</li>
      * <li>Reports are isolated by instance and Alibaba Cloud account.</li>
      * </ul>
      * </blockquote>
@@ -150,7 +156,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>For the service registration address of the current service, refer to <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</p>
+     * <p>For the service registration address of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</p>
      * 
      * @param request the request parameters of CheckSampleDataSet  CheckSampleDataSetRequest
      * @return CheckSampleDataSetResponse
@@ -160,9 +166,9 @@ public interface AsyncClient extends SdkAutoCloseable {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>Central public endpoint: <code>adb.aliyuncs.com</code>.</li>
-     * <li>Regional public endpoint: <code>adb.&lt;region-id&gt;.aliyuncs.com</code>. Example: <code>adb.cn-hangzhou.aliyuncs.com</code>.</li>
-     * <li>Regional VPC endpoint: <code>adb-vpc.&lt;region-id&gt;.aliyuncs.com</code>. Example: <code>adb-vpc.cn-hangzhou.aliyuncs.com</code>.</li>
+     * <li>The public endpoint for the center: <code>adb.aliyuncs.com</code>.</li>
+     * <li>The public endpoint for a region: <code>adb.&lt;region-id&gt;.aliyuncs.com</code>. Example: <code>adb.cn-hangzhou.aliyuncs.com</code>.</li>
+     * <li>The VPC endpoint for a region: <code>adb-vpc.&lt;region-id&gt;.aliyuncs.com</code>. Example: <code>adb-vpc.cn-hangzhou.aliyuncs.com</code>.</li>
      * </ul>
      * 
      * @param request the request parameters of CloseLogSyncToSLS  CloseLogSyncToSLSRequest
@@ -187,7 +193,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>For the service registration endpoint of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">service registration</a>.</p>
+     * <p>For the access address of the current service registration, refer to <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</p>
      * 
      * @param request the request parameters of CreateAccount  CreateAccountRequest
      * @return CreateAccountResponse
@@ -202,7 +208,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>For the service registration endpoint of the current service, refer to <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</p>
+     * <p>For the service registration address of this service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</p>
      * 
      * @param request the request parameters of CreateApsDatasoure  CreateApsDatasoureRequest
      * @return CreateApsDatasoureResponse
@@ -211,7 +217,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>For information about the service registration of this service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoint</a>.</p>
+     * <p>For the service registration address of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</p>
      * 
      * @param request the request parameters of CreateApsHiveJob  CreateApsHiveJobRequest
      * @return CreateApsHiveJobResponse
@@ -238,9 +244,9 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p><em>Before using this operation, make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.aliyun.com/price/product#/ads/detail/ads_pre">pricing</a>
+     * <p><em>Before you call this operation, make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.aliyun.com/price/product#/ads/detail/ads_pre">pricing</a>
      * &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/zh/zh/pricing-calculator?_p_lc=1#/">pricing</a> of AnalyticDB for MySQL.</em>* 
-     * Temporary backups and regular backups have the same pricing and backup set retention period.</p>
+     * Temporary backups and regular backups have the same pricing and backup set retention periods.</p>
      * 
      * @param request the request parameters of CreateBackup  CreateBackupRequest
      * @return CreateBackupResponse
@@ -249,7 +255,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>For the service registration endpoint of the current service, refer to <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</p>
+     * <p>For the service registration of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">Service registration</a>.</p>
      * 
      * @param request the request parameters of CreateDBCluster  CreateDBClusterRequest
      * @return CreateDBClusterResponse
@@ -258,7 +264,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>For the service registration address of the current service, refer to <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</p>
+     * <p>For the service registration endpoint of the current service, refer to <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</p>
      * 
      * @param request the request parameters of CreateDBResourceGroup  CreateDBResourceGroupRequest
      * @return CreateDBResourceGroupResponse
@@ -267,7 +273,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>For information about the endpoints of AnalyticDB for MySQL, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</p>
+     * <p>For the service registration endpoint of this service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</p>
      * 
      * @param request the request parameters of CreateElasticPlan  CreateElasticPlanRequest
      * @return CreateElasticPlanResponse
@@ -276,17 +282,17 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <h2>Request description</h2>
+     * <h2>Operation description</h2>
      * <ul>
      * <li>This operation creates a Formation Crawler metadata discovery task in an AnalyticDB for MySQL instance.</li>
-     * <li>The created task configuration is not executed immediately. You must call <code>StartFormationCrawler</code> to start the task.</li>
-     * <li>The <code>CrawlerInfo</code> field is a JSON string that contains the core configuration information of the task, such as the target database name and data source type.</li>
-     * <li>Note that some parameters, such as <code>classifiers</code> and <code>frequency</code>, require double JSON encoding.</li>
-     * <li>The database name <code>dbName</code> is automatically converted to lowercase by the server.</li>
-     * <li><code>schemaChangePolicy</code> is required. You must provide both <code>updateRule</code> and <code>deleteRule</code>.</li>
-     * <li>Use the <code>RUN_ON_DEMAND</code> scheduling mode to avoid unnecessary repeated scans.</li>
-     * <li>Make sure that the product name is <code>adb</code> and the domain name format is <code>adb.{regionId}.aliyuncs.com</code>.</li>
-     * <li>After the task is created, you must manually call <code>StartFormationCrawler</code> to trigger the first metadata discovery.</li>
+     * <li>The created task configuration is not executed immediately. You must call StartFormationCrawler to start the task.</li>
+     * <li>The CrawlerInfo field is a JSON string that contains the core configuration information of the task, such as the destination database name and data source type.</li>
+     * <li>Note that some parameters, such as classifiers and frequency, require double JSON encoding.</li>
+     * <li>The database name specified by dbName is automatically converted to lowercase by the server.</li>
+     * <li>schemaChangePolicy is required. You must specify both updateRule and deleteRule.</li>
+     * <li>Use the RUN_ON_DEMAND scheduling mode to avoid unnecessary repeated scans.</li>
+     * <li>Make sure that the product name is adb and the domain name format is adb.{regionId}.aliyuncs.com.</li>
+     * <li>After the task is created, you must manually call StartFormationCrawler to trigger the first metadata discovery.</li>
      * </ul>
      * 
      * @param request the request parameters of CreateFormationCrawler  CreateFormationCrawlerRequest
@@ -309,9 +315,9 @@ public interface AsyncClient extends SdkAutoCloseable {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>Central public endpoint: <code>adb.aliyuncs.com</code>.</li>
-     * <li>Regional public endpoint: <code>adb.&lt;region-id&gt;.aliyuncs.com</code>. Example: <code>adb.ap-southeast-1.aliyuncs.com</code>.</li>
-     * <li>Regional VPC endpoint: <code>adb-vpc.&lt;region-id&gt;.aliyuncs.com</code>. Example: <code>adb-vpc.ap-southeast-1.aliyuncs.com</code>.</li>
+     * <li>Public endpoint for the center: <code>adb.aliyuncs.com</code>.</li>
+     * <li>Public endpoint for a region: <code>adb.&lt;region-id&gt;.aliyuncs.com</code>. Example: <code>adb.cn-hangzhou.aliyuncs.com</code>.</li>
+     * <li>VPC endpoint for a region: <code>adb-vpc.&lt;region-id&gt;.aliyuncs.com</code>. Example: <code>adb-vpc.cn-hangzhou.aliyuncs.com</code>.</li>
      * </ul>
      * 
      * @param request the request parameters of CreateOssSubDirectory  CreateOssSubDirectoryRequest
@@ -327,12 +333,12 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Creates a semantic view. Before calling this operation, ensure that the following conditions are met:</p>
+     * <p>Creates a semantic view. Before you call this operation, ensure that the following conditions are met:</p>
      * <ol>
-     * <li>An ADB cluster is created. You can call DescribeDBClusters to obtain the cluster ID (DBClusterId).</li>
-     * <li>A Super database account exists in the cluster. You can call CreateAccount to create one.</li>
-     * <li>The current RAM user is bound to the database account. BindAccount only supports binding regular database accounts. If the target account is a Super account, bind the RAM user by using the RamUserList parameter of CreateAccount.</li>
-     * <li>The database specified by SchemaName already exists.</li>
+     * <li>An AnalyticDB for MySQL cluster is created. You can call the DescribeDBClusters operation to obtain the cluster ID (DBClusterId).</li>
+     * <li>A Super database account exists in the cluster. You can call the CreateAccount operation to create one.</li>
+     * <li>The current Resource Access Management (RAM) user is bound to the database account. The BindAccount operation only supports binding regular database accounts. If the target account is a Super account, use the RamUserList parameter of the CreateAccount operation to bind the RAM user.</li>
+     * <li>The database specified by SchemaName exists.</li>
      * </ol>
      * 
      * @param request the request parameters of CreateSemanticView  CreateSemanticViewRequest
@@ -343,9 +349,9 @@ public interface AsyncClient extends SdkAutoCloseable {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>Public endpoint of a region: <code>adb.&lt;region-id&gt;.aliyuncs.com</code>. Example: <code>adb.ap-southeast-1.aliyuncs.com</code>.</li>
-     * <li>VPC endpoint of a region: <code>adb-vpc.&lt;region-id&gt;.aliyuncs.com</code>. Example: <code>adb-vpc.ap-southeast-1.aliyuncs.com</code>.<blockquote>
-     * <p>If you encounter a 409 fault when sending requests from Hong Kong (China), contact technical support.</p>
+     * <li>The public endpoint for a region: <code>adb.&lt;region-id&gt;.aliyuncs.com</code>. Example: <code>adb.cn-hangzhou.aliyuncs.com</code>.</li>
+     * <li>The VPC endpoint for a region: <code>adb-vpc.&lt;region-id&gt;.aliyuncs.com</code>. Example: <code>adb-vpc.cn-hangzhou.aliyuncs.com</code>.<blockquote>
+     * <p>If you encounter a 409 fault when initiating a request from China (Qingdao), China (Shenzhen), China (Guangzhou), or Hong Kong (China), contact technical support.</p>
      * </blockquote>
      * </li>
      * </ul>
@@ -357,12 +363,12 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Compares two time windows and asynchronously generates an SQL pattern comparison report.</p>
+     * <p>Compares two time windows and asynchronously generates a SQL pattern comparison report.</p>
      * <blockquote>
      * <ul>
      * <li>The start time of each window must be earlier than the end time, and the duration must not exceed 24 hours. Select windows with the same duration and similar business cycles.</li>
      * <li>The returned <code>ReportId</code> only indicates that the request is accepted. Call <code>DescribeSqlPatternCompareReports</code> to query the report status, and query the details when <code>DetailEnabled</code> is <code>true</code>.</li>
-     * <li>Only one report can be generated for the same instance at a time.</li>
+     * <li>Only one report can be generated for an instance at a time.</li>
      * <li>The report is valid for 7 days and is isolated by instance and Alibaba Cloud account.</li>
      * </ul>
      * </blockquote>
@@ -374,7 +380,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>For the service registration endpoint of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</p>
+     * <p>For the service registration address of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</p>
      * 
      * @param request the request parameters of DeleteAccount  DeleteAccountRequest
      * @return DeleteAccountResponse
@@ -383,7 +389,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>For information about the endpoints of AnalyticDB for MySQL, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</p>
+     * <p>For the service registration address of the current service, refer to <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</p>
      * 
      * @param request the request parameters of DeleteApsDatasoure  DeleteApsDatasoureRequest
      * @return DeleteApsDatasoureResponse
@@ -392,10 +398,10 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>  Deleting backup sets is an asynchronous operation and may require 10 to 20 minutes to complete.</p>
      * <ul>
-     * <li>You can delete up to 100 backup sets at a time. If you want to delete more than 100 backup sets, call this operation twice.</li>
-     * <li>To ensure data security, the system forcibly retains one valid backup set. If you want to delete the last backup set, the system prohibits your operation.</li>
+     * <li>Deleting a backup set is an asynchronous operation. The frontend display may be delayed, and it takes about 10 to 20 minutes to take effect.</li>
+     * <li>You can delete a maximum of 100 backup sets at a time. To delete more than 100 backup sets, make multiple calls.</li>
+     * <li>To ensure data security, the system forcibly retains one valid backup set. If you attempt to delete the only remaining backup set, the API rejects the request.</li>
      * </ul>
      * 
      * @param request the request parameters of DeleteApsJob  DeleteApsJobRequest
@@ -405,7 +411,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>This API allows users to delete an existing webhook configuration by providing <code>RegionId</code>, <code>DBClusterId</code>, and <code>WebhookId</code>. Make sure that the provided parameter values are accurate to avoid deleting important settings by mistake.</p>
+     * <p>This operation deletes an existing webhook configuration by specifying the region ID, cluster ID, and webhook ID. Ensure that the parameter values are accurate to prevent accidental deletion of important settings.</p>
      * 
      * @param request the request parameters of DeleteApsWebhook  DeleteApsWebhookRequest
      * @return DeleteApsWebhookResponse
@@ -414,9 +420,9 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>  You can delete up to 100 backup sets at a time. If you want to delete more than 100 backup sets, call this operation twice.</p>
      * <ul>
-     * <li>To ensure data security, the system forcibly retains one valid backup set. If you want to delete the last backup set, the system prohibits your operation.</li>
+     * <li>You can delete up to 100 backup sets in a single call. To delete more than 100 backup sets, make multiple calls.</li>
+     * <li>To ensure data security, the system forcibly retains one valid backup set. The API rejects requests to delete the only remaining backup set.</li>
      * </ul>
      * 
      * @param request the request parameters of DeleteBackups  DeleteBackupsRequest
@@ -426,11 +432,11 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <h3><a href="#"></a></h3>
+     * <h3>Precautions</h3>
      * <ul>
-     * <li>You can delete only pay-as-you-go clusters.</li>
-     * <li>The cluster that you want to delete must be in the Running state.</li>
-     * <li>For information about the endpoints of AnalyticDB for MySQL, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</li>
+     * <li>Only pay-as-you-go clusters can be deleted.</li>
+     * <li>The cluster must be in the Running state.</li>
+     * <li>For the current service registration address, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</li>
      * </ul>
      * 
      * @param request the request parameters of DeleteDBCluster  DeleteDBClusterRequest
@@ -440,7 +446,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>For information about the endpoints of AnalyticDB for MySQL, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</p>
+     * <p>For the service registration endpoint of this service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</p>
      * 
      * @param request the request parameters of DeleteDBResourceGroup  DeleteDBResourceGroupRequest
      * @return DeleteDBResourceGroupResponse
@@ -449,7 +455,10 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>For information about the endpoints of AnalyticDB for MySQL, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</p>
+     * <ul>
+     * <li>Before you delete an elastic plan, disable it.</li>
+     * <li>For the service registration address, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</li>
+     * </ul>
      * 
      * @param request the request parameters of DeleteElasticPlan  DeleteElasticPlanRequest
      * @return DeleteElasticPlanResponse
@@ -470,7 +479,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>For the service registration endpoint of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</p>
+     * <p>For the service registration address of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</p>
      * 
      * @param request the request parameters of DeleteLakeStorage  DeleteLakeStorageRequest
      * @return DeleteLakeStorageResponse
@@ -497,10 +506,10 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>  Regional public endpoint: <code>adb.&lt;region-id&gt;.aliyuncs.com</code>. Example: <code>adb.cn-hangzhou.aliyuncs.com</code>.</p>
      * <ul>
-     * <li>Regional Virtual Private Cloud (VPC) endpoint: <code>adb-vpc.&lt;region-id&gt;.aliyuncs.com</code>. Example: <code>adb-vpc.cn-hangzhou.aliyuncs.com</code>.<blockquote>
-     * <p> If HTTP status code 409 is returned when you call this operation in the China (Qingdao), China (Shenzhen), China (Guangzhou), or China (Hong Kong) region, contact technical support.</p>
+     * <li>Public endpoint for a region: <code>adb.&lt;region-id&gt;.aliyuncs.com</code>. Example: <code>adb.cn-hangzhou.aliyuncs.com</code>.</li>
+     * <li>VPC endpoint for a region: <code>adb-vpc.&lt;region-id&gt;.aliyuncs.com</code>. Example: <code>adb-vpc.cn-hangzhou.aliyuncs.com</code>.<blockquote>
+     * <p>If you encounter a 409 fault when sending a request from China (Qingdao), China (Shenzhen), China (Guangzhou), or Hong Kong (China), contact technical support.</p>
      * </blockquote>
      * </li>
      * </ul>
@@ -512,10 +521,10 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>  Regional public endpoint: <code>adb.&lt;region-id&gt;.aliyuncs.com</code>. Example: <code>adb.cn-hangzhou.aliyuncs.com</code>.</p>
      * <ul>
-     * <li>Regional Virtual Private Cloud (VPC) endpoint: <code>adb-vpc.&lt;region-id&gt;.aliyuncs.com</code>. Example: <code>adb-vpc.cn-hangzhou.aliyuncs.com</code>.<blockquote>
-     * <p> If HTTP status code 409 is returned when you call this operation in the China (Qingdao), China (Shenzhen), China (Guangzhou), or China (Hong Kong) region, contact technical support.</p>
+     * <li>The public endpoint for a region: <code>adb.&lt;region-id&gt;.aliyuncs.com</code>. Example: <code>adb.cn-hangzhou.aliyuncs.com</code>.</li>
+     * <li>The VPC endpoint for a region: <code>adb-vpc.&lt;region-id&gt;.aliyuncs.com</code>. Example: <code>adb-vpc.cn-hangzhou.aliyuncs.com</code>.<blockquote>
+     * <p>If you encounter a 409 fault when initiating requests in China (Qingdao), China (Shenzhen), China (Guangzhou), or Hong Kong (China), contact technical support.</p>
      * </blockquote>
      * </li>
      * </ul>
@@ -527,7 +536,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Queries the performance monitoring data of a specific cluster within a specified time range based on performance parameters. The collection granularity is 30 seconds. This operation supports querying slow SQL statements and provides monitoring content such as SQL query duration, number of scanned rows, and scanned data volume.</p>
+     * <p>Queries the performance monitoring data of a specific cluster within a specified time range based on performance parameters. The collection granularity is 30 seconds. You can query slow SQL statements and view monitoring metrics such as SQL query duration, number of scanned rows, and amount of scanned data.</p>
      * 
      * @param request the request parameters of DescribeAPSADBInstances  DescribeAPSADBInstancesRequest
      * @return DescribeAPSADBInstancesResponse
@@ -721,8 +730,8 @@ public interface AsyncClient extends SdkAutoCloseable {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>SQL audit logs can be queried only when SQL Audit is enabled. Only SQL audit logs within the last 30 days can be queried. If SQL Audit is disabled and then re-enabled, only SQL audit logs generated after the re-enablement can be queried. SQL audit logs do not record <strong>INSERT INTO VALUES</strong>, <strong>REPLACE INTO VALUES</strong>, or <strong>UPSERT INTO VALUES</strong> operations.</li>
-     * <li>For the current service endpoint, see <a href="https://help.aliyun.com/document_detail/612373.html">Service endpoints</a>.</li>
+     * <li>You can query SQL audit logs only when the SQL audit feature is enabled. You can query only the SQL audit logs generated within the last 30 days. If you shutdown the SQL audit feature and then enable it again, you can query only the SQL audit logs generated after the feature is re-enabled. SQL audit logs do not record <strong>INSERT INTO VALUES</strong>, <strong>REPLACE INTO VALUES</strong>, and <strong>UPSERT INTO VALUES</strong> operations.</li>
+     * <li>For the service registration address of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</li>
      * </ul>
      * 
      * @param request the request parameters of DescribeAuditLogRecords  DescribeAuditLogRecordsRequest
@@ -744,7 +753,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>For more information about endpoints, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</p>
+     * <p>For the endpoint of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">service registration</a>.</p>
      * 
      * @param request the request parameters of DescribeBackupPolicy  DescribeBackupPolicyRequest
      * @return DescribeBackupPolicyResponse
@@ -753,7 +762,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>For the service registration address of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</p>
+     * <p>For the service registration address of the current service, refer to <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</p>
      * 
      * @param request the request parameters of DescribeBackups  DescribeBackupsRequest
      * @return DescribeBackupsResponse
@@ -786,7 +795,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>For information about the endpoints of AnalyticDB for MySQL, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</p>
+     * <p>For the service registration endpoint of the current service, refer to <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</p>
      * 
      * @param request the request parameters of DescribeClusterResourceDetail  DescribeClusterResourceDetailRequest
      * @return DescribeClusterResourceDetailResponse
@@ -795,7 +804,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>For information about the endpoints of AnalyticDB for MySQL, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</p>
+     * <p>For the service registration endpoint of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</p>
      * 
      * @param request the request parameters of DescribeClusterResourceUsage  DescribeClusterResourceUsageRequest
      * @return DescribeClusterResourceUsageResponse
@@ -804,9 +813,9 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>  Regional public endpoint: <code>adb.&lt;region-id&gt;.aliyuncs.com</code>. Example: <code>adb.cn-hangzhou.aliyuncs.com</code>.</p>
      * <ul>
-     * <li>Regional Virtual Private Cloud (VPC) endpoint: <code>adb-vpc.&lt;region-id&gt;.aliyuncs.com</code>. Example: <code>adb-vpc.cn-hangzhou.aliyuncs.com</code>.</li>
+     * <li>The public endpoint of the region: <code>adb.&lt;region-id&gt;.aliyuncs.com</code>. Example: <code>adb.cn-hangzhou.aliyuncs.com</code>.</li>
+     * <li>The VPC endpoint of the region: <code>adb-vpc.&lt;region-id&gt;.aliyuncs.com</code>. Example: <code>adb-vpc.cn-hangzhou.aliyuncs.com</code>.</li>
      * </ul>
      * 
      * @param request the request parameters of DescribeColumns  DescribeColumnsRequest
@@ -822,7 +831,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>For information about the endpoints of AnalyticDB for MySQL, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</p>
+     * <p>For the service registration address of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</p>
      * 
      * @param request the request parameters of DescribeComputeResourceUsage  DescribeComputeResourceUsageRequest
      * @return DescribeComputeResourceUsageResponse
@@ -837,7 +846,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>For the service registration address of the current service, refer to <a href="https://help.aliyun.com/document_detail/612373.html">Service registration</a>.</p>
+     * <p>For the service registration addresses of this service, see <a href="https://help.aliyun.com/document_detail/612373.html">service registration</a>.</p>
      * 
      * @param request the request parameters of DescribeDBClusterAttribute  DescribeDBClusterAttributeRequest
      * @return DescribeDBClusterAttributeResponse
@@ -865,7 +874,7 @@ public interface AsyncClient extends SdkAutoCloseable {
     /**
      * <b>description</b> :
      * <blockquote>
-     * <p>Warning: 目前该功能处于内测阶段，控制台界面展示及API调用接口尚未稳定，可能持续变化。</p>
+     * <p>Warning: This feature is in the invitational preview stage. The console interface and API operations are not yet stable and may be subject to change.</p>
      * </blockquote>
      * 
      * @param request the request parameters of DescribeDBClusterSSL  DescribeDBClusterSSLRequest
@@ -884,7 +893,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>For the service registration information of this service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoint</a>.</p>
+     * <p>For the service registration address of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</p>
      * 
      * @param request the request parameters of DescribeDBClusterStatus  DescribeDBClusterStatusRequest
      * @return DescribeDBClusterStatusResponse
@@ -938,7 +947,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>For a list of service endpoints, see <a href="https://help.aliyun.com/document_detail/612373.html">Service Endpoints</a>.</p>
+     * <p>For the service registration endpoint of the current service, refer to <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</p>
      * 
      * @param request the request parameters of DescribeDownloadRecords  DescribeDownloadRecordsRequest
      * @return DescribeDownloadRecordsResponse
@@ -947,7 +956,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>For the service registration address of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</p>
+     * <p>For the service registration endpoint of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</p>
      * 
      * @param request the request parameters of DescribeElasticPlanAttribute  DescribeElasticPlanAttributeRequest
      * @return DescribeElasticPlanAttributeResponse
@@ -956,7 +965,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>For information about the endpoints of AnalyticDB for MySQL, see Endpoints.</p>
+     * <p>For the service registration address of the current service, refer to <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</p>
      * 
      * @param request the request parameters of DescribeElasticPlanJobs  DescribeElasticPlanJobsRequest
      * @return DescribeElasticPlanJobsResponse
@@ -965,7 +974,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>For the service registration address of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</p>
+     * <p>For the service registration endpoint of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</p>
      * 
      * @param request the request parameters of DescribeElasticPlanSpecifications  DescribeElasticPlanSpecificationsRequest
      * @return DescribeElasticPlanSpecificationsResponse
@@ -974,7 +983,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>For information about the endpoints of AnalyticDB for MySQL, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</p>
+     * <p>For the service registration address of the current service, refer to <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</p>
      * 
      * @param request the request parameters of DescribeElasticPlans  DescribeElasticPlansRequest
      * @return DescribeElasticPlansResponse
@@ -1014,7 +1023,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>You can view only tasks from the last 30 days.</p>
+     * <p>Only tasks from the last 30 days can be viewed.</p>
      * 
      * @param request the request parameters of DescribeHistoryTasks  DescribeHistoryTasksRequest
      * @return DescribeHistoryTasksResponse
@@ -1134,8 +1143,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <h3><a href="#"></a></h3>
-     * <p>For information about the endpoints of AnalyticDB for MySQL, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</p>
+     * <p>For the service registration address of the current service, refer to <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</p>
      * 
      * @param request the request parameters of DescribeResourceGroupSpec  DescribeResourceGroupSpecRequest
      * @return DescribeResourceGroupSpecResponse
@@ -1262,21 +1270,21 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Performs a paged query of SQL Pattern comparison report details based on <code>MetricType</code> by using paging. Report type descriptions:</p>
+     * <p>Queries the details of an SQL pattern comparison report by using paging based on <code>MetricType</code>. Report types:</p>
      * <ul>
-     * <li>NEW: Returns Patterns that are new in time window 2. <code>MetricValues</code> returns <code>Time2</code>.</li>
-     * <li>CHANGED: Returns Patterns that exist in both time windows and have increased average values for the current metric. <code>MetricValues</code> returns <code>Avg</code>, <code>Sum</code>, and <code>Max</code>.
+     * <li>NEW: Returns patterns added at Time 2. <code>MetricValues</code> returns <code>Time2</code>.</li>
+     * <li>CHANGED: Returns patterns that exist in both time windows and have an increased average value in the current dimension. <code>MetricValues</code> returns <code>Avg</code>, <code>Sum</code>, and <code>Max</code>.
      * Metric calculation methods:</li>
-     * <li><code>Sum</code>: The sum of metric values across valid query minute buckets.</li>
-     * <li><code>Avg</code>: The average of metric values across valid query minute buckets.</li>
-     * <li><code>Max</code>: The peak metric value within a single minute bucket.
+     * <li><code>Sum</code>: The sum of metric values in valid query minute buckets.</li>
+     * <li><code>Avg</code>: The average of metric values in valid query minute buckets.</li>
+     * <li><code>Max</code>: The peak metric value in a single minute bucket.
      * Metric units:</li>
-     * <li><code>QUERY_COUNT</code>: count.</li>
-     * <li><code>CPU_COST</code>: seconds.</li>
-     * <li><code>SHUFFLE_SIZE</code>, <code>PEAK_MEMORY</code>, <code>SCAN_SIZE</code>: GB.<blockquote>
+     * <li><code>QUERY_COUNT</code>: Count.</li>
+     * <li><code>CPU_COST</code>: Seconds.</li>
+     * <li><code>SHUFFLE_SIZE</code>, <code>PEAK_MEMORY</code>, and <code>SCAN_SIZE</code>: GB.<blockquote>
      * <ul>
-     * <li>Only reports with <code>DetailEnabled</code> set to <code>true</code> can be queried for details. Reports that are incomplete, canceled, or expired cannot be queried.</li>
-     * <li>Fields ending with <code>Percent</code> are already expressed as percentages. When the time window 1 metric value is 0, <code>ChangeRatePercent</code> may not be returned and should not be treated as 0%.</li>
+     * <li>You can query the details of only reports whose <code>DetailEnabled</code> is set to <code>true</code>. You cannot query reports that are incomplete, canceled, or expired.</li>
+     * <li>Fields ending with <code>Percent</code> are already percentages. If the metric value at Time 1 is 0, <code>ChangeRatePercent</code> may not be returned and should not be considered as 0%.</li>
      * <li>Reports are isolated by instance and Alibaba Cloud account.</li>
      * </ul>
      * </blockquote>
@@ -1290,15 +1298,15 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Queries the SQL Pattern comparison reports created by the current Alibaba Cloud account for a specified instance. RAM users can query reports that belong to their parent Alibaba Cloud account.
+     * <p>Queries SQL pattern comparison reports created by the current Alibaba Cloud account for a specified instance. RAM users can query reports that belong to their Alibaba Cloud account.
      * The following pagination methods are supported:</p>
      * <ul>
-     * <li>Page number-based pagination (recommended): Use <code>PageNumber</code> and <code>PageSize</code>.</li>
-     * <li>Token-based pagination: Use <code>MaxResults</code> and <code>NextToken</code>.<blockquote>
+     * <li>Page number pagination (recommended): Use PageNumber and PageSize.</li>
+     * <li>Token pagination: Use MaxResults and NextToken.<blockquote>
      * <ul>
-     * <li>The two pagination methods cannot be used together. When you use page number-based pagination, the <code>MaxResults</code> parameter that is automatically included by the platform does not take effect.</li>
-     * <li>The list returns only unexpired reports in the <code>PENDING</code>, <code>RUNNING</code>, or <code>SUCCESS</code> state.</li>
-     * <li>Use <code>DetailEnabled</code> to determine whether report details can be queried. Use <code>CancelAvailable</code> to determine whether a report can be canceled.</li>
+     * <li>You cannot mix the two pagination methods. When you use page number pagination, the MaxResults parameter automatically added by the platform does not take effect.</li>
+     * <li>The list returns only unexpired reports in the PENDING, RUNNING, or SUCCESS state.</li>
+     * <li>You can use DetailEnabled to check whether details can be queried, and CancelAvailable to check whether the report can be canceled.</li>
      * <li>Reports are valid for 7 days and are isolated by instance and Alibaba Cloud account.</li>
      * </ul>
      * </blockquote>
@@ -1360,7 +1368,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>For the service registration endpoint of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</p>
+     * <p>For the service registration address of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</p>
      * 
      * @param request the request parameters of DescribeUserQuota  DescribeUserQuotaRequest
      * @return DescribeUserQuotaResponse
@@ -1442,9 +1450,9 @@ public interface AsyncClient extends SdkAutoCloseable {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>地域的公网接入地址：<code>adb.&lt;region-id&gt;.aliyuncs.com</code>。示例：<code>adb.cn-hangzhou.aliyuncs.com</code>。</li>
-     * <li>地域的VPC接入地址：<code>adb-vpc.&lt;region-id&gt;.aliyuncs.com</code>。示例：<code>adb-vpc.cn-hangzhou.aliyuncs.com</code>。<blockquote>
-     * <p>如果华北1（青岛）、华南1（深圳）、华南3（广州）、中国香港发起请求时，遇到409错误，请联系技术支持。</p>
+     * <li>The public endpoint for a region: <code>adb.&lt;region-id&gt;.aliyuncs.com</code>. Example: <code>adb.cn-hangzhou.aliyuncs.com</code>.</li>
+     * <li>The VPC endpoint for a region: <code>adb-vpc.&lt;region-id&gt;.aliyuncs.com</code>. Example: <code>adb-vpc.cn-hangzhou.aliyuncs.com</code>.<blockquote>
+     * <p>If you encounter a 409 error when sending requests from China (Qingdao), China (Shenzhen), China (Guangzhou), or Hong Kong (China), contact technical support.</p>
      * </blockquote>
      * </li>
      * </ul>
@@ -1467,7 +1475,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>创建知识库文件引用记录。调用前需确保当前 RAM 用户已绑定到该 ADB 实例的数据库账号，可通过 CreateAccount 的 RamUserList 参数或 BindAccount 完成绑定；未绑定时接口返回错误码 119。</p>
+     * <p>Creates a knowledge base file reference record. Before calling this operation, make sure that the current RAM user is bound to a database account of the ADB instance. You can bind the RAM user by using the RamUserList parameter of CreateAccount or by calling BindAccount. If the RAM user is not bound, the operation returns error code 119.</p>
      * 
      * @param request the request parameters of ForkKnowledgeFile  ForkKnowledgeFileRequest
      * @return ForkKnowledgeFileResponse
@@ -1526,17 +1534,47 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<GetLakeStorageResponse> getLakeStorage(GetLakeStorageRequest request);
 
     /**
+     * @param request the request parameters of GetLineageEdges  GetLineageEdgesRequest
+     * @return GetLineageEdgesResponse
+     */
+    CompletableFuture<GetLineageEdgesResponse> getLineageEdges(GetLineageEdgesRequest request);
+
+    /**
+     * @param request the request parameters of GetLineageEvidence  GetLineageEvidenceRequest
+     * @return GetLineageEvidenceResponse
+     */
+    CompletableFuture<GetLineageEvidenceResponse> getLineageEvidence(GetLineageEvidenceRequest request);
+
+    /**
+     * @param request the request parameters of GetLineageLogicalObject  GetLineageLogicalObjectRequest
+     * @return GetLineageLogicalObjectResponse
+     */
+    CompletableFuture<GetLineageLogicalObjectResponse> getLineageLogicalObject(GetLineageLogicalObjectRequest request);
+
+    /**
+     * @param request the request parameters of GetLineageObjectName  GetLineageObjectNameRequest
+     * @return GetLineageObjectNameResponse
+     */
+    CompletableFuture<GetLineageObjectNameResponse> getLineageObjectName(GetLineageObjectNameRequest request);
+
+    /**
      * <b>description</b> :
      * <ul>
-     * <li>Central public endpoint: <code>adb.aliyuncs.com</code>.</li>
-     * <li>Regional public endpoint: <code>adb.&lt;region-id&gt;.aliyuncs.com</code>. Example: <code>adb.cn-hangzhou.aliyuncs.com</code>.</li>
-     * <li>Regional VPC endpoint: <code>adb-vpc.&lt;region-id&gt;.aliyuncs.com</code>. Example: <code>adb-vpc.cn-hangzhou.aliyuncs.com</code>.</li>
+     * <li>The central public endpoint: <code>adb.aliyuncs.com</code>.</li>
+     * <li>The public endpoint for a region: <code>adb.&lt;region-id&gt;.aliyuncs.com</code>. Example: <code>adb.cn-hangzhou.aliyuncs.com</code>.</li>
+     * <li>The VPC endpoint for a region: <code>adb-vpc.&lt;region-id&gt;.aliyuncs.com</code>. Example: <code>adb-vpc.cn-hangzhou.aliyuncs.com</code>.</li>
      * </ul>
      * 
      * @param request the request parameters of GetLogSyncToSLS  GetLogSyncToSLSRequest
      * @return GetLogSyncToSLSResponse
      */
     CompletableFuture<GetLogSyncToSLSResponse> getLogSyncToSLS(GetLogSyncToSLSRequest request);
+
+    /**
+     * @param request the request parameters of GetOperatorTask  GetOperatorTaskRequest
+     * @return GetOperatorTaskResponse
+     */
+    CompletableFuture<GetOperatorTaskResponse> getOperatorTask(GetOperatorTaskRequest request);
 
     /**
      * @param request the request parameters of GetSemanticView  GetSemanticViewRequest
@@ -1873,13 +1911,19 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Queries the list of configured webhooks for a specified database cluster based on RegionId, DBClusterId, and the optional JobType parameter. The JobType parameter specifies the task type, such as SLS or OSS export tasks. If JobType is specified, only webhooks associated with the specified task type are returned. If JobType is not specified, webhooks of all types are returned.
-     * Note: Ensure that the RegionId and DBClusterId values you provide are correct. Otherwise, the webhook information may not be retrieved.</p>
+     * <p>Retrieves a list of configured webhooks based on <code>RegionId</code>, <code>DBClusterId</code>, and the optional <code>JobType</code>. The <code>JobType</code> parameter specifies the task type, such as an SLS or OSS export task. If this parameter is provided, webhooks related to the specified task type are returned. If this parameter is not provided, webhooks of all types are returned.
+     * Note: Ensure that the <code>RegionId</code> and <code>DBClusterId</code> you provide are correct. Otherwise, the webhook information may not be retrieved correctly.</p>
      * 
      * @param request the request parameters of ListApsWebhook  ListApsWebhookRequest
      * @return ListApsWebhookResponse
      */
     CompletableFuture<ListApsWebhookResponse> listApsWebhook(ListApsWebhookRequest request);
+
+    /**
+     * @param request the request parameters of ListEdgeEvidence  ListEdgeEvidenceRequest
+     * @return ListEdgeEvidenceResponse
+     */
+    CompletableFuture<ListEdgeEvidenceResponse> listEdgeEvidence(ListEdgeEvidenceRequest request);
 
     /**
      * @param request the request parameters of ListKnowledgeFiles  ListKnowledgeFilesRequest
@@ -1913,7 +1957,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>For the endpoints of the service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</p>
+     * <p>For the service registration address of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</p>
      * 
      * @param request the request parameters of ListSemanticViewNames  ListSemanticViewNamesRequest
      * @return ListSemanticViewNamesResponse
@@ -2122,10 +2166,10 @@ public interface AsyncClient extends SdkAutoCloseable {
      * <b>description</b> :
      * <h3>Precautions</h3>
      * <ul>
-     * <li>During scaling, the <code>submit job</code> command for submitting asynchronous tasks is disabled. If your business relies on this feature, execute the scaling operation during off-peak hours based on your business requirements.</li>
-     * <li>Scaling operations redistribute and migrate data. The migration duration is proportional to the data volume, and services are not interrupted during scaling. When you scale down a cluster from large specifications to small specifications, data migration typically takes several hours or even dozens of hours. Exercise caution when scaling down clusters with large data volumes.</li>
-     * <li>If the cluster has built-in datasets loaded, ensure that the cluster has at least 24 ACUs of reserved storage resources when you scale down the cluster. Otherwise, the built-in datasets become unavailable.</li>
-     * <li>Transient connections may occur when the scaling operation is about to complete. Execute scaling operations during off-peak hours or ensure that your applications have an automatic reconnection mechanism.</li>
+     * <li>During scale-out or scale-in, the <code>submit job</code> operation for submitting asynchronous tasks is prohibited. If your business relies on this feature, execute the scaling operation during off-peak hours based on your business requirements.</li>
+     * <li>Scaling operations trigger data redistribution and migration. The migration duration is proportional to the data volume, and services are not interrupted during the scaling process. When you scale down a cluster from a large specification to a small specification, data migration typically takes several hours or even dozens of hours. Exercise caution when scaling down clusters with a large amount of data.</li>
+     * <li>If the cluster has built-in datasets loaded, ensure that the cluster has at least 24 ACUs of reserved storage resources during scale-in. Otherwise, the built-in datasets become unavailable.</li>
+     * <li>Transient disconnections may occur when the scaling operation is about to complete. Perform scaling operations during off-peak hours or ensure that your applications have an automatic reconnection mechanism.</li>
      * <li>You cannot change a Data Lakehouse Edition cluster to a Data Warehouse Edition cluster. You can change a Data Warehouse Edition cluster to a Data Lakehouse Edition cluster. For more information, see Change a Data Warehouse Edition cluster to a Data Lakehouse Edition cluster.</li>
      * <li>For the endpoint of the current service, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</li>
      * </ul>
@@ -2237,9 +2281,9 @@ public interface AsyncClient extends SdkAutoCloseable {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>Central public endpoint: <code>adb.aliyuncs.com</code>.</li>
-     * <li>Regional public endpoint: <code>adb.&lt;region-id&gt;.aliyuncs.com</code>. Example: <code>adb.cn-hangzhou.aliyuncs.com</code>.</li>
-     * <li>Regional VPC endpoint: <code>adb-vpc.&lt;region-id&gt;.aliyuncs.com</code>. Example: <code>adb-vpc.cn-hangzhou.aliyuncs.com</code>.</li>
+     * <li>The central public endpoint: <code>adb.aliyuncs.com</code>.</li>
+     * <li>The public endpoint for a region: <code>adb.&lt;region-id&gt;.aliyuncs.com</code>. Example: <code>adb.cn-hangzhou.aliyuncs.com</code>.</li>
+     * <li>The VPC endpoint for a region: <code>adb-vpc.&lt;region-id&gt;.aliyuncs.com</code>. Example: <code>adb-vpc.cn-hangzhou.aliyuncs.com</code>.</li>
      * </ul>
      * 
      * @param request the request parameters of OpenLogSyncToSLS  OpenLogSyncToSLSRequest
@@ -2398,6 +2442,12 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<StopFormationCrawlerResponse> stopFormationCrawler(StopFormationCrawlerRequest request);
 
     /**
+     * @param request the request parameters of SubmitOperatorTask  SubmitOperatorTaskRequest
+     * @return SubmitOperatorTaskResponse
+     */
+    CompletableFuture<SubmitOperatorTaskResponse> submitOperatorTask(SubmitOperatorTaskRequest request);
+
+    /**
      * <b>description</b> :
      * <p>提交结果集导出任务。调用前须先调用 ConfigureResultExport 配置导出目标（SLS 或 OSS），否则接口返回 APS.NotExists 错误。</p>
      * 
@@ -2483,6 +2533,12 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return UpdateFormationCrawlerScheduleStateResponse
      */
     CompletableFuture<UpdateFormationCrawlerScheduleStateResponse> updateFormationCrawlerScheduleState(UpdateFormationCrawlerScheduleStateRequest request);
+
+    /**
+     * @param request the request parameters of UpdateKnowledgeFileTitle  UpdateKnowledgeFileTitleRequest
+     * @return UpdateKnowledgeFileTitleResponse
+     */
+    CompletableFuture<UpdateKnowledgeFileTitleResponse> updateKnowledgeFileTitle(UpdateKnowledgeFileTitleRequest request);
 
     /**
      * <b>description</b> :

@@ -296,7 +296,7 @@ public class CreateMaterializedViewRecommendRequest extends Request {
         }
 
         /**
-         * <p>The minimum number of patterns that can be accelerated.</p>
+         * <p>The minimum number of accelerable patterns.</p>
          * 
          * <strong>example:</strong>
          * <p>5</p>
@@ -356,7 +356,7 @@ public class CreateMaterializedViewRecommendRequest extends Request {
         }
 
         /**
-         * <p>The scan time range. Unit: days. Default value: 3.</p>
+         * <p>The time range to scan, in days. Default value: 3.</p>
          * 
          * <strong>example:</strong>
          * <p>3</p>
@@ -368,7 +368,7 @@ public class CreateMaterializedViewRecommendRequest extends Request {
         }
 
         /**
-         * <p>Valid only when SchedulingPolicy is set to weekly. Valid values:</p>
+         * <p>The days of the week when the task is scheduled. This parameter takes effect only when SchedulingPolicy is set to weekly. Valid values:</p>
          * <ul>
          * <li>Monday</li>
          * <li>Tuesday</li>
@@ -378,7 +378,7 @@ public class CreateMaterializedViewRecommendRequest extends Request {
          * <li>Saturday</li>
          * <li>Sunday</li>
          * </ul>
-         * <p>Separate multiple days with commas.</p>
+         * <p>Separate multiple days with commas (,).</p>
          * 
          * <strong>example:</strong>
          * <p>Monday;Wednesday</p>
@@ -390,9 +390,11 @@ public class CreateMaterializedViewRecommendRequest extends Request {
         }
 
         /**
-         * <p>The recommendation policy. Valid values:</p>
-         * <p>daily: scheduled on a daily basis.</p>
-         * <p>weekly: scheduled on a weekly basis.</p>
+         * <p>The scheduling policy. Valid values:</p>
+         * <ul>
+         * <li>daily: Scheduled daily.</li>
+         * <li>weekly: Scheduled weekly.</li>
+         * </ul>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -417,7 +419,7 @@ public class CreateMaterializedViewRecommendRequest extends Request {
         }
 
         /**
-         * <p>The execution time of the task. Format: HH:MM:SS.</p>
+         * <p>The execution time of the task. Specify the time in the HH:MM:SS format.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

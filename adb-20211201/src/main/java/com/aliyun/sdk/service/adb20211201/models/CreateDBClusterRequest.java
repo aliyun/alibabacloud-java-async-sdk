@@ -109,6 +109,14 @@ public class CreateDBClusterRequest extends Request {
     private String restoreType;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("RoutingControllerNodeCountPaid")
+    private String routingControllerNodeCountPaid;
+
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("RoutingControllerNodeSize")
+    private String routingControllerNodeSize;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("SecondaryVSwitchId")
     private String secondaryVSwitchId;
 
@@ -171,6 +179,8 @@ public class CreateDBClusterRequest extends Request {
         this.resourceGroupId = builder.resourceGroupId;
         this.restoreToTime = builder.restoreToTime;
         this.restoreType = builder.restoreType;
+        this.routingControllerNodeCountPaid = builder.routingControllerNodeCountPaid;
+        this.routingControllerNodeSize = builder.routingControllerNodeSize;
         this.secondaryVSwitchId = builder.secondaryVSwitchId;
         this.secondaryZoneId = builder.secondaryZoneId;
         this.sourceDbClusterId = builder.sourceDbClusterId;
@@ -350,6 +360,20 @@ public class CreateDBClusterRequest extends Request {
     }
 
     /**
+     * @return routingControllerNodeCountPaid
+     */
+    public String getRoutingControllerNodeCountPaid() {
+        return this.routingControllerNodeCountPaid;
+    }
+
+    /**
+     * @return routingControllerNodeSize
+     */
+    public String getRoutingControllerNodeSize() {
+        return this.routingControllerNodeSize;
+    }
+
+    /**
      * @return secondaryVSwitchId
      */
     public String getSecondaryVSwitchId() {
@@ -435,6 +459,8 @@ public class CreateDBClusterRequest extends Request {
         private String resourceGroupId; 
         private String restoreToTime; 
         private String restoreType; 
+        private String routingControllerNodeCountPaid; 
+        private String routingControllerNodeSize; 
         private String secondaryVSwitchId; 
         private String secondaryZoneId; 
         private String sourceDbClusterId; 
@@ -473,6 +499,8 @@ public class CreateDBClusterRequest extends Request {
             this.resourceGroupId = request.resourceGroupId;
             this.restoreToTime = request.restoreToTime;
             this.restoreType = request.restoreType;
+            this.routingControllerNodeCountPaid = request.routingControllerNodeCountPaid;
+            this.routingControllerNodeSize = request.routingControllerNodeSize;
             this.secondaryVSwitchId = request.secondaryVSwitchId;
             this.secondaryZoneId = request.secondaryZoneId;
             this.sourceDbClusterId = request.sourceDbClusterId;
@@ -509,10 +537,8 @@ public class CreateDBClusterRequest extends Request {
         }
 
         /**
-         * <p>The ID of the backup set used for restoration.</p>
-         * <blockquote>
-         * <p>You can call the <a href="https://help.aliyun.com/document_detail/612318.html">DescribeBackups</a> operation to query the backup sets of the cluster.</p>
-         * </blockquote>
+         * <p>The ID of the backup set used for restoration.
+         * You can call the <a href="https://help.aliyun.com/document_detail/612318.html">DescribeBackups</a> operation to query the backup sets of the cluster.</p>
          * 
          * <strong>example:</strong>
          * <p>1880808684</p>
@@ -524,10 +550,8 @@ public class CreateDBClusterRequest extends Request {
         }
 
         /**
-         * <p>The region of the source cluster.</p>
-         * <blockquote>
-         * <p>This parameter is required for cross-region cloning.</p>
-         * </blockquote>
+         * <p>The region of the source cluster.
+         * This parameter is required for cross-region cloning.</p>
          * 
          * <strong>example:</strong>
          * <p>cn-beijing</p>
@@ -539,10 +563,7 @@ public class CreateDBClusterRequest extends Request {
         }
 
         /**
-         * <p>The reserved compute resources. Valid values: 0 ACU to 4096 ACU, in steps of 16 ACU. 1 ACU is approximately equal to 1 core and 4 GB of memory.</p>
-         * <blockquote>
-         * <p>You must include the unit when you specify this parameter.</p>
-         * </blockquote>
+         * <p>The reserved computing resources. Valid values: 0 ACU to 4096 ACU. Step: 16. 1 ACU is approximately equal to 1 core and 4 GB of memory. Specify the unit when you set this parameter.</p>
          * 
          * <strong>example:</strong>
          * <p>16ACU</p>
@@ -607,7 +628,7 @@ public class CreateDBClusterRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to allocate all reserved compute resources to the default resource group (user_default). Valid values:</p>
+         * <p>Specifies whether to allocate all reserved computing resources to the default resource group (user_default). Valid values:</p>
          * <ul>
          * <li><strong>true</strong> (default): yes.</li>
          * <li><strong>false</strong>: no.</li>
@@ -639,10 +660,8 @@ public class CreateDBClusterRequest extends Request {
         }
 
         /**
-         * <p>The ID of the key used to encrypt cloud disk data.</p>
-         * <blockquote>
-         * <p>This parameter is used only when cloud disk encryption is enabled for the AnalyticDB for MySQL cluster.</p>
-         * </blockquote>
+         * <p>The ID of the key used to encrypt cloud disk data.
+         * This parameter is used only when cloud disk encryption is enabled for the AnalyticDB for MySQL cluster.</p>
          * 
          * <strong>example:</strong>
          * <p>e1935511-cf88-1123-a0f8-1be8d251****</p>
@@ -674,10 +693,8 @@ public class CreateDBClusterRequest extends Request {
          * <p>The subscription period of the subscription cluster. Valid values:</p>
          * <ul>
          * <li><strong>Year</strong>: yearly subscription.</li>
-         * <li><strong>Month</strong>: monthly subscription.<blockquote>
-         * <p>This parameter is required when PayType is set to <strong>Prepaid</strong>.</p>
-         * </blockquote>
-         * </li>
+         * <li><strong>Month</strong>: monthly subscription.
+         * This parameter is required when PayType is set to <strong>Prepaid</strong>.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -709,10 +726,8 @@ public class CreateDBClusterRequest extends Request {
          * <p>The product edition. Valid values:</p>
          * <ul>
          * <li><strong>BasicVersion</strong>: Basic Edition.</li>
-         * <li><strong>EnterpriseVersion</strong>: Enterprise Edition.<blockquote>
-         * <p>This parameter is required only when ProductForm is set to IntegrationForm.</p>
-         * </blockquote>
-         * </li>
+         * <li><strong>EnterpriseVersion</strong>: Enterprise Edition.
+         * This parameter is required only when ProductForm is set to IntegrationForm.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -725,10 +740,7 @@ public class CreateDBClusterRequest extends Request {
         }
 
         /**
-         * <p>The region ID.</p>
-         * <blockquote>
-         * <p>You can call the <a href="https://help.aliyun.com/document_detail/454314.html">DescribeRegions</a> operation to query the region ID of a specified Data Lakehouse Edition cluster.</p>
-         * </blockquote>
+         * <p>The region ID. You can call the <a href="https://help.aliyun.com/document_detail/454314.html">DescribeRegions</a> operation to query the region ID of a specified Data Lakehouse Edition cluster.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -743,11 +755,9 @@ public class CreateDBClusterRequest extends Request {
         /**
          * <p>The number of reserved nodes. </p>
          * <ul>
-         * <li>For Enterprise Edition, the default value is 3, and the step size is 3.</li>
-         * <li>For Basic Edition, the default value is 1.<blockquote>
-         * <p>This parameter is required only when ProductForm is set to IntegrationForm.</p>
-         * </blockquote>
-         * </li>
+         * <li>For Enterprise Edition, the default value is 3 and the step is 3.</li>
+         * <li>For Basic Edition, the default value is 1.
+         * This parameter is required only when ProductForm is set to IntegrationForm.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -812,10 +822,32 @@ public class CreateDBClusterRequest extends Request {
         }
 
         /**
-         * <p>The ID of the secondary vSwitch.</p>
-         * <blockquote>
-         * <p>The value of this parameter cannot be the same as the value of the VSwitchId parameter.</p>
-         * </blockquote>
+         * <p>The number of purchased routing controller (RC) nodes. Pass an integer string with a value from 1 to 128. This parameter is required when public cloud customers purchase instances that support RC purchases, and must be passed together with RoutingControllerNodeSize.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2</p>
+         */
+        public Builder routingControllerNodeCountPaid(String routingControllerNodeCountPaid) {
+            this.putQueryParameter("RoutingControllerNodeCountPaid", routingControllerNodeCountPaid);
+            this.routingControllerNodeCountPaid = routingControllerNodeCountPaid;
+            return this;
+        }
+
+        /**
+         * <p>The specifications of a single routing controller (RC) node. Unit: ACU. Pass a pure numeric string, such as 4 for 4 ACUs. The available specifications are subject to the sales configurations in the target region. This parameter is required when public cloud customers purchase instances that support RC purchases, and must be passed together with RoutingControllerNodeCountPaid.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>4</p>
+         */
+        public Builder routingControllerNodeSize(String routingControllerNodeSize) {
+            this.putQueryParameter("RoutingControllerNodeSize", routingControllerNodeSize);
+            this.routingControllerNodeSize = routingControllerNodeSize;
+            return this;
+        }
+
+        /**
+         * <p>The ID of the secondary vSwitch.
+         * The value of this parameter cannot be the same as the value of the VSwitchId parameter.</p>
          * 
          * <strong>example:</strong>
          * <p>vsw-bp1aadw9k19x451gx****</p>
@@ -827,10 +859,8 @@ public class CreateDBClusterRequest extends Request {
         }
 
         /**
-         * <p>The ID of the secondary zone.</p>
-         * <blockquote>
-         * <p>The value of this parameter cannot be the same as the value of the ZoneId parameter.</p>
-         * </blockquote>
+         * <p>The ID of the secondary zone.
+         * The value of this parameter cannot be the same as the value of the ZoneId parameter.</p>
          * 
          * <strong>example:</strong>
          * <p>cn-beijing-h</p>
@@ -842,7 +872,7 @@ public class CreateDBClusterRequest extends Request {
         }
 
         /**
-         * <p>The source instance ID of the AnalyticDB for MySQL Data Warehouse Edition cluster. If you specify this parameter, you can recover the Data Lakehouse Edition cluster from the Data Warehouse Edition cluster.</p>
+         * <p>The source instance ID of the AnalyticDB for MySQL Data Warehouse Edition cluster. If you specify this parameter, a Data Lakehouse Edition cluster is recovered from the Data Warehouse Edition cluster.</p>
          * 
          * <strong>example:</strong>
          * <p>amv-bp1r053byu48p****</p>
@@ -854,10 +884,7 @@ public class CreateDBClusterRequest extends Request {
         }
 
         /**
-         * <p>The reserved storage resources. Valid values: 0 ACU to 2064 ACU, in steps of 24 ACU. 1 ACU is approximately equal to 1 core and 4 GB of memory.</p>
-         * <blockquote>
-         * <p>You must include the unit when you specify this parameter.</p>
-         * </blockquote>
+         * <p>The reserved storage resources. Valid values: 0 ACU to 2064 ACU. Step: 24. 1 ACU is approximately equal to 1 core and 4 GB of memory. Specify the unit when you set this parameter.</p>
          * 
          * <strong>example:</strong>
          * <p>24ACU</p>
@@ -880,11 +907,9 @@ public class CreateDBClusterRequest extends Request {
         /**
          * <p>The subscription duration of the subscription cluster. Valid values:</p>
          * <ul>
-         * <li>When <strong>Period</strong> is set to Year, valid values are 1 to 3.</li>
-         * <li>When <strong>Period</strong> is set to Month, valid values are 1 to 9.<blockquote>
-         * <p>This parameter is required when PayType is set to <strong>Prepaid</strong>.</p>
-         * </blockquote>
-         * </li>
+         * <li>If <strong>Period</strong> is set to Year, valid values are 1 to 3.</li>
+         * <li>If <strong>Period</strong> is set to Month, valid values are 1 to 9.
+         * This parameter is required when PayType is set to <strong>Prepaid</strong>.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -923,10 +948,7 @@ public class CreateDBClusterRequest extends Request {
         }
 
         /**
-         * <p>The zone ID.</p>
-         * <blockquote>
-         * <p>You can call the <a href="https://help.aliyun.com/document_detail/454314.html">DescribeRegions</a> operation to query the zone ID of a specified Data Lakehouse Edition cluster.</p>
-         * </blockquote>
+         * <p>The zone ID. You can call the <a href="https://help.aliyun.com/document_detail/454314.html">DescribeRegions</a> operation to query the zone ID of a specified Data Lakehouse Edition cluster.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -998,10 +1020,8 @@ public class CreateDBClusterRequest extends Request {
             } 
 
             /**
-             * <p>The tag key. You can use tags to filter the cluster list. You can specify up to 20 tag key-value pairs. The number N in each tag pair must be unique and must be a consecutive integer starting from 1. The value of <code>Tag.N.Key</code> corresponds to <code>Tag.N.Value</code>.</p>
-             * <blockquote>
-             * <p>The tag key can be up to 64 characters in length and cannot start with <code>aliyun</code>, <code>acs:</code>, <code>http://</code>, or <code>https://</code>.</p>
-             * </blockquote>
+             * <p>The tag key. You can use tags to filter the cluster list. You can specify up to 20 tag key-value pairs. The number N in each tag pair must be unique and must be a consecutive integer starting from 1. The value of Tag.N.Key corresponds to Tag.N.Value.
+             * The tag key can be up to 64 characters in length and cannot start with <code>aliyun</code>, <code>acs:</code>, <code>http://</code>, or <code>https://</code>.</p>
              * 
              * <strong>example:</strong>
              * <p>testkey1</p>
@@ -1012,10 +1032,8 @@ public class CreateDBClusterRequest extends Request {
             }
 
             /**
-             * <p>The tag value. You can use tags to filter the cluster list. You can specify up to 20 tag key-value pairs. The number N in each tag pair must be unique and must be a consecutive integer starting from 1. The value of <code>Tag.N.Key</code> corresponds to <code>Tag.N.Value</code>.</p>
-             * <blockquote>
-             * <p>The tag value can be up to 64 characters in length and cannot start with <code>aliyun</code>, <code>acs:</code>, <code>http://</code>, or <code>https://</code>.</p>
-             * </blockquote>
+             * <p>The tag value. You can use tags to filter the cluster list. You can specify up to 20 tag key-value pairs. The number N in each tag pair must be unique and must be a consecutive integer starting from 1. The value of Tag.N.Key corresponds to Tag.N.Value.
+             * The tag value can be up to 64 characters in length and cannot start with <code>aliyun</code>, <code>acs:</code>, <code>http://</code>, or <code>https://</code>.</p>
              * 
              * <strong>example:</strong>
              * <p>test1</p>

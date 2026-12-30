@@ -89,7 +89,7 @@ public class DescribeResourceGroupSpecRequest extends Request {
         } 
 
         /**
-         * <p>The Enterprise Edition, Basic Edition, or Data Lakehouse Edition cluster ID.</p>
+         * <p>The ID of the Enterprise Edition, Basic Edition, or Data Lakehouse Edition cluster.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -102,9 +102,9 @@ public class DescribeResourceGroupSpecRequest extends Request {
         }
 
         /**
-         * <p>The region ID of the cluster.</p>
+         * <p>The region ID.</p>
          * <blockquote>
-         * <p> You can call the <a href="https://help.aliyun.com/document_detail/143074.html">DescribeRegions</a> operation to query the most recent region list.</p>
+         * <p>You can call the <a href="https://help.aliyun.com/document_detail/143074.html">DescribeRegions</a> operation to query the regions and zones supported by AnalyticDB for MySQL, including region IDs.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>

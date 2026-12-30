@@ -102,9 +102,7 @@ public class GetLakeStorageRequest extends Request {
          * <p>The instance ID.</p>
          * 
          * <strong>example:</strong>
-         * <ul>
-         * <li></li>
-         * </ul>
+         * <p>adb-lake-cn-hangzhou-1a1aaaa11a</p>
          */
         public Builder lakeStorageId(String lakeStorageId) {
             this.putQueryParameter("LakeStorageId", lakeStorageId);

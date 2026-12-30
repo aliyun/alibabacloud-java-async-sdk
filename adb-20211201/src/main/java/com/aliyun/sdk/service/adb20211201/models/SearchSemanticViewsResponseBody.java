@@ -67,7 +67,7 @@ public class SearchSemanticViewsResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The response data body.</p>
+         * <p>The response body.</p>
          */
         public Builder data(java.util.List<SemanticViewModel> data) {
             this.data = data;

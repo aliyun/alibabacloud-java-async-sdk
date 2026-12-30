@@ -247,9 +247,7 @@ public class CreateApsDatasoureRequest extends Request {
          * <p>The Databricks data source information.</p>
          * 
          * <strong>example:</strong>
-         * <ul>
-         * <li></li>
-         * </ul>
+         * <p>{&quot;WorkspaceURL&quot;:&quot;<a href="https://workspace.example.com%22%7D">https://workspace.example.com&quot;}</a></p>
          */
         public Builder databricksInfo(DatabricksInfo databricksInfo) {
             String databricksInfoShrink = shrink(databricksInfo, "DatabricksInfo", "json");
@@ -348,12 +346,7 @@ public class CreateApsDatasoureRequest extends Request {
         }
 
         /**
-         * <p>The PolarDB-X data source information.</p>
-         * 
-         * <strong>example:</strong>
-         * <ul>
-         * <li></li>
-         * </ul>
+         * <p><strong>[Deprecated]</strong> The PolarDB-X data source information. This parameter is not required.</p>
          */
         public Builder polarDBXInfo(PolarDBXInfo polarDBXInfo) {
             String polarDBXInfoShrink = shrink(polarDBXInfo, "PolarDBXInfo", "json");
@@ -464,7 +457,7 @@ public class CreateApsDatasoureRequest extends Request {
              * <p>The access token.</p>
              * 
              * <strong>example:</strong>
-             * <hr>
+             * <p>example****token</p>
              */
             public Builder accessToken(String accessToken) {
                 this.accessToken = accessToken;
@@ -475,7 +468,7 @@ public class CreateApsDatasoureRequest extends Request {
              * <p>The workspace URL.</p>
              * 
              * <strong>example:</strong>
-             * <p>xxxxx</p>
+             * <p><a href="https://workspace.example.com">https://workspace.example.com</a></p>
              */
             public Builder workspaceURL(String workspaceURL) {
                 this.workspaceURL = workspaceURL;
@@ -584,7 +577,7 @@ public class CreateApsDatasoureRequest extends Request {
              * <p>The instance ID.</p>
              * 
              * <strong>example:</strong>
-             * <hr>
+             * <p>c-1234567890abcdef</p>
              */
             public Builder clusterId(String clusterId) {
                 this.clusterId = clusterId;
@@ -592,10 +585,10 @@ public class CreateApsDatasoureRequest extends Request {
             }
 
             /**
-             * <p>The host configuration.</p>
+             * <p>The IP address and hostname mapping for the Hive data source. Separate the IP address and hostname in each pair with a space, and separate multiple pairs with commas. Replace the IP address and hostname in the example with actual values.</p>
              * 
              * <strong>example:</strong>
-             * <hr>
+             * <p>192.0.2.10 hive-master.example.com,192.0.2.11 hive-worker.example.com</p>
              */
             public Builder hostConfig(String hostConfig) {
                 this.hostConfig = hostConfig;
@@ -606,7 +599,7 @@ public class CreateApsDatasoureRequest extends Request {
              * <p>The metastore endpoint.</p>
              * 
              * <strong>example:</strong>
-             * <hr>
+             * <p>thrift://metastore.example.com:9083</p>
              */
             public Builder metaStoreUri(String metaStoreUri) {
                 this.metaStoreUri = metaStoreUri;
@@ -904,10 +897,10 @@ public class CreateApsDatasoureRequest extends Request {
             }
 
             /**
-             * <p>The private custom RDS endpoint.</p>
+             * <p>The connection endpoint of the PolarDB for MySQL data source, in the format of jdbc:polar://<hostname>:<port>. Replace the hostname and port in the example with actual values.</p>
              * 
              * <strong>example:</strong>
-             * <hr>
+             * <p>jdbc:polar://polardb-mysql.example.com:3306</p>
              */
             public Builder connectUrl(String connectUrl) {
                 this.connectUrl = connectUrl;
@@ -1016,7 +1009,7 @@ public class CreateApsDatasoureRequest extends Request {
             } 
 
             /**
-             * <p>The OceanBase cluster ID.</p>
+             * <p><strong>[Deprecated]</strong> The PolarDB-X instance ID. This parameter is not required.</p>
              * 
              * <strong>example:</strong>
              * <ul>
@@ -1140,10 +1133,10 @@ public class CreateApsDatasoureRequest extends Request {
             } 
 
             /**
-             * <p>The endpoint of the read-only instance.</p>
+             * <p>The connection endpoint of the ApsaraDB RDS for MySQL read-only instance, in the format of jdbc:mysql://<hostname>:<port>. Replace the hostname and port in the example with actual values.</p>
              * 
              * <strong>example:</strong>
-             * <hr>
+             * <p>jdbc:mysql://rds-mysql.example.com:3306</p>
              */
             public Builder connectUrl(String connectUrl) {
                 this.connectUrl = connectUrl;
@@ -1342,7 +1335,7 @@ public class CreateApsDatasoureRequest extends Request {
              * <p>The cross-account UID.</p>
              * 
              * <strong>example:</strong>
-             * <p>xxxx</p>
+             * <p>1234567890123456</p>
              */
             public Builder acrossUid(String acrossUid) {
                 this.acrossUid = acrossUid;
@@ -1372,7 +1365,7 @@ public class CreateApsDatasoureRequest extends Request {
             }
 
             /**
-             * <p>The Simple Log Service (SLS) Logstore.</p>
+             * <p>The SLS Logstore name.</p>
              * 
              * <strong>example:</strong>
              * <p>test-store</p>

@@ -67,7 +67,7 @@ public class GenerateSqlBySemanticSqlResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The returned data.</p>
+         * <p>The response data.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -157,7 +157,7 @@ public class GenerateSqlBySemanticSqlResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The error message returned when the task fails to be created.</p>
+             * <p>The error message returned when task creation fails.</p>
              * 
              * <strong>example:</strong>
              * <p>Failed to rewrite semantic SQL: Ambiguous path from &quot;lineitem&quot; to &quot;nation&quot;. Multiple paths found</p>
@@ -168,7 +168,7 @@ public class GenerateSqlBySemanticSqlResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The generated executable SQL statement.</p>
+             * <p>The generated executable SQL.</p>
              * 
              * <strong>example:</strong>
              * <p>select sum(amount) from orders</p>

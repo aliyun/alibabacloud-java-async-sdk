@@ -158,7 +158,7 @@ public class ListLakeStoragesResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The HTTP status code or the error code.</p>
+         * <p>The API status code or POP error code.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -169,7 +169,7 @@ public class ListLakeStoragesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The response code. The status code 200 indicates that the request was successful.</p>
+         * <p>The HTTP status code returned by the request. A status code of 200 indicates that the request was successful.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -180,12 +180,10 @@ public class ListLakeStoragesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The queried lake storages.</p>
+         * <p>The array of returned example directories.</p>
          * 
          * <strong>example:</strong>
-         * <ul>
-         * <li></li>
-         * </ul>
+         * <p>[{&quot;Description&quot;:&quot;Sample lake storage&quot;}]</p>
          */
         public Builder items(java.util.List<Items> items) {
             this.items = items;
@@ -193,10 +191,10 @@ public class ListLakeStoragesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The returned message. Valid values:</p>
+         * <p>The additional information about the call result. Valid values:</p>
          * <ul>
-         * <li>If the request was successful, a success message is returned.****</li>
-         * <li>If the request failed, an error message is returned.</li>
+         * <li><strong>Ok</strong>: The request was successful.                                </li>
+         * <li>Specific error code: An exception occurred during the request.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -208,7 +206,7 @@ public class ListLakeStoragesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The token that is used for paging when the number of results is greater than the value of MaxResults.</p>
+         * <p>The pagination token used when the total number of results exceeds MaxResults.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -241,10 +239,10 @@ public class ListLakeStoragesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the dry run succeeds. Valid values:</p>
+         * <p>The precheck result. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong></li>
-         * <li><strong>false</strong></li>
+         * <li><strong>success</strong>: The check passed.</li>
+         * <li><strong>false</strong>: The check failed.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -256,7 +254,7 @@ public class ListLakeStoragesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of entries returned.</p>
+         * <p>The total number of records.</p>
          * 
          * <strong>example:</strong>
          * <p>30</p>
@@ -351,12 +349,10 @@ public class ListLakeStoragesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The database account ID.</p>
+             * <p>The account ID.</p>
              * 
              * <strong>example:</strong>
-             * <ul>
-             * <li></li>
-             * </ul>
+             * <p>1234567890123456</p>
              */
             public Builder account(String account) {
                 this.account = account;
@@ -364,7 +360,7 @@ public class ListLakeStoragesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The read permissions.</p>
+             * <p>The read permission.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -375,12 +371,10 @@ public class ListLakeStoragesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the database account.</p>
+             * <p>The account type.</p>
              * 
              * <strong>example:</strong>
-             * <ul>
-             * <li></li>
-             * </ul>
+             * <p>CUSTOMER</p>
              */
             public Builder type(String type) {
                 this.type = type;
@@ -388,7 +382,7 @@ public class ListLakeStoragesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The write permissions.</p>
+             * <p>The write permission.</p>
              * 
              * <strong>example:</strong>
              * <p>false</p>
@@ -614,7 +608,7 @@ public class ListLakeStoragesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The time when the lake storage was created.</p>
+             * <p>The creation time. The time is displayed in UTC in the ISO 8601 format (yyyy-MM-ddTHH:mm:ssZ).</p>
              * 
              * <strong>example:</strong>
              * <p>2021-04-01T09:50:18Z</p>
@@ -636,7 +630,7 @@ public class ListLakeStoragesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the AnalyticDB for MySQL cluster.</p>
+             * <p>The ADB instance ID.</p>
              * 
              * <strong>example:</strong>
              * <p>amv-*******</p>
@@ -647,7 +641,7 @@ public class ListLakeStoragesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The description of the lake storage.</p>
+             * <p>The lake storage description.</p>
              * 
              * <strong>example:</strong>
              * <p>Create a role to run ROS StackGroups.</p>
@@ -658,7 +652,7 @@ public class ListLakeStoragesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The size of data files.</p>
+             * <p>The size of the data file.</p>
              * 
              * <strong>example:</strong>
              * <p>651</p>
@@ -672,9 +666,7 @@ public class ListLakeStoragesResponseBody extends TeaModel {
              * <p>The unique identifier of the lake storage.</p>
              * 
              * <strong>example:</strong>
-             * <ul>
-             * <li></li>
-             * </ul>
+             * <p>adb-lake-cn-shanghai-11aa11a111</p>
              */
             public Builder lakeStorageId(String lakeStorageId) {
                 this.lakeStorageId = lakeStorageId;
@@ -693,7 +685,7 @@ public class ListLakeStoragesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The queried lake storage.</p>
+             * <p>The owner UID.</p>
              * 
              * <strong>example:</strong>
              * <p>123456</p>
@@ -704,12 +696,10 @@ public class ListLakeStoragesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The permissions on the lake storage.</p>
+             * <p>The lake storage permissions.</p>
              * 
              * <strong>example:</strong>
-             * <ul>
-             * <li></li>
-             * </ul>
+             * <p>[{&quot;Account&quot;:&quot;1234567890123456&quot;,&quot;Read&quot;:true,&quot;Write&quot;:true}]</p>
              */
             public Builder permissions(java.util.List<Permissions> permissions) {
                 this.permissions = permissions;
@@ -728,7 +718,7 @@ public class ListLakeStoragesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of tables.</p>
+             * <p>The number of databases and tables.</p>
              * 
              * <strong>example:</strong>
              * <p>30</p>
@@ -739,7 +729,7 @@ public class ListLakeStoragesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The total number of entries returned.</p>
+             * <p>The total number of data rows.</p>
              * 
              * <strong>example:</strong>
              * <p>30</p>
@@ -750,7 +740,7 @@ public class ListLakeStoragesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The total storage size.</p>
+             * <p>The total storage capacity.</p>
              * 
              * <strong>example:</strong>
              * <p>111333</p>
@@ -761,7 +751,7 @@ public class ListLakeStoragesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the lake storage was last updated.</p>
+             * <p>The update time. The time is displayed in UTC in the ISO 8601 format (yyyy-MM-ddTHH:mm:ssZ).</p>
              * 
              * <strong>example:</strong>
              * <p>2024-03-15T02:24:32</p>

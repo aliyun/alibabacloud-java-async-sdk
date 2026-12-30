@@ -101,7 +101,7 @@ public class ListKnowledgeUploadUserRequest extends Request {
         }
 
         /**
-         * <p>The file ID.</p>
+         * <p>The ID of the file.</p>
          * 
          * <strong>example:</strong>
          * <p>213141</p>

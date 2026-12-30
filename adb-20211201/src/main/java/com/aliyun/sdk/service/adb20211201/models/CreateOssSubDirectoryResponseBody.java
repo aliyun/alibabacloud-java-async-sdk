@@ -114,7 +114,7 @@ public class CreateOssSubDirectoryResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The HTTP status code returned. A value of 200 indicates that the request was successful.</p>
+         * <p>The HTTP status code returned for the request. A status code of 200 indicates that the request was sent successfully.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -127,8 +127,8 @@ public class CreateOssSubDirectoryResponseBody extends TeaModel {
         /**
          * <p>The additional information about the call result. Valid values:</p>
          * <ul>
-         * <li>If the request was successful, <strong>Success</strong> is returned.                                </li>
-         * <li>If the request failed, a specific error code is returned.</li>
+         * <li><strong>Success</strong>: The request is successful.                                </li>
+         * <li>Specific error code: Returned when an exception occurs.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -151,10 +151,10 @@ public class CreateOssSubDirectoryResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the call was successful. Valid values:</p>
+         * <p>Indicates whether the call is successful. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: The call was successful.</li>
-         * <li><strong>false</strong>: The call failed.</li>
+         * <li><strong>true</strong>: The call is successful.</li>
+         * <li><strong>false</strong>: The call fails.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -250,7 +250,7 @@ public class CreateOssSubDirectoryResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The client CRC check value.</p>
+             * <p>The client CRC checksum.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -261,7 +261,7 @@ public class CreateOssSubDirectoryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ETag of the OSS path.</p>
+             * <p>The tag of the OSS path.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>

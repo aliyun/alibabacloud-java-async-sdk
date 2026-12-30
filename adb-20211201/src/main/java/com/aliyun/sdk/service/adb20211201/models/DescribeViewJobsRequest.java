@@ -195,7 +195,7 @@ public class DescribeViewJobsRequest extends Request {
         }
 
         /**
-         * <p>The name of the view.</p>
+         * <p>The view name.</p>
          * 
          * <strong>example:</strong>
          * <p>test_mv</p>
@@ -228,7 +228,7 @@ public class DescribeViewJobsRequest extends Request {
          * <ul>
          * <li>Asc</li>
          * <li>Desc
-         * Valid values for the field:</li>
+         * Valid values for the sort field:</li>
          * <li>StartTime</li>
          * <li>EndTime</li>
          * <li>ScheduledStartTime</li>
@@ -280,7 +280,7 @@ public class DescribeViewJobsRequest extends Request {
         }
 
         /**
-         * <p>The name of the database.</p>
+         * <p>The database name.</p>
          * 
          * <strong>example:</strong>
          * <p>demo_db</p>

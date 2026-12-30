@@ -206,7 +206,7 @@ public class DeleteMaterializedViewRecommendRequest extends Request {
         }
 
         /**
-         * <p>The name of the recommendation task.</p>
+         * <p>The name of the materialized view recommendation task.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

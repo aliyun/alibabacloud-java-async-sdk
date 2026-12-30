@@ -147,7 +147,7 @@ public class DescribeApsMigrationWorkloadsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of entries.</p>
+         * <p>The total number of entries returned.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -358,7 +358,7 @@ public class DescribeApsMigrationWorkloadsResponseBody extends TeaModel {
              * <p>The error message.</p>
              * 
              * <strong>example:</strong>
-             * <p>The task execution failed</p>
+             * <p>Task execution failed</p>
              */
             public Builder failedMsg(String failedMsg) {
                 this.failedMsg = failedMsg;

@@ -145,7 +145,7 @@ public class DeleteApsJobResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The job ID.</p>
+         * <p>The task ID.</p>
          * 
          * <strong>example:</strong>
          * <p>aps-*****</p>
@@ -156,7 +156,7 @@ public class DeleteApsJobResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The HTTP status code or the error code.</p>
+         * <p>The API status code or POP error code.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -167,7 +167,7 @@ public class DeleteApsJobResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The error code returned when the request fails.</p>
+         * <p>The error code returned when an error occurs during the call.</p>
          * 
          * <strong>example:</strong>
          * <p>Success</p>
@@ -178,7 +178,7 @@ public class DeleteApsJobResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The error code returned when the request fails.</p>
+         * <p>The error message returned when an error occurs during the call.</p>
          * 
          * <strong>example:</strong>
          * <p>OK</p>
@@ -200,10 +200,10 @@ public class DeleteApsJobResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The returned message. Valid values:</p>
+         * <p>The message about the call result. Valid values:</p>
          * <ul>
-         * <li>If the request was successful, a success message is returned.****</li>
-         * <li>If the request failed, an error message is returned.</li>
+         * <li><strong>Success</strong>: The request is normal. </li>
+         * <li>Other values: The specific exception information returned when an exception occurs.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -226,7 +226,7 @@ public class DeleteApsJobResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the request was successful.</p>
+         * <p>Indicates whether the request is successful.</p>
          * 
          * <strong>example:</strong>
          * <p>True</p>

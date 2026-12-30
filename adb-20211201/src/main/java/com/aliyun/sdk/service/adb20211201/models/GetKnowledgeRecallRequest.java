@@ -18,6 +18,10 @@ import com.aliyun.sdk.gateway.pop.models.*;
  */
 public class GetKnowledgeRecallRequest extends Request {
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("Config")
+    private String config;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("DBClusterId")
     @com.aliyun.core.annotation.Validation(required = true)
     private String DBClusterId;
@@ -53,6 +57,7 @@ public class GetKnowledgeRecallRequest extends Request {
 
     private GetKnowledgeRecallRequest(Builder builder) {
         super(builder);
+        this.config = builder.config;
         this.DBClusterId = builder.DBClusterId;
         this.images = builder.images;
         this.path = builder.path;
@@ -74,6 +79,13 @@ public class GetKnowledgeRecallRequest extends Request {
 @Override
     public Builder toBuilder() {
         return new Builder(this);
+    }
+
+    /**
+     * @return config
+     */
+    public String getConfig() {
+        return this.config;
     }
 
     /**
@@ -133,6 +145,7 @@ public class GetKnowledgeRecallRequest extends Request {
     }
 
     public static final class Builder extends Request.Builder<GetKnowledgeRecallRequest, Builder> {
+        private String config; 
         private String DBClusterId; 
         private String images; 
         private String path; 
@@ -148,6 +161,7 @@ public class GetKnowledgeRecallRequest extends Request {
 
         private Builder(GetKnowledgeRecallRequest request) {
             super(request);
+            this.config = request.config;
             this.DBClusterId = request.DBClusterId;
             this.images = request.images;
             this.path = request.path;
@@ -157,6 +171,18 @@ public class GetKnowledgeRecallRequest extends Request {
             this.topk = request.topk;
             this.user = request.user;
         } 
+
+        /**
+         * <p>The query configuration for retrieval. Use the k1=v1;k2=v2 format and separate configuration items with semicolons.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>max_chunks_per_file=2;max_bytes_per_file=4096</p>
+         */
+        public Builder config(String config) {
+            this.putQueryParameter("Config", config);
+            this.config = config;
+            return this;
+        }
 
         /**
          * <p>The ID of the AnalyticDB for MySQL cluster.</p>
@@ -172,7 +198,7 @@ public class GetKnowledgeRecallRequest extends Request {
         }
 
         /**
-         * <p>The array of images to search for image retrieval. Currently, only one image is supported. The image must be Base64-encoded and passed in JSON format. Set the base64 key to the encoded image and the mime_type key to the image format. For more information, see the examples.</p>
+         * <p>The array of images to search for during image retrieval. Currently, only one image is supported. The image must be Base64-encoded and passed in JSON format. Set the base64 key to the encoded image result and the mime_type key to the image format. For more information, see the examples.</p>
          * 
          * <strong>example:</strong>
          * <p>[{&quot;base64&quot;: &quot;/9j/4AAQSkZJRgABAQ...&quot;, &quot;mime_type&quot;: &quot;image/jpeg&quot;}]</p>

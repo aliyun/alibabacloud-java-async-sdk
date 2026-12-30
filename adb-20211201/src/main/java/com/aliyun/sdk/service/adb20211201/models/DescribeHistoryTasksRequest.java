@@ -231,7 +231,7 @@ public class DescribeHistoryTasksRequest extends Request {
         } 
 
         /**
-         * <p>The minimum execution duration of the task. This parameter is used to filter tasks whose execution duration is greater than this value. Unit: seconds. Default value: 0, which indicates no limit.</p>
+         * <p>The minimum execution duration of the task. This parameter is used to filter tasks whose execution duration is greater than the specified value. Unit: seconds. Default value: 0, which indicates that no limit is applied.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -243,7 +243,7 @@ public class DescribeHistoryTasksRequest extends Request {
         }
 
         /**
-         * <p>The start time of the time range to query task start times. Tasks that start after this time are queried. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC. The earliest supported time is 30 days ago. If the specified time is more than 30 days before the current time, it is automatically changed to 30 days ago.</p>
+         * <p>The start time of the time range to query tasks based on their start time. Tasks that start after this time are queried. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC. The earliest supported time is 30 days ago. If the specified time is more than 30 days ago, it is automatically changed to 30 days ago.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -256,7 +256,7 @@ public class DescribeHistoryTasksRequest extends Request {
         }
 
         /**
-         * <p>The cluster ID. You can specify multiple cluster IDs separated by commas (,). You can specify up to 30 cluster IDs. If this parameter is left empty, historical tasks of all clusters in the region are queried by default.</p>
+         * <p>The cluster ID. You can specify up to 30 cluster IDs and separate them with commas (,). If this parameter is left empty, the historical tasks of all clusters in the region are queried.</p>
          * 
          * <strong>example:</strong>
          * <p>amv-********</p>
@@ -268,7 +268,7 @@ public class DescribeHistoryTasksRequest extends Request {
         }
 
         /**
-         * <p>The instance type. Set the value to Instance.</p>
+         * <p>The instance type. The value is fixed to Instance.</p>
          * 
          * <strong>example:</strong>
          * <p>Instance</p>
@@ -338,14 +338,14 @@ public class DescribeHistoryTasksRequest extends Request {
          * </li>
          * <li><p><strong>Failed</strong>: Failed.</p>
          * </li>
-         * <li><p><strong>Cancelling</strong>: Being canceled.</p>
+         * <li><p><strong>Cancelling</strong>: Canceling.</p>
          * </li>
          * <li><p><strong>Canceled</strong>: Canceled.</p>
          * </li>
-         * <li><p><strong>Waiting</strong>: Waiting for the scheduled time.</p>
+         * <li><p><strong>Waiting</strong>: Waiting for the preset time.</p>
          * </li>
          * </ul>
-         * <p>You can specify multiple values separated by commas (,). If this parameter is left empty, all statuses are queried by default.</p>
+         * <p>To query tasks in multiple statuses, separate the statuses with commas (,). By default, this parameter is left empty, which indicates that all statuses are queried.</p>
          * 
          * <strong>example:</strong>
          * <p>Scheduled</p>
@@ -357,7 +357,7 @@ public class DescribeHistoryTasksRequest extends Request {
         }
 
         /**
-         * <p>The task ID. You can specify multiple task IDs separated by commas (,). You can specify up to 30 task IDs. If this parameter is left empty, historical tasks of all clusters are queried by default.</p>
+         * <p>The task ID. You can specify up to 30 task IDs and separate them with commas (,). If this parameter is left empty, the historical tasks of all clusters are queried.</p>
          * 
          * <strong>example:</strong>
          * <p>t-83br18hloy3faf****</p>
@@ -369,7 +369,7 @@ public class DescribeHistoryTasksRequest extends Request {
         }
 
         /**
-         * <p>The task type. This parameter is used to query tasks of a specific type. You can specify multiple task types separated by commas (,). You can specify up to 30 task types. If this parameter is left empty, no limit is applied.</p>
+         * <p>The task type, which is used to query tasks of a specific type. You can specify up to 30 task types and separate them with commas (,). By default, this parameter is left empty, which indicates that no limit is applied.</p>
          * 
          * <strong>example:</strong>
          * <p>autotest_dispatch_cases</p>
@@ -381,7 +381,7 @@ public class DescribeHistoryTasksRequest extends Request {
         }
 
         /**
-         * <p>The maximum execution duration of the task. This parameter is used to filter tasks whose execution duration does not exceed this value. Unit: seconds. Default value: 0, which indicates no limit.</p>
+         * <p>The maximum execution duration of the task. This parameter is used to filter tasks whose execution duration is not less than the specified value. Unit: seconds. Default value: 0, which indicates that no limit is applied.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -393,7 +393,7 @@ public class DescribeHistoryTasksRequest extends Request {
         }
 
         /**
-         * <p>The end time of the time range to query task start times. Tasks that start before this time are queried. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.</p>
+         * <p>The end time of the time range to query tasks based on their start time. Tasks that start before this time are queried. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

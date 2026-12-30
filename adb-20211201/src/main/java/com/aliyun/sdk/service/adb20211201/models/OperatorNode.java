@@ -164,7 +164,7 @@ public class OperatorNode extends TeaModel {
         }
 
         /**
-         * <p>The total number of nodes at the tree level of the operator.</p>
+         * <p>The number of nodes at the tree level where the operator is located.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -197,7 +197,7 @@ public class OperatorNode extends TeaModel {
         }
 
         /**
-         * <p>The left-to-right position of the node at the corresponding level.</p>
+         * <p>The position of the node from left to right at the corresponding level.</p>
          * 
          * <strong>example:</strong>
          * <p>0</p>
@@ -347,6 +347,9 @@ public class OperatorNode extends TeaModel {
 
             /**
              * <p>The operator parameters.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Filter isnotnull(id#570)</p>
              */
             public Builder parameters(String parameters) {
                 this.parameters = parameters;

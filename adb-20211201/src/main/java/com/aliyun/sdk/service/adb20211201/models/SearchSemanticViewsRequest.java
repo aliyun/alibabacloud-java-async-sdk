@@ -104,7 +104,7 @@ public class SearchSemanticViewsRequest extends Request {
          * <p>The text content to search.</p>
          * 
          * <strong>example:</strong>
-         * <p>Sales revenue</p>
+         * <p>Sales</p>
          */
         public Builder queryText(String queryText) {
             this.putQueryParameter("QueryText", queryText);

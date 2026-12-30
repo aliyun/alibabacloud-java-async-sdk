@@ -150,7 +150,7 @@ public class CreateSqlPatternCompareReportRequest extends Request {
         } 
 
         /**
-         * <p>The end time of the second time window. The time is in the yyyy-MM-ddTHH:mmZ or yyyy-MM-ddTHH:mm:ssZ format and must be in UTC.</p>
+         * <p>The end time of the second time window. The time must be in UTC and formatted as yyyy-MM-ddTHH:mmZ or yyyy-MM-ddTHH:mm:ssZ.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -163,7 +163,7 @@ public class CreateSqlPatternCompareReportRequest extends Request {
         }
 
         /**
-         * <p>The start time of the second time window. The time is in the yyyy-MM-ddTHH:mmZ or yyyy-MM-ddTHH:mm:ssZ format and must be in UTC.</p>
+         * <p>The start time of the second time window. The time must be in UTC and formatted as yyyy-MM-ddTHH:mmZ or yyyy-MM-ddTHH:mm:ssZ.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -176,7 +176,7 @@ public class CreateSqlPatternCompareReportRequest extends Request {
         }
 
         /**
-         * <p>The ID of the AnalyticDB for MySQL instance.</p>
+         * <p>The ID of the AnalyticDB for MySQL cluster.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -189,7 +189,7 @@ public class CreateSqlPatternCompareReportRequest extends Request {
         }
 
         /**
-         * <p>The end time of the first time window. The time is in the yyyy-MM-ddTHH:mmZ or yyyy-MM-ddTHH:mm:ssZ format and must be in UTC.</p>
+         * <p>The end time of the first time window. The time must be in UTC and formatted as yyyy-MM-ddTHH:mmZ or yyyy-MM-ddTHH:mm:ssZ.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -202,10 +202,10 @@ public class CreateSqlPatternCompareReportRequest extends Request {
         }
 
         /**
-         * <p>The report type. Valid values:</p>
+         * <p>The type of the report. Valid values:</p>
          * <ul>
-         * <li><code>NEW</code>: SQL patterns added in the second time window</li>
-         * <li><code>CHANGED</code>: SQL patterns that exist in both time windows and have an increased average value in at least one dimension</li>
+         * <li><code>NEW</code>: SQL patterns that are added in the second time window.</li>
+         * <li><code>CHANGED</code>: SQL patterns that exist in both time windows and have an increased average value in at least one dimension.</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 
@@ -232,7 +232,7 @@ public class CreateSqlPatternCompareReportRequest extends Request {
         }
 
         /**
-         * <p>The start time of the first time window. The time is in the yyyy-MM-ddTHH:mmZ or yyyy-MM-ddTHH:mm:ssZ format and must be in UTC.</p>
+         * <p>The start time of the first time window. The time must be in UTC and formatted as yyyy-MM-ddTHH:mmZ or yyyy-MM-ddTHH:mm:ssZ.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

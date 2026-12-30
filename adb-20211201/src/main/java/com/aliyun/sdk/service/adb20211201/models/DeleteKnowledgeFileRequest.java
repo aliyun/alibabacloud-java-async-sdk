@@ -113,7 +113,7 @@ public class DeleteKnowledgeFileRequest extends Request {
         }
 
         /**
-         * <p>The location of the knowledge base document.</p>
+         * <p>The path of the knowledge base document.</p>
          * 
          * <strong>example:</strong>
          * <p>oss://bucket/doc.pdf</p>

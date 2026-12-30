@@ -106,10 +106,7 @@ public class AccessTokenModel extends TeaModel {
         } 
 
         /**
-         * <p>The access token.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>example****token</p>
+         * AccessToken.
          */
         public Builder accessToken(String accessToken) {
             this.accessToken = accessToken;
@@ -117,10 +114,7 @@ public class AccessTokenModel extends TeaModel {
         }
 
         /**
-         * <p>The comment for the access token.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>Sample access token</p>
+         * Comment.
          */
         public Builder comment(String comment) {
             this.comment = comment;
@@ -128,10 +122,7 @@ public class AccessTokenModel extends TeaModel {
         }
 
         /**
-         * <p>The creation time of the access token.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>2026-11-20T02:00:00Z</p>
+         * CreatedAt.
          */
         public Builder createdAt(String createdAt) {
             this.createdAt = createdAt;
@@ -139,10 +130,7 @@ public class AccessTokenModel extends TeaModel {
         }
 
         /**
-         * <p>The expiration time of the access token.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>2026-12-20T02:00:00Z</p>
+         * ExpiredAt.
          */
         public Builder expiredAt(String expiredAt) {
             this.expiredAt = expiredAt;
@@ -150,10 +138,7 @@ public class AccessTokenModel extends TeaModel {
         }
 
         /**
-         * <p>The status of the access token.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>ENABLE</p>
+         * Status.
          */
         public Builder status(String status) {
             this.status = status;

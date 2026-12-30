@@ -78,7 +78,7 @@ public class DescribeDBClusterStatusResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The cluster status list.</p>
+         * <p>The list of cluster statuses.</p>
          */
         public Builder status(java.util.List<String> status) {
             this.status = status;

@@ -93,7 +93,7 @@ public class Adb4MysqlSparkDiagnosisInfo extends TeaModel {
         } 
 
         /**
-         * <p>The diagnostic code.</p>
+         * <p>The diagnosis code.</p>
          * 
          * <strong>example:</strong>
          * <p>task_long_tail</p>
@@ -104,10 +104,10 @@ public class Adb4MysqlSparkDiagnosisInfo extends TeaModel {
         }
 
         /**
-         * <p>The diagnostic cause.</p>
+         * <p>The diagnosis cause.</p>
          * 
          * <strong>example:</strong>
-         * <p>The query execution duration is long.</p>
+         * <p>The query execution takes a long time</p>
          */
         public Builder diagnosisCodeLabel(String diagnosisCodeLabel) {
             this.diagnosisCodeLabel = diagnosisCodeLabel;
@@ -115,10 +115,10 @@ public class Adb4MysqlSparkDiagnosisInfo extends TeaModel {
         }
 
         /**
-         * <p>The diagnostic suggestion.</p>
+         * <p>The diagnosis suggestion.</p>
          * 
          * <strong>example:</strong>
-         * <p>Check the query execution plan and optimize the SQL.</p>
+         * <p>Check the query execution plan and optimize the SQL</p>
          */
         public Builder diagnosisMsg(String diagnosisMsg) {
             this.diagnosisMsg = diagnosisMsg;
@@ -126,7 +126,7 @@ public class Adb4MysqlSparkDiagnosisInfo extends TeaModel {
         }
 
         /**
-         * <p>The diagnostic information type.</p>
+         * <p>The diagnosis information type.</p>
          * 
          * <strong>example:</strong>
          * <p>APPLICATION</p>

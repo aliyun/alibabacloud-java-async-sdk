@@ -132,7 +132,7 @@ public class DescribeSqlPatternCompareReportsResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The list of reports on the current page. An empty array is returned if no reports match the conditions.</p>
+         * <p>The list of reports on the current page. If no reports meet the query conditions, an empty array is returned.</p>
          */
         public Builder items(java.util.List<Items> items) {
             this.items = items;
@@ -140,7 +140,7 @@ public class DescribeSqlPatternCompareReportsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The number of rows per page used in this query.</p>
+         * <p>The number of entries per page used for the current query.</p>
          * 
          * <strong>example:</strong>
          * <p>50</p>
@@ -151,7 +151,7 @@ public class DescribeSqlPatternCompareReportsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The token for the next page. An empty value indicates that no more pages are available.</p>
+         * <p>The token for the next page. An empty value indicates that no more pages exist.</p>
          * 
          * <strong>example:</strong>
          * <p>djE6Mjo1MA</p>
@@ -162,7 +162,7 @@ public class DescribeSqlPatternCompareReportsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The page number used in this query. Pages start from 1.</p>
+         * <p>The page number used for the current query. Pages start from 1.</p>
          * 
          * <strong>example:</strong>
          * <p>2</p>
@@ -173,7 +173,7 @@ public class DescribeSqlPatternCompareReportsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The number of rows per page used in this query.</p>
+         * <p>The number of entries per page used for the current query.</p>
          * 
          * <strong>example:</strong>
          * <p>50</p>
@@ -195,7 +195,7 @@ public class DescribeSqlPatternCompareReportsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of reports that match the conditions.</p>
+         * <p>The total number of reports that meet the query conditions.</p>
          * 
          * <strong>example:</strong>
          * <p>51</p>
@@ -394,7 +394,7 @@ public class DescribeSqlPatternCompareReportsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Indicates whether the report can be canceled. The value is true when the report is in the PENDING or RUNNING state.</p>
+             * <p>Indicates whether the report can be canceled. The value is true when the status is PENDING or RUNNING.</p>
              * 
              * <strong>example:</strong>
              * <p>false</p>
@@ -405,7 +405,7 @@ public class DescribeSqlPatternCompareReportsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The end time of time range 2. The time is in the yyyy-MM-ddTHH:mmZ UTC format.</p>
+             * <p>The end time of Time 2. The time is in the yyyy-MM-ddTHH:mmZ format in UTC.</p>
              * 
              * <strong>example:</strong>
              * <p>2026-09-08T01:00Z</p>
@@ -416,7 +416,7 @@ public class DescribeSqlPatternCompareReportsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The start time of time range 2. The time is in the yyyy-MM-ddTHH:mmZ UTC format.</p>
+             * <p>The start time of Time 2. The time is in the yyyy-MM-ddTHH:mmZ format in UTC.</p>
              * 
              * <strong>example:</strong>
              * <p>2026-09-08T00:00Z</p>
@@ -427,7 +427,7 @@ public class DescribeSqlPatternCompareReportsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the report was created. The time is in the yyyy-MM-ddTHH:mmZ UTC format.</p>
+             * <p>The time when the report was created. The time is in the yyyy-MM-ddTHH:mmZ format in UTC.</p>
              * 
              * <strong>example:</strong>
              * <p>2026-09-08T01:05Z</p>
@@ -438,7 +438,7 @@ public class DescribeSqlPatternCompareReportsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether report details can be queried. The value is true when the report is in the SUCCESS state.</p>
+             * <p>Indicates whether details can be queried. The value is true when the status is SUCCESS.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -449,7 +449,7 @@ public class DescribeSqlPatternCompareReportsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The end time of time range 1. The time is in the yyyy-MM-ddTHH:mmZ UTC format.</p>
+             * <p>The end time of Time 1. The time is in the yyyy-MM-ddTHH:mmZ format in UTC.</p>
              * 
              * <strong>example:</strong>
              * <p>2026-09-07T01:00Z</p>
@@ -460,7 +460,7 @@ public class DescribeSqlPatternCompareReportsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the SQL Pattern comparison report.</p>
+             * <p>The ID of the SQL pattern comparison report.</p>
              * 
              * <strong>example:</strong>
              * <p>1001</p>
@@ -473,8 +473,8 @@ public class DescribeSqlPatternCompareReportsResponseBody extends TeaModel {
             /**
              * <p>The report type. Valid values:</p>
              * <ul>
-             * <li><code>NEW</code>: new patterns.</li>
-             * <li><code>CHANGED</code>: patterns with increased metrics.</li>
+             * <li>NEW: new pattern.</li>
+             * <li>CHANGED: pattern with metric growth.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -489,7 +489,7 @@ public class DescribeSqlPatternCompareReportsResponseBody extends TeaModel {
              * <p>The name of the report type.</p>
              * 
              * <strong>example:</strong>
-             * <p>Changed Pattern Comparison Report</p>
+             * <p>Changed pattern comparison report</p>
              */
             public Builder reportTypeName(String reportTypeName) {
                 this.reportTypeName = reportTypeName;
@@ -497,7 +497,7 @@ public class DescribeSqlPatternCompareReportsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The sequence number in the current sorted result. The value starts from 1.</p>
+             * <p>The sequence number in the current sorted result. Sequence numbers start from 1.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -508,7 +508,7 @@ public class DescribeSqlPatternCompareReportsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The start time of time range 1. The time is in the yyyy-MM-ddTHH:mmZ UTC format.</p>
+             * <p>The start time of Time 1. The time is in the yyyy-MM-ddTHH:mmZ format in UTC.</p>
              * 
              * <strong>example:</strong>
              * <p>2026-09-07T00:00Z</p>
@@ -521,15 +521,15 @@ public class DescribeSqlPatternCompareReportsResponseBody extends TeaModel {
             /**
              * <p>The report status. Valid values:</p>
              * <ul>
-             * <li><code>PENDING</code>: waiting to be generated.</li>
-             * <li><code>RUNNING</code>: being generated.</li>
-             * <li><code>SUCCESS</code>: generated.</li>
-             * <li><code>FAILED</code>: failed to be generated.</li>
-             * <li><code>CANCELED</code>: canceled.</li>
-             * <li><code>EXPIRED</code>: expired.</li>
+             * <li>PENDING: waiting to be generated.</li>
+             * <li>RUNNING: being generated.</li>
+             * <li>SUCCESS: generated.</li>
+             * <li>FAILED: generation failed.</li>
+             * <li>CANCELED: canceled.</li>
+             * <li>EXPIRED: expired.</li>
              * </ul>
              * <blockquote>
-             * <p>The current list returns only reports in the <code>PENDING</code>, <code>RUNNING</code>, or <code>SUCCESS</code> state.</p>
+             * <p>The current list returns only reports in the PENDING, RUNNING, or SUCCESS state.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>

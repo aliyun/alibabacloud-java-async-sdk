@@ -165,7 +165,7 @@ public class CreateApsDatasoureResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The HTTP status code returned by the request. A value of 200 indicates that the request was successful.</p>
+         * <p>The HTTP status code returned by the request. A status code of 200 indicates that the request was successful.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>

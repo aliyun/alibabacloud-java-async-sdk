@@ -264,7 +264,7 @@ public class AddKnowledgeUploadUserResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The address of the knowledge base file.</p>
+             * <p>The path of the knowledge base file.</p>
              * 
              * <strong>example:</strong>
              * <p>oss://bucketName/path/to/file.pfg</p>
@@ -275,7 +275,7 @@ public class AddKnowledgeUploadUserResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The prompt message.</p>
+             * <p>The message.</p>
              * 
              * <strong>example:</strong>
              * <p>Successful</p>
@@ -296,8 +296,8 @@ public class AddKnowledgeUploadUserResponseBody extends TeaModel {
             /**
              * <p>Indicates whether the request is successful. Valid values:</p>
              * <ul>
-             * <li><strong>true</strong>: Successful.</li>
-             * <li><strong>false</strong>: Failed.</li>
+             * <li><strong>true</strong>: The request is successful.</li>
+             * <li><strong>false</strong>: The request fails.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -309,7 +309,7 @@ public class AddKnowledgeUploadUserResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of successfully added users.</p>
+             * <p>The number of users that are successfully added.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>

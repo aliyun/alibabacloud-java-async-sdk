@@ -102,7 +102,7 @@ public class AllocateClusterPublicConnectionRequest extends Request {
         } 
 
         /**
-         * <p>Specifies the prefix of the public endpoint. The prefix must meet the following requirements:</p>
+         * <p>The prefix of the public network connection endpoint. The prefix must meet the following requirements:</p>
          * <ul>
          * <li>It must start with a lowercase letter and can contain lowercase letters, digits, and hyphens (-).</li>
          * <li>It can be up to 30 characters in length.</li>

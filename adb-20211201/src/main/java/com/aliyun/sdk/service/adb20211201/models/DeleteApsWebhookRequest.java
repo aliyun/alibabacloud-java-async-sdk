@@ -116,7 +116,7 @@ public class DeleteApsWebhookRequest extends Request {
         }
 
         /**
-         * <p>The ID of the webhook to be deleted.</p>
+         * <p>The ID of the webhook to delete.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

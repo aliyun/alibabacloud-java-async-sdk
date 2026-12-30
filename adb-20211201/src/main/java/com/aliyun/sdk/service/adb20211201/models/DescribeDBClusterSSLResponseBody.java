@@ -93,7 +93,7 @@ public class DescribeDBClusterSSLResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The endpoint that is protected by SSL encryption.</p>
+         * <p>The SSL-protected connection endpoint.</p>
          * 
          * <strong>example:</strong>
          * <p>amv-*********.ads.aliyuncs.com</p>
@@ -104,7 +104,7 @@ public class DescribeDBClusterSSLResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The validity period of the SSL certificate. Format: yyyy-MM-ddTHH:mm:ssZ(UTC time).</p>
+         * <p>The validity period of the SSL certificate. Format: yyyy-MM-ddTHH:mm:ssZ (UTC time).</p>
          * 
          * <strong>example:</strong>
          * <p>2022-10-11T08:16:43Z</p>
@@ -115,7 +115,7 @@ public class DescribeDBClusterSSLResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The unique ID of the request.</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>348303D8-6F42-5141-9B00-A6EECA1E37B6</p>
@@ -126,10 +126,10 @@ public class DescribeDBClusterSSLResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether SSL encryption is enabled. Default value: true. Valid values:</p>
+         * <p>Specifies whether SSL is enabled. Valid values: </p>
          * <ul>
-         * <li>true: enabled</li>
-         * <li>false: disabled</li>
+         * <li>true: Enabled.</li>
+         * <li>false: Disabled.</li>
          * </ul>
          * 
          * <strong>example:</strong>

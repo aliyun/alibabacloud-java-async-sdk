@@ -130,7 +130,7 @@ public class CreateAPSJobResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The API status code or POP error code.</p>
+         * <p>The status code of the operation or the POP error code.</p>
          * 
          * <strong>example:</strong>
          * <p>InvalidInput</p>
@@ -141,7 +141,7 @@ public class CreateAPSJobResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The HTTP status code. A value of 200 indicates that the request was successful.</p>
+         * <p>The HTTP status code returned for the request. A value of 200 indicates that the request was sent successfully.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -155,7 +155,7 @@ public class CreateAPSJobResponseBody extends TeaModel {
          * <p>The additional information about the call result. Valid values:</p>
          * <ul>
          * <li>If the request is normal, <strong>OK</strong> is returned.                                </li>
-         * <li>If the request is abnormal, a specific error code is returned.</li>
+         * <li>If an exception occurs, a specific error code is returned.</li>
          * </ul>
          * 
          * <strong>example:</strong>

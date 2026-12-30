@@ -106,7 +106,7 @@ public class UserSummaryModel extends TeaModel {
         } 
 
         /**
-         * <p>The list of access tokens for the user.</p>
+         * AccessTokens.
          */
         public Builder accessTokens(java.util.List<AccessTokenModel> accessTokens) {
             this.accessTokens = accessTokens;
@@ -122,10 +122,7 @@ public class UserSummaryModel extends TeaModel {
         }
 
         /**
-         * <p>The ID of the associated Alibaba Cloud RAM user.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>1444832459****</p>
+         * RamUser.
          */
         public Builder ramUser(String ramUser) {
             this.ramUser = ramUser;
@@ -133,7 +130,7 @@ public class UserSummaryModel extends TeaModel {
         }
 
         /**
-         * <p>The user status.</p>
+         * Status.
          */
         public Builder status(String status) {
             this.status = status;
@@ -141,10 +138,7 @@ public class UserSummaryModel extends TeaModel {
         }
 
         /**
-         * <p>The username.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>test_user</p>
+         * UserName.
          */
         public Builder userName(String userName) {
             this.userName = userName;

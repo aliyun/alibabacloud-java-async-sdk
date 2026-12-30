@@ -233,12 +233,10 @@ public class CreateApsHiveJobRequest extends Request {
         } 
 
         /**
-         * <p>The advanced configuration.</p>
+         * <p>The advanced configurations.</p>
          * 
          * <strong>example:</strong>
-         * <ul>
-         * <li></li>
-         * </ul>
+         * <p>test.adv.config=value</p>
          */
         public Builder advancedConfig(String advancedConfig) {
             this.putBodyParameter("AdvancedConfig", advancedConfig);
@@ -247,12 +245,12 @@ public class CreateApsHiveJobRequest extends Request {
         }
 
         /**
-         * <p>The policy for handling databases and tables with the same name at the destination.</p>
+         * <p>The policy for handling databases or tables with the same name at the destination.</p>
          * 
          * <strong>example:</strong>
-         * <p>Intercept：报错拦截，暂停迁移
-         * Ignore：忽略并继续执行，仍然迁移相关库表
-         * Skip：跳过相关库表，只迁移其他库表</p>
+         * <p>Intercept: Reports an error and pauses the migration.
+         * Ignore: Ignores the conflict and continues to migrate the related databases and tables.
+         * Skip: Skips the related databases and tables and migrates only the others</p>
          */
         public Builder conflictStrategy(String conflictStrategy) {
             this.putBodyParameter("ConflictStrategy", conflictStrategy);
@@ -261,7 +259,7 @@ public class CreateApsHiveJobRequest extends Request {
         }
 
         /**
-         * <p>The AnalyticDB for MySQL cluster ID.</p>
+         * <p>The ID of the AnalyticDB for MySQL cluster.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -274,7 +272,7 @@ public class CreateApsHiveJobRequest extends Request {
         }
 
         /**
-         * <p>The data source ID.</p>
+         * <p>The ID of the data source.</p>
          * 
          * <strong>example:</strong>
          * <p>40</p>
@@ -286,7 +284,7 @@ public class CreateApsHiveJobRequest extends Request {
         }
 
         /**
-         * <p>The number of AnalyticDB compute units (ACUs) required for the migration.</p>
+         * <p>The number of ACUs required for the migration.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -299,7 +297,7 @@ public class CreateApsHiveJobRequest extends Request {
         }
 
         /**
-         * <p>The destination lakehouse address, which is a full OSS path.</p>
+         * <p>The full OSS path of the destination data lakehouse.</p>
          * <p>This parameter is required.</p>
          */
         public Builder ossLocation(String ossLocation) {
@@ -321,9 +319,9 @@ public class CreateApsHiveJobRequest extends Request {
         }
 
         /**
-         * <p>The region ID of the O&amp;M event.</p>
+         * <p>The ID of the region where the O&amp;M event is located.</p>
          * <blockquote>
-         * <p>You can call the <a href="https://help.aliyun.com/document_detail/143074.html">DescribeRegions</a> operation to query the regions and zones supported by AnalyticDB for MySQL, including region IDs.</p>
+         * <p>You can call the <a href="https://help.aliyun.com/document_detail/143074.html">DescribeRegions</a> operation to view the regions and zones supported by AnalyticDB for MySQL, including region IDs.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -350,12 +348,10 @@ public class CreateApsHiveJobRequest extends Request {
         }
 
         /**
-         * <p>The expression that specifies the objects allowed for synchronization.</p>
+         * <p>The expression for allowed synchronization objects.</p>
          * 
          * <strong>example:</strong>
-         * <ul>
-         * <li></li>
-         * </ul>
+         * <p>doctest_1234567_20261201_1200.*</p>
          */
         public Builder syncAllowExpression(String syncAllowExpression) {
             this.putBodyParameter("SyncAllowExpression", syncAllowExpression);
@@ -364,7 +360,7 @@ public class CreateApsHiveJobRequest extends Request {
         }
 
         /**
-         * <p>The expression that specifies the objects allowed for synchronization.</p>
+         * <p>The expression for allowed synchronization objects.</p>
          * 
          * <strong>example:</strong>
          * <p>abc</p>
@@ -376,7 +372,7 @@ public class CreateApsHiveJobRequest extends Request {
         }
 
         /**
-         * <p>The destination type.</p>
+         * <p>The type of the destination.</p>
          * 
          * <strong>example:</strong>
          * <p>OSS</p>
@@ -388,7 +384,7 @@ public class CreateApsHiveJobRequest extends Request {
         }
 
         /**
-         * <p>The workload name.</p>
+         * <p>The name of the workload.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

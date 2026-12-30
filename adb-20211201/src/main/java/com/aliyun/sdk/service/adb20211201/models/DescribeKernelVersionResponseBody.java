@@ -123,7 +123,7 @@ public class DescribeKernelVersionResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the request.</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>1AD222E9-E606-4A42-BF6D-8A4442913CEF</p>
@@ -227,7 +227,7 @@ public class DescribeKernelVersionResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The release time of the kernel version. The time format is yyyy-MM-DD HH:mm:ss.</p>
+             * <p>The release time of the kernel version. The time is in the yyyy-MM-DD HH:mm:ss format.</p>
              * 
              * <strong>example:</strong>
              * <p>2024-07-17T16:00:00Z</p>

@@ -90,7 +90,7 @@ public class CancelSqlPatternCompareReportRequest extends Request {
         } 
 
         /**
-         * <p>The ID of the AnalyticDB for MySQL cluster.</p>
+         * <p>The ID of the AnalyticDB for MySQL instance.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

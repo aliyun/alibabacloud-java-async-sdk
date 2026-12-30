@@ -102,7 +102,7 @@ public class RemoveKnowledgeTagsRequest extends Request {
         } 
 
         /**
-         * <p>The ID of the database cluster.</p>
+         * <p>The database cluster ID.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -115,7 +115,7 @@ public class RemoveKnowledgeTagsRequest extends Request {
         }
 
         /**
-         * <p>The ID of the file.</p>
+         * <p>The file ID.</p>
          * 
          * <strong>example:</strong>
          * <p>2131234</p>

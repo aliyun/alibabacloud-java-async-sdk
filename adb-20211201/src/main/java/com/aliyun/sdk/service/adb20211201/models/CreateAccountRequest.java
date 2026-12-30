@@ -256,7 +256,7 @@ public class CreateAccountRequest extends Request {
         /**
          * <p>The type of the account. Valid values:</p>
          * <ul>
-         * <li><strong>Normal</strong>: standard account.</li>
+         * <li><strong>Normal</strong>: regular account.</li>
          * <li><strong>Super</strong>: privileged account.</li>
          * </ul>
          * <p>This parameter is required.</p>
@@ -333,7 +333,7 @@ public class CreateAccountRequest extends Request {
         }
 
         /**
-         * <p>The IDs of the Alibaba Cloud Resource Access Management (RAM) users to bind. Currently, only one RAM user can be bound.</p>
+         * <p>The list of IDs of the Alibaba Cloud Resource Access Management (RAM) users to be bound. Currently, only one RAM user can be bound.</p>
          */
         public Builder ramUserList(java.util.List<String> ramUserList) {
             String ramUserListShrink = shrink(ramUserList, "RamUserList", "json");

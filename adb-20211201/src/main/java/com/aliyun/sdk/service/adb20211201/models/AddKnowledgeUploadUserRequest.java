@@ -116,7 +116,7 @@ public class AddKnowledgeUploadUserRequest extends Request {
         }
 
         /**
-         * <p>The file ID.</p>
+         * <p>The ID of the file.</p>
          * 
          * <strong>example:</strong>
          * <p>3214123</p>
@@ -128,7 +128,7 @@ public class AddKnowledgeUploadUserRequest extends Request {
         }
 
         /**
-         * <p>The address of the knowledge base document.</p>
+         * <p>The path of the knowledge base document.</p>
          * 
          * <strong>example:</strong>
          * <p>oss://bucketName/path/to/file.pdf</p>

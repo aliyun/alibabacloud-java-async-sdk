@@ -152,7 +152,7 @@ public class DeleteLakeStorageResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The job ID returned if the creation API is implemented asynchronously.</p>
+         * <p>The explicit job ID returned if the creation API is implemented asynchronously.</p>
          * 
          * <strong>example:</strong>
          * <p>Success</p>
@@ -174,10 +174,10 @@ public class DeleteLakeStorageResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the call is successful.</p>
+         * <p>Indicates whether the call was successful. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: The call is successful.</li>
-         * <li><strong>false</strong>: The call failed.</li>
+         * <li><strong>true</strong>: Successful.</li>
+         * <li><strong>false</strong>: Failed.</li>
          * </ul>
          * 
          * <strong>example:</strong>

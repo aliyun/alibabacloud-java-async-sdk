@@ -80,7 +80,7 @@ public class DeletePerformanceViewResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The details about the access denial.</p>
+         * <p>The access denial details.</p>
          * <blockquote>
          * <p>This field is returned only when RAM authentication fails.</p>
          * </blockquote>
@@ -102,10 +102,10 @@ public class DeletePerformanceViewResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The deletion result. Valid values:</p>
+         * <p>Indicates whether the deletion was successful. Valid values:</p>
          * <ul>
-         * <li><strong>SUCCESS</strong>: Succeeded.</li>
-         * <li><strong>FAILED</strong>: Failed.</li>
+         * <li>true: Successful.</li>
+         * <li>false: Failed.</li>
          * </ul>
          * 
          * <strong>example:</strong>

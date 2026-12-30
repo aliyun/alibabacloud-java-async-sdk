@@ -293,7 +293,10 @@ public class CreateAPSJobRequest extends Request {
         }
 
         /**
-         * <p>The region ID. You can call the <a href="https://help.aliyun.com/document_detail/143074.html">DescribeRegions</a> operation to query region IDs.</p>
+         * <p>The region ID.</p>
+         * <blockquote>
+         * <p>You can call the <a href="https://help.aliyun.com/document_detail/143074.html">DescribeRegions</a> operation to query the region ID.</p>
+         * </blockquote>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -355,7 +358,7 @@ public class CreateAPSJobRequest extends Request {
         }
 
         /**
-         * <p>The mode of the destination table.</p>
+         * <p>The destination table mode.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>

@@ -18,17 +18,11 @@ import com.aliyun.sdk.gateway.pop.models.*;
  */
 public class DescribeUserQuotaRequest extends Request {
     @com.aliyun.core.annotation.Query
-    @com.aliyun.core.annotation.NameInMap("DBClusterId")
-    @com.aliyun.core.annotation.Validation(required = true)
-    private String DBClusterId;
-
-    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("RegionId")
     private String regionId;
 
     private DescribeUserQuotaRequest(Builder builder) {
         super(builder);
-        this.DBClusterId = builder.DBClusterId;
         this.regionId = builder.regionId;
     }
 
@@ -46,13 +40,6 @@ public class DescribeUserQuotaRequest extends Request {
     }
 
     /**
-     * @return DBClusterId
-     */
-    public String getDBClusterId() {
-        return this.DBClusterId;
-    }
-
-    /**
      * @return regionId
      */
     public String getRegionId() {
@@ -60,7 +47,6 @@ public class DescribeUserQuotaRequest extends Request {
     }
 
     public static final class Builder extends Request.Builder<DescribeUserQuotaRequest, Builder> {
-        private String DBClusterId; 
         private String regionId; 
 
         private Builder() {
@@ -69,25 +55,14 @@ public class DescribeUserQuotaRequest extends Request {
 
         private Builder(DescribeUserQuotaRequest request) {
             super(request);
-            this.DBClusterId = request.DBClusterId;
             this.regionId = request.regionId;
         } 
 
         /**
-         * <p>The cluster ID.</p>
-         * <p>This parameter is required.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>amv-bp1qjt3o18d8****</p>
-         */
-        public Builder DBClusterId(String DBClusterId) {
-            this.putQueryParameter("DBClusterId", DBClusterId);
-            this.DBClusterId = DBClusterId;
-            return this;
-        }
-
-        /**
-         * <p>The region ID. You can call the <a href="https://help.aliyun.com/document_detail/454314.html">DescribeRegions</a> operation to query the region ID of the specified cluster.</p>
+         * <p>The region ID.</p>
+         * <blockquote>
+         * <p>You can call the <a href="https://help.aliyun.com/document_detail/454314.html">DescribeRegions</a> operation to query the region ID of the specified cluster.</p>
+         * </blockquote>
          * 
          * <strong>example:</strong>
          * <p>cn-hangzhou</p>

@@ -75,7 +75,7 @@ public class DescribeApsDatasourceResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the request.</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>******-<strong>D8-5</strong><em>-A</em>**-****587</p>
@@ -155,7 +155,7 @@ public class DescribeApsDatasourceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The URL of the workspace.</p>
+             * <p>The workspace URL.</p>
              * 
              * <strong>example:</strong>
              * <p><a href="https://workspace.example.com">https://workspace.example.com</a></p>
@@ -251,7 +251,7 @@ public class DescribeApsDatasourceResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The ID of the EMR cluster.</p>
+             * <p>The EMR cluster ID.</p>
              * 
              * <strong>example:</strong>
              * <p>c-b933c5aac8fe****</p>
@@ -265,9 +265,7 @@ public class DescribeApsDatasourceResponseBody extends TeaModel {
              * <p>The Hive metastore URL.</p>
              * 
              * <strong>example:</strong>
-             * <ul>
-             * <li></li>
-             * </ul>
+             * <p>thrift://metastore.example.com:9083</p>
              */
             public Builder metaStoreUri(String metaStoreUri) {
                 this.metaStoreUri = metaStoreUri;
@@ -515,14 +513,10 @@ public class DescribeApsDatasourceResponseBody extends TeaModel {
             } 
 
             /**
-             * <ul>
-             * <li></li>
-             * </ul>
+             * <p>Specifies whether the resource belongs to a different account.</p>
              * 
              * <strong>example:</strong>
-             * <ul>
-             * <li></li>
-             * </ul>
+             * <p>false</p>
              */
             public Builder across(Boolean across) {
                 this.across = across;
@@ -530,14 +524,10 @@ public class DescribeApsDatasourceResponseBody extends TeaModel {
             }
 
             /**
-             * <ul>
-             * <li></li>
-             * </ul>
+             * <p>The name of the cross-account role.</p>
              * 
              * <strong>example:</strong>
-             * <ul>
-             * <li></li>
-             * </ul>
+             * <p>example-role</p>
              */
             public Builder acrossRole(String acrossRole) {
                 this.acrossRole = acrossRole;
@@ -545,14 +535,10 @@ public class DescribeApsDatasourceResponseBody extends TeaModel {
             }
 
             /**
-             * <ul>
-             * <li></li>
-             * </ul>
+             * <p>The cross-account UID.</p>
              * 
              * <strong>example:</strong>
-             * <ul>
-             * <li></li>
-             * </ul>
+             * <p>1234567890123456</p>
              */
             public Builder acrossUid(String acrossUid) {
                 this.acrossUid = acrossUid;
@@ -560,9 +546,7 @@ public class DescribeApsDatasourceResponseBody extends TeaModel {
             }
 
             /**
-             * <ul>
-             * <li></li>
-             * </ul>
+             * <p>The endpoint of the data source.</p>
              * 
              * <strong>example:</strong>
              * <ul>
@@ -575,9 +559,7 @@ public class DescribeApsDatasourceResponseBody extends TeaModel {
             }
 
             /**
-             * <ul>
-             * <li></li>
-             * </ul>
+             * <p>The ID of the data source instance.</p>
              * 
              * <strong>example:</strong>
              * <ul>
@@ -590,14 +572,10 @@ public class DescribeApsDatasourceResponseBody extends TeaModel {
             }
 
             /**
-             * <ul>
-             * <li></li>
-             * </ul>
+             * <p>The ID of the region where the data source resides.</p>
              * 
              * <strong>example:</strong>
-             * <ul>
-             * <li></li>
-             * </ul>
+             * <p>cn-hangzhou</p>
              */
             public Builder regionId(String regionId) {
                 this.regionId = regionId;
@@ -605,14 +583,10 @@ public class DescribeApsDatasourceResponseBody extends TeaModel {
             }
 
             /**
-             * <ul>
-             * <li></li>
-             * </ul>
+             * <p>The security group ID.</p>
              * 
              * <strong>example:</strong>
-             * <ul>
-             * <li></li>
-             * </ul>
+             * <p>sg-bp1234567890abcde</p>
              */
             public Builder securityGroup(String securityGroup) {
                 this.securityGroup = securityGroup;
@@ -620,14 +594,10 @@ public class DescribeApsDatasourceResponseBody extends TeaModel {
             }
 
             /**
-             * <ul>
-             * <li></li>
-             * </ul>
+             * <p>The username used to connect to the data source.</p>
              * 
              * <strong>example:</strong>
-             * <ul>
-             * <li></li>
-             * </ul>
+             * <p>example_user</p>
              */
             public Builder userName(String userName) {
                 this.userName = userName;
@@ -733,9 +703,7 @@ public class DescribeApsDatasourceResponseBody extends TeaModel {
             } 
 
             /**
-             * <ul>
-             * <li></li>
-             * </ul>
+             * <p>The endpoint of the data source.</p>
              * 
              * <strong>example:</strong>
              * <ul>
@@ -748,14 +716,10 @@ public class DescribeApsDatasourceResponseBody extends TeaModel {
             }
 
             /**
-             * <ul>
-             * <li></li>
-             * </ul>
+             * <p>The ID of the data source instance.</p>
              * 
              * <strong>example:</strong>
-             * <ul>
-             * <li></li>
-             * </ul>
+             * <p>rm-example1234567890</p>
              */
             public Builder instanceId(String instanceId) {
                 this.instanceId = instanceId;
@@ -763,14 +727,10 @@ public class DescribeApsDatasourceResponseBody extends TeaModel {
             }
 
             /**
-             * <ul>
-             * <li></li>
-             * </ul>
+             * <p>The ID of the region where the data source resides.</p>
              * 
              * <strong>example:</strong>
-             * <ul>
-             * <li></li>
-             * </ul>
+             * <p>cn-hangzhou</p>
              */
             public Builder regionId(String regionId) {
                 this.regionId = regionId;
@@ -778,14 +738,10 @@ public class DescribeApsDatasourceResponseBody extends TeaModel {
             }
 
             /**
-             * <ul>
-             * <li></li>
-             * </ul>
+             * <p>The security group ID.</p>
              * 
              * <strong>example:</strong>
-             * <ul>
-             * <li></li>
-             * </ul>
+             * <p>sg-bp1234567890abcde</p>
              */
             public Builder securityGroup(String securityGroup) {
                 this.securityGroup = securityGroup;
@@ -793,14 +749,10 @@ public class DescribeApsDatasourceResponseBody extends TeaModel {
             }
 
             /**
-             * <ul>
-             * <li></li>
-             * </ul>
+             * <p>The username used to connect to the data source.</p>
              * 
              * <strong>example:</strong>
-             * <ul>
-             * <li></li>
-             * </ul>
+             * <p>example_user</p>
              */
             public Builder userName(String userName) {
                 this.userName = userName;
@@ -1176,7 +1128,7 @@ public class DescribeApsDatasourceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the cluster.</p>
+             * <p>The cluster ID.</p>
              * 
              * <strong>example:</strong>
              * <p>amv-******</p>
@@ -1253,7 +1205,7 @@ public class DescribeApsDatasourceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>This parameter is no longer supported.</p>
+             * <p>This field is no longer supported.</p>
              * 
              * <strong>example:</strong>
              * <ul>
@@ -1266,7 +1218,7 @@ public class DescribeApsDatasourceResponseBody extends TeaModel {
             }
 
             /**
-             * <p>This parameter is no longer supported.</p>
+             * <p>This field is no longer supported.</p>
              * 
              * <strong>example:</strong>
              * <ul>

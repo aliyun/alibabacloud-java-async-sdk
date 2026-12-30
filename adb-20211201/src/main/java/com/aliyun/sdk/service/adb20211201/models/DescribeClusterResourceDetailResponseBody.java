@@ -80,7 +80,7 @@ public class DescribeClusterResourceDetailResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The HTTP status code.</p>
+         * <p>The operation status or POP error code.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -91,7 +91,7 @@ public class DescribeClusterResourceDetailResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The queried resource usage.</p>
+         * <p>The detailed usage of cluster resources.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -312,7 +312,7 @@ public class DescribeClusterResourceDetailResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>A reserved parameter.</p>
+             * <p>The reserved parameter. This parameter is not applicable.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -324,7 +324,7 @@ public class DescribeClusterResourceDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>A reserved parameter.</p>
+             * <p>The reserved parameter. This parameter is not applicable.</p>
              * 
              * <strong>example:</strong>
              * <p>0</p>
@@ -335,12 +335,12 @@ public class DescribeClusterResourceDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the preemptible instance feature is enabled for the resource group. After the preemptible instance feature is enabled, you are charged for resources at a lower unit price but the resources are probably released. Valid values:</p>
+             * <p>Specifies whether the spot instance feature is enabled for the resource group. After you enable spot instances, the unit price of resources decreases, but the instances may be released. Valid values:</p>
              * <ul>
-             * <li><strong>true</strong></li>
-             * <li><strong>false</strong></li>
+             * <li><strong>True</strong>: The spot instance feature is enabled.</li>
+             * <li><strong>False</strong>: The spot instance feature is disabled.</li>
              * </ul>
-             * <p>The True value is returned only for job resource groups.</p>
+             * <p>This parameter can be set to True only for job resource groups.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -351,7 +351,7 @@ public class DescribeClusterResourceDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>A reserved parameter.</p>
+             * <p>The reserved parameter. This parameter is not applicable.</p>
              * 
              * <strong>example:</strong>
              * <p>0</p>
@@ -362,7 +362,7 @@ public class DescribeClusterResourceDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The maximum amount of reserved computing resources.</p>
+             * <p>The maximum reserved compute resources, in ACUs.</p>
              * 
              * <strong>example:</strong>
              * <p>128ACU</p>
@@ -373,7 +373,7 @@ public class DescribeClusterResourceDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>A reserved parameter.</p>
+             * <p>The reserved parameter. This parameter is not applicable.</p>
              * 
              * <strong>example:</strong>
              * <p>0</p>
@@ -384,7 +384,7 @@ public class DescribeClusterResourceDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The minimum amount of reserved computing resources.</p>
+             * <p>The minimum reserved compute resources, in ACUs.</p>
              * 
              * <strong>example:</strong>
              * <p>16ACU</p>
@@ -406,7 +406,7 @@ public class DescribeClusterResourceDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the resource group.</p>
+             * <p>The resource group name.</p>
              * 
              * <strong>example:</strong>
              * <p>testadb</p>
@@ -417,7 +417,7 @@ public class DescribeClusterResourceDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the resource group.</p>
+             * <p>The resource group type.</p>
              * 
              * <strong>example:</strong>
              * <p>interactive</p>
@@ -428,7 +428,7 @@ public class DescribeClusterResourceDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The user of the resource group.</p>
+             * <p>The users in the resource group.</p>
              * 
              * <strong>example:</strong>
              * <p>user1</p>
@@ -439,7 +439,7 @@ public class DescribeClusterResourceDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>A reserved parameter.</p>
+             * <p>The reserved parameter. This parameter is not applicable.</p>
              * 
              * <strong>example:</strong>
              * <p>0</p>
@@ -450,11 +450,11 @@ public class DescribeClusterResourceDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The status of the resource group. Valid values:</p>
+             * <p>The resource group status. Valid values:</p>
              * <ul>
-             * <li><strong>running</strong></li>
-             * <li><strong>deleting</strong></li>
-             * <li><strong>scaling</strong></li>
+             * <li><strong>running</strong>: The resource group is running.</li>
+             * <li><strong>deleting</strong>: The resource group is being deleted.</li>
+             * <li><strong>scaling</strong>: The resource group is undergoing a specification change.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -564,7 +564,7 @@ public class DescribeClusterResourceDetailResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The amount of reserved computing resources. Unit: AnalyticDB compute units (ACUs). Valid values: 0 to 4096. The value must be in increments of 16 ACUs. Each ACU is equivalent to 1 core and 4 GB memory.</p>
+             * <p>The reserved compute resources. Valid values: 0 to 4096 ACUs, in steps of 16. One ACU is approximately equal to 1 core and 4 GB of memory.</p>
              * 
              * <strong>example:</strong>
              * <p>16ACU</p>
@@ -586,7 +586,7 @@ public class DescribeClusterResourceDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The amount of idle reserved computing resources. Unit: ACUs. Valid values: 0 to 4096. The value must be in increments of 16 ACUs. Each ACU is equivalent to 1 core and 4 GB memory.</p>
+             * <p>The idle reserved compute resources. Valid values: 0 to 4096 ACUs, in steps of 16. One ACU is approximately equal to 1 core and 4 GB of memory.</p>
              * 
              * <strong>example:</strong>
              * <p>0ACU</p>
@@ -597,7 +597,7 @@ public class DescribeClusterResourceDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The resource groups.</p>
+             * <p>The list of resource groups.</p>
              */
             public Builder resourceGroupList(java.util.List<ResourceGroupList> resourceGroupList) {
                 this.resourceGroupList = resourceGroupList;
@@ -605,7 +605,7 @@ public class DescribeClusterResourceDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The amount of reserved storage resources. Unit: ACUs. Valid values: 0 to 2064. The value must be in increments of 24 ACUs. Each ACU is equivalent to 1 core and 4 GB memory.</p>
+             * <p>The reserved storage resources. Valid values: 0 to 2064 ACUs, in steps of 24. One ACU is approximately equal to 1 core and 4 GB of memory.</p>
              * 
              * <strong>example:</strong>
              * <p>24ACU</p>

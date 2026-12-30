@@ -157,9 +157,7 @@ public class UpdateApsWebhookResponseBody extends TeaModel {
          * <p>The returned data.</p>
          * 
          * <strong>example:</strong>
-         * <ul>
-         * <li></li>
-         * </ul>
+         * <p>[]</p>
          */
         public Builder data(String data) {
             this.data = data;

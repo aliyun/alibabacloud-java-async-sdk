@@ -283,7 +283,7 @@ public class DescribeDBResourceGroupResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of write nodes.</p>
+             * <p>The number of insert nodes.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -294,7 +294,7 @@ public class DescribeDBResourceGroupResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The write node specifications.</p>
+             * <p>The insert node specifications.</p>
              * 
              * <strong>example:</strong>
              * <p>8ACU</p>
@@ -305,7 +305,7 @@ public class DescribeDBResourceGroupResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The cache size of query nodes.</p>
+             * <p>The cache size of the select node.</p>
              * 
              * <strong>example:</strong>
              * <p>10</p>
@@ -316,7 +316,7 @@ public class DescribeDBResourceGroupResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of query nodes.</p>
+             * <p>The number of select nodes.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -327,7 +327,7 @@ public class DescribeDBResourceGroupResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The query node specifications.</p>
+             * <p>The select node specifications.</p>
              * 
              * <strong>example:</strong>
              * <p>8ACU</p>
@@ -338,7 +338,7 @@ public class DescribeDBResourceGroupResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The disk size of storage nodes.</p>
+             * <p>The disk size of the storage node.</p>
              * 
              * <strong>example:</strong>
              * <p>100</p>
@@ -349,7 +349,7 @@ public class DescribeDBResourceGroupResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The disk type of storage nodes.</p>
+             * <p>The disk type of the storage node.</p>
              * 
              * <strong>example:</strong>
              * <p>essd_pl1</p>
@@ -441,7 +441,7 @@ public class DescribeDBResourceGroupResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The end time specified by a cron expression. The interval must be at least 1 hour.</p>
+             * <p>The end time in cron expression format. The interval must be no less than 1 hour.</p>
              * 
              * <strong>example:</strong>
              * <p>0 0 3 * * ?</p>
@@ -452,7 +452,7 @@ public class DescribeDBResourceGroupResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The start time specified by a cron expression. The interval must be at least 1 hour.</p>
+             * <p>The start time in cron expression format. The interval must be no less than 1 hour.</p>
              * 
              * <strong>example:</strong>
              * <p>0 0 2 * * ?</p>
@@ -522,7 +522,7 @@ public class DescribeDBResourceGroupResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Specifies whether the plan is enabled.</p>
+             * <p>Indicates whether the plan is enabled.</p>
              * 
              * <strong>example:</strong>
              * <p>false</p>
@@ -635,7 +635,7 @@ public class DescribeDBResourceGroupResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The LLM model.</p>
+             * <p>The LLM.</p>
              * 
              * <strong>example:</strong>
              * <p>Deepseek-R1</p>
@@ -1032,7 +1032,7 @@ public class DescribeDBResourceGroupResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The resource specification of the worker.</p>
+             * <p>The specification name of the worker.</p>
              * 
              * <strong>example:</strong>
              * <p>large</p>
@@ -1277,16 +1277,14 @@ public class DescribeDBResourceGroupResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the Ray cluster. Valid values:</p>
+             * <p>The Ray cluster type. Valid values:</p>
              * <ul>
-             * <li><p>BASIC: The basic type. High availability is not supported.</p>
-             * </li>
-             * <li><p>HIGH_AVAILABILITY: The high-availability type.</p>
-             * </li>
+             * <li><strong>Basic</strong>: the basic type, which does not support high availability.</li>
+             * <li><strong>HighAvailability</strong>: the high-availability type.</li>
              * </ul>
              * 
              * <strong>example:</strong>
-             * <p>BASIC</p>
+             * <p>Basic</p>
              */
             public Builder category(String category) {
                 this.category = category;
@@ -1398,7 +1396,7 @@ public class DescribeDBResourceGroupResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The custom Python dependencies for RayCluster. Specify the content in the requirements.txt format, with one pip dependency per line. A maximum of 200 lines are supported, and each line cannot exceed 512 characters. Version constraints, extras, PEP 440 direct URLs, and # comments are supported. Shell metacharacters are not supported. This parameter applies only to AI resource groups of the RayCluster type.</p>
+             * <p>The custom Python dependencies for RayCluster. Specify the content in the requirements.txt format, with one pip dependency per line. A maximum of 200 lines are supported, and each line cannot exceed 512 characters. Version constraints, extras, PEP 440 direct URLs, and # comments are supported, but shell metacharacters are not supported. This parameter applies only to AI resource groups of the RayCluster type.</p>
              * 
              * <strong>example:</strong>
              * <p>numpy==1.24.0</p>
@@ -1941,7 +1939,7 @@ public class DescribeDBResourceGroupResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The auto-stop interval. The value is in the format of a number followed by &quot;m&quot;, which indicates minutes. Valid values range from 0m or 5m to 10080m. A value of 0m indicates that the resource group does not automatically stop.</p>
+             * <p>The automatic stop time. The value is in the format of a number followed by &quot;m&quot;, which indicates minutes. Valid values range from 0m or 5m to 10080m. A value of 0m indicates that the resource group does not automatically stop.</p>
              * 
              * <strong>example:</strong>
              * <p>0m</p>
@@ -2002,7 +2000,7 @@ public class DescribeDBResourceGroupResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The minimum elastic computing resources, in ACUs.</p>
+             * <p>The minimum elastic compute resources, in ACUs.</p>
              * 
              * <strong>example:</strong>
              * <p>16ACU</p>
@@ -2013,10 +2011,10 @@ public class DescribeDBResourceGroupResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Specifies whether to enable the spot instance feature for the resource group. After you enable this feature, the unit price of resources decreases, but the instances may be released. Valid values:</p>
+             * <p>Specifies whether to enable the spot instance feature for the resource group. After you enable spot instances, the unit price of resources decreases, but the instances may be released. Valid values:</p>
              * <ul>
-             * <li><strong>True</strong>: Enables the spot instance feature.</li>
-             * <li><strong>False</strong>: Disables the spot instance feature.</li>
+             * <li><strong>True</strong>: enables the spot instance feature.</li>
+             * <li><strong>False</strong>: disables the spot instance feature.</li>
              * </ul>
              * <p>This parameter can be set to True only for Job resource groups.</p>
              * 
@@ -2051,7 +2049,7 @@ public class DescribeDBResourceGroupResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The GPU time-based elastic plan.</p>
+             * <p>The GPU time-based elastic scaling plan.</p>
              */
             public Builder gpuElasticPlan(GpuElasticPlan gpuElasticPlan) {
                 this.gpuElasticPlan = gpuElasticPlan;
@@ -2074,7 +2072,7 @@ public class DescribeDBResourceGroupResponseBody extends TeaModel {
              * <ul>
              * <li><strong>Interactive</strong></li>
              * <li><strong>Job</strong><blockquote>
-             * <p>For more information about resource groups in Data Lakehouse Edition, see <a href="https://help.aliyun.com/document_detail/428610.html">Resource groups in Data Lakehouse Edition</a>.</p>
+             * <p>For more information about Data Lakehouse Edition resource groups, see <a href="https://help.aliyun.com/document_detail/428610.html">Resource group overview (Data Lakehouse Edition)</a>.</p>
              * </blockquote>
              * </li>
              * </ul>
@@ -2110,7 +2108,7 @@ public class DescribeDBResourceGroupResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The maximum reserved computing resources, in ACUs.</p>
+             * <p>The maximum reserved compute resources, in ACUs.</p>
              * 
              * <strong>example:</strong>
              * <p>512ACU</p>
@@ -2132,7 +2130,7 @@ public class DescribeDBResourceGroupResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The message of the job routing rule.</p>
+             * <p>The message of the job delivery rule.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -2155,7 +2153,7 @@ public class DescribeDBResourceGroupResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The minimum reserved computing resources, in ACUs.</p>
+             * <p>The minimum reserved compute resources, in ACUs.</p>
              * 
              * <strong>example:</strong>
              * <p>0ACU</p>
@@ -2185,7 +2183,7 @@ public class DescribeDBResourceGroupResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The job routing rules.</p>
+             * <p>The job delivery rules.</p>
              */
             public Builder rules(java.util.List<GroupsInfoRules> rules) {
                 this.rules = rules;
@@ -2206,9 +2204,9 @@ public class DescribeDBResourceGroupResponseBody extends TeaModel {
             /**
              * <p>The scale-out policy of the resource group. Valid values:</p>
              * <ul>
-             * <li>AutoScaling: enables the AutoScaling policy.</li>
-             * <li>Disable: disables auto scaling.</li>
-             * <li>MultiCluster: enables the MultiCluster policy.</li>
+             * <li>AutoScaling: Enables the AutoScaling policy.</li>
+             * <li>Disable: Disables auto scaling.</li>
+             * <li>MultiCluster: Enables the MultiCluster policy.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -2260,7 +2258,7 @@ public class DescribeDBResourceGroupResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the resource group was updated. The time is displayed in UTC in the <i>yyyy-MM-ddTHH:mm:ssZ</i> format.</p>
+             * <p>The update time. The time is displayed in UTC in the <i>yyyy-MM-ddTHH:mm:ssZ</i> format.</p>
              * 
              * <strong>example:</strong>
              * <p>2022-08-31T03:34:30Z</p>
