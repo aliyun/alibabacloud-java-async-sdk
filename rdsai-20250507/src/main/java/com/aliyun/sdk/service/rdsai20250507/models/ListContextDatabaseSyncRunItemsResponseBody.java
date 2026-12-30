@@ -122,7 +122,7 @@ public class ListContextDatabaseSyncRunItemsResponseBody extends TeaModel {
          * <p>The error code.</p>
          * 
          * <strong>example:</strong>
-         * <p>Sample value</p>
+         * <p>Example value</p>
          */
         public Builder code(String code) {
             this.code = code;
@@ -152,7 +152,7 @@ public class ListContextDatabaseSyncRunItemsResponseBody extends TeaModel {
          * <p>The message.</p>
          * 
          * <strong>example:</strong>
-         * <p>Sample value</p>
+         * <p>Example value</p>
          */
         public Builder message(String message) {
             this.message = message;
@@ -190,6 +190,135 @@ public class ListContextDatabaseSyncRunItemsResponseBody extends TeaModel {
      *
      * <p>ListContextDatabaseSyncRunItemsResponseBody</p>
      */
+    public static class NodeResult extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("DisplayNameConflict")
+        private Boolean displayNameConflict;
+
+        @com.aliyun.core.annotation.NameInMap("ParentConflict")
+        private Boolean parentConflict;
+
+        @com.aliyun.core.annotation.NameInMap("TargetNodeId")
+        private String targetNodeId;
+
+        @com.aliyun.core.annotation.NameInMap("TargetNodeType")
+        private String targetNodeType;
+
+        private NodeResult(Builder builder) {
+            this.displayNameConflict = builder.displayNameConflict;
+            this.parentConflict = builder.parentConflict;
+            this.targetNodeId = builder.targetNodeId;
+            this.targetNodeType = builder.targetNodeType;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static NodeResult create() {
+            return builder().build();
+        }
+
+        /**
+         * @return displayNameConflict
+         */
+        public Boolean getDisplayNameConflict() {
+            return this.displayNameConflict;
+        }
+
+        /**
+         * @return parentConflict
+         */
+        public Boolean getParentConflict() {
+            return this.parentConflict;
+        }
+
+        /**
+         * @return targetNodeId
+         */
+        public String getTargetNodeId() {
+            return this.targetNodeId;
+        }
+
+        /**
+         * @return targetNodeType
+         */
+        public String getTargetNodeType() {
+            return this.targetNodeType;
+        }
+
+        public static final class Builder {
+            private Boolean displayNameConflict; 
+            private Boolean parentConflict; 
+            private String targetNodeId; 
+            private String targetNodeType; 
+
+            private Builder() {
+            } 
+
+            private Builder(NodeResult model) {
+                this.displayNameConflict = model.displayNameConflict;
+                this.parentConflict = model.parentConflict;
+                this.targetNodeId = model.targetNodeId;
+                this.targetNodeType = model.targetNodeType;
+            } 
+
+            /**
+             * <p>Indicates whether the destination node name is inconsistent with the source and is retained. A value of true indicates that the user has modified the name and this run does not overwrite it.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>true</p>
+             */
+            public Builder displayNameConflict(Boolean displayNameConflict) {
+                this.displayNameConflict = displayNameConflict;
+                return this;
+            }
+
+            /**
+             * <p>Indicates whether the destination node location is inconsistent with the source and is retained. A value of true indicates that the user has moved the parent directory of the node and this run does not overwrite it.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>false</p>
+             */
+            public Builder parentConflict(Boolean parentConflict) {
+                this.parentConflict = parentConflict;
+                return this;
+            }
+
+            /**
+             * <p>The ID of the corresponding node, such as a folder or document, in the destination knowledge base.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>ad8c944a-d286-48f1-a6c1-f1693371c0bb</p>
+             */
+            public Builder targetNodeId(String targetNodeId) {
+                this.targetNodeId = targetNodeId;
+                return this;
+            }
+
+            /**
+             * <p>The destination node type. A value of FOLDER indicates a folder, and FILE indicates a document. This field is returned only when the write operation on the destination side is confirmed.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>FOLDER</p>
+             */
+            public Builder targetNodeType(String targetNodeType) {
+                this.targetNodeType = targetNodeType;
+                return this;
+            }
+
+            public NodeResult build() {
+                return new NodeResult(this);
+            } 
+
+        } 
+
+    }
+    /**
+     * 
+     * {@link ListContextDatabaseSyncRunItemsResponseBody} extends {@link TeaModel}
+     *
+     * <p>ListContextDatabaseSyncRunItemsResponseBody</p>
+     */
     public static class Items extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("ArtifactIndex")
         private Integer artifactIndex;
@@ -203,11 +332,20 @@ public class ListContextDatabaseSyncRunItemsResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("DecisionCategory")
         private String decisionCategory;
 
+        @com.aliyun.core.annotation.NameInMap("ItemKind")
+        private String itemKind;
+
         @com.aliyun.core.annotation.NameInMap("LinkHop")
         private Integer linkHop;
 
         @com.aliyun.core.annotation.NameInMap("LinkParentProviderDocumentId")
         private String linkParentProviderDocumentId;
+
+        @com.aliyun.core.annotation.NameInMap("NodeItemKey")
+        private String nodeItemKey;
+
+        @com.aliyun.core.annotation.NameInMap("NodeResult")
+        private NodeResult nodeResult;
 
         @com.aliyun.core.annotation.NameInMap("ProviderDocumentId")
         private String providerDocumentId;
@@ -230,13 +368,19 @@ public class ListContextDatabaseSyncRunItemsResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("UpdatedAt")
         private String updatedAt;
 
+        @com.aliyun.core.annotation.NameInMap("WriteState")
+        private String writeState;
+
         private Items(Builder builder) {
             this.artifactIndex = builder.artifactIndex;
             this.ctxdbDocumentId = builder.ctxdbDocumentId;
             this.decision = builder.decision;
             this.decisionCategory = builder.decisionCategory;
+            this.itemKind = builder.itemKind;
             this.linkHop = builder.linkHop;
             this.linkParentProviderDocumentId = builder.linkParentProviderDocumentId;
+            this.nodeItemKey = builder.nodeItemKey;
+            this.nodeResult = builder.nodeResult;
             this.providerDocumentId = builder.providerDocumentId;
             this.reason = builder.reason;
             this.sizeBytes = builder.sizeBytes;
@@ -244,6 +388,7 @@ public class ListContextDatabaseSyncRunItemsResponseBody extends TeaModel {
             this.sourceRecordId = builder.sourceRecordId;
             this.title = builder.title;
             this.updatedAt = builder.updatedAt;
+            this.writeState = builder.writeState;
         }
 
         public static Builder builder() {
@@ -283,6 +428,13 @@ public class ListContextDatabaseSyncRunItemsResponseBody extends TeaModel {
         }
 
         /**
+         * @return itemKind
+         */
+        public String getItemKind() {
+            return this.itemKind;
+        }
+
+        /**
          * @return linkHop
          */
         public Integer getLinkHop() {
@@ -294,6 +446,20 @@ public class ListContextDatabaseSyncRunItemsResponseBody extends TeaModel {
          */
         public String getLinkParentProviderDocumentId() {
             return this.linkParentProviderDocumentId;
+        }
+
+        /**
+         * @return nodeItemKey
+         */
+        public String getNodeItemKey() {
+            return this.nodeItemKey;
+        }
+
+        /**
+         * @return nodeResult
+         */
+        public NodeResult getNodeResult() {
+            return this.nodeResult;
         }
 
         /**
@@ -345,13 +511,23 @@ public class ListContextDatabaseSyncRunItemsResponseBody extends TeaModel {
             return this.updatedAt;
         }
 
+        /**
+         * @return writeState
+         */
+        public String getWriteState() {
+            return this.writeState;
+        }
+
         public static final class Builder {
             private Integer artifactIndex; 
             private String ctxdbDocumentId; 
             private String decision; 
             private String decisionCategory; 
+            private String itemKind; 
             private Integer linkHop; 
             private String linkParentProviderDocumentId; 
+            private String nodeItemKey; 
+            private NodeResult nodeResult; 
             private String providerDocumentId; 
             private String reason; 
             private Long sizeBytes; 
@@ -359,6 +535,7 @@ public class ListContextDatabaseSyncRunItemsResponseBody extends TeaModel {
             private String sourceRecordId; 
             private String title; 
             private String updatedAt; 
+            private String writeState; 
 
             private Builder() {
             } 
@@ -368,8 +545,11 @@ public class ListContextDatabaseSyncRunItemsResponseBody extends TeaModel {
                 this.ctxdbDocumentId = model.ctxdbDocumentId;
                 this.decision = model.decision;
                 this.decisionCategory = model.decisionCategory;
+                this.itemKind = model.itemKind;
                 this.linkHop = model.linkHop;
                 this.linkParentProviderDocumentId = model.linkParentProviderDocumentId;
+                this.nodeItemKey = model.nodeItemKey;
+                this.nodeResult = model.nodeResult;
                 this.providerDocumentId = model.providerDocumentId;
                 this.reason = model.reason;
                 this.sizeBytes = model.sizeBytes;
@@ -377,6 +557,7 @@ public class ListContextDatabaseSyncRunItemsResponseBody extends TeaModel {
                 this.sourceRecordId = model.sourceRecordId;
                 this.title = model.title;
                 this.updatedAt = model.updatedAt;
+                this.writeState = model.writeState;
             } 
 
             /**
@@ -424,7 +605,18 @@ public class ListContextDatabaseSyncRunItemsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of link hops, which indicates how many levels of intra-document links the document has traversed from the user&quot;s selected scope to be brought into this synchronization. The value starts from 1, and the upper limit is determined by the link follow-up depth (linkDepth) in the datasource config. If the same document is linked by multiple paths, the minimum number of hops is used. Documents within the user&quot;s selected scope (including subdocuments expanded along the folder) are not brought in by links, and null is returned.</p>
+             * <p>The item type. This field is returned only for source directory node items and is fixed to node. This field is not returned for document items.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>node</p>
+             */
+            public Builder itemKind(String itemKind) {
+                this.itemKind = itemKind;
+                return this;
+            }
+
+            /**
+             * <p>The number of link hops, which indicates how many levels of intra-document links the document has passed through from the user-selected scope to be brought into the current synchronization. The value starts from 1, and the upper limit is determined by the linkDepth parameter in the datasource config. If the same document is linked by multiple paths, the minimum number of hops is used. Documents within the user-selected scope, including child documents expanded along the folder, are not brought in by links, and null is returned.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -435,13 +627,32 @@ public class ListContextDatabaseSyncRunItemsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The document ID of the source parent document on the source side. This is the previous-hop document whose body contains the link that brought the current document into this synchronization. This field is returned together with LinkHop. For documents within the user&quot;s selected scope, null is returned.</p>
+             * <p>The document ID of the source parent document on the source side, which is the previous-hop document that contains the link in its body and brings this document into the current synchronization. This field is returned together with LinkHop. For documents within the user-selected scope, null is returned.</p>
              * 
              * <strong>example:</strong>
              * <p>doc-1234567890</p>
              */
             public Builder linkParentProviderDocumentId(String linkParentProviderDocumentId) {
                 this.linkParentProviderDocumentId = linkParentProviderDocumentId;
+                return this;
+            }
+
+            /**
+             * <p>The stable identifier of the source node, which is the SHA-256 digest of the source node key. The identifier remains the same for the same source directory node across multiple runs.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>bd2d3443092793b588b5f9bb5919e787939de4306cc0839cdd04d0cad579e08d</p>
+             */
+            public Builder nodeItemKey(String nodeItemKey) {
+                this.nodeItemKey = nodeItemKey;
+                return this;
+            }
+
+            /**
+             * <p>The synchronization result of the source node. This field is returned only when result fields are available. It is not returned in the pending state.</p>
+             */
+            public Builder nodeResult(NodeResult nodeResult) {
+                this.nodeResult = nodeResult;
                 return this;
             }
 
@@ -482,7 +693,7 @@ public class ListContextDatabaseSyncRunItemsResponseBody extends TeaModel {
              * <p>The source path.</p>
              * 
              * <strong>example:</strong>
-             * <p>/R&amp;D Documents/Project plan</p>
+             * <p>/R&amp;D documents/Project plan</p>
              */
             public Builder sourcePath(String sourcePath) {
                 this.sourcePath = sourcePath;
@@ -519,6 +730,17 @@ public class ListContextDatabaseSyncRunItemsResponseBody extends TeaModel {
              */
             public Builder updatedAt(String updatedAt) {
                 this.updatedAt = updatedAt;
+                return this;
+            }
+
+            /**
+             * <p>The node write status. A value of pending indicates that the write operation on the destination side is not yet confirmed. A value of settled indicates that a conclusion has been reached in this run.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>settled</p>
+             */
+            public Builder writeState(String writeState) {
+                this.writeState = writeState;
                 return this;
             }
 

@@ -309,7 +309,7 @@ public class ListContextDatabaseSyncJobsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The size limit in bytes.</p>
+             * <p>The size limit, in bytes.</p>
              * 
              * <strong>example:</strong>
              * <p>2147483648</p>
@@ -343,6 +343,177 @@ public class ListContextDatabaseSyncJobsResponseBody extends TeaModel {
      *
      * <p>ListContextDatabaseSyncJobsResponseBody</p>
      */
+    public static class NodeSync extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("SourceDeletion")
+        private String sourceDeletion;
+
+        @com.aliyun.core.annotation.NameInMap("StructureConflict")
+        private String structureConflict;
+
+        @com.aliyun.core.annotation.NameInMap("StructureMode")
+        private String structureMode;
+
+        private NodeSync(Builder builder) {
+            this.sourceDeletion = builder.sourceDeletion;
+            this.structureConflict = builder.structureConflict;
+            this.structureMode = builder.structureMode;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static NodeSync create() {
+            return builder().build();
+        }
+
+        /**
+         * @return sourceDeletion
+         */
+        public String getSourceDeletion() {
+            return this.sourceDeletion;
+        }
+
+        /**
+         * @return structureConflict
+         */
+        public String getStructureConflict() {
+            return this.structureConflict;
+        }
+
+        /**
+         * @return structureMode
+         */
+        public String getStructureMode() {
+            return this.structureMode;
+        }
+
+        public static final class Builder {
+            private String sourceDeletion; 
+            private String structureConflict; 
+            private String structureMode; 
+
+            private Builder() {
+            } 
+
+            private Builder(NodeSync model) {
+                this.sourceDeletion = model.sourceDeletion;
+                this.structureConflict = model.structureConflict;
+                this.structureMode = model.structureMode;
+            } 
+
+            /**
+             * <p>The source deletion policy. Valid values:</p>
+             * <ul>
+             * <li>keep: Retains the content on the target side after the source node is deleted.</li>
+             * <li>delete-confirmed: Synchronously deletes the corresponding content on the target side after confirming that the source is deleted.</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>keep</p>
+             */
+            public Builder sourceDeletion(String sourceDeletion) {
+                this.sourceDeletion = sourceDeletion;
+                return this;
+            }
+
+            /**
+             * <p>The structure conflict policy on the target side. Valid values:</p>
+             * <ul>
+             * <li>preserve-user: Retains the node names or locations modified by users on the target side and does not overwrite them with source values.</li>
+             * <li>source-wins: Overwrites target values with source values.</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>preserve-user</p>
+             */
+            public Builder structureConflict(String structureConflict) {
+                this.structureConflict = structureConflict;
+                return this;
+            }
+
+            /**
+             * <p>The directory structure mode. Valid values:</p>
+             * <ul>
+             * <li>flat: Does not retain the source directory hierarchy. Documents are directly written to the target knowledge base.</li>
+             * <li>source-tree: Creates a folder hierarchy in the target knowledge base based on the source directory structure.</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>source-tree</p>
+             */
+            public Builder structureMode(String structureMode) {
+                this.structureMode = structureMode;
+                return this;
+            }
+
+            public NodeSync build() {
+                return new NodeSync(this);
+            } 
+
+        } 
+
+    }
+    /**
+     * 
+     * {@link ListContextDatabaseSyncJobsResponseBody} extends {@link TeaModel}
+     *
+     * <p>ListContextDatabaseSyncJobsResponseBody</p>
+     */
+    public static class JobConfig extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("NodeSync")
+        private NodeSync nodeSync;
+
+        private JobConfig(Builder builder) {
+            this.nodeSync = builder.nodeSync;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static JobConfig create() {
+            return builder().build();
+        }
+
+        /**
+         * @return nodeSync
+         */
+        public NodeSync getNodeSync() {
+            return this.nodeSync;
+        }
+
+        public static final class Builder {
+            private NodeSync nodeSync; 
+
+            private Builder() {
+            } 
+
+            private Builder(JobConfig model) {
+                this.nodeSync = model.nodeSync;
+            } 
+
+            /**
+             * <p>The source directory node synchronization configuration.</p>
+             */
+            public Builder nodeSync(NodeSync nodeSync) {
+                this.nodeSync = nodeSync;
+                return this;
+            }
+
+            public JobConfig build() {
+                return new JobConfig(this);
+            } 
+
+        } 
+
+    }
+    /**
+     * 
+     * {@link ListContextDatabaseSyncJobsResponseBody} extends {@link TeaModel}
+     *
+     * <p>ListContextDatabaseSyncJobsResponseBody</p>
+     */
     public static class Jobs extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("AutoPauseReason")
         private String autoPauseReason;
@@ -353,6 +524,9 @@ public class ListContextDatabaseSyncJobsResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("ConfigVersion")
         private Integer configVersion;
 
+        @com.aliyun.core.annotation.NameInMap("CustomMetadataMapping")
+        private String customMetadataMapping;
+
         @com.aliyun.core.annotation.NameInMap("Enabled")
         private Boolean enabled;
 
@@ -362,8 +536,14 @@ public class ListContextDatabaseSyncJobsResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("Id")
         private String id;
 
+        @com.aliyun.core.annotation.NameInMap("JobConfig")
+        private JobConfig jobConfig;
+
         @com.aliyun.core.annotation.NameInMap("KnowledgeBaseId")
         private String knowledgeBaseId;
+
+        @com.aliyun.core.annotation.NameInMap("MetadataMapping")
+        private String metadataMapping;
 
         @com.aliyun.core.annotation.NameInMap("Name")
         private String name;
@@ -384,10 +564,13 @@ public class ListContextDatabaseSyncJobsResponseBody extends TeaModel {
             this.autoPauseReason = builder.autoPauseReason;
             this.autoPaused = builder.autoPaused;
             this.configVersion = builder.configVersion;
+            this.customMetadataMapping = builder.customMetadataMapping;
             this.enabled = builder.enabled;
             this.filters = builder.filters;
             this.id = builder.id;
+            this.jobConfig = builder.jobConfig;
             this.knowledgeBaseId = builder.knowledgeBaseId;
+            this.metadataMapping = builder.metadataMapping;
             this.name = builder.name;
             this.nextRunAt = builder.nextRunAt;
             this.scheduleType = builder.scheduleType;
@@ -425,6 +608,13 @@ public class ListContextDatabaseSyncJobsResponseBody extends TeaModel {
         }
 
         /**
+         * @return customMetadataMapping
+         */
+        public String getCustomMetadataMapping() {
+            return this.customMetadataMapping;
+        }
+
+        /**
          * @return enabled
          */
         public Boolean getEnabled() {
@@ -446,10 +636,24 @@ public class ListContextDatabaseSyncJobsResponseBody extends TeaModel {
         }
 
         /**
+         * @return jobConfig
+         */
+        public JobConfig getJobConfig() {
+            return this.jobConfig;
+        }
+
+        /**
          * @return knowledgeBaseId
          */
         public String getKnowledgeBaseId() {
             return this.knowledgeBaseId;
+        }
+
+        /**
+         * @return metadataMapping
+         */
+        public String getMetadataMapping() {
+            return this.metadataMapping;
         }
 
         /**
@@ -491,10 +695,13 @@ public class ListContextDatabaseSyncJobsResponseBody extends TeaModel {
             private String autoPauseReason; 
             private Boolean autoPaused; 
             private Integer configVersion; 
+            private String customMetadataMapping; 
             private Boolean enabled; 
             private Filters filters; 
             private String id; 
+            private JobConfig jobConfig; 
             private String knowledgeBaseId; 
+            private String metadataMapping; 
             private String name; 
             private String nextRunAt; 
             private String scheduleType; 
@@ -508,10 +715,13 @@ public class ListContextDatabaseSyncJobsResponseBody extends TeaModel {
                 this.autoPauseReason = model.autoPauseReason;
                 this.autoPaused = model.autoPaused;
                 this.configVersion = model.configVersion;
+                this.customMetadataMapping = model.customMetadataMapping;
                 this.enabled = model.enabled;
                 this.filters = model.filters;
                 this.id = model.id;
+                this.jobConfig = model.jobConfig;
                 this.knowledgeBaseId = model.knowledgeBaseId;
+                this.metadataMapping = model.metadataMapping;
                 this.name = model.name;
                 this.nextRunAt = model.nextRunAt;
                 this.scheduleType = model.scheduleType;
@@ -520,10 +730,10 @@ public class ListContextDatabaseSyncJobsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The auto-pause reason.</p>
+             * <p>The reason for the automatic pause.</p>
              * 
              * <strong>example:</strong>
-             * <p>Three consecutive run failures</p>
+             * <p>3 consecutive run failures</p>
              */
             public Builder autoPauseReason(String autoPauseReason) {
                 this.autoPauseReason = autoPauseReason;
@@ -549,6 +759,17 @@ public class ListContextDatabaseSyncJobsResponseBody extends TeaModel {
              */
             public Builder configVersion(Integer configVersion) {
                 this.configVersion = configVersion;
+                return this;
+            }
+
+            /**
+             * <p>The custom metadata mapping part of the job. It is a JSON string where keys are metadata field names. This field is not returned if it is not configured.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>{&quot;Document title&quot;:{&quot;from&quot;:&quot;source.title&quot;}}</p>
+             */
+            public Builder customMetadataMapping(String customMetadataMapping) {
+                this.customMetadataMapping = customMetadataMapping;
                 return this;
             }
 
@@ -586,13 +807,32 @@ public class ListContextDatabaseSyncJobsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The destination knowledge base ID.</p>
+             * <p>The currently effective configuration of the job. Currently, only nodeSync is included.</p>
+             */
+            public Builder jobConfig(JobConfig jobConfig) {
+                this.jobConfig = jobConfig;
+                return this;
+            }
+
+            /**
+             * <p>The target knowledge base ID.</p>
              * 
              * <strong>example:</strong>
              * <p>kb-as1llqmkol****</p>
              */
             public Builder knowledgeBaseId(String knowledgeBaseId) {
                 this.knowledgeBaseId = knowledgeBaseId;
+                return this;
+            }
+
+            /**
+             * <p>The complete metadata mapping that finally takes effect for the job, which is the result of merging the source default mapping and the custom mapping. It is a JSON string where keys are metadata field names.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>{&quot;Source platform&quot;:&quot;Feishu&quot;,&quot;create_timestamp&quot;:{&quot;from&quot;:&quot;source.sourceCreatedAt&quot;}}</p>
+             */
+            public Builder metadataMapping(String metadataMapping) {
+                this.metadataMapping = metadataMapping;
                 return this;
             }
 
@@ -641,7 +881,7 @@ public class ListContextDatabaseSyncJobsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The destination ID, which is a system-generated UUID.</p>
+             * <p>The target ID, which is a system-generated UUID.</p>
              * 
              * <strong>example:</strong>
              * <p>550e8400-e29b-41d4-a716-446655440000</p>

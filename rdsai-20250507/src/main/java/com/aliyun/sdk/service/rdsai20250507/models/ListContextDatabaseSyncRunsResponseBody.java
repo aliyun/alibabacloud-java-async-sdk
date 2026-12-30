@@ -190,6 +190,255 @@ public class ListContextDatabaseSyncRunsResponseBody extends TeaModel {
      *
      * <p>ListContextDatabaseSyncRunsResponseBody</p>
      */
+    public static class Nodes extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("Applied")
+        private Integer applied;
+
+        @com.aliyun.core.annotation.NameInMap("Blocked")
+        private Integer blocked;
+
+        @com.aliyun.core.annotation.NameInMap("Conflicts")
+        private Integer conflicts;
+
+        @com.aliyun.core.annotation.NameInMap("DeletePending")
+        private Integer deletePending;
+
+        @com.aliyun.core.annotation.NameInMap("Deleted")
+        private Integer deleted;
+
+        @com.aliyun.core.annotation.NameInMap("Observed")
+        private Integer observed;
+
+        @com.aliyun.core.annotation.NameInMap("Retained")
+        private Integer retained;
+
+        @com.aliyun.core.annotation.NameInMap("ScanComplete")
+        private Boolean scanComplete;
+
+        @com.aliyun.core.annotation.NameInMap("TargetAbsent")
+        private Integer targetAbsent;
+
+        private Nodes(Builder builder) {
+            this.applied = builder.applied;
+            this.blocked = builder.blocked;
+            this.conflicts = builder.conflicts;
+            this.deletePending = builder.deletePending;
+            this.deleted = builder.deleted;
+            this.observed = builder.observed;
+            this.retained = builder.retained;
+            this.scanComplete = builder.scanComplete;
+            this.targetAbsent = builder.targetAbsent;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static Nodes create() {
+            return builder().build();
+        }
+
+        /**
+         * @return applied
+         */
+        public Integer getApplied() {
+            return this.applied;
+        }
+
+        /**
+         * @return blocked
+         */
+        public Integer getBlocked() {
+            return this.blocked;
+        }
+
+        /**
+         * @return conflicts
+         */
+        public Integer getConflicts() {
+            return this.conflicts;
+        }
+
+        /**
+         * @return deletePending
+         */
+        public Integer getDeletePending() {
+            return this.deletePending;
+        }
+
+        /**
+         * @return deleted
+         */
+        public Integer getDeleted() {
+            return this.deleted;
+        }
+
+        /**
+         * @return observed
+         */
+        public Integer getObserved() {
+            return this.observed;
+        }
+
+        /**
+         * @return retained
+         */
+        public Integer getRetained() {
+            return this.retained;
+        }
+
+        /**
+         * @return scanComplete
+         */
+        public Boolean getScanComplete() {
+            return this.scanComplete;
+        }
+
+        /**
+         * @return targetAbsent
+         */
+        public Integer getTargetAbsent() {
+            return this.targetAbsent;
+        }
+
+        public static final class Builder {
+            private Integer applied; 
+            private Integer blocked; 
+            private Integer conflicts; 
+            private Integer deletePending; 
+            private Integer deleted; 
+            private Integer observed; 
+            private Integer retained; 
+            private Boolean scanComplete; 
+            private Integer targetAbsent; 
+
+            private Builder() {
+            } 
+
+            private Builder(Nodes model) {
+                this.applied = model.applied;
+                this.blocked = model.blocked;
+                this.conflicts = model.conflicts;
+                this.deletePending = model.deletePending;
+                this.deleted = model.deleted;
+                this.observed = model.observed;
+                this.retained = model.retained;
+                this.scanComplete = model.scanComplete;
+                this.targetAbsent = model.targetAbsent;
+            } 
+
+            /**
+             * <p>The number of node operations that were written and confirmed by read-back during this run, including creating folders, creating or binding documents, and updating node names or locations.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>5</p>
+             */
+            public Builder applied(Integer applied) {
+                this.applied = applied;
+                return this;
+            }
+
+            /**
+             * <p>The number of nodes that failed to synchronize because target-side validation failed or the write operation was rejected. Each node is counted only once. For specific reasons, refer to the run details.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1</p>
+             */
+            public Builder blocked(Integer blocked) {
+                this.blocked = blocked;
+                return this;
+            }
+
+            /**
+             * <p>The number of nodes whose names or locations on the target side are inconsistent with those on the source side, and user modifications are retained according to the conflict policy.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>0</p>
+             */
+            public Builder conflicts(Integer conflicts) {
+                this.conflicts = conflicts;
+                return this;
+            }
+
+            /**
+             * <p>The number of documents that are confirmed deleted on the source side, for which deletion has been initiated on the target side and is pending completion.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1</p>
+             */
+            public Builder deletePending(Integer deletePending) {
+                this.deletePending = deletePending;
+                return this;
+            }
+
+            /**
+             * <p>The number of folders that are confirmed deleted on the source side and have been deleted on the target side with confirmed non-existence.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>2</p>
+             */
+            public Builder deleted(Integer deleted) {
+                this.deleted = deleted;
+                return this;
+            }
+
+            /**
+             * <p>The number of source directory nodes observed during this run, deduplicated by source node keys.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>12</p>
+             */
+            public Builder observed(Integer observed) {
+                this.observed = observed;
+                return this;
+            }
+
+            /**
+             * <p>The number of nodes that are confirmed deleted on the source side but retained on the target side according to the keep policy.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>0</p>
+             */
+            public Builder retained(Integer retained) {
+                this.retained = retained;
+                return this;
+            }
+
+            /**
+             * <p>Indicates whether the source directory was fully scanned during this run. If the value is false, deletions on the source side are not processed. The related judgment is deferred to the next run with a full scan, and the run status is partial.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>true</p>
+             */
+            public Builder scanComplete(Boolean scanComplete) {
+                this.scanComplete = scanComplete;
+                return this;
+            }
+
+            /**
+             * <p>The number of source nodes whose corresponding nodes on the target side no longer exist, typically because they were manually deleted by users. These nodes are not automatically rebuilt.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1</p>
+             */
+            public Builder targetAbsent(Integer targetAbsent) {
+                this.targetAbsent = targetAbsent;
+                return this;
+            }
+
+            public Nodes build() {
+                return new Nodes(this);
+            } 
+
+        } 
+
+    }
+    /**
+     * 
+     * {@link ListContextDatabaseSyncRunsResponseBody} extends {@link TeaModel}
+     *
+     * <p>ListContextDatabaseSyncRunsResponseBody</p>
+     */
     public static class Summary extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("Cancelled")
         private Integer cancelled;
@@ -202,6 +451,9 @@ public class ListContextDatabaseSyncRunsResponseBody extends TeaModel {
 
         @com.aliyun.core.annotation.NameInMap("MetadataUpdated")
         private Integer metadataUpdated;
+
+        @com.aliyun.core.annotation.NameInMap("Nodes")
+        private Nodes nodes;
 
         @com.aliyun.core.annotation.NameInMap("Processing")
         private Integer processing;
@@ -223,6 +475,7 @@ public class ListContextDatabaseSyncRunsResponseBody extends TeaModel {
             this.deferred = builder.deferred;
             this.failed = builder.failed;
             this.metadataUpdated = builder.metadataUpdated;
+            this.nodes = builder.nodes;
             this.processing = builder.processing;
             this.skipped = builder.skipped;
             this.unchanged = builder.unchanged;
@@ -267,6 +520,13 @@ public class ListContextDatabaseSyncRunsResponseBody extends TeaModel {
         }
 
         /**
+         * @return nodes
+         */
+        public Nodes getNodes() {
+            return this.nodes;
+        }
+
+        /**
          * @return processing
          */
         public Integer getProcessing() {
@@ -306,6 +566,7 @@ public class ListContextDatabaseSyncRunsResponseBody extends TeaModel {
             private Integer deferred; 
             private Integer failed; 
             private Integer metadataUpdated; 
+            private Nodes nodes; 
             private Integer processing; 
             private Integer skipped; 
             private Integer unchanged; 
@@ -320,6 +581,7 @@ public class ListContextDatabaseSyncRunsResponseBody extends TeaModel {
                 this.deferred = model.deferred;
                 this.failed = model.failed;
                 this.metadataUpdated = model.metadataUpdated;
+                this.nodes = model.nodes;
                 this.processing = model.processing;
                 this.skipped = model.skipped;
                 this.unchanged = model.unchanged;
@@ -328,7 +590,7 @@ public class ListContextDatabaseSyncRunsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The number of canceled items.</p>
+             * <p>The number of cancelled items.</p>
              * 
              * <strong>example:</strong>
              * <p>0</p>
@@ -368,6 +630,14 @@ public class ListContextDatabaseSyncRunsResponseBody extends TeaModel {
              */
             public Builder metadataUpdated(Integer metadataUpdated) {
                 this.metadataUpdated = metadataUpdated;
+                return this;
+            }
+
+            /**
+             * <p>The summary statistics of source directory node synchronization. This field is returned only when the job is configured with structureMode=source-tree or sourceDeletion=delete-confirmed.</p>
+             */
+            public Builder nodes(Nodes nodes) {
+                this.nodes = nodes;
                 return this;
             }
 
@@ -746,7 +1016,7 @@ public class ListContextDatabaseSyncRunsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The configuration version number of the import job.</p>
+             * <p>The version number of the import job configuration.</p>
              * 
              * <strong>example:</strong>
              * <p>3</p>
@@ -790,7 +1060,7 @@ public class ListContextDatabaseSyncRunsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The latest error message.</p>
+             * <p>The most recent error message.</p>
              * 
              * <strong>example:</strong>
              * <p>The data source authorization has expired</p>

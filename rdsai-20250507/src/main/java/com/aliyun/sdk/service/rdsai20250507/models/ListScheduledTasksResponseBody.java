@@ -224,6 +224,9 @@ public class ListScheduledTasksResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("Description")
         private String description;
 
+        @com.aliyun.core.annotation.NameInMap("Enabled")
+        private Boolean enabled;
+
         @com.aliyun.core.annotation.NameInMap("Frequency")
         private String frequency;
 
@@ -263,6 +266,7 @@ public class ListScheduledTasksResponseBody extends TeaModel {
         private Schedules(Builder builder) {
             this.createTime = builder.createTime;
             this.description = builder.description;
+            this.enabled = builder.enabled;
             this.frequency = builder.frequency;
             this.inspectionItems = builder.inspectionItems;
             this.instanceCount = builder.instanceCount;
@@ -297,6 +301,13 @@ public class ListScheduledTasksResponseBody extends TeaModel {
          */
         public String getDescription() {
             return this.description;
+        }
+
+        /**
+         * @return enabled
+         */
+        public Boolean getEnabled() {
+            return this.enabled;
         }
 
         /**
@@ -386,6 +397,7 @@ public class ListScheduledTasksResponseBody extends TeaModel {
         public static final class Builder {
             private String createTime; 
             private String description; 
+            private Boolean enabled; 
             private String frequency; 
             private String inspectionItems; 
             private Long instanceCount; 
@@ -405,6 +417,7 @@ public class ListScheduledTasksResponseBody extends TeaModel {
             private Builder(Schedules model) {
                 this.createTime = model.createTime;
                 this.description = model.description;
+                this.enabled = model.enabled;
                 this.frequency = model.frequency;
                 this.inspectionItems = model.inspectionItems;
                 this.instanceCount = model.instanceCount;
@@ -434,7 +447,7 @@ public class ListScheduledTasksResponseBody extends TeaModel {
              * <p>The description of the inspection.</p>
              * 
              * <strong>example:</strong>
-             * <p>Automatically inspects ApsaraDB RDS instances in the production environment at 02:00 every day</p>
+             * <p>Automatically inspect production ApsaraDB RDS instances at 2:00 AM every day</p>
              */
             public Builder description(String description) {
                 this.description = description;
@@ -442,18 +455,26 @@ public class ListScheduledTasksResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The new inspection frequency. Separate multiple values with commas (,). Default value: DAILY. Valid values:</p>
+             * <p>Indicates whether the scheduled inspection is enabled. A value of false indicates that the inspection is paused.</p>
+             */
+            public Builder enabled(Boolean enabled) {
+                this.enabled = enabled;
+                return this;
+            }
+
+            /**
+             * <p>The inspection frequency. Separate multiple values with commas (,). Default value: DAILY. Valid values:</p>
              * <ul>
-             * <li>DAILY: every day</li>
-             * <li>Monday: Monday</li>
-             * <li>Tuesday: Tuesday</li>
-             * <li>Wednesday: Wednesday</li>
-             * <li>Thursday: Thursday</li>
-             * <li>Friday: Friday</li>
-             * <li>Saturday: Saturday</li>
-             * <li>Sunday: Sunday</li>
+             * <li>DAILY: Every day.</li>
+             * <li>Monday: Monday.</li>
+             * <li>Tuesday: Tuesday.</li>
+             * <li>Wednesday: Wednesday.</li>
+             * <li>Thursday: Thursday.</li>
+             * <li>Friday: Friday.</li>
+             * <li>Saturday: Saturday.</li>
+             * <li>Sunday: Sunday.</li>
              * </ul>
-             * <h3>Note: DAILY overrides the days of the week. For example, if you specify DAILY,Monday, the backend uses DAILY as the inspection frequency.</h3>
+             * <h3>Note: DAILY overrides specific days of the week. For example, if you specify DAILY,Monday, the system uses DAILY as the inspection frequency.</h3>
              * 
              * <strong>example:</strong>
              * <p>Monday</p>
@@ -508,7 +529,7 @@ public class ListScheduledTasksResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The language used for the report. zh-CN indicates Simplified Chinese, zh-TW indicates Traditional Chinese, en-US indicates English, and ja-JP indicates Japanese.</p>
+             * <p>The language of the report. zh-CN indicates Simplified Chinese, zh-TW indicates Traditional Chinese, en-US indicates English, and ja-JP indicates Japanese.</p>
              * 
              * <strong>example:</strong>
              * <p>zh-CN</p>
