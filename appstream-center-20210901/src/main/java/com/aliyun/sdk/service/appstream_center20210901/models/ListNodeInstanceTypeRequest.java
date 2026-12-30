@@ -328,7 +328,7 @@ public class ListNodeInstanceTypeRequest extends Request {
         } 
 
         /**
-         * <p>The region ID of the resource. For more information about supported regions, see <a href="https://help.aliyun.com/document_detail/426036.html">Limits</a>.</p>
+         * <p>The ID of the region to which the resource belongs. For more information about supported regions, see <a href="https://help.aliyun.com/document_detail/426036.html">Limits</a>.</p>
          * 
          * <strong>example:</strong>
          * <p>cn-hangzhou</p>
@@ -340,7 +340,7 @@ public class ListNodeInstanceTypeRequest extends Request {
         }
 
         /**
-         * <p>This parameter is associated only when ProductType is set to WuyingModelServer and ModelId is specified. Default value: 1.</p>
+         * <p>The business type. This parameter is associated only when ProductType is set to WuyingModelServer and ModelId is specified. Default value: 1.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -352,7 +352,7 @@ public class ListNodeInstanceTypeRequest extends Request {
         }
 
         /**
-         * <p>The billing method. When pay-as-you-go purchases are disabled for WUYING Model Server, purchase queries are filtered by PrePaid by default. If you specify PostPaid, an empty list is returned.</p>
+         * <p>The billing method.</p>
          * 
          * <strong>example:</strong>
          * <p>PostPaid</p>
@@ -388,7 +388,7 @@ public class ListNodeInstanceTypeRequest extends Request {
         }
 
         /**
-         * <p>The GPU memory size. This value is applicable to GPU-accelerated cloud computers. Unit: MB.</p>
+         * <p>The GPU memory size. This value is meaningful for GPU-accelerated cloud desktops. Unit: MB.</p>
          * 
          * <strong>example:</strong>
          * <p>2048</p>
@@ -400,7 +400,7 @@ public class ListNodeInstanceTypeRequest extends Request {
         }
 
         /**
-         * <p>The GPU model for exact match. This parameter takes effect only when you configure WUYING Model Server by model.</p>
+         * <p>The GPU model. Exact match is performed based on a single model. This parameter takes effect only when you configure a WUYING Model Server by model.</p>
          * 
          * <strong>example:</strong>
          * <p>RTX 5880</p>
@@ -448,7 +448,7 @@ public class ListNodeInstanceTypeRequest extends Request {
         }
 
         /**
-         * <p>The model ID. Specify this parameter when you configure WUYING Model Server by model.</p>
+         * <p>The model ID. This parameter is required when you configure a WUYING Model Server by model.</p>
          * 
          * <strong>example:</strong>
          * <p>demo-model</p>
@@ -520,7 +520,7 @@ public class ListNodeInstanceTypeRequest extends Request {
         }
 
         /**
-         * <p>The page number of the returned results.</p>
+         * <p>The page number of the query result to return.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -533,7 +533,7 @@ public class ListNodeInstanceTypeRequest extends Request {
         }
 
         /**
-         * <p>The number of entries per page. Valid values: 1 to 100.</p>
+         * <p>The number of entries to return on each page. Valid values: 1 to 100.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
