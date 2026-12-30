@@ -290,6 +290,24 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
+     * <h2>Prerequisites</h2>
+     * <p>Use an access token issued by IDaaS. The token must have the &quot;Obtain cloud role access credentials&quot; permission in Privileged Access Management (PAM), which corresponds to the OAuth scope <code>urn:cloud:idaas:pam|cloud_account_role:obtain_access_credential</code>. The query target is determined by the token, so you do not need to pass a user ID or application ID.</p>
+     * <h2>Query scope</h2>
+     * <ul>
+     * <li>To query only directly authorized cloud roles, omit <code>includePermissionTemplateRoles</code> or set it to <code>false</code>.</li>
+     * <li>To also query cloud roles authorized through permission templates, pass <code>includePermissionTemplateRoles=true</code> on each page. Only templates that are enabled, have a usage type matching the current principal, and are associated with roles are merged. User principals correspond to human-user templates, and application principals correspond to machine-user templates. If a role has multiple authorization paths, it is deduplicated by role ID before pagination.</li>
+     * </ul>
+     * <h2>Pagination and credential exchange</h2>
+     * <p>Do not pass <code>nextToken</code> in the first request. To continue the query, keep the instance, calling principal, and query mode unchanged, and pass the <code>nextToken</code> returned from the previous page as is. When switching the query mode, restart the query from the first page.
+     * The list may contain disabled roles. When temporary credentials are required, select an enabled target role from <code>entities</code> and pass its <code>cloudAccountRoleExternalId</code> to <code>ObtainCloudAccountRoleAccessCredential</code>. Access permissions are re-verified during credential exchange.</p>
+     * 
+     * @param request the request parameters of ListAssumableCloudAccountRoles  ListAssumableCloudAccountRolesRequest
+     * @return ListAssumableCloudAccountRolesResponse
+     */
+    CompletableFuture<ListAssumableCloudAccountRolesResponse> listAssumableCloudAccountRoles(ListAssumableCloudAccountRolesRequest request);
+
+    /**
+     * <b>description</b> :
      * <p>This API authenticates and authorizes requests based on an access token issued by IDaaS.
      * Ensure that the provided access token is authorized to query authentication tokens in the built-in Privileged Access Management (PAM) application of IDaaS.</p>
      * <blockquote>
@@ -346,8 +364,8 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>This API performs authentication and authorization based on an access token issued by IDaaS.
-     * Make sure that the access token passed in the request has the functional authorization to access the built-in Privileged Access Management (PAM) application of IDaaS and obtain cloud role access credentials.</p>
+     * <p>This API authenticates and authorizes requests based on an access token issued by IDaaS.
+     * Make sure that the access token you pass has the functional authorization to access the built-in Privileged Access Management (PAM) application of IDaaS and obtain cloud account role access credentials.</p>
      * <blockquote>
      * <p>The corresponding scope is <code>urn:cloud:idaas:pam|cloud_account_role:obtain_access_credential</code>.</p>
      * </blockquote>

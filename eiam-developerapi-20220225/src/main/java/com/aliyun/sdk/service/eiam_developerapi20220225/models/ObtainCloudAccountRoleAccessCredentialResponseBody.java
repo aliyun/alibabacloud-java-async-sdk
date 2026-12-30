@@ -130,7 +130,7 @@ public class ObtainCloudAccountRoleAccessCredentialResponseBody extends TeaModel
         }
 
         /**
-         * <p>The temporary access credential that can be used to assume the cloud role.</p>
+         * <p>The temporary access credentials that can be used to assume the cloud account role.</p>
          */
         public Builder cloudAccountRoleAccessCredential(CloudAccountRoleAccessCredential cloudAccountRoleAccessCredential) {
             this.cloudAccountRoleAccessCredential = cloudAccountRoleAccessCredential;
@@ -138,7 +138,7 @@ public class ObtainCloudAccountRoleAccessCredentialResponseBody extends TeaModel
         }
 
         /**
-         * <p>The business identifier of the cloud role.</p>
+         * <p>The business identifier of the cloud account role.</p>
          * 
          * <strong>example:</strong>
          * <p>acs:ram::xxx:role/role-test</p>
@@ -149,7 +149,7 @@ public class ObtainCloudAccountRoleAccessCredentialResponseBody extends TeaModel
         }
 
         /**
-         * <p>The cloud role ID.</p>
+         * <p>The cloud account role ID.</p>
          * 
          * <strong>example:</strong>
          * <p>carole_01kmek49aqxxxx</p>
@@ -160,7 +160,7 @@ public class ObtainCloudAccountRoleAccessCredentialResponseBody extends TeaModel
         }
 
         /**
-         * <p>The cloud role name.</p>
+         * <p>The name of the cloud account role.</p>
          * 
          * <strong>example:</strong>
          * <p>role-test</p>
@@ -291,7 +291,7 @@ public class ObtainCloudAccountRoleAccessCredentialResponseBody extends TeaModel
             }
 
             /**
-             * <p>The expiration time of the token in UTC.</p>
+             * <p>The time when the token expires. The time is displayed in UTC.</p>
              * 
              * <strong>example:</strong>
              * <p>2021-10-20T04:27:09Z</p>
@@ -398,7 +398,7 @@ public class ObtainCloudAccountRoleAccessCredentialResponseBody extends TeaModel
             } 
 
             /**
-             * <p>The access key ID.</p>
+             * <p>The AccessKey ID.</p>
              * 
              * <strong>example:</strong>
              * <p>ASIAYBGN7XJKRFOM****</p>
@@ -409,7 +409,7 @@ public class ObtainCloudAccountRoleAccessCredentialResponseBody extends TeaModel
             }
 
             /**
-             * <p>The expiration time of the STS token in UTC.</p>
+             * <p>The time when the STS token expires. The time is displayed in UTC.</p>
              * 
              * <strong>example:</strong>
              * <p>2021-10-20T04:27:09Z</p>
@@ -431,7 +431,7 @@ public class ObtainCloudAccountRoleAccessCredentialResponseBody extends TeaModel
             }
 
             /**
-             * <p>The session token of the temporary credential.</p>
+             * <p>The session token.</p>
              * 
              * <strong>example:</strong>
              * <p>FwoDYXdzEJzfSjIr5bSEsj4g7BihPWGWHz****</p>
@@ -527,7 +527,7 @@ public class ObtainCloudAccountRoleAccessCredentialResponseBody extends TeaModel
             } 
 
             /**
-             * <p>The expiration time of the STS token in UTC.</p>
+             * <p>The time when the STS token expires. The time is displayed in UTC.</p>
              * 
              * <strong>example:</strong>
              * <p>2021-10-20T04:27:09Z</p>
@@ -538,7 +538,7 @@ public class ObtainCloudAccountRoleAccessCredentialResponseBody extends TeaModel
             }
 
             /**
-             * <p>The access key ID.</p>
+             * <p>The AccessKey ID.</p>
              * 
              * <strong>example:</strong>
              * <p>AKIDq2UjXVflTbnaxpFl0RFdN9yj****</p>
@@ -560,7 +560,7 @@ public class ObtainCloudAccountRoleAccessCredentialResponseBody extends TeaModel
             }
 
             /**
-             * <p>The session token of the temporary credential.</p>
+             * <p>The session token.</p>
              * 
              * <strong>example:</strong>
              * <p>aHv1Z6aO7sxRbV4G2vjAij50jdew5Kaa****</p>
@@ -656,7 +656,7 @@ public class ObtainCloudAccountRoleAccessCredentialResponseBody extends TeaModel
             } 
 
             /**
-             * <p>The expiration time of the temporary access credential for the cloud role. The value is a UNIX timestamp in seconds.</p>
+             * <p>The expiration time of the temporary access credentials for the cloud account role. The value is a UNIX timestamp in seconds.</p>
              * 
              * <strong>example:</strong>
              * <p>1767196800</p>
@@ -669,7 +669,7 @@ public class ObtainCloudAccountRoleAccessCredentialResponseBody extends TeaModel
             /**
              * <p>The temporary identity credential (STS token) used to assume the Alibaba Cloud RAM role.</p>
              * <blockquote>
-             * <p>This parameter is returned only when the cloud account type associated with the cloud role is Alibaba Cloud (alibaba_cloud).</p>
+             * <p>This parameter is returned only when the cloud account type associated with the cloud account role is Alibaba Cloud (alibaba_cloud).</p>
              * </blockquote>
              */
             public Builder alibabaCloudStsToken(AlibabaCloudStsToken alibabaCloudStsToken) {

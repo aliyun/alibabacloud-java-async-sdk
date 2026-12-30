@@ -1,3 +1,6 @@
+2026-12-30 Version: 1.0.24
+- Generated java-async 2022-02-25 for Eiam-developerapi.
+
 2026-12-14 Version: 1.0.23
 - Generated java-async 2022-02-25 for Eiam-developerapi.
 
