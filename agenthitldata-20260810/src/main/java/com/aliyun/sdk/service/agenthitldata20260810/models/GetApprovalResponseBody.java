@@ -53,6 +53,9 @@ public class GetApprovalResponseBody extends TeaModel {
     @com.aliyun.core.annotation.NameInMap("ExpiredAt")
     private String expiredAt;
 
+    @com.aliyun.core.annotation.NameInMap("PostApprovalExecution")
+    private PostApprovalExecution postApprovalExecution;
+
     @com.aliyun.core.annotation.NameInMap("RegionId")
     private String regionId;
 
@@ -93,6 +96,7 @@ public class GetApprovalResponseBody extends TeaModel {
         this.createdAt = builder.createdAt;
         this.description = builder.description;
         this.expiredAt = builder.expiredAt;
+        this.postApprovalExecution = builder.postApprovalExecution;
         this.regionId = builder.regionId;
         this.requestId = builder.requestId;
         this.requesterPrincipalId = builder.requesterPrincipalId;
@@ -201,6 +205,13 @@ public class GetApprovalResponseBody extends TeaModel {
     }
 
     /**
+     * @return postApprovalExecution
+     */
+    public PostApprovalExecution getPostApprovalExecution() {
+        return this.postApprovalExecution;
+    }
+
+    /**
      * @return regionId
      */
     public String getRegionId() {
@@ -276,6 +287,7 @@ public class GetApprovalResponseBody extends TeaModel {
         private String createdAt; 
         private String description; 
         private String expiredAt; 
+        private PostApprovalExecution postApprovalExecution; 
         private String regionId; 
         private String requestId; 
         private String requesterPrincipalId; 
@@ -302,6 +314,7 @@ public class GetApprovalResponseBody extends TeaModel {
             this.createdAt = model.createdAt;
             this.description = model.description;
             this.expiredAt = model.expiredAt;
+            this.postApprovalExecution = model.postApprovalExecution;
             this.regionId = model.regionId;
             this.requestId = model.requestId;
             this.requesterPrincipalId = model.requesterPrincipalId;
@@ -329,7 +342,7 @@ public class GetApprovalResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The execution scenario of the agent.</p>
+         * <p>The execution scenario of the agent. Valid values:</p>
          * <ul>
          * <li>Chat</li>
          * <li>ScheduledTask</li>
@@ -344,7 +357,7 @@ public class GetApprovalResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the approval ticket. You can use this ID to query the details of the approval ticket or process the approval ticket.</p>
+         * <p>The ID of the approval request. You can use this ID to query the details of the approval request or process the approval request.</p>
          * 
          * <strong>example:</strong>
          * <p>APR-cn-hangzhou-00000000-0000-4000-8000-000000000001</p>
@@ -355,7 +368,7 @@ public class GetApprovalResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The time when the approval ticket was actually processed. This field may have a value when the ticket is approved, rejected, or recalled. Approval tickets created in a region use UTC time. The Z in the example indicates UTC.</p>
+         * <p>The time when the approval request was actually processed. This field may have a value when the request is approved, rejected, or recalled. Approval requests created in a region use UTC time. The Z in the example indicates UTC.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-09-09T11:50:00Z</p>
@@ -366,7 +379,7 @@ public class GetApprovalResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The identifier of the principal that actually performed the approve, reject, or recall operation.</p>
+         * <p>The ID of the principal that actually approved, rejected, or recalled the request.</p>
          * 
          * <strong>example:</strong>
          * <p>20000001****</p>
@@ -377,7 +390,7 @@ public class GetApprovalResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The RAM username of the user who actually processed the approval ticket. This field is returned only when the username can be queried.</p>
+         * <p>The name of the RAM user who actually processed the approval request. This field is returned only when the username can be queried.</p>
          * 
          * <strong>example:</strong>
          * <p>demo-approver</p>
@@ -388,7 +401,7 @@ public class GetApprovalResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The type of the principal that actually processed the approval ticket. This type and ApproverPrincipalId together identify the actual processor.</p>
+         * <p>The type of the principal that actually processed the approval request. This type is used together with ApproverPrincipalId to identify the actual processor.</p>
          * 
          * <strong>example:</strong>
          * <p>sub</p>
@@ -399,7 +412,7 @@ public class GetApprovalResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The information about the assigned approvers configured for the approval ticket.</p>
+         * <p>The information about the assigned approvers configured for the approval request.</p>
          */
         public Builder assignedApproverInfo(AssignedApproverInfo assignedApproverInfo) {
             this.assignedApproverInfo = assignedApproverInfo;
@@ -418,7 +431,7 @@ public class GetApprovalResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The creation time of the approval ticket. Approval tickets created in a region use UTC time. The Z in the example indicates UTC.</p>
+         * <p>The time when the approval request was created. Approval requests created in a region use UTC time. The Z in the example indicates UTC.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-09-09T11:45:00Z</p>
@@ -429,7 +442,7 @@ public class GetApprovalResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The description of the action plan provided by the initiator when submitting the approval ticket.</p>
+         * <p>The description of the action plan provided by the initiator when submitting the approval request.</p>
          * 
          * <strong>example:</strong>
          * <p>Clean up temporary ECS instances after testing is complete</p>
@@ -440,7 +453,7 @@ public class GetApprovalResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The expiration time of the approval ticket. Approval tickets created in a region use UTC time. The Z in the example indicates UTC.</p>
+         * <p>The expiration time of the approval request. Approval requests created in a region use UTC time. The Z in the example indicates UTC.</p>
          * 
          * <strong>example:</strong>
          * <p>2026-09-09T12:00:00Z</p>
@@ -451,7 +464,15 @@ public class GetApprovalResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the Alibaba Cloud region to which the approval ticket belongs.</p>
+         * <p>The information about the post-approval execution policy, including the supported execution modes, the default execution mode, and the selected execution mode after approval. This field is returned only when a post-approval execution policy is configured during the creation of the approval request.</p>
+         */
+        public Builder postApprovalExecution(PostApprovalExecution postApprovalExecution) {
+            this.postApprovalExecution = postApprovalExecution;
+            return this;
+        }
+
+        /**
+         * <p>The ID of the Alibaba Cloud region to which the approval request belongs.</p>
          * 
          * <strong>example:</strong>
          * <p>cn-hangzhou</p>
@@ -462,7 +483,7 @@ public class GetApprovalResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the request. You can use the ID to associate requests and troubleshoot issues.</p>
+         * <p>The ID of the request. You can use the ID to correlate requests and troubleshoot issues.</p>
          * 
          * <strong>example:</strong>
          * <p>00000000-0000-4000-8000-000000000002</p>
@@ -473,7 +494,7 @@ public class GetApprovalResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The identifier of the principal that initiated the approval ticket. This ID and RequesterPrincipalType together identify the initiator.</p>
+         * <p>The ID of the principal that initiated the approval request. This ID is used together with RequesterPrincipalType to identify the initiator.</p>
          * 
          * <strong>example:</strong>
          * <p>20000000****</p>
@@ -484,7 +505,7 @@ public class GetApprovalResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The RAM username of the user who initiated the approval. This field is returned only when the username can be queried.</p>
+         * <p>The name of the RAM user who initiated the approval request. This field is returned only when the username can be queried.</p>
          * 
          * <strong>example:</strong>
          * <p>demo-requester</p>
@@ -495,7 +516,7 @@ public class GetApprovalResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The type of the principal that initiated the approval ticket. Valid values:</p>
+         * <p>The type of the principal that initiated the approval request. Valid values:</p>
          * <ul>
          * <li>sub: RAM user.</li>
          * <li>customer: Alibaba Cloud account.</li>
@@ -533,13 +554,13 @@ public class GetApprovalResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The current status of the approval ticket. Valid values:</p>
+         * <p>The current status of the approval request. Valid values:</p>
          * <ul>
-         * <li>PENDING: Pending.</li>
-         * <li>APPROVED: Approved.</li>
-         * <li>REJECTED: Rejected.</li>
-         * <li>RECALLED: Recalled.</li>
-         * <li>EXPIRED: Expired.</li>
+         * <li>PENDING: The request is pending.</li>
+         * <li>APPROVED: The request is approved.</li>
+         * <li>REJECTED: The request is rejected.</li>
+         * <li>RECALLED: The request is recalled.</li>
+         * <li>EXPIRED: The request has expired.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -551,7 +572,7 @@ public class GetApprovalResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The title of the approval ticket, which summarizes the action plan submitted for approval.</p>
+         * <p>The title of the approval request, which summarizes the action plan submitted for approval.</p>
          * 
          * <strong>example:</strong>
          * <p>Clean up ECS instances in the test environment</p>
@@ -633,7 +654,7 @@ public class GetApprovalResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The principal identifier of the assigned approver.</p>
+             * <p>The ID of the assigned approver.</p>
              * 
              * <strong>example:</strong>
              * <p>20000001****</p>
@@ -644,7 +665,7 @@ public class GetApprovalResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The RAM username of the assigned approver. This field is returned only when the username can be queried.</p>
+             * <p>The name of the RAM user who is the assigned approver. This field is returned only when the username can be queried.</p>
              * 
              * <strong>example:</strong>
              * <p>demo-approver</p>
@@ -655,7 +676,7 @@ public class GetApprovalResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The principal type of the assigned approver.</p>
+             * <p>The type of the assigned approver.</p>
              * 
              * <strong>example:</strong>
              * <p>sub</p>
@@ -712,7 +733,7 @@ public class GetApprovalResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The list of assigned approvers. Each item describes a principal assigned to process the approval ticket.</p>
+             * <p>The list of assigned approvers. Each item describes a principal assigned to process the request.</p>
              */
             public Builder approvers(java.util.List<Approvers> approvers) {
                 this.approvers = approvers;
@@ -721,6 +742,116 @@ public class GetApprovalResponseBody extends TeaModel {
 
             public AssignedApproverInfo build() {
                 return new AssignedApproverInfo(this);
+            } 
+
+        } 
+
+    }
+    /**
+     * 
+     * {@link GetApprovalResponseBody} extends {@link TeaModel}
+     *
+     * <p>GetApprovalResponseBody</p>
+     */
+    public static class PostApprovalExecution extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("DefaultMode")
+        private String defaultMode;
+
+        @com.aliyun.core.annotation.NameInMap("SelectedMode")
+        private String selectedMode;
+
+        @com.aliyun.core.annotation.NameInMap("SupportedModes")
+        private java.util.List<String> supportedModes;
+
+        private PostApprovalExecution(Builder builder) {
+            this.defaultMode = builder.defaultMode;
+            this.selectedMode = builder.selectedMode;
+            this.supportedModes = builder.supportedModes;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static PostApprovalExecution create() {
+            return builder().build();
+        }
+
+        /**
+         * @return defaultMode
+         */
+        public String getDefaultMode() {
+            return this.defaultMode;
+        }
+
+        /**
+         * @return selectedMode
+         */
+        public String getSelectedMode() {
+            return this.selectedMode;
+        }
+
+        /**
+         * @return supportedModes
+         */
+        public java.util.List<String> getSupportedModes() {
+            return this.supportedModes;
+        }
+
+        public static final class Builder {
+            private String defaultMode; 
+            private String selectedMode; 
+            private java.util.List<String> supportedModes; 
+
+            private Builder() {
+            } 
+
+            private Builder(PostApprovalExecution model) {
+                this.defaultMode = model.defaultMode;
+                this.selectedMode = model.selectedMode;
+                this.supportedModes = model.supportedModes;
+            } 
+
+            /**
+             * <p>The default post-approval execution mode for the approval request. This default value is used when you call ProcessApproval to approve the request without specifying an execution mode. Valid values:</p>
+             * <ul>
+             * <li>RequireConfirm: Secondary confirmation is required before execution after the request is approved.</li>
+             * <li>AutoExecute: The request is automatically executed after approval without secondary confirmation.</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>RequireConfirm</p>
+             */
+            public Builder defaultMode(String defaultMode) {
+                this.defaultMode = defaultMode;
+                return this;
+            }
+
+            /**
+             * <p>The actual post-approval execution mode selected when the request is approved. This field is returned only when the status of the approval request is APPROVED and the execution mode is recorded. Valid values:</p>
+             * <ul>
+             * <li>RequireConfirm: Secondary confirmation is required before execution after the request is approved.</li>
+             * <li>AutoExecute: The request is automatically executed after approval without secondary confirmation.</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>AutoExecute</p>
+             */
+            public Builder selectedMode(String selectedMode) {
+                this.selectedMode = selectedMode;
+                return this;
+            }
+
+            /**
+             * <p>The list of post-approval execution modes supported by the approval request.</p>
+             */
+            public Builder supportedModes(java.util.List<String> supportedModes) {
+                this.supportedModes = supportedModes;
+                return this;
+            }
+
+            public PostApprovalExecution build() {
+                return new PostApprovalExecution(this);
             } 
 
         } 
