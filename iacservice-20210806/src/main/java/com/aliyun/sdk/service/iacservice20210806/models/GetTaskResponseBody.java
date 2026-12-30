@@ -367,7 +367,7 @@ public class GetTaskResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The endpoint information.</p>
+             * <p>The endpoint.</p>
              * 
              * <strong>example:</strong>
              * <p>ss-cn-beijing.aliyuncs.com</p>
@@ -434,6 +434,9 @@ public class GetTaskResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("description")
         private String description;
 
+        @com.aliyun.core.annotation.NameInMap("engineType")
+        private String engineType;
+
         @com.aliyun.core.annotation.NameInMap("groupInfo")
         private GroupInfo groupInfo;
 
@@ -496,6 +499,7 @@ public class GetTaskResponseBody extends TeaModel {
             this.currentJobStatus = builder.currentJobStatus;
             this.deletionProtection = builder.deletionProtection;
             this.description = builder.description;
+            this.engineType = builder.engineType;
             this.groupInfo = builder.groupInfo;
             this.initModuleState = builder.initModuleState;
             this.latestModuleVersion = builder.latestModuleVersion;
@@ -571,6 +575,13 @@ public class GetTaskResponseBody extends TeaModel {
          */
         public String getDescription() {
             return this.description;
+        }
+
+        /**
+         * @return engineType
+         */
+        public String getEngineType() {
+            return this.engineType;
         }
 
         /**
@@ -707,6 +718,7 @@ public class GetTaskResponseBody extends TeaModel {
             private String currentJobStatus; 
             private Boolean deletionProtection; 
             private String description; 
+            private String engineType; 
             private GroupInfo groupInfo; 
             private Boolean initModuleState; 
             private String latestModuleVersion; 
@@ -737,6 +749,7 @@ public class GetTaskResponseBody extends TeaModel {
                 this.currentJobStatus = model.currentJobStatus;
                 this.deletionProtection = model.deletionProtection;
                 this.description = model.description;
+                this.engineType = model.engineType;
                 this.groupInfo = model.groupInfo;
                 this.initModuleState = model.initModuleState;
                 this.latestModuleVersion = model.latestModuleVersion;
@@ -758,7 +771,7 @@ public class GetTaskResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Indicates whether the task is automatically executed.</p>
+             * <p>Specifies whether the task is automatically executed.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -769,7 +782,7 @@ public class GetTaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether automatic deletion is enabled. When enabled, resources are automatically destroyed after the task is completed.</p>
+             * <p>Specifies whether resources are automatically destroyed when the task execution is complete.</p>
              * 
              * <strong>example:</strong>
              * <p>false</p>
@@ -780,7 +793,7 @@ public class GetTaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the task was created, in UTC in the ISO 8601 format of YYYY-MM-DDTHH:mm:ssZ.</p>
+             * <p>The time when the task was created. The time is displayed in UTC and follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format.</p>
              * 
              * <strong>example:</strong>
              * <p>2022-06-15T02:44:37Z</p>
@@ -813,7 +826,7 @@ public class GetTaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether deletion protection is enabled.</p>
+             * <p>Specifies whether deletion protection is enabled.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -835,6 +848,17 @@ public class GetTaskResponseBody extends TeaModel {
             }
 
             /**
+             * <p>The execution engine used by the current task. Valid values: Terraform and OpenTofu.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>OpenTofu</p>
+             */
+            public Builder engineType(String engineType) {
+                this.engineType = engineType;
+                return this;
+            }
+
+            /**
              * <p>The group information.</p>
              */
             public Builder groupInfo(GroupInfo groupInfo) {
@@ -843,7 +867,7 @@ public class GetTaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Specifies whether to use a state file. Default value: false. This parameter applies to templates that originate from resource export. Only one task can use this parameter at a time.</p>
+             * <p>Specifies whether to use the state file. Default value: false. This parameter applies to templates that are sourced from resource exports. Only one task can use the state file.</p>
              * 
              * <strong>example:</strong>
              * <p>false</p>
@@ -909,7 +933,7 @@ public class GetTaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The list of resource protection strategies.</p>
+             * <p>The list of resource protection policies.</p>
              */
             public Builder protectionStrategy(java.util.List<String> protectionStrategy) {
                 this.protectionStrategy = protectionStrategy;
@@ -928,7 +952,7 @@ public class GetTaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Specifies whether to skip enumeration value validation. Default value: false.</p>
+             * <p>Specifies whether to skip enum value validation. Default value: false.</p>
              * 
              * <strong>example:</strong>
              * <p>false</p>
@@ -939,7 +963,11 @@ public class GetTaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Specifies whether to skip region validation. Valid values: true and false.</p>
+             * <p>Specifies whether to skip region validation. Valid values:</p>
+             * <ul>
+             * <li>true: Region validation is skipped.</li>
+             * <li>false: Region validation is not skipped.</li>
+             * </ul>
              */
             public Builder skipRegionValidation(Boolean skipRegionValidation) {
                 this.skipRegionValidation = skipRegionValidation;
@@ -949,8 +977,8 @@ public class GetTaskResponseBody extends TeaModel {
             /**
              * <p>The task status. Valid values:</p>
              * <ul>
-             * <li>Available: the task is available and no job is running.</li>
-             * <li>Running: the task is running and a job is in progress.</li>
+             * <li>Available: The task is available and no jobs are running.</li>
+             * <li>Running: The task is running and a job is currently running.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -970,7 +998,7 @@ public class GetTaskResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The task backend configuration. After this parameter is configured, runtime log information is saved to the specified OSS bucket.</p>
+             * <p>The task backend configuration. After this parameter is configured, runtime logs are saved to the specified OSS bucket.</p>
              */
             public Builder taskBackend(TaskBackend taskBackend) {
                 this.taskBackend = taskBackend;
@@ -1013,10 +1041,10 @@ public class GetTaskResponseBody extends TeaModel {
             /**
              * <p>The job trigger method. Valid values:</p>
              * <ul>
-             * <li>Manual: manually triggered (default).</li>
-             * <li>NewVersion: triggered when a new template version is published.</li>
-             * <li>ParameterSetUpdated: triggered when the parameter set content changes or the parameter set attach relationship changes.</li>
-             * <li>Auto: automatically triggered when the task properties change, such as task creation, execution version change, or job trigger policy change (when changed from another value to Auto).</li>
+             * <li>Manual: The job is manually triggered. This is the default value.</li>
+             * <li>NewVersion: The job is triggered when a new version of the template is published.</li>
+             * <li>ParameterSetUpdated: The job is triggered when the parameter content of the parameter set or the association of the parameter set changes.</li>
+             * <li>Auto: The job is automatically triggered when a property of the task itself changes, such as task creation, version execution, or the job trigger policy (when changed to Auto from another value).</li>
              * </ul>
              * 
              * <strong>example:</strong>

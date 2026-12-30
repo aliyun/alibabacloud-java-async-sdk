@@ -85,7 +85,7 @@ public class GetStackTriggerResultRequest extends Request {
         }
 
         /**
-         * <p>The ID of the trigger operation. It is used together with the stack ID to query the execution results of this operation.</p>
+         * <p>The ID of the trigger operation. This ID is used together with the stack ID to query the execution results.</p>
          * 
          * <strong>example:</strong>
          * <p>event-as151av2iadc5f6c2k0****</p>

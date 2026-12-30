@@ -172,7 +172,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Single-user call frequency: 100 calls per second.</p>
+     * <p>The rate limit per user is 100 calls per second.</p>
      * 
      * @param request the request parameters of CreateTask  CreateTaskRequest
      * @return CreateTaskResponse
@@ -514,7 +514,7 @@ public interface AsyncClient extends SdkAutoCloseable {
     /**
      * <b>description</b> :
      * <p>Queries the execution results by using the stack ID and the trigger ID returned by TriggerStack. The caller must have the GetStackTriggerResult permission on the target stack.
-     * When polling, check stackResult.stackStatus first, and then check the status of each job in deployments. The overall status of a multi-stack event does not indicate the execution result of each individual stack.</p>
+     * When polling, check stackResult.stackStatus first, and then check the status of each job in deployments. The overall status of a multi-stack event does not represent the execution result of each stack.</p>
      * 
      * @param request the request parameters of GetStackTriggerResult  GetStackTriggerResultRequest
      * @return GetStackTriggerResultResponse
@@ -523,7 +523,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Per-user call frequency: 100 calls per second.</p>
+     * <p>Rate limit per user: 100 calls per second.</p>
      * 
      * @param request the request parameters of GetTask  GetTaskRequest
      * @return GetTaskResponse
@@ -772,7 +772,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Per-user call frequency: 100 calls per second.</p>
+     * <p>Rate limit per user: 100 calls per second.</p>
      * 
      * @param request the request parameters of ListTasks  ListTasksRequest
      * @return ListTasksResponse
@@ -830,8 +830,8 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Performs operations on a specified stack. Before you begin, grant the caller the TriggerStack permission for the stack. After you obtain the trigger ID, call GetStackTriggerResult to query the execution result.
-     * OSS and IaCService module code sources support the generation of single-stack plans for confirmation. Other code sources use the existing refresh process when executing the plan command. Before confirming a plan, verify the stack and deployment details, and use a new idempotency token.</p>
+     * <p>Executes operations on a specified stack. Grant the caller the TriggerStack permission for the stack first. After you obtain the trigger ID, call GetStackTriggerResult to query the execution result.
+     * Code sources for OSS and IaCService modules support generating single-stack plans that can be confirmed. Other code sources follow the original refresh process when executing a plan. Before confirming a plan, verify the stack and deployment details, and use a new idempotency token.</p>
      * 
      * @param request the request parameters of TriggerStack  TriggerStackRequest
      * @return TriggerStackResponse
@@ -946,7 +946,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Single-user call frequency: 100 calls per second.</p>
+     * <p>The rate limit per user is 100 calls per second.</p>
      * 
      * @param request the request parameters of UpdateTaskAttribute  UpdateTaskAttributeRequest
      * @return UpdateTaskAttributeResponse
