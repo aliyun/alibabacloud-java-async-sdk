@@ -101,7 +101,7 @@ public class RunInstancesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The order ID. This parameter is returned only when you create a subscription ECS instance by setting the InstanceChargeType request parameter to PrePaid.</p>
+         * <p>The order ID. This parameter is returned only when a subscription ECS instance is created (the InstanceChargeType request parameter is set to PrePaid).</p>
          * 
          * <strong>example:</strong>
          * <p>123456****</p>

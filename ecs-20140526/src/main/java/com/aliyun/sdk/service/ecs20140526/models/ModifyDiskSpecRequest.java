@@ -251,7 +251,7 @@ public class ModifyDiskSpecRequest extends Request {
          * <li><p>cloud_efficiency: ultra disk.</p>
          * </li>
          * </ul>
-         * <p>Default value: null, which indicates that no specification change is performed on the disk.</p>
+         * <p>Default value: null, which indicates that no upgrade or downgrade is performed on the disk.</p>
          * <blockquote>
          * <ul>
          * <li>The preceding valid values are listed in descending order of disk performance. If the specified disk is a subscription disk, you cannot downgrade the disk category.</li>
@@ -259,7 +259,7 @@ public class ModifyDiskSpecRequest extends Request {
          * </blockquote>
          * <p>&lt;props=&quot;china&quot;&gt;</p>
          * <ul>
-         * <li>ESSD Entry disks support specification changes only to enterprise SSDs and ESSD AutoPL disks. For more information, see <a href="https://help.aliyun.com/document_detail/161980.html">Change the category of a disk</a>.</li>
+         * <li>ESSD Entry disks can only be modified to enterprise SSDs or ESSD AutoPL disks. For more information, see <a href="https://help.aliyun.com/document_detail/161980.html">Modify the category of a disk</a>.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -272,7 +272,7 @@ public class ModifyDiskSpecRequest extends Request {
         }
 
         /**
-         * <p>The ID of the disk.</p>
+         * <p>The ID of the cloud disk.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -287,9 +287,9 @@ public class ModifyDiskSpecRequest extends Request {
         /**
          * <p>Specifies whether to only precheck the request. Valid values:</p>
          * <ul>
-         * <li><p>true: The request is prechecked but not executed. The system checks whether required parameters are specified, the request format, service limits, and ECS inventory. If the request fails the precheck, the corresponding error is returned. If the request passes the precheck, the <code>DryRunOperation</code> error code is returned.</p>
+         * <li><p>true: sends a check request. The check items include whether required parameters are specified, the request format, service limits, and ECS inventory. If the check fails, the corresponding error is returned. If the check succeeds, the <code>DryRunOperation</code> error code is returned.</p>
          * </li>
-         * <li><p>false: The request is prechecked and executed. If the request passes the precheck, a 2xx HTTP status code is returned and the disk specifications are changed or the ESSD performance level is modified.</p>
+         * <li><p>false: sends a normal request. If the check succeeds, a 2XX HTTP status code is returned and the cloud disk category or ESSD performance level is directly modified.</p>
          * </li>
          * </ul>
          * <p>Default value: false.</p>
@@ -322,7 +322,7 @@ public class ModifyDiskSpecRequest extends Request {
         }
 
         /**
-         * <p>The performance control parameters of the disk.</p>
+         * <p>The set of cloud disk performance control parameters.</p>
          */
         public Builder performanceControlOptions(PerformanceControlOptions performanceControlOptions) {
             this.putQueryParameter("PerformanceControlOptions", performanceControlOptions);
@@ -331,7 +331,7 @@ public class ModifyDiskSpecRequest extends Request {
         }
 
         /**
-         * <p>The performance level (PL) of an enterprise SSD disk (not a standard SSD). Valid values:</p>
+         * <p>The performance level (PL) of an enterprise SSD. Valid values:</p>
          * <ul>
          * <li>PL0: A single disk can deliver up to 10,000 random read/write IOPS.</li>
          * <li>PL1: A single disk can deliver up to 50,000 random read/write IOPS.</li>
@@ -350,11 +350,11 @@ public class ModifyDiskSpecRequest extends Request {
         }
 
         /**
-         * <p>Specifies the provisioned read and write IOPS for the ESSD AutoPL disk.</p>
-         * <p>Valid values: 0 to min{50,000, 1,000 × capacity - baseline performance}.</p>
-         * <p>Baseline performance = min{1,800 + 50 × capacity, 50,000}.</p>
+         * <p>The provisioned read and write IOPS of the ESSD AutoPL disk.</p>
+         * <p>Valid values: 0 to min{50,000, 1,000 × Capacity - Baseline performance}.</p>
+         * <p>Baseline performance = min{1,800 + 50 × Capacity, 50,000}.</p>
          * <blockquote>
-         * <p>This parameter is supported only when <code>DiskCategory</code> is set to <code>cloud_auto</code>. For more information, see <a href="https://help.aliyun.com/document_detail/368372.html">ESSD AutoPL disks</a> and <a href="https://help.aliyun.com/document_detail/413275.html">Modify the provisioned configurations of an ESSD AutoPL disk</a>.</p>
+         * <p>This parameter is supported only when <code>DiskCategory</code> is set to <code>cloud_auto</code>. For more information, see <a href="https://help.aliyun.com/document_detail/368372.html">ESSD AutoPL disks</a> and <a href="https://help.aliyun.com/document_detail/413275.html">Modify the provisioned information of an ESSD AutoPL disk</a>.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -457,9 +457,9 @@ public class ModifyDiskSpecRequest extends Request {
             } 
 
             /**
-             * <p>The target IOPS of the disk. You can only modify the IOPS of disks in dedicated block storage clusters.</p>
-             * <p>Valid values: 900 to the maximum IOPS of a single disk. Step: 100.</p>
-             * <p>For more information, see <a href="https://help.aliyun.com/document_detail/25382.html">Disk performance</a>.</p>
+             * <p>The target IOPS of the cloud disk. You can only modify the IOPS of cloud disks in dedicated block storage clusters.</p>
+             * <p>Valid values: 900 to the maximum IOPS of a single disk, in increments of 100.</p>
+             * <p>For more information, see <a href="https://help.aliyun.com/document_detail/25382.html">Cloud disk performance</a>.</p>
              * 
              * <strong>example:</strong>
              * <p>2000</p>
@@ -470,9 +470,9 @@ public class ModifyDiskSpecRequest extends Request {
             }
 
             /**
-             * <p>Resets the disk performance. This parameter is supported only for disks in dedicated block storage clusters.</p>
-             * <p>If you specify this parameter, the PerformanceControlOptions.IOPS and PerformanceControlOptions.Throughput parameters do not take effect.</p>
-             * <p>Currently, you can only set this parameter to All, which resets the disk IOPS and throughput to their initial values.</p>
+             * <p>Specifies whether to reset the cloud disk performance. This parameter is supported only for cloud disks in dedicated block storage clusters.</p>
+             * <p>After you specify this parameter, the PerformanceControlOptions.IOPS and PerformanceControlOptions.Throughput parameters do not take effect.</p>
+             * <p>Currently, you can only set this parameter to All, which resets the cloud disk IOPS and throughput to their initial values.</p>
              * 
              * <strong>example:</strong>
              * <p>All</p>
@@ -483,9 +483,9 @@ public class ModifyDiskSpecRequest extends Request {
             }
 
             /**
-             * <p>The target throughput of the disk. Unit: MB/s. You can only modify the throughput of disks in dedicated block storage clusters.</p>
+             * <p>The target throughput of the cloud disk. You can only modify the throughput of cloud disks in dedicated block storage clusters. Unit: MB/s.</p>
              * <p>Valid values: 60 to the maximum throughput of a single disk.</p>
-             * <p>For more information, see <a href="https://help.aliyun.com/document_detail/25382.html">Disk performance</a>.</p>
+             * <p>For more information, see <a href="https://help.aliyun.com/document_detail/25382.html">Cloud disk performance</a>.</p>
              * 
              * <strong>example:</strong>
              * <p>200</p>

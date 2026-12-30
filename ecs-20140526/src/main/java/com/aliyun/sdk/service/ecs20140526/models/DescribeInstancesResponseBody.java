@@ -127,7 +127,7 @@ public class DescribeInstancesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The query token returned by the current call.</p>
+         * <p>The pagination token returned by this call.</p>
          * 
          * <strong>example:</strong>
          * <p>caeba0bbb2be03f84eb48b699f0a4883</p>
@@ -173,7 +173,7 @@ public class DescribeInstancesResponseBody extends TeaModel {
         /**
          * <p>The total number of instances queried.</p>
          * <blockquote>
-         * <p>When you use the MaxResults and NextToken parameters for paging, the returned value of the TotalCount parameter is meaningless.</p>
+         * <p>When you use the MaxResults and NextToken parameters for paging, the returned value of the TotalCount parameter is invalid.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -346,9 +346,69 @@ public class DescribeInstancesResponseBody extends TeaModel {
      *
      * <p>DescribeInstancesResponseBody</p>
      */
+    public static class AllowedCpuPlatforms extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("AllowedCpuPlatform")
+        private java.util.List<String> allowedCpuPlatform;
+
+        private AllowedCpuPlatforms(Builder builder) {
+            this.allowedCpuPlatform = builder.allowedCpuPlatform;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static AllowedCpuPlatforms create() {
+            return builder().build();
+        }
+
+        /**
+         * @return allowedCpuPlatform
+         */
+        public java.util.List<String> getAllowedCpuPlatform() {
+            return this.allowedCpuPlatform;
+        }
+
+        public static final class Builder {
+            private java.util.List<String> allowedCpuPlatform; 
+
+            private Builder() {
+            } 
+
+            private Builder(AllowedCpuPlatforms model) {
+                this.allowedCpuPlatform = model.allowedCpuPlatform;
+            } 
+
+            /**
+             * AllowedCpuPlatform.
+             */
+            public Builder allowedCpuPlatform(java.util.List<String> allowedCpuPlatform) {
+                this.allowedCpuPlatform = allowedCpuPlatform;
+                return this;
+            }
+
+            public AllowedCpuPlatforms build() {
+                return new AllowedCpuPlatforms(this);
+            } 
+
+        } 
+
+    }
+    /**
+     * 
+     * {@link DescribeInstancesResponseBody} extends {@link TeaModel}
+     *
+     * <p>DescribeInstancesResponseBody</p>
+     */
     public static class CpuOptions extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("AllowedCpuPlatforms")
+        private AllowedCpuPlatforms allowedCpuPlatforms;
+
         @com.aliyun.core.annotation.NameInMap("CoreCount")
         private Integer coreCount;
+
+        @com.aliyun.core.annotation.NameInMap("CpuPlatform")
+        private String cpuPlatform;
 
         @com.aliyun.core.annotation.NameInMap("EnableVISST")
         private Boolean enableVISST;
@@ -372,7 +432,9 @@ public class DescribeInstancesResponseBody extends TeaModel {
         private String turboMode;
 
         private CpuOptions(Builder builder) {
+            this.allowedCpuPlatforms = builder.allowedCpuPlatforms;
             this.coreCount = builder.coreCount;
+            this.cpuPlatform = builder.cpuPlatform;
             this.enableVISST = builder.enableVISST;
             this.enableVRDT = builder.enableVRDT;
             this.nestedVirtualization = builder.nestedVirtualization;
@@ -391,10 +453,24 @@ public class DescribeInstancesResponseBody extends TeaModel {
         }
 
         /**
+         * @return allowedCpuPlatforms
+         */
+        public AllowedCpuPlatforms getAllowedCpuPlatforms() {
+            return this.allowedCpuPlatforms;
+        }
+
+        /**
          * @return coreCount
          */
         public Integer getCoreCount() {
             return this.coreCount;
+        }
+
+        /**
+         * @return cpuPlatform
+         */
+        public String getCpuPlatform() {
+            return this.cpuPlatform;
         }
 
         /**
@@ -447,7 +523,9 @@ public class DescribeInstancesResponseBody extends TeaModel {
         }
 
         public static final class Builder {
+            private AllowedCpuPlatforms allowedCpuPlatforms; 
             private Integer coreCount; 
+            private String cpuPlatform; 
             private Boolean enableVISST; 
             private Boolean enableVRDT; 
             private String nestedVirtualization; 
@@ -460,7 +538,9 @@ public class DescribeInstancesResponseBody extends TeaModel {
             } 
 
             private Builder(CpuOptions model) {
+                this.allowedCpuPlatforms = model.allowedCpuPlatforms;
                 this.coreCount = model.coreCount;
+                this.cpuPlatform = model.cpuPlatform;
                 this.enableVISST = model.enableVISST;
                 this.enableVRDT = model.enableVRDT;
                 this.nestedVirtualization = model.nestedVirtualization;
@@ -471,10 +551,26 @@ public class DescribeInstancesResponseBody extends TeaModel {
             } 
 
             /**
+             * AllowedCpuPlatforms.
+             */
+            public Builder allowedCpuPlatforms(AllowedCpuPlatforms allowedCpuPlatforms) {
+                this.allowedCpuPlatforms = allowedCpuPlatforms;
+                return this;
+            }
+
+            /**
              * CoreCount.
              */
             public Builder coreCount(Integer coreCount) {
                 this.coreCount = coreCount;
+                return this;
+            }
+
+            /**
+             * CpuPlatform.
+             */
+            public Builder cpuPlatform(String cpuPlatform) {
+                this.cpuPlatform = cpuPlatform;
                 return this;
             }
 
