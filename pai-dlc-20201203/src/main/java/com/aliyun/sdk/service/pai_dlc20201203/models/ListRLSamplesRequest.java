@@ -27,6 +27,10 @@ public class ListRLSamplesRequest extends Request {
     private String endTime;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("GlobalStep")
+    private Long globalStep;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("PageNumber")
     @com.aliyun.core.annotation.Validation(maximum = 1000000, minimum = 1)
     private Integer pageNumber;
@@ -41,6 +45,10 @@ public class ListRLSamplesRequest extends Request {
     private String startTime;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("Task")
+    private String task;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("TrajectoryKind")
     private String trajectoryKind;
 
@@ -48,9 +56,11 @@ public class ListRLSamplesRequest extends Request {
         super(builder);
         this.jobId = builder.jobId;
         this.endTime = builder.endTime;
+        this.globalStep = builder.globalStep;
         this.pageNumber = builder.pageNumber;
         this.pageSize = builder.pageSize;
         this.startTime = builder.startTime;
+        this.task = builder.task;
         this.trajectoryKind = builder.trajectoryKind;
     }
 
@@ -82,6 +92,13 @@ public class ListRLSamplesRequest extends Request {
     }
 
     /**
+     * @return globalStep
+     */
+    public Long getGlobalStep() {
+        return this.globalStep;
+    }
+
+    /**
      * @return pageNumber
      */
     public Integer getPageNumber() {
@@ -103,6 +120,13 @@ public class ListRLSamplesRequest extends Request {
     }
 
     /**
+     * @return task
+     */
+    public String getTask() {
+        return this.task;
+    }
+
+    /**
      * @return trajectoryKind
      */
     public String getTrajectoryKind() {
@@ -112,9 +136,11 @@ public class ListRLSamplesRequest extends Request {
     public static final class Builder extends Request.Builder<ListRLSamplesRequest, Builder> {
         private String jobId; 
         private String endTime; 
+        private Long globalStep; 
         private Integer pageNumber; 
         private Integer pageSize; 
         private String startTime; 
+        private String task; 
         private String trajectoryKind; 
 
         private Builder() {
@@ -125,9 +151,11 @@ public class ListRLSamplesRequest extends Request {
             super(request);
             this.jobId = request.jobId;
             this.endTime = request.endTime;
+            this.globalStep = request.globalStep;
             this.pageNumber = request.pageNumber;
             this.pageSize = request.pageSize;
             this.startTime = request.startTime;
+            this.task = request.task;
             this.trajectoryKind = request.trajectoryKind;
         } 
 
@@ -157,7 +185,19 @@ public class ListRLSamplesRequest extends Request {
         }
 
         /**
-         * <p>The page number. Pages start from 1. This parameter must be specified together with PageSize. If neither is specified, the default values PageNumber=1 and PageSize=10 are used.</p>
+         * <p>Filters evaluation reward events by global step. The value must be a non-negative integer. 0 is a valid value. This parameter can be specified together with Task. If this parameter is specified and TrajectoryKind is set to train, an empty list is returned.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>12</p>
+         */
+        public Builder globalStep(Long globalStep) {
+            this.putQueryParameter("GlobalStep", globalStep);
+            this.globalStep = globalStep;
+            return this;
+        }
+
+        /**
+         * <p>The page number. Pages start from 1. This parameter must be provided together with PageSize. If neither is provided, the default values PageNumber=1 and PageSize=10 are used.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -169,7 +209,7 @@ public class ListRLSamplesRequest extends Request {
         }
 
         /**
-         * <p>The number of entries per page. Maximum value: 1000. This parameter must be specified together with PageNumber. If neither is specified, the default value 10 is used.</p>
+         * <p>The number of entries per page. Maximum value: 1000. This parameter must be provided together with PageNumber. If neither is provided, the default value 10 is used.</p>
          * 
          * <strong>example:</strong>
          * <p>50</p>
@@ -193,7 +233,19 @@ public class ListRLSamplesRequest extends Request {
         }
 
         /**
-         * <p>取值区分大小写。train 选择训练采样轨迹，eval 选择评估轨迹。省略或留空时返回两类轨迹。</p>
+         * <p>Filters evaluation reward events by exact match of the full task path. The value can be up to 512 characters in length and cannot contain vertical lines or control characters. This parameter can be specified together with GlobalStep. If this parameter is specified and TrajectoryKind is set to train, an empty list is returned.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>math_opensource/train/cot/aime25</p>
+         */
+        public Builder task(String task) {
+            this.putQueryParameter("Task", task);
+            this.task = task;
+            return this;
+        }
+
+        /**
+         * <p>The trajectory type. The value is case-sensitive. Set the value to train to select training sampling trajectories, or eval to select evaluation trajectories. If this parameter is omitted or left empty, both types of trajectories are returned.</p>
          * 
          * <strong>example:</strong>
          * <p>train</p>

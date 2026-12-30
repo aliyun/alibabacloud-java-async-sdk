@@ -329,7 +329,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Retrieves a paginated list of RL trajectory samples for a DLC job.</p>
+     * <p>Retrieves a paginated list of reinforcement learning (RL) trajectory samples for a Deep Learning Containers (DLC) job.</p>
      * 
      * @param request the request parameters of ListRLSamples  ListRLSamplesRequest
      * @return ListRLSamplesResponse

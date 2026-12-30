@@ -17,6 +17,9 @@ import com.aliyun.sdk.gateway.pop.models.*;
  * <p>RLSample</p>
  */
 public class RLSample extends TeaModel {
+    @com.aliyun.core.annotation.NameInMap("GlobalStep")
+    private String globalStep;
+
     @com.aliyun.core.annotation.NameInMap("LatestDetail")
     private String latestDetail;
 
@@ -42,6 +45,7 @@ public class RLSample extends TeaModel {
     private Long traceCount;
 
     private RLSample(Builder builder) {
+        this.globalStep = builder.globalStep;
         this.latestDetail = builder.latestDetail;
         this.latestStage = builder.latestStage;
         this.latestStatus = builder.latestStatus;
@@ -62,6 +66,13 @@ public class RLSample extends TeaModel {
 
     public Builder toBuilder() {
         return new Builder(this);
+    }
+
+    /**
+     * @return globalStep
+     */
+    public String getGlobalStep() {
+        return this.globalStep;
     }
 
     /**
@@ -121,6 +132,7 @@ public class RLSample extends TeaModel {
     }
 
     public static final class Builder {
+        private String globalStep; 
         private String latestDetail; 
         private String latestStage; 
         private String latestStatus; 
@@ -134,6 +146,7 @@ public class RLSample extends TeaModel {
         } 
 
         private Builder(RLSample model) {
+            this.globalStep = model.globalStep;
             this.latestDetail = model.latestDetail;
             this.latestStage = model.latestStage;
             this.latestStatus = model.latestStatus;
@@ -143,6 +156,17 @@ public class RLSample extends TeaModel {
             this.terminalState = model.terminalState;
             this.traceCount = model.traceCount;
         } 
+
+        /**
+         * <p>The global step to which the latest matched evaluation reward event belongs when GlobalStep or Task is specified. The value is returned as a decimal string. This field is omitted if the global step is not recorded for the event.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>12</p>
+         */
+        public Builder globalStep(String globalStep) {
+            this.globalStep = globalStep;
+            return this;
+        }
 
         /**
          * <p>The detail of the latest event.</p>
@@ -200,7 +224,7 @@ public class RLSample extends TeaModel {
         }
 
         /**
-         * <p>The trajectory index (numeric string).</p>
+         * <p>The trajectory index represented as a numeric string.</p>
          * 
          * <strong>example:</strong>
          * <p>2</p>
@@ -211,7 +235,14 @@ public class RLSample extends TeaModel {
         }
 
         /**
-         * <p>A value of trained indicates that training is complete, eval indicates an evaluation trajectory, discarded indicates that the trajectory is discarded, and cancelled indicates that the trajectory is canceled. An empty string indicates that the terminal state has not been recorded.</p>
+         * <p>Valid values:</p>
+         * <ul>
+         * <li>trained: Training is completed.</li>
+         * <li>eval: Evaluation trajectory.</li>
+         * <li>discarded: Discarded.</li>
+         * <li>cancelled: Cancelled.
+         * An empty string indicates that the terminal state is not yet recorded.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>trained</p>
@@ -222,7 +253,7 @@ public class RLSample extends TeaModel {
         }
 
         /**
-         * <p>The number of event records associated with the trajectory.</p>
+         * <p>The number of event records for the trajectory within the query window. When GlobalStep or Task is specified, only matched evaluation reward events are counted.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
