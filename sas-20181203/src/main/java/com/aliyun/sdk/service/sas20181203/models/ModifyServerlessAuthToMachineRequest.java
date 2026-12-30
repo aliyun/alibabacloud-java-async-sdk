@@ -30,6 +30,10 @@ public class ModifyServerlessAuthToMachineRequest extends Request {
     private Integer autoBind;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("AutoOpenServerless")
+    private Boolean autoOpenServerless;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("BindAll")
     private Boolean bindAll;
 
@@ -40,6 +44,10 @@ public class ModifyServerlessAuthToMachineRequest extends Request {
     @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("BindAssetType")
     private String bindAssetType;
+
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("BindTemplateIdList")
+    private java.util.List<String> bindTemplateIdList;
 
     @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("BindUuidList")
@@ -83,6 +91,10 @@ public class ModifyServerlessAuthToMachineRequest extends Request {
     private java.util.List<String> unBindAppList;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("UnBindTemplateIdList")
+    private java.util.List<String> unBindTemplateIdList;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("UnBindUuidList")
     private java.util.List<String> unBindUuidList;
 
@@ -91,9 +103,11 @@ public class ModifyServerlessAuthToMachineRequest extends Request {
         this.appCriteria = builder.appCriteria;
         this.authItem = builder.authItem;
         this.autoBind = builder.autoBind;
+        this.autoOpenServerless = builder.autoOpenServerless;
         this.bindAll = builder.bindAll;
         this.bindAppList = builder.bindAppList;
         this.bindAssetType = builder.bindAssetType;
+        this.bindTemplateIdList = builder.bindTemplateIdList;
         this.bindUuidList = builder.bindUuidList;
         this.clientToken = builder.clientToken;
         this.criteria = builder.criteria;
@@ -104,6 +118,7 @@ public class ModifyServerlessAuthToMachineRequest extends Request {
         this.preBindOrderId = builder.preBindOrderId;
         this.resourceDirectoryUid = builder.resourceDirectoryUid;
         this.unBindAppList = builder.unBindAppList;
+        this.unBindTemplateIdList = builder.unBindTemplateIdList;
         this.unBindUuidList = builder.unBindUuidList;
     }
 
@@ -142,6 +157,13 @@ public class ModifyServerlessAuthToMachineRequest extends Request {
     }
 
     /**
+     * @return autoOpenServerless
+     */
+    public Boolean getAutoOpenServerless() {
+        return this.autoOpenServerless;
+    }
+
+    /**
      * @return bindAll
      */
     public Boolean getBindAll() {
@@ -160,6 +182,13 @@ public class ModifyServerlessAuthToMachineRequest extends Request {
      */
     public String getBindAssetType() {
         return this.bindAssetType;
+    }
+
+    /**
+     * @return bindTemplateIdList
+     */
+    public java.util.List<String> getBindTemplateIdList() {
+        return this.bindTemplateIdList;
     }
 
     /**
@@ -233,6 +262,13 @@ public class ModifyServerlessAuthToMachineRequest extends Request {
     }
 
     /**
+     * @return unBindTemplateIdList
+     */
+    public java.util.List<String> getUnBindTemplateIdList() {
+        return this.unBindTemplateIdList;
+    }
+
+    /**
      * @return unBindUuidList
      */
     public java.util.List<String> getUnBindUuidList() {
@@ -243,9 +279,11 @@ public class ModifyServerlessAuthToMachineRequest extends Request {
         private String appCriteria; 
         private String authItem; 
         private Integer autoBind; 
+        private Boolean autoOpenServerless; 
         private Boolean bindAll; 
         private java.util.List<String> bindAppList; 
         private String bindAssetType; 
+        private java.util.List<String> bindTemplateIdList; 
         private java.util.List<String> bindUuidList; 
         private String clientToken; 
         private String criteria; 
@@ -256,6 +294,7 @@ public class ModifyServerlessAuthToMachineRequest extends Request {
         private Long preBindOrderId; 
         private Long resourceDirectoryUid; 
         private java.util.List<String> unBindAppList; 
+        private java.util.List<String> unBindTemplateIdList; 
         private java.util.List<String> unBindUuidList; 
 
         private Builder() {
@@ -267,9 +306,11 @@ public class ModifyServerlessAuthToMachineRequest extends Request {
             this.appCriteria = request.appCriteria;
             this.authItem = request.authItem;
             this.autoBind = request.autoBind;
+            this.autoOpenServerless = request.autoOpenServerless;
             this.bindAll = request.bindAll;
             this.bindAppList = request.bindAppList;
             this.bindAssetType = request.bindAssetType;
+            this.bindTemplateIdList = request.bindTemplateIdList;
             this.bindUuidList = request.bindUuidList;
             this.clientToken = request.clientToken;
             this.criteria = request.criteria;
@@ -280,6 +321,7 @@ public class ModifyServerlessAuthToMachineRequest extends Request {
             this.preBindOrderId = request.preBindOrderId;
             this.resourceDirectoryUid = request.resourceDirectoryUid;
             this.unBindAppList = request.unBindAppList;
+            this.unBindTemplateIdList = request.unBindTemplateIdList;
             this.unBindUuidList = request.unBindUuidList;
         } 
 
@@ -298,7 +340,7 @@ public class ModifyServerlessAuthToMachineRequest extends Request {
         /**
          * <p>The instance type. Valid values:</p>
          * <ul>
-         * <li><strong>SERVERLESS</strong>: Serverless assets.</li>
+         * <li><strong>SERVERLESS</strong>: Serverless asset.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -311,10 +353,10 @@ public class ModifyServerlessAuthToMachineRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to enable automatic binding. Valid values:</p>
+         * <p>Specifies whether to enable auto-binding. Valid values:</p>
          * <ul>
-         * <li><strong>0</strong>: Disabled.</li>
-         * <li><strong>1</strong>: Enabled.</li>
+         * <li><strong>0</strong>: disabled.</li>
+         * <li><strong>1</strong>: enabled.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -327,10 +369,19 @@ public class ModifyServerlessAuthToMachineRequest extends Request {
         }
 
         /**
+         * <p>A value of true indicates that the pay-as-you-go and Serverless modules are automatically enabled before binding. This may incur fees and requires customer confirmation. In FUNCTION mode, enabling may be triggered even if there are no pods, as long as valid function bindings exist. Other modes require valid assets to be bound. Unbinding only does not trigger enabling. If this parameter is not specified or is set to false, the original behavior is maintained. This parameter cannot be used together with PreBind=1. If ServerlessOpening is returned, retry the binding later.</p>
+         */
+        public Builder autoOpenServerless(Boolean autoOpenServerless) {
+            this.putQueryParameter("AutoOpenServerless", autoOpenServerless);
+            this.autoOpenServerless = autoOpenServerless;
+            return this;
+        }
+
+        /**
          * <p>Specifies whether to bind all assets. Default value: <strong>false</strong>. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: Yes.</li>
-         * <li><strong>false</strong>: No.</li>
+         * <li><strong>true</strong>: yes.</li>
+         * <li><strong>false</strong>: no.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -355,10 +406,10 @@ public class ModifyServerlessAuthToMachineRequest extends Request {
         }
 
         /**
-         * <p>The Asset Type to operate. Valid values:</p>
+         * <p>The asset type to operate. Valid values:</p>
          * <ul>
-         * <li><strong>INSTANCE</strong>: Instance.</li>
-         * <li><strong>APP</strong>: Application.</li>
+         * <li><strong>INSTANCE</strong>: instance.</li>
+         * <li><strong>APP</strong>: application.</li>
          * </ul>
          * <p>This parameter is required when you manage Serverless asset authorizations.</p>
          * 
@@ -372,6 +423,15 @@ public class ModifyServerlessAuthToMachineRequest extends Request {
         }
 
         /**
+         * <p>Specifies the MicroSandbox template IDs for TEMPLATE mode or the Function Compute (FC) function IDs of the current account for FUNCTION mode. Each ID can be up to 64 characters in length. You can bind a function even if it has no running instances. Subsequent instances inherit the authorization based on the AutoBind rule.</p>
+         */
+        public Builder bindTemplateIdList(java.util.List<String> bindTemplateIdList) {
+            this.putQueryParameter("BindTemplateIdList", bindTemplateIdList);
+            this.bindTemplateIdList = bindTemplateIdList;
+            return this;
+        }
+
+        /**
          * <p>The list of asset UUIDs to bind.</p>
          */
         public Builder bindUuidList(java.util.List<String> bindUuidList) {
@@ -381,7 +441,7 @@ public class ModifyServerlessAuthToMachineRequest extends Request {
         }
 
         /**
-         * <p>The client token that is used to ensure the idempotence of the request. Different requests must use different tokens. The token can contain only ASCII characters and cannot exceed 64 characters in length.</p>
+         * <p>The client token that is used to ensure the idempotence of the request. You must use different tokens for different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.</p>
          * 
          * <strong>example:</strong>
          * <p>02fb3da4-130e-11e9-8e44-0016e04115b</p>
@@ -393,9 +453,9 @@ public class ModifyServerlessAuthToMachineRequest extends Request {
         }
 
         /**
-         * <p>Specifies the conditions for searching assets. The value must be in JSON format and is case-sensitive.</p>
+         * <p>Specifies the conditions for searching assets. This parameter is in JSON format. Pay attention to the case sensitivity when entering the parameter.</p>
          * <blockquote>
-         * <p>You can search for assets by using conditions such as the instance ID, instance name, VPC ID, region, and public IP address of the asset. You can call the <a href="~~DescribeCriteria~~">DescribeCriteria</a> operation to query the supported search conditions.</p>
+         * <p>You can search for assets by using conditions such as the instance ID, instance name, VPC ID, region, and public IP address. You can call the <a href="~~DescribeCriteria~~">DescribeCriteria</a> operation to query the supported search conditions.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -408,7 +468,7 @@ public class ModifyServerlessAuthToMachineRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to only precheck the request. A value of true indicates that only the request is prechecked and no actual operation is performed. A value of false indicates that the request is executed. Default value: false.</p>
+         * <p>Specifies whether to only precheck the request. Valid values: true: only prechecks the request and does not perform the actual operation. false: performs the actual operation.</p>
          */
         public Builder dryRun(Boolean dryRun) {
             this.putQueryParameter("DryRun", dryRun);
@@ -419,8 +479,8 @@ public class ModifyServerlessAuthToMachineRequest extends Request {
         /**
          * <p>Specifies the logical relationship among multiple search conditions. Valid values:</p>
          * <ul>
-         * <li><strong>OR</strong>: The conditions have an OR relationship.</li>
-         * <li><strong>AND</strong>: The conditions have an AND relationship.</li>
+         * <li><strong>OR</strong>: indicates the logical <strong>OR</strong> relationship among multiple conditions.</li>
+         * <li><strong>AND</strong>: indicates the logical <strong>AND</strong> relationship among multiple conditions.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -433,7 +493,7 @@ public class ModifyServerlessAuthToMachineRequest extends Request {
         }
 
         /**
-         * <p>The NTM version code used for pre-binding.</p>
+         * <p>The NTM version code for pre-binding.</p>
          * 
          * <strong>example:</strong>
          * <p>level2</p>
@@ -445,13 +505,13 @@ public class ModifyServerlessAuthToMachineRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to perform a pre-binding operation. Valid values:</p>
+         * <p>Specifies whether to perform a pre-bind operation. Valid values:</p>
          * <ul>
-         * <li><strong>0</strong>: No.</li>
-         * <li><strong>1</strong>: Yes.</li>
+         * <li><strong>0</strong>: no.</li>
+         * <li><strong>1</strong>: yes.</li>
          * </ul>
          * <blockquote>
-         * <p>After you enable pre-binding, the system automatically binds the corresponding version of authorizations to the specified server after the purchase is completed.</p>
+         * <p>After pre-binding is enabled, the system automatically binds the corresponding version of authorizations to the specified server after the purchase is completed.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -464,7 +524,7 @@ public class ModifyServerlessAuthToMachineRequest extends Request {
         }
 
         /**
-         * <p>The ID of the pre-binding order.</p>
+         * <p>The ID of the pre-bind order.</p>
          * 
          * <strong>example:</strong>
          * <p>233016**0482</p>
@@ -496,6 +556,15 @@ public class ModifyServerlessAuthToMachineRequest extends Request {
         public Builder unBindAppList(java.util.List<String> unBindAppList) {
             this.putQueryParameter("UnBindAppList", unBindAppList);
             this.unBindAppList = unBindAppList;
+            return this;
+        }
+
+        /**
+         * <p>Specifies the MicroSandbox template IDs to unbind and deactivate the corresponding continuous binding rules when BindAssetType is set to TEMPLATE. For FUNCTION mode, specifies the FC function IDs of the current customer. Each ID can be up to 64 characters in length. This unbinds the matched pods and stops subsequent authorization inheritance.</p>
+         */
+        public Builder unBindTemplateIdList(java.util.List<String> unBindTemplateIdList) {
+            this.putQueryParameter("UnBindTemplateIdList", unBindTemplateIdList);
+            this.unBindTemplateIdList = unBindTemplateIdList;
             return this;
         }
 

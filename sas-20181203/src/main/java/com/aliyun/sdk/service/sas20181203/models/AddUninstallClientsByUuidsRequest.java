@@ -142,7 +142,7 @@ public class AddUninstallClientsByUuidsRequest extends Request {
         }
 
         /**
-         * <p>The feedback.</p>
+         * <p>The feedback information.</p>
          * 
          * <strong>example:</strong>
          * <p>reinstall</p>
@@ -154,7 +154,7 @@ public class AddUninstallClientsByUuidsRequest extends Request {
         }
 
         /**
-         * <p>The region in which the server resides.</p>
+         * <p>The region where the server is located.</p>
          * 
          * <strong>example:</strong>
          * <p>cn-hangzhou</p>
@@ -166,7 +166,13 @@ public class AddUninstallClientsByUuidsRequest extends Request {
         }
 
         /**
-         * ResourceDirectoryAccountId.
+         * <p>The ID of the member accounts in the resource folder (Alibaba Cloud account).</p>
+         * <blockquote>
+         * <p>Invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>127608589417****</p>
          */
         public Builder resourceDirectoryAccountId(Long resourceDirectoryAccountId) {
             this.putQueryParameter("ResourceDirectoryAccountId", resourceDirectoryAccountId);
@@ -175,7 +181,7 @@ public class AddUninstallClientsByUuidsRequest extends Request {
         }
 
         /**
-         * <p>The source IP address of the request. You do not need to specify this parameter. It is automatically obtained by the system.</p>
+         * <p>The source IP address of the request. You do not need to specify this parameter. The system automatically obtains the value.</p>
          * 
          * <strong>example:</strong>
          * <p>1.2.XXX.XXX</p>
@@ -187,9 +193,9 @@ public class AddUninstallClientsByUuidsRequest extends Request {
         }
 
         /**
-         * <p>The UUID of the server that you want to unbind. Separate multiple UUIDs with commas (,).</p>
+         * <p>The UUIDs of the non-Alibaba Cloud servers to unbind. Separate multiple UUIDs with commas (,).</p>
          * <blockquote>
-         * <p> You can call the <a href="https://help.aliyun.com/document_detail/141932.html">DescribeCloudCenterInstances</a> operation to query the UUIDs of servers.</p>
+         * <p>Call the <a href="https://help.aliyun.com/document_detail/141932.html">DescribeCloudCenterInstances</a> operation to obtain this parameter.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
