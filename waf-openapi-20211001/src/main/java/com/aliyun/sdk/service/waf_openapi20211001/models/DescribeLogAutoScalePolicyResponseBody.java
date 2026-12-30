@@ -106,7 +106,7 @@ public class DescribeLogAutoScalePolicyResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>Specifies whether automatic log expansion is enabled. Valid values:</p>
+         * <p>Indicates whether automatic capacity expansion for logs is enabled. Valid values:</p>
          * <ul>
          * <li><p><strong>true</strong>: enabled.</p>
          * </li>
@@ -134,7 +134,7 @@ public class DescribeLogAutoScalePolicyResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The log capacity increased per expansion. Unit: TB.</p>
+         * <p>The log capacity increment for each expansion. Unit: TB.</p>
          * 
          * <strong>example:</strong>
          * <p>0.1</p>
@@ -145,7 +145,7 @@ public class DescribeLogAutoScalePolicyResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The log usage threshold that triggers expansion. Unit: %.</p>
+         * <p>The log usage threshold that triggers capacity expansion. Unit: percentage.</p>
          * 
          * <strong>example:</strong>
          * <p>95</p>

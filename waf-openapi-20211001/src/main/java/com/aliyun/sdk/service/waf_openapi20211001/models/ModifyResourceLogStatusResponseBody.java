@@ -67,7 +67,7 @@ public class ModifyResourceLogStatusResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The request ID.</p>
+         * <p>The ID of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>7C55A3E5-638A-5D6E-9A2F-C3CE5A677EC5</p>
@@ -78,11 +78,11 @@ public class ModifyResourceLogStatusResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The log enabling status of the protected object. Valid values:</p>
+         * <p>The enabling status of logging for the protected object. Valid values:</p>
          * <ul>
          * <li><p><strong>true</strong>: Enabled.</p>
          * </li>
-         * <li><p><strong>false</strong>: Not enabled.</p>
+         * <li><p><strong>false</strong>: Disabled.</p>
          * </li>
          * </ul>
          * 

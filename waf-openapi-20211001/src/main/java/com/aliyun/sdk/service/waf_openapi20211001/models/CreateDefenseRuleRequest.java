@@ -18,6 +18,10 @@ import com.aliyun.sdk.gateway.pop.models.*;
  */
 public class CreateDefenseRuleRequest extends Request {
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ClientToken")
+    private String clientToken;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("DefenseScene")
     @com.aliyun.core.annotation.Validation(required = true)
     private String defenseScene;
@@ -62,6 +66,7 @@ public class CreateDefenseRuleRequest extends Request {
 
     private CreateDefenseRuleRequest(Builder builder) {
         super(builder);
+        this.clientToken = builder.clientToken;
         this.defenseScene = builder.defenseScene;
         this.defenseType = builder.defenseType;
         this.dryRun = builder.dryRun;
@@ -85,6 +90,13 @@ public class CreateDefenseRuleRequest extends Request {
 @Override
     public Builder toBuilder() {
         return new Builder(this);
+    }
+
+    /**
+     * @return clientToken
+     */
+    public String getClientToken() {
+        return this.clientToken;
     }
 
     /**
@@ -158,6 +170,7 @@ public class CreateDefenseRuleRequest extends Request {
     }
 
     public static final class Builder extends Request.Builder<CreateDefenseRuleRequest, Builder> {
+        private String clientToken; 
         private String defenseScene; 
         private String defenseType; 
         private Boolean dryRun; 
@@ -175,6 +188,7 @@ public class CreateDefenseRuleRequest extends Request {
 
         private Builder(CreateDefenseRuleRequest request) {
             super(request);
+            this.clientToken = request.clientToken;
             this.defenseScene = request.defenseScene;
             this.defenseType = request.defenseType;
             this.dryRun = request.dryRun;
@@ -188,24 +202,50 @@ public class CreateDefenseRuleRequest extends Request {
         } 
 
         /**
+         * <p>The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, and you must ensure that the value is unique among different requests. We recommend that you use a UUID. The token must be 1 to 64 characters in length and can contain only letters, digits, and hyphens (-). The token is case-sensitive.</p>
+         * <ul>
+         * <li><p>When you retry a request, use the same <strong>ClientToken</strong> and keep other business request parameters unchanged.</p>
+         * </li>
+         * <li><p>Within the idempotence validity period, if the original request has been successfully executed, a repeated request returns the business result of the original request.</p>
+         * </li>
+         * <li><p>If the original request is being processed, the <strong>IdempotentRequestInProgress</strong> error is returned. Try again later.</p>
+         * </li>
+         * <li><p>If the same ClientToken is used but the business request parameters are different, the <strong>IdempotentParameterMismatch</strong> error is returned.</p>
+         * </li>
+         * <li><p>The idempotence record of a successful request is valid for <strong>10</strong> minutes. After the validity period expires, repeated requests may be executed again.</p>
+         * </li>
+         * <li><p>If this parameter is not specified, idempotence check is not performed.</p>
+         * </li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>123e4567-e89b-12d3-a456-426614174000</p>
+         */
+        public Builder clientToken(String clientToken) {
+            this.putQueryParameter("ClientToken", clientToken);
+            this.clientToken = clientToken;
+            return this;
+        }
+
+        /**
          * <p>The WAF protection scenario to be created.</p>
-         * <p>Valid values when <strong>DefenseType</strong> is set to <strong>template</strong>:</p>
+         * <p>Valid values when the protection rule type <strong>DefenseType</strong> is set to <strong>template</strong>:</p>
          * <ul>
          * <li><p><strong>waf_group</strong>: basic protection.</p>
          * </li>
-         * <li><p><strong>waf_base</strong>: new version of web core protection.</p>
+         * <li><p><strong>waf_base</strong>: new version of core web protection.</p>
          * </li>
          * <li><p><strong>antiscan</strong>: scan protection.</p>
          * </li>
          * <li><p><strong>ip_blacklist</strong>: IP blacklist.</p>
          * </li>
-         * <li><p><strong>custom_acl</strong>: custom rules.</p>
+         * <li><p><strong>custom_acl</strong>: custom rule.</p>
          * </li>
          * <li><p><strong>whitelist</strong>: whitelist.</p>
          * </li>
-         * <li><p><strong>region_block</strong>: area blocking.</p>
+         * <li><p><strong>region_block</strong>: area blocking (Location Blacklist).</p>
          * </li>
-         * <li><p><strong>custom_response</strong>: legacy custom response.</p>
+         * <li><p><strong>custom_response</strong>: custom response of the old version.</p>
          * </li>
          * <li><p><strong>cc</strong>: HTTP flood protection.</p>
          * </li>
@@ -218,26 +258,28 @@ public class CreateDefenseRuleRequest extends Request {
          * <li><p><strong>bot_manager</strong>: bot management.</p>
          * </li>
          * </ul>
-         * <p>Valid values when <strong>DefenseType</strong> is set to <strong>resource</strong>:</p>
+         * <p>Valid values when the protection rule type <strong>DefenseType</strong> is set to <strong>resource</strong>:</p>
          * <ul>
          * <li><p><strong>account_identifier</strong>: account fetch.</p>
          * </li>
-         * <li><p><strong>custom_response</strong>: new version of custom response.</p>
+         * <li><p><strong>custom_response</strong>: custom response of the new version.</p>
          * </li>
          * <li><p><strong>waf_codec</strong>: decoding.</p>
          * </li>
          * <li><p><strong>websdk</strong>: WebSDK integration.</p>
          * </li>
+         * <li><p><strong>apisec_shield</strong>: API security protection.</p>
+         * </li>
          * </ul>
-         * <p>Valid values when <strong>DefenseType</strong> is set to <strong>global</strong>:</p>
+         * <p>Valid values when the protection rule type <strong>DefenseType</strong> is set to <strong>global</strong>:</p>
          * <ul>
-         * <li><p><strong>regular_custom</strong>: custom regular expressions.</p>
+         * <li><p><strong>regular_custom</strong>: custom regular expression.</p>
          * </li>
          * <li><p><strong>address_book</strong>: address book.</p>
          * </li>
-         * <li><p><strong>custom_response</strong>: new version of custom response.</p>
+         * <li><p><strong>custom_response</strong>: custom response of the new version.</p>
          * <blockquote>
-         * <p> For globally configured custom responses, you can reference them in protected objects or rules. If custom response rules are configured and referenced at different dimensions, the actual effective priority is: rule level &gt; protected object level &gt; default page.</p>
+         * <p>For globally configured custom responses, you can reference them under protected objects or rules. When custom response rules are referenced at different dimensions, the actual effective logic is: rule level &gt; protected object level &gt; default page.</p>
          * </blockquote>
          * </li>
          * </ul>
@@ -281,9 +323,9 @@ public class CreateDefenseRuleRequest extends Request {
         }
 
         /**
-         * <p>Instance ID of the WAF instance.</p>
+         * <p>The WAF instance ID.</p>
          * <blockquote>
-         * <p>You can call the <a href="https://help.aliyun.com/document_detail/433756.html">DescribeInstance</a> operation to query instance ID of your WAF instance.</p>
+         * <p>You can call the <a href="https://help.aliyun.com/document_detail/433756.html">DescribeInstance</a> operation to query the ID of your WAF instance.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -315,7 +357,7 @@ public class CreateDefenseRuleRequest extends Request {
         }
 
         /**
-         * <p>The protected object to which the created rule applies.</p>
+         * <p>The protected object corresponding to the created rule.</p>
          * <blockquote>
          * <p>This parameter is required only when <strong>DefenseType</strong> is set to <strong>resource</strong>.</p>
          * </blockquote>
@@ -342,9 +384,9 @@ public class CreateDefenseRuleRequest extends Request {
         }
 
         /**
-         * <p>The type of the protected object. This parameter applies to rules where <strong>DefenseType</strong> is set to <strong>resource</strong>. Valid values:</p>
+         * <p>The type of the protected target. This parameter is applicable to rules where <strong>DefenseType</strong> is set to <strong>resource</strong>. Valid values:</p>
          * <ul>
-         * <li><strong>single</strong> (default): a single protected object.</li>
+         * <li><strong>single (default)</strong>: a single protected object.</li>
          * <li><strong>group</strong>: a protection group.</li>
          * </ul>
          * 
@@ -358,9 +400,9 @@ public class CreateDefenseRuleRequest extends Request {
         }
 
         /**
-         * <p>The rule configuration content, which is a JSON string constructed from a series of parameters.</p>
+         * <p>The rule configuration content, which is converted into a string in JSON format constructed by a series of parameters.</p>
          * <blockquote>
-         * <p> The specific parameters involved vary depending on the specified <strong>protection rule type</strong> (<strong>DefenseScene</strong>). For more information, see <strong>Protection rule parameter description</strong>.</p>
+         * <p>The specific parameters involved vary depending on the specified <strong>protection rule type</strong> (<strong>DefenseScene</strong>). For more information, see <strong>Protection rule parameter description</strong>.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -377,7 +419,7 @@ public class CreateDefenseRuleRequest extends Request {
          * <p>The ID of the protection template for the protection rule to be created.</p>
          * <blockquote>
          * <p>This parameter is required only when <strong>DefenseType</strong> is set to <strong>template</strong>.
-         * The number of rules that can be created in a single protection template is limited. For more information, see <strong>Rule quantity limits</strong>. If the limit is reached, you can call the <a href="https://help.aliyun.com/document_detail/461613.html">CreateDefenseTemplate</a> operation to create a new protection template, or call the <a href="https://help.aliyun.com/document_detail/461422.html">ModifyDefenseRule</a> operation to modify an existing rule.</p>
+         * The number of rules that can be created in a single protection template is limited. For more information, see <strong>Rule quantity limits</strong>. If the limit is reached, you can call the <a href="https://help.aliyun.com/document_detail/461613.html">CreateDefenseTemplate</a> operation to create a new protection template, or call the <a href="https://help.aliyun.com/document_detail/461422.html">ModifyDefenseRule</a> operation to modify existing rules.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>

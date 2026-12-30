@@ -54,7 +54,7 @@ public class DeleteDefenseRuleResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The request ID.</p>
+         * <p>The ID of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>2EC856FE-6D31-5861-8275-E5DEDB539089</p>

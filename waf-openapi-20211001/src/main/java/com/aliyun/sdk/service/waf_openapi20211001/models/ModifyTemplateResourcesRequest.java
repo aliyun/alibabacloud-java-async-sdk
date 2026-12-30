@@ -30,6 +30,10 @@ public class ModifyTemplateResourcesRequest extends Request {
     private java.util.List<String> bindResources;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("ClientToken")
+    private String clientToken;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("DryRun")
     private Boolean dryRun;
 
@@ -68,6 +72,7 @@ public class ModifyTemplateResourcesRequest extends Request {
         this.bindAssets = builder.bindAssets;
         this.bindResourceGroups = builder.bindResourceGroups;
         this.bindResources = builder.bindResources;
+        this.clientToken = builder.clientToken;
         this.dryRun = builder.dryRun;
         this.instanceId = builder.instanceId;
         this.regionId = builder.regionId;
@@ -110,6 +115,13 @@ public class ModifyTemplateResourcesRequest extends Request {
      */
     public java.util.List<String> getBindResources() {
         return this.bindResources;
+    }
+
+    /**
+     * @return clientToken
+     */
+    public String getClientToken() {
+        return this.clientToken;
     }
 
     /**
@@ -172,6 +184,7 @@ public class ModifyTemplateResourcesRequest extends Request {
         private java.util.List<String> bindAssets; 
         private java.util.List<String> bindResourceGroups; 
         private java.util.List<String> bindResources; 
+        private String clientToken; 
         private Boolean dryRun; 
         private String instanceId; 
         private String regionId; 
@@ -190,6 +203,7 @@ public class ModifyTemplateResourcesRequest extends Request {
             this.bindAssets = request.bindAssets;
             this.bindResourceGroups = request.bindResourceGroups;
             this.bindResources = request.bindResources;
+            this.clientToken = request.clientToken;
             this.dryRun = request.dryRun;
             this.instanceId = request.instanceId;
             this.regionId = request.regionId;
@@ -201,7 +215,7 @@ public class ModifyTemplateResourcesRequest extends Request {
         } 
 
         /**
-         * <p>The IDs of the protected assets to associate, in the format of [&quot;XX1&quot;,&quot;XX2&quot;,...].</p>
+         * <p>The IDs of the protection assets to bind. Specify the value in the [&quot;XX1&quot;,&quot;XX2&quot;,...] format.</p>
          */
         public Builder bindAssets(java.util.List<String> bindAssets) {
             this.putQueryParameter("BindAssets", bindAssets);
@@ -210,7 +224,7 @@ public class ModifyTemplateResourcesRequest extends Request {
         }
 
         /**
-         * <p>The protected object groups to associate, in the format of [<strong>&quot;group1&quot;,&quot;group2&quot;,...</strong>].</p>
+         * <p>The protection object groups to bind. Specify the value in the [<strong>&quot;group1&quot;,&quot;group2&quot;,...</strong>] format.</p>
          */
         public Builder bindResourceGroups(java.util.List<String> bindResourceGroups) {
             this.putQueryParameter("BindResourceGroups", bindResourceGroups);
@@ -219,7 +233,7 @@ public class ModifyTemplateResourcesRequest extends Request {
         }
 
         /**
-         * <p>The protected objects to associate, in the format of [<strong>&quot;XX1&quot;,&quot;XX2&quot;,...</strong>].</p>
+         * <p>The protection objects to bind. Specify the value in the [<strong>&quot;XX1&quot;,&quot;XX2&quot;,...</strong>] format.</p>
          */
         public Builder bindResources(java.util.List<String> bindResources) {
             this.putQueryParameter("BindResources", bindResources);
@@ -228,10 +242,34 @@ public class ModifyTemplateResourcesRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to enable the dry run mode. If you do not specify this parameter, a normal request is sent. Valid values:</p>
+         * <p>The client token that is used to ensure the idempotence of the request. If you do not specify this parameter, idempotence is not verified. The client generates the token value and ensures that it is unique across different requests. Use a UUID. The token must be 1 to 64 characters in length and can contain only letters, digits, and hyphens (-). It is case-sensitive.</p>
          * <ul>
-         * <li><strong>true</strong>: A dry run request is sent. The system checks whether the request meets the execution conditions without performing the specified operation. If the dry run fails, the corresponding error code is returned. If the dry run succeeds, the error code Defense.Control.DryRunOperation is returned.</li>
-         * <li><strong>false</strong>: A normal request is sent. The specified operation is performed after the request passes the check.</li>
+         * <li><p>When you retry a request, use the same <strong>ClientToken</strong> and keep other business request parameters unchanged.</p>
+         * </li>
+         * <li><p>Within the idempotence validity period, if the original request is successfully executed, a repeated request returns the business result of the original request.</p>
+         * </li>
+         * <li><p>If the original request is being processed, the <strong>IdempotentRequestInProgress</strong> error is returned. Try again later.</p>
+         * </li>
+         * <li><p>If you use the same <strong>ClientToken</strong> but specify different business request parameters, the <strong>IdempotentParameterMismatch</strong> error is returned.</p>
+         * </li>
+         * <li><p>The idempotence record of a successful request is valid for <strong>10</strong> minutes. After the validity period expires, a repeated request may be executed again.</p>
+         * </li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>123e4567-e89b-12d3-a456-426614174000</p>
+         */
+        public Builder clientToken(String clientToken) {
+            this.putQueryParameter("ClientToken", clientToken);
+            this.clientToken = clientToken;
+            return this;
+        }
+
+        /**
+         * <p>Specifies whether to enable the dry-run mode. If you do not specify this parameter, a normal request is initiated. Valid values:</p>
+         * <ul>
+         * <li><strong>true</strong>: initiates a dry-run request. The system only checks whether the request meets the execution conditions and does not perform the operations specified in the request. If the dry run fails, the system returns the corresponding error code. If the dry run succeeds, the system returns the Defense.Control.DryRunOperation error code.</li>
+         * <li><strong>false</strong>: initiates a normal request. If the check succeeds, the system performs the operations specified in the request.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -246,7 +284,7 @@ public class ModifyTemplateResourcesRequest extends Request {
         /**
          * <p>Instance ID of the WAF instance.</p>
          * <blockquote>
-         * <p>You can call the <a href="https://help.aliyun.com/document_detail/433756.html">DescribeInstance</a> operation to query instance ID of the current WAF instance.</p>
+         * <p>You can call the <a href="https://help.aliyun.com/document_detail/433756.html">DescribeInstance</a> operation to query instance ID of the WAF instance.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -303,7 +341,7 @@ public class ModifyTemplateResourcesRequest extends Request {
         }
 
         /**
-         * <p>The IDs of the protected assets to disassociate, in the format of [&quot;XX1&quot;,&quot;XX2&quot;,...].</p>
+         * <p>The IDs of the protection assets to unbind. Specify the value in the [&quot;XX1&quot;,&quot;XX2&quot;,...] format.</p>
          */
         public Builder unbindAssets(java.util.List<String> unbindAssets) {
             this.putQueryParameter("UnbindAssets", unbindAssets);
@@ -312,7 +350,7 @@ public class ModifyTemplateResourcesRequest extends Request {
         }
 
         /**
-         * <p>The protected object groups to disassociate, in the format of [<strong>&quot;group1&quot;,&quot;group2&quot;,...</strong>].</p>
+         * <p>The protection object groups to unbind. Specify the value in the [<strong>&quot;group1&quot;,&quot;group2&quot;,...</strong>] format.</p>
          */
         public Builder unbindResourceGroups(java.util.List<String> unbindResourceGroups) {
             this.putQueryParameter("UnbindResourceGroups", unbindResourceGroups);
@@ -321,7 +359,7 @@ public class ModifyTemplateResourcesRequest extends Request {
         }
 
         /**
-         * <p>The protected objects to disassociate, in the format of [<strong>&quot;XX1&quot;,&quot;XX2&quot;,...</strong>].</p>
+         * <p>The protection objects to unbind. Specify the value in the [<strong>&quot;XX1&quot;,&quot;XX2&quot;,...</strong>] format.</p>
          */
         public Builder unbindResources(java.util.List<String> unbindResources) {
             this.putQueryParameter("UnbindResources", unbindResources);
