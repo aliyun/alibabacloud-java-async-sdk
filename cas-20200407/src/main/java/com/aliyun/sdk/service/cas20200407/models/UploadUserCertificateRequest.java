@@ -26,6 +26,10 @@ public class UploadUserCertificateRequest extends Request {
     private String clientToken;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("DryRun")
+    private Boolean dryRun;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("EncryptCert")
     private String encryptCert;
 
@@ -66,6 +70,7 @@ public class UploadUserCertificateRequest extends Request {
         super(builder);
         this.cert = builder.cert;
         this.clientToken = builder.clientToken;
+        this.dryRun = builder.dryRun;
         this.encryptCert = builder.encryptCert;
         this.encryptPrivateKey = builder.encryptPrivateKey;
         this.instanceId = builder.instanceId;
@@ -102,6 +107,13 @@ public class UploadUserCertificateRequest extends Request {
      */
     public String getClientToken() {
         return this.clientToken;
+    }
+
+    /**
+     * @return dryRun
+     */
+    public Boolean getDryRun() {
+        return this.dryRun;
     }
 
     /**
@@ -170,6 +182,7 @@ public class UploadUserCertificateRequest extends Request {
     public static final class Builder extends Request.Builder<UploadUserCertificateRequest, Builder> {
         private String cert; 
         private String clientToken; 
+        private Boolean dryRun; 
         private String encryptCert; 
         private String encryptPrivateKey; 
         private String instanceId; 
@@ -188,6 +201,7 @@ public class UploadUserCertificateRequest extends Request {
             super(request);
             this.cert = request.cert;
             this.clientToken = request.clientToken;
+            this.dryRun = request.dryRun;
             this.encryptCert = request.encryptCert;
             this.encryptPrivateKey = request.encryptPrivateKey;
             this.instanceId = request.instanceId;
@@ -200,7 +214,7 @@ public class UploadUserCertificateRequest extends Request {
         } 
 
         /**
-         * <p>The content of a non-ShangMi certificate in PEM format.</p>
+         * <p>The content of the non-ShangMi (SM) certificate in PEM format.</p>
          * 
          * <strong>example:</strong>
          * <p>-----BEGIN CERTIFICATE----- MIIF...... -----END CERTIFICATE-----</p>
@@ -224,7 +238,25 @@ public class UploadUserCertificateRequest extends Request {
         }
 
         /**
-         * <p>The content of a ShangMi (SM) encryption certificate in PEM format. This parameter is ignored if Cert and Key are specified.</p>
+         * <p>Specifies whether to perform a dry run on this request. Valid values:</p>
+         * <ul>
+         * <li><p><strong>true</strong>: sends a check request and does not create an application load balancing instance. The check items include whether required parameters are specified, the request format, and service limits. If the check fails, the corresponding error is returned. If the check succeeds, the <code>DryRunOperation</code> error code is returned.</p>
+         * </li>
+         * <li><p><strong>false</strong> (default): sends a normal request. If the check succeeds, the HTTP 2xx status code is returned and the operation is directly performed.</p>
+         * </li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
+         */
+        public Builder dryRun(Boolean dryRun) {
+            this.putQueryParameter("DryRun", dryRun);
+            this.dryRun = dryRun;
+            return this;
+        }
+
+        /**
+         * <p>The content of the ShangMi (SM) encryption certificate in PEM format. This field is ignored if Cert and Key are not empty.</p>
          * 
          * <strong>example:</strong>
          * <p>-----BEGIN CERTIFICATE-----
@@ -238,7 +270,7 @@ public class UploadUserCertificateRequest extends Request {
         }
 
         /**
-         * <p>The private key content of a ShangMi (SM) encryption certificate in PEM format. This parameter is ignored if Cert and Key are specified.</p>
+         * <p>The private key content of the ShangMi (SM) encryption certificate in PEM format. This field is ignored if Cert and Key are not empty.</p>
          * 
          * <strong>example:</strong>
          * <p>-----BEGIN EC PRIVATE KEY-----
@@ -264,7 +296,7 @@ public class UploadUserCertificateRequest extends Request {
         }
 
         /**
-         * <p>The private key content of a non-ShangMi certificate in PEM format.</p>
+         * <p>The private key content of the non-ShangMi (SM) certificate in PEM format.</p>
          * 
          * <strong>example:</strong>
          * <p>-----BEGIN CERTIFICATE-----
@@ -278,9 +310,9 @@ public class UploadUserCertificateRequest extends Request {
         }
 
         /**
-         * <p>The custom certificate name. The maximum length is 63 characters. All character types are supported, including letters, digits, and underscores.</p>
+         * <p>The custom certificate name. Maximum length: 63 characters. All character types are supported, including letters, digits, and underscores.</p>
          * <blockquote>
-         * <p>Certificate names must be unique within the same account.</p>
+         * <p>The certificate name must be unique within the same account.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -306,7 +338,7 @@ public class UploadUserCertificateRequest extends Request {
         }
 
         /**
-         * <p>The content of a ShangMi (SM) signing certificate in PEM format. This parameter is ignored if Cert and Key are specified.</p>
+         * <p>The content of the ShangMi (SM) signing certificate in PEM format. This field is ignored if Cert and Key are not empty.</p>
          * 
          * <strong>example:</strong>
          * <p>-----BEGIN CERTIFICATE-----
@@ -320,7 +352,7 @@ public class UploadUserCertificateRequest extends Request {
         }
 
         /**
-         * <p>The private key content of a ShangMi (SM) signing certificate in PEM format. This parameter is ignored if Cert and Key are specified.</p>
+         * <p>The private key content of the ShangMi (SM) signing certificate in PEM format. This field is ignored if Cert and Key are not empty.</p>
          * 
          * <strong>example:</strong>
          * <p>-----BEGIN EC PRIVATE KEY-----

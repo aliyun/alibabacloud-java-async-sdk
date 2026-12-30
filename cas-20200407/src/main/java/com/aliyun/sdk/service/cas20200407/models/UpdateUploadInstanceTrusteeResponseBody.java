@@ -130,7 +130,7 @@ public class UpdateUploadInstanceTrusteeResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The instance ID of the external subordinate CA to be enabled.</p>
+         * <p>The ID of the external subordinate CA instance to be enabled.</p>
          * 
          * <strong>example:</strong>
          * <p>cas-ivauto-hqito6</p>
@@ -143,7 +143,7 @@ public class UpdateUploadInstanceTrusteeResponseBody extends TeaModel {
         /**
          * <p>The custom certificate name. The name can be up to 128 characters in length and can contain all types of characters, including letters, digits, and underscores.</p>
          * <blockquote>
-         * <p>Certificate names must be unique for the same user.</p>
+         * <p>Certificate names must be unique within the same account.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -166,7 +166,7 @@ public class UpdateUploadInstanceTrusteeResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The operation performed on the CA certificate. The value is fixed as <strong>REVOKE</strong>, which indicates that the CA certificate is revoked and the status of the CA certificate is changed to <strong>REVOKE</strong>.</p>
+         * <p>The operation performed on the CA certificate. The value is fixed as <strong>REVOKE</strong>, which indicates that the CA certificate is revoked and its status is changed to <strong>REVOKE</strong>.</p>
          * <blockquote>
          * <p>This operation is supported only when the current status of the CA certificate is <strong>ISSUE</strong>. You can call the <a href="https://help.aliyun.com/document_detail/465954.html">DescribeCACertificate</a> operation to query the current status of the CA certificate.</p>
          * </blockquote>

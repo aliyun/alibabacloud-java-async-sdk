@@ -22,6 +22,10 @@ public class RevokeCertificateRequest extends Request {
     private Long certificateId;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("DryRun")
+    private Boolean dryRun;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("InstanceId")
     @com.aliyun.core.annotation.Validation(required = true)
     private String instanceId;
@@ -29,6 +33,7 @@ public class RevokeCertificateRequest extends Request {
     private RevokeCertificateRequest(Builder builder) {
         super(builder);
         this.certificateId = builder.certificateId;
+        this.dryRun = builder.dryRun;
         this.instanceId = builder.instanceId;
     }
 
@@ -53,6 +58,13 @@ public class RevokeCertificateRequest extends Request {
     }
 
     /**
+     * @return dryRun
+     */
+    public Boolean getDryRun() {
+        return this.dryRun;
+    }
+
+    /**
      * @return instanceId
      */
     public String getInstanceId() {
@@ -61,6 +73,7 @@ public class RevokeCertificateRequest extends Request {
 
     public static final class Builder extends Request.Builder<RevokeCertificateRequest, Builder> {
         private Long certificateId; 
+        private Boolean dryRun; 
         private String instanceId; 
 
         private Builder() {
@@ -70,11 +83,12 @@ public class RevokeCertificateRequest extends Request {
         private Builder(RevokeCertificateRequest request) {
             super(request);
             this.certificateId = request.certificateId;
+            this.dryRun = request.dryRun;
             this.instanceId = request.instanceId;
         } 
 
         /**
-         * <p>The ID of the certificate to revoke.</p>
+         * <p>The ID of the certificate to be revoked.</p>
          * 
          * <strong>example:</strong>
          * <p>51001</p>
@@ -86,7 +100,23 @@ public class RevokeCertificateRequest extends Request {
         }
 
         /**
-         * <p>The ID of the instance. This parameter accepts only V2.0 subscription certificate instances (certificates purchased from a CA such as DigiCert or GeoTrust, with an InstanceId in the format of cas-cn-<em>). Uploaded certificates (cas-upload-</em>) are not supported.</p>
+         * <p>Specifies whether to perform a dry run on the request. Valid values:</p>
+         * <ul>
+         * <li><strong>true</strong>: Performs a dry run without reserving resources. The system checks whether all required parameters are specified, validates the request format, and checks business limits. If the check fails, the corresponding error is returned. If the check passes, the <code>DryRunOperation</code> error code is returned.</li>
+         * <li><strong>false</strong> (default): Sends a regular request. If the check passes, an HTTP 2xx status code is returned and the operation is performed.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>false</p>
+         */
+        public Builder dryRun(Boolean dryRun) {
+            this.putQueryParameter("DryRun", dryRun);
+            this.dryRun = dryRun;
+            return this;
+        }
+
+        /**
+         * <p>The instance ID. This parameter only accepts V2.0 subscription certificate instances (certificates purchased from CAs such as DigiCert or GeoTrust, with the InstanceId format cas-cn-<em>). Uploaded certificates (cas-upload-</em>) are not supported.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

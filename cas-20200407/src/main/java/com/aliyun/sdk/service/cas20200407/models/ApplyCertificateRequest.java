@@ -18,12 +18,17 @@ import com.aliyun.sdk.gateway.pop.models.*;
  */
 public class ApplyCertificateRequest extends Request {
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("DryRun")
+    private Boolean dryRun;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("InstanceId")
     @com.aliyun.core.annotation.Validation(required = true)
     private String instanceId;
 
     private ApplyCertificateRequest(Builder builder) {
         super(builder);
+        this.dryRun = builder.dryRun;
         this.instanceId = builder.instanceId;
     }
 
@@ -41,6 +46,13 @@ public class ApplyCertificateRequest extends Request {
     }
 
     /**
+     * @return dryRun
+     */
+    public Boolean getDryRun() {
+        return this.dryRun;
+    }
+
+    /**
      * @return instanceId
      */
     public String getInstanceId() {
@@ -48,6 +60,7 @@ public class ApplyCertificateRequest extends Request {
     }
 
     public static final class Builder extends Request.Builder<ApplyCertificateRequest, Builder> {
+        private Boolean dryRun; 
         private String instanceId; 
 
         private Builder() {
@@ -56,11 +69,30 @@ public class ApplyCertificateRequest extends Request {
 
         private Builder(ApplyCertificateRequest request) {
             super(request);
+            this.dryRun = request.dryRun;
             this.instanceId = request.instanceId;
         } 
 
         /**
-         * <p>The ID of the instance. You must call the UpdateInstance operation in advance to ensure that all application information for the instance has been updated and completed before applying for a certificate.</p>
+         * <p>Specifies whether to only precheck the request. Valid values:</p>
+         * <ul>
+         * <li>true: sends a check request without creating an instance. The check items include whether the required parameters are specified, the request format, service limits, and ECS inventory. If the check fails, the corresponding error is returned. If the check succeeds, the DryRunOperation error code is returned.</li>
+         * <li>false: sends a regular request. If the check succeeds, the instance is directly created.</li>
+         * </ul>
+         * <p>Default value: false.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>false</p>
+         */
+        public Builder dryRun(Boolean dryRun) {
+            this.putQueryParameter("DryRun", dryRun);
+            this.dryRun = dryRun;
+            return this;
+        }
+
+        /**
+         * <p>The ID of the instance. You must first obtain an instance by subscribing to it in the Alibaba Cloud Management Console, and then invoke the UpdateInstance operation to ensure that all application information of the instance is updated and filled in before you can apply for a certificate by invoking the ApplyCertificate operation. &lt;props=&quot;intl&quot;&gt;You can subscribe to an instance in the <a href="https://common-buy-intl.alibabacloud.com/?commodityCode=cas_intl">Digital Certificate Management Service console</a>.
+         * &lt;props=&quot;china&quot;&gt;You can subscribe to an instance in the <a href="https://common-buy.aliyun.com/?commodityCode=cas_dv_public_cn">Digital Certificate Management Service console</a>.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

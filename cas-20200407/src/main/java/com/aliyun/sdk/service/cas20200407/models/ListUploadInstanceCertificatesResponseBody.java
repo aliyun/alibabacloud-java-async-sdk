@@ -125,7 +125,7 @@ public class ListUploadInstanceCertificatesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The pagination token for the next query. If NextToken is empty, no more results are available.</p>
+         * <p>The token used to start the next query. If NextToken is empty, no more results are available.</p>
          * 
          * <strong>example:</strong>
          * <p>1d2db86sca4384811e0b5e8707e68181f</p>
@@ -466,12 +466,12 @@ public class ListUploadInstanceCertificatesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The global certificate ID. The format is Certificate ID + &quot;-&quot; + Site region ID. This ID is commonly used across various Alibaba Cloud services.</p>
+             * <p>The global certificate ID. The format is Certificate ID + &quot;-&quot; + site region ID. This ID is commonly used across various Alibaba Cloud services.</p>
              * <ul>
              * <li>For the China site, the format is Certificate ID + &quot;-cn-hangzhou&quot;.</li>
-             * <li>For the International site, the format is Certificate ID + &quot;-ap-southeast-1&quot;.</li>
+             * <li>For the international site, the format is Certificate ID + &quot;-ap-southeast-1&quot;.</li>
              * </ul>
-             * <p>For example, if the certificate ID is 123, the CertIdentifier for the China site is &quot;123-cn-hangzhou&quot;, and the CertIdentifier for the International site is &quot;123-ap-southeast-1&quot;.</p>
+             * <p>For example, if the certificate ID is 123, the CertIdentifier for the China site is &quot;123-cn-hangzhou&quot;, and the CertIdentifier for the international site is &quot;123-ap-southeast-1&quot;.</p>
              * 
              * <strong>example:</strong>
              * <p>21589515-cn-hangzhou</p>
@@ -580,7 +580,7 @@ public class ListUploadInstanceCertificatesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The certificate instance ID.</p>
+             * <p>The instance ID of the certificate.</p>
              * 
              * <strong>example:</strong>
              * <p>cas-cn-v***</p>
@@ -591,7 +591,7 @@ public class ListUploadInstanceCertificatesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The certificate issuer.</p>
+             * <p>The certification authority.</p>
              * 
              * <strong>example:</strong>
              * <p>DigiCert</p>
@@ -604,8 +604,8 @@ public class ListUploadInstanceCertificatesResponseBody extends TeaModel {
             /**
              * <p>The key length of the algorithm.</p>
              * <ul>
-             * <li>The length of the RSA algorithm is typically 2048, 3072, or 4096 bits.</li>
-             * <li>The length of the ECC and SM2 algorithms is typically 256 bits.</li>
+             * <li>The length of the RSA algorithm is generally 2048, 3072, or 4096.</li>
+             * <li>The length of the ECC and SM2 algorithms is generally 256.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -639,7 +639,7 @@ public class ListUploadInstanceCertificatesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The certificate sequence number. This parameter is returned when the input parameter OrderType is set to CERT or UPLOAD.</p>
+             * <p>The certificate serial number. This parameter is returned when the input parameter OrderType is set to CERT or UPLOAD.</p>
              * 
              * <strong>example:</strong>
              * <p>5e0f82eb73aae74e4017d637994640ee</p>
