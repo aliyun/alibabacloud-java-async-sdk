@@ -40,6 +40,12 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<GetOriginalFileUrlResponse> getOriginalFileUrl(GetOriginalFileUrlRequest request);
 
     /**
+     * @param request the request parameters of GetSubtitleUploadCredential  GetSubtitleUploadCredentialRequest
+     * @return GetSubtitleUploadCredentialResponse
+     */
+    CompletableFuture<GetSubtitleUploadCredentialResponse> getSubtitleUploadCredential(GetSubtitleUploadCredentialRequest request);
+
+    /**
      * @param request the request parameters of GetTranslatedFileUrl  GetTranslatedFileUrlRequest
      * @return GetTranslatedFileUrlResponse
      */
