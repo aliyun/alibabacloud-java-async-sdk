@@ -167,12 +167,12 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Database Autonomy Service (DAS) provides intelligent stress testing to help you verify whether your instance type needs to be scaled out to effectively handle service traffic peaks. For more information, see <a href="https://help.aliyun.com/document_detail/155068.html">Intelligent stress testing</a>. The database must meet the following prerequisites:</p>
+     * <p>Database Autonomy Service (DAS) provides intelligent stress testing features to help you authenticate whether your instance specifications need to be scaled up to effectively handle service traffic peaks. For more information, see <a href="https://help.aliyun.com/document_detail/155068.html">Intelligent stress testing</a>. The database must meet the following prerequisites:</p>
      * <ul>
-     * <li>The source database only supports RDS MySQL High Availability Edition or RDS Enterprise Edition, and PolarDB MySQL cluster edition.</li>
-     * <li>The target database instance is RDS MySQL or PolarDB MySQL.</li>
-     * <li>The instance is connected to DAS. For more information, see <a href="https://help.aliyun.com/document_detail/65405.html">Connect to Alibaba Cloud database instances</a>.</li>
-     * <li>DAS Enterprise Edition must be enabled. For more information, see <a href="https://help.aliyun.com/document_detail/190912.html">DAS Enterprise Edition</a>.</li>
+     * <li>The source database supports only ApsaraDB RDS for MySQL high availability series or RDS Enterprise Edition, or PolarDB for MySQL Cluster Edition.</li>
+     * <li>The target database instance is an ApsaraDB RDS for MySQL or PolarDB for MySQL instance.</li>
+     * <li>The instance is connected to DAS. For details, see <a href="https://help.aliyun.com/document_detail/65405.html">Connect an Alibaba Cloud database instance</a>.</li>
+     * <li>DAS Enterprise Edition must be active. For details, see <a href="https://help.aliyun.com/document_detail/190912.html">DAS Enterprise Edition</a>.</li>
      * </ul>
      * 
      * @param request the request parameters of CreateCloudBenchTasks  CreateCloudBenchTasksRequest
@@ -228,8 +228,8 @@ public final class DefaultAsyncClient implements AsyncClient {
      * <b>description</b> :
      * <ul>
      * <li>This operation is applicable only to ApsaraDB RDS for MySQL and PolarDB for MySQL instances.</li>
-     * <li>When using the Alibaba Cloud or DAS SDK, use the latest version.</li>
-     * <li>When calling DAS by using the SDK, set the region to cn-shanghai.</li>
+     * <li>When you use the Alibaba Cloud SDK or the DAS SDK, use the latest version.</li>
+     * <li>When you use an SDK to call DAS, you must specify the region as cn-shanghai.</li>
      * </ul>
      * 
      * @param request the request parameters of CreateKillInstanceSessionTask  CreateKillInstanceSessionTaskRequest
@@ -578,10 +578,10 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Before you begin:</p>
+     * <p>Before you call this operation, make sure that the following prerequisites are met:</p>
      * <ul>
-     * <li>Use the latest version of the Alibaba Cloud or DAS SDK.</li>
-     * <li>When calling DAS by using the SDK, set the region to cn-shanghai.</li>
+     * <li>Use the latest version of the Alibaba Cloud SDK or DAS SDK.</li>
+     * <li>When you use an SDK to call DAS, set the region to cn-shanghai.</li>
      * </ul>
      * 
      * @param request the request parameters of DescribeAutoScalingConfig  DescribeAutoScalingConfigRequest
@@ -604,9 +604,9 @@ public final class DefaultAsyncClient implements AsyncClient {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>Currently, only the history of automatic scaling for performance optimization for ApsaraDB RDS for MySQL instances of the high availability series with cloud disks is supported.</li>
+     * <li>Currently, only the automatic performance extension history of active ApsaraDB RDS for MySQL instances of the high availability series with cloud disks is supported.</li>
      * <li>Use the latest version of the Alibaba Cloud or DAS SDK.</li>
-     * <li>When you use an SDK to invoke DAS, set the region to cn-shanghai.</li>
+     * <li>When you use an SDK to invoke DAS, you must set the region to cn-shanghai.</li>
      * </ul>
      * 
      * @param request the request parameters of DescribeAutoScalingHistory  DescribeAutoScalingHistoryRequest
@@ -3013,50 +3013,50 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>&lt;props=&quot;china&quot;&gt;This API operation allows you to modify the <strong>Automatic storage scaling</strong>, <strong>automatic storage expansion</strong>, <strong>bandwidth elastic scaling</strong>, <strong>shard elastic scaling</strong>, and <strong>resource elastic scaling</strong> features of a database instance:
-     * &lt;props=&quot;intl&quot;&gt;This API operation allows you to modify the <strong>Automatic storage scaling</strong>, <strong>automatic storage expansion</strong>, <strong>bandwidth elastic scaling</strong>, and <strong>resource elastic scaling</strong> features of a database instance:
+     * <p>&lt;props=&quot;china&quot;&gt;This API operation allows you to modify the <strong>specification elastic scaling</strong> feature, <strong>automatic storage scaling</strong> feature, <strong>bandwidth elastic scaling</strong> feature, <strong>shard elastic scaling</strong> feature, and <strong>resource elastic scaling</strong> feature of a database instance:
+     * &lt;props=&quot;intl&quot;&gt;This API operation allows you to modify the <strong>specification elastic scaling</strong> feature, <strong>automatic storage scaling</strong> feature, <strong>bandwidth elastic scaling</strong> feature, and <strong>resource elastic scaling</strong> feature of a database instance:
      * &lt;props=&quot;china&quot;&gt;</p>
      * <ul>
-     * <li>You can modify the <strong>specification elastic scaling</strong> feature for the following database instances:<ul>
-     * <li>PolarDB for MySQL Cluster Edition. For feature introduction and billing information, see <a href="https://help.aliyun.com/document_detail/169686.html">automatic scaling for performance optimization</a>.</li>
-     * <li>ApsaraDB RDS for MySQL high availability series cloud disk edition. For feature introduction and billing information, see <a href="https://help.aliyun.com/document_detail/169686.html">automatic scaling for performance optimization</a>.</li>
-     * <li>Tair (Redis® OSS-Compatible) cloud-native (formerly cloud disk) open-source edition. For feature introduction and billing information, see <a href="https://help.aliyun.com/document_detail/208236.html">Enable automatic scaling</a>.</li>
+     * <li>The <strong>specification elastic scaling</strong> feature is supported for the following database instances:<ul>
+     * <li>PolarDB for MySQL Cluster Edition. For feature introduction and billing information, see <a href="https://help.aliyun.com/document_detail/169686.html">automatic performance extension</a>.</li>
+     * <li>ApsaraDB RDS for MySQL high availability series cloud disk edition. For feature introduction and billing information, see <a href="https://help.aliyun.com/document_detail/169686.html">automatic performance extension</a>.</li>
+     * <li>Tair (Redis OSS-compatible) open-source Cloud-native Edition (formerly cloud disk edition). For feature introduction and billing information, see <a href="https://help.aliyun.com/document_detail/208236.html">Enable automatic scaling</a>.</li>
      * </ul>
      * </li>
-     * <li>You can modify the <strong>automatic storage expansion</strong> feature for the following database instances:<ul>
+     * <li>The <strong>automatic storage scaling</strong> feature is supported for the following database instances:<ul>
      * <li>ApsaraDB RDS for MySQL high availability series cloud disk instance. For feature introduction and billing information, see <a href="https://help.aliyun.com/document_detail/173345.html">automatic space expansion</a>.</li>
      * </ul>
      * </li>
-     * <li>You can modify the <strong>bandwidth elastic scaling</strong> feature for the following database instances:<ul>
-     * <li>Tair (Redis® OSS-Compatible) classic (formerly local disk) instances. For feature introduction and billing information, see <a href="https://help.aliyun.com/document_detail/216312.html">Automatic bandwidth adjustment</a>.</li>
+     * <li>The <strong>bandwidth elastic scaling</strong> feature is supported for the following database instances:<ul>
+     * <li>Tair (Redis OSS-compatible) Classic Edition (formerly local disk edition) instances. For feature introduction and billing information, see <a href="https://help.aliyun.com/document_detail/216312.html">automatic bandwidth adjustment</a>.</li>
      * </ul>
      * </li>
-     * <li>You can modify the <strong>shard elastic scaling</strong> feature for the following database instances:<ul>
-     * <li>Tair (Redis® OSS-Compatible) cloud-native (formerly cloud disk) open-source edition in cluster architecture. For feature introduction and billing information, see <a href="https://help.aliyun.com/document_detail/358868.html">Automatic shard addition</a>.</li>
+     * <li>The <strong>shard elastic scaling</strong> feature is supported for the following database instances:<ul>
+     * <li>Tair (Redis OSS-compatible) open-source Cloud-native Edition (formerly cloud disk edition) instances in the cluster architecture. For feature introduction and billing information, see <a href="https://help.aliyun.com/document_detail/358868.html">automatic shard addition</a>.</li>
      * </ul>
      * </li>
-     * <li>You can modify the <strong>resource elastic scaling</strong> feature for the following database instances:<ul>
-     * <li>ApsaraDB RDS for MySQL high availability series local disk edition (general-purpose) and RDS Enterprise Edition (general-purpose). For feature introduction and billing information, see <a href="https://help.aliyun.com/document_detail/169686.html">automatic scaling for performance optimization</a>.</li>
+     * <li>The <strong>resource elastic scaling</strong> feature is supported for the following database instances:<ul>
+     * <li>ApsaraDB RDS for MySQL high availability series local disk edition (general-purpose) and RDS Enterprise Edition (general-purpose). For feature introduction and billing information, see <a href="https://help.aliyun.com/document_detail/169686.html">automatic performance extension</a>.</li>
      * </ul>
      * </li>
      * <li>Use the latest version of the Alibaba Cloud or DAS SDK.</li>
      * <li>When you use the SDK to call DAS, set the region to cn-shanghai.
      * &lt;props=&quot;intl&quot;&gt;</li>
-     * <li>You can modify the <strong>specification elastic scaling</strong> feature for the following database instances:<ul>
-     * <li>PolarDB for MySQL Cluster Edition. For feature introduction and billing information, see <a href="https://help.aliyun.com/document_detail/169686.html">automatic scaling for performance optimization</a>.</li>
-     * <li>ApsaraDB RDS for MySQL high availability series cloud disk edition. For feature introduction and billing information, see <a href="https://help.aliyun.com/document_detail/169686.html">automatic scaling for performance optimization</a>.</li>
+     * <li>The <strong>specification elastic scaling</strong> feature is supported for the following database instances:<ul>
+     * <li>PolarDB for MySQL Cluster Edition. For feature introduction and billing information, see <a href="https://help.aliyun.com/document_detail/169686.html">automatic performance extension</a>.</li>
+     * <li>ApsaraDB RDS for MySQL high availability series cloud disk edition. For feature introduction and billing information, see <a href="https://help.aliyun.com/document_detail/169686.html">automatic performance extension</a>.</li>
      * </ul>
      * </li>
-     * <li>You can modify the <strong>automatic storage expansion</strong> feature for the following database instances:<ul>
+     * <li>The <strong>automatic storage scaling</strong> feature is supported for the following database instances:<ul>
      * <li>ApsaraDB RDS for MySQL high availability series cloud disk instance. For feature introduction and billing information, see <a href="https://help.aliyun.com/document_detail/173345.html">automatic space expansion</a>.</li>
      * </ul>
      * </li>
-     * <li>You can modify the <strong>bandwidth elastic scaling</strong> feature for the following database instances:<ul>
-     * <li>Tair (Redis® OSS-Compatible) classic (formerly local disk) instances. For feature introduction and billing information, see <a href="https://help.aliyun.com/document_detail/216312.html">Automatic bandwidth adjustment</a>.</li>
+     * <li>The <strong>bandwidth elastic scaling</strong> feature is supported for the following database instances:<ul>
+     * <li>Tair (Redis OSS-compatible) Classic Edition (formerly local disk edition) instances. For feature introduction and billing information, see <a href="https://help.aliyun.com/document_detail/216312.html">automatic bandwidth adjustment</a>.</li>
      * </ul>
      * </li>
-     * <li>You can modify the <strong>resource elastic scaling</strong> feature for the following database instances:<ul>
-     * <li>RDS Enterprise Edition (general-purpose). For feature introduction and billing information, see <a href="https://help.aliyun.com/document_detail/169686.html">automatic scaling for performance optimization</a>.</li>
+     * <li>The <strong>resource elastic scaling</strong> feature is supported for the following database instances:<ul>
+     * <li>RDS Enterprise Edition (general-purpose). For feature introduction and billing information, see <a href="https://help.aliyun.com/document_detail/169686.html">automatic performance extension</a>.</li>
      * </ul>
      * </li>
      * <li>Use the latest version of the Alibaba Cloud or DAS SDK.</li>

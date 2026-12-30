@@ -150,10 +150,10 @@ public class DescribeAutoScalingConfigResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the request is successful. Valid values:</p>
+         * <p>Indicates whether the request was successful. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: The request is successful.</li>
-         * <li><strong>false</strong>: The request fails.</li>
+         * <li><strong>true</strong>: The request was successful.</li>
+         * <li><strong>false</strong>: The request failed.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -262,7 +262,7 @@ public class DescribeAutoScalingConfigResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The average bandwidth usage threshold that triggers automatic bandwidth downgrade. Unit: %.</p>
+             * <p>The threshold of the average bandwidth usage that triggers automatic bandwidth downgrade. Unit: %.</p>
              * 
              * <strong>example:</strong>
              * <p>30</p>
@@ -273,7 +273,7 @@ public class DescribeAutoScalingConfigResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The average bandwidth usage threshold that triggers automatic bandwidth upgrade. Unit: %.</p>
+             * <p>The threshold of the average bandwidth usage that triggers automatic bandwidth upgrade. Unit: %.</p>
              * 
              * <strong>example:</strong>
              * <p>70</p>
@@ -286,8 +286,8 @@ public class DescribeAutoScalingConfigResponseBody extends TeaModel {
             /**
              * <p>Indicates whether automatic bandwidth downgrade is enabled. Valid values:</p>
              * <ul>
-             * <li><strong>true</strong>: Enabled.</li>
-             * <li><strong>false</strong>: Disabled.</li>
+             * <li><strong>true</strong>: Yes.</li>
+             * <li><strong>false</strong>: No.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -299,7 +299,7 @@ public class DescribeAutoScalingConfigResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The observation window for automatic bandwidth upgrade. The value consists of a number and a time unit suffix. The time unit suffixes are:</p>
+             * <p>The observation window for automatic bandwidth upgrade. The return value consists of a numeric value and a time unit suffix. The time unit suffixes are described as follows:</p>
              * <ul>
              * <li><strong>s</strong>: seconds.</li>
              * <li><strong>m</strong>: minutes.</li>
@@ -321,8 +321,8 @@ public class DescribeAutoScalingConfigResponseBody extends TeaModel {
             /**
              * <p>Indicates whether automatic bandwidth upgrade is enabled. Valid values:</p>
              * <ul>
-             * <li><strong>true</strong>: Enabled.</li>
-             * <li><strong>false</strong>: Disabled.</li>
+             * <li><strong>true</strong>: Yes.</li>
+             * <li><strong>false</strong>: No.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -432,7 +432,7 @@ public class DescribeAutoScalingConfigResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The CPU scale-up increment.</p>
+             * <p>The CPU scaling increment.</p>
              * 
              * <strong>example:</strong>
              * <p>2</p>
@@ -443,7 +443,7 @@ public class DescribeAutoScalingConfigResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The average CPU utilization threshold that triggers automatic local resource scale-up. Unit: %.</p>
+             * <p>The threshold of the average CPU utilization that triggers automatic scale-up for local resources. Unit: %.</p>
              * 
              * <strong>example:</strong>
              * <p>70</p>
@@ -454,7 +454,7 @@ public class DescribeAutoScalingConfigResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The scale-down observation window. The value consists of a number and a time unit suffix. The time unit suffixes are:</p>
+             * <p>The observation window for scale-down. The return value consists of a numeric value and a time unit suffix. The time unit suffixes are described as follows:</p>
              * <ul>
              * <li><strong>s</strong>: seconds.</li>
              * <li><strong>m</strong>: minutes.</li>
@@ -474,10 +474,10 @@ public class DescribeAutoScalingConfigResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether local resource elastic scaling is enabled. Valid values:</p>
+             * <p>Indicates whether elastic scaling for local resources is enabled. Valid values:</p>
              * <ul>
-             * <li><strong>true</strong>: Enabled.</li>
-             * <li><strong>false</strong>: Disabled.</li>
+             * <li><strong>true</strong>: Yes.</li>
+             * <li><strong>false</strong>: No.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -489,7 +489,7 @@ public class DescribeAutoScalingConfigResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The scale-up observation window. The value consists of a number and a time unit suffix. The time unit suffixes are:</p>
+             * <p>The observation window for scale-up. The return value consists of a numeric value and a time unit suffix. The time unit suffixes are described as follows:</p>
              * <ul>
              * <li><strong>s</strong>: seconds.</li>
              * <li><strong>m</strong>: minutes.</li>
@@ -648,8 +648,8 @@ public class DescribeAutoScalingConfigResponseBody extends TeaModel {
             /**
              * <p>Indicates whether automatic shard removal is enabled. Valid values:</p>
              * <ul>
-             * <li><strong>true</strong>: Enabled.</li>
-             * <li><strong>false</strong>: Disabled.</li>
+             * <li><strong>true</strong>: Yes.</li>
+             * <li><strong>false</strong>: No.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -661,7 +661,7 @@ public class DescribeAutoScalingConfigResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The observation window for automatic shard removal. The value consists of a number and a time unit suffix. The time unit suffixes are:</p>
+             * <p>The observation window for automatic shard removal. The return value consists of a numeric value and a time unit suffix. The time unit suffixes are described as follows:</p>
              * <ul>
              * <li><strong>s</strong>: seconds.</li>
              * <li><strong>m</strong>: minutes.</li>
@@ -692,7 +692,7 @@ public class DescribeAutoScalingConfigResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The average memory utilization threshold that triggers automatic shard removal. Unit: %.</p>
+             * <p>The threshold of the average memory utilization that triggers automatic shard removal. Unit: %.</p>
              * 
              * <strong>example:</strong>
              * <p>30</p>
@@ -703,7 +703,7 @@ public class DescribeAutoScalingConfigResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The average memory utilization threshold that triggers automatic shard addition. Unit: %.</p>
+             * <p>The threshold of the average memory utilization that triggers automatic shard addition. Unit: %.</p>
              * 
              * <strong>example:</strong>
              * <p>70</p>
@@ -727,8 +727,8 @@ public class DescribeAutoScalingConfigResponseBody extends TeaModel {
             /**
              * <p>Indicates whether automatic shard addition is enabled. Valid values:</p>
              * <ul>
-             * <li><strong>true</strong>: Enabled.</li>
-             * <li><strong>false</strong>: Disabled.</li>
+             * <li><strong>true</strong>: Yes.</li>
+             * <li><strong>false</strong>: No.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -740,7 +740,7 @@ public class DescribeAutoScalingConfigResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The observation window for automatic shard addition. The value consists of a number and a time unit suffix. The time unit suffixes are:</p>
+             * <p>The observation window for automatic shard addition. The return value consists of a numeric value and a time unit suffix. The time unit suffixes are described as follows:</p>
              * <ul>
              * <li><strong>s</strong>: seconds.</li>
              * <li><strong>m</strong>: minutes.</li>
@@ -897,7 +897,7 @@ public class DescribeAutoScalingConfigResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The cool-down period. The value consists of a number and a time unit suffix. The time unit suffixes are:</p>
+             * <p>The cool-down period. The return value consists of a numeric value and a time unit suffix. The time unit suffixes are described as follows:</p>
              * <ul>
              * <li><strong>s</strong>: seconds.</li>
              * <li><strong>m</strong>: minutes.</li>
@@ -917,7 +917,7 @@ public class DescribeAutoScalingConfigResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The average CPU utilization threshold that triggers automatic specification scale-up. Unit: %.</p>
+             * <p>The threshold of the average CPU utilization that triggers automatic scale-up for instance specifications. Unit: %.</p>
              * 
              * <strong>example:</strong>
              * <p>70</p>
@@ -928,10 +928,10 @@ public class DescribeAutoScalingConfigResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether automatic specification scale-down is enabled. Valid values:</p>
+             * <p>Indicates whether automatic scale-down for instance specifications is enabled. Valid values:</p>
              * <ul>
-             * <li><strong>true</strong>: Enabled.</li>
-             * <li><strong>false</strong>: Disabled.</li>
+             * <li><strong>true</strong>: Yes.</li>
+             * <li><strong>false</strong>: No.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -954,17 +954,17 @@ public class DescribeAutoScalingConfigResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The maximum specification for automatic scale-up. For details, refer to the product specification documentation for each database instance:
+             * <p>The upper limit of the specification for automatic scale-up. For details, see the product specification documents for each database instance:
              * &lt;props=&quot;china&quot;&gt;</p>
              * <ul>
              * <li>For PolarDB for MySQL Cluster Edition, see <a href="https://help.aliyun.com/document_detail/102542.html">Compute node specifications</a>.</li>
-             * <li>For ApsaraDB RDS for MySQL high-availability series with cloud disks, see <a href="https://help.aliyun.com/document_detail/276974.html">Product specifications</a>.</li>
-             * <li>For Redis community cloud disk edition, see <a href="https://help.aliyun.com/document_detail/144986.html">Instance specifications</a>.</li>
+             * <li>For ApsaraDB RDS for MySQL high availability series cloud disk edition, see <a href="https://help.aliyun.com/document_detail/276974.html">Product specifications</a>.</li>
+             * <li>For ApsaraDB for Redis community cloud disk edition, see <a href="https://help.aliyun.com/document_detail/144986.html">Instance specifications</a>.</li>
              * </ul>
              * <p>&lt;props=&quot;intl&quot;&gt;</p>
              * <ul>
              * <li>For PolarDB for MySQL Cluster Edition, see <a href="https://help.aliyun.com/document_detail/102542.html">Compute node specifications</a>.</li>
-             * <li>For ApsaraDB RDS for MySQL high-availability series with cloud disks, see <a href="https://help.aliyun.com/document_detail/276974.html">Product specifications</a>.</li>
+             * <li>For ApsaraDB RDS for MySQL high availability series cloud disk edition, see <a href="https://help.aliyun.com/document_detail/276974.html">Product specifications</a>.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -976,7 +976,7 @@ public class DescribeAutoScalingConfigResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The average memory utilization threshold that triggers automatic specification scale-up. Unit: %.</p>
+             * <p>The threshold of the average memory utilization that triggers automatic scale-up for instance specifications. Unit: %.</p>
              * 
              * <strong>example:</strong>
              * <p>70</p>
@@ -987,7 +987,7 @@ public class DescribeAutoScalingConfigResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The observation window. The value consists of a number and a time unit suffix. The time unit suffixes are:</p>
+             * <p>The observation window. The return value consists of a numeric value and a time unit suffix. The time unit suffixes are described as follows:</p>
              * <ul>
              * <li><strong>s</strong>: seconds.</li>
              * <li><strong>m</strong>: minutes.</li>
@@ -1007,10 +1007,10 @@ public class DescribeAutoScalingConfigResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether automatic specification scale-up is enabled. Valid values:</p>
+             * <p>Indicates whether automatic scale-up for instance specifications is enabled. Valid values:</p>
              * <ul>
-             * <li><strong>true</strong>: Enabled.</li>
-             * <li><strong>false</strong>: Disabled.</li>
+             * <li><strong>true</strong>: Yes.</li>
+             * <li><strong>false</strong>: No.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1094,7 +1094,7 @@ public class DescribeAutoScalingConfigResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The average storage utilization threshold that triggers automatic storage scaling. Unit: %.</p>
+             * <p>The threshold of the average storage utilization that triggers automatic storage scaling. Unit: %.</p>
              * 
              * <strong>example:</strong>
              * <p>70</p>
@@ -1105,7 +1105,7 @@ public class DescribeAutoScalingConfigResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The maximum storage capacity. Unit: GB.</p>
+             * <p>The upper limit of the storage capacity. Unit: GB.</p>
              * 
              * <strong>example:</strong>
              * <p>32000</p>
@@ -1118,8 +1118,8 @@ public class DescribeAutoScalingConfigResponseBody extends TeaModel {
             /**
              * <p>Indicates whether automatic storage scaling is enabled. Valid values:</p>
              * <ul>
-             * <li><strong>true</strong>: Enabled.</li>
-             * <li><strong>false</strong>: Disabled.</li>
+             * <li><strong>true</strong>: Yes.</li>
+             * <li><strong>false</strong>: No.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1229,7 +1229,7 @@ public class DescribeAutoScalingConfigResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The bandwidth elastic scaling feature configuration of the instance.</p>
+             * <p>The elastic scaling feature configuration for instance bandwidth.</p>
              */
             public Builder bandwidth(Bandwidth bandwidth) {
                 this.bandwidth = bandwidth;
@@ -1237,7 +1237,7 @@ public class DescribeAutoScalingConfigResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The local resource elastic scaling feature configuration of the instance.</p>
+             * <p>The elastic scaling feature configuration for local resources of the instance.</p>
              */
             public Builder resource(Resource resource) {
                 this.resource = resource;
@@ -1245,7 +1245,7 @@ public class DescribeAutoScalingConfigResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The shard elastic scaling feature configuration of the instance.</p>
+             * <p>The elastic scaling feature configuration for instance shards.</p>
              */
             public Builder shard(Shard shard) {
                 this.shard = shard;
@@ -1253,7 +1253,7 @@ public class DescribeAutoScalingConfigResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The specification elastic scaling feature configuration.</p>
+             * <p>The elastic scaling feature configuration for instance specifications.</p>
              */
             public Builder spec(Spec spec) {
                 this.spec = spec;
@@ -1261,7 +1261,7 @@ public class DescribeAutoScalingConfigResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The Automatic storage scaling feature configuration of the instance.</p>
+             * <p>The automatic storage scaling feature configuration for instance storage.</p>
              */
             public Builder storage(Storage storage) {
                 this.storage = storage;

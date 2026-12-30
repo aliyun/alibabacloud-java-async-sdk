@@ -179,7 +179,7 @@ public class ModifyAutoScalingConfigRequest extends Request {
         }
 
         /**
-         * <p>The configuration items for the automatic storage expansion feature.</p>
+         * <p>The configuration items for the automatic storage scaling feature.</p>
          */
         public Builder storage(Storage storage) {
             this.putQueryParameter("Storage", storage);
@@ -301,7 +301,7 @@ public class ModifyAutoScalingConfigRequest extends Request {
             } 
 
             /**
-             * <p>Specifies whether to apply the configurations under the <strong>Bandwidth</strong> configuration item for the bandwidth elastic scaling feature:</p>
+             * <p>Specifies whether the configuration under the <strong>Bandwidth</strong> configuration item for the bandwidth elastic scaling feature is applied:</p>
              * <ul>
              * <li><strong>true</strong>: Yes.</li>
              * <li><strong>false</strong>: No.</li>
@@ -316,7 +316,7 @@ public class ModifyAutoScalingConfigRequest extends Request {
             }
 
             /**
-             * <p>The threshold of average bandwidth usage that triggers automatic bandwidth downgrade. Unit: %. Valid values:</p>
+             * <p>The threshold of the average bandwidth usage that triggers automatic bandwidth downgrade. Unit: %. Valid values:</p>
              * <ul>
              * <li><strong>10</strong></li>
              * <li><strong>20</strong></li>
@@ -332,7 +332,7 @@ public class ModifyAutoScalingConfigRequest extends Request {
             }
 
             /**
-             * <p>The threshold of average bandwidth usage that triggers automatic bandwidth upgrade. Unit: %. Valid values:</p>
+             * <p>The threshold of the average bandwidth usage that triggers automatic bandwidth upgrade. Unit: %. Valid values:</p>
              * <ul>
              * <li><strong>50</strong></li>
              * <li><strong>60</strong></li>
@@ -497,7 +497,7 @@ public class ModifyAutoScalingConfigRequest extends Request {
             } 
 
             /**
-             * <p>Specifies whether to apply the configurations under the <strong>Resource</strong> configuration item for the resource elastic scaling feature:</p>
+             * <p>Specifies whether the configuration under the <strong>Resource</strong> configuration item for the resource elastic scaling feature is applied:</p>
              * <ul>
              * <li><strong>true</strong>: Yes.</li>
              * <li><strong>false</strong>: No.</li>
@@ -512,7 +512,7 @@ public class ModifyAutoScalingConfigRequest extends Request {
             }
 
             /**
-             * <p>The threshold of average CPU utilization that triggers automatic resource scale-up. Unit: %. Valid values:</p>
+             * <p>The threshold of the average CPU utilization that triggers automatic resource scale-up. Unit: %. Valid values:</p>
              * <ul>
              * <li><strong>70</strong></li>
              * <li><strong>80</strong></li>
@@ -547,7 +547,7 @@ public class ModifyAutoScalingConfigRequest extends Request {
             }
 
             /**
-             * <p>Specifies whether to enable resource elastic scaling:</p>
+             * <p>Specifies whether resource elastic scaling is enabled:</p>
              * <ul>
              * <li><strong>true</strong>: Yes.</li>
              * <li><strong>false</strong>: No.</li>
@@ -733,13 +733,13 @@ public class ModifyAutoScalingConfigRequest extends Request {
             } 
 
             /**
-             * <p>Specifies whether to apply the configurations under the <strong>Shard</strong> configuration item for the shard elastic scaling feature:</p>
+             * <p>Specifies whether the configuration under the <strong>Shard</strong> configuration item for the shard elastic scaling feature is applied:</p>
              * <ul>
              * <li><strong>true</strong>: Yes.</li>
              * <li><strong>false</strong>: No.</li>
              * </ul>
              * <blockquote>
-             * <p>Notice: The shard elastic scaling feature is supported only when the target database instance is Tair (Redis® OSS-Compatible) cloud-native (formerly cloud disk) edition in cluster architecture on the China site.</p>
+             * <p>Notice: The shard elastic scaling feature is supported only when the target database instance is Tair (Redis OSS-compatible) Cloud-native Edition (formerly cloud disk edition) in the cluster architecture on the China site.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -798,7 +798,7 @@ public class ModifyAutoScalingConfigRequest extends Request {
             }
 
             /**
-             * <p>The threshold of average memory utilization that triggers automatic shard reduction. Unit: %. Valid values:</p>
+             * <p>The threshold of the average memory utilization that triggers automatic shard reduction. Unit: %. Valid values:</p>
              * <ul>
              * <li><strong>10</strong></li>
              * <li><strong>20</strong></li>
@@ -814,7 +814,7 @@ public class ModifyAutoScalingConfigRequest extends Request {
             }
 
             /**
-             * <p>The threshold of average memory utilization that triggers automatic shard addition. Unit: %. Valid values:</p>
+             * <p>The threshold of the average memory utilization that triggers automatic shard addition. Unit: %. Valid values:</p>
              * <ul>
              * <li><strong>50</strong></li>
              * <li><strong>60</strong></li>
@@ -1026,7 +1026,7 @@ public class ModifyAutoScalingConfigRequest extends Request {
             } 
 
             /**
-             * <p>Specifies whether to apply the configurations under the <strong>Spec</strong> configuration item for the specification elastic scaling feature:</p>
+             * <p>Specifies whether the configuration under the <strong>Spec</strong> configuration item for the specification elastic scaling feature is applied:</p>
              * <ul>
              * <li><strong>true</strong>: Yes.</li>
              * <li><strong>false</strong>: No.</li>
@@ -1056,7 +1056,7 @@ public class ModifyAutoScalingConfigRequest extends Request {
             }
 
             /**
-             * <p>The threshold of average CPU utilization that triggers automatic specification scale-up. Unit: %. Valid values:</p>
+             * <p>The threshold of the average CPU utilization that triggers automatic specification scale-up. Unit: %. Valid values:</p>
              * <ul>
              * <li><strong>50</strong></li>
              * <li><strong>60</strong></li>
@@ -1065,7 +1065,7 @@ public class ModifyAutoScalingConfigRequest extends Request {
              * <li><strong>90</strong></li>
              * </ul>
              * <blockquote>
-             * <p>Notice: You must set this parameter when the target database instance is PolarDB for MySQL Cluster Edition or ApsaraDB RDS for MySQL high availability series cloud disk edition.</p>
+             * <p>Notice: You must configure this parameter when the target database instance is PolarDB for MySQL Cluster Edition or ApsaraDB RDS for MySQL high availability series cloud disk edition.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -1083,7 +1083,7 @@ public class ModifyAutoScalingConfigRequest extends Request {
              * <li><strong>false</strong>: No.</li>
              * </ul>
              * <blockquote>
-             * <p>Notice: You must set this parameter when the target database instance is PolarDB for MySQL Cluster Edition or ApsaraDB RDS for MySQL high availability series cloud disk edition.</p>
+             * <p>Notice: You must configure this parameter when the target database instance is PolarDB for MySQL Cluster Edition or ApsaraDB RDS for MySQL high availability series cloud disk edition.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -1109,12 +1109,12 @@ public class ModifyAutoScalingConfigRequest extends Request {
             }
 
             /**
-             * <p>The upper limit of the specification for automatic scale-up. You can only scale up to a higher specification within the same series of the database instance. For more details, see the specification documentation for each database instance:
+             * <p>The upper limit of the specification for automatic scale-up. You can only scale up to a higher specification within the same instance family. For more details, see the specification documentation for each database instance:
              * &lt;props=&quot;china&quot;&gt;</p>
              * <ul>
              * <li>For PolarDB for MySQL Cluster Edition, see <a href="https://help.aliyun.com/document_detail/102542.html">Compute node specifications</a>.</li>
              * <li>For ApsaraDB RDS for MySQL high availability series cloud disk edition, see <a href="https://help.aliyun.com/document_detail/276974.html">Product specifications</a>.</li>
-             * <li>For Tair (Redis® OSS-Compatible) cloud-native (formerly cloud disk) open-source edition, see <a href="https://help.aliyun.com/document_detail/144986.html">Instance specifications</a>.</li>
+             * <li>For Tair (Redis OSS-compatible) open-source Cloud-native Edition (formerly cloud disk edition), see <a href="https://help.aliyun.com/document_detail/144986.html">Instance specifications</a>.</li>
              * </ul>
              * <p>&lt;props=&quot;intl&quot;&gt;</p>
              * <ul>
@@ -1131,7 +1131,7 @@ public class ModifyAutoScalingConfigRequest extends Request {
             }
 
             /**
-             * <p>The threshold of average memory utilization that triggers automatic specification scale-up. Unit: %. Valid values:</p>
+             * <p>The threshold of the average memory utilization that triggers automatic specification scale-up. Unit: %. Valid values:</p>
              * <ul>
              * <li><strong>50</strong></li>
              * <li><strong>60</strong></li>
@@ -1140,7 +1140,7 @@ public class ModifyAutoScalingConfigRequest extends Request {
              * <li><strong>90</strong></li>
              * </ul>
              * <blockquote>
-             * <p>Notice: You must set this parameter when the target database instance is Tair (Redis® OSS-Compatible) cloud-native (formerly cloud disk) open-source edition on the China site.</p>
+             * <p>Notice: You must set this parameter when the target database instance is Tair (Redis OSS-compatible) open-source Cloud-native Edition (formerly cloud disk edition) on the China site.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -1156,7 +1156,7 @@ public class ModifyAutoScalingConfigRequest extends Request {
              * <ul>
              * <li>PolarDB for MySQL Cluster Edition: <strong>5m</strong>, <strong>10m</strong>, <strong>15m</strong>, and <strong>30m</strong>.</li>
              * <li>ApsaraDB RDS for MySQL high availability series cloud disk edition: <strong>5m</strong>, <strong>20m</strong>, <strong>30m</strong>, <strong>40m</strong>, and <strong>1h</strong>.</li>
-             * <li>Tair (Redis® OSS-Compatible) cloud-native (formerly cloud disk) open-source edition: <strong>5m</strong>, <strong>10m</strong>, <strong>15m</strong>, and <strong>30m</strong>.</li>
+             * <li>Tair (Redis OSS-compatible) open-source Cloud-native Edition (formerly cloud disk edition): <strong>5m</strong>, <strong>10m</strong>, <strong>15m</strong>, and <strong>30m</strong>.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -1269,7 +1269,7 @@ public class ModifyAutoScalingConfigRequest extends Request {
             } 
 
             /**
-             * <p>Specifies whether to apply the configurations under the <strong>Storage</strong> configuration item for the automatic storage expansion feature:</p>
+             * <p>Specifies whether the configuration under the <strong>Storage</strong> configuration item for the automatic storage scaling feature is applied:</p>
              * <ul>
              * <li><strong>true</strong>: Yes.</li>
              * <li><strong>false</strong>: No.</li>
@@ -1284,7 +1284,7 @@ public class ModifyAutoScalingConfigRequest extends Request {
             }
 
             /**
-             * <p>The threshold of average storage space utilization that triggers automatic storage expansion. Unit: %. Valid values:</p>
+             * <p>The threshold of the average storage space utilization that triggers automatic storage scaling. Unit: %. Valid values:</p>
              * <ul>
              * <li><strong>50</strong></li>
              * <li><strong>60</strong></li>
@@ -1304,11 +1304,11 @@ public class ModifyAutoScalingConfigRequest extends Request {
             /**
              * <p>The upper limit of the storage space. The value must be greater than or equal to the current total storage space of the instance. Valid values:</p>
              * <ul>
-             * <li>ESSD cloud disk upper limit: 32,000 GB.</li>
-             * <li>Standard SSD upper limit: 6,000 GB.</li>
+             * <li>Upper limit for ESSDs: 32,000 GB.</li>
+             * <li>Upper limit for standard SSDs: 6,000 GB.</li>
              * </ul>
              * <blockquote>
-             * <p>Standard SSDs are retired. <a href="https://help.aliyun.com/document_detail/314678.html">Upgrade to ESSD cloud disks</a>.</p>
+             * <p>Standard SSDs have been retired. <a href="https://help.aliyun.com/document_detail/314678.html">Upgrade to ESSDs</a>.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -1320,7 +1320,7 @@ public class ModifyAutoScalingConfigRequest extends Request {
             }
 
             /**
-             * <p>Specifies whether to enable automatic storage expansion:</p>
+             * <p>Specifies whether automatic storage scaling is enabled:</p>
              * <ul>
              * <li><strong>true</strong>: Yes.</li>
              * <li><strong>false</strong>: No.</li>

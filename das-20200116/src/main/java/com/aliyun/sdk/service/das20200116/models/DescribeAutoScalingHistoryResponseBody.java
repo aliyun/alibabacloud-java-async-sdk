@@ -106,7 +106,7 @@ public class DescribeAutoScalingHistoryResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The status code. A value of 200 indicates success.</p>
+         * <p>The HTTP status code. A value of 200 indicates success.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -117,7 +117,7 @@ public class DescribeAutoScalingHistoryResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The elastic scaling history.</p>
+         * <p>The elastic scaling history records.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -125,7 +125,7 @@ public class DescribeAutoScalingHistoryResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The message returned by the request.</p>
+         * <p>The message returned for the request.</p>
          * <blockquote>
          * <p>If the request is successful, <strong>Successful</strong> is returned. If the request fails, an error message such as an error code is returned.</p>
          * </blockquote>
@@ -330,9 +330,9 @@ public class DescribeAutoScalingHistoryResponseBody extends TeaModel {
              * <p>The error code returned by the internal scaling task. Valid values:</p>
              * <ul>
              * <li><strong>Insufficient_Balance</strong>: The account balance is insufficient or unpaid orders exist.</li>
-             * <li><strong>REACH_SPEC_UPPERBOUND</strong>: The upper limit of the instance specifications is reached.</li>
+             * <li><strong>REACH_SPEC_UPPERBOUND</strong>: The upper limit of instance specifications is reached.</li>
              * <li><strong>Control_Error_Timeout_Msg</strong>: The management and control task timed out.</li>
-             * <li><strong>Invoke_Rds_Api_Error_Msg</strong>: Failed to call the ApsaraDB RDS API.</li>
+             * <li><strong>Invoke_Rds_Api_Error_Msg</strong>: The call to the ApsaraDB RDS API failed.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -355,7 +355,7 @@ public class DescribeAutoScalingHistoryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The original instance type code.</p>
+             * <p>The original instance type.</p>
              * 
              * <strong>example:</strong>
              * <p>mysql.n2.large.2c</p>
@@ -377,10 +377,10 @@ public class DescribeAutoScalingHistoryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The task type for automatic scaling for performance optimization. Valid values:</p>
+             * <p>The node type for automatic performance extension. Valid values:</p>
              * <ul>
-             * <li><strong>SCALE_UP</strong>: Automatic scale-up.</li>
-             * <li><strong>SCALE_DOWN</strong>: Automatic scale-down.</li>
+             * <li><strong>SCALE_UP</strong>: Automatic scale-up of instance specifications.</li>
+             * <li><strong>SCALE_DOWN</strong>: Automatic scale-down of instance specifications.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -403,7 +403,7 @@ public class DescribeAutoScalingHistoryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The target instance type code.</p>
+             * <p>The target instance type.</p>
              * 
              * <strong>example:</strong>
              * <p>mysql.n2.xlarge.2c</p>
@@ -425,10 +425,10 @@ public class DescribeAutoScalingHistoryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The execution status of the task. Valid values:</p>
+             * <p>The task execution status. Valid values:</p>
              * <ul>
-             * <li><strong>true</strong>: The execution was successful.</li>
-             * <li><strong>false</strong>: The execution failed.</li>
+             * <li><strong>true</strong>: The task was executed successfully.</li>
+             * <li><strong>false</strong>: The task failed.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -562,7 +562,7 @@ public class DescribeAutoScalingHistoryResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The Redis bandwidth elastic scaling history. This feature is not supported.</p>
+             * <p>The bandwidth elastic scaling history records of ApsaraDB for Redis. This feature is not supported.</p>
              */
             public Builder bandwidth(java.util.List<java.util.Map<String, ?>> bandwidth) {
                 this.bandwidth = bandwidth;
@@ -581,7 +581,7 @@ public class DescribeAutoScalingHistoryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The Redis resource scaling history. This feature is not supported.</p>
+             * <p>The resource expansion history of ApsaraDB for Redis. This feature is not supported.</p>
              */
             public Builder resource(java.util.List<java.util.Map<String, ?>> resource) {
                 this.resource = resource;
@@ -589,7 +589,7 @@ public class DescribeAutoScalingHistoryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The Redis automatic shard scaling history. This feature is not supported.</p>
+             * <p>The automatic shard expansion history of ApsaraDB for Redis. This feature is not supported.</p>
              */
             public Builder shard(java.util.List<java.util.Map<String, ?>> shard) {
                 this.shard = shard;
@@ -597,7 +597,7 @@ public class DescribeAutoScalingHistoryResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The history of automatic scaling for performance optimization.</p>
+             * <p>The automatic performance extension history records.</p>
              */
             public Builder specHistory(java.util.List<SpecHistory> specHistory) {
                 this.specHistory = specHistory;

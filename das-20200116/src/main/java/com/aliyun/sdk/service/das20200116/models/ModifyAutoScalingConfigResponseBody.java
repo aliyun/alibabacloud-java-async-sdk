@@ -93,7 +93,7 @@ public class ModifyAutoScalingConfigResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The returned status code.</p>
+         * <p>The returned HTTP status code.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
