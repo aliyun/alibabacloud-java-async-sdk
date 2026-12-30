@@ -58,6 +58,10 @@ public class DescribeImagesRequest extends Request {
     private Long imageOwnerId;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("InstanceOptions")
+    private InstanceOptions instanceOptions;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("InstanceType")
     private String instanceType;
 
@@ -147,6 +151,7 @@ public class DescribeImagesRequest extends Request {
         this.imageName = builder.imageName;
         this.imageOwnerAlias = builder.imageOwnerAlias;
         this.imageOwnerId = builder.imageOwnerId;
+        this.instanceOptions = builder.instanceOptions;
         this.instanceType = builder.instanceType;
         this.isPublic = builder.isPublic;
         this.isSupportCloudinit = builder.isSupportCloudinit;
@@ -249,6 +254,13 @@ public class DescribeImagesRequest extends Request {
      */
     public Long getImageOwnerId() {
         return this.imageOwnerId;
+    }
+
+    /**
+     * @return instanceOptions
+     */
+    public InstanceOptions getInstanceOptions() {
+        return this.instanceOptions;
     }
 
     /**
@@ -395,6 +407,7 @@ public class DescribeImagesRequest extends Request {
         private String imageName; 
         private String imageOwnerAlias; 
         private Long imageOwnerId; 
+        private InstanceOptions instanceOptions; 
         private String instanceType; 
         private Boolean isPublic; 
         private Boolean isSupportCloudinit; 
@@ -431,6 +444,7 @@ public class DescribeImagesRequest extends Request {
             this.imageName = request.imageName;
             this.imageOwnerAlias = request.imageOwnerAlias;
             this.imageOwnerId = request.imageOwnerId;
+            this.instanceOptions = request.instanceOptions;
             this.instanceType = request.instanceType;
             this.isPublic = request.isPublic;
             this.isSupportCloudinit = request.isSupportCloudinit;
@@ -462,10 +476,10 @@ public class DescribeImagesRequest extends Request {
         }
 
         /**
-         * <p>The scenario in which the image is used. Valid values:</p>
+         * <p>The scenario where the image is used. Valid values:</p>
          * <ul>
-         * <li>CreateEcs (default): Create an instance.</li>
-         * <li>ChangeOS: Replace the system disk or operating system.</li>
+         * <li>CreateEcs (default): Creates an instance.</li>
+         * <li>ChangeOS: Replaces the system disk or operating system.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -495,10 +509,10 @@ public class DescribeImagesRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to only perform a dry run for this request.</p>
+         * <p>Specifies whether to only perform a dry run on this request.</p>
          * <ul>
-         * <li>true: Sends a check request and does not query resources. The check items include whether the AccessKey pair is valid, whether the Resource Access Management (RAM) user has authorization, and whether the required parameters are specified. If the check fails, the corresponding error is returned. If the check succeeds, the error code DryRunOperation is returned.  </li>
-         * <li>false: Sends a normal request. If the check succeeds, a 2XX HTTP status code is returned and resources are directly queried.</li>
+         * <li>true: Sends a check request and does not query resources. Check items include whether the AccessKey pair is valid, the authorization of the Resource Access Management (RAM) user, and whether required parameters are specified. If the check fails, an error is returned. If the check succeeds, the DryRunOperation error code is returned.  </li>
+         * <li>false: Sends a normal request. If the check succeeds, the 2XX HTTP status code is returned and resources are queried.</li>
          * </ul>
          * <p>Default value: false.</p>
          * 
@@ -524,7 +538,7 @@ public class DescribeImagesRequest extends Request {
          * <p>The name of the image family. You can set this parameter to filter images that belong to the specified image family when you query images.</p>
          * <p>Default value: null.</p>
          * <blockquote>
-         * <p>For information about the image families associated with official Alibaba Cloud images, see <a href="https://help.aliyun.com/document_detail/108393.html">Overview of public images</a>.</p>
+         * <p>For information about the image family associated with official Alibaba Cloud images, see <a href="https://help.aliyun.com/document_detail/108393.html">Overview of public images</a>.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -542,9 +556,9 @@ public class DescribeImagesRequest extends Request {
          * <summary>Naming conventions for image IDs</summary>
          * 
          * <ul>
-         * <li><p>Public images: Named based on the operating system version, architecture, language, and release date. For example, the image ID for the 64-bit English version of Windows Server 2008 R2 Enterprise Edition is win2008r2_64_ent_sp1_en-us_40G_alibase_20190318.vhd.</p>
+         * <li><p>Public images: named after the operating system version, architecture, language, and release date. For example, the image ID for the 64-bit English version of Windows Server 2008 R2 Enterprise Edition is win2008r2_64_ent_sp1_en-us_40G_alibase_20190318.vhd.</p>
          * </li>
-         * <li><p>Custom images, shared images, Alibaba Cloud Marketplace images, and community images: The image ID starts with the letter m.</p>
+         * <li><p>Custom images, shared images, Alibaba Cloud Marketplace images, and community images: start with the letter m.</p>
          * </li>
          * </ul>
          * </details>
@@ -573,14 +587,14 @@ public class DescribeImagesRequest extends Request {
         /**
          * <p>The source of the image. Valid values:</p>
          * <ul>
-         * <li>system: Images provided by Alibaba Cloud that are not published in Alibaba Cloud Marketplace. This is different from the concept of public images in the console.</li>
+         * <li>system: Public images provided by Alibaba Cloud that are not published in Alibaba Cloud Marketplace. This is different from the concept of public images in the console.</li>
          * <li>self: Custom images that you created.</li>
-         * <li>others: Shared images and community images. Shared images are images that are directly shared with you by other Alibaba Cloud users. Community images are custom images that are publicly shared by any Alibaba Cloud user. Take note of the following items:<ul>
-         * <li>When you search for community images, you must set IsPublic to true.</li>
-         * <li>When you search for shared images, you must set IsPublic to false or leave it empty.</li>
+         * <li>others: Shared images that are directly shared with you by other Alibaba Cloud users, and community images that are custom images made fully public and shared by any Alibaba Cloud user. Note the following:<ul>
+         * <li>When you search for community images, IsPublic must be set to true.</li>
+         * <li>When you search for shared images, IsPublic must be set to false or left empty.</li>
          * </ul>
          * </li>
-         * <li>marketplace: Images published by Alibaba Cloud or third-party independent software vendors (ISVs) in Alibaba Cloud Marketplace. These images must be purchased together with ECS instances. Check the billing details of Alibaba Cloud Marketplace images.</li>
+         * <li>marketplace: Images published in Alibaba Cloud Marketplace by Alibaba Cloud or third-party independent software vendors (ISVs). These images must be purchased together with ECS instances. Check the billing details of Alibaba Cloud Marketplace images.</li>
          * </ul>
          * <p>Default value: null.</p>
          * <blockquote>
@@ -597,7 +611,7 @@ public class DescribeImagesRequest extends Request {
         }
 
         /**
-         * <p>The Alibaba Cloud account ID of the image. This parameter takes effect only when you query shared images and community images.</p>
+         * <p>The Alibaba Cloud account ID to which the image belongs. This parameter takes effect only when you query shared images and community images.</p>
          * 
          * <strong>example:</strong>
          * <p>20169351435666****</p>
@@ -609,7 +623,16 @@ public class DescribeImagesRequest extends Request {
         }
 
         /**
-         * <p>The instance type for which you want to query available images.</p>
+         * <p>The instance-related filter parameters used when querying images.</p>
+         */
+        public Builder instanceOptions(InstanceOptions instanceOptions) {
+            this.putQueryParameter("InstanceOptions", instanceOptions);
+            this.instanceOptions = instanceOptions;
+            return this;
+        }
+
+        /**
+         * <p>The instance type for which available images are queried.</p>
          * 
          * <strong>example:</strong>
          * <p>ecs.g5.large</p>
@@ -623,8 +646,8 @@ public class DescribeImagesRequest extends Request {
         /**
          * <p>Specifies whether to query published community images. Valid values:</p>
          * <ul>
-         * <li>true: Queries published community images. When you set this parameter to true, you must set ImageOwnerAlias to others.</li>
-         * <li>false: Queries image types other than community images. The specific image types depend on the value of the ImageOwnerAlias parameter.</li>
+         * <li>true: Queries published community images. When you set this parameter to true, ImageOwnerAlias must be set to others.</li>
+         * <li>false: Queries image types other than community images. The specific image types are subject to the value of the ImageOwnerAlias parameter.</li>
          * </ul>
          * <p>Default value: false.</p>
          * 
@@ -696,7 +719,7 @@ public class DescribeImagesRequest extends Request {
         }
 
         /**
-         * <p>The page number of the image list.</p>
+         * <p>The page number of the image resources.</p>
          * <p>Starting value: 1.</p>
          * <p>Default value: 1.</p>
          * 
@@ -724,7 +747,7 @@ public class DescribeImagesRequest extends Request {
         }
 
         /**
-         * <p>The region ID of the image. You can call the <a href="https://help.aliyun.com/document_detail/25609.html">DescribeRegions</a> operation to query the most recent region list.</p>
+         * <p>The region ID of the image. You can call the <a href="https://help.aliyun.com/document_detail/25609.html">DescribeRegions</a> operation to query the latest list of Alibaba Cloud regions.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -797,16 +820,16 @@ public class DescribeImagesRequest extends Request {
          * <p>The status of the images to query. Valid values:</p>
          * <ul>
          * <li>Creating: The image is being created.</li>
-         * <li>Waiting: The image is queued for multiple tasks.</li>
-         * <li>Available: The image is available for use.</li>
-         * <li>UnAvailable: The image is unavailable for use.</li>
+         * <li>Waiting: The image creation task is queued.</li>
+         * <li>Available: The image is available.</li>
+         * <li>UnAvailable: The image is unavailable.</li>
          * <li>CreateFailed: The image failed to be created.</li>
          * <li>Deprecated: The image is deprecated.</li>
-         * <li>ALL: all statuses.</li>
+         * <li>ALL: all image states.</li>
          * </ul>
-         * <p>Default value: Available. The Status parameter is required and has no default value only when the Usable parameter is used.</p>
+         * <p>Default value: Available. This parameter is required and has no default value only when Usable is used.</p>
          * <blockquote>
-         * <p>This parameter supports multiple specific status values at the same time. Separate the values with commas (,). When this parameter is set to ALL, images in all statuses are queried. ALL cannot be used together with other status values.</p>
+         * <p>This parameter supports multiple specific status values at the same time, separated by commas (,). When the parameter is set to ALL, images in all states can be queried. ALL cannot be used together with other status values.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -830,7 +853,7 @@ public class DescribeImagesRequest extends Request {
         /**
          * <p>Specifies whether the image is available.</p>
          * <blockquote>
-         * <p>An available image can be immediately used to create an instance. For more information about available scenarios, see <a href="https://help.aliyun.com/document_detail/3044728.html">Image instant access</a>.</p>
+         * <p>An available image can be immediately used to create an instance. For more available scenarios, see <a href="https://help.aliyun.com/document_detail/3044728.html">Image instant access feature</a>.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -845,8 +868,8 @@ public class DescribeImagesRequest extends Request {
         /**
          * <p>Specifies whether the image is running on an ECS instance. Valid values:</p>
          * <ul>
-         * <li>instance: The image is running and is used by an ECS instance.</li>
-         * <li>none: The image is idle and is not used by any ECS instance.</li>
+         * <li>instance: The image is running and used by an ECS instance.</li>
+         * <li>none: The image is idle and not used by any ECS instance.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -923,7 +946,7 @@ public class DescribeImagesRequest extends Request {
              * <li>When this parameter is set to <code>CreationStartTime</code>, you can query the resources created after the specified point in time (<code>Filter.N.Value</code>).</li>
              * <li>When this parameter is set to <code>CreationEndTime</code>, you can query the resources created before the specified point in time (<code>Filter.N.Value</code>).</li>
              * <li>When this parameter is set to <code>NetworkType</code>, you can query the resources of the specified network type.</li>
-             * <li>When this parameter is set to <code>CpuOnlineUpgrade</code>, <code>CpuOnlineDowngrade</code>, <code>MemoryOnlineUpgrade</code>, or <code>MemoryOnlineDowngrade</code>, you can query the hot-plug support status of the CPU or memory for the specified image.</li>
+             * <li>When this parameter is set to any of the following values: <code>CpuOnlineUpgrade</code>, <code>CpuOnlineDowngrade</code>, <code>MemoryOnlineUpgrade</code>, and <code>MemoryOnlineDowngrade</code>, you can query whether the specified image supports CPU or memory hot-plugging.</li>
              * </ul>
              * <p>Default value: null.</p>
              * 
@@ -940,7 +963,7 @@ public class DescribeImagesRequest extends Request {
              * <ul>
              * <li><p>When <code>Filter.N.Key</code> is set to <code>CreationStartTime</code> or <code>CreationEndTime</code>, the format is <code>yyyy-MM-ddTHH:mmZ</code>. The time is displayed in UTC+0.</p>
              * </li>
-             * <li><p>When <code>Filter.N.Key</code> is set to <code>NetworkType</code>, you can specify the network type with values such as <code>vpc</code> and <code>classic</code>.</p>
+             * <li><p>When <code>Filter.N.Key</code> is set to <code>NetworkType</code>, valid values for the network type include <code>vpc</code> and <code>classic</code>.</p>
              * </li>
              * <li><p>When <code>Filter.N.Key</code> is set to <code>CpuOnlineUpgrade</code>, <code>CpuOnlineDowngrade</code>, <code>MemoryOnlineUpgrade</code>, or <code>MemoryOnlineDowngrade</code>, valid values are <code>supported</code> and <code>unsupported</code>.</p>
              * </li>
@@ -957,6 +980,64 @@ public class DescribeImagesRequest extends Request {
 
             public Filter build() {
                 return new Filter(this);
+            } 
+
+        } 
+
+    }
+    /**
+     * 
+     * {@link DescribeImagesRequest} extends {@link TeaModel}
+     *
+     * <p>DescribeImagesRequest</p>
+     */
+    public static class InstanceOptions extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("CpuPlatform")
+        private java.util.List<String> cpuPlatform;
+
+        private InstanceOptions(Builder builder) {
+            this.cpuPlatform = builder.cpuPlatform;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static InstanceOptions create() {
+            return builder().build();
+        }
+
+        /**
+         * @return cpuPlatform
+         */
+        public java.util.List<String> getCpuPlatform() {
+            return this.cpuPlatform;
+        }
+
+        public static final class Builder {
+            private java.util.List<String> cpuPlatform; 
+
+            private Builder() {
+            } 
+
+            private Builder(InstanceOptions model) {
+                this.cpuPlatform = model.cpuPlatform;
+            } 
+
+            /**
+             * <p>The CPU platform on which the instance runs. This parameter is valid only for instances of cross-platform instance types. Valid values:</p>
+             * <ul>
+             * <li>intel</li>
+             * <li>amd</li>
+             * </ul>
+             */
+            public Builder cpuPlatform(java.util.List<String> cpuPlatform) {
+                this.cpuPlatform = cpuPlatform;
+                return this;
+            }
+
+            public InstanceOptions build() {
+                return new InstanceOptions(this);
             } 
 
         } 
@@ -1016,7 +1097,7 @@ public class DescribeImagesRequest extends Request {
 
             /**
              * <p>The tag key of the image. Valid values of N: 1 to 20.</p>
-             * <p>When you use a single tag to filter resources, the resource count under the tag cannot exceed 1,000. When you use multiple tags to filter resources, the resource count of resources that are attached to all the specified tags cannot exceed 1,000. If the resource count exceeds 1,000, call the <a href="https://help.aliyun.com/document_detail/110425.html">ListTagResources</a> operation to query the resources.</p>
+             * <p>When you use a single tag to filter resources, the resource count under the tag cannot exceed 1,000. When you use multiple tags to filter resources, the resource count of queried resources that attach all the specified tags cannot exceed 1,000. If the resource count exceeds 1,000, use the <a href="https://help.aliyun.com/document_detail/110425.html">ListTagResources</a> operation to query the resources.</p>
              * 
              * <strong>example:</strong>
              * <p>TestKey</p>
