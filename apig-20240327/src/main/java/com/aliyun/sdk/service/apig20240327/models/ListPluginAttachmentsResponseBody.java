@@ -283,7 +283,7 @@ public class ListPluginAttachmentsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The mount resource type of the plugin. Valid values: GatewayRoute, Gateway, GatewayDomain, HttpApi, and Operation.</p>
+             * <p>The plugin mount resource type. Valid values: GatewayRoute, Gateway, GatewayDomain, HttpApi, and Operation.</p>
              * 
              * <strong>example:</strong>
              * <p>GatewayRoute</p>
@@ -474,7 +474,7 @@ public class ListPluginAttachmentsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of entries per page.</p>
+             * <p>The page size.</p>
              * 
              * <strong>example:</strong>
              * <p>10</p>

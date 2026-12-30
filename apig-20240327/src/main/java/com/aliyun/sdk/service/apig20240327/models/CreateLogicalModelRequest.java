@@ -18,8 +18,16 @@ import com.aliyun.sdk.gateway.pop.models.*;
  */
 public class CreateLogicalModelRequest extends Request {
     @com.aliyun.core.annotation.Body
+    @com.aliyun.core.annotation.NameInMap("billingMode")
+    private String billingMode;
+
+    @com.aliyun.core.annotation.Body
     @com.aliyun.core.annotation.NameInMap("callStrategy")
     private String callStrategy;
+
+    @com.aliyun.core.annotation.Body
+    @com.aliyun.core.annotation.NameInMap("credit")
+    private Credit credit;
 
     @com.aliyun.core.annotation.Body
     @com.aliyun.core.annotation.NameInMap("fallbackTargets")
@@ -61,7 +69,9 @@ public class CreateLogicalModelRequest extends Request {
 
     private CreateLogicalModelRequest(Builder builder) {
         super(builder);
+        this.billingMode = builder.billingMode;
         this.callStrategy = builder.callStrategy;
+        this.credit = builder.credit;
         this.fallbackTargets = builder.fallbackTargets;
         this.gatewayId = builder.gatewayId;
         this.name = builder.name;
@@ -86,10 +96,24 @@ public class CreateLogicalModelRequest extends Request {
     }
 
     /**
+     * @return billingMode
+     */
+    public String getBillingMode() {
+        return this.billingMode;
+    }
+
+    /**
      * @return callStrategy
      */
     public String getCallStrategy() {
         return this.callStrategy;
+    }
+
+    /**
+     * @return credit
+     */
+    public Credit getCredit() {
+        return this.credit;
     }
 
     /**
@@ -149,7 +173,9 @@ public class CreateLogicalModelRequest extends Request {
     }
 
     public static final class Builder extends Request.Builder<CreateLogicalModelRequest, Builder> {
+        private String billingMode; 
         private String callStrategy; 
+        private Credit credit; 
         private java.util.List<FallbackTargets> fallbackTargets; 
         private String gatewayId; 
         private String name; 
@@ -165,7 +191,9 @@ public class CreateLogicalModelRequest extends Request {
 
         private Builder(CreateLogicalModelRequest request) {
             super(request);
+            this.billingMode = request.billingMode;
             this.callStrategy = request.callStrategy;
+            this.credit = request.credit;
             this.fallbackTargets = request.fallbackTargets;
             this.gatewayId = request.gatewayId;
             this.name = request.name;
@@ -177,7 +205,19 @@ public class CreateLogicalModelRequest extends Request {
         } 
 
         /**
-         * <p>The call strategy. Required for new Auto write requests. Valid values: balanced, cheap, fast, and quality. The new version uses only the basic call name. Do not submit this parameter for Mapping or Weighted. The server performs conditional validation.</p>
+         * <p>The billing basis for FinOps credits. If you set this parameter to Logical, unified pricing is applied based on the entry. If you set this parameter to Actual, pricing is applied based on the actual executed model. The default value for creation is Actual. If this parameter is omitted during an update, the original configuration is retained.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Logical</p>
+         */
+        public Builder billingMode(String billingMode) {
+            this.putBodyParameter("billingMode", billingMode);
+            this.billingMode = billingMode;
+            return this;
+        }
+
+        /**
+         * <p>The call strategy. This parameter is required for new write requests using the Auto policy. Valid values: balanced, cheap, fast, and quality. The new version uses only the basic call name. Do not submit this parameter for the Mapping and Weighted policies. The server performs conditional validation.</p>
          * 
          * <strong>example:</strong>
          * <p>balanced</p>
@@ -189,7 +229,16 @@ public class CreateLogicalModelRequest extends Request {
         }
 
         /**
-         * <p>The ordered fallback targets. A maximum of 5 targets are allowed. They are deduplicated by the actual card ID and can be an empty array.</p>
+         * <p>The credit configuration. This parameter is provided only when the billingMode parameter is set to Logical. You must specify the credits per million tokens for input, output, and cache hits. The value 0 is allowed.</p>
+         */
+        public Builder credit(Credit credit) {
+            this.putBodyParameter("credit", credit);
+            this.credit = credit;
+            return this;
+        }
+
+        /**
+         * <p>The ordered fallback targets. You can specify up to 5 fallback targets. They are deduplicated by the actual card ID and can be an empty array.</p>
          * <p>This parameter is required.</p>
          */
         public Builder fallbackTargets(java.util.List<FallbackTargets> fallbackTargets) {
@@ -199,7 +248,7 @@ public class CreateLogicalModelRequest extends Request {
         }
 
         /**
-         * <p>The associated AI gateway.</p>
+         * <p>The AI gateway to which the logical model belongs.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -212,7 +261,7 @@ public class CreateLogicalModelRequest extends Request {
         }
 
         /**
-         * <p>The client logical call name. The name can be up to 256 bytes in UTF-8, must not contain spaces or slashes, and must not start with auto.</p>
+         * <p>The client logical call name. The name can be up to 256 bytes in UTF-8 encoding, and cannot contain spaces or slashes or start with auto.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -225,7 +274,7 @@ public class CreateLogicalModelRequest extends Request {
         }
 
         /**
-         * <p>The response model. Actual returns the public name of the actual model. Logical returns the entry name, including SSE.</p>
+         * <p>The response model. If you set this parameter to Actual, the public name of the actual model is returned. If you set this parameter to Logical, the entry name is returned, including Server-Sent Events (SSE).</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -238,7 +287,7 @@ public class CreateLogicalModelRequest extends Request {
         }
 
         /**
-         * <p>The routing policy. Valid values: Mapping, Weighted, and Auto. If Auto is specified, targets must be an empty array and slots is required.</p>
+         * <p>The routing policy. Valid values: Mapping, Weighted, and Auto. If you set this parameter to Auto, the targets parameter must be an empty array and the slots parameter is required.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -251,7 +300,7 @@ public class CreateLogicalModelRequest extends Request {
         }
 
         /**
-         * <p>The slots. Submitted only for Auto. Each of the simple, standard, and complex slots requires 1 to 3 source cards. The three slots are globally deduplicated by modelCardId. Omit this parameter for Mapping and Weighted.</p>
+         * <p>The slots. This parameter is submitted only for the Auto policy. Each of the simple, standard, and complex slots can contain 1 to 3 source cards. The three slots are globally deduplicated by modelCardId. Omit this parameter for the Mapping and Weighted policies.</p>
          */
         public Builder slots(Slots slots) {
             this.putBodyParameter("slots", slots);
@@ -260,7 +309,7 @@ public class CreateLogicalModelRequest extends Request {
         }
 
         /**
-         * <p>The primary targets. For Mapping, exactly one item is required. For Weighted, the sum of the original relative weights must be greater than 0. For Auto, it must be an empty array.</p>
+         * <p>The primary targets. For the Mapping policy, exactly one target is allowed. For the Weighted policy, the sum of the original relative weights must be greater than 0. For the Auto policy, this parameter must be an empty array.</p>
          * <p>This parameter is required.</p>
          */
         public Builder targets(java.util.List<Targets> targets) {
@@ -270,7 +319,7 @@ public class CreateLogicalModelRequest extends Request {
         }
 
         /**
-         * <p>The client token generated by the caller to ensure idempotence. It is used to identify the same creation or retry operation.</p>
+         * <p>The idempotency token generated by the caller to identify the same creation or retry operation.</p>
          * 
          * <strong>example:</strong>
          * <p>b1907ca4-952c-4c5f-8d1f-0aa6ae339c96</p>
@@ -288,6 +337,135 @@ public class CreateLogicalModelRequest extends Request {
 
     } 
 
+    /**
+     * 
+     * {@link CreateLogicalModelRequest} extends {@link TeaModel}
+     *
+     * <p>CreateLogicalModelRequest</p>
+     */
+    public static class Credit extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("cacheCost")
+        private Float cacheCost;
+
+        @com.aliyun.core.annotation.NameInMap("inputCost")
+        private Float inputCost;
+
+        @com.aliyun.core.annotation.NameInMap("outputCost")
+        private Float outputCost;
+
+        @com.aliyun.core.annotation.NameInMap("type")
+        private String type;
+
+        private Credit(Builder builder) {
+            this.cacheCost = builder.cacheCost;
+            this.inputCost = builder.inputCost;
+            this.outputCost = builder.outputCost;
+            this.type = builder.type;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static Credit create() {
+            return builder().build();
+        }
+
+        /**
+         * @return cacheCost
+         */
+        public Float getCacheCost() {
+            return this.cacheCost;
+        }
+
+        /**
+         * @return inputCost
+         */
+        public Float getInputCost() {
+            return this.inputCost;
+        }
+
+        /**
+         * @return outputCost
+         */
+        public Float getOutputCost() {
+            return this.outputCost;
+        }
+
+        /**
+         * @return type
+         */
+        public String getType() {
+            return this.type;
+        }
+
+        public static final class Builder {
+            private Float cacheCost; 
+            private Float inputCost; 
+            private Float outputCost; 
+            private String type; 
+
+            private Builder() {
+            } 
+
+            private Builder(Credit model) {
+                this.cacheCost = model.cacheCost;
+                this.inputCost = model.inputCost;
+                this.outputCost = model.outputCost;
+                this.type = model.type;
+            } 
+
+            /**
+             * <p>The unit price per million cache hit tokens, in credits. The value cannot be less than 0.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>3</p>
+             */
+            public Builder cacheCost(Float cacheCost) {
+                this.cacheCost = cacheCost;
+                return this;
+            }
+
+            /**
+             * <p>The unit price per million input tokens, in credits. The cached portion is billed based on the cacheCost parameter. The value cannot be less than 0.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>17</p>
+             */
+            public Builder inputCost(Float inputCost) {
+                this.inputCost = inputCost;
+                return this;
+            }
+
+            /**
+             * <p>The unit price per million output tokens, in credits. The value cannot be less than 0.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>23</p>
+             */
+            public Builder outputCost(Float outputCost) {
+                this.outputCost = outputCost;
+                return this;
+            }
+
+            /**
+             * <p>The pricing type. Valid value: fixed, which indicates that credits are deducted based on a fixed unit price.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>fixed</p>
+             */
+            public Builder type(String type) {
+                this.type = type;
+                return this;
+            }
+
+            public Credit build() {
+                return new Credit(this);
+            } 
+
+        } 
+
+    }
     /**
      * 
      * {@link CreateLogicalModelRequest} extends {@link TeaModel}
@@ -388,7 +566,7 @@ public class CreateLogicalModelRequest extends Request {
             } 
 
             /**
-             * <p>The ID of the actual source card in the same instance. The ID starts with msc-. VM or service overrides are not supported.</p>
+             * <p>The ID of the actual source card in the same instance. The ID starts with msc-. VMs or service overrides are not supported.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -447,7 +625,7 @@ public class CreateLogicalModelRequest extends Request {
             } 
 
             /**
-             * <p>The ID of the actual source card in the same instance. The ID starts with msc-. VM or service overrides are not supported.</p>
+             * <p>The ID of the actual source card in the same instance. The ID starts with msc-. VMs or service overrides are not supported.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -506,7 +684,7 @@ public class CreateLogicalModelRequest extends Request {
             } 
 
             /**
-             * <p>The ID of the actual source card in the same instance. The ID starts with msc-. VM or service overrides are not supported.</p>
+             * <p>The ID of the actual source card in the same instance. The ID starts with msc-. VMs or service overrides are not supported.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -593,7 +771,7 @@ public class CreateLogicalModelRequest extends Request {
             } 
 
             /**
-             * <p>The complex slot. Requires 1 to 3 source cards. The three slots are globally deduplicated by modelCardId.</p>
+             * <p>The complex slot, which can contain 1 to 3 source cards. The three slots are globally deduplicated by modelCardId.</p>
              * <p>This parameter is required.</p>
              */
             public Builder complex(java.util.List<Complex> complex) {
@@ -602,7 +780,7 @@ public class CreateLogicalModelRequest extends Request {
             }
 
             /**
-             * <p>The simple slot. Requires 1 to 3 source cards. The three slots are globally deduplicated by modelCardId.</p>
+             * <p>The simple slot, which can contain 1 to 3 source cards. The three slots are globally deduplicated by modelCardId.</p>
              * <p>This parameter is required.</p>
              */
             public Builder simple(java.util.List<Simple> simple) {
@@ -611,7 +789,7 @@ public class CreateLogicalModelRequest extends Request {
             }
 
             /**
-             * <p>The standard slot. Requires 1 to 3 source cards. The three slots are globally deduplicated by modelCardId.</p>
+             * <p>The standard slot, which can contain 1 to 3 source cards. The three slots are globally deduplicated by modelCardId.</p>
              * <p>This parameter is required.</p>
              */
             public Builder standard(java.util.List<Standard> standard) {
@@ -681,7 +859,7 @@ public class CreateLogicalModelRequest extends Request {
             } 
 
             /**
-             * <p>The ID of the actual source model card in the same instance. The ID starts with msc-. VM or service overrides are not supported.</p>
+             * <p>The ID of the actual source model card in the same instance. The ID starts with msc-. Virtual machines (VMs) or service overrides are not supported.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -693,7 +871,7 @@ public class CreateLogicalModelRequest extends Request {
             }
 
             /**
-             * <p>The weight. Valid values: integers from 0 to 10000. The original value is retained. For Mapping, 0 is allowed.</p>
+             * <p>The weight. The value must be an integer from 0 to 10000 and is saved as is. For the Mapping policy, 0 is allowed.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>

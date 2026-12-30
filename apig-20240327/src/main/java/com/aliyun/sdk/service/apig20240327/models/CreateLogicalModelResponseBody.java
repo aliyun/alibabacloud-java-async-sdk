@@ -93,7 +93,7 @@ public class CreateLogicalModelResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The response status code. Ok is returned upon success, and a specific business error code is returned upon failure.</p>
+         * <p>The response status code. Returns Ok for a successful request or a specific business error code for a failed request.</p>
          * 
          * <strong>example:</strong>
          * <p>Ok</p>
@@ -112,7 +112,7 @@ public class CreateLogicalModelResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The response message that describes the request processing result.</p>
+         * <p>The response message that describes the result of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>success</p>
@@ -205,7 +205,7 @@ public class CreateLogicalModelResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Populated with /v1/chat/completions only during new Messages conversion.</p>
+             * <p>The target path for conversion. This is set to /v1/chat/completions only when the new version of Messages conversion is used.</p>
              * 
              * <strong>example:</strong>
              * <p>/v1/chat/completions</p>
@@ -239,6 +239,135 @@ public class CreateLogicalModelResponseBody extends TeaModel {
 
             public AvailablePaths build() {
                 return new AvailablePaths(this);
+            } 
+
+        } 
+
+    }
+    /**
+     * 
+     * {@link CreateLogicalModelResponseBody} extends {@link TeaModel}
+     *
+     * <p>CreateLogicalModelResponseBody</p>
+     */
+    public static class Credit extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("cacheCost")
+        private Float cacheCost;
+
+        @com.aliyun.core.annotation.NameInMap("inputCost")
+        private Float inputCost;
+
+        @com.aliyun.core.annotation.NameInMap("outputCost")
+        private Float outputCost;
+
+        @com.aliyun.core.annotation.NameInMap("type")
+        private String type;
+
+        private Credit(Builder builder) {
+            this.cacheCost = builder.cacheCost;
+            this.inputCost = builder.inputCost;
+            this.outputCost = builder.outputCost;
+            this.type = builder.type;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static Credit create() {
+            return builder().build();
+        }
+
+        /**
+         * @return cacheCost
+         */
+        public Float getCacheCost() {
+            return this.cacheCost;
+        }
+
+        /**
+         * @return inputCost
+         */
+        public Float getInputCost() {
+            return this.inputCost;
+        }
+
+        /**
+         * @return outputCost
+         */
+        public Float getOutputCost() {
+            return this.outputCost;
+        }
+
+        /**
+         * @return type
+         */
+        public String getType() {
+            return this.type;
+        }
+
+        public static final class Builder {
+            private Float cacheCost; 
+            private Float inputCost; 
+            private Float outputCost; 
+            private String type; 
+
+            private Builder() {
+            } 
+
+            private Builder(Credit model) {
+                this.cacheCost = model.cacheCost;
+                this.inputCost = model.inputCost;
+                this.outputCost = model.outputCost;
+                this.type = model.type;
+            } 
+
+            /**
+             * <p>The unit price per million cache hit tokens, in credits. The value cannot be less than 0.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>3</p>
+             */
+            public Builder cacheCost(Float cacheCost) {
+                this.cacheCost = cacheCost;
+                return this;
+            }
+
+            /**
+             * <p>The unit price per million input tokens, in credits. The cached portion is billed based on the cacheCost parameter. The value cannot be less than 0.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>17</p>
+             */
+            public Builder inputCost(Float inputCost) {
+                this.inputCost = inputCost;
+                return this;
+            }
+
+            /**
+             * <p>The unit price per million output tokens, in credits. The value cannot be less than 0.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>23</p>
+             */
+            public Builder outputCost(Float outputCost) {
+                this.outputCost = outputCost;
+                return this;
+            }
+
+            /**
+             * <p>The pricing type. Valid value: fixed, which indicates that credits are deducted based on a fixed unit price.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>fixed</p>
+             */
+            public Builder type(String type) {
+                this.type = type;
+                return this;
+            }
+
+            public Credit build() {
+                return new Credit(this);
             } 
 
         } 
@@ -310,7 +439,7 @@ public class CreateLogicalModelResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The ID of the current shared configuration delivery.</p>
+             * <p>The ID of the current shared configuration deployment.</p>
              * 
              * <strong>example:</strong>
              * <p>op-d00000000000000000000</p>
@@ -321,7 +450,7 @@ public class CreateLogicalModelResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The configuration version of the object.</p>
+             * <p>The revision of the object configuration.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -332,7 +461,7 @@ public class CreateLogicalModelResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The deployment status. Valid values: Pending, Running, Succeeded, PartiallyFailed, and Failed. This is not the API release status.</p>
+             * <p>The deployment status. Valid values: Pending, Running, Succeeded, PartiallyFailed, and Failed. This is not the API publish status.</p>
              * 
              * <strong>example:</strong>
              * <p>Succeeded</p>
@@ -500,7 +629,7 @@ public class CreateLogicalModelResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The minimum value when all primary targets are known. Otherwise, it is omitted.</p>
+             * <p>The maximum number of input tokens. This is the minimum value across all primary targets when known. Otherwise, it is omitted.</p>
              * 
              * <strong>example:</strong>
              * <p>32768</p>
@@ -511,7 +640,7 @@ public class CreateLogicalModelResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The minimum value when all primary targets are known. Otherwise, it is omitted.</p>
+             * <p>The maximum number of input tokens. This is the minimum value across all primary targets when known. Otherwise, it is omitted.</p>
              * 
              * <strong>example:</strong>
              * <p>8192</p>
@@ -522,7 +651,7 @@ public class CreateLogicalModelResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The minimum value when all primary targets are known. Otherwise, it is omitted.</p>
+             * <p>The maximum number of input tokens. This is the minimum value across all primary targets when known. Otherwise, it is omitted.</p>
              * 
              * <strong>example:</strong>
              * <p>40960</p>
@@ -533,7 +662,7 @@ public class CreateLogicalModelResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The intersection of supported input modalities for the primary targets.</p>
+             * <p>The intersection of supported input modalities across all primary targets.</p>
              */
             public Builder supportedInputModalities(java.util.List<String> supportedInputModalities) {
                 this.supportedInputModalities = supportedInputModalities;
@@ -541,7 +670,7 @@ public class CreateLogicalModelResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The intersection of supported input modalities for the primary targets.</p>
+             * <p>The intersection of supported input modalities across all primary targets.</p>
              */
             public Builder supportedOutputModalities(java.util.List<String> supportedOutputModalities) {
                 this.supportedOutputModalities = supportedOutputModalities;
@@ -596,7 +725,7 @@ public class CreateLogicalModelResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The ID of the actual source card in the same instance. The ID starts with msc-. VM or service overrides are not supported.</p>
+             * <p>The ID of the actual source card in the same instance. The ID starts with msc-. VMs or service overrides are not supported.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -655,7 +784,7 @@ public class CreateLogicalModelResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The ID of the actual source card in the same instance. The ID starts with msc-. VM or service overrides are not supported.</p>
+             * <p>The ID of the actual source card in the same instance. The ID starts with msc-. VMs or service overrides are not supported.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -714,7 +843,7 @@ public class CreateLogicalModelResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The ID of the actual source card in the same instance. The ID starts with msc-. VM or service overrides are not supported.</p>
+             * <p>The ID of the actual source card in the same instance. The ID starts with msc-. VMs or service overrides are not supported.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -801,7 +930,7 @@ public class CreateLogicalModelResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The complex slot. Requires 1 to 3 source cards. The three slots are globally deduplicated by modelCardId.</p>
+             * <p>The complex slot, which can contain 1 to 3 source cards. The three slots are globally deduplicated by modelCardId.</p>
              * <p>This parameter is required.</p>
              */
             public Builder complex(java.util.List<Complex> complex) {
@@ -810,7 +939,7 @@ public class CreateLogicalModelResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The simple slot. Requires 1 to 3 source cards. The three slots are globally deduplicated by modelCardId.</p>
+             * <p>The simple slot, which can contain 1 to 3 source cards. The three slots are globally deduplicated by modelCardId.</p>
              * <p>This parameter is required.</p>
              */
             public Builder simple(java.util.List<Simple> simple) {
@@ -819,7 +948,7 @@ public class CreateLogicalModelResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The standard slot. Requires 1 to 3 source cards. The three slots are globally deduplicated by modelCardId.</p>
+             * <p>The standard slot, which can contain 1 to 3 source cards. The three slots are globally deduplicated by modelCardId.</p>
              * <p>This parameter is required.</p>
              */
             public Builder standard(java.util.List<Standard> standard) {
@@ -889,7 +1018,7 @@ public class CreateLogicalModelResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The ID of the actual source model card in the same instance. The ID starts with msc-. VM or service overrides are not supported.</p>
+             * <p>The ID of the actual source model card in the same instance. The ID starts with msc-. Virtual machines (VMs) or service overrides are not supported.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -901,7 +1030,7 @@ public class CreateLogicalModelResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The weight. Valid values: integers from 0 to 10000. The original value is retained. For Mapping, 0 is allowed.</p>
+             * <p>The weight. The value must be an integer from 0 to 10000 and is saved as is. For the Mapping policy, 0 is allowed.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -929,8 +1058,14 @@ public class CreateLogicalModelResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("availablePaths")
         private java.util.List<AvailablePaths> availablePaths;
 
+        @com.aliyun.core.annotation.NameInMap("billingMode")
+        private String billingMode;
+
         @com.aliyun.core.annotation.NameInMap("callStrategy")
         private String callStrategy;
+
+        @com.aliyun.core.annotation.NameInMap("credit")
+        private Credit credit;
 
         @com.aliyun.core.annotation.NameInMap("deployment")
         private Deployment deployment;
@@ -976,7 +1111,9 @@ public class CreateLogicalModelResponseBody extends TeaModel {
 
         private Data(Builder builder) {
             this.availablePaths = builder.availablePaths;
+            this.billingMode = builder.billingMode;
             this.callStrategy = builder.callStrategy;
+            this.credit = builder.credit;
             this.deployment = builder.deployment;
             this.fallbackTargets = builder.fallbackTargets;
             this.features = builder.features;
@@ -1009,10 +1146,24 @@ public class CreateLogicalModelResponseBody extends TeaModel {
         }
 
         /**
+         * @return billingMode
+         */
+        public String getBillingMode() {
+            return this.billingMode;
+        }
+
+        /**
          * @return callStrategy
          */
         public String getCallStrategy() {
             return this.callStrategy;
+        }
+
+        /**
+         * @return credit
+         */
+        public Credit getCredit() {
+            return this.credit;
         }
 
         /**
@@ -1115,7 +1266,9 @@ public class CreateLogicalModelResponseBody extends TeaModel {
 
         public static final class Builder {
             private java.util.List<AvailablePaths> availablePaths; 
+            private String billingMode; 
             private String callStrategy; 
+            private Credit credit; 
             private Deployment deployment; 
             private java.util.List<FallbackTargets> fallbackTargets; 
             private java.util.Map<String, ?> features; 
@@ -1136,7 +1289,9 @@ public class CreateLogicalModelResponseBody extends TeaModel {
 
             private Builder(Data model) {
                 this.availablePaths = model.availablePaths;
+                this.billingMode = model.billingMode;
                 this.callStrategy = model.callStrategy;
+                this.credit = model.credit;
                 this.deployment = model.deployment;
                 this.fallbackTargets = model.fallbackTargets;
                 this.features = model.features;
@@ -1162,7 +1317,18 @@ public class CreateLogicalModelResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Returned in the new Auto mode as balanced, cheap, fast, or quality. It can be omitted for legacy configurations while keeping the base name as balanced. Omitted for Mapping and Weighted modes.</p>
+             * <p>The billing basis for FinOps credits. If you set this parameter to Logical, unified pricing is applied based on the entry. If you set this parameter to Actual, pricing is applied based on the actual executed model. The default value for creation is Actual. If this parameter is omitted during an update, the original configuration is retained.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Logical</p>
+             */
+            public Builder billingMode(String billingMode) {
+                this.billingMode = billingMode;
+                return this;
+            }
+
+            /**
+             * <p>The call strategy. Returned only for the new version of Auto mode. Valid values: balanced, cheap, fast, and quality. Omitted for legacy configurations, where the base name remains balanced. Omitted for Mapping and Weighted modes.</p>
              * 
              * <strong>example:</strong>
              * <p>balanced</p>
@@ -1173,7 +1339,15 @@ public class CreateLogicalModelResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The independent configuration delivery corresponding to the save intent. Acceptance does not indicate that the configuration has taken effect.</p>
+             * <p>The credit configuration. This parameter is provided only when the billingMode parameter is set to Logical. You must specify the credits per million tokens for input, output, and cache hits. The value 0 is allowed.</p>
+             */
+            public Builder credit(Credit credit) {
+                this.credit = credit;
+                return this;
+            }
+
+            /**
+             * <p>The deployment of the independent configuration that corresponds to the save intent. Acceptance does not indicate that the configuration has taken effect.</p>
              */
             public Builder deployment(Deployment deployment) {
                 this.deployment = deployment;
@@ -1181,7 +1355,7 @@ public class CreateLogicalModelResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ordered fallback targets. A maximum of 5 targets are allowed. They are deduplicated by the actual card ID and can be an empty array.</p>
+             * <p>The ordered fallback targets. You can specify up to 5 fallback targets. They are deduplicated by the actual card ID and can be an empty array.</p>
              */
             public Builder fallbackTargets(java.util.List<FallbackTargets> fallbackTargets) {
                 this.fallbackTargets = fallbackTargets;
@@ -1189,7 +1363,7 @@ public class CreateLogicalModelResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The intersection of boolean features for the primary targets.</p>
+             * <p>The intersection of boolean features across all primary targets.</p>
              * 
              * <strong>example:</strong>
              * <p>{&quot;nativeStreaming&quot;:true}</p>
@@ -1230,7 +1404,7 @@ public class CreateLogicalModelResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The client logical call name. The name can be up to 256 bytes in UTF-8, must not contain spaces or slashes, and must not start with auto.</p>
+             * <p>The client logical call name. The name can be up to 256 bytes in UTF-8 encoding, and cannot contain spaces or slashes or start with auto.</p>
              * 
              * <strong>example:</strong>
              * <p>beta-chat</p>
@@ -1241,7 +1415,7 @@ public class CreateLogicalModelResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Returned only in Auto mode. The value is true if the AI Credits Router commodity is not activated, and false if it is activated. It is omitted when the read fails or the status is unknown. Omitted for Mapping and Weighted modes.</p>
+             * <p>The activation requirement. This field is returned only for Auto. The value is true if the AI Credits Router product is not activated, and false if it is activated. This field is omitted if the read operation fails or the status is unknown. This field is also omitted for Mapping or Weighted.</p>
              */
             public Builder requiresActivation(Boolean requiresActivation) {
                 this.requiresActivation = requiresActivation;
@@ -1249,7 +1423,7 @@ public class CreateLogicalModelResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The response model. Actual returns the public name of the actual model. Logical returns the entry name, including SSE.</p>
+             * <p>The response model. If you set this parameter to Actual, the public name of the actual model is returned. If you set this parameter to Logical, the entry name is returned, including Server-Sent Events (SSE).</p>
              * 
              * <strong>example:</strong>
              * <p>Actual</p>
@@ -1260,7 +1434,7 @@ public class CreateLogicalModelResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The revision number. It is set to 1 upon creation and increments upon each successful update.</p>
+             * <p>The revision number. It is set to 1 upon creation and increments with each successful update.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -1271,7 +1445,7 @@ public class CreateLogicalModelResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The routing policy. Valid values: Mapping, Weighted, and Auto. If Auto is specified, targets must be an empty array and slots is required.</p>
+             * <p>The routing policy. Valid values: Mapping, Weighted, and Auto. If you set this parameter to Auto, the targets parameter must be an empty array and the slots parameter is required.</p>
              * 
              * <strong>example:</strong>
              * <p>Weighted</p>
@@ -1282,7 +1456,7 @@ public class CreateLogicalModelResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Returned only in Auto mode. Includes one to three source cards for simple, standard, and complex modes, with global deduplication across the three slots by modelCardId. Omitted for Mapping and Weighted modes.</p>
+             * <p>Returned only for Auto mode. Includes 1 to 3 source cards for simple, standard, or complex configurations. The three slots are globally deduplicated by modelCardId. Omitted for Mapping and Weighted modes.</p>
              */
             public Builder slots(Slots slots) {
                 this.slots = slots;
@@ -1290,7 +1464,7 @@ public class CreateLogicalModelResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The primary targets. For Mapping, exactly one item is required. For Weighted, the sum of the original relative weights must be greater than 0. For Auto, it must be an empty array.</p>
+             * <p>The primary targets. For the Mapping policy, exactly one target is allowed. For the Weighted policy, the sum of the original relative weights must be greater than 0. For the Auto policy, this parameter must be an empty array.</p>
              */
             public Builder targets(java.util.List<Targets> targets) {
                 this.targets = targets;
@@ -1298,7 +1472,7 @@ public class CreateLogicalModelResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The business modification time, which does not advance during dry runs. The time is formatted in ISO 8601 (RFC 3339) in the UTC time zone, such as 2026-11-12T00:00:00Z.</p>
+             * <p>The time when the business configuration was modified. Dry runs do not advance this time. The time is formatted in ISO 8601 (RFC 3339) in the UTC time zone, such as 2026-11-12T00:00:00Z.</p>
              * 
              * <strong>example:</strong>
              * <p>2026-11-12T00:00:00Z</p>

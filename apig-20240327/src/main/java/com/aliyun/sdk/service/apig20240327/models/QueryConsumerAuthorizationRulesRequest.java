@@ -268,7 +268,7 @@ public class QueryConsumerAuthorizationRulesRequest extends Request {
         }
 
         /**
-         * <p>The consumer group ID. If specified, the authorization rules of this consumer group are queried. You must specify at least one of the following parameters as a query condition: resourceId, parentResourceId, consumerId, and consumerGroupId.</p>
+         * <p>The consumer group ID. If specified, the authorization rules of the consumer group are queried. At least one of the resourceId, parentResourceId, consumerId, and consumerGroupId parameters must be specified as a query condition.</p>
          * 
          * <strong>example:</strong>
          * <p>csg-8c13d2b4f8a1</p>
@@ -280,7 +280,7 @@ public class QueryConsumerAuthorizationRulesRequest extends Request {
         }
 
         /**
-         * <p>The consumer group name for fuzzy match.</p>
+         * <p>The consumer group name for fuzzy search.</p>
          * 
          * <strong>example:</strong>
          * <p>team</p>
@@ -292,7 +292,7 @@ public class QueryConsumerAuthorizationRulesRequest extends Request {
         }
 
         /**
-         * <p>The consumer ID. You must specify at least one of the following parameters as a query condition: resourceId, parentResourceId, consumerId, and consumerGroupId.</p>
+         * <p>The consumer ID. At least one of the resourceId, parentResourceId, consumerId, and consumerGroupId parameters must be specified as a query condition.</p>
          * 
          * <strong>example:</strong>
          * <p>cs-ct21c16m1hkp64hk6qmg</p>
@@ -340,7 +340,7 @@ public class QueryConsumerAuthorizationRulesRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to group by API.</p>
+         * <p>Specifies whether to group the results by API.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -376,7 +376,7 @@ public class QueryConsumerAuthorizationRulesRequest extends Request {
         }
 
         /**
-         * <p>The parent resource ID. You must specify at least one of the following parameters as a query condition: resourceId, parentResourceId, consumerId, and consumerGroupId.</p>
+         * <p>The parent resource ID. At least one of the resourceId, parentResourceId, consumerId, and consumerGroupId parameters must be specified as a query condition.</p>
          * 
          * <strong>example:</strong>
          * <p>ha-cn-li942gy8p01</p>
@@ -388,7 +388,7 @@ public class QueryConsumerAuthorizationRulesRequest extends Request {
         }
 
         /**
-         * <p>The principal type. Valid values: Consumer and ConsumerGroup.</p>
+         * <p>The principal type. Valid values: Consumer, ConsumerGroup.</p>
          * 
          * <strong>example:</strong>
          * <p>ConsumerGroup</p>
@@ -400,7 +400,7 @@ public class QueryConsumerAuthorizationRulesRequest extends Request {
         }
 
         /**
-         * <p>The resource ID. You must specify at least one of the following parameters as a query condition: resourceId, parentResourceId, consumerId, and consumerGroupId.</p>
+         * <p>The resource ID. At least one of the resourceId, parentResourceId, consumerId, and consumerGroupId parameters must be specified as a query condition.</p>
          * 
          * <strong>example:</strong>
          * <p>ha-cn-li942gy8p03</p>
@@ -424,7 +424,7 @@ public class QueryConsumerAuthorizationRulesRequest extends Request {
         }
 
         /**
-         * <p>The service source type.</p>
+         * <p>The service source types.</p>
          * 
          * <strong>example:</strong>
          * <p>K8S</p>

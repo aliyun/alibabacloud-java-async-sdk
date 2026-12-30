@@ -23,8 +23,16 @@ public class PreviewLogicalModelUpdateRequest extends Request {
     private String logicalModelId;
 
     @com.aliyun.core.annotation.Body
+    @com.aliyun.core.annotation.NameInMap("billingMode")
+    private String billingMode;
+
+    @com.aliyun.core.annotation.Body
     @com.aliyun.core.annotation.NameInMap("callStrategy")
     private String callStrategy;
+
+    @com.aliyun.core.annotation.Body
+    @com.aliyun.core.annotation.NameInMap("credit")
+    private Credit credit;
 
     @com.aliyun.core.annotation.Body
     @com.aliyun.core.annotation.NameInMap("fallbackTargets")
@@ -58,7 +66,9 @@ public class PreviewLogicalModelUpdateRequest extends Request {
     private PreviewLogicalModelUpdateRequest(Builder builder) {
         super(builder);
         this.logicalModelId = builder.logicalModelId;
+        this.billingMode = builder.billingMode;
         this.callStrategy = builder.callStrategy;
+        this.credit = builder.credit;
         this.fallbackTargets = builder.fallbackTargets;
         this.name = builder.name;
         this.responseModel = builder.responseModel;
@@ -88,10 +98,24 @@ public class PreviewLogicalModelUpdateRequest extends Request {
     }
 
     /**
+     * @return billingMode
+     */
+    public String getBillingMode() {
+        return this.billingMode;
+    }
+
+    /**
      * @return callStrategy
      */
     public String getCallStrategy() {
         return this.callStrategy;
+    }
+
+    /**
+     * @return credit
+     */
+    public Credit getCredit() {
+        return this.credit;
     }
 
     /**
@@ -138,7 +162,9 @@ public class PreviewLogicalModelUpdateRequest extends Request {
 
     public static final class Builder extends Request.Builder<PreviewLogicalModelUpdateRequest, Builder> {
         private String logicalModelId; 
+        private String billingMode; 
         private String callStrategy; 
+        private Credit credit; 
         private java.util.List<FallbackTargets> fallbackTargets; 
         private String name; 
         private String responseModel; 
@@ -153,7 +179,9 @@ public class PreviewLogicalModelUpdateRequest extends Request {
         private Builder(PreviewLogicalModelUpdateRequest request) {
             super(request);
             this.logicalModelId = request.logicalModelId;
+            this.billingMode = request.billingMode;
             this.callStrategy = request.callStrategy;
+            this.credit = request.credit;
             this.fallbackTargets = request.fallbackTargets;
             this.name = request.name;
             this.responseModel = request.responseModel;
@@ -163,7 +191,7 @@ public class PreviewLogicalModelUpdateRequest extends Request {
         } 
 
         /**
-         * <p>The logical model ID. Use the identifier starting with vm- returned by the API operation.</p>
+         * <p>The logical model ID. Use the vm- identifier returned by the API.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -176,7 +204,19 @@ public class PreviewLogicalModelUpdateRequest extends Request {
         }
 
         /**
-         * <p>The call strategy. This parameter is required for new Auto write requests. Valid values: balanced, cheap, fast, and quality. The new version uses only the basic call name. Do not submit this parameter for Mapping or Weighted. The server performs conditional validation.</p>
+         * <p>The billing basis for FinOps credits. If Logical is specified, unified pricing is applied based on the entry. If Actual is specified, pricing is applied based on the actual executed model. The default value for creation is Actual. If omitted during an update, the original configuration is retained.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Logical</p>
+         */
+        public Builder billingMode(String billingMode) {
+            this.putBodyParameter("billingMode", billingMode);
+            this.billingMode = billingMode;
+            return this;
+        }
+
+        /**
+         * <p>The call strategy. Required for new Auto requests. Valid values: balanced, cheap, fast, and quality. The new version uses only the basic call name. Do not submit this parameter for Mapping or Weighted. The server performs conditional validation.</p>
          * 
          * <strong>example:</strong>
          * <p>balanced</p>
@@ -188,7 +228,16 @@ public class PreviewLogicalModelUpdateRequest extends Request {
         }
 
         /**
-         * <p>The ordered fallback targets. A maximum of five targets are allowed. They are deduplicated by the actual card ID and can be an empty array.</p>
+         * <p>The credit configuration. Provided only when Logical is specified. Specifies the credits per million tokens for input, output, and cache hits. All three fields are required and can be zero.</p>
+         */
+        public Builder credit(Credit credit) {
+            this.putBodyParameter("credit", credit);
+            this.credit = credit;
+            return this;
+        }
+
+        /**
+         * <p>The ordered fallback targets. Specify up to 5 targets. Targets are deduplicated by actual card ID. An empty array is allowed.</p>
          * <p>This parameter is required.</p>
          */
         public Builder fallbackTargets(java.util.List<FallbackTargets> fallbackTargets) {
@@ -198,7 +247,7 @@ public class PreviewLogicalModelUpdateRequest extends Request {
         }
 
         /**
-         * <p>The client logical call name. It must be encoded in UTF-8 and up to 256 bytes in length. It cannot contain spaces or slashes, or start with auto.</p>
+         * <p>The client logical call name. It must be encoded in UTF-8, up to 256 bytes in length, contain no whitespace or slashes, and not start with auto.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -211,7 +260,7 @@ public class PreviewLogicalModelUpdateRequest extends Request {
         }
 
         /**
-         * <p>The response model. If this parameter is set to Actual, the public name of the actual model is returned. If this parameter is set to Logical, the entry name is returned, including Server-Sent Events (SSE).</p>
+         * <p>The response model. If Actual is specified, the public name of the actual model is returned. If Logical is specified, the entry name is returned, including SSE.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -224,7 +273,7 @@ public class PreviewLogicalModelUpdateRequest extends Request {
         }
 
         /**
-         * <p>The routing policy. Valid values: Mapping, Weighted, and Auto. If this parameter is set to Auto, targets must be an empty array and slots is required.</p>
+         * <p>The routing policy. Valid values: Mapping, Weighted, and Auto. If Auto is specified, targets must be an empty array and slots is required.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -237,7 +286,7 @@ public class PreviewLogicalModelUpdateRequest extends Request {
         }
 
         /**
-         * <p>The slots. This parameter is submitted only for Auto. Each of the simple, standard, and complex slots requires 1 to 3 source cards. The three slots are globally deduplicated by modelCardId. Omit this parameter for Mapping and Weighted.</p>
+         * <p>The slots. Required only for Auto. Specify 1 to 3 source cards for each of the simple, standard, and complex slots. Cards are globally deduplicated across the three slots by modelCardId. Omit this parameter for Mapping and Weighted.</p>
          */
         public Builder slots(Slots slots) {
             this.putBodyParameter("slots", slots);
@@ -246,7 +295,7 @@ public class PreviewLogicalModelUpdateRequest extends Request {
         }
 
         /**
-         * <p>The primary targets. For Mapping, exactly one target is allowed. For Weighted, the sum of the original relative weights must be greater than 0. For Auto, this parameter must be an empty array.</p>
+         * <p>The primary targets. For Mapping, exactly one item is allowed. For Weighted, the sum of original relative weights must be greater than 0. For Auto, this must be an empty array.</p>
          * <p>This parameter is required.</p>
          */
         public Builder targets(java.util.List<Targets> targets) {
@@ -262,6 +311,135 @@ public class PreviewLogicalModelUpdateRequest extends Request {
 
     } 
 
+    /**
+     * 
+     * {@link PreviewLogicalModelUpdateRequest} extends {@link TeaModel}
+     *
+     * <p>PreviewLogicalModelUpdateRequest</p>
+     */
+    public static class Credit extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("cacheCost")
+        private Float cacheCost;
+
+        @com.aliyun.core.annotation.NameInMap("inputCost")
+        private Float inputCost;
+
+        @com.aliyun.core.annotation.NameInMap("outputCost")
+        private Float outputCost;
+
+        @com.aliyun.core.annotation.NameInMap("type")
+        private String type;
+
+        private Credit(Builder builder) {
+            this.cacheCost = builder.cacheCost;
+            this.inputCost = builder.inputCost;
+            this.outputCost = builder.outputCost;
+            this.type = builder.type;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static Credit create() {
+            return builder().build();
+        }
+
+        /**
+         * @return cacheCost
+         */
+        public Float getCacheCost() {
+            return this.cacheCost;
+        }
+
+        /**
+         * @return inputCost
+         */
+        public Float getInputCost() {
+            return this.inputCost;
+        }
+
+        /**
+         * @return outputCost
+         */
+        public Float getOutputCost() {
+            return this.outputCost;
+        }
+
+        /**
+         * @return type
+         */
+        public String getType() {
+            return this.type;
+        }
+
+        public static final class Builder {
+            private Float cacheCost; 
+            private Float inputCost; 
+            private Float outputCost; 
+            private String type; 
+
+            private Builder() {
+            } 
+
+            private Builder(Credit model) {
+                this.cacheCost = model.cacheCost;
+                this.inputCost = model.inputCost;
+                this.outputCost = model.outputCost;
+                this.type = model.type;
+            } 
+
+            /**
+             * <p>The unit price per million cache hit tokens, in credits. The value cannot be less than 0.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>3</p>
+             */
+            public Builder cacheCost(Float cacheCost) {
+                this.cacheCost = cacheCost;
+                return this;
+            }
+
+            /**
+             * <p>The unit price per million input tokens, in credits. The cached portion is billed based on cacheCost. The value cannot be less than 0.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>17</p>
+             */
+            public Builder inputCost(Float inputCost) {
+                this.inputCost = inputCost;
+                return this;
+            }
+
+            /**
+             * <p>The unit price per million output tokens, in credits. The value cannot be less than 0.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>23</p>
+             */
+            public Builder outputCost(Float outputCost) {
+                this.outputCost = outputCost;
+                return this;
+            }
+
+            /**
+             * <p>The pricing type. Valid values: fixed, which indicates that credits are deducted based on a fixed unit price.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>fixed</p>
+             */
+            public Builder type(String type) {
+                this.type = type;
+                return this;
+            }
+
+            public Credit build() {
+                return new Credit(this);
+            } 
+
+        } 
+
+    }
     /**
      * 
      * {@link PreviewLogicalModelUpdateRequest} extends {@link TeaModel}
@@ -362,7 +540,7 @@ public class PreviewLogicalModelUpdateRequest extends Request {
             } 
 
             /**
-             * <p>The actual source card ID within the same instance. The ID starts with msc-. VMs or service overrides are not supported.</p>
+             * <p>The actual source card ID within the same instance, which uses the msc- prefix. VM or service overrides are not supported.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -421,7 +599,7 @@ public class PreviewLogicalModelUpdateRequest extends Request {
             } 
 
             /**
-             * <p>The actual source card ID within the same instance. The ID starts with msc-. VMs or service overrides are not supported.</p>
+             * <p>The actual source card ID within the same instance, which uses the msc- prefix. VM or service overrides are not supported.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -480,7 +658,7 @@ public class PreviewLogicalModelUpdateRequest extends Request {
             } 
 
             /**
-             * <p>The actual source card ID within the same instance. The ID starts with msc-. VMs or service overrides are not supported.</p>
+             * <p>The actual source card ID within the same instance, which uses the msc- prefix. VM or service overrides are not supported.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -567,7 +745,7 @@ public class PreviewLogicalModelUpdateRequest extends Request {
             } 
 
             /**
-             * <p>The complex slot. It requires 1 to 3 source cards. The three slots are globally deduplicated by modelCardId.</p>
+             * <p>The complex slot. Specify 1 to 3 source cards. Cards are globally deduplicated across the three slots by modelCardId.</p>
              * <p>This parameter is required.</p>
              */
             public Builder complex(java.util.List<Complex> complex) {
@@ -576,7 +754,7 @@ public class PreviewLogicalModelUpdateRequest extends Request {
             }
 
             /**
-             * <p>The simple slot. It requires 1 to 3 source cards. The three slots are globally deduplicated by modelCardId.</p>
+             * <p>The simple slot. Specify 1 to 3 source cards. Cards are globally deduplicated across the three slots by modelCardId.</p>
              * <p>This parameter is required.</p>
              */
             public Builder simple(java.util.List<Simple> simple) {
@@ -585,7 +763,7 @@ public class PreviewLogicalModelUpdateRequest extends Request {
             }
 
             /**
-             * <p>The standard slot. It requires 1 to 3 source cards. The three slots are globally deduplicated by modelCardId.</p>
+             * <p>The standard slot. Specify 1 to 3 source cards. Cards are globally deduplicated across the three slots by modelCardId.</p>
              * <p>This parameter is required.</p>
              */
             public Builder standard(java.util.List<Standard> standard) {
@@ -655,7 +833,7 @@ public class PreviewLogicalModelUpdateRequest extends Request {
             } 
 
             /**
-             * <p>The actual source model card ID within the same instance. The ID starts with msc-. VMs or service overrides are not supported.</p>
+             * <p>The actual source model card ID within the same instance, which uses the msc- prefix. VM or service overrides are not supported.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -667,7 +845,7 @@ public class PreviewLogicalModelUpdateRequest extends Request {
             }
 
             /**
-             * <p>The weight. It must be an integer from 0 to 10000 and is saved as the original value. A value of 0 is allowed for Mapping.</p>
+             * <p>The weight. Valid values: integers from 0 to 10000. The original value is saved. For Mapping, 0 is allowed.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>

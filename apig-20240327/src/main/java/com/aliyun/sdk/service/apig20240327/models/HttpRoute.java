@@ -26,6 +26,9 @@ public class HttpRoute extends TeaModel {
     @com.aliyun.core.annotation.NameInMap("createTimestamp")
     private Long createTimestamp;
 
+    @com.aliyun.core.annotation.NameInMap("deployErrorMessage")
+    private String deployErrorMessage;
+
     @com.aliyun.core.annotation.NameInMap("deployStatus")
     private String deployStatus;
 
@@ -69,6 +72,7 @@ public class HttpRoute extends TeaModel {
         this.backend = builder.backend;
         this.builtin = builder.builtin;
         this.createTimestamp = builder.createTimestamp;
+        this.deployErrorMessage = builder.deployErrorMessage;
         this.deployStatus = builder.deployStatus;
         this.description = builder.description;
         this.dfpConfig = builder.dfpConfig;
@@ -115,6 +119,13 @@ public class HttpRoute extends TeaModel {
      */
     public Long getCreateTimestamp() {
         return this.createTimestamp;
+    }
+
+    /**
+     * @return deployErrorMessage
+     */
+    public String getDeployErrorMessage() {
+        return this.deployErrorMessage;
     }
 
     /**
@@ -212,6 +223,7 @@ public class HttpRoute extends TeaModel {
         private Backend backend; 
         private String builtin; 
         private Long createTimestamp; 
+        private String deployErrorMessage; 
         private String deployStatus; 
         private String description; 
         private DfpConfig dfpConfig; 
@@ -233,6 +245,7 @@ public class HttpRoute extends TeaModel {
             this.backend = model.backend;
             this.builtin = model.builtin;
             this.createTimestamp = model.createTimestamp;
+            this.deployErrorMessage = model.deployErrorMessage;
             this.deployStatus = model.deployStatus;
             this.description = model.description;
             this.dfpConfig = model.dfpConfig;
@@ -268,13 +281,24 @@ public class HttpRoute extends TeaModel {
         }
 
         /**
-         * <p>The creation time. Unit: milliseconds.</p>
+         * <p>The creation time, in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1726649310593</p>
          */
         public Builder createTimestamp(Long createTimestamp) {
             this.createTimestamp = createTimestamp;
+            return this;
+        }
+
+        /**
+         * <p>The reason for the last deployment failure.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>service not found</p>
+         */
+        public Builder deployErrorMessage(String deployErrorMessage) {
+            this.deployErrorMessage = deployErrorMessage;
             return this;
         }
 
@@ -301,7 +325,7 @@ public class HttpRoute extends TeaModel {
         }
 
         /**
-         * <p>The ExtProc service selection actually mounted for fixed dynamic forwarding routes. This field is not returned when there is no matching binding.</p>
+         * <p>The ExtProc service selection mounted to the fixed dynamic forwarding route. This field is not returned when there is no matching binding.</p>
          */
         public Builder dfpConfig(DfpConfig dfpConfig) {
             this.dfpConfig = dfpConfig;
@@ -325,7 +349,7 @@ public class HttpRoute extends TeaModel {
         }
 
         /**
-         * <p>The route publish status.</p>
+         * <p>The routing publish status.</p>
          */
         public Builder gatewayStatus(java.util.Map<String, String> gatewayStatus) {
             this.gatewayStatus = gatewayStatus;
@@ -360,7 +384,7 @@ public class HttpRoute extends TeaModel {
         }
 
         /**
-         * <p>The saved inline policies returned by GetHttpApiRoute and ListHttpApiRoutes. Draft modifications take effect upon the next successful publish.</p>
+         * <p>The saved inline policies returned by GetHttpApiRoute and ListHttpApiRoutes. Draft modifications take effect after the next successful publication.</p>
          */
         public Builder policyConfigs(java.util.List<HttpApiPolicyConfigs> policyConfigs) {
             this.policyConfigs = policyConfigs;
@@ -368,7 +392,7 @@ public class HttpRoute extends TeaModel {
         }
 
         /**
-         * <p>The version of the current policy list returned by GetHttpApiRoute. You can pass this value to expectedPolicyRevision when updating.</p>
+         * <p>The version of the current policy list returned by GetHttpApiRoute. Pass this value to expectedPolicyRevision when updating.</p>
          * 
          * <strong>example:</strong>
          * <p>4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945</p>
@@ -390,7 +414,7 @@ public class HttpRoute extends TeaModel {
         }
 
         /**
-         * <p>The update time. Unit: milliseconds.</p>
+         * <p>The update time, in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1726819895636</p>
@@ -679,6 +703,135 @@ public class HttpRoute extends TeaModel {
      *
      * <p>HttpRoute</p>
      */
+    public static class PublishedDomains extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("domainId")
+        private String domainId;
+
+        @com.aliyun.core.annotation.NameInMap("name")
+        private String name;
+
+        @com.aliyun.core.annotation.NameInMap("networkType")
+        private String networkType;
+
+        @com.aliyun.core.annotation.NameInMap("protocol")
+        private String protocol;
+
+        private PublishedDomains(Builder builder) {
+            this.domainId = builder.domainId;
+            this.name = builder.name;
+            this.networkType = builder.networkType;
+            this.protocol = builder.protocol;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static PublishedDomains create() {
+            return builder().build();
+        }
+
+        /**
+         * @return domainId
+         */
+        public String getDomainId() {
+            return this.domainId;
+        }
+
+        /**
+         * @return name
+         */
+        public String getName() {
+            return this.name;
+        }
+
+        /**
+         * @return networkType
+         */
+        public String getNetworkType() {
+            return this.networkType;
+        }
+
+        /**
+         * @return protocol
+         */
+        public String getProtocol() {
+            return this.protocol;
+        }
+
+        public static final class Builder {
+            private String domainId; 
+            private String name; 
+            private String networkType; 
+            private String protocol; 
+
+            private Builder() {
+            } 
+
+            private Builder(PublishedDomains model) {
+                this.domainId = model.domainId;
+                this.name = model.name;
+                this.networkType = model.networkType;
+                this.protocol = model.protocol;
+            } 
+
+            /**
+             * <p>The domain name ID. This field is not returned when it cannot be mapped to an existing domain name record.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>d-xxx</p>
+             */
+            public Builder domainId(String domainId) {
+                this.domainId = domainId;
+                return this;
+            }
+
+            /**
+             * <p>The domain name.</p>
+             * 
+             * <strong>example:</strong>
+             * <p><a href="http://www.example.com">www.example.com</a></p>
+             */
+            public Builder name(String name) {
+                this.name = name;
+                return this;
+            }
+
+            /**
+             * <p>The network type. Valid values: Internet and Intranet. This field is returned only for the default domain names of the environment.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Internet</p>
+             */
+            public Builder networkType(String networkType) {
+                this.networkType = networkType;
+                return this;
+            }
+
+            /**
+             * <p>The access protocol. Valid values: HTTP and HTTPS.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>HTTPS</p>
+             */
+            public Builder protocol(String protocol) {
+                this.protocol = protocol;
+                return this;
+            }
+
+            public PublishedDomains build() {
+                return new PublishedDomains(this);
+            } 
+
+        } 
+
+    }
+    /**
+     * 
+     * {@link HttpRoute} extends {@link TeaModel}
+     *
+     * <p>HttpRoute</p>
+     */
     public static class SubDomains extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("domainId")
         private String domainId;
@@ -821,6 +974,9 @@ public class HttpRoute extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("name")
         private String name;
 
+        @com.aliyun.core.annotation.NameInMap("publishedDomains")
+        private java.util.List<PublishedDomains> publishedDomains;
+
         @com.aliyun.core.annotation.NameInMap("subDomains")
         private java.util.List<SubDomains> subDomains;
 
@@ -832,6 +988,7 @@ public class HttpRoute extends TeaModel {
             this.environmentId = builder.environmentId;
             this.gatewayInfo = builder.gatewayInfo;
             this.name = builder.name;
+            this.publishedDomains = builder.publishedDomains;
             this.subDomains = builder.subDomains;
             this.subDomainsPublished = builder.subDomainsPublished;
         }
@@ -873,6 +1030,13 @@ public class HttpRoute extends TeaModel {
         }
 
         /**
+         * @return publishedDomains
+         */
+        public java.util.List<PublishedDomains> getPublishedDomains() {
+            return this.publishedDomains;
+        }
+
+        /**
          * @return subDomains
          */
         public java.util.List<SubDomains> getSubDomains() {
@@ -891,6 +1055,7 @@ public class HttpRoute extends TeaModel {
             private String environmentId; 
             private GatewayInfo gatewayInfo; 
             private String name; 
+            private java.util.List<PublishedDomains> publishedDomains; 
             private java.util.List<SubDomains> subDomains; 
             private Boolean subDomainsPublished; 
 
@@ -902,6 +1067,7 @@ public class HttpRoute extends TeaModel {
                 this.environmentId = model.environmentId;
                 this.gatewayInfo = model.gatewayInfo;
                 this.name = model.name;
+                this.publishedDomains = model.publishedDomains;
                 this.subDomains = model.subDomains;
                 this.subDomainsPublished = model.subDomainsPublished;
             } 
@@ -948,7 +1114,15 @@ public class HttpRoute extends TeaModel {
             }
 
             /**
-             * <p>The list of default second-level domain names for the environment.</p>
+             * <p>The actually published domain names of the current route. This field is returned only for HTTP and WebSocket API routes. An empty array indicates that no domain names are published. If this field is not returned, it indicates that the information cannot be obtained.</p>
+             */
+            public Builder publishedDomains(java.util.List<PublishedDomains> publishedDomains) {
+                this.publishedDomains = publishedDomains;
+                return this;
+            }
+
+            /**
+             * <p>The list of default second-level domain names of the environment.</p>
              */
             public Builder subDomains(java.util.List<SubDomains> subDomains) {
                 this.subDomains = subDomains;
@@ -956,7 +1130,7 @@ public class HttpRoute extends TeaModel {
             }
 
             /**
-             * <p>Specifies whether to show only the default domain names of the environment that have been successfully published. If this parameter is set to true and no default domain name is returned, it indicates that no default entry has been published. If this parameter is not returned, the original semantics of candidate domain names for the environment are used.</p>
+             * <p>Specifies whether to display only the successfully published default domain names of the environment. If set to true, the absence of a default domain name indicates that no default entry is currently published. If this field is not returned, the original semantics of environment candidate domain names apply.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -1181,7 +1355,7 @@ public class HttpRoute extends TeaModel {
             }
 
             /**
-             * <p>The Nacos MCP server identifier.</p>
+             * <p>The Nacos MCP server ID.</p>
              * 
              * <strong>example:</strong>
              * <p>mcp-002</p>
@@ -1203,7 +1377,7 @@ public class HttpRoute extends TeaModel {
             }
 
             /**
-             * <p>The MCP routing information.</p>
+             * <p>The MCP route information.</p>
              */
             public Builder mcpRouteConfig(McpRouteConfig mcpRouteConfig) {
                 this.mcpRouteConfig = mcpRouteConfig;

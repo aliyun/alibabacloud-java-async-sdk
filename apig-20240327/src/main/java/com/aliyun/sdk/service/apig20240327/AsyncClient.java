@@ -802,7 +802,7 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<GetConsumerAccessOverviewResponse> getConsumerAccessOverview(GetConsumerAccessOverviewRequest request);
 
     /**
-     * @deprecated OpenAPI GetConsumerAuthorizationRule is deprecated  * @description This operation is deprecated. To query an authorization rule for a specified consumer, use QueryConsumerAuthorizationRules (GET /v1/authorization-rules) instead. Pass the consumerId from the original path as a query parameter and set groupByApi to false. The new operation does not support direct queries by consumerAuthorizationRuleId. Use pageNumber and pageSize for pagination, and match the target rule by consumerAuthorizationRuleId in the data.items array of each page.
+     * @deprecated OpenAPI GetConsumerAuthorizationRule is deprecated  * @description **[Deprecated]** This operation is deprecated. To query a single authorization rule for a specified consumer, use QueryConsumerAuthorizationRules (GET /v1/authorization-rules) instead. Pass the consumerId from the original path as a query parameter and set groupByApi to false. The new operation does not support direct queries by consumerAuthorizationRuleId. Use pageNumber and pageSize for pagination, and match the target rule by consumerAuthorizationRuleId in the data.items array of each page.
      * 
      * @param request the request parameters of GetConsumerAuthorizationRule  GetConsumerAuthorizationRuleRequest
      * @return GetConsumerAuthorizationRuleResponse
@@ -1224,7 +1224,7 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<ListChatSessionsResponse> listChatSessions(ListChatSessionsRequest request);
 
     /**
-     * @deprecated OpenAPI ListConsumerAuthorizationRules is deprecated  * @description This operation is deprecated. To query the list of consumer authorization rules, use QueryConsumerAuthorizationRules (GET /v1/authorization-rules) instead. Replace consumerId in the original path with a query parameter of the same name, and use pageNumber and pageSize for pagination. Read the authorization rules for the current page from data.items and the total number of entries from data.totalSize.
+     * @deprecated OpenAPI ListConsumerAuthorizationRules is deprecated  * @description This operation is deprecated. To query the list of consumer authorization rules, use QueryConsumerAuthorizationRules (GET /v1/authorization-rules) instead. Change consumerId in the original path to a query parameter with the same name, and use pageNumber and pageSize for pagination. Read the authorization rules for the current page from data.items, and read the total number of entries from data.totalSize.
      * 
      * @param request the request parameters of ListConsumerAuthorizationRules  ListConsumerAuthorizationRulesRequest
      * @return ListConsumerAuthorizationRulesResponse

@@ -195,7 +195,7 @@ public class ImportHttpApiResponseBody extends TeaModel {
              * <p>The error message.</p>
              * 
              * <strong>example:</strong>
-             * <p>The data structure definition is incorrect</p>
+             * <p>Invalid data structure definition</p>
              */
             public Builder errorMessage(String errorMessage) {
                 this.errorMessage = errorMessage;
@@ -459,7 +459,7 @@ public class ImportHttpApiResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The action to be performed after the dry run.</p>
+             * <p>The action to perform after the dry run.</p>
              * <ul>
              * <li>Create: Create.</li>
              * <li>Update: Update.</li>
@@ -570,7 +570,7 @@ public class ImportHttpApiResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The action to be performed after the dry run.</p>
+             * <p>The action to perform after the dry run.</p>
              * <ul>
              * <li>Create: Create.</li>
              * <li>Update: Update.</li>
@@ -862,7 +862,7 @@ public class ImportHttpApiResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The error messages. If the error messages are not empty, the API cannot be imported successfully.</p>
+             * <p>The error messages. If this field is not empty, the API cannot be imported successfully.</p>
              */
             public Builder errorMessages(java.util.List<String> errorMessages) {
                 this.errorMessages = errorMessages;
@@ -894,7 +894,7 @@ public class ImportHttpApiResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The list of failed routes.</p>
+             * <p>The list of routes that failed to be imported.</p>
              */
             public Builder failureRoutes(java.util.List<FailureRoutes> failureRoutes) {
                 this.failureRoutes = failureRoutes;
@@ -929,7 +929,7 @@ public class ImportHttpApiResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The list of successfully imported routes.</p>
+             * <p>The list of routes that were successfully imported.</p>
              */
             public Builder successRoutes(java.util.List<SuccessRoutes> successRoutes) {
                 this.successRoutes = successRoutes;
@@ -937,7 +937,7 @@ public class ImportHttpApiResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The warning messages. If the warning messages are not empty, some operations or data structures may fail to import.</p>
+             * <p>The warning messages. If this field is not empty, some operations or data structures may fail to be imported.</p>
              */
             public Builder warningMessages(java.util.List<String> warningMessages) {
                 this.warningMessages = warningMessages;

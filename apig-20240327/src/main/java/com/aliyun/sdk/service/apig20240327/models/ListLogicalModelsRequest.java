@@ -128,7 +128,7 @@ public class ListLogicalModelsRequest extends Request {
         }
 
         /**
-         * <p>The maximum number of entries to return per page. Valid values: 1 to 100. This parameter is required. This operation uses token-based pagination with maxResults and nextToken instead of pageNumber and pageSize.</p>
+         * <p>The maximum number of entries to return per page. Valid values: 1 to 100. This parameter is required. This operation uses token-based pagination with maxResults and nextToken, and does not use pageNumber or pageSize.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -141,7 +141,7 @@ public class ListLogicalModelsRequest extends Request {
         }
 
         /**
-         * <p>The nextToken value returned in the response of the previous page. Do not specify this parameter for the first page. The nextToken value is not returned on the last page.</p>
+         * <p>The nextToken value returned in the response of the previous page. Do not specify this parameter for the first page. The nextToken parameter is not returned on the last page.</p>
          * 
          * <strong>example:</strong>
          * <p>next-token-xxxxxxxx</p>

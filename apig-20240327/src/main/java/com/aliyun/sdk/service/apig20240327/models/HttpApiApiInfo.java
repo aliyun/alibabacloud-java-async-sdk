@@ -299,7 +299,7 @@ public class HttpApiApiInfo extends TeaModel {
         }
 
         /**
-         * <p>The API base path.</p>
+         * <p>The base path of the API.</p>
          * 
          * <strong>example:</strong>
          * <p>/v1</p>
@@ -310,7 +310,7 @@ public class HttpApiApiInfo extends TeaModel {
         }
 
         /**
-         * <p>The deployment status of API operations.</p>
+         * <p>The publishing status of API operations.</p>
          */
         public Builder deployCntMap(java.util.Map<String, HttpApiApiInfoDeployCntMapValue> deployCntMap) {
             this.deployCntMap = deployCntMap;
@@ -326,10 +326,10 @@ public class HttpApiApiInfo extends TeaModel {
         }
 
         /**
-         * <p>The API description.</p>
+         * <p>The description of the API.</p>
          * 
          * <strong>example:</strong>
-         * <p>Test API</p>
+         * <p>Test-only API</p>
          */
         public Builder description(String description) {
             this.description = description;
@@ -337,7 +337,7 @@ public class HttpApiApiInfo extends TeaModel {
         }
 
         /**
-         * <p>Specifies whether to enable authentication.</p>
+         * <p>Specifies whether authentication is enabled.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -378,7 +378,7 @@ public class HttpApiApiInfo extends TeaModel {
         }
 
         /**
-         * <p>The HTTP Ingress API information.</p>
+         * <p>The information about the HTTP Ingress API.</p>
          */
         public Builder ingressInfo(IngressInfo ingressInfo) {
             this.ingressInfo = ingressInfo;
@@ -438,7 +438,7 @@ public class HttpApiApiInfo extends TeaModel {
         }
 
         /**
-         * <p>The API versioning information.</p>
+         * <p>The versioning information of the API.</p>
          */
         public Builder versionInfo(HttpApiVersionInfo versionInfo) {
             this.versionInfo = versionInfo;
@@ -551,6 +551,135 @@ public class HttpApiApiInfo extends TeaModel {
 
             public GatewayInfo build() {
                 return new GatewayInfo(this);
+            } 
+
+        } 
+
+    }
+    /**
+     * 
+     * {@link HttpApiApiInfo} extends {@link TeaModel}
+     *
+     * <p>HttpApiApiInfo</p>
+     */
+    public static class PublishedDomains extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("domainId")
+        private String domainId;
+
+        @com.aliyun.core.annotation.NameInMap("name")
+        private String name;
+
+        @com.aliyun.core.annotation.NameInMap("networkType")
+        private String networkType;
+
+        @com.aliyun.core.annotation.NameInMap("protocol")
+        private String protocol;
+
+        private PublishedDomains(Builder builder) {
+            this.domainId = builder.domainId;
+            this.name = builder.name;
+            this.networkType = builder.networkType;
+            this.protocol = builder.protocol;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static PublishedDomains create() {
+            return builder().build();
+        }
+
+        /**
+         * @return domainId
+         */
+        public String getDomainId() {
+            return this.domainId;
+        }
+
+        /**
+         * @return name
+         */
+        public String getName() {
+            return this.name;
+        }
+
+        /**
+         * @return networkType
+         */
+        public String getNetworkType() {
+            return this.networkType;
+        }
+
+        /**
+         * @return protocol
+         */
+        public String getProtocol() {
+            return this.protocol;
+        }
+
+        public static final class Builder {
+            private String domainId; 
+            private String name; 
+            private String networkType; 
+            private String protocol; 
+
+            private Builder() {
+            } 
+
+            private Builder(PublishedDomains model) {
+                this.domainId = model.domainId;
+                this.name = model.name;
+                this.networkType = model.networkType;
+                this.protocol = model.protocol;
+            } 
+
+            /**
+             * <p>The domain name ID. This parameter is not returned if it cannot be mapped to an existing domain name record.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>d-xxx</p>
+             */
+            public Builder domainId(String domainId) {
+                this.domainId = domainId;
+                return this;
+            }
+
+            /**
+             * <p>The domain name.</p>
+             * 
+             * <strong>example:</strong>
+             * <p><a href="http://www.example.com">www.example.com</a></p>
+             */
+            public Builder name(String name) {
+                this.name = name;
+                return this;
+            }
+
+            /**
+             * <p>The network type. Valid values: Internet and Intranet. This parameter is returned only for the default domain name of the environment.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Internet</p>
+             */
+            public Builder networkType(String networkType) {
+                this.networkType = networkType;
+                return this;
+            }
+
+            /**
+             * <p>The access protocol. Valid values: HTTP and HTTPS.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>HTTPS</p>
+             */
+            public Builder protocol(String protocol) {
+                this.protocol = protocol;
+                return this;
+            }
+
+            public PublishedDomains build() {
+                return new PublishedDomains(this);
             } 
 
         } 
@@ -698,7 +827,7 @@ public class HttpApiApiInfo extends TeaModel {
             }
 
             /**
-             * <p>The match condition.</p>
+             * <p>The matching condition.</p>
              */
             public Builder match(HttpApiBackendMatchConditions match) {
                 this.match = match;
@@ -917,14 +1046,23 @@ public class HttpApiApiInfo extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("alias")
         private String alias;
 
+        @com.aliyun.core.annotation.NameInMap("apiInstanceId")
+        private String apiInstanceId;
+
         @com.aliyun.core.annotation.NameInMap("backendScene")
         private String backendScene;
 
         @com.aliyun.core.annotation.NameInMap("backendType")
         private String backendType;
 
+        @com.aliyun.core.annotation.NameInMap("currentRevisionId")
+        private String currentRevisionId;
+
         @com.aliyun.core.annotation.NameInMap("customDomains")
         private java.util.List<HttpApiDomainInfo> customDomains;
+
+        @com.aliyun.core.annotation.NameInMap("deployErrorMessage")
+        private String deployErrorMessage;
 
         @com.aliyun.core.annotation.NameInMap("deployStatus")
         private String deployStatus;
@@ -938,6 +1076,9 @@ public class HttpApiApiInfo extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("name")
         private String name;
 
+        @com.aliyun.core.annotation.NameInMap("publishedDomains")
+        private java.util.List<PublishedDomains> publishedDomains;
+
         @com.aliyun.core.annotation.NameInMap("serviceConfigs")
         private java.util.List<ServiceConfigs> serviceConfigs;
 
@@ -949,13 +1090,17 @@ public class HttpApiApiInfo extends TeaModel {
 
         private Environments(Builder builder) {
             this.alias = builder.alias;
+            this.apiInstanceId = builder.apiInstanceId;
             this.backendScene = builder.backendScene;
             this.backendType = builder.backendType;
+            this.currentRevisionId = builder.currentRevisionId;
             this.customDomains = builder.customDomains;
+            this.deployErrorMessage = builder.deployErrorMessage;
             this.deployStatus = builder.deployStatus;
             this.environmentId = builder.environmentId;
             this.gatewayInfo = builder.gatewayInfo;
             this.name = builder.name;
+            this.publishedDomains = builder.publishedDomains;
             this.serviceConfigs = builder.serviceConfigs;
             this.subDomains = builder.subDomains;
             this.subDomainsPublished = builder.subDomainsPublished;
@@ -977,6 +1122,13 @@ public class HttpApiApiInfo extends TeaModel {
         }
 
         /**
+         * @return apiInstanceId
+         */
+        public String getApiInstanceId() {
+            return this.apiInstanceId;
+        }
+
+        /**
          * @return backendScene
          */
         public String getBackendScene() {
@@ -991,10 +1143,24 @@ public class HttpApiApiInfo extends TeaModel {
         }
 
         /**
+         * @return currentRevisionId
+         */
+        public String getCurrentRevisionId() {
+            return this.currentRevisionId;
+        }
+
+        /**
          * @return customDomains
          */
         public java.util.List<HttpApiDomainInfo> getCustomDomains() {
             return this.customDomains;
+        }
+
+        /**
+         * @return deployErrorMessage
+         */
+        public String getDeployErrorMessage() {
+            return this.deployErrorMessage;
         }
 
         /**
@@ -1026,6 +1192,13 @@ public class HttpApiApiInfo extends TeaModel {
         }
 
         /**
+         * @return publishedDomains
+         */
+        public java.util.List<PublishedDomains> getPublishedDomains() {
+            return this.publishedDomains;
+        }
+
+        /**
          * @return serviceConfigs
          */
         public java.util.List<ServiceConfigs> getServiceConfigs() {
@@ -1048,13 +1221,17 @@ public class HttpApiApiInfo extends TeaModel {
 
         public static final class Builder {
             private String alias; 
+            private String apiInstanceId; 
             private String backendScene; 
             private String backendType; 
+            private String currentRevisionId; 
             private java.util.List<HttpApiDomainInfo> customDomains; 
+            private String deployErrorMessage; 
             private String deployStatus; 
             private String environmentId; 
             private GatewayInfo gatewayInfo; 
             private String name; 
+            private java.util.List<PublishedDomains> publishedDomains; 
             private java.util.List<ServiceConfigs> serviceConfigs; 
             private java.util.List<SubDomains> subDomains; 
             private Boolean subDomainsPublished; 
@@ -1064,13 +1241,17 @@ public class HttpApiApiInfo extends TeaModel {
 
             private Builder(Environments model) {
                 this.alias = model.alias;
+                this.apiInstanceId = model.apiInstanceId;
                 this.backendScene = model.backendScene;
                 this.backendType = model.backendType;
+                this.currentRevisionId = model.currentRevisionId;
                 this.customDomains = model.customDomains;
+                this.deployErrorMessage = model.deployErrorMessage;
                 this.deployStatus = model.deployStatus;
                 this.environmentId = model.environmentId;
                 this.gatewayInfo = model.gatewayInfo;
                 this.name = model.name;
+                this.publishedDomains = model.publishedDomains;
                 this.serviceConfigs = model.serviceConfigs;
                 this.subDomains = model.subDomains;
                 this.subDomainsPublished = model.subDomainsPublished;
@@ -1084,6 +1265,17 @@ public class HttpApiApiInfo extends TeaModel {
              */
             public Builder alias(String alias) {
                 this.alias = alias;
+                return this;
+            }
+
+            /**
+             * <p>The API deployment instance ID. This is returned only for REST APIs. Each deployment within the same gateway has a unique ID.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>ai-xxx</p>
+             */
+            public Builder apiInstanceId(String apiInstanceId) {
+                this.apiInstanceId = apiInstanceId;
                 return this;
             }
 
@@ -1110,10 +1302,32 @@ public class HttpApiApiInfo extends TeaModel {
             }
 
             /**
+             * <p>The ID of the API revision used in the current deployment. This parameter is not returned if no revision exists.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>apr-xxx</p>
+             */
+            public Builder currentRevisionId(String currentRevisionId) {
+                this.currentRevisionId = currentRevisionId;
+                return this;
+            }
+
+            /**
              * <p>The custom domain name information.</p>
              */
             public Builder customDomains(java.util.List<HttpApiDomainInfo> customDomains) {
                 this.customDomains = customDomains;
+                return this;
+            }
+
+            /**
+             * <p>The cause of the most recent deployment failure.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>service not found</p>
+             */
+            public Builder deployErrorMessage(String deployErrorMessage) {
+                this.deployErrorMessage = deployErrorMessage;
                 return this;
             }
 
@@ -1140,7 +1354,7 @@ public class HttpApiApiInfo extends TeaModel {
             }
 
             /**
-             * <p>The information about the gateway instance to which the current environment belongs.</p>
+             * <p>The gateway instance information for the current environment.</p>
              */
             public Builder gatewayInfo(GatewayInfo gatewayInfo) {
                 this.gatewayInfo = gatewayInfo;
@@ -1159,7 +1373,15 @@ public class HttpApiApiInfo extends TeaModel {
             }
 
             /**
-             * <p>The existing service configurations.</p>
+             * <p>The domain names actually published in the current deployment. An empty array indicates that no domain names are published. If this parameter is not returned, the domain names cannot be obtained.</p>
+             */
+            public Builder publishedDomains(java.util.List<PublishedDomains> publishedDomains) {
+                this.publishedDomains = publishedDomains;
+                return this;
+            }
+
+            /**
+             * <p>The existing service configuration.</p>
              */
             public Builder serviceConfigs(java.util.List<ServiceConfigs> serviceConfigs) {
                 this.serviceConfigs = serviceConfigs;
@@ -1175,7 +1397,7 @@ public class HttpApiApiInfo extends TeaModel {
             }
 
             /**
-             * <p>Specifies whether to display only the default domain names of the environment that have been successfully published. If this parameter is set to true and no default domain name is returned, it indicates that no default entry point has been published. If this parameter is not returned, the original semantics of candidate domain names for the environment are used.</p>
+             * <p>Specifies whether to display only the default domain names of the environment that are successfully published. If this parameter is set to true and no default domain name is returned, it indicates that no default entry is published. If this parameter is not returned, the original semantics of candidate domain names for the environment apply.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -1419,7 +1641,7 @@ public class HttpApiApiInfo extends TeaModel {
             }
 
             /**
-             * <p>The Ingress class to listen to.</p>
+             * <p>The Ingress class to listen on.</p>
              * 
              * <strong>example:</strong>
              * <p>mse</p>
@@ -1460,7 +1682,7 @@ public class HttpApiApiInfo extends TeaModel {
             }
 
             /**
-             * <p>The watched namespace.</p>
+             * <p>The namespace to watch.</p>
              * 
              * <strong>example:</strong>
              * <p>default</p>
