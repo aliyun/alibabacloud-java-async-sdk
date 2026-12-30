@@ -373,9 +373,6 @@ public class ListCatalogsResponseBody extends TeaModel {
 
             /**
              * <p>The extra information.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>{&quot;networkName&quot;:&quot;hms&quot;,&quot;metastoreUrl&quot;:&quot;thrift://metastore.example.com:9083&quot;}</p>
              */
             public Builder extras(java.util.Map<String, String> extras) {
                 this.extras = extras;

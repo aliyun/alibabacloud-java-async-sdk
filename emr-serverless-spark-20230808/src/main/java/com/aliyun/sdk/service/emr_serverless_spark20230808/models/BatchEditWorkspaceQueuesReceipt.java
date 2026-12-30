@@ -93,7 +93,7 @@ public class BatchEditWorkspaceQueuesReceipt extends TeaModel {
         } 
 
         /**
-         * <p>The target states of these queues are progressively written during the workflow.</p>
+         * <p>这些队列的目标形态会在工作流里被逐步写下去。</p>
          */
         public Builder acceptedQueues(java.util.List<String> acceptedQueues) {
             this.acceptedQueues = acceptedQueues;
@@ -101,7 +101,7 @@ public class BatchEditWorkspaceQueuesReceipt extends TeaModel {
         }
 
         /**
-         * <p>The current values are already equal to the target values, so no write operations are required.</p>
+         * <p>现值已经等于目标值，无需任何写入。</p>
          */
         public Builder skippedQueues(java.util.List<String> skippedQueues) {
             this.skippedQueues = skippedQueues;
@@ -109,7 +109,7 @@ public class BatchEditWorkspaceQueuesReceipt extends TeaModel {
         }
 
         /**
-         * <p>A null value indicates that all queues in this request are already in the target state and no workflow is started (idempotent no-op).</p>
+         * <p>为 null 表示本次请求的全部队列都已经是目标形态，没有起工作流（幂等 no-op）。</p>
          * 
          * <strong>example:</strong>
          * <p>9527</p>
@@ -120,7 +120,7 @@ public class BatchEditWorkspaceQueuesReceipt extends TeaModel {
         }
 
         /**
-         * <p>The workspace ID.</p>
+         * <p>工作空间id。</p>
          * 
          * <strong>example:</strong>
          * <p>w-1234abcd</p>

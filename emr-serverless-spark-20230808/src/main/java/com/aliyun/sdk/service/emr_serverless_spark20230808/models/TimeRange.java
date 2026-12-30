@@ -67,7 +67,7 @@ public class TimeRange extends TeaModel {
         } 
 
         /**
-         * <p>The end time of the time range.</p>
+         * <p>时间范围结束时间。</p>
          * 
          * <strong>example:</strong>
          * <p>1688370894339</p>
@@ -78,7 +78,7 @@ public class TimeRange extends TeaModel {
         }
 
         /**
-         * <p>The start time of the time range.</p>
+         * <p>时间范围开始时间。</p>
          * 
          * <strong>example:</strong>
          * <p>1688370894339</p>

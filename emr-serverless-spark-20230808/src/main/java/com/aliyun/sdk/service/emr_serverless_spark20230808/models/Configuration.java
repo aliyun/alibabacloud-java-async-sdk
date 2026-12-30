@@ -80,7 +80,7 @@ public class Configuration extends TeaModel {
         } 
 
         /**
-         * <p>The name of the configuration file.</p>
+         * <p>The configuration file name.</p>
          * 
          * <strong>example:</strong>
          * <p>common.conf</p>
@@ -91,7 +91,7 @@ public class Configuration extends TeaModel {
         }
 
         /**
-         * <p>The name of the configuration item.</p>
+         * <p>The configuration item name.</p>
          * 
          * <strong>example:</strong>
          * <p>hive.metastore.type</p>
@@ -102,7 +102,7 @@ public class Configuration extends TeaModel {
         }
 
         /**
-         * <p>The value of the configuration item.</p>
+         * <p>The configuration item value.</p>
          * 
          * <strong>example:</strong>
          * <p>USER_RDS</p>

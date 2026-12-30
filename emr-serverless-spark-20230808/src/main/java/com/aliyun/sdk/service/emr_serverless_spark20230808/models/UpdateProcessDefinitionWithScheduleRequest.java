@@ -514,9 +514,6 @@ public class UpdateProcessDefinitionWithScheduleRequest extends Request {
 
         /**
          * <p>The tags.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>{&quot;tagkey&quot;:&quot;tagvalue&quot;}</p>
          */
         public Builder tags(java.util.Map<String, String> tags) {
             String tagsShrink = shrink(tags, "tags", "json");
@@ -1714,9 +1711,6 @@ public class UpdateProcessDefinitionWithScheduleRequest extends Request {
 
             /**
              * <p>The tags.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>{&quot;tagkey&quot;:&quot;tagvalue&quot;}</p>
              */
             public Builder tags(java.util.Map<String, String> tags) {
                 this.tags = tags;

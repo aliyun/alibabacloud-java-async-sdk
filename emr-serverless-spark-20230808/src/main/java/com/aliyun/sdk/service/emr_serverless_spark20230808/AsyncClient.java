@@ -167,6 +167,12 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<DeleteSecretValueResponse> deleteSecretValue(DeleteSecretValueRequest request);
 
     /**
+     * @param request the request parameters of DeleteWorkspace  DeleteWorkspaceRequest
+     * @return DeleteWorkspaceResponse
+     */
+    CompletableFuture<DeleteWorkspaceResponse> deleteWorkspace(DeleteWorkspaceRequest request);
+
+    /**
      * @param request the request parameters of DeleteWorkspaceQueue  DeleteWorkspaceQueueRequest
      * @return DeleteWorkspaceQueueResponse
      */
@@ -288,6 +294,12 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return GetWorkspaceResponse
      */
     CompletableFuture<GetWorkspaceResponse> getWorkspace(GetWorkspaceRequest request);
+
+    /**
+     * @param request the request parameters of GetWorkspaceOperation  GetWorkspaceOperationRequest
+     * @return GetWorkspaceOperationResponse
+     */
+    CompletableFuture<GetWorkspaceOperationResponse> getWorkspaceOperation(GetWorkspaceOperationRequest request);
 
     /**
      * @param request the request parameters of GrantRoleToUsers  GrantRoleToUsersRequest
@@ -428,6 +440,12 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<ListSqlStatementContentsResponse> listSqlStatementContents(ListSqlStatementContentsRequest request);
 
     /**
+     * @param request the request parameters of ListTagResources  ListTagResourcesRequest
+     * @return ListTagResourcesResponse
+     */
+    CompletableFuture<ListTagResourcesResponse> listTagResources(ListTagResourcesRequest request);
+
+    /**
      * @param request the request parameters of ListTemplate  ListTemplateRequest
      * @return ListTemplateResponse
      */
@@ -551,10 +569,22 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<SubmitRayJobResponse> submitRayJob(SubmitRayJobRequest request);
 
     /**
+     * @param request the request parameters of TagResources  TagResourcesRequest
+     * @return TagResourcesResponse
+     */
+    CompletableFuture<TagResourcesResponse> tagResources(TagResourcesRequest request);
+
+    /**
      * @param request the request parameters of TerminateSqlStatement  TerminateSqlStatementRequest
      * @return TerminateSqlStatementResponse
      */
     CompletableFuture<TerminateSqlStatementResponse> terminateSqlStatement(TerminateSqlStatementRequest request);
+
+    /**
+     * @param request the request parameters of UntagResources  UntagResourcesRequest
+     * @return UntagResourcesResponse
+     */
+    CompletableFuture<UntagResourcesResponse> untagResources(UntagResourcesRequest request);
 
     /**
      * @param request the request parameters of UpdateKyuubiService  UpdateKyuubiServiceRequest

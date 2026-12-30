@@ -337,7 +337,7 @@ public class CreateWorkspaceRequest extends Request {
         }
 
         /**
-         * <p>The auto-renewal duration. This parameter is required when the paymentType parameter is set to Pre.</p>
+         * <p>The auto-renewal period. This parameter is required when the paymentType parameter is set to Pre.</p>
          * 
          * <strong>example:</strong>
          * <p>100</p>
@@ -349,7 +349,7 @@ public class CreateWorkspaceRequest extends Request {
         }
 
         /**
-         * <p>The auto-renewal cycle. This parameter is required when the paymentType parameter is set to Pre.</p>
+         * <p>The auto-renewal epoch. This parameter is required when the paymentType parameter is set to Pre.</p>
          * 
          * <strong>example:</strong>
          * <p>month</p>
@@ -373,7 +373,7 @@ public class CreateWorkspaceRequest extends Request {
         }
 
         /**
-         * <p>The client token used to ensure the idempotence of the request.</p>
+         * <p>The client token that is used to ensure idempotence.</p>
          * 
          * <strong>example:</strong>
          * <p>8e6aae2810c8f67229ca70bb31cd****</p>
@@ -442,7 +442,7 @@ public class CreateWorkspaceRequest extends Request {
         }
 
         /**
-         * <p>The unit of the subscription period.</p>
+         * <p>The subscription period.</p>
          * 
          * <strong>example:</strong>
          * <p>1000</p>
@@ -456,8 +456,8 @@ public class CreateWorkspaceRequest extends Request {
         /**
          * <p>The billing method of the instance. Valid values:</p>
          * <ul>
-         * <li>PayAsYouGo: pay-as-you-go</li>
-         * <li>Pre: subscription</li>
+         * <li>PayAsYouGo: pay-as-you-go.</li>
+         * <li>Pre: subscription.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -470,7 +470,7 @@ public class CreateWorkspaceRequest extends Request {
         }
 
         /**
-         * <p>Supported only for subscription instances. Use the voucher option ID returned by the price inquiry API. To not use a voucher, pass youhuiquan_promotion_option_id_for_blank. If this parameter is omitted, the previous calling behavior is maintained.</p>
+         * <p>This parameter is supported only when you create a subscription instance. Use the voucher option ID returned by the price inquiry API. To not use a voucher, set this parameter to youhuiquan_promotion_option_id_for_blank. If this parameter is omitted, the previous call behavior is maintained.</p>
          * 
          * <strong>example:</strong>
          * <p>youhuiquan_promotion_option_id_for_blank</p>
@@ -619,7 +619,7 @@ public class CreateWorkspaceRequest extends Request {
             } 
 
             /**
-             * <p>The maximum resource limit for the workspace.</p>
+             * <p>The resource limit of the workspace.</p>
              * 
              * <strong>example:</strong>
              * <p>1000</p>

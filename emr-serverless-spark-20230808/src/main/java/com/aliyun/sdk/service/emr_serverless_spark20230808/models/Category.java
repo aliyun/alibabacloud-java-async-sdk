@@ -152,11 +152,7 @@ public class Category extends TeaModel {
         } 
 
         /**
-         * <p>The ID of the folder.</p>
          * <p>This parameter is required.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>w-d8********</p>
          */
         public Builder bizId(String bizId) {
             this.bizId = bizId;
@@ -164,11 +160,7 @@ public class Category extends TeaModel {
         }
 
         /**
-         * <p>The UID of the creator.</p>
          * <p>This parameter is required.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>150978934701****</p>
          */
         public Builder creator(Long creator) {
             this.creator = creator;
@@ -176,11 +168,7 @@ public class Category extends TeaModel {
         }
 
         /**
-         * <p>The creation time.</p>
          * <p>This parameter is required.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>2025-03-10T02:02:41.000+00:00</p>
          */
         public Builder gmtCreated(String gmtCreated) {
             this.gmtCreated = gmtCreated;
@@ -188,11 +176,7 @@ public class Category extends TeaModel {
         }
 
         /**
-         * <p>The last updated time.</p>
          * <p>This parameter is required.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>2025-03-10T02:02:41.000+00:00</p>
          */
         public Builder gmtModified(String gmtModified) {
             this.gmtModified = gmtModified;
@@ -200,11 +184,7 @@ public class Category extends TeaModel {
         }
 
         /**
-         * <p>The UID of the last updater.</p>
          * <p>This parameter is required.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>150978934701****</p>
          */
         public Builder modifier(Long modifier) {
             this.modifier = modifier;
@@ -212,11 +192,7 @@ public class Category extends TeaModel {
         }
 
         /**
-         * <p>The name of the folder.</p>
          * <p>This parameter is required.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>name</p>
          */
         public Builder name(String name) {
             this.name = name;
@@ -224,10 +200,7 @@ public class Category extends TeaModel {
         }
 
         /**
-         * <p>The ID of the parent folder.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>w-d6********</p>
+         * parentBizId.
          */
         public Builder parentBizId(String parentBizId) {
             this.parentBizId = parentBizId;
@@ -235,11 +208,7 @@ public class Category extends TeaModel {
         }
 
         /**
-         * <p>The type of the folder.</p>
          * <p>This parameter is required.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>TASK</p>
          */
         public Builder type(String type) {
             this.type = type;

@@ -430,7 +430,10 @@ public class CacheCluster extends TeaModel {
         }
 
         /**
-         * extra.
+         * <p>The additional metadata, represented as a JSON string.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>{&quot;extraInfoKey&quot;:&quot;extraInfoValue&quot;}</p>
          */
         public Builder extra(String extra) {
             this.extra = extra;

@@ -69,7 +69,7 @@ public class SparkConf extends TeaModel {
         } 
 
         /**
-         * <p>The key of the SparkConf object.</p>
+         * <p>The Spark Conf configuration key.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -81,7 +81,7 @@ public class SparkConf extends TeaModel {
         }
 
         /**
-         * <p>The value of the SparkConf object.</p>
+         * <p>The Spark Conf configuration value.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

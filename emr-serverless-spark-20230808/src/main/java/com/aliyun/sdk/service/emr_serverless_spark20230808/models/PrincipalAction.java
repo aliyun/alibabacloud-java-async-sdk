@@ -67,10 +67,7 @@ public class PrincipalAction extends TeaModel {
         } 
 
         /**
-         * <p>The action ARN.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>acs:emr::workspaceId:action/create_queue</p>
+         * actionArn.
          */
         public Builder actionArn(String actionArn) {
             this.actionArn = actionArn;
@@ -78,10 +75,7 @@ public class PrincipalAction extends TeaModel {
         }
 
         /**
-         * <p>The principal ARN.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>acs:emr::workspaceId:user/23759369154162****</p>
+         * principalArn.
          */
         public Builder principalArn(String principalArn) {
             this.principalArn = principalArn;
