@@ -67,7 +67,7 @@ public class ApplyAlertRuleTemplateResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The application result of the alert rule template. For synchronous execution, this includes rule processing statistics, processing details, and information about successfully applied templates.</p>
+         * <p>The application result of the alert rule template. When executed synchronously, this includes the rule processing statistics, processing details, and information about the successfully applied templates.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -75,7 +75,7 @@ public class ApplyAlertRuleTemplateResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Id of the request</p>
+         * <p>The unique identifier of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>18A2B3C4-123A-4B56-8C90-00ABCDEF0123</p>
@@ -233,7 +233,7 @@ public class ApplyAlertRuleTemplateResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The list of template information corresponding to the successfully created or updated alert rules. This list is empty if no rules are successfully created or updated.</p>
+             * <p>The list of template information corresponding to the alert rules that are successfully created or updated. This list is empty when no rules are successfully created or updated.</p>
              */
             public Builder data(java.util.List<AlertRuleTemplate> data) {
                 this.data = data;
@@ -241,7 +241,7 @@ public class ApplyAlertRuleTemplateResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of alert rules that failed to be applied.</p>
+             * <p>The number of alert rules that fail to be applied.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -260,7 +260,7 @@ public class ApplyAlertRuleTemplateResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of alert rules skipped during the current processing.</p>
+             * <p>The number of alert rules that are skipped during the current processing.</p>
              * 
              * <strong>example:</strong>
              * <p>0</p>
@@ -271,7 +271,7 @@ public class ApplyAlertRuleTemplateResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of successfully created alert rules.</p>
+             * <p>The number of alert rules that are successfully created.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>

@@ -207,7 +207,7 @@ public class GetLicenseKeyResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The description of the purpose of the access credential. If not specified, null is returned.</p>
+             * <p>The description of the access credential. If not specified, null is returned.</p>
              * 
              * <strong>example:</strong>
              * <p>Application access credential</p>
@@ -218,7 +218,7 @@ public class GetLicenseKeyResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the access credential is the default credential.</p>
+             * <p>Indicates whether the access credential is the default one.</p>
              */
             public Builder isDefault(Boolean isDefault) {
                 this.isDefault = isDefault;
@@ -248,7 +248,7 @@ public class GetLicenseKeyResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The last modified time.</p>
+             * <p>The last update time.</p>
              * 
              * <strong>example:</strong>
              * <p>2026-12-01T08:00:00.000Z</p>

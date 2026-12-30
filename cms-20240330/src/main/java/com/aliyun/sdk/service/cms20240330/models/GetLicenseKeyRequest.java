@@ -102,7 +102,7 @@ public class GetLicenseKeyRequest extends Request {
         }
 
         /**
-         * <p>The name of the access credential. The name is case-sensitive. It must be 1 to 32 characters in length and can contain only letters, digits, underscores (_), and hyphens (-).</p>
+         * <p>The name of the access credential. The name is case-sensitive and must be 1 to 32 characters in length. It can contain only letters, digits, underscores (_), and hyphens (-).</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

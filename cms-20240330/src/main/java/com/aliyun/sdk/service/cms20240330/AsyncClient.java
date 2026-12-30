@@ -122,6 +122,12 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<CreateAlertRuleResponse> createAlertRule(CreateAlertRuleRequest request);
 
     /**
+     * @param request the request parameters of CreateAlertRuleTemplate  CreateAlertRuleTemplateRequest
+     * @return CreateAlertRuleTemplateResponse
+     */
+    CompletableFuture<CreateAlertRuleTemplateResponse> createAlertRuleTemplate(CreateAlertRuleTemplateRequest request);
+
+    /**
      * <b>description</b> :
      * <p>Creates a webhook notification recipient.</p>
      * 
@@ -252,8 +258,8 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>A workspace can retain up to 10 valid collection credentials at the same time. When you use this feature for the first time, if no credential has ever been registered in the workspace, create <code>system_initial</code> first. If the initial credential has been deleted, you can still create credentials with other names.
-     * Only the request ID is returned after a successful creation. Call <code>GetLicenseKey</code> to obtain the credential value. If the request times out, call <code>ListLicenseKeys</code> to verify the creation result first to avoid duplicate creation.</p>
+     * <p>A workspace can retain up to 10 valid collection credentials at the same time. When you use this feature for the first time, if no credentials have been registered in the workspace, create system_initial first. If the initial credential has been deleted, you can still create credentials with other names.
+     * Only the request ID is returned after the credential is created. Call GetLicenseKey to obtain the credential value. If the request times out, call ListLicenseKeys to verify the creation result and avoid duplicate creation.</p>
      * 
      * @param request the request parameters of CreateLicenseKey  CreateLicenseKeyRequest
      * @return CreateLicenseKeyResponse
@@ -477,6 +483,12 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<DeleteAlertRobotsResponse> deleteAlertRobots(DeleteAlertRobotsRequest request);
 
     /**
+     * @param request the request parameters of DeleteAlertRuleTemplate  DeleteAlertRuleTemplateRequest
+     * @return DeleteAlertRuleTemplateResponse
+     */
+    CompletableFuture<DeleteAlertRuleTemplateResponse> deleteAlertRuleTemplate(DeleteAlertRuleTemplateRequest request);
+
+    /**
      * @param request the request parameters of DeleteAlertRules  DeleteAlertRulesRequest
      * @return DeleteAlertRulesResponse
      */
@@ -610,8 +622,8 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p><em>Before deleting the credential, switch all collection agents that use this credential to another valid credential and verify that data reporting is normal.</em>* After the deletion takes effect, collection agents that use the original credential fail authentication.
-     * A workspace must retain at least one valid credential. If the default credential is deleted, the system sets the earliest created valid credential among the remaining ones as the default credential. You can call <code>ListLicenseKeys</code> to check <code>isDefault</code>.</p>
+     * <p><em>Before deleting the credential, switch all collection agents that use this credential to another valid credential and confirm that data reporting is normal.</em>* After the deletion takes effect, collection agents that use the original credential will fail authentication.
+     * A workspace must retain at least one valid credential. If the default credential is deleted, the system sets the earliest created credential among the remaining valid credentials as the default credential. You can call <code>ListLicenseKeys</code> to check the <code>isDefault</code> field.</p>
      * 
      * @param request the request parameters of DeleteLicenseKey  DeleteLicenseKeyRequest
      * @return DeleteLicenseKeyResponse
@@ -1060,7 +1072,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>获取Addon的指标信息。</p>
+     * <p>Retrieves the metric information of an add-on.</p>
      * 
      * @param request the request parameters of GetAddonMetrics  GetAddonMetricsRequest
      * @return GetAddonMetricsResponse
@@ -1293,7 +1305,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>The credential name is case-sensitive. If the credential does not exist or has been deleted, the API operation returns <code>NotFound.LicenseKey</code>.
+     * <p>The credential name is case-sensitive. If the credential does not exist or has been deleted, the API returns <code>NotFound.LicenseKey</code>.
      * <strong>The <code>licenseKey</code> in the response is the plaintext credential.</strong> Keep it secure and avoid exposing it in logs, screenshots, and tickets. To view only the credential name and default status, call <code>ListLicenseKeys</code>.</p>
      * 
      * @param request the request parameters of GetLicenseKey  GetLicenseKeyRequest
@@ -1628,6 +1640,12 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<ListAlertRobotsResponse> listAlertRobots(ListAlertRobotsRequest request);
 
     /**
+     * @param request the request parameters of ListAlertRuleTemplate  ListAlertRuleTemplateRequest
+     * @return ListAlertRuleTemplateResponse
+     */
+    CompletableFuture<ListAlertRuleTemplateResponse> listAlertRuleTemplate(ListAlertRuleTemplateRequest request);
+
+    /**
      * @param request the request parameters of ListAlertRuleTemplates  ListAlertRuleTemplatesRequest
      * @return ListAlertRuleTemplatesResponse
      */
@@ -1914,8 +1932,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Returns valid credentials in ascending order of creation time. A credential with <code>isDefault</code> set to <code>true</code> is the current default credential.
-     * Omit <code>nextToken</code> for the first query. If the response contains a non-empty <code>nextToken</code>, pass the value as is in the next request and keep the workspace and region unchanged. An empty <code>nextToken</code> indicates that the last page has been returned.</p>
+     * <p>Returns valid credentials in ascending order of creation time. A credential with <code>isDefault</code> set to <code>true</code> is the current default credential. Omit <code>nextToken</code> for the first query. If the response contains a non-empty <code>nextToken</code>, pass the value as is in the next request, and keep the workspace and region unchanged. An empty <code>nextToken</code> indicates that the last page has been returned.</p>
      * 
      * @param request the request parameters of ListLicenseKeys  ListLicenseKeysRequest
      * @return ListLicenseKeysResponse
@@ -2390,6 +2407,12 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return UpdateAlertRuleResponse
      */
     CompletableFuture<UpdateAlertRuleResponse> updateAlertRule(UpdateAlertRuleRequest request);
+
+    /**
+     * @param request the request parameters of UpdateAlertRuleTemplate  UpdateAlertRuleTemplateRequest
+     * @return UpdateAlertRuleTemplateResponse
+     */
+    CompletableFuture<UpdateAlertRuleTemplateResponse> updateAlertRuleTemplate(UpdateAlertRuleTemplateRequest request);
 
     /**
      * @param request the request parameters of UpdateAlertRuleTemplateArmsSync  UpdateAlertRuleTemplateArmsSyncRequest

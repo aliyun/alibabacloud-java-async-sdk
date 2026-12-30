@@ -41,9 +41,6 @@ public class CloudLensSubscription extends TeaModel {
     @com.aliyun.core.annotation.NameInMap("regionId")
     private String regionId;
 
-    @com.aliyun.core.annotation.NameInMap("scope")
-    private String scope;
-
     @com.aliyun.core.annotation.NameInMap("source")
     private String source;
 
@@ -65,7 +62,6 @@ public class CloudLensSubscription extends TeaModel {
         this.ownerInstanceId = builder.ownerInstanceId;
         this.product = builder.product;
         this.regionId = builder.regionId;
-        this.scope = builder.scope;
         this.source = builder.source;
         this.status = builder.status;
         this.subscriptionId = builder.subscriptionId;
@@ -141,13 +137,6 @@ public class CloudLensSubscription extends TeaModel {
     }
 
     /**
-     * @return scope
-     */
-    public String getScope() {
-        return this.scope;
-    }
-
-    /**
      * @return source
      */
     public String getSource() {
@@ -184,7 +173,6 @@ public class CloudLensSubscription extends TeaModel {
         private String ownerInstanceId; 
         private String product; 
         private String regionId; 
-        private String scope; 
         private String source; 
         private String status; 
         private String subscriptionId; 
@@ -202,7 +190,6 @@ public class CloudLensSubscription extends TeaModel {
             this.ownerInstanceId = model.ownerInstanceId;
             this.product = model.product;
             this.regionId = model.regionId;
-            this.scope = model.scope;
             this.source = model.source;
             this.status = model.status;
             this.subscriptionId = model.subscriptionId;
@@ -270,14 +257,6 @@ public class CloudLensSubscription extends TeaModel {
          */
         public Builder regionId(String regionId) {
             this.regionId = regionId;
-            return this;
-        }
-
-        /**
-         * scope.
-         */
-        public Builder scope(String scope) {
-            this.scope = scope;
             return this;
         }
 

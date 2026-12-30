@@ -93,7 +93,7 @@ public class ListLicenseKeysResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The list of access credential metadata in the workspace, excluding the credential plaintext.</p>
+         * <p>The list of collection credential metadata in the workspace. The plaintext of the credentials is not included.</p>
          */
         public Builder data(java.util.List<Data> data) {
             this.data = data;
@@ -101,7 +101,7 @@ public class ListLicenseKeysResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The maximum number of results per page.</p>
+         * <p>The maximum number of results to return per page.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -112,7 +112,7 @@ public class ListLicenseKeysResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The next page token.</p>
+         * <p>The token for the next page.</p>
          * 
          * <strong>example:</strong>
          * <p>fe39a2c1b00f4a0eb7ba4f81d983165d27809294417b4b488f4f099220d31f60</p>
@@ -231,7 +231,7 @@ public class ListLicenseKeysResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The creation time.</p>
+             * <p>The time when the credential was created.</p>
              * 
              * <strong>example:</strong>
              * <p>2026-12-01T08:00:00.000Z</p>
@@ -242,10 +242,10 @@ public class ListLicenseKeysResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The description of the purpose of the access credential. If not specified, null is returned.</p>
+             * <p>The description of the collection credential. If no description is provided, null is returned.</p>
              * 
              * <strong>example:</strong>
-             * <p>Application access credential</p>
+             * <p>Application collection credential</p>
              */
             public Builder description(String description) {
                 this.description = description;
@@ -253,7 +253,7 @@ public class ListLicenseKeysResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the access credential is the default credential.</p>
+             * <p>Indicates whether the credential is the default collection credential.</p>
              */
             public Builder isDefault(Boolean isDefault) {
                 this.isDefault = isDefault;
@@ -261,7 +261,7 @@ public class ListLicenseKeysResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The name of the access credential. The name is case-sensitive and must be 1 to 32 characters in length.</p>
+             * <p>The name of the collection credential. The name is case-sensitive and must be 1 to 32 characters in length.</p>
              * 
              * <strong>example:</strong>
              * <p>prod01</p>
@@ -272,7 +272,7 @@ public class ListLicenseKeysResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The last modified time.</p>
+             * <p>The time when the credential was last modified.</p>
              * 
              * <strong>example:</strong>
              * <p>2026-12-01T08:00:00.000Z</p>

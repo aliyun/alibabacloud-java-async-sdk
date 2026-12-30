@@ -67,7 +67,7 @@ public class GetAddonMetricsResponseBody extends TeaModel {
         } 
 
         /**
-         * groups.
+         * <p>The list of metric groups for the add-on.</p>
          */
         public Builder groups(java.util.List<Groups> groups) {
             this.groups = groups;
@@ -75,7 +75,10 @@ public class GetAddonMetricsResponseBody extends TeaModel {
         }
 
         /**
-         * requestId.
+         * <p>Id of the request</p>
+         * 
+         * <strong>example:</strong>
+         * <p>264C3E89-XXXX-XXXX-XXXX-CE9C2196C7DC</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -154,7 +157,10 @@ public class GetAddonMetricsResponseBody extends TeaModel {
             } 
 
             /**
-             * description.
+             * <p>The description of the group label.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Application ID</p>
              */
             public Builder description(String description) {
                 this.description = description;
@@ -162,7 +168,10 @@ public class GetAddonMetricsResponseBody extends TeaModel {
             }
 
             /**
-             * key.
+             * <p>The key of the group label.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>appId</p>
              */
             public Builder key(String key) {
                 this.key = key;
@@ -170,7 +179,10 @@ public class GetAddonMetricsResponseBody extends TeaModel {
             }
 
             /**
-             * source.
+             * <p>The source identifier of the group label. This field is returned when the source value is not empty and is omitted when the value is empty.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>console</p>
              */
             public Builder source(String source) {
                 this.source = source;
@@ -250,7 +262,10 @@ public class GetAddonMetricsResponseBody extends TeaModel {
             } 
 
             /**
-             * description.
+             * <p>The description.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Application ID</p>
              */
             public Builder description(String description) {
                 this.description = description;
@@ -258,7 +273,10 @@ public class GetAddonMetricsResponseBody extends TeaModel {
             }
 
             /**
-             * key.
+             * <p>The key of the metric label.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>appId</p>
              */
             public Builder key(String key) {
                 this.key = key;
@@ -266,7 +284,10 @@ public class GetAddonMetricsResponseBody extends TeaModel {
             }
 
             /**
-             * source.
+             * <p>The business source.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>user</p>
              */
             public Builder source(String source) {
                 this.source = source;
@@ -372,7 +393,10 @@ public class GetAddonMetricsResponseBody extends TeaModel {
             } 
 
             /**
-             * description.
+             * <p>The description.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Task execution duration</p>
              */
             public Builder description(String description) {
                 this.description = description;
@@ -380,7 +404,7 @@ public class GetAddonMetricsResponseBody extends TeaModel {
             }
 
             /**
-             * labels.
+             * <p>The list of label definitions for the metric.</p>
              */
             public Builder labels(java.util.List<MetricsLabels> labels) {
                 this.labels = labels;
@@ -388,7 +412,10 @@ public class GetAddonMetricsResponseBody extends TeaModel {
             }
 
             /**
-             * metric.
+             * <p>The name of the metric.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>job_cost_time</p>
              */
             public Builder metric(String metric) {
                 this.metric = metric;
@@ -396,7 +423,10 @@ public class GetAddonMetricsResponseBody extends TeaModel {
             }
 
             /**
-             * type.
+             * <p>The metric type, such as <code>Counter</code> or <code>Gauge</code>.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Gauge</p>
              */
             public Builder type(String type) {
                 this.type = type;
@@ -404,7 +434,10 @@ public class GetAddonMetricsResponseBody extends TeaModel {
             }
 
             /**
-             * unit.
+             * <p>The unit.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>s</p>
              */
             public Builder unit(String unit) {
                 this.unit = unit;
@@ -484,7 +517,10 @@ public class GetAddonMetricsResponseBody extends TeaModel {
             } 
 
             /**
-             * group.
+             * <p>The name of the metric group.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>app_overview</p>
              */
             public Builder group(String group) {
                 this.group = group;
@@ -492,7 +528,7 @@ public class GetAddonMetricsResponseBody extends TeaModel {
             }
 
             /**
-             * labels.
+             * <p>The list of label definitions for the metric group.</p>
              */
             public Builder labels(java.util.List<Labels> labels) {
                 this.labels = labels;
@@ -500,7 +536,7 @@ public class GetAddonMetricsResponseBody extends TeaModel {
             }
 
             /**
-             * metrics.
+             * <p>The list of metrics in the group.</p>
              */
             public Builder metrics(java.util.List<Metrics> metrics) {
                 this.metrics = metrics;

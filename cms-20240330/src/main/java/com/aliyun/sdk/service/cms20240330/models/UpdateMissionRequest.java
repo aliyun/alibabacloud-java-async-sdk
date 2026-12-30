@@ -189,7 +189,7 @@ public class UpdateMissionRequest extends Request {
         } 
 
         /**
-         * <p>The name of the long-term mission to update. The name must start with a lowercase letter or a digit, and can contain lowercase letters, digits, hyphens, and underscores. It can be up to 64 characters in length.</p>
+         * <p>The name of the long-term task to update. The name must start with a lowercase letter or a digit and can contain lowercase letters, digits, hyphens, and underscores. It can be up to 64 characters in length.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -202,7 +202,7 @@ public class UpdateMissionRequest extends Request {
         }
 
         /**
-         * <p>The execution blueprints of the long-term mission. You can configure cron-based scheduled triggers and event-based triggers. When passed, the blueprint list is updated based on the submitted list, and existing blueprints retain their original trigger types.</p>
+         * <p>The execution blueprint for long-running tasks. You can configure cron-based scheduled triggers and event triggers. When this parameter is specified, the blueprints are updated based on the submitted list, and existing blueprints retain their original trigger types.</p>
          */
         public Builder blueprint(Blueprint blueprint) {
             this.putBodyParameter("blueprint", blueprint);
@@ -211,7 +211,7 @@ public class UpdateMissionRequest extends Request {
         }
 
         /**
-         * <p>The runtime configuration of the long-term mission, including the execution plan, model configuration, and custom configuration. Omitted configuration sub-fields retain their original values.</p>
+         * <p>The runtime configuration of the mission, including the execution plan, model configuration, and custom configuration. Omitted configuration sub-fields retain their original values.</p>
          */
         public Builder configuration(Configuration configuration) {
             this.putBodyParameter("configuration", configuration);
@@ -220,7 +220,7 @@ public class UpdateMissionRequest extends Request {
         }
 
         /**
-         * <p>The description of the long-term mission, which can summarize the mission objectives and inspection content.</p>
+         * <p>The description of the mission, which can summarize the mission objectives and inspection content.</p>
          * 
          * <strong>example:</strong>
          * <p>Check the error rate and response latency of core services every hour, and summarize exceptions</p>
@@ -232,7 +232,7 @@ public class UpdateMissionRequest extends Request {
         }
 
         /**
-         * <p>The name of the digital employee currently bound to the long-term mission. Specify the original bound name to retain the binding during the update.</p>
+         * <p>The name of the digital employee currently bound to the mission. Enter the original bound name to retain the binding during the update.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -245,7 +245,7 @@ public class UpdateMissionRequest extends Request {
         }
 
         /**
-         * <p>The display name of the long-term mission.</p>
+         * <p>The display name of the mission.</p>
          * 
          * <strong>example:</strong>
          * <p>Hourly service inspection</p>
@@ -257,7 +257,7 @@ public class UpdateMissionRequest extends Request {
         }
 
         /**
-         * <p>The enablement status of the long-term task. Set to <code>true</code> to enable or <code>false</code> to disable. The setting is synchronized to subordinate blueprints. If omitted, the existing status is retained.</p>
+         * <p>The enabled status of the long-term task. Set to <code>true</code> to enable or <code>false</code> to disable. The settings are synchronized to the subordinate blueprints. If omitted, the existing enabled status is retained.</p>
          */
         public Builder enabled(Boolean enabled) {
             this.putBodyParameter("enabled", enabled);
@@ -266,7 +266,7 @@ public class UpdateMissionRequest extends Request {
         }
 
         /**
-         * <p>The notification settings for long-term tasks. You can specify CloudMonitor notification recipient IDs and the receiving targets for instant messaging connectors.</p>
+         * <p>The notification settings for long-term nodes. You can specify CloudMonitor Notification Recipient IDs and the accept targets of instant messaging connectors.</p>
          */
         public Builder notification(Notification notification) {
             this.putBodyParameter("notification", notification);
@@ -275,7 +275,7 @@ public class UpdateMissionRequest extends Request {
         }
 
         /**
-         * <p>The notification policy for the long-term task, including the routing region, workspace, and instant messaging notification channels for human intervention.</p>
+         * <p>The notification policy for long-term nodes, including the routing region, workspace, and instant messaging notification channels for human-in-the-loop (HIL) interventions.</p>
          */
         public Builder notificationPolicy(NotificationPolicy notificationPolicy) {
             this.putBodyParameter("notificationPolicy", notificationPolicy);
@@ -284,7 +284,7 @@ public class UpdateMissionRequest extends Request {
         }
 
         /**
-         * <p>The custom variables at the long-term task level. The variables are represented as a JSON object with string values. The original variables of the task are retained during updates.</p>
+         * <p>The custom variables at the long-term task level. Represented as a JSON object, where variable values are strings. The original variables of the task are retained during updates.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;workspace&quot;:&quot;ws&quot;}</p>
@@ -485,7 +485,10 @@ public class UpdateMissionRequest extends Request {
             } 
 
             /**
-             * <p>Reserved. The concurrent execution policy of the calendar-based blueprint.</p>
+             * <p>Reserved. The concurrent execution policy of the calendar-triggered blueprint.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>skip</p>
              */
             public Builder concurrencyPolicy(String concurrencyPolicy) {
                 this.concurrencyPolicy = concurrencyPolicy;
@@ -494,6 +497,9 @@ public class UpdateMissionRequest extends Request {
 
             /**
              * <p>Reserved. The trigger delay for the calendar schedule, in seconds.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>60</p>
              */
             public Builder delay(Integer delay) {
                 this.delay = delay;
@@ -501,7 +507,10 @@ public class UpdateMissionRequest extends Request {
             }
 
             /**
-             * <p>Reserved. The description of the calendar-based blueprint.</p>
+             * <p>Reserved. The description of the calendar-triggered blueprint.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Summarize the error rate of core services every day</p>
              */
             public Builder description(String description) {
                 this.description = description;
@@ -509,7 +518,10 @@ public class UpdateMissionRequest extends Request {
             }
 
             /**
-             * <p>Reserved. The display name of the calendar-based blueprint.</p>
+             * <p>Reserved. The display name of the calendar-triggered blueprint.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Calendar inspection</p>
              */
             public Builder displayName(String displayName) {
                 this.displayName = displayName;
@@ -517,7 +529,10 @@ public class UpdateMissionRequest extends Request {
             }
 
             /**
-             * <p>Reserved. The unique identifier of the calendar-based blueprint in the long-term mission.</p>
+             * <p>Reserved. The unique identifier of the calendar-triggered blueprint in the mission.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>calendar-daily-check</p>
              */
             public Builder id(String id) {
                 this.id = id;
@@ -525,7 +540,10 @@ public class UpdateMissionRequest extends Request {
             }
 
             /**
-             * <p>Reserved. The scheduling priority of the calendar-based blueprint.</p>
+             * <p>Reserved. The scheduling priority of the calendar-triggered blueprint.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>2</p>
              */
             public Builder priority(Integer priority) {
                 this.priority = priority;
@@ -533,7 +551,10 @@ public class UpdateMissionRequest extends Request {
             }
 
             /**
-             * <p>Reserved. The execution instruction passed to the digital employee when the calendar trigger is fired.</p>
+             * <p>Reserved. The execution instruction passed to the digital employee when the calendar trigger fires.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Check the error logs of core services and summarize exceptions</p>
              */
             public Builder prompt(String prompt) {
                 this.prompt = prompt;
@@ -542,6 +563,9 @@ public class UpdateMissionRequest extends Request {
 
             /**
              * <p>Reserved. The iCalendar recurrence rule expression for the calendar trigger.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>FREQ=DAILY</p>
              */
             public Builder rrule(String rrule) {
                 this.rrule = rrule;
@@ -558,6 +582,9 @@ public class UpdateMissionRequest extends Request {
 
             /**
              * <p>Reserved. The time zone offset for the calendar schedule, in the <code>±HHMM</code> format.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>+0800</p>
              */
             public Builder timeZone(String timeZone) {
                 this.timeZone = timeZone;
@@ -566,6 +593,9 @@ public class UpdateMissionRequest extends Request {
 
             /**
              * <p>Reserved. The execution timeout setting for a single calendar schedule, in seconds.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>600</p>
              */
             public Builder timeoutSeconds(Integer timeoutSeconds) {
                 this.timeoutSeconds = timeoutSeconds;
@@ -573,7 +603,10 @@ public class UpdateMissionRequest extends Request {
             }
 
             /**
-             * <p>Reserved. The custom variables passed to the calendar-based blueprint. The variables are represented as a JSON object, and the variable values are strings.</p>
+             * <p>Reserved. The custom variables passed to the calendar blueprint. Use a JSON object to represent the variables, where the values are strings.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>{&quot;reportFormat&quot;:&quot;summary&quot;}</p>
              */
             public Builder variables(java.util.Map<String, ?> variables) {
                 this.variables = variables;
@@ -770,7 +803,7 @@ public class UpdateMissionRequest extends Request {
             } 
 
             /**
-             * <p>The concurrent execution policy when cron triggers overlap. <code>skip</code> indicates that the current trigger is skipped, and <code>queue</code> indicates that the trigger is queued.</p>
+             * <p>The concurrent execution policy when cron triggers overlap. <code>skip</code> indicates skipping the current trigger, and <code>queue</code> indicates queuing.</p>
              * 
              * <strong>example:</strong>
              * <p>queue</p>
@@ -825,7 +858,7 @@ public class UpdateMissionRequest extends Request {
             }
 
             /**
-             * <p>The identifier of the cron-based blueprint. The blueprint identifier must be unique within the same long-term mission.</p>
+             * <p>The identifier of the cron-based blueprint. The blueprint identifier must be unique within the same mission.</p>
              * 
              * <strong>example:</strong>
              * <p>cron-hourly-check</p>
@@ -836,7 +869,7 @@ public class UpdateMissionRequest extends Request {
             }
 
             /**
-             * <p>The scheduling priority of the cron task.</p>
+             * <p>The scheduling priority of the cron-triggered task.</p>
              * 
              * <strong>example:</strong>
              * <p>2</p>
@@ -847,7 +880,7 @@ public class UpdateMissionRequest extends Request {
             }
 
             /**
-             * <p>The execution instruction passed to the digital employee when the cron trigger is fired.</p>
+             * <p>The execution instruction passed to the digital employee when the cron trigger fires.</p>
              * 
              * <strong>example:</strong>
              * <p>Summarize the service error logs from the last hour and output an exception summary</p>
@@ -888,7 +921,7 @@ public class UpdateMissionRequest extends Request {
             }
 
             /**
-             * <p>The custom variables passed to the cron task. The variables are represented as a JSON object, and the variable values are strings.</p>
+             * <p>The custom variables passed to the cron task. Use a JSON object to represent the variables, where the values are strings.</p>
              * 
              * <strong>example:</strong>
              * <p>{&quot;region&quot;:&quot;cn-hangzhou&quot;}</p>
@@ -1125,7 +1158,7 @@ public class UpdateMissionRequest extends Request {
             }
 
             /**
-             * <p>The debounce window for event aggregation, in seconds. Events within the window are aggregated before triggering a task.</p>
+             * <p>The aggregation debounce window for events, in seconds. Events within the window are aggregated before triggering a task.</p>
              * 
              * <strong>example:</strong>
              * <p>60</p>
@@ -1136,7 +1169,7 @@ public class UpdateMissionRequest extends Request {
             }
 
             /**
-             * <p>The description of the event-based blueprint.</p>
+             * <p>The description of the event-triggered blueprint.</p>
              * 
              * <strong>example:</strong>
              * <p>Generate an analysis summary when an error event occurs in core services</p>
@@ -1147,7 +1180,7 @@ public class UpdateMissionRequest extends Request {
             }
 
             /**
-             * <p>The display name of the event-based blueprint.</p>
+             * <p>The display name of the event-triggered blueprint.</p>
              * 
              * <strong>example:</strong>
              * <p>Service error event analysis</p>
@@ -1158,7 +1191,7 @@ public class UpdateMissionRequest extends Request {
             }
 
             /**
-             * <p>The identifier of the event-based blueprint. The blueprint identifier must be unique within the same long-term mission.</p>
+             * <p>The identifier of the event-triggered blueprint. The blueprint identifier must be unique within the same mission.</p>
              * 
              * <strong>example:</strong>
              * <p>event-error-check</p>
@@ -1169,7 +1202,7 @@ public class UpdateMissionRequest extends Request {
             }
 
             /**
-             * <p>The name of the SLS Logstore for the custom event source, provided in pairs with <code>project</code>. When updating an existing event-based blueprint, the original Logstore is retained.</p>
+             * <p>The name of the SLS Logstore for the custom event source, provided in pairs with <code>project</code>. The original Logstore is retained when updating an existing event blueprint.</p>
              * 
              * <strong>example:</strong>
              * <p>test-logstore</p>
@@ -1180,7 +1213,7 @@ public class UpdateMissionRequest extends Request {
             }
 
             /**
-             * <p>The maximum number of concurrent tasks allowed for the event-based blueprint under the <code>skip</code> policy. When this concurrency limit is reached, new triggers are skipped.</p>
+             * <p>The maximum number of concurrent tasks allowed for the event blueprint under the <code>skip</code> policy. New triggers are skipped when this concurrency limit is reached.</p>
              * 
              * <strong>example:</strong>
              * <p>10</p>
@@ -1191,7 +1224,7 @@ public class UpdateMissionRequest extends Request {
             }
 
             /**
-             * <p>The scheduling priority of the event task.</p>
+             * <p>The scheduling priority of the event-triggered task.</p>
              * 
              * <strong>example:</strong>
              * <p>3</p>
@@ -1202,7 +1235,7 @@ public class UpdateMissionRequest extends Request {
             }
 
             /**
-             * <p>The name of the Simple Log Service (SLS) project for the custom event source, provided in pairs with <code>logstore</code>. When updating an existing event-based blueprint, the original project is retained.</p>
+             * <p>The name of the Simple Log Service (SLS) project for the custom event source, provided in pairs with <code>logstore</code>. The original project is retained when updating an existing event blueprint.</p>
              * 
              * <strong>example:</strong>
              * <p>test-project</p>
@@ -1213,7 +1246,7 @@ public class UpdateMissionRequest extends Request {
             }
 
             /**
-             * <p>The execution instruction passed to the digital employee when the event trigger is fired.</p>
+             * <p>The execution instruction passed to the digital employee when the event trigger fires.</p>
              * 
              * <strong>example:</strong>
              * <p>Analyze the matched error events, and summarize the impact scope and recommended handling steps</p>
@@ -1237,7 +1270,7 @@ public class UpdateMissionRequest extends Request {
             }
 
             /**
-             * <p>The timeout setting for the event-based blueprint, in seconds. Valid values: 60 to 7200. It is used to check unfinished tasks during manual triggering.</p>
+             * <p>The timeout setting for the event blueprint, in seconds. Valid values: 60 to 7200. It is used to check unfinished tasks during manual triggering.</p>
              * 
              * <strong>example:</strong>
              * <p>600</p>
@@ -1248,7 +1281,7 @@ public class UpdateMissionRequest extends Request {
             }
 
             /**
-             * <p>The custom variables passed to the event task. The variables are represented as a JSON object, and the variable values are strings.</p>
+             * <p>The custom variables passed to the event task. Use a JSON object to represent the variables, where the values are strings.</p>
              * 
              * <strong>example:</strong>
              * <p>{&quot;region&quot;:&quot;cn-hangzhou&quot;}</p>
@@ -1259,7 +1292,7 @@ public class UpdateMissionRequest extends Request {
             }
 
             /**
-             * <p>The name of the CloudMonitor workspace where the default event source is located. This can be omitted when using a custom <code>project</code> and <code>logstore</code>. When updating an existing default event source, the original workspace is retained.</p>
+             * <p>The name of the CloudMonitor workspace where the default event source is located. This can be omitted when using a custom <code>project</code> and <code>logstore</code>. The original workspace is retained when updating an existing default event source.</p>
              * 
              * <strong>example:</strong>
              * <p>test-workspace</p>
@@ -1342,7 +1375,7 @@ public class UpdateMissionRequest extends Request {
             } 
 
             /**
-             * <p>The reserved list of calendar-based scheduling blueprints. Passing a non-empty list returns <code>400 NotSupported</code>. Omit this field when updating by using this operation.</p>
+             * <p>The reserved list of calendar scheduling blueprints. Passing a non-empty list returns <code>400 NotSupported</code>. Omit this field when updating through this operation.</p>
              */
             public Builder calendar(java.util.List<Calendar> calendar) {
                 this.calendar = calendar;
@@ -1358,7 +1391,7 @@ public class UpdateMissionRequest extends Request {
             }
 
             /**
-             * <p>The list of blueprints triggered by log or workspace events. Each blueprint can specify the event source, filter conditions, and execution content.</p>
+             * <p>The list of blueprints triggered by logs or workspace events. Each blueprint can specify the event source, filter conditions, and execution content.</p>
              */
             public Builder event(java.util.List<Event> event) {
                 this.event = event;
@@ -1464,7 +1497,7 @@ public class UpdateMissionRequest extends Request {
             } 
 
             /**
-             * <p>The reserved credit limit for the long-term mission. Currently, this configuration is only saved and echoed back.</p>
+             * <p>The reserved credit limit for the mission. Currently, this configuration is only saved and echoed back.</p>
              * 
              * <strong>example:</strong>
              * <p>99</p>
@@ -1475,7 +1508,7 @@ public class UpdateMissionRequest extends Request {
             }
 
             /**
-             * <p>The custom configuration of the long-term mission. It is represented as a JSON object, and the values are strings. The service saves and returns the submitted configuration content.</p>
+             * <p>The custom configuration of the mission. Use a JSON object to represent the configuration, where the values are strings. The service saves and returns the submitted configuration content.</p>
              * 
              * <strong>example:</strong>
              * <p>{&quot;reportLanguage&quot;:&quot;zh-CN&quot;}</p>
@@ -1486,7 +1519,7 @@ public class UpdateMissionRequest extends Request {
             }
 
             /**
-             * <p>Specifies whether to enable the logon-free sharing link for task report artifacts. Set to <code>true</code> to enable, and <code>false</code> to disable.</p>
+             * <p>Specifies whether to enable the login-free sharing link for task report artifacts. Set to <code>true</code> to enable, or <code>false</code> to disable.</p>
              */
             public Builder enableShareToken(Boolean enableShareToken) {
                 this.enableShareToken = enableShareToken;
@@ -1505,15 +1538,15 @@ public class UpdateMissionRequest extends Request {
             }
 
             /**
-             * <p>The Markdown plan that guides the execution of the long-term mission. If not empty, the length must be 256 to 40,960 bytes.</p>
+             * <p>The Markdown plan that guides the execution of the mission. When not empty, the length must be 256 to 40,960 bytes.</p>
              * 
              * <strong>example:</strong>
              * <h1>Hourly service inspection</h1>
              * <ol>
-             * <li>Check the error rate, request volume, and response time of core services in the current workspace every hour. Compare the results with the previous hour, and record the service names and the time of occurrence for those with significant changes.</li>
-             * <li>View the error logs during the abnormal period, and summarize the error types and quantities by service. Compare with the alerts during the same period, explain which alerts correspond to the exceptions in the logs, and highlight the phenomena that require further verification.</li>
+             * <li>Check the error rate, request volume, and response latency of core services in the current workspace every hour. Compare the results with the previous hour, and record the service names with significant changes and the time of occurrence.</li>
+             * <li>View the error logs during the abnormal period, and summarize the error types and counts by service. Compare with the alerts during the same period, explain which alerts correspond to the exceptions in the logs, and highlight phenomena that require further verification.</li>
              * <li>Output the inspection report for this session, specifying the observation time range, main findings, and follow-up items. Send the report to the notification recipients bound to the node. If the core metrics remain stable, record the inspection scope and check time in the report.</li>
-             * <li>Note the data source and observation time window in the report, and attach log search conditions for easy review. Sort by impact scope, prioritizing the exceptions that require confirmation by the on-duty personnel</li>
+             * <li>Specify the data source and observation time window in the report, and attach log search conditions for easy review. Sort by impact scope, prioritizing exceptions that require confirmation by on-duty personnel</li>
              * </ol>
              */
             public Builder plan(String plan) {
@@ -1685,7 +1718,7 @@ public class UpdateMissionRequest extends Request {
             } 
 
             /**
-             * <p>The list of reserved notification recipient IDs for voice call notifications. Omit this channel in the current call.</p>
+             * <p>The reserved list of Notification Recipient IDs for voice call notifications. Omit this channel when you invoke the operation.</p>
              */
             public Builder call(java.util.List<String> call) {
                 this.call = call;
@@ -1696,7 +1729,7 @@ public class UpdateMissionRequest extends Request {
              * <p>The IM connector notification targets.</p>
              * 
              * <strong>example:</strong>
-             * <p>{&quot;slack&quot;:[{&quot;id&quot;:&quot;C0DEMO12345&quot;,&quot;targetType&quot;:&quot;group&quot;,&quot;displayName&quot;:&quot;Inspection notification group&quot;}]}</p>
+             * <p>{&quot;slack&quot;:[{&quot;id&quot;:&quot;C0DEMO12345&quot;,&quot;targetType&quot;:&quot;group&quot;,&quot;displayName&quot;:&quot;Inspection Notification Group&quot;}]}</p>
              */
             public Builder connector(java.util.Map<String, java.util.List<MissionConnectorTarget>> connector) {
                 this.connector = connector;
@@ -1704,7 +1737,7 @@ public class UpdateMissionRequest extends Request {
             }
 
             /**
-             * <p>The list of reserved notification recipient IDs for alert contact group notifications. Omit this channel in the current call.</p>
+             * <p>The reserved list of Notification Recipient IDs for alert contact group notifications. Omit this channel when you invoke the operation.</p>
              */
             public Builder contactGroup(java.util.List<String> contactGroup) {
                 this.contactGroup = contactGroup;
@@ -1720,7 +1753,7 @@ public class UpdateMissionRequest extends Request {
             }
 
             /**
-             * <p>The list of CloudMonitor contact IDs for email notifications. You must configure a valid email address for each contact.</p>
+             * <p>The list of CloudMonitor contact IDs for email notifications. You must configure a valid email address for the contacts.</p>
              */
             public Builder email(java.util.List<String> email) {
                 this.email = email;
@@ -1744,7 +1777,7 @@ public class UpdateMissionRequest extends Request {
             }
 
             /**
-             * <p>The list of CloudMonitor contact IDs for text message notifications. You must configure a valid mobile phone number for each contact.</p>
+             * <p>The list of CloudMonitor contact IDs for text message notifications. You must configure a valid mobile phone number for the contacts.</p>
              */
             public Builder sms(java.util.List<String> sms) {
                 this.sms = sms;
@@ -1843,7 +1876,7 @@ public class UpdateMissionRequest extends Request {
              * <p>The HIL IM notification channels.</p>
              * 
              * <strong>example:</strong>
-             * <p>{&quot;slack&quot;:[{&quot;id&quot;:&quot;C0DEMO12345&quot;,&quot;targetType&quot;:&quot;group&quot;,&quot;displayName&quot;:&quot;Inspection notification group&quot;}]}</p>
+             * <p>{&quot;slack&quot;:[{&quot;id&quot;:&quot;C0DEMO12345&quot;,&quot;targetType&quot;:&quot;group&quot;,&quot;displayName&quot;:&quot;Inspection Notification Group&quot;}]}</p>
              */
             public Builder hilChannels(java.util.Map<String, java.util.List<MissionConnectorTarget>> hilChannels) {
                 this.hilChannels = hilChannels;
@@ -1851,7 +1884,7 @@ public class UpdateMissionRequest extends Request {
             }
 
             /**
-             * <p>The region ID associated with the notification policy. This parameter must be provided together with <code>workspace</code>.</p>
+             * <p>The region ID associated with the notification policy. Provide this parameter in pairs with <code>workspace</code>.</p>
              * 
              * <strong>example:</strong>
              * <p>cn-hangzhou</p>
@@ -1862,7 +1895,7 @@ public class UpdateMissionRequest extends Request {
             }
 
             /**
-             * <p>The name of the CloudMonitor workspace associated with the notification policy. This parameter must be provided together with <code>region</code>.</p>
+             * <p>The name of the CloudMonitor workspace associated with the notification policy. Provide this parameter in pairs with <code>region</code>.</p>
              * 
              * <strong>example:</strong>
              * <p>test_workspace</p>

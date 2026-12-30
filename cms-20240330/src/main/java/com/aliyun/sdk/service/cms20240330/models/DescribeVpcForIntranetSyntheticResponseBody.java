@@ -132,7 +132,10 @@ public class DescribeVpcForIntranetSyntheticResponseBody extends TeaModel {
         } 
 
         /**
-         * message.
+         * <p>The description of the processing result for this request.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>successful</p>
          */
         public Builder message(String message) {
             this.message = message;
@@ -140,7 +143,10 @@ public class DescribeVpcForIntranetSyntheticResponseBody extends TeaModel {
         }
 
         /**
-         * pageNumber.
+         * <p>The page number of the current query result. When queryAll is set to true, the page number of the merged result is 1.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
          */
         public Builder pageNumber(Long pageNumber) {
             this.pageNumber = pageNumber;
@@ -148,7 +154,10 @@ public class DescribeVpcForIntranetSyntheticResponseBody extends TeaModel {
         }
 
         /**
-         * pageSize.
+         * <p>The page size of the current query result. When queryAll is set to true, this value indicates the number of VPCs returned in the merged result.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>10</p>
          */
         public Builder pageSize(Long pageSize) {
             this.pageSize = pageSize;
@@ -156,7 +165,10 @@ public class DescribeVpcForIntranetSyntheticResponseBody extends TeaModel {
         }
 
         /**
-         * requestId.
+         * <p>Id of the request</p>
+         * 
+         * <strong>example:</strong>
+         * <p>4A1E9D3C-7B20-4F62-9450-3C4E8D7A1F2B</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -164,7 +176,14 @@ public class DescribeVpcForIntranetSyntheticResponseBody extends TeaModel {
         }
 
         /**
-         * success.
+         * <p>Indicates whether the request was processed successfully. Valid values:</p>
+         * <ul>
+         * <li>true: The request was processed successfully.</li>
+         * <li>false: The request failed.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder success(Boolean success) {
             this.success = success;
@@ -172,7 +191,10 @@ public class DescribeVpcForIntranetSyntheticResponseBody extends TeaModel {
         }
 
         /**
-         * totalCount.
+         * <p>The total number of VPCs that meet the query conditions. When queryAll is set to true, this value indicates the number of VPCs returned in the merged result.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
          */
         public Builder totalCount(Long totalCount) {
             this.totalCount = totalCount;
@@ -180,7 +202,7 @@ public class DescribeVpcForIntranetSyntheticResponseBody extends TeaModel {
         }
 
         /**
-         * vpcs.
+         * <p>The list of virtual private clouds (VPCs) returned by the query. Each item includes the VPC ID and name.</p>
          */
         public Builder vpcs(java.util.List<Vpcs> vpcs) {
             this.vpcs = vpcs;
@@ -246,7 +268,10 @@ public class DescribeVpcForIntranetSyntheticResponseBody extends TeaModel {
             } 
 
             /**
-             * vpcId.
+             * <p>The ID of the returned virtual private cloud (VPC).</p>
+             * 
+             * <strong>example:</strong>
+             * <p>vpc-bp1k7m3n9p2q4r6s8t0uv</p>
              */
             public Builder vpcId(String vpcId) {
                 this.vpcId = vpcId;
@@ -254,7 +279,10 @@ public class DescribeVpcForIntranetSyntheticResponseBody extends TeaModel {
             }
 
             /**
-             * vpcName.
+             * <p>The name of the returned virtual private cloud (VPC).</p>
+             * 
+             * <strong>example:</strong>
+             * <p>vpc1</p>
              */
             public Builder vpcName(String vpcName) {
                 this.vpcName = vpcName;

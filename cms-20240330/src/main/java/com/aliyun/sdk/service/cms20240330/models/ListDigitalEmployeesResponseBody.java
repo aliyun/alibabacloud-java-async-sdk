@@ -128,7 +128,7 @@ public class ListDigitalEmployeesResponseBody extends TeaModel {
          * <p>The token for the next query.</p>
          * 
          * <strong>example:</strong>
-         * <p>xxxxx</p>
+         * <p>Zm9ybWF0LW9ubHktZXhhbXBsZS1vZi1hLXBhZ2luYXRpb24tY3Vyc29yLXZhbHVl</p>
          */
         public Builder nextToken(String nextToken) {
             this.nextToken = nextToken;
@@ -577,10 +577,10 @@ public class ListDigitalEmployeesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The attributes of the knowledge base.</p>
+             * <p>The attributes.</p>
              * 
              * <strong>example:</strong>
-             * <p>test</p>
+             * <p>{&quot;department&quot;:&quot;support&quot;}</p>
              */
             public Builder attributes(java.util.Map<String, String> attributes) {
                 this.attributes = attributes;
@@ -588,7 +588,7 @@ public class ListDigitalEmployeesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>数字员工渠道类型。</p>
+             * <p>The channel type.</p>
              * 
              * <strong>example:</strong>
              * <p>default</p>
@@ -696,7 +696,7 @@ public class ListDigitalEmployeesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>数字员工状态：0 表示正常，1 表示禁用。</p>
+             * <p>The status of the digital employee.</p>
              * 
              * <strong>example:</strong>
              * <p>0</p>
