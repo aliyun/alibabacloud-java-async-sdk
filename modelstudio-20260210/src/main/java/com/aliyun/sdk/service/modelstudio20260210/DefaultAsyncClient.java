@@ -837,6 +837,24 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * @param request the request parameters of QueryPayAsYouGoQuotaRule  QueryPayAsYouGoQuotaRuleRequest
+     * @return QueryPayAsYouGoQuotaRuleResponse
+     */
+    @Override
+    public CompletableFuture<QueryPayAsYouGoQuotaRuleResponse> queryPayAsYouGoQuotaRule(QueryPayAsYouGoQuotaRuleRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("QueryPayAsYouGoQuotaRule").setMethod(HttpMethod.POST).setPathRegex("/modelstudio/budget/queryPayAsYouGoQuotaRule").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(QueryPayAsYouGoQuotaRuleResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<QueryPayAsYouGoQuotaRuleResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
      * @param request the request parameters of RemoveOrganizationMember  RemoveOrganizationMemberRequest
      * @return RemoveOrganizationMemberResponse
      */
@@ -909,6 +927,24 @@ public final class DefaultAsyncClient implements AsyncClient {
             return this.handler.execute(params);
         } catch (Exception e) {
             CompletableFuture<RotateTokenPlanKeyResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of SetPayAsYouGoQuotaRule  SetPayAsYouGoQuotaRuleRequest
+     * @return SetPayAsYouGoQuotaRuleResponse
+     */
+    @Override
+    public CompletableFuture<SetPayAsYouGoQuotaRuleResponse> setPayAsYouGoQuotaRule(SetPayAsYouGoQuotaRuleRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("SetPayAsYouGoQuotaRule").setMethod(HttpMethod.POST).setPathRegex("/modelstudio/budget/setPayAsYouGoQuotaRule").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(SetPayAsYouGoQuotaRuleResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<SetPayAsYouGoQuotaRuleResponse> future = new CompletableFuture<>();
             future.completeExceptionally(e);
             return future;
         }

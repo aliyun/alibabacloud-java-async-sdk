@@ -421,6 +421,12 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<ListWorkspacesResponse> listWorkspaces(ListWorkspacesRequest request);
 
     /**
+     * @param request the request parameters of QueryPayAsYouGoQuotaRule  QueryPayAsYouGoQuotaRuleRequest
+     * @return QueryPayAsYouGoQuotaRuleResponse
+     */
+    CompletableFuture<QueryPayAsYouGoQuotaRuleResponse> queryPayAsYouGoQuotaRule(QueryPayAsYouGoQuotaRuleRequest request);
+
+    /**
      * @param request the request parameters of RemoveOrganizationMember  RemoveOrganizationMemberRequest
      * @return RemoveOrganizationMemberResponse
      */
@@ -449,6 +455,12 @@ public interface AsyncClient extends SdkAutoCloseable {
      * @return RotateTokenPlanKeyResponse
      */
     CompletableFuture<RotateTokenPlanKeyResponse> rotateTokenPlanKey(RotateTokenPlanKeyRequest request);
+
+    /**
+     * @param request the request parameters of SetPayAsYouGoQuotaRule  SetPayAsYouGoQuotaRuleRequest
+     * @return SetPayAsYouGoQuotaRuleResponse
+     */
+    CompletableFuture<SetPayAsYouGoQuotaRuleResponse> setPayAsYouGoQuotaRule(SetPayAsYouGoQuotaRuleRequest request);
 
     /**
      * @param request the request parameters of SetTokenPlanOrgInviteConfig  SetTokenPlanOrgInviteConfigRequest
