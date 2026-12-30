@@ -54,7 +54,7 @@ public class Clip extends TeaModel {
         } 
 
         /**
-         * <p>The time range of the event clip</p>
+         * <p>The time range of the event snippet.</p>
          */
         public Builder timeRange(java.util.List<Long> timeRange) {
             this.timeRange = timeRange;

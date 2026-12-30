@@ -158,7 +158,7 @@ public class ContextualFile extends TeaModel {
         } 
 
         /**
-         * <p>ContentType</p>
+         * <p>The file content type (MIME type).</p>
          * 
          * <strong>example:</strong>
          * <p>text/x-imm-faq</p>
@@ -169,7 +169,7 @@ public class ContextualFile extends TeaModel {
         }
 
         /**
-         * <p>DatasetName</p>
+         * <p>The dataset name.</p>
          * 
          * <strong>example:</strong>
          * <p>test-dataset</p>
@@ -188,7 +188,7 @@ public class ContextualFile extends TeaModel {
         }
 
         /**
-         * <p>MediaType</p>
+         * <p>The media type of the current file.</p>
          * 
          * <strong>example:</strong>
          * <p>document</p>
@@ -199,7 +199,7 @@ public class ContextualFile extends TeaModel {
         }
 
         /**
-         * <p>OSSURI</p>
+         * <p>The URI path of the OSS file. This field is used only when the URI is a PDS address.</p>
          * 
          * <strong>example:</strong>
          * <p>oss://test-bucket/test-object.jpg</p>
@@ -210,7 +210,7 @@ public class ContextualFile extends TeaModel {
         }
 
         /**
-         * <p>ObjectId</p>
+         * <p>The identifier of the corresponding file in the dataset.</p>
          * 
          * <strong>example:</strong>
          * <p>0939d7ed-73fa-4009-bbe6-fbbe07b92b2e</p>
@@ -221,7 +221,7 @@ public class ContextualFile extends TeaModel {
         }
 
         /**
-         * <p>OwnerId</p>
+         * <p>The user ID.</p>
          * 
          * <strong>example:</strong>
          * <p>1482910009923706</p>
@@ -232,7 +232,7 @@ public class ContextualFile extends TeaModel {
         }
 
         /**
-         * <p>ProjectName</p>
+         * <p>The project name.</p>
          * 
          * <strong>example:</strong>
          * <p>test-project</p>
@@ -243,7 +243,9 @@ public class ContextualFile extends TeaModel {
         }
 
         /**
-         * <p>URI</p>
+         * <p>The file URI.
+         * The OSS address format is oss://${bucketname}/${objectname}, where ${bucketname} is the name of the OSS bucket that resides in the same region as the current project, and ${objectname} is the file path.
+         * The PDS address format is pds://domains/${domain}/drives/${drive}/files/${file}/revisions/${revision}.</p>
          * 
          * <strong>example:</strong>
          * <p>oss://test-bucket</p>

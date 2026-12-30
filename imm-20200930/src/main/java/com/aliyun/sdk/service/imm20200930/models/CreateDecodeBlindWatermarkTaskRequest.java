@@ -56,6 +56,10 @@ public class CreateDecodeBlindWatermarkTaskRequest extends Request {
     private String targetURI;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("UserData")
+    private String userData;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("WatermarkType")
     private String watermarkType;
 
@@ -70,6 +74,7 @@ public class CreateDecodeBlindWatermarkTaskRequest extends Request {
         this.sourceURI = builder.sourceURI;
         this.strengthLevel = builder.strengthLevel;
         this.targetURI = builder.targetURI;
+        this.userData = builder.userData;
         this.watermarkType = builder.watermarkType;
     }
 
@@ -150,6 +155,13 @@ public class CreateDecodeBlindWatermarkTaskRequest extends Request {
     }
 
     /**
+     * @return userData
+     */
+    public String getUserData() {
+        return this.userData;
+    }
+
+    /**
      * @return watermarkType
      */
     public String getWatermarkType() {
@@ -166,6 +178,7 @@ public class CreateDecodeBlindWatermarkTaskRequest extends Request {
         private String sourceURI; 
         private String strengthLevel; 
         private String targetURI; 
+        private String userData; 
         private String watermarkType; 
 
         private Builder() {
@@ -183,6 +196,7 @@ public class CreateDecodeBlindWatermarkTaskRequest extends Request {
             this.sourceURI = request.sourceURI;
             this.strengthLevel = request.strengthLevel;
             this.targetURI = request.targetURI;
+            this.userData = request.userData;
             this.watermarkType = request.watermarkType;
         } 
 
@@ -196,8 +210,8 @@ public class CreateDecodeBlindWatermarkTaskRequest extends Request {
         }
 
         /**
-         * <p>A parameter from the earlier DecodeBlindWatermark API. It specifies the quality of the output image. The default value is 90. The value must be in the range of 70 to 100.</p>
-         * <p>A higher quality results in a larger image size and better watermark parsing quality.</p>
+         * <p>A parameter from the legacy DecodeBlindWatermark operation. The quality of the output image. Valid values: 70 to 100. Default value: 90.</p>
+         * <p>A higher quality value results in a larger image size and better watermark extraction quality.</p>
          * 
          * <strong>example:</strong>
          * <p>90</p>
@@ -209,8 +223,8 @@ public class CreateDecodeBlindWatermarkTaskRequest extends Request {
         }
 
         /**
-         * <p>A parameter from the earlier DecodeBlindWatermark API. It specifies the watermark algorithm model. Valid values include FFT, FFT_FULL, DWT, and DWT_IBG. The default value is FFT.</p>
-         * <p>If this parameter is left empty, the new version of the blind watermarking feature is used. Otherwise, the earlier version is used.</p>
+         * <p>A parameter from the legacy DecodeBlindWatermark operation. The watermark algorithm model. Valid values: FFT, FFT_FULL, DWT, and DWT_IBG. Default value: FFT.</p>
+         * <p>If this parameter is left empty, the new version is used. Otherwise, the legacy version is used.</p>
          * 
          * <strong>example:</strong>
          * <p>FFT</p>
@@ -222,7 +236,7 @@ public class CreateDecodeBlindWatermarkTaskRequest extends Request {
         }
 
         /**
-         * <p>The notification configuration. For more information, click Notification. For the format of asynchronous notification messages, see <a href="https://help.aliyun.com/document_detail/2743997.html">Asynchronous notification message format</a>.</p>
+         * <p>The message notification configuration. For more information, click Notification. For the format of asynchronous notification messages, see <a href="https://help.aliyun.com/document_detail/2743997.html">Asynchronous notification message format</a>.</p>
          */
         public Builder notification(Notification notification) {
             String notificationShrink = shrink(notification, "Notification", "json");
@@ -232,9 +246,9 @@ public class CreateDecodeBlindWatermarkTaskRequest extends Request {
         }
 
         /**
-         * <p>A parameter from the earlier DecodeBlindWatermark API. It specifies the OSS URI of the image before the blind watermark was added.</p>
-         * <p>This parameter is not required when Model is set to DWT or DWT_IBG.</p>
-         * <p>The OSS URI must be in the <code>oss://&lt;bucket&gt;/&lt;object&gt;</code> format. <code>&lt;bucket&gt;</code> is the name of the OSS bucket that is in the same region as the current project. <code>&lt;object&gt;</code> is the full path of the file, including the file name extension.</p>
+         * <p>A parameter from the legacy DecodeBlindWatermark operation. The OSS URI of the image before the blind watermark is added.</p>
+         * <p>You do not need to set this parameter when the Model parameter is set to DWT or DWT_IBG.</p>
+         * <p>The OSS URL format is <code>oss://&lt;bucket&gt;/&lt;object&gt;</code>, where <code>&lt;bucket&gt;</code> is the name of the OSS bucket that resides in the same region as the current project, and <code>&lt;object&gt;</code> is the full path of the file including the file name extension.</p>
          * 
          * <strong>example:</strong>
          * <p>oss://imm-test/testcases/watermarktestbefore.jpg</p>
@@ -246,9 +260,9 @@ public class CreateDecodeBlindWatermarkTaskRequest extends Request {
         }
 
         /**
-         * <p>The project name. For information about how to obtain the project name, see <a href="https://help.aliyun.com/document_detail/478153.html">Create a project</a>.</p>
+         * <p>The name of the project. For more information, see <a href="https://help.aliyun.com/document_detail/478153.html">Create a project</a>.</p>
          * <blockquote>
-         * <p>Notice: The project name must be the same as the one used to add the blind watermark with the <a href="https://help.aliyun.com/document_detail/2743655.html">EncodeBlindWatermark</a> operation. Otherwise, the watermark cannot be extracted.</p>
+         * <p>Notice: The project name must be the same as the one used when adding the blind watermark (<a href="https://help.aliyun.com/document_detail/2743655.html">EncodeBlindWatermark</a>). Otherwise, the extraction fails.</p>
          * </blockquote>
          * <p>This parameter is required.</p>
          * 
@@ -262,8 +276,8 @@ public class CreateDecodeBlindWatermarkTaskRequest extends Request {
         }
 
         /**
-         * <p>The Object Storage Service (OSS) URI of the image.</p>
-         * <p>The OSS URI must be in the <code>oss://&lt;bucket&gt;/&lt;object&gt;</code> format. <code>&lt;bucket&gt;</code> is the name of the OSS bucket that is in the same region as the current project. <code>&lt;object&gt;</code> is the full path of the file, including the file name extension.</p>
+         * <p>The OSS URL of the image.</p>
+         * <p>The OSS URL format is <code>oss://&lt;bucket&gt;/&lt;object&gt;</code>, where <code>&lt;bucket&gt;</code> is the name of the OSS bucket that resides in the same region as the current project, and <code>&lt;object&gt;</code> is the full path of the file including the file name extension.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -276,14 +290,11 @@ public class CreateDecodeBlindWatermarkTaskRequest extends Request {
         }
 
         /**
-         * <p>The watermark extraction level, which controls the extraction precision. A higher level indicates a longer processing time and a better extraction effect. Valid values:</p>
+         * <p>The extraction level of the watermark, which controls the extraction precision. A higher level increases the processing time but improves the extraction quality. Valid values:</p>
          * <ul>
-         * <li><p>low</p>
-         * </li>
-         * <li><p>medium</p>
-         * </li>
-         * <li><p>high</p>
-         * </li>
+         * <li>low</li>
+         * <li>medium</li>
+         * <li>high</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -296,8 +307,8 @@ public class CreateDecodeBlindWatermarkTaskRequest extends Request {
         }
 
         /**
-         * <p>A parameter from the earlier DecodeBlindWatermark API. It specifies the OSS URI where the image is saved after the blind watermark is parsed.</p>
-         * <p>The OSS URI must be in the <code>oss://&lt;bucket&gt;/&lt;object&gt;</code> format. <code>&lt;bucket&gt;</code> is the name of the OSS bucket that is in the same region as the current project. <code>&lt;object&gt;</code> is the full path of the file, including the file name extension.</p>
+         * <p>A parameter from the legacy DecodeBlindWatermark operation. The OSS URI where the image is saved after the blind watermark is extracted.</p>
+         * <p>The OSS URL format is <code>oss://&lt;bucket&gt;/&lt;object&gt;</code>, where <code>&lt;bucket&gt;</code> is the name of the OSS bucket that resides in the same region as the current project, and <code>&lt;object&gt;</code> is the full path of the file including the file name extension.</p>
          * 
          * <strong>example:</strong>
          * <p>oss://target/targetobject.jpg</p>
@@ -309,8 +320,23 @@ public class CreateDecodeBlindWatermarkTaskRequest extends Request {
         }
 
         /**
-         * <p>The type of the embedded watermark. Valid value: text</p>
-         * <p>(Image watermarks are not supported. Therefore, this parameter can only be set to text.)</p>
+         * <p>The user-defined data. This data is returned in asynchronous message notifications to help you associate and process the notifications in your system. The maximum length is 2,048 bytes.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>test-data</p>
+         */
+        public Builder userData(String userData) {
+            this.putQueryParameter("UserData", userData);
+            this.userData = userData;
+            return this;
+        }
+
+        /**
+         * <p>The type of the embedded watermark. Valid values:</p>
+         * <ul>
+         * <li>text</li>
+         * </ul>
+         * <p>Image watermarks are not supported. Therefore, you can only set this parameter to text.</p>
          * 
          * <strong>example:</strong>
          * <p>text</p>

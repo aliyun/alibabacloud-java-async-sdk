@@ -297,7 +297,7 @@ public class Project extends TeaModel {
         }
 
         /**
-         * <p>The maximum number of bindings per dataset. Valid values: 1 to 10. Default value: 10.</p>
+         * <p>The maximum number of bindings for each dataset. Valid values: 1 to 10. Default value: 10.</p>
          * 
          * <strong>example:</strong>
          * <p>10</p>
@@ -308,9 +308,9 @@ public class Project extends TeaModel {
         }
 
         /**
-         * <p>The maximum number of metadata entities per dataset. Default value: 10000000000.</p>
+         * <p>The maximum number of metadata entities in each dataset. Default value: 10000000000.</p>
          * <blockquote>
-         * <p>This field is reserved for future use and is not enforced.</p>
+         * <p>This field is reserved and no actual limits are enforced.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -322,7 +322,7 @@ public class Project extends TeaModel {
         }
 
         /**
-         * <p>The maximum number of files per dataset. Valid values: 1 to 100000000. Default value: 100000000.</p>
+         * <p>The maximum number of files in each dataset. Valid values: 1 to 100000000. Default value: 100000000.</p>
          * 
          * <strong>example:</strong>
          * <p>100000000</p>
@@ -333,9 +333,9 @@ public class Project extends TeaModel {
         }
 
         /**
-         * <p>The maximum number of metadata relationships per dataset. Default value: 100000000000.</p>
+         * <p>The maximum number of metadata relations in each dataset. Default value: 100000000000.</p>
          * <blockquote>
-         * <p>This field is reserved for future use and is not enforced.</p>
+         * <p>This field is reserved and no actual limits are enforced.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -347,7 +347,7 @@ public class Project extends TeaModel {
         }
 
         /**
-         * <p>The maximum total file size per dataset, in bytes. After this limit is exceeded, no more indexes can be added. Default value: 90000000000000000.</p>
+         * <p>The maximum total size of files in each dataset. If the limit is exceeded, no more indexes can be added. Default value: 90000000000000000. Unit: bytes.</p>
          * 
          * <strong>example:</strong>
          * <p>90000000000000000</p>
@@ -359,6 +359,9 @@ public class Project extends TeaModel {
 
         /**
          * <p>The description of the project.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Test project</p>
          */
         public Builder description(String description) {
             this.description = description;
@@ -366,11 +369,11 @@ public class Project extends TeaModel {
         }
 
         /**
-         * <p>The maximum number of tasks that the project can process per second. This specifies the maximum number of operators across the project that can run in parallel at the same time. Default value: 100.</p>
+         * <p>The maximum number of tasks that the project can process per second. This is the number of operators in the project that can run in parallel at the same time. Default value: 100.</p>
          * <ul>
-         * <li><p>Synchronous tasks: if the number of concurrent tasks exceeds this limit, task execution time increases until a timeout occurs.</p>
+         * <li><p>Synchronous tasks: If the number of concurrently running tasks exceeds this limit, the task execution time is extended until a timeout occurs.</p>
          * </li>
-         * <li><p>Asynchronous tasks: if the number of concurrent tasks exceeds this limit, tasks are queued for a period of time, which delays task completion. If the queuing time also exceeds the limit (typically tens of minutes), the task returns a failure.</p>
+         * <li><p>Asynchronous tasks: If the number of concurrently running tasks exceeds this limit, the tasks are queued for a period of time, which delays task completion. If the queue time also exceeds the limit, which is usually tens of minutes, the task fails.</p>
          * </li>
          * </ul>
          * 
@@ -405,7 +408,7 @@ public class Project extends TeaModel {
         }
 
         /**
-         * <p>The project name.</p>
+         * <p>The name of the project.</p>
          * 
          * <strong>example:</strong>
          * <p>immtest</p>
@@ -416,7 +419,7 @@ public class Project extends TeaModel {
         }
 
         /**
-         * <p>The maximum number of requests that the project can process per second. This specifies the maximum number of API calls allowed per second for all APIs in the project. Default value: 100.</p>
+         * <p>The maximum number of requests that the project can process per second. This is the number of allowed API calls per second for all APIs associated with the project. Default value: 100.</p>
          * 
          * <strong>example:</strong>
          * <p>100</p>
@@ -446,10 +449,10 @@ public class Project extends TeaModel {
         }
 
         /**
-         * <p>The workflow template ID.</p>
+         * <p>The ID of the workflow template.</p>
          * 
          * <strong>example:</strong>
-         * <p>DefaultId</p>
+         * <p>Official:ImageManagement</p>
          */
         public Builder templateId(String templateId) {
             this.templateId = templateId;
@@ -457,7 +460,7 @@ public class Project extends TeaModel {
         }
 
         /**
-         * <p>The current total file size in the project, in bytes.</p>
+         * <p>The current total size of files in the project. Unit: bytes.</p>
          * 
          * <strong>example:</strong>
          * <p>100000</p>

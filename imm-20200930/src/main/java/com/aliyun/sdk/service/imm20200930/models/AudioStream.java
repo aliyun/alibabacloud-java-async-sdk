@@ -262,7 +262,7 @@ public class AudioStream extends TeaModel {
         } 
 
         /**
-         * <p>Bitrate</p>
+         * <p>The bitrate, in bits per second (bit/s).</p>
          * 
          * <strong>example:</strong>
          * <p>320087</p>
@@ -273,7 +273,7 @@ public class AudioStream extends TeaModel {
         }
 
         /**
-         * <p>ChannelLayout</p>
+         * <p>The channel layout.</p>
          * 
          * <strong>example:</strong>
          * <p>stereo</p>
@@ -284,7 +284,7 @@ public class AudioStream extends TeaModel {
         }
 
         /**
-         * <p>Channels</p>
+         * <p>The number of channels.</p>
          * 
          * <strong>example:</strong>
          * <p>2</p>
@@ -295,7 +295,7 @@ public class AudioStream extends TeaModel {
         }
 
         /**
-         * <p>CodecLongName</p>
+         * <p>The full name of the codec.</p>
          * 
          * <strong>example:</strong>
          * <p>AAC (Advanced Audio Coding)</p>
@@ -306,7 +306,7 @@ public class AudioStream extends TeaModel {
         }
 
         /**
-         * <p>CodecName</p>
+         * <p>The codec name.</p>
          * 
          * <strong>example:</strong>
          * <p>aac</p>
@@ -317,7 +317,7 @@ public class AudioStream extends TeaModel {
         }
 
         /**
-         * <p>CodecTag</p>
+         * <p>The codec tag.</p>
          * 
          * <strong>example:</strong>
          * <p>0x6134706d</p>
@@ -328,7 +328,7 @@ public class AudioStream extends TeaModel {
         }
 
         /**
-         * <p>CodecTagString</p>
+         * <p>The description of the codec tag.</p>
          * 
          * <strong>example:</strong>
          * <p>mp4a</p>
@@ -339,7 +339,7 @@ public class AudioStream extends TeaModel {
         }
 
         /**
-         * <p>CodecTimeBase</p>
+         * <p>The codec time base.</p>
          * 
          * <strong>example:</strong>
          * <p>1/44100</p>
@@ -350,7 +350,7 @@ public class AudioStream extends TeaModel {
         }
 
         /**
-         * <p>Duration</p>
+         * <p>The duration of the audio stream, in seconds (s).</p>
          * 
          * <strong>example:</strong>
          * <p>3.690667</p>
@@ -361,7 +361,7 @@ public class AudioStream extends TeaModel {
         }
 
         /**
-         * <p>FrameCount</p>
+         * <p>The number of frames.</p>
          * 
          * <strong>example:</strong>
          * <p>173</p>
@@ -372,7 +372,7 @@ public class AudioStream extends TeaModel {
         }
 
         /**
-         * <p>Index</p>
+         * <p>The index of the audio stream.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -383,7 +383,7 @@ public class AudioStream extends TeaModel {
         }
 
         /**
-         * <p>Language</p>
+         * <p>The language used in the audio stream, in BCP 47 format.</p>
          * 
          * <strong>example:</strong>
          * <p>en</p>
@@ -394,7 +394,7 @@ public class AudioStream extends TeaModel {
         }
 
         /**
-         * <p>Lyric</p>
+         * <p>The lyrics.</p>
          * 
          * <strong>example:</strong>
          * <p>test</p>
@@ -405,7 +405,7 @@ public class AudioStream extends TeaModel {
         }
 
         /**
-         * <p>SampleFormat</p>
+         * <p>The sample format.</p>
          * 
          * <strong>example:</strong>
          * <p>fltp</p>
@@ -416,7 +416,7 @@ public class AudioStream extends TeaModel {
         }
 
         /**
-         * <p>SampleRate</p>
+         * <p>The sample rate, in hertz (Hz).</p>
          * 
          * <strong>example:</strong>
          * <p>48000</p>
@@ -427,7 +427,7 @@ public class AudioStream extends TeaModel {
         }
 
         /**
-         * <p>StartTime</p>
+         * <p>The start time of the audio stream, in seconds (s).</p>
          * 
          * <strong>example:</strong>
          * <p>0.0235</p>
@@ -438,7 +438,7 @@ public class AudioStream extends TeaModel {
         }
 
         /**
-         * <p>TimeBase</p>
+         * <p>The time base.</p>
          * 
          * <strong>example:</strong>
          * <p>1/48000</p>

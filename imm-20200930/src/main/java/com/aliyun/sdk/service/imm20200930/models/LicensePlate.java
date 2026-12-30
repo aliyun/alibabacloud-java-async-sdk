@@ -80,7 +80,7 @@ public class LicensePlate extends TeaModel {
         } 
 
         /**
-         * <p>The boundary information of the license plate.</p>
+         * <p>The license plate bounding box.</p>
          */
         public Builder boundary(Boundary boundary) {
             this.boundary = boundary;
@@ -102,7 +102,7 @@ public class LicensePlate extends TeaModel {
          * <p>The license plate number.</p>
          * 
          * <strong>example:</strong>
-         * <p>川A0123</p>
+         * <p>鲁A8***8</p>
          */
         public Builder content(String content) {
             this.content = content;

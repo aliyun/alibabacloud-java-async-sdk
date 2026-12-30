@@ -80,7 +80,7 @@ public class HeadPose extends TeaModel {
         } 
 
         /**
-         * <p>The angel of elevation or depression of the head. Unit: degree. Valid values: -180 to 180. A recommended range for reliable results is from -30 to 30.</p>
+         * <p>The pitch angle of the face. Valid values range from -180 to 180 degrees. The recommended reliable range is -30 to 30 degrees.</p>
          * 
          * <strong>example:</strong>
          * <p>18.385589599609375</p>
@@ -91,7 +91,7 @@ public class HeadPose extends TeaModel {
         }
 
         /**
-         * <p>The angle of the tilt to the side. Unit: degree. Valid values: -180 to 180. A recommended range for reliable results is from -45 to 45.</p>
+         * <p>The roll angle. Valid values range from -180 to 180 degrees. The recommended reliable range is -45 to 45 degrees.</p>
          * 
          * <strong>example:</strong>
          * <p>4.204030513763428</p>
@@ -102,7 +102,7 @@ public class HeadPose extends TeaModel {
         }
 
         /**
-         * <p>The angle of leftward or rightward rotation of the head. Unit: degree. Valid values: -180 to 180. A recommended range for reliable results is from -80 to 80.</p>
+         * <p>The yaw angle of the face. Valid values range from -180 to 180 degrees. The recommended reliable range is -80 to 80 degrees.</p>
          * 
          * <strong>example:</strong>
          * <p>2.4945924282073975</p>

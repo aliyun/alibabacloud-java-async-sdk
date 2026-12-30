@@ -78,7 +78,7 @@ public class SimilarImage extends TeaModel {
         }
 
         /**
-         * <p>The URI of the image.</p>
+         * <p>The image URI.</p>
          * 
          * <strong>example:</strong>
          * <p>oss://test-bucket/test-object</p>

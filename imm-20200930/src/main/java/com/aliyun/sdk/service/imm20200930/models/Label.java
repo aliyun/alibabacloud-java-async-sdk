@@ -145,7 +145,7 @@ public class Label extends TeaModel {
         } 
 
         /**
-         * <p>The centric score of the label, which indicates whether the label represents the main subject in the image. Valid values: 0 to 1. A higher value indicates a higher confidence level that the label is the main subject of the image.</p>
+         * <p>The centrality score of the label, which indicates whether the label represents the main subject in the image. Valid values: 0 to 1. A higher value indicates a higher confidence that the label represents the main subject of the image.</p>
          * 
          * <strong>example:</strong>
          * <p>0.877</p>
@@ -156,7 +156,7 @@ public class Label extends TeaModel {
         }
 
         /**
-         * Clips.
+         * <p>The event clips.</p>
          */
         public Builder clips(java.util.List<Clip> clips) {
             this.clips = clips;
@@ -164,7 +164,10 @@ public class Label extends TeaModel {
         }
 
         /**
-         * LabelAlias.
+         * <p>The label alias.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Seat</p>
          */
         public Builder labelAlias(String labelAlias) {
             this.labelAlias = labelAlias;
@@ -172,7 +175,7 @@ public class Label extends TeaModel {
         }
 
         /**
-         * <p>The confidence level of the label. Valid values: 0 (lowest confidence level) to 1 (highest confidence level).</p>
+         * <p>The confidence level of the label. Valid values: 0 (lowest confidence) to 1 (highest confidence).</p>
          * 
          * <strong>example:</strong>
          * <p>0.95</p>
@@ -183,7 +186,7 @@ public class Label extends TeaModel {
         }
 
         /**
-         * <p>The level of the label. Valid values: 1, 2, and 3, which indicate a first-level, second-level, and third-level label, respectively.</p>
+         * <p>The label level. Valid values: 1, 2, and 3, which indicate the first-level, second-level, and third-level labels, respectively.</p>
          * 
          * <strong>example:</strong>
          * <p>2</p>
@@ -194,7 +197,7 @@ public class Label extends TeaModel {
         }
 
         /**
-         * <p>The name of the label.</p>
+         * <p>The label name.</p>
          * 
          * <strong>example:</strong>
          * <p>Chair</p>
@@ -216,7 +219,7 @@ public class Label extends TeaModel {
         }
 
         /**
-         * <p>The name of the parent label.</p>
+         * <p>The parent label name.</p>
          * 
          * <strong>example:</strong>
          * <p>Furniture</p>

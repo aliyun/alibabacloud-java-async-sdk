@@ -80,7 +80,7 @@ public class CreateDecodeBlindWatermarkTaskResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The event ID.</p>
+         * <p>The ID of the event.</p>
          * 
          * <strong>example:</strong>
          * <p>27C-1jyAP5qQI7RoI8lFFwvMrWtl0ft</p>
@@ -102,7 +102,7 @@ public class CreateDecodeBlindWatermarkTaskResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The task ID.</p>
+         * <p>The ID of the task.</p>
          * 
          * <strong>example:</strong>
          * <p>DecodeBlindWatermark-78ac8f3b-59e0-45a6-9b67-32168c3f22b9</p>

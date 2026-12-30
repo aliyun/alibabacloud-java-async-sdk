@@ -93,7 +93,7 @@ public class InputOSS extends TeaModel {
         }
 
         /**
-         * <p>The match expressions.</p>
+         * <p>The filter expression.</p>
          */
         public Builder matchExpressions(java.util.List<String> matchExpressions) {
             this.matchExpressions = matchExpressions;
@@ -101,7 +101,7 @@ public class InputOSS extends TeaModel {
         }
 
         /**
-         * <p>The object key prefix.</p>
+         * <p>The prefix of the object key.</p>
          * 
          * <strong>example:</strong>
          * <p>test-object</p>
