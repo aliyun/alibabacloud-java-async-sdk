@@ -46,8 +46,16 @@ public class UpdatePrivateAccessApplicationL7SwitchRequest extends Request {
     private Integer timeoutSec;
 
     @com.aliyun.core.annotation.Body
+    @com.aliyun.core.annotation.NameInMap("UrlAccessMode")
+    private String urlAccessMode;
+
+    @com.aliyun.core.annotation.Body
     @com.aliyun.core.annotation.NameInMap("UrlAccessPaths")
     private java.util.List<UrlAccessPaths> urlAccessPaths;
+
+    @com.aliyun.core.annotation.Body
+    @com.aliyun.core.annotation.NameInMap("UrlAccessPathsV2")
+    private java.util.List<UrlAccessPathsV2> urlAccessPathsV2;
 
     @com.aliyun.core.annotation.Body
     @com.aliyun.core.annotation.NameInMap("UserMarkStatus")
@@ -66,7 +74,9 @@ public class UpdatePrivateAccessApplicationL7SwitchRequest extends Request {
         this.srcIpMarkStatus = builder.srcIpMarkStatus;
         this.status = builder.status;
         this.timeoutSec = builder.timeoutSec;
+        this.urlAccessMode = builder.urlAccessMode;
         this.urlAccessPaths = builder.urlAccessPaths;
+        this.urlAccessPathsV2 = builder.urlAccessPathsV2;
         this.userMarkStatus = builder.userMarkStatus;
         this.zeroTrustStatus = builder.zeroTrustStatus;
     }
@@ -134,10 +144,24 @@ public class UpdatePrivateAccessApplicationL7SwitchRequest extends Request {
     }
 
     /**
+     * @return urlAccessMode
+     */
+    public String getUrlAccessMode() {
+        return this.urlAccessMode;
+    }
+
+    /**
      * @return urlAccessPaths
      */
     public java.util.List<UrlAccessPaths> getUrlAccessPaths() {
         return this.urlAccessPaths;
+    }
+
+    /**
+     * @return urlAccessPathsV2
+     */
+    public java.util.List<UrlAccessPathsV2> getUrlAccessPathsV2() {
+        return this.urlAccessPathsV2;
     }
 
     /**
@@ -162,7 +186,9 @@ public class UpdatePrivateAccessApplicationL7SwitchRequest extends Request {
         private String srcIpMarkStatus; 
         private String status; 
         private Integer timeoutSec; 
+        private String urlAccessMode; 
         private java.util.List<UrlAccessPaths> urlAccessPaths; 
+        private java.util.List<UrlAccessPathsV2> urlAccessPathsV2; 
         private String userMarkStatus; 
         private String zeroTrustStatus; 
 
@@ -179,7 +205,9 @@ public class UpdatePrivateAccessApplicationL7SwitchRequest extends Request {
             this.srcIpMarkStatus = request.srcIpMarkStatus;
             this.status = request.status;
             this.timeoutSec = request.timeoutSec;
+            this.urlAccessMode = request.urlAccessMode;
             this.urlAccessPaths = request.urlAccessPaths;
+            this.urlAccessPathsV2 = request.urlAccessPathsV2;
             this.userMarkStatus = request.userMarkStatus;
             this.zeroTrustStatus = request.zeroTrustStatus;
         } 
@@ -229,7 +257,7 @@ public class UpdatePrivateAccessApplicationL7SwitchRequest extends Request {
         }
 
         /**
-         * <p>The port ranges for the internal access application. Multiple port ranges cannot be duplicate or overlap. You can specify up to 50 port ranges. This parameter takes effect and is verified only when Status is set to <strong>Enabled</strong>. If this parameter is not specified or an empty set is specified, the default ports 80, 443, 8080, and 465 are used. The effective ports are the intersection of the ports specified in this request and the port ranges already configured for the internal access application.</p>
+         * <p>The port ranges for the internal access application. Multiple port ranges must not be duplicated or overlap. You can specify up to 50 port ranges. This parameter takes effect and is verified only when Status is set to <strong>Enabled</strong>. If this parameter is not specified or an empty set is specified when Status is set to <strong>Enabled</strong>, the default ports 80, 443, 8080, and 465 are used. The effective ports are the intersection of the ports specified in this request and the configured port ranges of the internal access application.</p>
          */
         public Builder portRanges(java.util.List<PortRanges> portRanges) {
             this.putBodyParameter("PortRanges", portRanges);
@@ -259,7 +287,7 @@ public class UpdatePrivateAccessApplicationL7SwitchRequest extends Request {
          * <li><strong>Enabled</strong>: Enabled.</li>
          * <li><strong>Disabled</strong>: Disabled.</li>
          * </ul>
-         * <p>When the value is <strong>Disabled</strong>, PortRanges is neither verified nor saved.</p>
+         * <p>When this parameter is set to <strong>Disabled</strong>, PortRanges is neither verified nor saved.</p>
          * 
          * <strong>example:</strong>
          * <p>Enabled</p>
@@ -283,11 +311,33 @@ public class UpdatePrivateAccessApplicationL7SwitchRequest extends Request {
         }
 
         /**
-         * <p>The URL access whitelist rules for the application. You can specify up to 20 rule groups. The size cannot exceed 2,048 bytes after JSON serialization. This parameter takes effect only when Status is set to Enabled. A request passes the URL check only when its path and method meet any group of rules at the same time; otherwise, the request is blocked. Requests that are already blocked by access policies are not allowed even if they pass the URL check. If this parameter is not specified or an empty array is specified, the original rules are cleared. The rules are also cleared when Status is set to Disabled.</p>
+         * <p>The URL list type of the application, which takes effect for all rule groups. Allow indicates a whitelist, which allows only requests that match any rule group. Block indicates a blacklist, which blocks only requests that match any rule group. If no valid rules exist, access is not restricted. If this parameter is not specified, the original list type is retained. For the first configuration, the default value is Allow.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Allow</p>
+         */
+        public Builder urlAccessMode(String urlAccessMode) {
+            this.putBodyParameter("UrlAccessMode", urlAccessMode);
+            this.urlAccessMode = urlAccessMode;
+            return this;
+        }
+
+        /**
+         * <p>The URL access whitelist rules for the application. You can specify up to 20 rule groups. The size of the JSON-serialized string cannot exceed 2,048 bytes. This parameter takes effect only when Status is set to Enabled. A request passes the URL check only when both the path and the method match any rule group. Otherwise, the request is blocked. Requests that are already blocked by access policies are not allowed even if they pass the URL check. If this parameter is not specified or an empty array is specified, the original rules are cleared. The rules are also cleared when Status is set to Disabled.</p>
          */
         public Builder urlAccessPaths(java.util.List<UrlAccessPaths> urlAccessPaths) {
             this.putBodyParameter("UrlAccessPaths", urlAccessPaths);
             this.urlAccessPaths = urlAccessPaths;
+            return this;
+        }
+
+        /**
+         * <p>The list of URL access rule groups for the application, committed as a JSON array. You can specify up to 20 groups. This parameter takes effect only when application access hardening is enabled. A request matches a rule group only when both the request path and the request method meet the conditions of the same group. Do not specify this parameter and UrlAccessPaths at the same time. If you specify an empty array, omit both path parameters, or disable application access hardening, the original rules are cleared.</p>
+         */
+        public Builder urlAccessPathsV2(java.util.List<UrlAccessPathsV2> urlAccessPathsV2) {
+            String urlAccessPathsV2Shrink = shrink(urlAccessPathsV2, "UrlAccessPathsV2", "json");
+            this.putBodyParameter("UrlAccessPathsV2", urlAccessPathsV2Shrink);
+            this.urlAccessPathsV2 = urlAccessPathsV2;
             return this;
         }
 
@@ -308,7 +358,7 @@ public class UpdatePrivateAccessApplicationL7SwitchRequest extends Request {
         }
 
         /**
-         * <p>The host bypass prevention switch. Required. Valid values:</p>
+         * <p>The host anti-bypass switch. Required. Valid values:</p>
          * <ul>
          * <li><strong>Enabled</strong>: Enabled.</li>
          * <li><strong>Disabled</strong>: Disabled.</li>
@@ -472,7 +522,7 @@ public class UpdatePrivateAccessApplicationL7SwitchRequest extends Request {
             }
 
             /**
-             * <p>The list of URL paths allowed for access in this group. You must specify at least 1 path and up to 20 paths. The paths match the path part in the request, excluding the protocol, domain name, and query parameters.</p>
+             * <p>The list of URL paths allowed for access in this group. You must specify at least 1 path and up to 20 paths. The paths match the path part of the request, excluding the protocol, domain name, and query parameters.</p>
              */
             public Builder urls(java.util.List<String> urls) {
                 this.urls = urls;
@@ -481,6 +531,81 @@ public class UpdatePrivateAccessApplicationL7SwitchRequest extends Request {
 
             public UrlAccessPaths build() {
                 return new UrlAccessPaths(this);
+            } 
+
+        } 
+
+    }
+    /**
+     * 
+     * {@link UpdatePrivateAccessApplicationL7SwitchRequest} extends {@link TeaModel}
+     *
+     * <p>UpdatePrivateAccessApplicationL7SwitchRequest</p>
+     */
+    public static class UrlAccessPathsV2 extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("AllowMethods")
+        private java.util.List<String> allowMethods;
+
+        @com.aliyun.core.annotation.NameInMap("Urls")
+        private java.util.List<String> urls;
+
+        private UrlAccessPathsV2(Builder builder) {
+            this.allowMethods = builder.allowMethods;
+            this.urls = builder.urls;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static UrlAccessPathsV2 create() {
+            return builder().build();
+        }
+
+        /**
+         * @return allowMethods
+         */
+        public java.util.List<String> getAllowMethods() {
+            return this.allowMethods;
+        }
+
+        /**
+         * @return urls
+         */
+        public java.util.List<String> getUrls() {
+            return this.urls;
+        }
+
+        public static final class Builder {
+            private java.util.List<String> allowMethods; 
+            private java.util.List<String> urls; 
+
+            private Builder() {
+            } 
+
+            private Builder(UrlAccessPathsV2 model) {
+                this.allowMethods = model.allowMethods;
+                this.urls = model.urls;
+            } 
+
+            /**
+             * <p>The list of HTTP request methods to match in this group. A whitelist allows only matched requests, and a blacklist blocks matched requests. If only paths are specified, all request methods are matched. If both paths and request methods are empty, this group is ignored.</p>
+             */
+            public Builder allowMethods(java.util.List<String> allowMethods) {
+                this.allowMethods = allowMethods;
+                return this;
+            }
+
+            /**
+             * <p>The list of URL paths in this group. The number of paths in each group cannot exceed the value of UrlAccessPathLimit, and you can specify up to 20 wildcard paths. If only request methods are specified, all paths are matched.</p>
+             */
+            public Builder urls(java.util.List<String> urls) {
+                this.urls = urls;
+                return this;
+            }
+
+            public UrlAccessPathsV2 build() {
+                return new UrlAccessPathsV2(this);
             } 
 
         } 

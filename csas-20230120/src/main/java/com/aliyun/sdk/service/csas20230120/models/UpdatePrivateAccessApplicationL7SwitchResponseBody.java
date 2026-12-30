@@ -233,7 +233,7 @@ public class UpdatePrivateAccessApplicationL7SwitchResponseBody extends TeaModel
             }
 
             /**
-             * <p>The list of URL paths allowed for access in this group. You must specify at least 1 path and up to 20 paths. The paths match the path part in the request, excluding the protocol, domain name, and query parameters.</p>
+             * <p>The list of URL paths allowed for access in this group. You must specify at least 1 path and up to 20 paths. The paths match the path part of the request, excluding the protocol, domain name, and query parameters.</p>
              */
             public Builder urls(java.util.List<String> urls) {
                 this.urls = urls;
@@ -275,6 +275,12 @@ public class UpdatePrivateAccessApplicationL7SwitchResponseBody extends TeaModel
         @com.aliyun.core.annotation.NameInMap("TimeoutSec")
         private Integer timeoutSec;
 
+        @com.aliyun.core.annotation.NameInMap("UrlAccessMode")
+        private String urlAccessMode;
+
+        @com.aliyun.core.annotation.NameInMap("UrlAccessPathLimit")
+        private Long urlAccessPathLimit;
+
         @com.aliyun.core.annotation.NameInMap("UrlAccessPaths")
         private java.util.List<UrlAccessPaths> urlAccessPaths;
 
@@ -292,6 +298,8 @@ public class UpdatePrivateAccessApplicationL7SwitchResponseBody extends TeaModel
             this.srcIpMarkStatus = builder.srcIpMarkStatus;
             this.status = builder.status;
             this.timeoutSec = builder.timeoutSec;
+            this.urlAccessMode = builder.urlAccessMode;
+            this.urlAccessPathLimit = builder.urlAccessPathLimit;
             this.urlAccessPaths = builder.urlAccessPaths;
             this.userMarkStatus = builder.userMarkStatus;
             this.zeroTrustStatus = builder.zeroTrustStatus;
@@ -355,6 +363,20 @@ public class UpdatePrivateAccessApplicationL7SwitchResponseBody extends TeaModel
         }
 
         /**
+         * @return urlAccessMode
+         */
+        public String getUrlAccessMode() {
+            return this.urlAccessMode;
+        }
+
+        /**
+         * @return urlAccessPathLimit
+         */
+        public Long getUrlAccessPathLimit() {
+            return this.urlAccessPathLimit;
+        }
+
+        /**
          * @return urlAccessPaths
          */
         public java.util.List<UrlAccessPaths> getUrlAccessPaths() {
@@ -383,6 +405,8 @@ public class UpdatePrivateAccessApplicationL7SwitchResponseBody extends TeaModel
             private String srcIpMarkStatus; 
             private String status; 
             private Integer timeoutSec; 
+            private String urlAccessMode; 
+            private Long urlAccessPathLimit; 
             private java.util.List<UrlAccessPaths> urlAccessPaths; 
             private String userMarkStatus; 
             private String zeroTrustStatus; 
@@ -398,6 +422,8 @@ public class UpdatePrivateAccessApplicationL7SwitchResponseBody extends TeaModel
                 this.srcIpMarkStatus = model.srcIpMarkStatus;
                 this.status = model.status;
                 this.timeoutSec = model.timeoutSec;
+                this.urlAccessMode = model.urlAccessMode;
+                this.urlAccessPathLimit = model.urlAccessPathLimit;
                 this.urlAccessPaths = model.urlAccessPaths;
                 this.userMarkStatus = model.userMarkStatus;
                 this.zeroTrustStatus = model.zeroTrustStatus;
@@ -445,7 +471,7 @@ public class UpdatePrivateAccessApplicationL7SwitchResponseBody extends TeaModel
             }
 
             /**
-             * <p>The effective port ranges for Layer 7 access, which are the intersection of the ports specified in this request and the port ranges already configured for the internal access application. An empty set is returned when Status is set to <strong>Disabled</strong>.</p>
+             * <p>The effective port ranges for Layer 7 access, which are the intersection of the ports specified in this request and the configured port ranges of the internal access application. If Status is set to <strong>Disabled</strong>, an empty set is returned.</p>
              */
             public Builder portRanges(java.util.List<PortRanges> portRanges) {
                 this.portRanges = portRanges;
@@ -494,7 +520,29 @@ public class UpdatePrivateAccessApplicationL7SwitchResponseBody extends TeaModel
             }
 
             /**
-             * <p>The URL access whitelist rules for the application. This parameter takes effect only when Status is set to Enabled. An empty value indicates that URLs and request methods are not restricted. A request passes the URL check only when the request path and the method meet any group of rules at the same time. Otherwise, the request is blocked. Passing the URL check does not allow requests that are already blocked by an access policy.</p>
+             * <p>The URL list type of the application. Allow indicates a whitelist, which allows only requests that match any rule group. Block indicates a blacklist, which blocks only requests that match any rule group. If no valid rules exist, access is not restricted.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Allow</p>
+             */
+            public Builder urlAccessMode(String urlAccessMode) {
+                this.urlAccessMode = urlAccessMode;
+                return this;
+            }
+
+            /**
+             * <p>The maximum number of paths that the current tenant can configure in each URL rule group. Default value: 20. Exact paths and wildcard paths are counted together. A value of 0 indicates that only request methods can be configured.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>20</p>
+             */
+            public Builder urlAccessPathLimit(Long urlAccessPathLimit) {
+                this.urlAccessPathLimit = urlAccessPathLimit;
+                return this;
+            }
+
+            /**
+             * <p>The URL access whitelist rules for the application. This parameter takes effect only when Status is set to Enabled. An empty value indicates that URLs and request methods are not restricted. A request passes the URL check only when both the request path and the method match any rule group. Otherwise, the request is blocked. Passing the URL check does not allow requests that are already blocked by the access policy.</p>
              */
             public Builder urlAccessPaths(java.util.List<UrlAccessPaths> urlAccessPaths) {
                 this.urlAccessPaths = urlAccessPaths;
@@ -517,7 +565,7 @@ public class UpdatePrivateAccessApplicationL7SwitchResponseBody extends TeaModel
             }
 
             /**
-             * <p>The host bypass prevention switch. Valid values:</p>
+             * <p>The host anti-bypass switch. Valid values:</p>
              * <ul>
              * <li><strong>Enabled</strong>: Enabled.</li>
              * <li><strong>Disabled</strong>: Disabled.</li>
