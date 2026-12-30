@@ -158,7 +158,7 @@ public class ListEgressProxyRuleGroupsRequest extends Request {
         } 
 
         /**
-         * EgressProxyRuleGroupIds.
+         * <p>The list of egress proxy rule group IDs.</p>
          */
         public Builder egressProxyRuleGroupIds(java.util.List<String> egressProxyRuleGroupIds) {
             this.putBodyParameter("EgressProxyRuleGroupIds", egressProxyRuleGroupIds);
@@ -167,7 +167,7 @@ public class ListEgressProxyRuleGroupsRequest extends Request {
         }
 
         /**
-         * EgressProxyRuleGroupNames.
+         * <p>The list of egress proxy rule group names.</p>
          */
         public Builder egressProxyRuleGroupNames(java.util.List<String> egressProxyRuleGroupNames) {
             this.putBodyParameter("EgressProxyRuleGroupNames", egressProxyRuleGroupNames);
@@ -176,7 +176,10 @@ public class ListEgressProxyRuleGroupsRequest extends Request {
         }
 
         /**
-         * MaxResults.
+         * <p>The maximum number of entries per page. Valid values: 0 to 1000. Default value: 20.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>10</p>
          */
         public Builder maxResults(Integer maxResults) {
             this.putBodyParameter("MaxResults", maxResults);
@@ -185,7 +188,14 @@ public class ListEgressProxyRuleGroupsRequest extends Request {
         }
 
         /**
-         * NextToken.
+         * <p>The token for the next query. Valid values:</p>
+         * <ul>
+         * <li>Leave this parameter empty for the first query or when no next query is required.</li>
+         * <li>If a next query is required, set the value to the NextToken value returned by the previous API call.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>FFmyTO70tTpLG6I3FmYAXGKPd****</p>
          */
         public Builder nextToken(String nextToken) {
             this.putBodyParameter("NextToken", nextToken);
@@ -194,7 +204,10 @@ public class ListEgressProxyRuleGroupsRequest extends Request {
         }
 
         /**
-         * ResourceGroupId.
+         * <p>The ID of the resource group.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>rg-acfmwk2r5tq****</p>
          */
         public Builder resourceGroupId(String resourceGroupId) {
             this.putBodyParameter("ResourceGroupId", resourceGroupId);
@@ -203,7 +216,10 @@ public class ListEgressProxyRuleGroupsRequest extends Request {
         }
 
         /**
-         * Skip.
+         * <p>The number of entries to skip. The value must be greater than or equal to 0. Default value: 0.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>0</p>
          */
         public Builder skip(Integer skip) {
             this.putBodyParameter("Skip", skip);
@@ -212,7 +228,22 @@ public class ListEgressProxyRuleGroupsRequest extends Request {
         }
 
         /**
-         * Status.
+         * <p>Filters the results by the status of the egress proxy rule group. Valid values:</p>
+         * <ul>
+         * <li><p><strong>Provisioning</strong>: being created</p>
+         * </li>
+         * <li><p><strong>Available</strong>: available</p>
+         * </li>
+         * <li><p><strong>Configuring</strong>: being modified</p>
+         * </li>
+         * <li><p><strong>Attaching</strong>: being associated</p>
+         * </li>
+         * <li><p><strong>Detaching</strong>: being disassociated</p>
+         * </li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>Available</p>
          */
         public Builder status(String status) {
             this.putBodyParameter("Status", status);
@@ -221,7 +252,7 @@ public class ListEgressProxyRuleGroupsRequest extends Request {
         }
 
         /**
-         * Tag.
+         * <p>The list of tags used to filter the results.</p>
          */
         public Builder tag(java.util.List<Tag> tag) {
             this.putBodyParameter("Tag", tag);
@@ -289,7 +320,10 @@ public class ListEgressProxyRuleGroupsRequest extends Request {
             } 
 
             /**
-             * Key.
+             * <p>The tag key. The key can be up to 128 characters in length. It cannot start with <code>aliyun</code> or <code>acs:</code>, and cannot contain <code>http://</code> or <code>https://</code>.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>testKey</p>
              */
             public Builder key(String key) {
                 this.key = key;
@@ -297,7 +331,10 @@ public class ListEgressProxyRuleGroupsRequest extends Request {
             }
 
             /**
-             * Value.
+             * <p>The tag value. The value can be up to 256 characters in length and cannot contain <code>http://</code> or <code>https://</code>.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>testValue</p>
              */
             public Builder value(String value) {
                 this.value = value;

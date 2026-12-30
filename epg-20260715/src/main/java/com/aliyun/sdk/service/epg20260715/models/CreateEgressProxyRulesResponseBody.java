@@ -67,7 +67,7 @@ public class CreateEgressProxyRulesResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The list of egress rules grouped by effective phase (PreDns, PreRequest, or PostResponse).</p>
+         * <p>The list of egress rules grouped by effective phase (PreDns, PreRequest, and PostResponse).</p>
          */
         public Builder egressProxyRules(EgressProxyRules egressProxyRules) {
             this.egressProxyRules = egressProxyRules;
@@ -155,7 +155,7 @@ public class CreateEgressProxyRulesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The priority of the egress rule within its stage. Valid values: 1 to 1000. A smaller value indicates a higher priority.</p>
+             * <p>The priority of the egress rule within its phase. Valid values: 1 to 1000. A smaller value indicates a higher priority.</p>
              * 
              * <strong>example:</strong>
              * <p>10</p>
@@ -236,7 +236,7 @@ public class CreateEgressProxyRulesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The priority of the egress rule within its stage. Valid values: 1 to 1000. A smaller value indicates a higher priority.</p>
+             * <p>The priority of the egress rule within its phase. Valid values: 1 to 1000. A smaller value indicates a higher priority.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -317,7 +317,7 @@ public class CreateEgressProxyRulesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The priority of the egress rule within its stage. Valid values: 1 to 1000. A smaller value indicates a higher priority.</p>
+             * <p>The priority of the egress rule within its phase. Valid values: 1 to 1000. A smaller value indicates a higher priority.</p>
              * 
              * <strong>example:</strong>
              * <p>10</p>
@@ -408,7 +408,7 @@ public class CreateEgressProxyRulesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The list of rules for the pre-DNS stage (before DNS resolution).</p>
+             * <p>The list of rules for the PreDns phase (before DNS resolution).</p>
              */
             public Builder preDns(java.util.List<PreDns> preDns) {
                 this.preDns = preDns;
@@ -416,7 +416,7 @@ public class CreateEgressProxyRulesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The list of rules in the PreRequest stage (before request forwarding).</p>
+             * <p>The list of rules for the PreRequest stage (before request forwarding).</p>
              */
             public Builder preRequest(java.util.List<PreRequest> preRequest) {
                 this.preRequest = preRequest;

@@ -60,6 +60,7 @@ public class GetEgressProxyRuleGroupAttributeRequest extends Request {
         } 
 
         /**
+         * <p>The ID of the egress proxy rule group.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

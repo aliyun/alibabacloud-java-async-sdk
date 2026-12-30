@@ -158,7 +158,7 @@ public class ListEgressProxyIpPoolsRequest extends Request {
         } 
 
         /**
-         * EgressProxyGatewayIds.
+         * <p>Filters by egress proxy gateway ID.</p>
          */
         public Builder egressProxyGatewayIds(java.util.List<String> egressProxyGatewayIds) {
             this.putBodyParameter("EgressProxyGatewayIds", egressProxyGatewayIds);
@@ -167,7 +167,7 @@ public class ListEgressProxyIpPoolsRequest extends Request {
         }
 
         /**
-         * EgressProxyIpPoolIds.
+         * <p>Filters by egress proxy IP pool ID.</p>
          */
         public Builder egressProxyIpPoolIds(java.util.List<String> egressProxyIpPoolIds) {
             this.putBodyParameter("EgressProxyIpPoolIds", egressProxyIpPoolIds);
@@ -176,7 +176,7 @@ public class ListEgressProxyIpPoolsRequest extends Request {
         }
 
         /**
-         * EgressProxyIpPoolNames.
+         * <p>Filters by egress proxy IP pool name.</p>
          */
         public Builder egressProxyIpPoolNames(java.util.List<String> egressProxyIpPoolNames) {
             this.putBodyParameter("EgressProxyIpPoolNames", egressProxyIpPoolNames);
@@ -185,7 +185,10 @@ public class ListEgressProxyIpPoolsRequest extends Request {
         }
 
         /**
-         * MaxResults.
+         * <p>The maximum number of entries to return per page during paging. Valid values: 1 to 1000. Default value: 20.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>12</p>
          */
         public Builder maxResults(Integer maxResults) {
             this.putBodyParameter("MaxResults", maxResults);
@@ -194,7 +197,14 @@ public class ListEgressProxyIpPoolsRequest extends Request {
         }
 
         /**
-         * NextToken.
+         * <p>The token for the next query. Valid values:</p>
+         * <ul>
+         * <li>For the first query or when no next query is required, leave this parameter empty.</li>
+         * <li>If a next query is required, set this parameter to the NextToken value returned from the previous API call.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>FFmyTO70tTpLG6I3FmYAXG****</p>
          */
         public Builder nextToken(String nextToken) {
             this.putBodyParameter("NextToken", nextToken);
@@ -203,7 +213,10 @@ public class ListEgressProxyIpPoolsRequest extends Request {
         }
 
         /**
-         * Skip.
+         * <p>The number of entries to skip during paging. Default value: 0.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
          */
         public Builder skip(Integer skip) {
             this.putBodyParameter("Skip", skip);
@@ -212,7 +225,10 @@ public class ListEgressProxyIpPoolsRequest extends Request {
         }
 
         /**
-         * Status.
+         * <p>Filters by the status of the egress proxy IP pool.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Available</p>
          */
         public Builder status(String status) {
             this.putBodyParameter("Status", status);
@@ -221,7 +237,7 @@ public class ListEgressProxyIpPoolsRequest extends Request {
         }
 
         /**
-         * Tag.
+         * <p>Filters by tag.</p>
          */
         public Builder tag(java.util.List<Tag> tag) {
             this.putBodyParameter("Tag", tag);
@@ -289,7 +305,10 @@ public class ListEgressProxyIpPoolsRequest extends Request {
             } 
 
             /**
-             * Key.
+             * <p>The tag key. The key can be up to 128 characters in length, and cannot start with <code>aliyun</code> or <code>acs:</code>. It cannot contain <code>http://</code> or <code>https://</code>.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>testKey</p>
              */
             public Builder key(String key) {
                 this.key = key;
@@ -297,7 +316,10 @@ public class ListEgressProxyIpPoolsRequest extends Request {
             }
 
             /**
-             * Value.
+             * <p>The tag value. The value can be up to 256 characters in length, and cannot contain <code>http://</code> or <code>https://</code>.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>testValue</p>
              */
             public Builder value(String value) {
                 this.value = value;

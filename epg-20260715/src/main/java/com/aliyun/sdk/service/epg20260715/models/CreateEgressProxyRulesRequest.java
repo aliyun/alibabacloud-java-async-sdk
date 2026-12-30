@@ -104,9 +104,9 @@ public class CreateEgressProxyRulesRequest extends Request {
 
         /**
          * <p>The client token that is used to ensure the idempotence of the request.</p>
-         * <p>You can use the client to generate the value, but you must ensure that it is unique among different requests. The client token can contain only ASCII characters.</p>
+         * <p>You can use the client to generate the value, but you must ensure that it is unique among different requests. The ClientToken parameter can contain only ASCII characters.</p>
          * <blockquote>
-         * <p>Note If you do not specify this parameter, the system automatically uses the RequestId of the API request as the client token. The RequestId of each API request is different.</p>
+         * <p>Note If you do not specify this parameter, the system automatically uses the RequestId of the API request as the ClientToken. The RequestId of each API request is different.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -121,7 +121,7 @@ public class CreateEgressProxyRulesRequest extends Request {
         /**
          * <p>Specifies whether to perform only a dry run on the request. Valid values:</p>
          * <ul>
-         * <li><p><strong>true</strong>: performs a dry run. The system checks the request for potential issues, including missing required parameters, invalid request formats, and service limits, but does not create the rules. If the request fails the dry run, an error message is returned. If the request passes the dry run, the DryRunOperation error code is returned.</p>
+         * <li><p><strong>true</strong>: performs a dry run and does not create the rules. The system checks whether the required parameters are specified, the request format is valid, and the service limits are met. If the request fails the dry run, an error message is returned. If the request passes the dry run, the DryRunOperation error code is returned.</p>
          * </li>
          * <li><p><strong>false</strong> (default): performs a dry run and sends the request. If the request passes the dry run, an HTTP 2xx status code is returned and the operation is performed.</p>
          * </li>
@@ -150,7 +150,7 @@ public class CreateEgressProxyRulesRequest extends Request {
         }
 
         /**
-         * <p>The list of egress rules grouped by effective phase (PreDns, PreRequest, or PostResponse).</p>
+         * <p>The list of egress rules grouped by effective phase (PreDns, PreRequest, and PostResponse).</p>
          * <p>This parameter is required.</p>
          */
         public Builder egressProxyRules(EgressProxyRules egressProxyRules) {
@@ -235,7 +235,7 @@ public class CreateEgressProxyRulesRequest extends Request {
             } 
 
             /**
-             * <p>The key of the matching condition. The value must match the effective phase (Phase) of the rule and be used with an operator (ConditionOperator) of the corresponding category. Valid values:</p>
+             * <p>The key of the matching condition. The value must match the effective phase (Phase) of the rule and be used with the corresponding category of operator (ConditionOperator). Valid values:</p>
              * <ul>
              * <li><p><strong>request:SourceIp</strong>: the source IP address of the request. Used with IP address operators. Supported in the PreDns and PreRequest phases.</p>
              * </li>
@@ -265,7 +265,7 @@ public class CreateEgressProxyRulesRequest extends Request {
             }
 
             /**
-             * <p>The operator of the matching condition. Must be used with a condition key (ConditionKey). Valid values:</p>
+             * <p>The operator of the matching condition. This parameter must be used with the condition key (ConditionKey). Valid values:</p>
              * <ul>
              * <li><p><strong>StringEquals</strong>: exact string match.</p>
              * </li>
@@ -448,7 +448,7 @@ public class CreateEgressProxyRulesRequest extends Request {
             }
 
             /**
-             * <p>The list of matching conditions for the rule. Each condition consists of a condition key (ConditionKey), an operator (ConditionOperator), and condition values (ConditionValues). The combination of a condition key and an operator must be unique within the same rule.</p>
+             * <p>The list of matching conditions for the rule. Each condition consists of a condition key (ConditionKey), an operator (ConditionOperator), and condition values (ConditionValues). Within the same rule, the combination of a condition key and an operator cannot be duplicated.</p>
              * <p>This parameter is required.</p>
              */
             public Builder conditions(java.util.List<Conditions> conditions) {
@@ -457,7 +457,7 @@ public class CreateEgressProxyRulesRequest extends Request {
             }
 
             /**
-             * <p>The description of the egress rule. The description must be 2 to 256 characters in length, and can contain Chinese characters, letters, digits, hyphens (-), forward slashes (/), periods (.), and underscores (_).</p>
+             * <p>The description of the egress rule. The description must be 2 to 256 characters in length and can contain Chinese characters, letters, digits, hyphens (-), forward slashes (/), periods (.), and underscores (_).</p>
              * 
              * <strong>example:</strong>
              * <p>testEpg</p>
@@ -480,7 +480,7 @@ public class CreateEgressProxyRulesRequest extends Request {
             }
 
             /**
-             * <p>The priority of the egress rule within the phase to which it belongs. Valid values: 1 to 1000. A smaller value indicates a higher priority. Within the same phase of a rule group, the priority of rules must be unique.</p>
+             * <p>The priority of the egress rule within its phase. Valid values: 1 to 1000. A smaller value indicates a higher priority. Within the same phase of the same rule group, rule priorities cannot be duplicated.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -567,7 +567,7 @@ public class CreateEgressProxyRulesRequest extends Request {
             } 
 
             /**
-             * <p>The key of the matching condition. The value must match the effective phase (Phase) of the rule and be used with an operator (ConditionOperator) of the corresponding category. Valid values:</p>
+             * <p>The key of the matching condition. The value must match the effective phase (Phase) of the rule and be used with the corresponding category of operator (ConditionOperator). Valid values:</p>
              * <ul>
              * <li><p><strong>request:SourceIp</strong>: the source IP address of the request. Used with IP address operators. Supported in the PreDns and PreRequest phases.</p>
              * </li>
@@ -597,7 +597,7 @@ public class CreateEgressProxyRulesRequest extends Request {
             }
 
             /**
-             * <p>The operator of the matching condition. Must be used with a condition key (ConditionKey). Valid values:</p>
+             * <p>The operator of the matching condition. This parameter must be used with the condition key (ConditionKey). Valid values:</p>
              * <ul>
              * <li><p><strong>StringEquals</strong>: exact string match.</p>
              * </li>
@@ -780,7 +780,7 @@ public class CreateEgressProxyRulesRequest extends Request {
             }
 
             /**
-             * <p>The list of matching conditions for the rule. Each condition consists of a condition key (ConditionKey), an operator (ConditionOperator), and condition values (ConditionValues). The combination of a condition key and an operator must be unique within the same rule.</p>
+             * <p>The list of matching conditions for the rule. Each condition consists of a condition key (ConditionKey), an operator (ConditionOperator), and condition values (ConditionValues). Within the same rule, the combination of a condition key and an operator cannot be duplicated.</p>
              * <p>This parameter is required.</p>
              */
             public Builder conditions(java.util.List<PreDnsConditions> conditions) {
@@ -789,7 +789,7 @@ public class CreateEgressProxyRulesRequest extends Request {
             }
 
             /**
-             * <p>The description of the egress rule. The description must be 2 to 256 characters in length and can contain Chinese characters, letters, digits, hyphens (-), forward slashes (/), periods (.), and underscores (_).</p>
+             * <p>The description of the egress rule. The description must be 2 to 256 characters in length, and can contain Chinese characters, letters, digits, hyphens (-), forward slashes (/), periods (.), and underscores (_).</p>
              * 
              * <strong>example:</strong>
              * <p>testEpg</p>
@@ -812,7 +812,7 @@ public class CreateEgressProxyRulesRequest extends Request {
             }
 
             /**
-             * <p>The priority of the egress rule within the phase to which it belongs. Valid values: 1 to 1000. A smaller value indicates a higher priority. Within the same phase of a rule group, the priority of rules must be unique.</p>
+             * <p>The priority of the egress rule within its phase. Valid values: 1 to 1000. A smaller value indicates a higher priority. Within the same phase of the same rule group, rule priorities cannot be duplicated.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -899,7 +899,7 @@ public class CreateEgressProxyRulesRequest extends Request {
             } 
 
             /**
-             * <p>The key of the matching condition. The value must match the effective phase (Phase) of the rule and be used with an operator (ConditionOperator) of the corresponding category. Valid values:</p>
+             * <p>The key of the matching condition. The value must match the effective phase (Phase) of the rule and be used with the corresponding category of operator (ConditionOperator). Valid values:</p>
              * <ul>
              * <li><p><strong>request:SourceIp</strong>: the source IP address of the request. Used with IP address operators. Supported in the PreDns and PreRequest phases.</p>
              * </li>
@@ -929,7 +929,7 @@ public class CreateEgressProxyRulesRequest extends Request {
             }
 
             /**
-             * <p>The operator of the matching condition. Must be used with a condition key (ConditionKey). Valid values:</p>
+             * <p>The operator of the matching condition. This parameter must be used with the condition key (ConditionKey). Valid values:</p>
              * <ul>
              * <li><p><strong>StringEquals</strong>: exact string match.</p>
              * </li>
@@ -1112,7 +1112,7 @@ public class CreateEgressProxyRulesRequest extends Request {
             }
 
             /**
-             * <p>The list of matching conditions for the rule. Each condition consists of a condition key (ConditionKey), an operator (ConditionOperator), and condition values (ConditionValues). The combination of a condition key and an operator must be unique within the same rule.</p>
+             * <p>The list of matching conditions for the rule. Each condition consists of a condition key (ConditionKey), an operator (ConditionOperator), and condition values (ConditionValues). Within the same rule, the combination of a condition key and an operator cannot be duplicated.</p>
              * <p>This parameter is required.</p>
              */
             public Builder conditions(java.util.List<PreRequestConditions> conditions) {
@@ -1121,7 +1121,7 @@ public class CreateEgressProxyRulesRequest extends Request {
             }
 
             /**
-             * <p>The description of the egress rule. The description must be 2 to 256 characters in length, and can contain Chinese characters, letters, digits, hyphens (-), forward slashes (/), periods (.), and underscores (_).</p>
+             * <p>The description of the egress rule. The description must be 2 to 256 characters in length and can contain Chinese characters, letters, digits, hyphens (-), forward slashes (/), periods (.), and underscores (_).</p>
              * 
              * <strong>example:</strong>
              * <p>testEpg</p>
@@ -1144,7 +1144,7 @@ public class CreateEgressProxyRulesRequest extends Request {
             }
 
             /**
-             * <p>The priority of the egress rule within the phase to which it belongs. Valid values: 1 to 1000. A smaller value indicates a higher priority. Within the same phase of a rule group, the priority of rules must be unique.</p>
+             * <p>The priority of the egress rule within its phase. Valid values: 1 to 1000. A smaller value indicates a higher priority. Within the same phase of the same rule group, rule priorities cannot be duplicated.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -1236,7 +1236,7 @@ public class CreateEgressProxyRulesRequest extends Request {
             }
 
             /**
-             * <p>The list of rules for the pre-DNS stage (before DNS resolution).</p>
+             * <p>The list of rules for the PreDns phase (before DNS resolution).</p>
              */
             public Builder preDns(java.util.List<PreDns> preDns) {
                 this.preDns = preDns;
@@ -1244,7 +1244,7 @@ public class CreateEgressProxyRulesRequest extends Request {
             }
 
             /**
-             * <p>The list of rules in the PreRequest stage (before request forwarding).</p>
+             * <p>The list of rules for the PreRequest stage (before request forwarding).</p>
              */
             public Builder preRequest(java.util.List<PreRequest> preRequest) {
                 this.preRequest = preRequest;

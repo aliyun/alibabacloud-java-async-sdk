@@ -144,7 +144,14 @@ public class UpdateEgressProxyConfigurationAttributeRequest extends Request {
         } 
 
         /**
-         * ClientToken.
+         * <p>The client token that is used to ensure the idempotence of the request.</p>
+         * <p>You can use the client to generate the value, but you must ensure that it is unique among different requests. The client token can contain only ASCII characters.</p>
+         * <blockquote>
+         * <p>Note If you do not specify this parameter, the system automatically uses the RequestId of the API request as the client token. The RequestId of each API request is different.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>5A2CFF0E-5718-45B5-9D4D-70B******</p>
          */
         public Builder clientToken(String clientToken) {
             this.putBodyParameter("ClientToken", clientToken);
@@ -153,7 +160,7 @@ public class UpdateEgressProxyConfigurationAttributeRequest extends Request {
         }
 
         /**
-         * DefaultRulePhaseActions.
+         * <p>The default actions to be executed in each effective phase (PreDns, PreRequest, and PostResponse) when traffic does not hit any rules.</p>
          */
         public Builder defaultRulePhaseActions(DefaultRulePhaseActions defaultRulePhaseActions) {
             this.putBodyParameter("DefaultRulePhaseActions", defaultRulePhaseActions);
@@ -162,7 +169,10 @@ public class UpdateEgressProxyConfigurationAttributeRequest extends Request {
         }
 
         /**
-         * Description.
+         * <p>The description of the egress proxy configuration. The description must be 2 to 256 characters in length, and can contain letters, digits, hyphens (-), forward slashes (/), periods (.), and underscores (_).</p>
+         * 
+         * <strong>example:</strong>
+         * <p>testEpg</p>
          */
         public Builder description(String description) {
             this.putBodyParameter("Description", description);
@@ -171,7 +181,16 @@ public class UpdateEgressProxyConfigurationAttributeRequest extends Request {
         }
 
         /**
-         * DryRun.
+         * <p>Specifies whether to perform only a dry run. Valid values:</p>
+         * <ul>
+         * <li><p><strong>true</strong>: performs a dry run and does not update the configuration. The system checks whether required parameters are specified, the request format, and service limits. If the request fails the dry run, an error is returned. If the request passes the dry run, the DryRunOperation error code is returned.</p>
+         * </li>
+         * <li><p><strong>false</strong> (default): performs a dry run and sends the request. If the request passes the dry run, an HTTP 2xx status code is returned and the operation is performed.</p>
+         * </li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>false</p>
          */
         public Builder dryRun(Boolean dryRun) {
             this.putBodyParameter("DryRun", dryRun);
@@ -180,6 +199,7 @@ public class UpdateEgressProxyConfigurationAttributeRequest extends Request {
         }
 
         /**
+         * <p>The ID of the egress proxy configuration.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -192,7 +212,10 @@ public class UpdateEgressProxyConfigurationAttributeRequest extends Request {
         }
 
         /**
-         * EgressProxyConfigurationName.
+         * <p>The name of the egress proxy configuration. The name must be 2 to 128 characters in length, start with a letter or a Chinese character, and can contain digits, periods (.), underscores (_), and hyphens (-).</p>
+         * 
+         * <strong>example:</strong>
+         * <p>testEpg</p>
          */
         public Builder egressProxyConfigurationName(String egressProxyConfigurationName) {
             this.putBodyParameter("EgressProxyConfigurationName", egressProxyConfigurationName);
@@ -201,7 +224,7 @@ public class UpdateEgressProxyConfigurationAttributeRequest extends Request {
         }
 
         /**
-         * EgressProxyRuleGroups.
+         * <p>The list of referenced egress proxy rule groups.</p>
          */
         public Builder egressProxyRuleGroups(java.util.List<EgressProxyRuleGroups> egressProxyRuleGroups) {
             this.putBodyParameter("EgressProxyRuleGroups", egressProxyRuleGroups);
@@ -285,6 +308,7 @@ public class UpdateEgressProxyConfigurationAttributeRequest extends Request {
             } 
 
             /**
+             * <p>The default action to be executed in the PostResponse phase (after the response is returned) when traffic does not hit any rules. This phase supports only the Allow value (default), which allows the traffic.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -296,6 +320,13 @@ public class UpdateEgressProxyConfigurationAttributeRequest extends Request {
             }
 
             /**
+             * <p>The default action to be executed in the PreDns phase (before DNS resolution) when traffic does not hit any rules. Valid values:</p>
+             * <ul>
+             * <li><p><strong>Allow</strong>: allows the traffic.</p>
+             * </li>
+             * <li><p><strong>Deny</strong>: denies the traffic.</p>
+             * </li>
+             * </ul>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -307,6 +338,13 @@ public class UpdateEgressProxyConfigurationAttributeRequest extends Request {
             }
 
             /**
+             * <p>The default action to be executed in the PreRequest phase (before request forwarding) when traffic does not hit any rules. Valid values:</p>
+             * <ul>
+             * <li><p><strong>Allow</strong>: allows the traffic.</p>
+             * </li>
+             * <li><p><strong>Deny</strong>: denies the traffic.</p>
+             * </li>
+             * </ul>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -379,6 +417,7 @@ public class UpdateEgressProxyConfigurationAttributeRequest extends Request {
             } 
 
             /**
+             * <p>The ID of the egress proxy rule group.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -390,6 +429,7 @@ public class UpdateEgressProxyConfigurationAttributeRequest extends Request {
             }
 
             /**
+             * <p>The priority of the egress proxy rule group in the egress proxy configuration. Valid values: 1 to 1000. A smaller value indicates a higher priority.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>

@@ -186,7 +186,7 @@ public class ListEgressProxyGatewaysRequest extends Request {
         } 
 
         /**
-         * EgressProxyConfigurationIds.
+         * <p>The IDs of the egress proxy configurations.</p>
          */
         public Builder egressProxyConfigurationIds(java.util.List<String> egressProxyConfigurationIds) {
             this.putBodyParameter("EgressProxyConfigurationIds", egressProxyConfigurationIds);
@@ -195,7 +195,7 @@ public class ListEgressProxyGatewaysRequest extends Request {
         }
 
         /**
-         * EgressProxyGatewayIds.
+         * <p>The IDs of the egress proxy gateway instances.</p>
          */
         public Builder egressProxyGatewayIds(java.util.List<String> egressProxyGatewayIds) {
             this.putBodyParameter("EgressProxyGatewayIds", egressProxyGatewayIds);
@@ -204,7 +204,7 @@ public class ListEgressProxyGatewaysRequest extends Request {
         }
 
         /**
-         * EgressProxyGatewayNames.
+         * <p>The names of the egress proxy gateway instances.</p>
          */
         public Builder egressProxyGatewayNames(java.util.List<String> egressProxyGatewayNames) {
             this.putBodyParameter("EgressProxyGatewayNames", egressProxyGatewayNames);
@@ -213,7 +213,10 @@ public class ListEgressProxyGatewaysRequest extends Request {
         }
 
         /**
-         * MaxResults.
+         * <p>The maximum number of entries to return per page during paging for a paged query. Valid values: 1 to 1000. Default value: 20.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>10</p>
          */
         public Builder maxResults(Integer maxResults) {
             this.putBodyParameter("MaxResults", maxResults);
@@ -222,7 +225,14 @@ public class ListEgressProxyGatewaysRequest extends Request {
         }
 
         /**
-         * NextToken.
+         * <p>The token used to retrieve the next page of results. Valid values:</p>
+         * <ul>
+         * <li>Leave this parameter empty for the first query or when no subsequent query is required.</li>
+         * <li>If a subsequent query is required, set this parameter to the NextToken value returned from the previous API call.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>FFmyTO70tTpLG6I4FmYAXGKPd****</p>
          */
         public Builder nextToken(String nextToken) {
             this.putBodyParameter("NextToken", nextToken);
@@ -231,7 +241,10 @@ public class ListEgressProxyGatewaysRequest extends Request {
         }
 
         /**
-         * ResourceGroupId.
+         * <p>The ID of the resource group.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>rg-acfm4jcyx5e****</p>
          */
         public Builder resourceGroupId(String resourceGroupId) {
             this.putBodyParameter("ResourceGroupId", resourceGroupId);
@@ -240,7 +253,10 @@ public class ListEgressProxyGatewaysRequest extends Request {
         }
 
         /**
-         * Skip.
+         * <p>The number of entries to skip during paging for a paged query. The value must be greater than or equal to 0. Default value: 0.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>0</p>
          */
         public Builder skip(Integer skip) {
             this.putBodyParameter("Skip", skip);
@@ -249,7 +265,20 @@ public class ListEgressProxyGatewaysRequest extends Request {
         }
 
         /**
-         * Status.
+         * <p>Filters the results by the instance status. Valid values:</p>
+         * <ul>
+         * <li><p><strong>Provisioning</strong>: The instance is being created.</p>
+         * </li>
+         * <li><p><strong>Active</strong>: The instance is running.</p>
+         * </li>
+         * <li><p><strong>Configuring</strong>: The instance is being reconfigured.</p>
+         * </li>
+         * <li><p><strong>Inactive</strong>: The instance is stopped.</p>
+         * </li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>Active</p>
          */
         public Builder status(String status) {
             this.putBodyParameter("Status", status);
@@ -258,7 +287,7 @@ public class ListEgressProxyGatewaysRequest extends Request {
         }
 
         /**
-         * Tag.
+         * <p>The list of tags used to filter the results.</p>
          */
         public Builder tag(java.util.List<Tag> tag) {
             this.putBodyParameter("Tag", tag);
@@ -267,7 +296,7 @@ public class ListEgressProxyGatewaysRequest extends Request {
         }
 
         /**
-         * VpcIds.
+         * <p>The IDs of the virtual private clouds (VPCs) to which the instances belong.</p>
          */
         public Builder vpcIds(java.util.List<String> vpcIds) {
             this.putBodyParameter("VpcIds", vpcIds);
@@ -335,7 +364,10 @@ public class ListEgressProxyGatewaysRequest extends Request {
             } 
 
             /**
-             * Key.
+             * <p>The tag key. The key can be up to 128 characters in length. It cannot start with <code>aliyun</code> or <code>acs:</code>, and cannot contain <code>http://</code> or <code>https://</code>.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>testKey</p>
              */
             public Builder key(String key) {
                 this.key = key;
@@ -343,7 +375,10 @@ public class ListEgressProxyGatewaysRequest extends Request {
             }
 
             /**
-             * Value.
+             * <p>The tag value. The value can be up to 256 characters in length and cannot contain <code>http://</code> or <code>https://</code>.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>testValue</p>
              */
             public Builder value(String value) {
                 this.value = value;

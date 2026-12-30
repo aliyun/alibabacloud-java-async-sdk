@@ -106,7 +106,7 @@ public class ListEgressProxyIpPoolsResponseBody extends TeaModel {
         } 
 
         /**
-         * EgressProxyIpPools.
+         * <p>The list of egress proxy IP pools.</p>
          */
         public Builder egressProxyIpPools(java.util.List<EgressProxyIpPools> egressProxyIpPools) {
             this.egressProxyIpPools = egressProxyIpPools;
@@ -114,7 +114,10 @@ public class ListEgressProxyIpPoolsResponseBody extends TeaModel {
         }
 
         /**
-         * MaxResults.
+         * <p>The maximum number of entries returned per page in the current query.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>10</p>
          */
         public Builder maxResults(Integer maxResults) {
             this.maxResults = maxResults;
@@ -122,7 +125,14 @@ public class ListEgressProxyIpPoolsResponseBody extends TeaModel {
         }
 
         /**
-         * NextToken.
+         * <p>The token for the next query. Valid values:</p>
+         * <ul>
+         * <li>If NextToken is empty, no next query is required.</li>
+         * <li>If NextToken has a value, the value is the token for the next query.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>caeba0bbb2be03f8****</p>
          */
         public Builder nextToken(String nextToken) {
             this.nextToken = nextToken;
@@ -130,7 +140,10 @@ public class ListEgressProxyIpPoolsResponseBody extends TeaModel {
         }
 
         /**
-         * RequestId.
+         * <p>The request ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>C79118A9-CA6D-5359-B53E-111BE8A03DCF</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -138,7 +151,10 @@ public class ListEgressProxyIpPoolsResponseBody extends TeaModel {
         }
 
         /**
-         * TotalCount.
+         * <p>The total number of egress proxy IP pools that meet the conditions.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>3</p>
          */
         public Builder totalCount(Integer totalCount) {
             this.totalCount = totalCount;
@@ -204,7 +220,10 @@ public class ListEgressProxyIpPoolsResponseBody extends TeaModel {
             } 
 
             /**
-             * Key.
+             * <p>The tag key. The key can be up to 128 characters in length, and cannot start with <code>aliyun</code> or <code>acs:</code>. It cannot contain <code>http://</code> or <code>https://</code>.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>testKey</p>
              */
             public Builder key(String key) {
                 this.key = key;
@@ -212,7 +231,10 @@ public class ListEgressProxyIpPoolsResponseBody extends TeaModel {
             }
 
             /**
-             * Value.
+             * <p>The tag value. The value can be up to 256 characters in length, and cannot contain <code>http://</code> or <code>https://</code>.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>testValue</p>
              */
             public Builder value(String value) {
                 this.value = value;
@@ -396,7 +418,16 @@ public class ListEgressProxyIpPoolsResponseBody extends TeaModel {
             } 
 
             /**
-             * AddressType.
+             * <p>The address type of the egress proxy IP pool. Valid values:</p>
+             * <ul>
+             * <li><p><strong>Intranet</strong>: Private network address. Only private network IPv4 addresses (PrivateIpv4Address) in a vSwitch can be added.</p>
+             * </li>
+             * <li><p><strong>Internet</strong>: Public IP address. Only elastic IP addresses (EipAllocationId) can be added.</p>
+             * </li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>Intranet</p>
              */
             public Builder addressType(String addressType) {
                 this.addressType = addressType;
@@ -404,7 +435,10 @@ public class ListEgressProxyIpPoolsResponseBody extends TeaModel {
             }
 
             /**
-             * CreateTime.
+             * <p>The time when the egress proxy IP pool was created. The time is displayed in UTC in the <code>YYYY-MM-DDThh:mm:ssZ</code> format.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>2022-07-02T02:49:05Z</p>
              */
             public Builder createTime(String createTime) {
                 this.createTime = createTime;
@@ -412,7 +446,10 @@ public class ListEgressProxyIpPoolsResponseBody extends TeaModel {
             }
 
             /**
-             * Description.
+             * <p>The description of the egress proxy IP pool. The description must be 2 to 256 characters in length and can contain letters and Chinese characters. It can also contain digits, commas (,), periods (.), semicolons (;), forward slashes (/), at signs (@), underscores (_), and hyphens (-).</p>
+             * 
+             * <strong>example:</strong>
+             * <p>testEpg</p>
              */
             public Builder description(String description) {
                 this.description = description;
@@ -420,7 +457,10 @@ public class ListEgressProxyIpPoolsResponseBody extends TeaModel {
             }
 
             /**
-             * EgressProxyGatewayId.
+             * <p>The ID of the egress proxy gateway to which the egress proxy IP pool belongs.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>epg-gw80bb6a94f835db****</p>
              */
             public Builder egressProxyGatewayId(String egressProxyGatewayId) {
                 this.egressProxyGatewayId = egressProxyGatewayId;
@@ -428,7 +468,10 @@ public class ListEgressProxyIpPoolsResponseBody extends TeaModel {
             }
 
             /**
-             * EgressProxyIpPoolId.
+             * <p>The ID of the egress proxy IP pool.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>eppool-gw80d96a96ca0b00****</p>
              */
             public Builder egressProxyIpPoolId(String egressProxyIpPoolId) {
                 this.egressProxyIpPoolId = egressProxyIpPoolId;
@@ -436,7 +479,10 @@ public class ListEgressProxyIpPoolsResponseBody extends TeaModel {
             }
 
             /**
-             * EgressProxyIpPoolName.
+             * <p>The name of the egress proxy IP pool. The name must be 2 to 128 characters in length, and must start with a letter or a Chinese character. It can contain digits, periods (.), underscores (_), and hyphens (-).</p>
+             * 
+             * <strong>example:</strong>
+             * <p>testEpg</p>
              */
             public Builder egressProxyIpPoolName(String egressProxyIpPoolName) {
                 this.egressProxyIpPoolName = egressProxyIpPoolName;
@@ -444,7 +490,18 @@ public class ListEgressProxyIpPoolsResponseBody extends TeaModel {
             }
 
             /**
-             * HashFactor.
+             * <p>The hash factor used for consistent hashing scheduling. This parameter is returned only when the Scheduler parameter is set to ConsistentHash. Valid values:</p>
+             * <ul>
+             * <li><p><strong>SourceIP</strong>: Source IP address.</p>
+             * </li>
+             * <li><p><strong>FiveTuple</strong>: 5-tuple.</p>
+             * </li>
+             * <li><p><strong>HttpHeader</strong>: HTTP request header.</p>
+             * </li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>SourceIP</p>
              */
             public Builder hashFactor(String hashFactor) {
                 this.hashFactor = hashFactor;
@@ -452,7 +509,10 @@ public class ListEgressProxyIpPoolsResponseBody extends TeaModel {
             }
 
             /**
-             * HashHeaderName.
+             * <p>The name of the custom hash request header. This parameter is returned only when the HashFactor parameter is set to HttpHeader.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>X-Forwarded-For</p>
              */
             public Builder hashHeaderName(String hashHeaderName) {
                 this.hashHeaderName = hashHeaderName;
@@ -460,7 +520,16 @@ public class ListEgressProxyIpPoolsResponseBody extends TeaModel {
             }
 
             /**
-             * Scheduler.
+             * <p>The scheduling algorithm for egress IP addresses, which determines how an egress IP address is selected from the IP pool. Valid values:</p>
+             * <ul>
+             * <li><p><strong>Random</strong>: Random scheduling.</p>
+             * </li>
+             * <li><p><strong>ConsistentHash</strong>: Consistent hashing. If this value is used, the HashFactor parameter is also returned.</p>
+             * </li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>Random</p>
              */
             public Builder scheduler(String scheduler) {
                 this.scheduler = scheduler;
@@ -468,7 +537,18 @@ public class ListEgressProxyIpPoolsResponseBody extends TeaModel {
             }
 
             /**
-             * Status.
+             * <p>The status of the egress proxy IP pool. Valid values:</p>
+             * <ul>
+             * <li><p><strong>Provisioning</strong>: The IP pool is being created.</p>
+             * </li>
+             * <li><p><strong>Available</strong>: The IP pool is available.</p>
+             * </li>
+             * <li><p><strong>Configuring</strong>: The IP pool is being modified.</p>
+             * </li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>Available</p>
              */
             public Builder status(String status) {
                 this.status = status;
@@ -476,7 +556,7 @@ public class ListEgressProxyIpPoolsResponseBody extends TeaModel {
             }
 
             /**
-             * Tags.
+             * <p>The list of tags.</p>
              */
             public Builder tags(java.util.List<Tags> tags) {
                 this.tags = tags;

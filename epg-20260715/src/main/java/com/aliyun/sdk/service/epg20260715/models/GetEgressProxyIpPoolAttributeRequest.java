@@ -60,6 +60,7 @@ public class GetEgressProxyIpPoolAttributeRequest extends Request {
         } 
 
         /**
+         * <p>The ID of the egress proxy IP pool.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

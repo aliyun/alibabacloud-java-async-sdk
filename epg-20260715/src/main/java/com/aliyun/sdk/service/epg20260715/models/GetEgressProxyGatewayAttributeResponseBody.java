@@ -258,7 +258,7 @@ public class GetEgressProxyGatewayAttributeResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The description of the egress proxy gateway instance. The description must be 2 to 256 characters in length and can contain Chinese characters and English letters. It can also contain digits, commas (,), periods (.), semicolons (;), forward slashes (/), at signs (@), underscores (_), and hyphens (-).</p>
+         * <p>The description of the egress proxy gateway instance. The description must be 2 to 256 characters in length and can contain letters, Chinese characters, digits, commas (,), periods (.), semicolons (;), forward slashes (/), at signs (@), underscores (_), and hyphens (-).</p>
          * 
          * <strong>example:</strong>
          * <p>testEpg</p>
@@ -302,7 +302,7 @@ public class GetEgressProxyGatewayAttributeResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The name of the egress proxy gateway. The name must be 2 to 128 characters in length and can contain English letters and Chinese characters. It must start with a letter or a Chinese character and can contain digits, periods (.), underscores (_), and hyphens (-).</p>
+         * <p>The name of the egress proxy gateway. The name must be 2 to 128 characters in length and can contain letters, Chinese characters, digits, periods (.), underscores (_), and hyphens (-). It must start with a letter or a Chinese character.</p>
          * 
          * <strong>example:</strong>
          * <p>testEpg</p>
@@ -332,7 +332,7 @@ public class GetEgressProxyGatewayAttributeResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The resource group ID.</p>
+         * <p>The ID of the resource group.</p>
          * 
          * <strong>example:</strong>
          * <p>rg-aek2zye42m****</p>
@@ -347,7 +347,7 @@ public class GetEgressProxyGatewayAttributeResponseBody extends TeaModel {
          * <ul>
          * <li><strong>Provisioning</strong>: The instance is being created.</li>
          * <li><strong>Active</strong>: The instance is running.</li>
-         * <li><strong>Configuring</strong>: The instance is being reconfigured.</li>
+         * <li><strong>Configuring</strong>: Upgrade/Downgrade in progress.</li>
          * <li><strong>Inactive</strong>: The instance is stopped.</li>
          * </ul>
          * 
@@ -538,7 +538,7 @@ public class GetEgressProxyGatewayAttributeResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The tag key. The key can be up to 128 characters in length. It cannot start with aliyun or acs: and cannot contain http:// or https://.</p>
+             * <p>The tag key. The key can be up to 128 characters in length. It cannot start with aliyun or acs:, and cannot contain http:// or https://.</p>
              * 
              * <strong>example:</strong>
              * <p>testKey</p>
@@ -657,7 +657,67 @@ public class GetEgressProxyGatewayAttributeResponseBody extends TeaModel {
      *
      * <p>GetEgressProxyGatewayAttributeResponseBody</p>
      */
+    public static class HcStatus extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("PrivateIpv4HcStatus")
+        private String privateIpv4HcStatus;
+
+        private HcStatus(Builder builder) {
+            this.privateIpv4HcStatus = builder.privateIpv4HcStatus;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static HcStatus create() {
+            return builder().build();
+        }
+
+        /**
+         * @return privateIpv4HcStatus
+         */
+        public String getPrivateIpv4HcStatus() {
+            return this.privateIpv4HcStatus;
+        }
+
+        public static final class Builder {
+            private String privateIpv4HcStatus; 
+
+            private Builder() {
+            } 
+
+            private Builder(HcStatus model) {
+                this.privateIpv4HcStatus = model.privateIpv4HcStatus;
+            } 
+
+            /**
+             * <p>The health check status of the private IPv4 address. A value of Healthy indicates that the address is healthy. A value of Unhealthy indicates that the address is unhealthy.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Healthy</p>
+             */
+            public Builder privateIpv4HcStatus(String privateIpv4HcStatus) {
+                this.privateIpv4HcStatus = privateIpv4HcStatus;
+                return this;
+            }
+
+            public HcStatus build() {
+                return new HcStatus(this);
+            } 
+
+        } 
+
+    }
+    /**
+     * 
+     * {@link GetEgressProxyGatewayAttributeResponseBody} extends {@link TeaModel}
+     *
+     * <p>GetEgressProxyGatewayAttributeResponseBody</p>
+     */
     public static class ZoneMappings extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("HcStatus")
+        private HcStatus hcStatus;
+
         @com.aliyun.core.annotation.NameInMap("Status")
         private String status;
 
@@ -668,6 +728,7 @@ public class GetEgressProxyGatewayAttributeResponseBody extends TeaModel {
         private String zoneId;
 
         private ZoneMappings(Builder builder) {
+            this.hcStatus = builder.hcStatus;
             this.status = builder.status;
             this.vSwitchId = builder.vSwitchId;
             this.zoneId = builder.zoneId;
@@ -679,6 +740,13 @@ public class GetEgressProxyGatewayAttributeResponseBody extends TeaModel {
 
         public static ZoneMappings create() {
             return builder().build();
+        }
+
+        /**
+         * @return hcStatus
+         */
+        public HcStatus getHcStatus() {
+            return this.hcStatus;
         }
 
         /**
@@ -703,6 +771,7 @@ public class GetEgressProxyGatewayAttributeResponseBody extends TeaModel {
         }
 
         public static final class Builder {
+            private HcStatus hcStatus; 
             private String status; 
             private String vSwitchId; 
             private String zoneId; 
@@ -711,17 +780,26 @@ public class GetEgressProxyGatewayAttributeResponseBody extends TeaModel {
             } 
 
             private Builder(ZoneMappings model) {
+                this.hcStatus = model.hcStatus;
                 this.status = model.status;
                 this.vSwitchId = model.vSwitchId;
                 this.zoneId = model.zoneId;
             } 
 
             /**
-             * <p>The zone status. Valid values:</p>
+             * <p>The health check status of the gateway private IP address in the zone.</p>
+             */
+            public Builder hcStatus(HcStatus hcStatus) {
+                this.hcStatus = hcStatus;
+                return this;
+            }
+
+            /**
+             * <p>The status of the zone. Valid values:</p>
              * <ul>
              * <li><strong>Provisioning</strong>: The zone is being created.</li>
              * <li><strong>Available</strong>: The zone is available.</li>
-             * <li><strong>Configuring</strong>: The zone is being reconfigured.</li>
+             * <li><strong>Configuring</strong>: The zone configuration is being changed.</li>
              * </ul>
              * 
              * <strong>example:</strong>

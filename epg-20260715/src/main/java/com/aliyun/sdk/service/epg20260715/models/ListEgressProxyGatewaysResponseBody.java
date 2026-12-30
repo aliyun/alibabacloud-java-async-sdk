@@ -106,7 +106,7 @@ public class ListEgressProxyGatewaysResponseBody extends TeaModel {
         } 
 
         /**
-         * EgressProxyGateways.
+         * <p>The list of egress proxy gateway instances.</p>
          */
         public Builder egressProxyGateways(java.util.List<EgressProxyGateways> egressProxyGateways) {
             this.egressProxyGateways = egressProxyGateways;
@@ -114,7 +114,10 @@ public class ListEgressProxyGatewaysResponseBody extends TeaModel {
         }
 
         /**
-         * MaxResults.
+         * <p>The maximum number of entries returned for this request.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>10</p>
          */
         public Builder maxResults(Integer maxResults) {
             this.maxResults = maxResults;
@@ -122,7 +125,14 @@ public class ListEgressProxyGatewaysResponseBody extends TeaModel {
         }
 
         /**
-         * NextToken.
+         * <p>The token used to retrieve the next page of results. Valid values:</p>
+         * <ul>
+         * <li>If NextToken is empty, no subsequent query is required.</li>
+         * <li>If NextToken is returned, the value indicates the token used to start the next query.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>FFmyTO70tTpLG6I4FmYAXGKPd****</p>
          */
         public Builder nextToken(String nextToken) {
             this.nextToken = nextToken;
@@ -130,7 +140,10 @@ public class ListEgressProxyGatewaysResponseBody extends TeaModel {
         }
 
         /**
-         * RequestId.
+         * <p>The request ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>01A05AB6-3B8A-561C-8CC6-D061498BDEBC</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -138,7 +151,10 @@ public class ListEgressProxyGatewaysResponseBody extends TeaModel {
         }
 
         /**
-         * TotalCount.
+         * <p>The total number of egress proxy gateway instances that meet the query conditions.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>4</p>
          */
         public Builder totalCount(Integer totalCount) {
             this.totalCount = totalCount;
@@ -204,7 +220,10 @@ public class ListEgressProxyGatewaysResponseBody extends TeaModel {
             } 
 
             /**
-             * Key.
+             * <p>The tag key. The key can be up to 128 characters in length. It cannot start with <code>aliyun</code> or <code>acs:</code>, and cannot contain <code>http://</code> or <code>https://</code>.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>testKey</p>
              */
             public Builder key(String key) {
                 this.key = key;
@@ -212,7 +231,10 @@ public class ListEgressProxyGatewaysResponseBody extends TeaModel {
             }
 
             /**
-             * Value.
+             * <p>The tag value. The value can be up to 256 characters in length and cannot contain <code>http://</code> or <code>https://</code>.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>testValue</p>
              */
             public Builder value(String value) {
                 this.value = value;
@@ -383,7 +405,10 @@ public class ListEgressProxyGatewaysResponseBody extends TeaModel {
             } 
 
             /**
-             * CreateTime.
+             * <p>The time when the egress proxy gateway instance was created. The time is displayed in UTC in the <code>YYYY-MM-DDThh:mm:ssZ</code> format.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>2022-07-02T02:49:05Z</p>
              */
             public Builder createTime(String createTime) {
                 this.createTime = createTime;
@@ -391,7 +416,10 @@ public class ListEgressProxyGatewaysResponseBody extends TeaModel {
             }
 
             /**
-             * DefaultEgressProxyIpPoolId.
+             * <p>The ID of the default egress IP pool for the egress proxy gateway instance. Traffic that does not match any egress rules uses the default egress IP pool.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>eppool-gw80d96a96ca0b00****</p>
              */
             public Builder defaultEgressProxyIpPoolId(String defaultEgressProxyIpPoolId) {
                 this.defaultEgressProxyIpPoolId = defaultEgressProxyIpPoolId;
@@ -399,7 +427,10 @@ public class ListEgressProxyGatewaysResponseBody extends TeaModel {
             }
 
             /**
-             * Description.
+             * <p>The description of the egress proxy gateway instance. The description must be 2 to 256 characters in length and can contain Chinese characters, letters, digits, commas (,), periods (.), semicolons (;), forward slashes (/), at signs (@), underscores (_), and hyphens (-).</p>
+             * 
+             * <strong>example:</strong>
+             * <p>testEpg</p>
              */
             public Builder description(String description) {
                 this.description = description;
@@ -407,7 +438,10 @@ public class ListEgressProxyGatewaysResponseBody extends TeaModel {
             }
 
             /**
-             * EgressProxyConfigurationId.
+             * <p>The ID of the egress proxy configuration associated with the egress proxy gateway instance.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>epc-uf609a6a8fdf9f4****</p>
              */
             public Builder egressProxyConfigurationId(String egressProxyConfigurationId) {
                 this.egressProxyConfigurationId = egressProxyConfigurationId;
@@ -415,7 +449,10 @@ public class ListEgressProxyGatewaysResponseBody extends TeaModel {
             }
 
             /**
-             * EgressProxyGatewayId.
+             * <p>The ID of the egress proxy gateway instance.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>epg-gw80bb6a94f835db****</p>
              */
             public Builder egressProxyGatewayId(String egressProxyGatewayId) {
                 this.egressProxyGatewayId = egressProxyGatewayId;
@@ -423,7 +460,10 @@ public class ListEgressProxyGatewaysResponseBody extends TeaModel {
             }
 
             /**
-             * EgressProxyGatewayName.
+             * <p>The name of the egress proxy gateway instance. The name must be 2 to 128 characters in length and must start with a letter or a Chinese character. It can contain Chinese characters, letters, digits, periods (.), underscores (_), and hyphens (-).</p>
+             * 
+             * <strong>example:</strong>
+             * <p>testEpg</p>
              */
             public Builder egressProxyGatewayName(String egressProxyGatewayName) {
                 this.egressProxyGatewayName = egressProxyGatewayName;
@@ -431,7 +471,10 @@ public class ListEgressProxyGatewaysResponseBody extends TeaModel {
             }
 
             /**
-             * ResourceGroupId.
+             * <p>The ID of the resource group.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>rg-acfmypqurk****</p>
              */
             public Builder resourceGroupId(String resourceGroupId) {
                 this.resourceGroupId = resourceGroupId;
@@ -439,7 +482,20 @@ public class ListEgressProxyGatewaysResponseBody extends TeaModel {
             }
 
             /**
-             * Status.
+             * <p>The status of the egress proxy gateway instance. Valid values:</p>
+             * <ul>
+             * <li><p><strong>Provisioning</strong>: The instance is being created.</p>
+             * </li>
+             * <li><p><strong>Active</strong>: The instance is running.</p>
+             * </li>
+             * <li><p><strong>Configuring</strong>: The instance is being reconfigured.</p>
+             * </li>
+             * <li><p><strong>Inactive</strong>: The instance is stopped.</p>
+             * </li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>Active</p>
              */
             public Builder status(String status) {
                 this.status = status;
@@ -447,7 +503,7 @@ public class ListEgressProxyGatewaysResponseBody extends TeaModel {
             }
 
             /**
-             * Tags.
+             * <p>The list of tags.</p>
              */
             public Builder tags(java.util.List<Tags> tags) {
                 this.tags = tags;
@@ -455,7 +511,10 @@ public class ListEgressProxyGatewaysResponseBody extends TeaModel {
             }
 
             /**
-             * VpcId.
+             * <p>The ID of the VPC to which the egress proxy gateway instance belongs.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>vpc-m5e03az9xwn6siqft****</p>
              */
             public Builder vpcId(String vpcId) {
                 this.vpcId = vpcId;

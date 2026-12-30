@@ -172,7 +172,8 @@ public class UpdateEgressProxyGatewayAttributeRequest extends Request {
         } 
 
         /**
-         * AddListenerProperties.
+         * <p>The listeners to add.</p>
+         * <p>Listeners in the same gateway instance cannot use the same port.</p>
          */
         public Builder addListenerProperties(java.util.List<AddListenerProperties> addListenerProperties) {
             this.putBodyParameter("AddListenerProperties", addListenerProperties);
@@ -181,7 +182,14 @@ public class UpdateEgressProxyGatewayAttributeRequest extends Request {
         }
 
         /**
-         * ClientToken.
+         * <p>The client token that is used to ensure the idempotence of the request.</p>
+         * <p>You can use the client to generate the value, but you must ensure that it is unique among different requests. The client token can contain only ASCII characters.</p>
+         * <blockquote>
+         * <p>Note If you do not specify this parameter, the system automatically uses the RequestId of the API request as the client token. The RequestId of each API request is unique.</p>
+         * </blockquote>
+         * 
+         * <strong>example:</strong>
+         * <p>5A2CFF0E-5718-45B5-9D4D-70B******</p>
          */
         public Builder clientToken(String clientToken) {
             this.putBodyParameter("ClientToken", clientToken);
@@ -190,7 +198,10 @@ public class UpdateEgressProxyGatewayAttributeRequest extends Request {
         }
 
         /**
-         * DefaultEgressProxyIpPoolId.
+         * <p>The ID of the default egress IP pool.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>eppool-gw80d96a96ca0b00****</p>
          */
         public Builder defaultEgressProxyIpPoolId(String defaultEgressProxyIpPoolId) {
             this.putBodyParameter("DefaultEgressProxyIpPoolId", defaultEgressProxyIpPoolId);
@@ -199,7 +210,11 @@ public class UpdateEgressProxyGatewayAttributeRequest extends Request {
         }
 
         /**
-         * Description.
+         * <p>The description of the egress proxy gateway instance.</p>
+         * <p>The description must be 2 to 256 characters in length and can contain Chinese characters, letters, digits, commas (,), periods (.), semicolons (;), forward slashes (/), at signs (@), underscores (_), and hyphens (-).</p>
+         * 
+         * <strong>example:</strong>
+         * <p>testEpg</p>
          */
         public Builder description(String description) {
             this.putBodyParameter("Description", description);
@@ -208,7 +223,16 @@ public class UpdateEgressProxyGatewayAttributeRequest extends Request {
         }
 
         /**
-         * DryRun.
+         * <p>Specifies whether to perform a dry run. Valid values:</p>
+         * <ul>
+         * <li><p><strong>true</strong>: performs a dry run without updating the gateway information. The system checks whether required parameters are specified, the request format is valid, and service limits are met. If the request fails the dry run, an error message is returned. If the request passes the dry run, the DryRunOperation error code is returned.</p>
+         * </li>
+         * <li><p><strong>false</strong> (default): performs a dry run and sends the actual request. If the request passes the dry run, an HTTP 2xx status code is returned and the operation is performed.</p>
+         * </li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>false</p>
          */
         public Builder dryRun(Boolean dryRun) {
             this.putBodyParameter("DryRun", dryRun);
@@ -217,6 +241,7 @@ public class UpdateEgressProxyGatewayAttributeRequest extends Request {
         }
 
         /**
+         * <p>The ID of the egress proxy gateway instance.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -229,7 +254,11 @@ public class UpdateEgressProxyGatewayAttributeRequest extends Request {
         }
 
         /**
-         * EgressProxyGatewayName.
+         * <p>The name of the egress proxy gateway instance.</p>
+         * <p>The name must be 2 to 128 characters in length. It must start with a letter or a Chinese character and can contain Chinese characters, letters, digits, periods (.), underscores (_), and hyphens (-).</p>
+         * 
+         * <strong>example:</strong>
+         * <p>testEpg</p>
          */
         public Builder egressProxyGatewayName(String egressProxyGatewayName) {
             this.putBodyParameter("EgressProxyGatewayName", egressProxyGatewayName);
@@ -238,7 +267,7 @@ public class UpdateEgressProxyGatewayAttributeRequest extends Request {
         }
 
         /**
-         * RemoveListenerProperties.
+         * <p>The listeners to remove.</p>
          */
         public Builder removeListenerProperties(java.util.List<RemoveListenerProperties> removeListenerProperties) {
             this.putBodyParameter("RemoveListenerProperties", removeListenerProperties);
@@ -247,7 +276,7 @@ public class UpdateEgressProxyGatewayAttributeRequest extends Request {
         }
 
         /**
-         * TlsInterceptProperties.
+         * <p>The TLS interception configuration of the egress proxy gateway instance.</p>
          */
         public Builder tlsInterceptProperties(TlsInterceptProperties tlsInterceptProperties) {
             this.putBodyParameter("TlsInterceptProperties", tlsInterceptProperties);
@@ -317,10 +346,12 @@ public class UpdateEgressProxyGatewayAttributeRequest extends Request {
             } 
 
             /**
+             * <p>The listener port number.</p>
+             * <p>Valid values: <strong>1</strong> to <strong>65535</strong>.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
-             * <p>17486</p>
+             * <p>80</p>
              */
             public Builder port(Integer port) {
                 this.port = port;
@@ -328,6 +359,13 @@ public class UpdateEgressProxyGatewayAttributeRequest extends Request {
             }
 
             /**
+             * <p>The protocol type of the listener. Valid values:</p>
+             * <ul>
+             * <li><p><strong>HTTP</strong>: HTTP.</p>
+             * </li>
+             * <li><p><strong>HTTPS</strong>: HTTPS.</p>
+             * </li>
+             * </ul>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -400,10 +438,12 @@ public class UpdateEgressProxyGatewayAttributeRequest extends Request {
             } 
 
             /**
+             * <p>The listener port number.</p>
+             * <p>Valid values: <strong>1</strong> to <strong>65535</strong>.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
-             * <p>32720</p>
+             * <p>8080</p>
              */
             public Builder port(Integer port) {
                 this.port = port;
@@ -411,10 +451,17 @@ public class UpdateEgressProxyGatewayAttributeRequest extends Request {
             }
 
             /**
+             * <p>The protocol type of the listener. Valid values:</p>
+             * <ul>
+             * <li><p><strong>HTTP</strong>: HTTP.</p>
+             * </li>
+             * <li><p><strong>HTTPS</strong>: HTTPS.</p>
+             * </li>
+             * </ul>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
-             * <p>HTTP</p>
+             * <p>HTTPS</p>
              */
             public Builder protocol(String protocol) {
                 this.protocol = protocol;
@@ -482,7 +529,14 @@ public class UpdateEgressProxyGatewayAttributeRequest extends Request {
             } 
 
             /**
-             * PrivateCaCertificateId.
+             * <p>The ID of the private CA certificate.</p>
+             * <ul>
+             * <li>This parameter is required when <strong>TlsInterceptMode</strong> is set to <strong>enable</strong>.</li>
+             * <li>Do not specify this parameter when <strong>TlsInterceptMode</strong> is set to <strong>disable</strong>.</li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>1f01a6f9-a0e7-64e5-9d3c-29c056****</p>
              */
             public Builder privateCaCertificateId(String privateCaCertificateId) {
                 this.privateCaCertificateId = privateCaCertificateId;
@@ -490,6 +544,13 @@ public class UpdateEgressProxyGatewayAttributeRequest extends Request {
             }
 
             /**
+             * <p>Specifies whether to enable TLS interception. Valid values:</p>
+             * <ul>
+             * <li><p><strong>enable</strong>: enables TLS interception.</p>
+             * </li>
+             * <li><p><strong>disable</strong>: disables TLS interception.</p>
+             * </li>
+             * </ul>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>

@@ -62,7 +62,7 @@ public class DescribeRegionsRequest extends Request {
          * <p>The supported languages. Valid values:</p>
          * <ul>
          * <li><strong>zh-CN</strong>: Chinese</li>
-         * <li><strong>en-US</strong> (default): English</li>
+         * <li><strong>en-US</strong>: English (default)</li>
          * <li><strong>ja</strong>: Japanese</li>
          * </ul>
          * 

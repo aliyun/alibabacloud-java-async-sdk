@@ -20,6 +20,23 @@ public interface AsyncClient extends SdkAutoCloseable {
     }
 
     /**
+     * <b>description</b> :
+     * <p>When you call this operation to add IP addresses to an egress proxy IP address pool, note the following:</p>
+     * <ul>
+     * <li>You can add IP addresses only when the egress proxy IP address pool is in the <strong>Available</strong> state.</li>
+     * <li>The type of the IP addresses to be added must match the address type (AddressType) of the IP address pool:<ul>
+     * <li>If the IP address pool uses private addresses (Intranet), you can add private IPv4 addresses in a vSwitch by specifying PrivateIpv4Address, or automatically allocate private IPv4 addresses by specifying IpCount.</li>
+     * <li>If the IP address pool uses public addresses (Internet), you can add elastic IP addresses (EIPs) by specifying EipAllocationId.</li>
+     * </ul>
+     * </li>
+     * <li>The IP addresses to be added must not duplicate existing IP addresses in the IP address pool, and must be unique within the same request.</li>
+     * <li>The <strong>AddIpAddressesToEgressProxyIpPool</strong> operation is asynchronous. After the operation is called, the IP addresses are not immediately added, and the system continues to process the addition task in the background. You can call <strong>GetEgressProxyIpPoolAttribute</strong> to query the status of the egress proxy IP address pool:<ul>
+     * <li>If the egress proxy IP address pool is in the <strong>Configuring</strong> state, the configuration change is in progress.</li>
+     * <li>If the egress proxy IP address pool is in the <strong>Available</strong> state, the IP addresses are added.</li>
+     * </ul>
+     * </li>
+     * </ul>
+     * 
      * @param request the request parameters of AddIpAddressesToEgressProxyIpPool  AddIpAddressesToEgressProxyIpPoolRequest
      * @return AddIpAddressesToEgressProxyIpPoolResponse
      */
@@ -27,12 +44,12 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>When you call this operation to attach egress proxy rule groups to an egress proxy configuration, take note of the following items:</p>
+     * <p>When you call this operation to attach egress rule groups to an egress proxy configuration, note the following items:</p>
      * <ul>
-     * <li>This operation attaches one or more egress proxy rule groups to a specified egress proxy configuration and specifies the priority of each egress proxy rule group in the egress proxy configuration.</li>
-     * <li>The <strong>AttachEgressProxyRuleGroupsToConfiguration</strong> operation is asynchronous. After you send the request, the system returns a response, but the egress proxy rule groups are not yet attached. The attachment task is still running in the background. You can call GetEgressProxyConfigurationAttribute to query the status of the egress proxy configuration:<ul>
-     * <li>If the egress proxy configuration is in the <strong>Configuring</strong> state, the configuration is being updated.</li>
-     * <li>If the egress proxy configuration is in the <strong>Available</strong> state, the attachment is successful.</li>
+     * <li>This operation attaches one or more egress rule groups to a specified egress configuration and specifies the priority of each egress rule group in the egress configuration.</li>
+     * <li>The <strong>AttachEgressProxyRuleGroupsToConfiguration</strong> operation is asynchronous. After the request is sent, the system returns a response, but the egress rule groups are not yet attached. The attachment task is still running in the background. You can call GetEgressProxyConfigurationAttribute to query the status of the egress configuration:<ul>
+     * <li>If the egress configuration is in the <strong>Configuring</strong> state, the configuration is being updated.</li>
+     * <li>If the egress configuration is in the <strong>Available</strong> state, the attachment is successful.</li>
      * </ul>
      * </li>
      * </ul>
@@ -44,9 +61,9 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>When you call this operation to create an egress proxy configuration, take note of the following items:</p>
+     * <p>Take note of the following when you call this operation to create an egress proxy configuration:</p>
      * <ul>
-     * <li>The <strong>CreateEgressProxyConfiguration</strong> operation is asynchronous. After you call this operation, the system returns the ID of the egress proxy configuration, but the configuration is not yet created. The creation task is still running in the background. You can call GetEgressProxyConfigurationAttribute to query the status of the egress proxy configuration:<ul>
+     * <li>The <strong>CreateEgressProxyConfiguration</strong> operation is asynchronous. The system returns the ID of the egress proxy configuration, but the configuration is not yet created. The creation task is still running in the background. You can call GetEgressProxyConfigurationAttribute to query the status of the egress proxy configuration:<ul>
      * <li>If the egress proxy configuration is in the <strong>Provisioning</strong> state, the configuration is being created.</li>
      * <li>If the egress proxy configuration is in the <strong>Available</strong> state, the configuration is created.</li>
      * </ul>
@@ -72,6 +89,18 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<CreateEgressProxyGatewayResponse> createEgressProxyGateway(CreateEgressProxyGatewayRequest request);
 
     /**
+     * <b>description</b> :
+     * <p>When you call this operation to create an egress proxy IP pool under a specified egress proxy gateway, take note of the following items:</p>
+     * <ul>
+     * <li>The address type (AddressType) of the egress proxy IP pool cannot be modified after creation. If the value is set to private network address (Intranet), only private network IPv4 addresses in a vSwitch are supported. If the value is set to public IP address (Internet), only elastic IP addresses (EIPs) are supported.</li>
+     * <li>If the scheduling algorithm (Scheduler) is set to ConsistentHash, you must specify a hash factor (HashFactor). If the hash factor is set to HttpHeader, you must also specify the corresponding HTTP request header name.</li>
+     * <li>The <strong>CreateEgressProxyIpPool</strong> operation is asynchronous. After you call this operation, the system returns an egress proxy IP pool ID, but the IP pool is not yet created and the creation task is still running in the background. You can call <strong>GetEgressProxyIpPoolAttribute</strong> to query the creation status of the egress proxy IP pool:<ul>
+     * <li>If the egress proxy IP pool is in the <strong>Provisioning</strong> state, the IP pool is being created.</li>
+     * <li>If the egress proxy IP pool is in the <strong>Available</strong> state, the IP pool is created.</li>
+     * </ul>
+     * </li>
+     * </ul>
+     * 
      * @param request the request parameters of CreateEgressProxyIpPool  CreateEgressProxyIpPoolRequest
      * @return CreateEgressProxyIpPoolResponse
      */
@@ -81,9 +110,9 @@ public interface AsyncClient extends SdkAutoCloseable {
      * <b>description</b> :
      * <p>When you call this operation to create an egress rule group, take note of the following items:</p>
      * <ul>
-     * <li>You can create egress rules in batches by phase (PreDns, PreRequest, and PostResponse) when you create the rule group.</li>
-     * <li>Within the same phase of a rule group, rule priorities (Priority) must be unique. Valid values: 1 to 1000. A smaller value indicates a higher priority.</li>
-     * <li>This operation is asynchronous. After you call this operation, the system returns the ID of the egress rule group, but the rule group is not yet created. The creation task is still running in the background. You can call GetEgressProxyRuleGroupAttribute to query the status of the egress rule group:<ul>
+     * <li>You can create egress rules in batches by effective phase (PreDns, PreRequest, and PostResponse) while creating the rule group.</li>
+     * <li>Within the same effective phase of a rule group, the priority of rules cannot be duplicated. The priority value ranges from 1 to 1000. A smaller value indicates a higher priority.</li>
+     * <li>This operation is asynchronous. The system returns the ID of the created egress rule group, but the rule group is not yet created. The creation task is still running in the background. You can call GetEgressProxyRuleGroupAttribute to query the status of the egress rule group:<ul>
      * <li>If the egress rule group is in the <strong>Provisioning</strong> state, the rule group is being created.</li>
      * <li>If the egress rule group is in the <strong>Available</strong> state, the rule group is created.</li>
      * </ul>
@@ -99,10 +128,10 @@ public interface AsyncClient extends SdkAutoCloseable {
      * <b>description</b> :
      * <p>When you call this operation to create multiple egress proxy rules in a specified egress rule group, note the following items:</p>
      * <ul>
-     * <li>Egress rules are created in groups based on the effective phase (PreDns, PreRequest, or PostResponse).</li>
-     * <li>Within the same effective phase of an egress rule group, the priority of rules must be unique.</li>
-     * <li>Valid values for the priority: 1 to 1000. A smaller value indicates a higher priority.</li>
-     * <li>This operation is asynchronous. After you call this operation, the system returns the IDs of the created egress rules, but the rules are not yet created. The creation task is still running in the background. You can call the GetEgressProxyRuleGroupAttribute operation to query the status of the egress rule group:<ul>
+     * <li>Egress rules are created in groups based on the effective phase (PreDns, PreRequest, and PostResponse).</li>
+     * <li>Within the same effective phase of the same egress rule group, rule priorities cannot be duplicated.</li>
+     * <li>Valid values for the priority range from 1 to 1000. A smaller value indicates a higher priority.</li>
+     * <li>This operation is asynchronous. The system returns the IDs of the created egress rules, but the rules are not yet created. The creation task is still running in the background. You can call GetEgressProxyRuleGroupAttribute to query the status of the egress rule group:<ul>
      * <li>If the egress rule group is in the <strong>Provisioning</strong> state, the rules are being created.</li>
      * <li>If the egress rule group is in the <strong>Available</strong> state, the rules are created.</li>
      * </ul>
@@ -124,7 +153,7 @@ public interface AsyncClient extends SdkAutoCloseable {
      * <b>description</b> :
      * <h2>Request description</h2>
      * <ul>
-     * <li><code>EgressProxyGatewayId</code> is a required parameter that specifies the egress proxy gateway instance ID to delete.</li>
+     * <li><code>EgressProxyGatewayId</code> is a required parameter used to specify the instance ID of the egress proxy gateway to delete.</li>
      * <li><code>ClientToken</code> is an optional parameter used to ensure the idempotence of the request.</li>
      * </ul>
      * 
@@ -137,9 +166,9 @@ public interface AsyncClient extends SdkAutoCloseable {
      * <b>description</b> :
      * <h2>Request description</h2>
      * <ul>
-     * <li><strong>EgressProxyIpPoolId</strong> is a required parameter that specifies the ID of the egress proxy IP address pool to delete.</li>
+     * <li><strong>EgressProxyIpPoolId</strong> is a required parameter. You must specify the ID of the egress proxy IP address pool to delete.</li>
      * <li><strong>ClientToken</strong> is an optional parameter used to ensure the idempotence of the request.</li>
-     * <li><strong>DryRun</strong> is an optional parameter. Default value: <code>false</code>. If you set this parameter to <code>true</code>, the system only prechecks the request and does not perform the delete operation.</li>
+     * <li><strong>DryRun</strong> is an optional parameter. Default value: <code>false</code>. If you set this parameter to <code>true</code>, the system only prechecks the request without actually performing the delete operation.</li>
      * </ul>
      * 
      * @param request the request parameters of DeleteEgressProxyIpPool  DeleteEgressProxyIpPoolRequest
@@ -176,7 +205,7 @@ public interface AsyncClient extends SdkAutoCloseable {
      * <p>When you call this operation to disassociate egress proxy rule groups from an egress proxy configuration, take note of the following items:</p>
      * <ul>
      * <li>This operation disassociates one or more egress proxy rule groups from a specified egress proxy configuration. After the disassociation, these egress proxy rule groups no longer take effect in the egress proxy configuration.</li>
-     * <li>The <strong>DetachEgressProxyRuleGroupsFromConfiguration</strong> operation is asynchronous. After you send a request, the system returns a response, but the egress proxy rule groups are not yet disassociated. The disassociation task is still running in the background. You can call the GetEgressProxyConfigurationAttribute operation to query the status of the egress proxy configuration:<ul>
+     * <li>The <strong>DetachEgressProxyRuleGroupsFromConfiguration</strong> operation is asynchronous. After you send a request, the system returns a response, but the egress proxy rule groups are not immediately disassociated. The disassociation task is still running in the background. You can call the GetEgressProxyConfigurationAttribute operation to query the status of the egress proxy configuration:<ul>
      * <li>If the egress proxy configuration is in the <strong>Configuring</strong> state, the configuration is being updated.</li>
      * <li>If the egress proxy configuration is in the <strong>Available</strong> state, the disassociation is successful.</li>
      * </ul>
@@ -190,7 +219,8 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p><em>GetEgressProxyConfigurationAttribute</em>* is a synchronous API operation that returns the details of a specified egress proxy configuration in real time after the call. You can determine the current status of the egress proxy configuration based on the returned <strong>Status</strong>. For example, <strong>Provisioning</strong> indicates that the configuration is being created, and <strong>Available</strong> indicates that the configuration is created and available.</p>
+     * <p><em>GetEgressProxyConfigurationAttribute</em>* is a synchronous API operation. After you call this operation, it returns the details of the specified egress proxy configuration in real time.
+     * You can determine the current status of the egress proxy configuration based on the returned <strong>Status</strong> parameter. For example, <strong>Provisioning</strong> indicates that the configuration is being created, and <strong>Available</strong> indicates that the configuration is created and available.</p>
      * 
      * @param request the request parameters of GetEgressProxyConfigurationAttribute  GetEgressProxyConfigurationAttributeRequest
      * @return GetEgressProxyConfigurationAttributeResponse
@@ -199,8 +229,8 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p><em>GetEgressProxyGatewayAttribute</em>* is a synchronous operation that returns the current attribute information of the egress proxy gateway in real time after it is called.
-     * You can determine the current status of the egress proxy gateway based on the returned <strong>Status</strong>. For example, <strong>Provisioning</strong> indicates that the instance is being created, <strong>Active</strong> indicates that the instance is running, <strong>Configuring</strong> indicates that the instance is being reconfigured, and <strong>Inactive</strong> indicates that the instance is stopped.</p>
+     * <p><em>GetEgressProxyGatewayAttribute</em>* is a synchronous operation that returns the current attributes of the egress proxy gateway in real time.
+     * You can determine the current status of the egress proxy gateway based on the returned <strong>Status</strong> value. For example, <strong>Provisioning</strong> indicates that the gateway is being created, <strong>Active</strong> indicates that the gateway is running, <strong>Configuring</strong> indicates that the gateway configuration is being changed, and <strong>Inactive</strong> indicates that the gateway is stopped.</p>
      * 
      * @param request the request parameters of GetEgressProxyGatewayAttribute  GetEgressProxyGatewayAttributeRequest
      * @return GetEgressProxyGatewayAttributeResponse
@@ -209,8 +239,8 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <h2>请求说明</h2>
-     * <p>通过提供<code>EgressProxyIpPoolId</code>，可以获取到与该ID关联的出口代理IP池的所有相关信息，包括但不限于名称、描述、网络类型等。请确保提供的<code>EgressProxyIpPoolId</code>是有效的且属于您的账户。</p>
+     * <p><em>GetEgressProxyIpPoolAttribute</em>* is a synchronous API operation that returns the current attribute information of the egress proxy IP pool in real time after it is called.
+     * You can determine the current status of the egress proxy IP pool based on the returned <strong>Status</strong> parameter. For example, <strong>Provisioning</strong> indicates that the pool is being created, <strong>Available</strong> indicates that the pool is available, and <strong>Configuring</strong> indicates that the pool is being reconfigured.</p>
      * 
      * @param request the request parameters of GetEgressProxyIpPoolAttribute  GetEgressProxyIpPoolAttributeRequest
      * @return GetEgressProxyIpPoolAttributeResponse
@@ -218,6 +248,10 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<GetEgressProxyIpPoolAttributeResponse> getEgressProxyIpPoolAttribute(GetEgressProxyIpPoolAttributeRequest request);
 
     /**
+     * <b>description</b> :
+     * <p><em>GetEgressProxyRuleGroupAttribute</em>* is a synchronous operation that returns the current attributes of an egress proxy rule group in real time.
+     * The list of egress rules is grouped by effective stage. Rules within the same stage are sorted in ascending order of priority.</p>
+     * 
      * @param request the request parameters of GetEgressProxyRuleGroupAttribute  GetEgressProxyRuleGroupAttributeRequest
      * @return GetEgressProxyRuleGroupAttributeResponse
      */
@@ -225,10 +259,10 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p><em>ListEgressProxyConfigurations</em>* is a synchronous API operation that returns a list of egress proxy configurations that meet the specified conditions in real time after the call. The returned results are paginated by using <strong>MaxResults</strong> and <strong>NextToken</strong>:</p>
+     * <p><em>ListEgressProxyConfigurations</em>* is a synchronous operation that returns a list of egress proxy configurations that meet the specified conditions in real time. The results are paginated by using <strong>MaxResults</strong> and <strong>NextToken</strong>:</p>
      * <ul>
      * <li>If <strong>NextToken</strong> is empty, all data has been returned.</li>
-     * <li>If <strong>NextToken</strong> has a value, you can use it as the <strong>NextToken</strong> for the next call to continue the query.</li>
+     * <li>If <strong>NextToken</strong> has a value, you can use it as the <strong>NextToken</strong> parameter in the next call to continue the query.</li>
      * </ul>
      * 
      * @param request the request parameters of ListEgressProxyConfigurations  ListEgressProxyConfigurationsRequest
@@ -238,17 +272,12 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <h2>请求说明</h2>
+     * <p>You can invoke this API operation to perform a paged query on egress proxy gateway instances in a specified region and return the basic information of each instance.
+     * You can perform a filtered query based on conditional parameters such as the egress proxy gateway instance ID, name, VPC, status, associated egress proxy configuration, resource group, or label.
+     * <strong>ListEgressProxyGateways</strong> is a synchronization operation. After you invoke the operation, it returns a list of egress proxy gateway instances that meet the specified conditions in real-time. The results support paging through <strong>MaxResults</strong> and <strong>NextToken</strong>:</p>
      * <ul>
-     * <li><code>MaxResults</code> 参数用于指定每页返回的最大结果数量，默认值为20，最大可设置为1000。</li>
-     * <li><code>NextToken</code> 参数用于分页查询时获取下一页的数据。</li>
-     * <li><code>Skip</code> 参数用于跳过指定数量的结果，默认值为0。</li>
-     * <li><code>VpcIds</code> 参数允许通过指定一个或多个VPC ID来过滤查询结果，一次最多支持20个ID。</li>
-     * <li><code>EgressProxyGatewayIds</code> 和 <code>EgressProxyGatewayNames</code> 分别允许通过实例ID和实例名称来过滤查询结果，每次请求中每个参数最多支持20个值。</li>
-     * <li><code>Status</code> 参数可用于根据实例状态（如Active, Inactive等）进行过滤。</li>
-     * <li><code>ResourceGroupId</code> 参数允许按资源组ID过滤查询结果。</li>
-     * <li><code>Tags</code> 参数支持基于标签键值对的过滤条件，可以用来更精确地定位特定资源。
-     * 请注意，所有数组类型的参数在实际使用时需要按照API的具体要求格式化输入数据。</li>
+     * <li>If <strong>NextToken</strong> is empty, all data is returned.</li>
+     * <li>If <strong>NextToken</strong> has a value, you can use it as the <strong>NextToken</strong> parameter the next time you invoke the operation to continue the paged query.</li>
      * </ul>
      * 
      * @param request the request parameters of ListEgressProxyGateways  ListEgressProxyGatewaysRequest
@@ -258,16 +287,12 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <h2>请求说明</h2>
+     * <p>Invokes this API operation to perform a paged query of egress proxy IP pools.
+     * You can filter the query results by egress proxy gateway ID, egress proxy IP pool ID, egress proxy IP pool name, status, or tag.
+     * <strong>ListEgressProxyIpPools</strong> is a synchronous API operation that returns a list of egress proxy IP pools that meet the specified conditions in real time after you invoke it. The response is paginated by using <strong>MaxResults</strong> and <strong>NextToken</strong>:</p>
      * <ul>
-     * <li><code>MaxResults</code> 参数用于控制每页返回的结果数量，默认为20，最大值为1000。</li>
-     * <li><code>NextToken</code> 用于分页查询时获取下一页的数据。</li>
-     * <li><code>Skip</code> 参数用于跳过指定数量的记录，默认值为0。</li>
-     * <li>可以通过 <code>EgressProxyGatewayIds</code>, <code>EgressProxyIpPoolIds</code>, <code>EgressProxyIpPoolNames</code> 等参数进行过滤查询。</li>
-     * <li><code>Status</code> 参数支持按状态过滤结果。</li>
-     * <li><code>Tags</code> 参数可用于更细粒度的资源筛选。</li>
-     * <li>返回结果中包含 <code>NextToken</code> 以便于继续请求后续页面的数据。</li>
-     * <li><code>CreateTime</code> 字段表示的是UTC时间格式。</li>
+     * <li>If <strong>NextToken</strong> is empty, all data has been returned.</li>
+     * <li>If <strong>NextToken</strong> has a value, you can use it as the <strong>NextToken</strong> parameter in the next invocation to continue the paged query.</li>
      * </ul>
      * 
      * @param request the request parameters of ListEgressProxyIpPools  ListEgressProxyIpPoolsRequest
@@ -276,6 +301,15 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<ListEgressProxyIpPoolsResponse> listEgressProxyIpPools(ListEgressProxyIpPoolsRequest request);
 
     /**
+     * <b>description</b> :
+     * <p>Calls this API operation to query egress proxy rule groups in a specified region by page.
+     * You can filter the query results by egress proxy rule group ID, name, status, resource group, or tag.
+     * <strong>ListEgressProxyRuleGroups</strong> is a synchronous API operation that returns the list of egress proxy rule groups that meet the conditions in real time. The returned results are paginated by using <strong>MaxResults</strong> and <strong>NextToken</strong>:</p>
+     * <ul>
+     * <li>If <strong>NextToken</strong> is empty, all data has been returned.</li>
+     * <li>If <strong>NextToken</strong> has a value, you can use it as the <strong>NextToken</strong> for the next call to continue the query.</li>
+     * </ul>
+     * 
      * @param request the request parameters of ListEgressProxyRuleGroups  ListEgressProxyRuleGroupsRequest
      * @return ListEgressProxyRuleGroupsResponse
      */
@@ -289,7 +323,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Shifts a resource to another resource group. After the shift, the resource belongs to the new resource group. For valid values of the ResourceType parameter, see the metric description.</p>
+     * <p>Moves a resource to another resource group. After the resource is moved, it belongs to the new resource group. For valid values of ResourceType, see the parameter description.</p>
      * 
      * @param request the request parameters of MoveResourceGroup  MoveResourceGroupRequest
      * @return MoveResourceGroupResponse
@@ -297,6 +331,24 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<MoveResourceGroupResponse> moveResourceGroup(MoveResourceGroupRequest request);
 
     /**
+     * <b>description</b> :
+     * <p>When you call this operation to remove IP addresses from an egress proxy IP address pool, take note of the following items:</p>
+     * <ul>
+     * <li>You can remove IP addresses only when the egress proxy IP address pool is in the <strong>Available</strong> state.</li>
+     * <li>The type of the addresses to be removed must match the address type (AddressType) of the IPAM pool:<ul>
+     * <li>If the IPAM pool uses private endpoints (Intranet), specify the private network IPv4 addresses to be removed by using PrivateIpv4Address.</li>
+     * <li>If the IPAM pool uses public IP addresses (Internet), specify the elastic IP addresses (EIPs) to be removed by using EipAllocationId.</li>
+     * </ul>
+     * </li>
+     * <li>The addresses to be removed must already exist in the IP address pool. You cannot specify the same address multiple times in a single request.</li>
+     * <li>At least one IP address must be retained in each zone. You cannot remove all addresses in a zone.</li>
+     * <li>The <strong>RemoveIpAddressesFromEgressProxyIpPool</strong> operation is asynchronous. After the operation is called, the addresses are not immediately removed, and the removal task is still running in the background. You can call <strong>GetEgressProxyIpPoolAttribute</strong> to query the status of the egress proxy IP address pool:<ul>
+     * <li>If the egress proxy IP address pool is in the <strong>Configuring</strong> state, the configuration is being changed.</li>
+     * <li>If the egress proxy IP address pool is in the <strong>Available</strong> state, the addresses are removed.</li>
+     * </ul>
+     * </li>
+     * </ul>
+     * 
      * @param request the request parameters of RemoveIpAddressesFromEgressProxyIpPool  RemoveIpAddressesFromEgressProxyIpPoolRequest
      * @return RemoveIpAddressesFromEgressProxyIpPoolResponse
      */
@@ -315,12 +367,29 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<UntagResourcesResponse> untagResources(UntagResourcesRequest request);
 
     /**
+     * <b>description</b> :
+     * <p>When you call this operation to update an egress proxy configuration, note the following items:</p>
+     * <ul>
+     * <li>The <strong>UpdateEgressProxyConfigurationAttribute</strong> operation is asynchronous. After the system returns a response, the configuration attributes are not yet updated, and the update task is still running in the background. You can call GetEgressProxyConfigurationAttribute to query the status of the egress proxy configuration:<ul>
+     * <li>If the egress proxy configuration is in the <strong>Configuring</strong> state, the configuration is being updated.</li>
+     * <li>If the egress proxy configuration is in the <strong>Available</strong> state, the configuration is updated.</li>
+     * </ul>
+     * </li>
+     * </ul>
+     * 
      * @param request the request parameters of UpdateEgressProxyConfigurationAttribute  UpdateEgressProxyConfigurationAttributeRequest
      * @return UpdateEgressProxyConfigurationAttributeResponse
      */
     CompletableFuture<UpdateEgressProxyConfigurationAttributeResponse> updateEgressProxyConfigurationAttribute(UpdateEgressProxyConfigurationAttributeRequest request);
 
     /**
+     * <b>description</b> :
+     * <p>The <strong>UpdateEgressProxyGatewayAttribute</strong> operation is asynchronous. After you call this operation, the system returns a request ID, but the attributes of the egress proxy gateway instance are not immediately modified. The modification task is still running in the background. You can call <strong>GetEgressProxyGatewayAttribute</strong> to query the status of the egress proxy gateway instance:</p>
+     * <ul>
+     * <li>If the egress proxy gateway instance is in the <strong>Configuring</strong> state, the attributes are being modified.</li>
+     * <li>If the egress proxy gateway instance is in the <strong>Active</strong> state, the attributes are modified.</li>
+     * </ul>
+     * 
      * @param request the request parameters of UpdateEgressProxyGatewayAttribute  UpdateEgressProxyGatewayAttributeRequest
      * @return UpdateEgressProxyGatewayAttributeResponse
      */
@@ -328,12 +397,10 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <h2>请求说明</h2>
+     * <p>The <strong>UpdateEgressProxyIpPoolAttribute</strong> operation is asynchronous. After the operation is called, the attributes of the egress proxy IP address pool are not immediately updated, and the backend update task is still in progress. You can call <strong>GetEgressProxyIpPoolAttribute</strong> to query the status of the egress proxy IP address pool:</p>
      * <ul>
-     * <li><code>EgressProxyIpPoolId</code> 是必填参数，用来指定要更新的出口地址池ID。</li>
-     * <li><code>DryRun</code> 参数可以设置为 <code>true</code> 来预检此次请求而不实际执行更改，默认值为 <code>false</code>。</li>
-     * <li><code>Scheduler</code> 和 <code>HashFactor</code> 参数用于定义出口IP的选择逻辑及相关的哈希因子，可根据具体需求进行设置。</li>
-     * <li>其他参数如 <code>EgressProxyIpPoolName</code>, <code>Description</code> 等均为可选项，提供给用户根据需要自定义出口地址池的名字和描述等信息。</li>
+     * <li>If the egress proxy IP address pool is in the <strong>Configuring</strong> state, the attributes are being updated.</li>
+     * <li>If the egress proxy IP address pool is in the <strong>Available</strong> state, the attributes are updated.</li>
      * </ul>
      * 
      * @param request the request parameters of UpdateEgressProxyIpPoolAttribute  UpdateEgressProxyIpPoolAttributeRequest
@@ -342,12 +409,34 @@ public interface AsyncClient extends SdkAutoCloseable {
     CompletableFuture<UpdateEgressProxyIpPoolAttributeResponse> updateEgressProxyIpPoolAttribute(UpdateEgressProxyIpPoolAttributeRequest request);
 
     /**
+     * <b>description</b> :
+     * <p>When you call this operation to update the attributes of an egress rule group, take note of the following items:</p>
+     * <ul>
+     * <li>The <strong>UpdateEgressProxyRuleGroupAttribute</strong> operation is asynchronous. After you send the request, the system returns a request ID, but the attributes of the egress rule group are not immediately updated. The update task is still running in the background. You can call GetEgressProxyRuleGroupAttribute to query the status of the egress rule group:<ul>
+     * <li>If the egress rule group is in the <strong>Configuring</strong> state, the rule group is being updated.</li>
+     * <li>If the egress rule group is in the <strong>Available</strong> state, the rule group is updated.</li>
+     * </ul>
+     * </li>
+     * </ul>
+     * 
      * @param request the request parameters of UpdateEgressProxyRuleGroupAttribute  UpdateEgressProxyRuleGroupAttributeRequest
      * @return UpdateEgressProxyRuleGroupAttributeResponse
      */
     CompletableFuture<UpdateEgressProxyRuleGroupAttributeResponse> updateEgressProxyRuleGroupAttribute(UpdateEgressProxyRuleGroupAttributeRequest request);
 
     /**
+     * <b>description</b> :
+     * <p>When you call this operation to batch update the attributes of existing egress rules in a specified egress rule group, note the following items:</p>
+     * <ul>
+     * <li>When you modify matching conditions, use AddConditions to add conditions and RemoveConditions to remove conditions.</li>
+     * <li>When you modify the priority (Priority), the priorities of rules in the same effective stage of the same egress rule group must be unique. Valid values: 1 to 1000. A smaller value indicates a higher priority.</li>
+     * <li>This operation is asynchronous. After the system returns a request ID, the modification task continues to run in the background. You can call GetEgressProxyRuleGroupAttribute to query the status of the egress rule group:<ul>
+     * <li>If the egress rule group is in the <strong>Configuring</strong> state, the rules are being modified.</li>
+     * <li>If the egress rule group is in the <strong>Available</strong> state, the rules are successfully modified.</li>
+     * </ul>
+     * </li>
+     * </ul>
+     * 
      * @param request the request parameters of UpdateEgressProxyRulesAttribute  UpdateEgressProxyRulesAttributeRequest
      * @return UpdateEgressProxyRulesAttributeResponse
      */

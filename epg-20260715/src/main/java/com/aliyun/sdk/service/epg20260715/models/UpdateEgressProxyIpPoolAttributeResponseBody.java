@@ -54,7 +54,10 @@ public class UpdateEgressProxyIpPoolAttributeResponseBody extends TeaModel {
         } 
 
         /**
-         * RequestId.
+         * <p>The request ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>019F3A67-2D1B-537B-B08D-B2DEB69E8E8B</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;

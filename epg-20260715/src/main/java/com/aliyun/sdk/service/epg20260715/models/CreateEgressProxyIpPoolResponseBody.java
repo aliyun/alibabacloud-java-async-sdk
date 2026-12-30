@@ -67,7 +67,10 @@ public class CreateEgressProxyIpPoolResponseBody extends TeaModel {
         } 
 
         /**
-         * EgressProxyIpPoolId.
+         * <p>The ID of the created egress proxy IP pool.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>eppool-gw80d96a96ca0b00****</p>
          */
         public Builder egressProxyIpPoolId(String egressProxyIpPoolId) {
             this.egressProxyIpPoolId = egressProxyIpPoolId;
@@ -75,7 +78,10 @@ public class CreateEgressProxyIpPoolResponseBody extends TeaModel {
         }
 
         /**
-         * RequestId.
+         * <p>The request ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>01A05AB7-6C14-5A12-94E7-F20F9F69AE3D</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;

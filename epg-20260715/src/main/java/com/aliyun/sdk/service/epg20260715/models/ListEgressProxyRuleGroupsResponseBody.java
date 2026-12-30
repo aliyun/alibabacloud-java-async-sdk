@@ -106,7 +106,7 @@ public class ListEgressProxyRuleGroupsResponseBody extends TeaModel {
         } 
 
         /**
-         * EgressProxyRuleGroups.
+         * <p>The list of egress proxy rule groups.</p>
          */
         public Builder egressProxyRuleGroups(java.util.List<EgressProxyRuleGroups> egressProxyRuleGroups) {
             this.egressProxyRuleGroups = egressProxyRuleGroups;
@@ -114,7 +114,10 @@ public class ListEgressProxyRuleGroupsResponseBody extends TeaModel {
         }
 
         /**
-         * MaxResults.
+         * <p>The maximum number of entries returned for this request.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>10</p>
          */
         public Builder maxResults(Integer maxResults) {
             this.maxResults = maxResults;
@@ -122,7 +125,14 @@ public class ListEgressProxyRuleGroupsResponseBody extends TeaModel {
         }
 
         /**
-         * NextToken.
+         * <p>The token for the next query. Valid values:</p>
+         * <ul>
+         * <li>If NextToken is empty, no next query is required.</li>
+         * <li>If NextToken has a value, the value is the token used to start the next query.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>FFmyTO70tTpLG6I3FmYAXGKPd****</p>
          */
         public Builder nextToken(String nextToken) {
             this.nextToken = nextToken;
@@ -130,7 +140,10 @@ public class ListEgressProxyRuleGroupsResponseBody extends TeaModel {
         }
 
         /**
-         * RequestId.
+         * <p>The ID of the request.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>01A05AB5-5BED-56ED-8EE9-304FBC2F8537</p>
          */
         public Builder requestId(String requestId) {
             this.requestId = requestId;
@@ -138,7 +151,10 @@ public class ListEgressProxyRuleGroupsResponseBody extends TeaModel {
         }
 
         /**
-         * TotalCount.
+         * <p>The total number of egress proxy rule groups that meet the query conditions.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>3</p>
          */
         public Builder totalCount(Integer totalCount) {
             this.totalCount = totalCount;
@@ -151,6 +167,141 @@ public class ListEgressProxyRuleGroupsResponseBody extends TeaModel {
 
     } 
 
+    /**
+     * 
+     * {@link ListEgressProxyRuleGroupsResponseBody} extends {@link TeaModel}
+     *
+     * <p>ListEgressProxyRuleGroupsResponseBody</p>
+     */
+    public static class UpstreamProxies extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("EgressProxyUpstreamId")
+        private String egressProxyUpstreamId;
+
+        private UpstreamProxies(Builder builder) {
+            this.egressProxyUpstreamId = builder.egressProxyUpstreamId;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static UpstreamProxies create() {
+            return builder().build();
+        }
+
+        /**
+         * @return egressProxyUpstreamId
+         */
+        public String getEgressProxyUpstreamId() {
+            return this.egressProxyUpstreamId;
+        }
+
+        public static final class Builder {
+            private String egressProxyUpstreamId; 
+
+            private Builder() {
+            } 
+
+            private Builder(UpstreamProxies model) {
+                this.egressProxyUpstreamId = model.egressProxyUpstreamId;
+            } 
+
+            /**
+             * <p>The ID of the upstream proxy.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>epus-bp1ab2cd3ef4gh****</p>
+             */
+            public Builder egressProxyUpstreamId(String egressProxyUpstreamId) {
+                this.egressProxyUpstreamId = egressProxyUpstreamId;
+                return this;
+            }
+
+            public UpstreamProxies build() {
+                return new UpstreamProxies(this);
+            } 
+
+        } 
+
+    }
+    /**
+     * 
+     * {@link ListEgressProxyRuleGroupsResponseBody} extends {@link TeaModel}
+     *
+     * <p>ListEgressProxyRuleGroupsResponseBody</p>
+     */
+    public static class ForwardPolicy extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("Mode")
+        private String mode;
+
+        @com.aliyun.core.annotation.NameInMap("UpstreamProxies")
+        private java.util.List<UpstreamProxies> upstreamProxies;
+
+        private ForwardPolicy(Builder builder) {
+            this.mode = builder.mode;
+            this.upstreamProxies = builder.upstreamProxies;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static ForwardPolicy create() {
+            return builder().build();
+        }
+
+        /**
+         * @return mode
+         */
+        public String getMode() {
+            return this.mode;
+        }
+
+        /**
+         * @return upstreamProxies
+         */
+        public java.util.List<UpstreamProxies> getUpstreamProxies() {
+            return this.upstreamProxies;
+        }
+
+        public static final class Builder {
+            private String mode; 
+            private java.util.List<UpstreamProxies> upstreamProxies; 
+
+            private Builder() {
+            } 
+
+            private Builder(ForwardPolicy model) {
+                this.mode = model.mode;
+                this.upstreamProxies = model.upstreamProxies;
+            } 
+
+            /**
+             * <p>The forwarding mode. Valid values: Direct (direct forwarding) and UpstreamProxy (forwarding through an upstream proxy).</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Direct</p>
+             */
+            public Builder mode(String mode) {
+                this.mode = mode;
+                return this;
+            }
+
+            /**
+             * <p>The list of associated upstream proxies.</p>
+             */
+            public Builder upstreamProxies(java.util.List<UpstreamProxies> upstreamProxies) {
+                this.upstreamProxies = upstreamProxies;
+                return this;
+            }
+
+            public ForwardPolicy build() {
+                return new ForwardPolicy(this);
+            } 
+
+        } 
+
+    }
     /**
      * 
      * {@link ListEgressProxyRuleGroupsResponseBody} extends {@link TeaModel}
@@ -204,7 +355,10 @@ public class ListEgressProxyRuleGroupsResponseBody extends TeaModel {
             } 
 
             /**
-             * Key.
+             * <p>The tag key. The key can be up to 128 characters in length. It cannot start with <code>aliyun</code> or <code>acs:</code>, and cannot contain <code>http://</code> or <code>https://</code>.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>testKey</p>
              */
             public Builder key(String key) {
                 this.key = key;
@@ -212,7 +366,10 @@ public class ListEgressProxyRuleGroupsResponseBody extends TeaModel {
             }
 
             /**
-             * Value.
+             * <p>The tag value. The value can be up to 256 characters in length and cannot contain <code>http://</code> or <code>https://</code>.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>testValue</p>
              */
             public Builder value(String value) {
                 this.value = value;
@@ -248,6 +405,9 @@ public class ListEgressProxyRuleGroupsResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("EgressProxyRuleGroupName")
         private String egressProxyRuleGroupName;
 
+        @com.aliyun.core.annotation.NameInMap("ForwardPolicy")
+        private ForwardPolicy forwardPolicy;
+
         @com.aliyun.core.annotation.NameInMap("ResourceGroupId")
         private String resourceGroupId;
 
@@ -263,6 +423,7 @@ public class ListEgressProxyRuleGroupsResponseBody extends TeaModel {
             this.egressProxyIpPoolId = builder.egressProxyIpPoolId;
             this.egressProxyRuleGroupId = builder.egressProxyRuleGroupId;
             this.egressProxyRuleGroupName = builder.egressProxyRuleGroupName;
+            this.forwardPolicy = builder.forwardPolicy;
             this.resourceGroupId = builder.resourceGroupId;
             this.status = builder.status;
             this.tags = builder.tags;
@@ -312,6 +473,13 @@ public class ListEgressProxyRuleGroupsResponseBody extends TeaModel {
         }
 
         /**
+         * @return forwardPolicy
+         */
+        public ForwardPolicy getForwardPolicy() {
+            return this.forwardPolicy;
+        }
+
+        /**
          * @return resourceGroupId
          */
         public String getResourceGroupId() {
@@ -338,6 +506,7 @@ public class ListEgressProxyRuleGroupsResponseBody extends TeaModel {
             private String egressProxyIpPoolId; 
             private String egressProxyRuleGroupId; 
             private String egressProxyRuleGroupName; 
+            private ForwardPolicy forwardPolicy; 
             private String resourceGroupId; 
             private String status; 
             private java.util.List<Tags> tags; 
@@ -351,13 +520,17 @@ public class ListEgressProxyRuleGroupsResponseBody extends TeaModel {
                 this.egressProxyIpPoolId = model.egressProxyIpPoolId;
                 this.egressProxyRuleGroupId = model.egressProxyRuleGroupId;
                 this.egressProxyRuleGroupName = model.egressProxyRuleGroupName;
+                this.forwardPolicy = model.forwardPolicy;
                 this.resourceGroupId = model.resourceGroupId;
                 this.status = model.status;
                 this.tags = model.tags;
             } 
 
             /**
-             * CreateTime.
+             * <p>The time when the egress proxy rule group was created. The time is displayed in UTC in the yyyy-MM-ddTHH:mm:ssZ format.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>2026-08-06T03:18:12Z</p>
              */
             public Builder createTime(String createTime) {
                 this.createTime = createTime;
@@ -365,7 +538,10 @@ public class ListEgressProxyRuleGroupsResponseBody extends TeaModel {
             }
 
             /**
-             * Description.
+             * <p>The description of the egress proxy rule group. The description must be 2 to 256 characters in length, and can contain Chinese characters, letters, digits, hyphens (-), forward slashes (/), periods (.), and underscores (_).</p>
+             * 
+             * <strong>example:</strong>
+             * <p>testEpg</p>
              */
             public Builder description(String description) {
                 this.description = description;
@@ -373,7 +549,10 @@ public class ListEgressProxyRuleGroupsResponseBody extends TeaModel {
             }
 
             /**
-             * EgressProxyIpPoolId.
+             * <p>The ID of the egress IP pool associated with the egress proxy rule group.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>eppool-2ze06f6a9a2067ae****</p>
              */
             public Builder egressProxyIpPoolId(String egressProxyIpPoolId) {
                 this.egressProxyIpPoolId = egressProxyIpPoolId;
@@ -381,7 +560,10 @@ public class ListEgressProxyRuleGroupsResponseBody extends TeaModel {
             }
 
             /**
-             * EgressProxyRuleGroupId.
+             * <p>The ID of the egress proxy rule group.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>eprg-uf60966a9633667c****</p>
              */
             public Builder egressProxyRuleGroupId(String egressProxyRuleGroupId) {
                 this.egressProxyRuleGroupId = egressProxyRuleGroupId;
@@ -389,7 +571,10 @@ public class ListEgressProxyRuleGroupsResponseBody extends TeaModel {
             }
 
             /**
-             * EgressProxyRuleGroupName.
+             * <p>The name of the egress proxy rule group. The name must be 2 to 128 characters in length, and must start with a letter or a Chinese character. It can contain digits, periods (.), underscores (_), and hyphens (-).</p>
+             * 
+             * <strong>example:</strong>
+             * <p>testEpg</p>
              */
             public Builder egressProxyRuleGroupName(String egressProxyRuleGroupName) {
                 this.egressProxyRuleGroupName = egressProxyRuleGroupName;
@@ -397,7 +582,18 @@ public class ListEgressProxyRuleGroupsResponseBody extends TeaModel {
             }
 
             /**
-             * ResourceGroupId.
+             * <p>The forwarding policy. This field is not returned when the forwarding mode is Direct and no upstream proxy is associated.</p>
+             */
+            public Builder forwardPolicy(ForwardPolicy forwardPolicy) {
+                this.forwardPolicy = forwardPolicy;
+                return this;
+            }
+
+            /**
+             * <p>The ID of the resource group.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>rg-acfmwj4y6s7***</p>
              */
             public Builder resourceGroupId(String resourceGroupId) {
                 this.resourceGroupId = resourceGroupId;
@@ -405,7 +601,22 @@ public class ListEgressProxyRuleGroupsResponseBody extends TeaModel {
             }
 
             /**
-             * Status.
+             * <p>The status of the egress proxy rule group. Valid values:</p>
+             * <ul>
+             * <li><p><strong>Provisioning</strong>: being created</p>
+             * </li>
+             * <li><p><strong>Available</strong>: available</p>
+             * </li>
+             * <li><p><strong>Configuring</strong>: being modified</p>
+             * </li>
+             * <li><p><strong>Attaching</strong>: being associated</p>
+             * </li>
+             * <li><p><strong>Detaching</strong>: being disassociated</p>
+             * </li>
+             * </ul>
+             * 
+             * <strong>example:</strong>
+             * <p>Available</p>
              */
             public Builder status(String status) {
                 this.status = status;
@@ -413,7 +624,7 @@ public class ListEgressProxyRuleGroupsResponseBody extends TeaModel {
             }
 
             /**
-             * Tags.
+             * <p>The list of tags.</p>
              */
             public Builder tags(java.util.List<Tags> tags) {
                 this.tags = tags;

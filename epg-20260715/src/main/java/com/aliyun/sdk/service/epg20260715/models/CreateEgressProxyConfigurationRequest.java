@@ -145,9 +145,9 @@ public class CreateEgressProxyConfigurationRequest extends Request {
 
         /**
          * <p>The client token that is used to ensure the idempotence of the request.</p>
-         * <p>You can use the client to generate the value, but you must ensure that it is unique among different requests. The client token can contain only ASCII characters.</p>
+         * <p>You can use the client to generate the value, but you must ensure that it is unique among different requests. The ClientToken parameter can contain only ASCII characters.</p>
          * <blockquote>
-         * <p>Note If you do not specify this parameter, the system automatically uses the RequestId of the API request as the client token. The RequestId of each API request is different.</p>
+         * <p>Note If you do not specify this parameter, the system automatically uses the RequestId of the API request as the ClientToken. The RequestId of each API request is different.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -169,7 +169,7 @@ public class CreateEgressProxyConfigurationRequest extends Request {
         }
 
         /**
-         * <p>The description of the egress proxy configuration. The description must be 2 to 256 characters in length, and can contain Chinese characters, letters, digits, hyphens (-), forward slashes (/), periods (.), and underscores (_).</p>
+         * <p>The description of the egress proxy configuration. The description must be 2 to 256 characters in length and can contain Chinese characters, letters, digits, hyphens (-), forward slashes (/), periods (.), and underscores (_).</p>
          * 
          * <strong>example:</strong>
          * <p>testEpg</p>
@@ -181,11 +181,11 @@ public class CreateEgressProxyConfigurationRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to perform a dry run of the request. Valid values:</p>
+         * <p>Specifies whether to only precheck the request. Valid values:</p>
          * <ul>
-         * <li><p><strong>true</strong>: performs a dry run and does not create the egress proxy configuration. The system checks whether the required parameters are specified, the request format is valid, and the service limits are met. If the request fails the dry run, the corresponding error code is returned. If the request passes the dry run, the DryRunOperation error code is returned.</p>
+         * <li><p><strong>true</strong>: Sends a check request. No egress proxy configuration is created. The system checks whether the required parameters are specified, the request format, and the service limits. If the check fails, the corresponding error is returned. If the check succeeds, the DryRunOperation error code is returned.</p>
          * </li>
-         * <li><p><strong>false</strong> (default): sends a normal request. If the request passes the check, an HTTP 2xx status code is returned and the operation is performed.</p>
+         * <li><p><strong>false</strong> (default): Sends a normal request. After the check succeeds, the HTTP 2xx status code is returned and the operation is performed.</p>
          * </li>
          * </ul>
          * 
@@ -199,7 +199,7 @@ public class CreateEgressProxyConfigurationRequest extends Request {
         }
 
         /**
-         * <p>The name of the egress proxy configuration. The name must be 2 to 128 characters in length, and must start with a letter or a Chinese character. It can contain digits, periods (.), underscores (_), and hyphens (-).</p>
+         * <p>The name of the egress proxy configuration. The name must be 2 to 128 characters in length and must start with a letter or a Chinese character. It can contain digits, periods (.), underscores (_), and hyphens (-).</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -305,7 +305,7 @@ public class CreateEgressProxyConfigurationRequest extends Request {
             } 
 
             /**
-             * <p>The default action to be performed in the PostResponse phase (after the response is returned) when traffic does not match any rules. This phase supports only the <strong>Allow</strong> value (default), which allows the traffic to pass through.</p>
+             * <p>The default action to be performed in the PostResponse phase (after the response is returned) when traffic does not match any rules. This phase only supports the <strong>Allow</strong> value (default), which allows the traffic.</p>
              * 
              * <strong>example:</strong>
              * <p>Allow</p>
@@ -318,9 +318,9 @@ public class CreateEgressProxyConfigurationRequest extends Request {
             /**
              * <p>The default action to be performed in the PreDns phase (before DNS resolution) when traffic does not match any rules. Valid values:</p>
              * <ul>
-             * <li><p><strong>Allow</strong> (default): allows the traffic to pass through.</p>
+             * <li><p><strong>Allow</strong> (default): Allows the traffic.</p>
              * </li>
-             * <li><p><strong>Deny</strong>: denies the traffic.</p>
+             * <li><p><strong>Deny</strong>: Denies the traffic.</p>
              * </li>
              * </ul>
              * 
@@ -333,11 +333,11 @@ public class CreateEgressProxyConfigurationRequest extends Request {
             }
 
             /**
-             * <p>The default action to be performed in the PreRequest phase (before the request is forwarded) when traffic does not match any rules. Valid values:</p>
+             * <p>The default action to be performed in the PreRequest phase (before request forwarding) when traffic does not match any rules. Valid values:</p>
              * <ul>
-             * <li><p><strong>Allow</strong> (default): allows the traffic to pass through.</p>
+             * <li><p><strong>Allow</strong> (default): Allows the traffic.</p>
              * </li>
-             * <li><p><strong>Deny</strong>: denies the traffic.</p>
+             * <li><p><strong>Deny</strong>: Denies the traffic.</p>
              * </li>
              * </ul>
              * 
@@ -409,7 +409,7 @@ public class CreateEgressProxyConfigurationRequest extends Request {
             } 
 
             /**
-             * <p>The tag key. The key can be up to 128 characters in length, and cannot start with <code>aliyun</code> or <code>acs:</code>. It cannot contain <code>http://</code> or <code>https://</code>.</p>
+             * <p>The tag key. The key can be up to 128 characters in length. It cannot start with <code>aliyun</code> or <code>acs:</code>, and cannot contain <code>http://</code> or <code>https://</code>.</p>
              * 
              * <strong>example:</strong>
              * <p>testKey</p>
@@ -420,7 +420,7 @@ public class CreateEgressProxyConfigurationRequest extends Request {
             }
 
             /**
-             * <p>The tag value. The value can be up to 256 characters in length, and cannot contain <code>http://</code> or <code>https://</code>.</p>
+             * <p>The tag value. The value can be up to 256 characters in length and cannot contain <code>http://</code> or <code>https://</code>.</p>
              * 
              * <strong>example:</strong>
              * <p>testValue</p>

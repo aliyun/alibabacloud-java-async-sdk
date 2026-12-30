@@ -23,12 +23,16 @@ public class CreateEgressProxyRuleGroupResponseBody extends TeaModel {
     @com.aliyun.core.annotation.NameInMap("EgressProxyRules")
     private EgressProxyRules egressProxyRules;
 
+    @com.aliyun.core.annotation.NameInMap("ForwardPolicy")
+    private ForwardPolicy forwardPolicy;
+
     @com.aliyun.core.annotation.NameInMap("RequestId")
     private String requestId;
 
     private CreateEgressProxyRuleGroupResponseBody(Builder builder) {
         this.egressProxyRuleGroupId = builder.egressProxyRuleGroupId;
         this.egressProxyRules = builder.egressProxyRules;
+        this.forwardPolicy = builder.forwardPolicy;
         this.requestId = builder.requestId;
     }
 
@@ -59,6 +63,13 @@ public class CreateEgressProxyRuleGroupResponseBody extends TeaModel {
     }
 
     /**
+     * @return forwardPolicy
+     */
+    public ForwardPolicy getForwardPolicy() {
+        return this.forwardPolicy;
+    }
+
+    /**
      * @return requestId
      */
     public String getRequestId() {
@@ -68,6 +79,7 @@ public class CreateEgressProxyRuleGroupResponseBody extends TeaModel {
     public static final class Builder {
         private String egressProxyRuleGroupId; 
         private EgressProxyRules egressProxyRules; 
+        private ForwardPolicy forwardPolicy; 
         private String requestId; 
 
         private Builder() {
@@ -76,6 +88,7 @@ public class CreateEgressProxyRuleGroupResponseBody extends TeaModel {
         private Builder(CreateEgressProxyRuleGroupResponseBody model) {
             this.egressProxyRuleGroupId = model.egressProxyRuleGroupId;
             this.egressProxyRules = model.egressProxyRules;
+            this.forwardPolicy = model.forwardPolicy;
             this.requestId = model.requestId;
         } 
 
@@ -91,7 +104,7 @@ public class CreateEgressProxyRuleGroupResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The list of egress rules grouped by phase (PreDns, PreRequest, and PostResponse).</p>
+         * <p>The list of egress rules grouped by effective phase (PreDns, PreRequest, and PostResponse).</p>
          */
         public Builder egressProxyRules(EgressProxyRules egressProxyRules) {
             this.egressProxyRules = egressProxyRules;
@@ -99,7 +112,15 @@ public class CreateEgressProxyRuleGroupResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID.</p>
+         * <p>The forwarding policy.</p>
+         */
+        public Builder forwardPolicy(ForwardPolicy forwardPolicy) {
+            this.forwardPolicy = forwardPolicy;
+            return this;
+        }
+
+        /**
+         * <p>The ID of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>019F3A67-2D1B-537B-B08D-B2DEB69E8E8B</p>
@@ -179,7 +200,7 @@ public class CreateEgressProxyRuleGroupResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The priority of the egress proxy rule in the stage to which it belongs. Valid values: 1 to 1000. A smaller value indicates a higher priority.</p>
+             * <p>The priority of the egress proxy rule within its stage. Valid values: 1 to 1000. A smaller value indicates a higher priority.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -260,7 +281,7 @@ public class CreateEgressProxyRuleGroupResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The priority of the egress proxy rule in the stage to which it belongs. Valid values: 1 to 1000. A smaller value indicates a higher priority.</p>
+             * <p>The priority of the egress proxy rule within its stage. Valid values: 1 to 1000. A smaller value indicates a higher priority.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -341,7 +362,7 @@ public class CreateEgressProxyRuleGroupResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The priority of the egress proxy rule in the stage to which it belongs. Valid values: 1 to 1000. A smaller value indicates a higher priority.</p>
+             * <p>The priority of the egress proxy rule within its stage. Valid values: 1 to 1000. A smaller value indicates a higher priority.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -424,7 +445,7 @@ public class CreateEgressProxyRuleGroupResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The list of rules in the PostResponse stage, which is executed after the response is returned.</p>
+             * <p>The list of rules in the PostResponse stage. This stage is executed after a response is returned.</p>
              */
             public Builder postResponse(java.util.List<PostResponse> postResponse) {
                 this.postResponse = postResponse;
@@ -432,7 +453,7 @@ public class CreateEgressProxyRuleGroupResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The list of rules in the PreDns stage, which is executed before DNS resolution.</p>
+             * <p>The list of rules in the PreDns stage. This stage is executed before DNS resolution.</p>
              */
             public Builder preDns(java.util.List<PreDns> preDns) {
                 this.preDns = preDns;
@@ -440,7 +461,7 @@ public class CreateEgressProxyRuleGroupResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The list of rules in the PreRequest stage, which is executed before the request is forwarded.</p>
+             * <p>The list of rules in the PreRequest stage. This stage is executed before request forwarding.</p>
              */
             public Builder preRequest(java.util.List<PreRequest> preRequest) {
                 this.preRequest = preRequest;
@@ -449,6 +470,141 @@ public class CreateEgressProxyRuleGroupResponseBody extends TeaModel {
 
             public EgressProxyRules build() {
                 return new EgressProxyRules(this);
+            } 
+
+        } 
+
+    }
+    /**
+     * 
+     * {@link CreateEgressProxyRuleGroupResponseBody} extends {@link TeaModel}
+     *
+     * <p>CreateEgressProxyRuleGroupResponseBody</p>
+     */
+    public static class UpstreamProxies extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("EgressProxyUpstreamId")
+        private String egressProxyUpstreamId;
+
+        private UpstreamProxies(Builder builder) {
+            this.egressProxyUpstreamId = builder.egressProxyUpstreamId;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static UpstreamProxies create() {
+            return builder().build();
+        }
+
+        /**
+         * @return egressProxyUpstreamId
+         */
+        public String getEgressProxyUpstreamId() {
+            return this.egressProxyUpstreamId;
+        }
+
+        public static final class Builder {
+            private String egressProxyUpstreamId; 
+
+            private Builder() {
+            } 
+
+            private Builder(UpstreamProxies model) {
+                this.egressProxyUpstreamId = model.egressProxyUpstreamId;
+            } 
+
+            /**
+             * <p>The ID of the upstream proxy.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>epus-bp1ab2cd3ef4gh****</p>
+             */
+            public Builder egressProxyUpstreamId(String egressProxyUpstreamId) {
+                this.egressProxyUpstreamId = egressProxyUpstreamId;
+                return this;
+            }
+
+            public UpstreamProxies build() {
+                return new UpstreamProxies(this);
+            } 
+
+        } 
+
+    }
+    /**
+     * 
+     * {@link CreateEgressProxyRuleGroupResponseBody} extends {@link TeaModel}
+     *
+     * <p>CreateEgressProxyRuleGroupResponseBody</p>
+     */
+    public static class ForwardPolicy extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("Mode")
+        private String mode;
+
+        @com.aliyun.core.annotation.NameInMap("UpstreamProxies")
+        private java.util.List<UpstreamProxies> upstreamProxies;
+
+        private ForwardPolicy(Builder builder) {
+            this.mode = builder.mode;
+            this.upstreamProxies = builder.upstreamProxies;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static ForwardPolicy create() {
+            return builder().build();
+        }
+
+        /**
+         * @return mode
+         */
+        public String getMode() {
+            return this.mode;
+        }
+
+        /**
+         * @return upstreamProxies
+         */
+        public java.util.List<UpstreamProxies> getUpstreamProxies() {
+            return this.upstreamProxies;
+        }
+
+        public static final class Builder {
+            private String mode; 
+            private java.util.List<UpstreamProxies> upstreamProxies; 
+
+            private Builder() {
+            } 
+
+            private Builder(ForwardPolicy model) {
+                this.mode = model.mode;
+                this.upstreamProxies = model.upstreamProxies;
+            } 
+
+            /**
+             * <p>The forwarding mode. Valid values: Direct: Direct forwarding. UpstreamProxy: Forwarding through an upstream proxy.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Direct</p>
+             */
+            public Builder mode(String mode) {
+                this.mode = mode;
+                return this;
+            }
+
+            /**
+             * <p>The list of associated upstream proxies.</p>
+             */
+            public Builder upstreamProxies(java.util.List<UpstreamProxies> upstreamProxies) {
+                this.upstreamProxies = upstreamProxies;
+                return this;
+            }
+
+            public ForwardPolicy build() {
+                return new ForwardPolicy(this);
             } 
 
         } 

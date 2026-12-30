@@ -43,6 +43,10 @@ public class CreateEgressProxyRuleGroupRequest extends Request {
     private EgressProxyRules egressProxyRules;
 
     @com.aliyun.core.annotation.Body
+    @com.aliyun.core.annotation.NameInMap("ForwardPolicy")
+    private ForwardPolicy forwardPolicy;
+
+    @com.aliyun.core.annotation.Body
     @com.aliyun.core.annotation.NameInMap("ResourceGroupId")
     private String resourceGroupId;
 
@@ -58,6 +62,7 @@ public class CreateEgressProxyRuleGroupRequest extends Request {
         this.egressProxyIpPoolId = builder.egressProxyIpPoolId;
         this.egressProxyRuleGroupName = builder.egressProxyRuleGroupName;
         this.egressProxyRules = builder.egressProxyRules;
+        this.forwardPolicy = builder.forwardPolicy;
         this.resourceGroupId = builder.resourceGroupId;
         this.tag = builder.tag;
     }
@@ -118,6 +123,13 @@ public class CreateEgressProxyRuleGroupRequest extends Request {
     }
 
     /**
+     * @return forwardPolicy
+     */
+    public ForwardPolicy getForwardPolicy() {
+        return this.forwardPolicy;
+    }
+
+    /**
      * @return resourceGroupId
      */
     public String getResourceGroupId() {
@@ -138,6 +150,7 @@ public class CreateEgressProxyRuleGroupRequest extends Request {
         private String egressProxyIpPoolId; 
         private String egressProxyRuleGroupName; 
         private EgressProxyRules egressProxyRules; 
+        private ForwardPolicy forwardPolicy; 
         private String resourceGroupId; 
         private java.util.List<Tag> tag; 
 
@@ -153,15 +166,16 @@ public class CreateEgressProxyRuleGroupRequest extends Request {
             this.egressProxyIpPoolId = request.egressProxyIpPoolId;
             this.egressProxyRuleGroupName = request.egressProxyRuleGroupName;
             this.egressProxyRules = request.egressProxyRules;
+            this.forwardPolicy = request.forwardPolicy;
             this.resourceGroupId = request.resourceGroupId;
             this.tag = request.tag;
         } 
 
         /**
          * <p>The client token that is used to ensure the idempotence of the request.</p>
-         * <p>You can use the client to generate the value, but you must ensure that it is unique among different requests. The client token can contain only ASCII characters.</p>
+         * <p>You can use the client to generate the value, but you must ensure that it is unique among different requests. The ClientToken parameter can contain only ASCII characters.</p>
          * <blockquote>
-         * <p>Note If you do not specify this parameter, the system automatically uses the RequestId of the API request as the client token. The RequestId of each API request is different.</p>
+         * <p>Note If you do not specify this parameter, the system automatically uses the RequestId of the API request as the ClientToken. The RequestId of each API request is different.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -174,7 +188,7 @@ public class CreateEgressProxyRuleGroupRequest extends Request {
         }
 
         /**
-         * <p>The description of the egress rule group. The description must be 2 to 256 characters in length and can contain Chinese characters, letters, digits, hyphens (-), forward slashes (/), periods (.), and underscores (_).</p>
+         * <p>The description of the egress rule group. It must be 2 to 256 characters in length and can contain Chinese characters, letters, digits, hyphens (-), forward slashes (/), periods (.), and underscores (_).</p>
          * 
          * <strong>example:</strong>
          * <p>testEpg</p>
@@ -186,11 +200,11 @@ public class CreateEgressProxyRuleGroupRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to perform only a dry run. Valid values:</p>
+         * <p>Specifies whether to perform only a dry run on the request. Valid values:</p>
          * <ul>
-         * <li><p><strong>true</strong>: sends a dry run request and does not create the rule group. The system checks whether required parameters are specified, the request format is valid, and service limits are met. If the request fails the dry run, an error message is returned. If the request passes the dry run, the DryRunOperation error code is returned.</p>
+         * <li><p><strong>true</strong>: The system checks the request without creating the rule group. The system checks whether the required parameters are specified, the request format, and the service limits. If the request fails the check, the corresponding error is returned. If the request passes the check, the DryRunOperation error code is returned.</p>
          * </li>
-         * <li><p><strong>false</strong> (default): sends a normal request. If the request passes the dry run, an HTTP 2xx status code is returned and the operation is performed.</p>
+         * <li><p><strong>false</strong> (default): The system sends a normal request. If the request passes the check, an HTTP 2xx status code is returned and the operation is performed.</p>
          * </li>
          * </ul>
          * 
@@ -216,7 +230,7 @@ public class CreateEgressProxyRuleGroupRequest extends Request {
         }
 
         /**
-         * <p>The name of the egress rule group. The name must be 2 to 128 characters in length and must start with a letter or a Chinese character. It can contain digits, periods (.), underscores (_), and hyphens (-).</p>
+         * <p>The name of the egress rule group. The name must be 2 to 128 characters in length, and must start with a letter or Chinese character. It can contain digits, periods (.), underscores (_), and hyphens (-).</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -229,11 +243,20 @@ public class CreateEgressProxyRuleGroupRequest extends Request {
         }
 
         /**
-         * <p>The list of egress rules grouped by phase (PreDns, PreRequest, and PostResponse).</p>
+         * <p>The list of egress rules grouped by effective phase (PreDns, PreRequest, and PostResponse).</p>
          */
         public Builder egressProxyRules(EgressProxyRules egressProxyRules) {
             this.putBodyParameter("EgressProxyRules", egressProxyRules);
             this.egressProxyRules = egressProxyRules;
+            return this;
+        }
+
+        /**
+         * <p>The forwarding policy.</p>
+         */
+        public Builder forwardPolicy(ForwardPolicy forwardPolicy) {
+            this.putBodyParameter("ForwardPolicy", forwardPolicy);
+            this.forwardPolicy = forwardPolicy;
             return this;
         }
 
@@ -334,23 +357,23 @@ public class CreateEgressProxyRuleGroupRequest extends Request {
             } 
 
             /**
-             * <p>The key of the matching condition. The value must match the phase of the rule and be used with an operator (ConditionOperator) of the corresponding category. Valid values:</p>
+             * <p>The key of the matching condition. The value must match the effective phase of the rule and be used with the corresponding category of operator (ConditionOperator). Valid values:</p>
              * <ul>
-             * <li><p><strong>request:SourceIp</strong>: the source IP address of the request. Used with IP address operators. Supported in the PreDns and PreRequest phases.</p>
+             * <li><p><strong>request:SourceIp</strong>: The source IP address of the request. Used with IP address operators. Supported in the PreDns and PreRequest phases.</p>
              * </li>
-             * <li><p><strong>request:DestinationDomain</strong>: the destination domain name of the request. Used with string operators. Supported in the PreDns and PreRequest phases.</p>
+             * <li><p><strong>request:DestinationDomain</strong>: The destination domain name of the request. Used with string operators. Supported in the PreDns and PreRequest phases.</p>
              * </li>
-             * <li><p><strong>request:Http:Uri</strong>: the URI of the HTTP request. Used with string operators. Supported in the PreRequest phase.</p>
+             * <li><p><strong>request:Http:Uri</strong>: The URI of the HTTP request. Used with string operators. Supported in the PreRequest phase.</p>
              * </li>
-             * <li><p><strong>request:Http:Method</strong>: the HTTP request method. Used with string operators. Supported in the PreRequest phase.</p>
+             * <li><p><strong>request:Http:Method</strong>: The HTTP request method. Used with string operators. Supported in the PreRequest phase.</p>
              * </li>
-             * <li><p><strong>request:Http:UserAgent</strong>: the User-Agent of the HTTP request. Used with string operators. Supported in the PreRequest phase.</p>
+             * <li><p><strong>request:Http:UserAgent</strong>: The User-Agent of the HTTP request. Used with string operators. Supported in the PreRequest phase.</p>
              * </li>
-             * <li><p><strong>request:Http:ContentType</strong>: the Content-Type of the HTTP request. Used with string operators. Supported in the PreRequest phase.</p>
+             * <li><p><strong>request:Http:ContentType</strong>: The Content-Type of the HTTP request. Used with string operators. Supported in the PreRequest phase.</p>
              * </li>
-             * <li><p><strong>request:Http:Header</strong>: the HTTP request header. Used with string operators. Supported in the PreRequest phase. When you use this key, append the header name to the key in the format of request:Http:Header/<HeaderName>.</p>
+             * <li><p><strong>request:Http:Header</strong>: The HTTP request header. Used with string operators. Supported in the PreRequest phase. When you use this key, append the header name to the key in the format of request:Http:Header/<HeaderName>.</p>
              * </li>
-             * <li><p><strong>request:Protocol</strong>: the request protocol. Used with string operators. Supported in the PreRequest phase.</p>
+             * <li><p><strong>request:Protocol</strong>: The request protocol. Used with string operators. Supported in the PreRequest phase.</p>
              * </li>
              * </ul>
              * <p>This parameter is required.</p>
@@ -366,41 +389,41 @@ public class CreateEgressProxyRuleGroupRequest extends Request {
             /**
              * <p>The operator of the matching condition. It must be used with a condition key (ConditionKey). Valid values:</p>
              * <ul>
-             * <li><p><strong>StringEquals</strong>: exact string match.</p>
+             * <li><p><strong>StringEquals</strong>: The string exactly matches.</p>
              * </li>
-             * <li><p><strong>StringNotEquals</strong>: string inequality.</p>
+             * <li><p><strong>StringNotEquals</strong>: The string does not match.</p>
              * </li>
-             * <li><p><strong>StringEqualsIgnoreCase</strong>: case-insensitive exact string match.</p>
+             * <li><p><strong>StringEqualsIgnoreCase</strong>: The string exactly matches regardless of case.</p>
              * </li>
-             * <li><p><strong>StringNotEqualsIgnoreCase</strong>: case-insensitive string inequality.</p>
+             * <li><p><strong>StringNotEqualsIgnoreCase</strong>: The string does not match regardless of case.</p>
              * </li>
-             * <li><p><strong>StringPrefixMatch</strong>: string prefix match.</p>
+             * <li><p><strong>StringPrefixMatch</strong>: The string prefix matches.</p>
              * </li>
-             * <li><p><strong>StringPrefixMatchIgnoreCase</strong>: case-insensitive string prefix match.</p>
+             * <li><p><strong>StringPrefixMatchIgnoreCase</strong>: The string prefix matches regardless of case.</p>
              * </li>
-             * <li><p><strong>StringPrefixNotMatch</strong>: string prefix mismatch.</p>
+             * <li><p><strong>StringPrefixNotMatch</strong>: The string prefix does not match.</p>
              * </li>
-             * <li><p><strong>StringPrefixNotMatchIgnoreCase</strong>: case-insensitive string prefix mismatch.</p>
+             * <li><p><strong>StringPrefixNotMatchIgnoreCase</strong>: The string prefix does not match regardless of case.</p>
              * </li>
-             * <li><p><strong>StringSuffixMatch</strong>: string suffix match.</p>
+             * <li><p><strong>StringSuffixMatch</strong>: The string suffix matches.</p>
              * </li>
-             * <li><p><strong>StringSuffixMatchIgnoreCase</strong>: case-insensitive string suffix match.</p>
+             * <li><p><strong>StringSuffixMatchIgnoreCase</strong>: The string suffix matches regardless of case.</p>
              * </li>
-             * <li><p><strong>StringSuffixNotMatch</strong>: string suffix mismatch.</p>
+             * <li><p><strong>StringSuffixNotMatch</strong>: The string suffix does not match.</p>
              * </li>
-             * <li><p><strong>StringSuffixNotMatchIgnoreCase</strong>: case-insensitive string suffix mismatch.</p>
+             * <li><p><strong>StringSuffixNotMatchIgnoreCase</strong>: The string suffix does not match regardless of case.</p>
              * </li>
-             * <li><p><strong>StringRegexMatch</strong>: string regular expression match.</p>
+             * <li><p><strong>StringRegexMatch</strong>: The string matches the regular expression.</p>
              * </li>
-             * <li><p><strong>StringRegexNotMatch</strong>: string regular expression mismatch.</p>
+             * <li><p><strong>StringRegexNotMatch</strong>: The string does not match the regular expression.</p>
              * </li>
-             * <li><p><strong>StringWildcardMatch</strong>: string wildcard match.</p>
+             * <li><p><strong>StringWildcardMatch</strong>: The string matches the wildcard.</p>
              * </li>
-             * <li><p><strong>StringWildcardMatchIgnoreCase</strong>: case-insensitive string wildcard match.</p>
+             * <li><p><strong>StringWildcardMatchIgnoreCase</strong>: The string matches the wildcard regardless of case.</p>
              * </li>
-             * <li><p><strong>StringWildcardNotMatch</strong>: string wildcard mismatch.</p>
+             * <li><p><strong>StringWildcardNotMatch</strong>: The string does not match the wildcard.</p>
              * </li>
-             * <li><p><strong>StringWildcardNotMatchIgnoreCase</strong>: case-insensitive string wildcard mismatch.</p>
+             * <li><p><strong>StringWildcardNotMatchIgnoreCase</strong>: The string does not match the wildcard regardless of case.</p>
              * </li>
              * <li><p><strong>IpAddress</strong>: The source IP address belongs to the specified IP address or CIDR block.</p>
              * </li>
@@ -531,9 +554,9 @@ public class CreateEgressProxyRuleGroupRequest extends Request {
             /**
              * <p>The action to perform on the matched traffic after the rule is hit. Valid values:</p>
              * <ul>
-             * <li><p><strong>Allow</strong>: allows the traffic that matches the rule.</p>
+             * <li><p><strong>Allow</strong>: Allows the traffic that matches the rule.</p>
              * </li>
-             * <li><p><strong>Deny</strong>: denies the traffic that matches the rule.</p>
+             * <li><p><strong>Deny</strong>: Blocks the traffic that matches the rule.</p>
              * </li>
              * </ul>
              * <p>This parameter is required.</p>
@@ -547,7 +570,7 @@ public class CreateEgressProxyRuleGroupRequest extends Request {
             }
 
             /**
-             * <p>The list of matching conditions for the rule. Each condition consists of a condition key (ConditionKey), an operator (ConditionOperator), and condition values (ConditionValues). The combination of a condition key and an operator must be unique within the same rule.</p>
+             * <p>The list of matching conditions for the rule. Each condition consists of a condition key (ConditionKey), an operator (ConditionOperator), and condition values (ConditionValues). The combination of a condition key and an operator cannot be duplicated within the same rule.</p>
              * <p>This parameter is required.</p>
              */
             public Builder conditions(java.util.List<Conditions> conditions) {
@@ -556,7 +579,7 @@ public class CreateEgressProxyRuleGroupRequest extends Request {
             }
 
             /**
-             * <p>The description of the egress rule. The description must be 2 to 256 characters in length and can contain Chinese characters, letters, digits, hyphens (-), forward slashes (/), periods (.), and underscores (_).</p>
+             * <p>The description of the egress rule. The value must be 2 to 256 characters in length and can contain Chinese characters, letters, digits, hyphens (-), forward slashes (/), periods (.), and underscores (_).</p>
              * 
              * <strong>example:</strong>
              * <p>testEpg</p>
@@ -567,7 +590,7 @@ public class CreateEgressProxyRuleGroupRequest extends Request {
             }
 
             /**
-             * <p>The name of the egress rule. The name must be 2 to 128 characters in length and must start with a letter or a Chinese character. It can contain digits, periods (.), underscores (_), and hyphens (-).</p>
+             * <p>The name of the egress rule. The name must be 2 to 128 characters in length, and must start with a letter or Chinese character. It can contain digits, periods (.), underscores (_), and hyphens (-).</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -579,7 +602,7 @@ public class CreateEgressProxyRuleGroupRequest extends Request {
             }
 
             /**
-             * <p>The priority of the egress rule within its phase. Valid values: 1 to 1000. A smaller value indicates a higher priority. The priority must be unique within the same phase of a rule group.</p>
+             * <p>The priority of the egress rule within its phase. Valid values: 1 to 1000. A smaller value indicates a higher priority. Within the same phase of a rule group, the priority of rules cannot be duplicated.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -666,23 +689,23 @@ public class CreateEgressProxyRuleGroupRequest extends Request {
             } 
 
             /**
-             * <p>The key of the matching condition. The value must match the phase of the rule and be used with an operator (ConditionOperator) of the corresponding category. Valid values:</p>
+             * <p>The key of the matching condition. The value must match the effective phase of the rule and be used with the corresponding category of operator (ConditionOperator). Valid values:</p>
              * <ul>
-             * <li><p><strong>request:SourceIp</strong>: the source IP address of the request. Used with IP address operators. Supported in the PreDns and PreRequest phases.</p>
+             * <li><p><strong>request:SourceIp</strong>: The source IP address of the request. Used with IP address operators. Supported in the PreDns and PreRequest phases.</p>
              * </li>
-             * <li><p><strong>request:DestinationDomain</strong>: the destination domain name of the request. Used with string operators. Supported in the PreDns and PreRequest phases.</p>
+             * <li><p><strong>request:DestinationDomain</strong>: The destination domain name of the request. Used with string operators. Supported in the PreDns and PreRequest phases.</p>
              * </li>
-             * <li><p><strong>request:Http:Uri</strong>: the URI of the HTTP request. Used with string operators. Supported in the PreRequest phase.</p>
+             * <li><p><strong>request:Http:Uri</strong>: The URI of the HTTP request. Used with string operators. Supported in the PreRequest phase.</p>
              * </li>
-             * <li><p><strong>request:Http:Method</strong>: the HTTP request method. Used with string operators. Supported in the PreRequest phase.</p>
+             * <li><p><strong>request:Http:Method</strong>: The HTTP request method. Used with string operators. Supported in the PreRequest phase.</p>
              * </li>
-             * <li><p><strong>request:Http:UserAgent</strong>: the User-Agent of the HTTP request. Used with string operators. Supported in the PreRequest phase.</p>
+             * <li><p><strong>request:Http:UserAgent</strong>: The User-Agent of the HTTP request. Used with string operators. Supported in the PreRequest phase.</p>
              * </li>
-             * <li><p><strong>request:Http:ContentType</strong>: the Content-Type of the HTTP request. Used with string operators. Supported in the PreRequest phase.</p>
+             * <li><p><strong>request:Http:ContentType</strong>: The Content-Type of the HTTP request. Used with string operators. Supported in the PreRequest phase.</p>
              * </li>
-             * <li><p><strong>request:Http:Header</strong>: the HTTP request header. Used with string operators. Supported in the PreRequest phase. When you use this key, append the header name to the key in the format of request:Http:Header/<HeaderName>.</p>
+             * <li><p><strong>request:Http:Header</strong>: The HTTP request header. Used with string operators. Supported in the PreRequest phase. When you use this key, append the header name to the key in the format of request:Http:Header/<HeaderName>.</p>
              * </li>
-             * <li><p><strong>request:Protocol</strong>: the request protocol. Used with string operators. Supported in the PreRequest phase.</p>
+             * <li><p><strong>request:Protocol</strong>: The request protocol. Used with string operators. Supported in the PreRequest phase.</p>
              * </li>
              * </ul>
              * <p>This parameter is required.</p>
@@ -698,41 +721,41 @@ public class CreateEgressProxyRuleGroupRequest extends Request {
             /**
              * <p>The operator of the matching condition. It must be used with a condition key (ConditionKey). Valid values:</p>
              * <ul>
-             * <li><p><strong>StringEquals</strong>: exact string match.</p>
+             * <li><p><strong>StringEquals</strong>: The string exactly matches.</p>
              * </li>
-             * <li><p><strong>StringNotEquals</strong>: string inequality.</p>
+             * <li><p><strong>StringNotEquals</strong>: The string does not match.</p>
              * </li>
-             * <li><p><strong>StringEqualsIgnoreCase</strong>: case-insensitive exact string match.</p>
+             * <li><p><strong>StringEqualsIgnoreCase</strong>: The string exactly matches regardless of case.</p>
              * </li>
-             * <li><p><strong>StringNotEqualsIgnoreCase</strong>: case-insensitive string inequality.</p>
+             * <li><p><strong>StringNotEqualsIgnoreCase</strong>: The string does not match regardless of case.</p>
              * </li>
-             * <li><p><strong>StringPrefixMatch</strong>: string prefix match.</p>
+             * <li><p><strong>StringPrefixMatch</strong>: The string prefix matches.</p>
              * </li>
-             * <li><p><strong>StringPrefixMatchIgnoreCase</strong>: case-insensitive string prefix match.</p>
+             * <li><p><strong>StringPrefixMatchIgnoreCase</strong>: The string prefix matches regardless of case.</p>
              * </li>
-             * <li><p><strong>StringPrefixNotMatch</strong>: string prefix mismatch.</p>
+             * <li><p><strong>StringPrefixNotMatch</strong>: The string prefix does not match.</p>
              * </li>
-             * <li><p><strong>StringPrefixNotMatchIgnoreCase</strong>: case-insensitive string prefix mismatch.</p>
+             * <li><p><strong>StringPrefixNotMatchIgnoreCase</strong>: The string prefix does not match regardless of case.</p>
              * </li>
-             * <li><p><strong>StringSuffixMatch</strong>: string suffix match.</p>
+             * <li><p><strong>StringSuffixMatch</strong>: The string suffix matches.</p>
              * </li>
-             * <li><p><strong>StringSuffixMatchIgnoreCase</strong>: case-insensitive string suffix match.</p>
+             * <li><p><strong>StringSuffixMatchIgnoreCase</strong>: The string suffix matches regardless of case.</p>
              * </li>
-             * <li><p><strong>StringSuffixNotMatch</strong>: string suffix mismatch.</p>
+             * <li><p><strong>StringSuffixNotMatch</strong>: The string suffix does not match.</p>
              * </li>
-             * <li><p><strong>StringSuffixNotMatchIgnoreCase</strong>: case-insensitive string suffix mismatch.</p>
+             * <li><p><strong>StringSuffixNotMatchIgnoreCase</strong>: The string suffix does not match regardless of case.</p>
              * </li>
-             * <li><p><strong>StringRegexMatch</strong>: string regular expression match.</p>
+             * <li><p><strong>StringRegexMatch</strong>: The string matches the regular expression.</p>
              * </li>
-             * <li><p><strong>StringRegexNotMatch</strong>: string regular expression mismatch.</p>
+             * <li><p><strong>StringRegexNotMatch</strong>: The string does not match the regular expression.</p>
              * </li>
-             * <li><p><strong>StringWildcardMatch</strong>: string wildcard match.</p>
+             * <li><p><strong>StringWildcardMatch</strong>: The string matches the wildcard.</p>
              * </li>
-             * <li><p><strong>StringWildcardMatchIgnoreCase</strong>: case-insensitive string wildcard match.</p>
+             * <li><p><strong>StringWildcardMatchIgnoreCase</strong>: The string matches the wildcard regardless of case.</p>
              * </li>
-             * <li><p><strong>StringWildcardNotMatch</strong>: string wildcard mismatch.</p>
+             * <li><p><strong>StringWildcardNotMatch</strong>: The string does not match the wildcard.</p>
              * </li>
-             * <li><p><strong>StringWildcardNotMatchIgnoreCase</strong>: case-insensitive string wildcard mismatch.</p>
+             * <li><p><strong>StringWildcardNotMatchIgnoreCase</strong>: The string does not match the wildcard regardless of case.</p>
              * </li>
              * <li><p><strong>IpAddress</strong>: The source IP address belongs to the specified IP address or CIDR block.</p>
              * </li>
@@ -863,9 +886,9 @@ public class CreateEgressProxyRuleGroupRequest extends Request {
             /**
              * <p>The action to perform on the matched traffic after the rule is hit. Valid values:</p>
              * <ul>
-             * <li><p><strong>Allow</strong>: allows the traffic that matches the rule.</p>
+             * <li><p><strong>Allow</strong>: Allows the traffic that matches the rule.</p>
              * </li>
-             * <li><p><strong>Deny</strong>: denies the traffic that matches the rule.</p>
+             * <li><p><strong>Deny</strong>: Blocks the traffic that matches the rule.</p>
              * </li>
              * </ul>
              * <p>This parameter is required.</p>
@@ -879,7 +902,7 @@ public class CreateEgressProxyRuleGroupRequest extends Request {
             }
 
             /**
-             * <p>The list of matching conditions for the rule. Each condition consists of a condition key (ConditionKey), an operator (ConditionOperator), and condition values (ConditionValues). The combination of a condition key and an operator must be unique within the same rule.</p>
+             * <p>The list of matching conditions for the rule. Each condition consists of a condition key (ConditionKey), an operator (ConditionOperator), and condition values (ConditionValues). The combination of a condition key and an operator cannot be duplicated within the same rule.</p>
              * <p>This parameter is required.</p>
              */
             public Builder conditions(java.util.List<PreDnsConditions> conditions) {
@@ -899,7 +922,7 @@ public class CreateEgressProxyRuleGroupRequest extends Request {
             }
 
             /**
-             * <p>The name of the egress rule. The name must be 2 to 128 characters in length and must start with a letter or a Chinese character. It can contain digits, periods (.), underscores (_), and hyphens (-).</p>
+             * <p>The name of the egress rule. The name must be 2 to 128 characters in length, and must start with a letter or Chinese character. It can contain digits, periods (.), underscores (_), and hyphens (-).</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -911,7 +934,7 @@ public class CreateEgressProxyRuleGroupRequest extends Request {
             }
 
             /**
-             * <p>The priority of the egress rule within its phase. Valid values: 1 to 1000. A smaller value indicates a higher priority. The priority must be unique within the same phase of a rule group.</p>
+             * <p>The priority of the egress rule within its phase. Valid values: 1 to 1000. A smaller value indicates a higher priority. Within the same phase of a rule group, the priority of rules cannot be duplicated.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -998,23 +1021,23 @@ public class CreateEgressProxyRuleGroupRequest extends Request {
             } 
 
             /**
-             * <p>The key of the matching condition. The value must match the phase of the rule and be used with an operator (ConditionOperator) of the corresponding category. Valid values:</p>
+             * <p>The key of the matching condition. The value must match the effective phase of the rule and be used with the corresponding category of operator (ConditionOperator). Valid values:</p>
              * <ul>
-             * <li><p><strong>request:SourceIp</strong>: the source IP address of the request. Used with IP address operators. Supported in the PreDns and PreRequest phases.</p>
+             * <li><p><strong>request:SourceIp</strong>: The source IP address of the request. Used with IP address operators. Supported in the PreDns and PreRequest phases.</p>
              * </li>
-             * <li><p><strong>request:DestinationDomain</strong>: the destination domain name of the request. Used with string operators. Supported in the PreDns and PreRequest phases.</p>
+             * <li><p><strong>request:DestinationDomain</strong>: The destination domain name of the request. Used with string operators. Supported in the PreDns and PreRequest phases.</p>
              * </li>
-             * <li><p><strong>request:Http:Uri</strong>: the URI of the HTTP request. Used with string operators. Supported in the PreRequest phase.</p>
+             * <li><p><strong>request:Http:Uri</strong>: The URI of the HTTP request. Used with string operators. Supported in the PreRequest phase.</p>
              * </li>
-             * <li><p><strong>request:Http:Method</strong>: the HTTP request method. Used with string operators. Supported in the PreRequest phase.</p>
+             * <li><p><strong>request:Http:Method</strong>: The HTTP request method. Used with string operators. Supported in the PreRequest phase.</p>
              * </li>
-             * <li><p><strong>request:Http:UserAgent</strong>: the User-Agent of the HTTP request. Used with string operators. Supported in the PreRequest phase.</p>
+             * <li><p><strong>request:Http:UserAgent</strong>: The User-Agent of the HTTP request. Used with string operators. Supported in the PreRequest phase.</p>
              * </li>
-             * <li><p><strong>request:Http:ContentType</strong>: the Content-Type of the HTTP request. Used with string operators. Supported in the PreRequest phase.</p>
+             * <li><p><strong>request:Http:ContentType</strong>: The Content-Type of the HTTP request. Used with string operators. Supported in the PreRequest phase.</p>
              * </li>
-             * <li><p><strong>request:Http:Header</strong>: the HTTP request header. Used with string operators. Supported in the PreRequest phase. When you use this key, append the header name to the key in the format of request:Http:Header/<HeaderName>.</p>
+             * <li><p><strong>request:Http:Header</strong>: The HTTP request header. Used with string operators. Supported in the PreRequest phase. When you use this key, append the header name to the key in the format of request:Http:Header/<HeaderName>.</p>
              * </li>
-             * <li><p><strong>request:Protocol</strong>: the request protocol. Used with string operators. Supported in the PreRequest phase.</p>
+             * <li><p><strong>request:Protocol</strong>: The request protocol. Used with string operators. Supported in the PreRequest phase.</p>
              * </li>
              * </ul>
              * <p>This parameter is required.</p>
@@ -1030,41 +1053,41 @@ public class CreateEgressProxyRuleGroupRequest extends Request {
             /**
              * <p>The operator of the matching condition. It must be used with a condition key (ConditionKey). Valid values:</p>
              * <ul>
-             * <li><p><strong>StringEquals</strong>: exact string match.</p>
+             * <li><p><strong>StringEquals</strong>: The string exactly matches.</p>
              * </li>
-             * <li><p><strong>StringNotEquals</strong>: string inequality.</p>
+             * <li><p><strong>StringNotEquals</strong>: The string does not match.</p>
              * </li>
-             * <li><p><strong>StringEqualsIgnoreCase</strong>: case-insensitive exact string match.</p>
+             * <li><p><strong>StringEqualsIgnoreCase</strong>: The string exactly matches regardless of case.</p>
              * </li>
-             * <li><p><strong>StringNotEqualsIgnoreCase</strong>: case-insensitive string inequality.</p>
+             * <li><p><strong>StringNotEqualsIgnoreCase</strong>: The string does not match regardless of case.</p>
              * </li>
-             * <li><p><strong>StringPrefixMatch</strong>: string prefix match.</p>
+             * <li><p><strong>StringPrefixMatch</strong>: The string prefix matches.</p>
              * </li>
-             * <li><p><strong>StringPrefixMatchIgnoreCase</strong>: case-insensitive string prefix match.</p>
+             * <li><p><strong>StringPrefixMatchIgnoreCase</strong>: The string prefix matches regardless of case.</p>
              * </li>
-             * <li><p><strong>StringPrefixNotMatch</strong>: string prefix mismatch.</p>
+             * <li><p><strong>StringPrefixNotMatch</strong>: The string prefix does not match.</p>
              * </li>
-             * <li><p><strong>StringPrefixNotMatchIgnoreCase</strong>: case-insensitive string prefix mismatch.</p>
+             * <li><p><strong>StringPrefixNotMatchIgnoreCase</strong>: The string prefix does not match regardless of case.</p>
              * </li>
-             * <li><p><strong>StringSuffixMatch</strong>: string suffix match.</p>
+             * <li><p><strong>StringSuffixMatch</strong>: The string suffix matches.</p>
              * </li>
-             * <li><p><strong>StringSuffixMatchIgnoreCase</strong>: case-insensitive string suffix match.</p>
+             * <li><p><strong>StringSuffixMatchIgnoreCase</strong>: The string suffix matches regardless of case.</p>
              * </li>
-             * <li><p><strong>StringSuffixNotMatch</strong>: string suffix mismatch.</p>
+             * <li><p><strong>StringSuffixNotMatch</strong>: The string suffix does not match.</p>
              * </li>
-             * <li><p><strong>StringSuffixNotMatchIgnoreCase</strong>: case-insensitive string suffix mismatch.</p>
+             * <li><p><strong>StringSuffixNotMatchIgnoreCase</strong>: The string suffix does not match regardless of case.</p>
              * </li>
-             * <li><p><strong>StringRegexMatch</strong>: string regular expression match.</p>
+             * <li><p><strong>StringRegexMatch</strong>: The string matches the regular expression.</p>
              * </li>
-             * <li><p><strong>StringRegexNotMatch</strong>: string regular expression mismatch.</p>
+             * <li><p><strong>StringRegexNotMatch</strong>: The string does not match the regular expression.</p>
              * </li>
-             * <li><p><strong>StringWildcardMatch</strong>: string wildcard match.</p>
+             * <li><p><strong>StringWildcardMatch</strong>: The string matches the wildcard.</p>
              * </li>
-             * <li><p><strong>StringWildcardMatchIgnoreCase</strong>: case-insensitive string wildcard match.</p>
+             * <li><p><strong>StringWildcardMatchIgnoreCase</strong>: The string matches the wildcard regardless of case.</p>
              * </li>
-             * <li><p><strong>StringWildcardNotMatch</strong>: string wildcard mismatch.</p>
+             * <li><p><strong>StringWildcardNotMatch</strong>: The string does not match the wildcard.</p>
              * </li>
-             * <li><p><strong>StringWildcardNotMatchIgnoreCase</strong>: case-insensitive string wildcard mismatch.</p>
+             * <li><p><strong>StringWildcardNotMatchIgnoreCase</strong>: The string does not match the wildcard regardless of case.</p>
              * </li>
              * <li><p><strong>IpAddress</strong>: The source IP address belongs to the specified IP address or CIDR block.</p>
              * </li>
@@ -1195,9 +1218,9 @@ public class CreateEgressProxyRuleGroupRequest extends Request {
             /**
              * <p>The action to perform on the matched traffic after the rule is hit. Valid values:</p>
              * <ul>
-             * <li><p><strong>Allow</strong>: allows the traffic that matches the rule.</p>
+             * <li><p><strong>Allow</strong>: Allows the traffic that matches the rule.</p>
              * </li>
-             * <li><p><strong>Deny</strong>: denies the traffic that matches the rule.</p>
+             * <li><p><strong>Deny</strong>: Blocks the traffic that matches the rule.</p>
              * </li>
              * </ul>
              * <p>This parameter is required.</p>
@@ -1211,7 +1234,7 @@ public class CreateEgressProxyRuleGroupRequest extends Request {
             }
 
             /**
-             * <p>The list of matching conditions for the rule. Each condition consists of a condition key (ConditionKey), an operator (ConditionOperator), and condition values (ConditionValues). The combination of a condition key and an operator must be unique within the same rule.</p>
+             * <p>The list of matching conditions for the rule. Each condition consists of a condition key (ConditionKey), an operator (ConditionOperator), and condition values (ConditionValues). The combination of a condition key and an operator cannot be duplicated within the same rule.</p>
              * <p>This parameter is required.</p>
              */
             public Builder conditions(java.util.List<PreRequestConditions> conditions) {
@@ -1231,7 +1254,7 @@ public class CreateEgressProxyRuleGroupRequest extends Request {
             }
 
             /**
-             * <p>The name of the egress rule. The name must be 2 to 128 characters in length and must start with a letter or a Chinese character. It can contain digits, periods (.), underscores (_), and hyphens (-).</p>
+             * <p>The name of the egress rule. The name must be 2 to 128 characters in length, and must start with a letter or Chinese character. It can contain digits, periods (.), underscores (_), and hyphens (-).</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -1243,7 +1266,7 @@ public class CreateEgressProxyRuleGroupRequest extends Request {
             }
 
             /**
-             * <p>The priority of the egress rule within its phase. Valid values: 1 to 1000. A smaller value indicates a higher priority. The priority must be unique within the same phase of a rule group.</p>
+             * <p>The priority of the egress rule within its phase. Valid values: 1 to 1000. A smaller value indicates a higher priority. Within the same phase of a rule group, the priority of rules cannot be duplicated.</p>
              * <p>This parameter is required.</p>
              * 
              * <strong>example:</strong>
@@ -1327,7 +1350,7 @@ public class CreateEgressProxyRuleGroupRequest extends Request {
             } 
 
             /**
-             * <p>The list of rules in the PostResponse phase (after the response is returned).</p>
+             * <p>The list of rules for the PostResponse phase (after the response is returned).</p>
              */
             public Builder postResponse(java.util.List<PostResponse> postResponse) {
                 this.postResponse = postResponse;
@@ -1335,7 +1358,7 @@ public class CreateEgressProxyRuleGroupRequest extends Request {
             }
 
             /**
-             * <p>The list of rules for the Pre-DNS stage (before DNS resolution).</p>
+             * <p>The list of rules for the PreDns phase (before DNS resolution).</p>
              */
             public Builder preDns(java.util.List<PreDns> preDns) {
                 this.preDns = preDns;
@@ -1343,7 +1366,7 @@ public class CreateEgressProxyRuleGroupRequest extends Request {
             }
 
             /**
-             * <p>The list of rules in the PreRequest stage, which is executed before the request is forwarded.</p>
+             * <p>The list of rules for the PreRequest stage (before request forwarding).</p>
              */
             public Builder preRequest(java.util.List<PreRequest> preRequest) {
                 this.preRequest = preRequest;
@@ -1352,6 +1375,141 @@ public class CreateEgressProxyRuleGroupRequest extends Request {
 
             public EgressProxyRules build() {
                 return new EgressProxyRules(this);
+            } 
+
+        } 
+
+    }
+    /**
+     * 
+     * {@link CreateEgressProxyRuleGroupRequest} extends {@link TeaModel}
+     *
+     * <p>CreateEgressProxyRuleGroupRequest</p>
+     */
+    public static class UpstreamProxies extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("EgressProxyUpstreamId")
+        private String egressProxyUpstreamId;
+
+        private UpstreamProxies(Builder builder) {
+            this.egressProxyUpstreamId = builder.egressProxyUpstreamId;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static UpstreamProxies create() {
+            return builder().build();
+        }
+
+        /**
+         * @return egressProxyUpstreamId
+         */
+        public String getEgressProxyUpstreamId() {
+            return this.egressProxyUpstreamId;
+        }
+
+        public static final class Builder {
+            private String egressProxyUpstreamId; 
+
+            private Builder() {
+            } 
+
+            private Builder(UpstreamProxies model) {
+                this.egressProxyUpstreamId = model.egressProxyUpstreamId;
+            } 
+
+            /**
+             * <p>The ID of the upstream proxy. When UpstreamProxies is specified, this ID must be provided for each list item.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>epus-bp1ab2cd3ef4gh****</p>
+             */
+            public Builder egressProxyUpstreamId(String egressProxyUpstreamId) {
+                this.egressProxyUpstreamId = egressProxyUpstreamId;
+                return this;
+            }
+
+            public UpstreamProxies build() {
+                return new UpstreamProxies(this);
+            } 
+
+        } 
+
+    }
+    /**
+     * 
+     * {@link CreateEgressProxyRuleGroupRequest} extends {@link TeaModel}
+     *
+     * <p>CreateEgressProxyRuleGroupRequest</p>
+     */
+    public static class ForwardPolicy extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("Mode")
+        private String mode;
+
+        @com.aliyun.core.annotation.NameInMap("UpstreamProxies")
+        private java.util.List<UpstreamProxies> upstreamProxies;
+
+        private ForwardPolicy(Builder builder) {
+            this.mode = builder.mode;
+            this.upstreamProxies = builder.upstreamProxies;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static ForwardPolicy create() {
+            return builder().build();
+        }
+
+        /**
+         * @return mode
+         */
+        public String getMode() {
+            return this.mode;
+        }
+
+        /**
+         * @return upstreamProxies
+         */
+        public java.util.List<UpstreamProxies> getUpstreamProxies() {
+            return this.upstreamProxies;
+        }
+
+        public static final class Builder {
+            private String mode; 
+            private java.util.List<UpstreamProxies> upstreamProxies; 
+
+            private Builder() {
+            } 
+
+            private Builder(ForwardPolicy model) {
+                this.mode = model.mode;
+                this.upstreamProxies = model.upstreamProxies;
+            } 
+
+            /**
+             * <p>Required when ForwardPolicy is specified. Direct indicates direct forwarding, and UpstreamProxy indicates forwarding through an upstream proxy.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Direct</p>
+             */
+            public Builder mode(String mode) {
+                this.mode = mode;
+                return this;
+            }
+
+            /**
+             * <p>The list of associated upstream proxies. This parameter is required when Mode is set to UpstreamProxy and must not be specified when Mode is set to Direct.</p>
+             */
+            public Builder upstreamProxies(java.util.List<UpstreamProxies> upstreamProxies) {
+                this.upstreamProxies = upstreamProxies;
+                return this;
+            }
+
+            public ForwardPolicy build() {
+                return new ForwardPolicy(this);
             } 
 
         } 
