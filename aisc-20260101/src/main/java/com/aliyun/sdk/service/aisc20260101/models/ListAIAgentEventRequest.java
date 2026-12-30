@@ -93,6 +93,11 @@ public class ListAIAgentEventRequest extends Request {
     @com.aliyun.core.annotation.NameInMap("Vendor")
     private String vendor;
 
+    @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("WorkspaceId")
+    @com.aliyun.core.annotation.Validation(maxLength = 128)
+    private String workspaceId;
+
     private ListAIAgentEventRequest(Builder builder) {
         super(builder);
         this.appId = builder.appId;
@@ -114,6 +119,7 @@ public class ListAIAgentEventRequest extends Request {
         this.status = builder.status;
         this.statusList = builder.statusList;
         this.vendor = builder.vendor;
+        this.workspaceId = builder.workspaceId;
     }
 
     public static Builder builder() {
@@ -262,6 +268,13 @@ public class ListAIAgentEventRequest extends Request {
         return this.vendor;
     }
 
+    /**
+     * @return workspaceId
+     */
+    public String getWorkspaceId() {
+        return this.workspaceId;
+    }
+
     public static final class Builder extends Request.Builder<ListAIAgentEventRequest, Builder> {
         private String appId; 
         private String appName; 
@@ -282,6 +295,7 @@ public class ListAIAgentEventRequest extends Request {
         private String status; 
         private java.util.List<String> statusList; 
         private String vendor; 
+        private String workspaceId; 
 
         private Builder() {
             super();
@@ -308,6 +322,7 @@ public class ListAIAgentEventRequest extends Request {
             this.status = request.status;
             this.statusList = request.statusList;
             this.vendor = request.vendor;
+            this.workspaceId = request.workspaceId;
         } 
 
         /**
@@ -348,7 +363,7 @@ public class ListAIAgentEventRequest extends Request {
 
         /**
          * <p>The type of the agent asset. Valid values:</p>
-         * <ol>
+         * <ul>
          * <li>rag</li>
          * <li>internet</li>
          * <li>datasets</li>
@@ -357,7 +372,7 @@ public class ListAIAgentEventRequest extends Request {
          * <li>skill</li>
          * <li>app</li>
          * <li>identity</li>
-         * </ol>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>identity</p>
@@ -381,7 +396,7 @@ public class ListAIAgentEventRequest extends Request {
         }
 
         /**
-         * <p>The infrastructure instance ID.</p>
+         * <p>The instance ID of the basic Settings.</p>
          * 
          * <strong>example:</strong>
          * <p>i-test</p>
@@ -419,7 +434,7 @@ public class ListAIAgentEventRequest extends Request {
         /**
          * <p>The language of the notification message. Valid values:</p>
          * <ul>
-         * <li><strong>zh</strong> (default): Chinese.</li>
+         * <li><strong>zh</strong>: Chinese. This is the default value.</li>
          * <li><strong>en</strong>: English.</li>
          * </ul>
          * 
@@ -433,7 +448,11 @@ public class ListAIAgentEventRequest extends Request {
         }
 
         /**
-         * <p>The sort order. Valid values: asc for ascending order; desc for descending order.</p>
+         * <p>The sort order. Valid values:</p>
+         * <ul>
+         * <li>asc: ascending order</li>
+         * <li>desc: descending order</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>asc</p>
@@ -445,7 +464,7 @@ public class ListAIAgentEventRequest extends Request {
         }
 
         /**
-         * <p>The field used for sorting. Currently, only sorting by check time is supported.</p>
+         * <p>The field by which to sort the results. Currently, only sorting by check time is supported.</p>
          * 
          * <strong>example:</strong>
          * <p>CheckTime</p>
@@ -469,7 +488,10 @@ public class ListAIAgentEventRequest extends Request {
         }
 
         /**
-         * <p>The ID of the member account in the resource directory (Alibaba Cloud account). You can call the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * <p>The ID of the member account in the resource directory (Alibaba Cloud account).</p>
+         * <blockquote>
+         * <p>You can call the <a href="https://api.aliyun.com/document/Sas/2018-12-03/DescribeMonitorAccounts">DescribeMonitorAccounts</a> operation to obtain this parameter.</p>
+         * </blockquote>
          * 
          * <strong>example:</strong>
          * <p>1460245082233792</p>
@@ -511,13 +533,13 @@ public class ListAIAgentEventRequest extends Request {
 
         /**
          * <p>The event source. Valid values:</p>
-         * <ol>
+         * <ul>
          * <li>cspm</li>
          * <li>aiguard</li>
          * <li>SASE</li>
          * <li>SAS </li>
          * <li>Agent-Runtime-Guard</li>
-         * </ol>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>CSPM</p>
@@ -530,13 +552,13 @@ public class ListAIAgentEventRequest extends Request {
 
         /**
          * <p>The event status. Valid values:</p>
-         * <ol>
-         * <li>unhandled: Pending.</li>
-         * <li>handling: Processing.</li>
-         * <li>fixed: Fixed.</li>
-         * <li>ignored: Ignored.</li>
-         * <li>rescanned: Rescanned.</li>
-         * </ol>
+         * <ul>
+         * <li>unhandled: pending</li>
+         * <li>handling: processing</li>
+         * <li>fixed: fixed</li>
+         * <li>ignored: ignored</li>
+         * <li>rescanned: rescanned</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>fixed</p>
@@ -559,12 +581,12 @@ public class ListAIAgentEventRequest extends Request {
         /**
          * <p>The cloud asset vendor. Valid values:</p>
          * <ul>
-         * <li>** DIFY**: DIFY.</li>
-         * <li>** BAILIAN**: BAILIAN.</li>
-         * <li>** VOLCAI**: VOLCAI.</li>
-         * <li>** AGENTRUN**: AGENTRUN.</li>
-         * <li>** PAI**: PAI.</li>
-         * <li>** OpenClaw**: OpenClaw.</li>
+         * <li>** DIFY**: DIFY</li>
+         * <li>** BAILIAN**: BAILIAN</li>
+         * <li>** VOLCAI**: VOLCAI</li>
+         * <li>** AGENTRUN**: AGENTRUN</li>
+         * <li>** PAI**: PAI</li>
+         * <li>** OpenClaw**: OpenClaw</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -573,6 +595,18 @@ public class ListAIAgentEventRequest extends Request {
         public Builder vendor(String vendor) {
             this.putQueryParameter("Vendor", vendor);
             this.vendor = vendor;
+            return this;
+        }
+
+        /**
+         * <p>The ID of the workspace to which the associated agent belongs. If you specify this parameter, only events in the specified workspace are returned. If you do not specify this parameter, events are not filtered by workspace.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>ws-0123456789abcdef</p>
+         */
+        public Builder workspaceId(String workspaceId) {
+            this.putQueryParameter("WorkspaceId", workspaceId);
+            this.workspaceId = workspaceId;
             return this;
         }
 

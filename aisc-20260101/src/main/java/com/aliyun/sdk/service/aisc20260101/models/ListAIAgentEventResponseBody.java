@@ -80,7 +80,7 @@ public class ListAIAgentEventResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The list of returned event information.</p>
+         * <p>The list of returned events.</p>
          */
         public Builder data(java.util.List<Data> data) {
             this.data = data;
@@ -433,7 +433,7 @@ public class ListAIAgentEventResponseBody extends TeaModel {
 
             /**
              * <p>The type of the risky asset. Valid values:</p>
-             * <ol>
+             * <ul>
              * <li>rag</li>
              * <li>internet</li>
              * <li>datasets</li>
@@ -442,7 +442,7 @@ public class ListAIAgentEventResponseBody extends TeaModel {
              * <li>skill</li>
              * <li>app</li>
              * <li>identity</li>
-             * </ol>
+             * </ul>
              * 
              * <strong>example:</strong>
              * <p>tool</p>
@@ -464,7 +464,7 @@ public class ListAIAgentEventResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The event processing time. The value is a UNIX timestamp in seconds.</p>
+             * <p>The event handling time. The value is a UNIX timestamp in seconds.</p>
              * 
              * <strong>example:</strong>
              * <p>1763949968</p>
@@ -555,7 +555,7 @@ public class ListAIAgentEventResponseBody extends TeaModel {
              * <p>The risk description.</p>
              * 
              * <strong>example:</strong>
-             * <p>The workflow does not have AI security guardrails enabled, which may lead to various risks such as compliance violations, prompt injection and bypass, and sensitive data leakage</p>
+             * <p>The workflow does not have AI security guardrails enabled, which may lead to compliance violations, prompt injection and bypass, sensitive data leakage, and other risks</p>
              */
             public Builder riskDesc(String riskDesc) {
                 this.riskDesc = riskDesc;
@@ -602,13 +602,13 @@ public class ListAIAgentEventResponseBody extends TeaModel {
 
             /**
              * <p>The event source. Valid values:</p>
-             * <ol>
+             * <ul>
              * <li>cspm</li>
              * <li>aiguard</li>
              * <li>SASE</li>
              * <li>SAS </li>
              * <li>Agent-Runtime-Guard</li>
-             * </ol>
+             * </ul>
              * 
              * <strong>example:</strong>
              * <p>SASE</p>
@@ -620,13 +620,13 @@ public class ListAIAgentEventResponseBody extends TeaModel {
 
             /**
              * <p>The status. Valid values:</p>
-             * <ol>
-             * <li>unhandled: Pending.</li>
-             * <li>handling: Processing.</li>
-             * <li>fixed: Fixed.</li>
-             * <li>ignored: Ignored.</li>
-             * <li>rescanned: Rescanned.</li>
-             * </ol>
+             * <ul>
+             * <li>unhandled: pending</li>
+             * <li>handling: processing</li>
+             * <li>fixed: fixed</li>
+             * <li>ignored: ignored</li>
+             * <li>rescanned: rescanned</li>
+             * </ul>
              * 
              * <strong>example:</strong>
              * <p>unhandled</p>
@@ -639,12 +639,12 @@ public class ListAIAgentEventResponseBody extends TeaModel {
             /**
              * <p>The cloud asset vendor. Valid values:</p>
              * <ul>
-             * <li>** DIFY**: DIFY.</li>
-             * <li>** BAILIAN**: BAILIAN.</li>
-             * <li>** VOLCAI**: VOLCAI.</li>
-             * <li>** AGENTRUN**: AGENTRUN.</li>
-             * <li>** PAI**: PAI.</li>
-             * <li>** OpenClaw**: OpenClaw.</li>
+             * <li>** DIFY**: DIFY</li>
+             * <li>** BAILIAN**: BAILIAN</li>
+             * <li>** VOLCAI**: VOLCAI</li>
+             * <li>** AGENTRUN**: AGENTRUN</li>
+             * <li>** PAI**: PAI</li>
+             * <li>** OpenClaw**: OpenClaw</li>
              * </ul>
              * 
              * <strong>example:</strong>
