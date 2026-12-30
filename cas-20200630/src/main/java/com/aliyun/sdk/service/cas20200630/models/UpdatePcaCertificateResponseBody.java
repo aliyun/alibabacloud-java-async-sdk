@@ -67,7 +67,7 @@ public class UpdatePcaCertificateResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The error details of the authorization.</p>
+         * <p>The authentication error details.</p>
          */
         public Builder accessDeniedDetail(AccessDeniedDetail accessDeniedDetail) {
             this.accessDeniedDetail = accessDeniedDetail;
@@ -75,7 +75,7 @@ public class UpdatePcaCertificateResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the request.</p>
+         * <p>Id of the request</p>
          * 
          * <strong>example:</strong>
          * <p>09470F19-CEE8-5C63-BF2C-02B5E3F07A17</p>
@@ -209,7 +209,7 @@ public class UpdatePcaCertificateResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The unauthorized operation that you attempted to perform.</p>
+             * <p>The unauthorized action that is attempted.</p>
              * 
              * <strong>example:</strong>
              * <p>yundun-cert:XXX</p>
@@ -220,14 +220,11 @@ public class UpdatePcaCertificateResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The identity that is used for authorization in the request. Valid values:</p>
+             * <p>The identity used for authentication in the request. Valid values:</p>
              * <ul>
-             * <li><p>RAM user: UID of the RAM user</p>
-             * </li>
-             * <li><p>RAM role: RoleName:RoleSessionName</p>
-             * </li>
-             * <li><p>Federated user: ProviderType/ProviderName</p>
-             * </li>
+             * <li>RAM user: the UID of the RAM user</li>
+             * <li>RAM role: RoleName:RoleSessionName</li>
+             * <li>Federated: ProviderType/ProviderName</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -239,7 +236,7 @@ public class UpdatePcaCertificateResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the Alibaba Cloud account to which the authorized principal belongs.</p>
+             * <p>AuthPrincipalOwnerId</p>
              * 
              * <strong>example:</strong>
              * <p>186XXX</p>
@@ -250,7 +247,7 @@ public class UpdatePcaCertificateResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the identity.</p>
+             * <p>The identity type.</p>
              * 
              * <strong>example:</strong>
              * <p>SubUser</p>
@@ -261,7 +258,7 @@ public class UpdatePcaCertificateResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The complete diagnostic information that is encrypted.</p>
+             * <p>The encoded complete diagnostic message.</p>
              * 
              * <strong>example:</strong>
              * <p>AQEAAAAAaEjlETkzRkQ5QjVELTI3NTEtM0I2Ni1BM0E1LThBQUYzMkJBNEJCQg==</p>
@@ -272,7 +269,11 @@ public class UpdatePcaCertificateResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The reason why the authorization failed. Valid values: ExplicitDeny: The authorization is explicitly denied. ImplicitDeny: The authorization is implicitly denied.</p>
+             * <p>The cause of the authentication failure. Valid values:</p>
+             * <ul>
+             * <li>ExplicitDeny: explicit denial</li>
+             * <li>ImplicitDeny: implicit denial</li>
+             * </ul>
              * 
              * <strong>example:</strong>
              * <p>ImplicitDeny</p>
@@ -283,7 +284,7 @@ public class UpdatePcaCertificateResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the policy.</p>
+             * <p>The policy type.</p>
              * 
              * <strong>example:</strong>
              * <p>Custom</p>

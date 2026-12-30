@@ -114,7 +114,7 @@ public class ListPcaCaCertificateResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The maximum number of entries to return on each page.</p>
+         * <p>The maximum number of entries returned in the result set.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -125,7 +125,7 @@ public class ListPcaCaCertificateResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The token for the next page of results. Leave this parameter empty to start the query from the first page. If this parameter is not returned, all results have been returned.</p>
+         * <p>The pagination token. If this parameter is left empty, the query starts from the beginning. If the returned value is empty, it indicates the last page.</p>
          * 
          * <strong>example:</strong>
          * <p>1d2db86sca4384811e0b5e8707e68181f</p>
@@ -136,7 +136,7 @@ public class ListPcaCaCertificateResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID.</p>
+         * <p>The ID of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>12345678-1234-1234-1234-123456789ABC</p>
@@ -281,7 +281,7 @@ public class ListPcaCaCertificateResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The certificate identifier. Use this identifier to query certificate details.</p>
+             * <p>The certificate identifier, which can be used to query certificate details.</p>
              * 
              * <strong>example:</strong>
              * <p>1ef78be5-******-b5ef0f0eba3d</p>
@@ -292,7 +292,7 @@ public class ListPcaCaCertificateResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The common name of the certificate. This value matches the CommonName field in the certificate Subject.</p>
+             * <p>The common name of the certificate, which is the same as the CommonName in the subject information of the certificate.</p>
              * 
              * <strong>example:</strong>
              * <p>Example Co., Ltd.</p>
@@ -303,7 +303,7 @@ public class ListPcaCaCertificateResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The identifier of the issuer certificate. Use this identifier to query the issuer certificate.</p>
+             * <p>The identifier of the issuer certificate, which can be used to query the issuer certificate.</p>
              * 
              * <strong>example:</strong>
              * <p>1ef78be5-******-b5ef0f0eba3d</p>
@@ -314,7 +314,7 @@ public class ListPcaCaCertificateResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the private CA instance.</p>
+             * <p>The private CA instance ID.</p>
              * 
              * <strong>example:</strong>
              * <p>cas_deposit-cn-******</p>
@@ -347,7 +347,7 @@ public class ListPcaCaCertificateResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The Alibaba Cloud account ID.</p>
+             * <p>The account ID.</p>
              * 
              * <strong>example:</strong>
              * <p>166********</p>

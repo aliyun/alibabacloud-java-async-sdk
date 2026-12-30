@@ -139,7 +139,7 @@ public class CreateExternalCACertificateResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID.</p>
+         * <p>The ID of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>12345678-1234-1234-1234-123456789ABC</p>

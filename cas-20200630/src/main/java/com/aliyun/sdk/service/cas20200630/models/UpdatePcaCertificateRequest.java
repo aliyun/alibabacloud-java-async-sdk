@@ -115,7 +115,7 @@ public class UpdatePcaCertificateRequest extends Request {
         } 
 
         /**
-         * <p>The alias of the certificate.</p>
+         * <p>The name of the issued certificate.</p>
          * 
          * <strong>example:</strong>
          * <p>cert-name</p>
@@ -127,10 +127,10 @@ public class UpdatePcaCertificateRequest extends Request {
         }
 
         /**
-         * <p>A client token used to ensure the idempotence of the request. The client generates this value to make sure that it is unique among different requests. The token can be a maximum of 64 ASCII characters and cannot contain non-ASCII characters.</p>
+         * <p>Ensures the idempotence of the request. The client generates the value of this parameter. The value must be unique across different requests and can be up to 64 ASCII characters in length. The value cannot contain non-ASCII characters.</p>
          * 
          * <strong>example:</strong>
-         * <p>XXX</p>
+         * <p>update-pca-cert-20261110-4c7e1b9d</p>
          */
         public Builder clientToken(String clientToken) {
             this.putBodyParameter("ClientToken", clientToken);
@@ -139,9 +139,9 @@ public class UpdatePcaCertificateRequest extends Request {
         }
 
         /**
-         * <p>The unique identifier of the CA certificate.</p>
+         * <p>The unique identifier of the CA certificate to be queried.</p>
          * <blockquote>
-         * <p>Call <a href="https://help.aliyun.com/document_detail/328095.html">DescribeCACertificateList</a> to query the unique identifiers of all CA certificates.</p>
+         * <p>You can call <a href="https://help.aliyun.com/document_detail/328095.html">DescribeCACertificateList</a> to query the unique identifiers of all CA certificates.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -166,7 +166,7 @@ public class UpdatePcaCertificateRequest extends Request {
         }
 
         /**
-         * <p>A list of tags.</p>
+         * <p>The list of tags.</p>
          */
         public Builder tags(java.util.List<Tags> tags) {
             this.putQueryParameter("Tags", tags);

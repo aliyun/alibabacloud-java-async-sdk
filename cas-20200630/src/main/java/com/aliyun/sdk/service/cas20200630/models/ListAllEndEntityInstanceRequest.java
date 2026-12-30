@@ -130,7 +130,7 @@ public class ListAllEndEntityInstanceRequest extends Request {
         } 
 
         /**
-         * <p>The page number. Default value: 1.</p>
+         * <p>The page number of the instance list.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -142,7 +142,7 @@ public class ListAllEndEntityInstanceRequest extends Request {
         }
 
         /**
-         * <p>The maximum number of entries to return for this call.</p>
+         * <p>The maximum number of entries to return in this request.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -154,7 +154,7 @@ public class ListAllEndEntityInstanceRequest extends Request {
         }
 
         /**
-         * <p>The token that is used to retrieve the next page of results. You can get this token from the \<code>NextToken\\</code> response parameter of the previous query.</p>
+         * <p>The token used to start the next query. If NextToken is empty, no more results are available.</p>
          * 
          * <strong>example:</strong>
          * <p>1d2db86sca4384811e0b5e8707e68181f</p>
@@ -167,6 +167,8 @@ public class ListAllEndEntityInstanceRequest extends Request {
 
         /**
          * <p>The ID of the parent instance.</p>
+         * <p>This parameter is actually required. If it is not provided, the API returns MissingParameter.ParentId (400).</p>
+         * <p>The resource type and acquisition method (console list) corresponding to this integer ID.</p>
          * 
          * <strong>example:</strong>
          * <p>37633</p>
@@ -178,7 +180,11 @@ public class ListAllEndEntityInstanceRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to return information about the billing type in the response. Valid values: -<strong>0</strong>: The information is not returned. -<strong>1</strong>: The information is returned.</p>
+         * <p>Specifies whether to include billing type information in the response. Valid values:</p>
+         * <ul>
+         * <li><strong>0</strong>: Do not include.</li>
+         * <li><strong>1</strong>: Include.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>9</p>
@@ -190,7 +196,7 @@ public class ListAllEndEntityInstanceRequest extends Request {
         }
 
         /**
-         * <p>The number of entries to return on each page. Default value: 20.</p>
+         * <p>The maximum number of entries to return on each page during a paged query.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>

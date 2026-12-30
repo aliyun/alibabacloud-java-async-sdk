@@ -67,7 +67,7 @@ public class DescribeClientCertificateResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The details of the client certificate or server-side certificate.</p>
+         * <p>The details of the client certificate or server certificate.</p>
          */
         public Builder certificate(Certificate certificate) {
             this.certificate = certificate;
@@ -158,7 +158,7 @@ public class DescribeClientCertificateResponseBody extends TeaModel {
              * <p>The tag value.</p>
              * 
              * <strong>example:</strong>
-             * <p>[{\&quot;tag\&quot;:\&quot;PROPERTY_TYPE\&quot;,\&quot;values\&quot;:[]}]</p>
+             * <p>[{&quot;tag&quot;:&quot;PROPERTY_TYPE&quot;,&quot;values&quot;:[]}]</p>
              */
             public Builder tagValue(String tagValue) {
                 this.tagValue = tagValue;
@@ -589,7 +589,7 @@ public class DescribeClientCertificateResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The expiration date of the certificate. This value is a UNIX timestamp. Unit: milliseconds.</p>
+             * <p>The expiration date of the certificate. The value is a timestamp in milliseconds.</p>
              * 
              * <strong>example:</strong>
              * <p>1665819958000</p>
@@ -600,14 +600,11 @@ public class DescribeClientCertificateResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the encryption algorithm. Valid values:</p>
+             * <p>The encryption algorithm type of the certificate. Valid values:</p>
              * <ul>
-             * <li><p><strong>RSA</strong>: the RSA algorithm.</p>
-             * </li>
-             * <li><p><strong>ECC</strong>: the ECC algorithm.</p>
-             * </li>
-             * <li><p><strong>SM2</strong>: the SM2 algorithm.</p>
-             * </li>
+             * <li><strong>RSA</strong>: RSA algorithm</li>
+             * <li><strong>ECC</strong>: ECC algorithm</li>
+             * <li><strong>SM2</strong>: SM2 algorithm</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -619,7 +616,7 @@ public class DescribeClientCertificateResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The alias of the issued certificate.</p>
+             * <p>The name of the issued certificate.</p>
              * 
              * <strong>example:</strong>
              * <p>rsa_root_2048</p>
@@ -630,7 +627,7 @@ public class DescribeClientCertificateResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The issuance date of the certificate. This value is a UNIX timestamp. Unit: milliseconds.</p>
+             * <p>The issuance date of the certificate. The value is a timestamp in milliseconds.</p>
              * 
              * <strong>example:</strong>
              * <p>1634283958000</p>
@@ -662,10 +659,8 @@ public class DescribeClientCertificateResponseBody extends TeaModel {
             /**
              * <p>The type of the certificate. Valid values:</p>
              * <ul>
-             * <li><p><strong>CLIENT</strong>: a client certificate.</p>
-             * </li>
-             * <li><p><strong>SERVER</strong>: a server-side certificate.</p>
-             * </li>
+             * <li><strong>CLIENT</strong>: client certificate</li>
+             * <li><strong>SERVER</strong>: server certificate</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -688,8 +683,8 @@ public class DescribeClientCertificateResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The country code of the subject organization.</p>
-             * <p>For more information about country codes, see the <strong>International codes</strong> section in <a href="https://help.aliyun.com/document_detail/198289.html">Manage company profiles</a>.</p>
+             * <p>The code of the country where the organization that is associated with the intermediate CA certificate that issued the certificate is located.</p>
+             * <p>For more information about country codes, see the <strong>Country code</strong> section in <a href="https://help.aliyun.com/document_detail/198289.html">Manage company information</a>.</p>
              * 
              * <strong>example:</strong>
              * <p>CN</p>
@@ -700,7 +695,7 @@ public class DescribeClientCertificateResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The custom identifier, which is a unique key.</p>
+             * <p>The custom identifier, which serves as a unique key.</p>
              * 
              * <strong>example:</strong>
              * <p><em><strong>3a32d96883a6650e672ea0276</strong></em>*</p>
@@ -722,7 +717,7 @@ public class DescribeClientCertificateResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The algorithm and its length.</p>
+             * <p>The algorithm that includes the key length.</p>
              * 
              * <strong>example:</strong>
              * <p>RSA_2048</p>
@@ -766,7 +761,7 @@ public class DescribeClientCertificateResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The city where the subject organization is located.</p>
+             * <p>The name of the city where the organization that is associated with the intermediate CA certificate that issued the certificate is located.</p>
              * 
              * <strong>example:</strong>
              * <p>Hangzhou</p>
@@ -788,7 +783,7 @@ public class DescribeClientCertificateResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The organization associated with the certificate of the issuing subordinate CA.</p>
+             * <p>The name of the organization that is associated with the intermediate CA certificate that issued the certificate.</p>
              * 
              * <strong>example:</strong>
              * <p>Aliyun</p>
@@ -799,7 +794,7 @@ public class DescribeClientCertificateResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The organizational unit of the certificate subject.</p>
+             * <p>The name of the department under the organization that is associated with the intermediate CA certificate that issued the certificate.</p>
              * 
              * <strong>example:</strong>
              * <p>Security</p>
@@ -810,7 +805,7 @@ public class DescribeClientCertificateResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The unique identifier of the subordinate CA certificate that issued the certificate.</p>
+             * <p>The unique identifier of the intermediate CA certificate that issued the certificate.</p>
              * 
              * <strong>example:</strong>
              * <p>160ae6bb538d538c70c01f81dcf2****</p>
@@ -832,23 +827,18 @@ public class DescribeClientCertificateResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The Subject Alternative Name (SAN) extension of the certificate. The SAN extension indicates other domain names or IP addresses that are associated with the certificate.</p>
-             * <p>This parameter is a string that is converted from a JSON array. Each element in the JSON array is a struct that corresponds to a SAN extension. Each SAN extension struct contains the following parameters:</p>
+             * <p>The Subject Alternative Name (SAN) extension attribute of the certificate, which indicates other domain names and IP addresses that are associated with the certificate.</p>
+             * <p>The value of this parameter is a string that is converted from a JSON array. Each element in the JSON array is a struct that corresponds to a SAN extension.
+             * Each SAN extension struct includes the following parameters:</p>
              * <ul>
-             * <li><p><strong>Type</strong>: The type of the extension. This parameter is of the Integer type. Valid values:</p>
-             * <ul>
-             * <li><p><strong>1</strong>: an email address.</p>
-             * </li>
-             * <li><p><strong>2</strong>: a domain name.</p>
-             * </li>
-             * <li><p><strong>6</strong>: a Uniform Resource Identifier (URI).</p>
-             * </li>
-             * <li><p><strong>7</strong>: an IP address.</p>
-             * </li>
+             * <li><strong>Type</strong>: the type of the extension. This parameter is of the INTEGER type. Valid values:<ul>
+             * <li><strong>1</strong>: email address</li>
+             * <li><strong>2</strong>: domain name</li>
+             * <li><strong>6</strong>: Uniform Resource Identifier (URI)</li>
+             * <li><strong>7</strong>: IP address</li>
              * </ul>
              * </li>
-             * <li><p><strong>Value</strong>: The content of the extension. This parameter is of the String type.</p>
-             * </li>
+             * <li><strong>Value</strong>: the content of the extension. This parameter is of the STRING type.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -893,7 +883,8 @@ public class DescribeClientCertificateResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The state or province where the subject organization is located.</p>
+             * <p>&lt;props=&quot;china&quot;&gt;The name of the province, municipality, or autonomous region where the organization that is associated with the intermediate CA certificate that issued the certificate is located.
+             * &lt;props=&quot;intl&quot;&gt;The name of the province or state where the organization that is associated with the intermediate CA certificate that issued the certificate is located.</p>
              * 
              * <strong>example:</strong>
              * <p>Zhejiang</p>
@@ -906,10 +897,8 @@ public class DescribeClientCertificateResponseBody extends TeaModel {
             /**
              * <p>The status of the certificate. Valid values:</p>
              * <ul>
-             * <li><p><strong>ISSUE</strong>: The certificate is issued.</p>
-             * </li>
-             * <li><p><strong>REVOKE</strong>: The certificate is revoked.</p>
-             * </li>
+             * <li><strong>ISSUE</strong>: The certificate is issued.</li>
+             * <li><strong>REVOKE</strong>: The certificate is revoked.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -921,27 +910,15 @@ public class DescribeClientCertificateResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The subject Distinguished Name (DN) of the certificate. This value is composed of the following fields:</p>
+             * <p>The distinguished name (DN) attribute of the certificate, which indicates the subject of the certificate. The attribute includes the following information:</p>
              * <ul>
-             * <li><p><strong>C</strong>: Country.</p>
-             * </li>
-             * <li><p><strong>O</strong>: Organization.</p>
-             * </li>
-             * <li><p><strong>OU</strong>: Organizational unit.</p>
-             * </li>
-             * <li><p><strong>CN</strong>: Common name.</p>
-             * </li>
-             * </ul>
-             * <p>&lt;props=&quot;china&quot;&gt;</p>
-             * <ul>
-             * <li><strong>ST</strong>: The province, municipality, or autonomous region.</li>
-             * </ul>
-             * <p>&lt;props=&quot;intl&quot;&gt;</p>
-             * <ul>
-             * <li><p><strong>ST</strong>: Province or state.</p>
-             * </li>
-             * <li><p><strong>CN</strong>: Common name.</p>
-             * </li>
+             * <li><strong>C</strong>: Country.</li>
+             * <li><strong>O</strong>: Organization.</li>
+             * <li><strong>OU</strong>: Organizational unit.</li>
+             * <li><strong>L</strong>: Locality.
+             * &lt;props=&quot;china&quot;&gt;- <strong>ST</strong>: Province, municipality, or autonomous region.
+             * &lt;props=&quot;intl&quot;&gt;- <strong>ST</strong>: Province or state.</li>
+             * <li><strong>CN</strong>: Common name.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -964,7 +941,7 @@ public class DescribeClientCertificateResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the certificate is synchronized to Digital Certificate Management Service.</p>
+             * <p>Indicates whether the synchronization of the digital certificate to the Certificate Service is complete.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>

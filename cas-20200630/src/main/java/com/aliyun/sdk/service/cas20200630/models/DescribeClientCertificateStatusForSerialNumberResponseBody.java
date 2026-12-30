@@ -67,7 +67,7 @@ public class DescribeClientCertificateStatusForSerialNumberResponseBody extends 
         } 
 
         /**
-         * <p>The certificate status details.</p>
+         * <p>The detailed information about the certificate status.</p>
          */
         public Builder certificateStatus(java.util.List<CertificateStatus> certificateStatus) {
             this.certificateStatus = certificateStatus;
@@ -75,7 +75,7 @@ public class DescribeClientCertificateStatusForSerialNumberResponseBody extends 
         }
 
         /**
-         * <p>The request ID.</p>
+         * <p>The ID of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>15C66C7B-671A-4297-9187-2C4477247A74</p>
@@ -157,9 +157,9 @@ public class DescribeClientCertificateStatusForSerialNumberResponseBody extends 
             } 
 
             /**
-             * <p>The date when the certificate was revoked. This value is a UNIX timestamp in milliseconds.</p>
+             * <p>The date when the certificate was revoked. The value is a timestamp in milliseconds.</p>
              * <blockquote>
-             * <p>This parameter is returned only when <strong>Status</strong> is <strong>revoked</strong> (indicating that the certificate has been revoked).</p>
+             * <p>This parameter is returned only when <strong>Status</strong> is set to <strong>revoked</strong>, which indicates that the certificate is revoked.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -184,8 +184,8 @@ public class DescribeClientCertificateStatusForSerialNumberResponseBody extends 
             /**
              * <p>The current status of the certificate. Valid values:</p>
              * <ul>
-             * <li><strong>good</strong>: The certificate has not been revoked.</li>
-             * <li><strong>revoked</strong>: The certificate has been revoked.</li>
+             * <li><strong>good</strong>: The certificate is not revoked.</li>
+             * <li><strong>revoked</strong>: The certificate is revoked.</li>
              * <li><strong>unknown</strong>: The server cannot determine the status of the certificate.</li>
              * </ul>
              * 

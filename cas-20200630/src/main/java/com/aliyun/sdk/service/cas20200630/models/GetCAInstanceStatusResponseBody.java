@@ -116,6 +116,9 @@ public class GetCAInstanceStatusResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("InstanceId")
         private String instanceId;
 
+        @com.aliyun.core.annotation.NameInMap("OwnerUserId")
+        private Long ownerUserId;
+
         @com.aliyun.core.annotation.NameInMap("Status")
         private String status;
 
@@ -132,6 +135,7 @@ public class GetCAInstanceStatusResponseBody extends TeaModel {
             this.certTotalCount = builder.certTotalCount;
             this.identifier = builder.identifier;
             this.instanceId = builder.instanceId;
+            this.ownerUserId = builder.ownerUserId;
             this.status = builder.status;
             this.type = builder.type;
             this.useExpireTime = builder.useExpireTime;
@@ -188,6 +192,13 @@ public class GetCAInstanceStatusResponseBody extends TeaModel {
         }
 
         /**
+         * @return ownerUserId
+         */
+        public Long getOwnerUserId() {
+            return this.ownerUserId;
+        }
+
+        /**
          * @return status
          */
         public String getStatus() {
@@ -215,6 +226,7 @@ public class GetCAInstanceStatusResponseBody extends TeaModel {
             private Integer certTotalCount; 
             private String identifier; 
             private String instanceId; 
+            private Long ownerUserId; 
             private String status; 
             private String type; 
             private Long useExpireTime; 
@@ -229,15 +241,16 @@ public class GetCAInstanceStatusResponseBody extends TeaModel {
                 this.certTotalCount = model.certTotalCount;
                 this.identifier = model.identifier;
                 this.instanceId = model.instanceId;
+                this.ownerUserId = model.ownerUserId;
                 this.status = model.status;
                 this.type = model.type;
                 this.useExpireTime = model.useExpireTime;
             } 
 
             /**
-             * <p>The expiration date of the private CA certificate. This value is a UNIX timestamp. Unit: milliseconds.</p>
+             * <p>The expiration date of the private CA certificate. The value is a UNIX timestamp in milliseconds.</p>
              * <blockquote>
-             * <p>This parameter is returned only if <strong>Status</strong> is <strong>USED</strong> (the private CA instance is enabled) or <strong>REVOKE</strong> (the private CA instance is revoked).</p>
+             * <p>This parameter is returned only when the <strong>Status</strong> is <strong>USED</strong> (the private CA instance is enabled) or <strong>REVOKE</strong> (the private CA instance is revoked).</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -249,9 +262,9 @@ public class GetCAInstanceStatusResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The issuance date of the private CA certificate. This value is a UNIX timestamp. Unit: milliseconds.</p>
+             * <p>The issuance date of the private CA certificate. The value is a UNIX timestamp in milliseconds.</p>
              * <blockquote>
-             * <p>This parameter is returned only if <strong>Status</strong> is <strong>USED</strong> (the private CA instance is enabled) or <strong>REVOKE</strong> (the private CA instance is revoked).</p>
+             * <p>This parameter is returned only when the <strong>Status</strong> is <strong>USED</strong> (the private CA instance is enabled) or <strong>REVOKE</strong> (the private CA instance is revoked).</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -263,7 +276,7 @@ public class GetCAInstanceStatusResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of certificates that the private CA instance has issued.</p>
+             * <p>The number of certificates that have been issued by the private CA instance.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -274,8 +287,9 @@ public class GetCAInstanceStatusResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of certificates that the private CA instance can issue.</p>
-             * <p>If the private CA is a root CA (<strong>Type</strong> is <strong>ROOT</strong>), this parameter indicates the number of intermediate CA certificates that can be issued. If the private CA is an intermediate CA (<strong>Type</strong> is <strong>SUB_ROOT</strong>), this parameter indicates the total number of client certificates and server-side certificates that can be issued.</p>
+             * <p>The total number of certificates that the private CA instance can issue.</p>
+             * <p>For a private root CA instance whose <strong>Type</strong> is <strong>ROOT</strong>, this parameter indicates the number of subordinate CA certificates that can be issued.
+             * For a private subordinate CA instance whose <strong>Type</strong> is <strong>SUB_ROOT</strong>, this parameter indicates the total number of client certificates and server certificates that can be issued.</p>
              * 
              * <strong>example:</strong>
              * <p>10</p>
@@ -288,7 +302,7 @@ public class GetCAInstanceStatusResponseBody extends TeaModel {
             /**
              * <p>The unique identifier of the private CA certificate.</p>
              * <blockquote>
-             * <p>This parameter is returned only if <strong>Status</strong> is <strong>USED</strong> (the private CA instance is enabled) or <strong>REVOKE</strong> (the private CA instance is revoked).</p>
+             * <p>This parameter is returned only when the <strong>Status</strong> is <strong>USED</strong> (the private CA instance is enabled) or <strong>REVOKE</strong> (the private CA instance is revoked).</p>
              * </blockquote>
              * 
              * <strong>example:</strong>
@@ -311,16 +325,23 @@ public class GetCAInstanceStatusResponseBody extends TeaModel {
             }
 
             /**
+             * <p>The Alibaba Cloud account ID of the CA owner. This parameter is returned only when the CA is shared by another account to the current account.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1234567890123456</p>
+             */
+            public Builder ownerUserId(Long ownerUserId) {
+                this.ownerUserId = ownerUserId;
+                return this;
+            }
+
+            /**
              * <p>The status of the private CA instance. Valid values:</p>
              * <ul>
-             * <li><p><strong>BUY</strong>: The instance is purchased but not enabled.</p>
-             * </li>
-             * <li><p><strong>USED</strong>: The instance is enabled.</p>
-             * </li>
-             * <li><p><strong>REFUND</strong>: A refund has been issued for the instance.</p>
-             * </li>
-             * <li><p><strong>REVOKE</strong>: The instance is revoked.</p>
-             * </li>
+             * <li><strong>BUY</strong>: Purchased but not enabled.</li>
+             * <li><strong>USED</strong>: Enabled.</li>
+             * <li><strong>REFUND</strong>: Refunded.</li>
+             * <li><strong>REVOKE</strong>: Revoked.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -334,10 +355,8 @@ public class GetCAInstanceStatusResponseBody extends TeaModel {
             /**
              * <p>The type of the private CA instance. Valid values:</p>
              * <ul>
-             * <li><p><strong>ROOT</strong>: Root CA instance.</p>
-             * </li>
-             * <li><p><strong>SUB_ROOT</strong>: Intermediate CA instance.</p>
-             * </li>
+             * <li><strong>ROOT</strong>: Root CA instance.</li>
+             * <li><strong>SUB_ROOT</strong>: Subordinate CA instance.</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -349,9 +368,9 @@ public class GetCAInstanceStatusResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The expiration date of the private CA instance. This value is a UNIX timestamp. Unit: milliseconds.</p>
+             * <p>The expiration date of the private CA instance. The value is a UNIX timestamp in milliseconds.</p>
              * <blockquote>
-             * <p>This parameter corresponds to the subscription duration that you selected for the Private Certificate Authority (PCA) service when you purchased the instance.</p>
+             * <p>This parameter corresponds to the subscription duration that you selected when you purchased the private CA instance, which is the validity period of the Private Certificate Authority.</p>
              * </blockquote>
              * 
              * <strong>example:</strong>

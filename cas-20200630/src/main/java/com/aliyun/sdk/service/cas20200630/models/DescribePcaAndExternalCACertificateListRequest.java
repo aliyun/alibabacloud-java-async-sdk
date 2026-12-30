@@ -125,7 +125,7 @@ public class DescribePcaAndExternalCACertificateListRequest extends Request {
         }
 
         /**
-         * <p>The search keyword. Fuzzy search by name, domain name, or SANs is supported.</p>
+         * <p>The query keyword. Fuzzy search is supported by name, domain name, and SANs.</p>
          * 
          * <strong>example:</strong>
          * <p>test_name</p>
@@ -137,7 +137,7 @@ public class DescribePcaAndExternalCACertificateListRequest extends Request {
         }
 
         /**
-         * <p>The number of records to display per page. Default value: 50.</p>
+         * <p>Specifies the number of records to display on each page. Default value: 50.</p>
          * 
          * <strong>example:</strong>
          * <p>50</p>

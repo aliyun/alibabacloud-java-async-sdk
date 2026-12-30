@@ -32,6 +32,9 @@ public class GetCaInstanceCrlAddressResponseBody extends TeaModel {
     @com.aliyun.core.annotation.NameInMap("NextUpdateTime")
     private String nextUpdateTime;
 
+    @com.aliyun.core.annotation.NameInMap("OwnerUserId")
+    private Long ownerUserId;
+
     @com.aliyun.core.annotation.NameInMap("RequestId")
     private String requestId;
 
@@ -41,6 +44,7 @@ public class GetCaInstanceCrlAddressResponseBody extends TeaModel {
         this.crlUrl = builder.crlUrl;
         this.hashCode = builder.hashCode;
         this.nextUpdateTime = builder.nextUpdateTime;
+        this.ownerUserId = builder.ownerUserId;
         this.requestId = builder.requestId;
     }
 
@@ -92,6 +96,13 @@ public class GetCaInstanceCrlAddressResponseBody extends TeaModel {
     }
 
     /**
+     * @return ownerUserId
+     */
+    public Long getOwnerUserId() {
+        return this.ownerUserId;
+    }
+
+    /**
      * @return requestId
      */
     public String getRequestId() {
@@ -104,6 +115,7 @@ public class GetCaInstanceCrlAddressResponseBody extends TeaModel {
         private String crlUrl; 
         private String hashCode; 
         private String nextUpdateTime; 
+        private Long ownerUserId; 
         private String requestId; 
 
         private Builder() {
@@ -115,6 +127,7 @@ public class GetCaInstanceCrlAddressResponseBody extends TeaModel {
             this.crlUrl = model.crlUrl;
             this.hashCode = model.hashCode;
             this.nextUpdateTime = model.nextUpdateTime;
+            this.ownerUserId = model.ownerUserId;
             this.requestId = model.requestId;
         } 
 
@@ -130,7 +143,7 @@ public class GetCaInstanceCrlAddressResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The CA type.</p>
+         * <p>The type of the CA.</p>
          * 
          * <strong>example:</strong>
          * <p>uploadCA</p>
@@ -152,7 +165,7 @@ public class GetCaInstanceCrlAddressResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The hash code used to identify whether new revoked certificates exist in the CRL.</p>
+         * <p>Indicates whether the CRL contains newly revoked certificates.</p>
          * 
          * <strong>example:</strong>
          * <p>5481d1b1228fXXX40ee70dc8cd</p>
@@ -163,13 +176,24 @@ public class GetCaInstanceCrlAddressResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The next update time of the CRL. The value is a UNIX timestamp in milliseconds.</p>
+         * <p>The next update time of the CRL. The value is a timestamp in milliseconds.</p>
          * 
          * <strong>example:</strong>
          * <p>1778688000000</p>
          */
         public Builder nextUpdateTime(String nextUpdateTime) {
             this.nextUpdateTime = nextUpdateTime;
+            return this;
+        }
+
+        /**
+         * <p>The Alibaba Cloud account ID of the CA owner. This parameter is returned only when the CA is shared by another account to the current account.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1234567890123456</p>
+         */
+        public Builder ownerUserId(Long ownerUserId) {
+            this.ownerUserId = ownerUserId;
             return this;
         }
 

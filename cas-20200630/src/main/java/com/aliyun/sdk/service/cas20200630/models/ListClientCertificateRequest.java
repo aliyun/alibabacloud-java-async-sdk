@@ -101,7 +101,7 @@ public class ListClientCertificateRequest extends Request {
         } 
 
         /**
-         * <p>The page number. Default value: 1.</p>
+         * <p>The page number of the current page. Default value: <strong>1</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -113,9 +113,9 @@ public class ListClientCertificateRequest extends Request {
         }
 
         /**
-         * <p>The unique identifier of the client or server-side certificate that you want to query.</p>
+         * <p>The unique identifier of the client certificate or server certificate that you want to query.</p>
          * <blockquote>
-         * <p>You can call <a href="https://help.aliyun.com/document_detail/330884.html">ListClientCertificate</a> to query the unique identifiers of all client and server-side certificates.</p>
+         * <p>You can call the <a href="https://help.aliyun.com/document_detail/330884.html">ListClientCertificate</a> operation to query the unique identifiers of all client certificates and server certificates.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -128,7 +128,7 @@ public class ListClientCertificateRequest extends Request {
         }
 
         /**
-         * <p>The ID of the resource group. Call the <a href="https://help.aliyun.com/document_detail/2716559.html">ListResources</a> operation to obtain this ID.</p>
+         * <p>The ID of the resource group. You can call the <a href="https://help.aliyun.com/document_detail/2716559.html">ListResources</a> operation to obtain the ID.</p>
          * 
          * <strong>example:</strong>
          * <p>rg-ae******4wia</p>
@@ -140,7 +140,7 @@ public class ListClientCertificateRequest extends Request {
         }
 
         /**
-         * <p>The number of entries to return on each page. Default value: 20.</p>
+         * <p>The number of certificates to display on each page. Default value: <strong>20</strong>.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>

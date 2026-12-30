@@ -67,7 +67,7 @@ public class ListCACertificateLogResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>A list of operation logs for the CA certificate.</p>
+         * <p>The operation logs of the CA certificate.</p>
          */
         public Builder logList(java.util.List<LogList> logList) {
             this.logList = logList;
@@ -181,7 +181,7 @@ public class ListCACertificateLogResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time of the operation. This is a UNIX timestamp. Unit: milliseconds.</p>
+             * <p>The time when the operation was performed. The value is a timestamp in milliseconds.</p>
              * 
              * <strong>example:</strong>
              * <p>1634539509000</p>
@@ -203,12 +203,10 @@ public class ListCACertificateLogResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the operation. Valid values:</p>
+             * <p>The operation type. Valid values:</p>
              * <ul>
-             * <li><p><strong>ADD</strong>: A CA certificate is created.</p>
-             * </li>
-             * <li><p><strong>UPDATE</strong>: The status of the CA certificate is updated.</p>
-             * </li>
+             * <li><strong>ADD</strong>: Creates a CA certificate.</li>
+             * <li><strong>UPDATE</strong>: Modifies the status of a CA certificate.</li>
              * </ul>
              * 
              * <strong>example:</strong>

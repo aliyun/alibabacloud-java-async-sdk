@@ -67,7 +67,7 @@ public class ListTagResourcesResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The data returned.</p>
+         * <p>The data returned by the API operation.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -75,7 +75,7 @@ public class ListTagResourcesResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The ID of the request.</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>2D69A58F-345C-4FDE-88E4-BF5189484043</p>
@@ -328,7 +328,7 @@ public class ListTagResourcesResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The maximum number of entries returned for this call.</p>
+             * <p>The maximum number of entries to return for the current request.</p>
              * 
              * <strong>example:</strong>
              * <p>20</p>
@@ -339,7 +339,7 @@ public class ListTagResourcesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The token that is used to start the next query. If this parameter is empty, no more results exist.</p>
+             * <p>The token for the next query. An empty value indicates that no more results are available.</p>
              * 
              * <strong>example:</strong>
              * <p>24262</p>
@@ -350,7 +350,7 @@ public class ListTagResourcesResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The tag resources.</p>
+             * TagResources.
              */
             public Builder tagResources(DataTagResources tagResources) {
                 this.tagResources = tagResources;

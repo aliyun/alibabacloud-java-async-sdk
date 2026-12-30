@@ -185,7 +185,7 @@ public class ListCertRequest extends Request {
         } 
 
         /**
-         * <p>The host record bound to the certificate, in the YYYY-MM-DD format.</p>
+         * <p>The host record bound to the certificate (YYYY-MM-DD).</p>
          * 
          * <strong>example:</strong>
          * <p>2024-05-13</p>
@@ -197,7 +197,7 @@ public class ListCertRequest extends Request {
         }
 
         /**
-         * <p>The modification time of the certificate, in the YYYY-MM-DD format.</p>
+         * <p>The modification time of the certificate (YYYY-MM-DD).</p>
          * 
          * <strong>example:</strong>
          * <p>2025-09-04</p>
@@ -233,7 +233,7 @@ public class ListCertRequest extends Request {
         }
 
         /**
-         * <p>The maximum number of entries to return.</p>
+         * <p>The maximum number of entries to return in this request.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -245,7 +245,7 @@ public class ListCertRequest extends Request {
         }
 
         /**
-         * <p>The token for the next query. If this parameter is empty, no more results exist.</p>
+         * <p>The token used to start the next query. If NextToken is empty, no more results are available.</p>
          * 
          * <strong>example:</strong>
          * <p>1d2db86sca4384811e0b5e8707e68181f</p>
@@ -257,7 +257,9 @@ public class ListCertRequest extends Request {
         }
 
         /**
-         * <p>The identifier of the intermediate CA that issued the certificate. You can call <a href="https://help.aliyun.com/document_detail/465957.html">DescribeCACertificateList</a> to query the unique identifier of a CA certificate.</p>
+         * <p>The identifier of the intermediate CA that issued the certificate. You can call <a href="https://help.aliyun.com/document_detail/465957.html">DescribeCACertificateList</a> to query the unique identifier of the CA certificate.</p>
+         * <p>This parameter is actually required. If it is not provided, the API returns MissingParameter.CaIdentifier (400), where CaIdentifier corresponds to ParentIdentifier.</p>
+         * <p>You must first call DescribeCACertificateList to obtain the CA identifier and pass it as ParentIdentifier.</p>
          * 
          * <strong>example:</strong>
          * <p>273ae6bb538d538c70c01f81jh2****</p>
@@ -281,7 +283,7 @@ public class ListCertRequest extends Request {
         }
 
         /**
-         * <p>The certificate status. Valid values:</p>
+         * <p>The status of the certificate. Valid values:</p>
          * <ul>
          * <li>ISSUE: Normal.</li>
          * <li>REVOKE: Revoked.</li>
@@ -297,11 +299,11 @@ public class ListCertRequest extends Request {
         }
 
         /**
-         * <p>The certificate type. Valid values:</p>
+         * <p>The type of the certificate. Valid values:</p>
          * <ul>
-         * <li>SERVER: server certificate.</li>
-         * <li>CLIENT: client certificate.</li>
-         * <li>END_ENTITY: end-entity certificate.</li>
+         * <li>SERVER: Server certificate.</li>
+         * <li>CLIENT: Client certificate.</li>
+         * <li>END_ENTITY: End-entity certificate.</li>
          * </ul>
          * 
          * <strong>example:</strong>

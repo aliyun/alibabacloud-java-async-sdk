@@ -174,7 +174,8 @@ public class CreateCustomCertificateRequest extends Request {
         } 
 
         /**
-         * <p>Pass-through parameters.</p>
+         * <p>The pass-through parameter. Call example:
+         * <code>  {     &quot;apiPassthrough&quot;: {       &quot;extensions&quot;: {         &quot;keyUsage&quot;: {           &quot;digitalSignature&quot;: true,           &quot;keyEncipherment&quot;: true         },         &quot;extendedKeyUsages&quot;: [&quot;serverAuth&quot;, &quot;clientAuth&quot;],         &quot;subjectAlternativeNames&quot;: [           {&quot;type&quot;: &quot;dNSName&quot;, &quot;value&quot;: &quot;www.example.com&quot;},           {&quot;type&quot;: &quot;dNSName&quot;, &quot;value&quot;: &quot;example.com&quot;},           {&quot;type&quot;: &quot;iPAddress&quot;, &quot;value&quot;: &quot;192.168.1.1&quot;}         ],         &quot;criticals&quot;: [&quot;ExtendedKeyUsages&quot;]       }     }   }</code></p>
          */
         public Builder apiPassthrough(ApiPassthrough apiPassthrough) {
             this.putQueryParameter("ApiPassthrough", apiPassthrough);
@@ -183,7 +184,7 @@ public class CreateCustomCertificateRequest extends Request {
         }
 
         /**
-         * <p>The content of the CSR. You can generate a CSR using tools such as OpenSSL or Keytool. For more information, see <a href="https://help.aliyun.com/document_detail/42218.html">Create a CSR file</a>.</p>
+         * <p>The CSR content. You can generate a CSR by using the OpenSSL or Keytool tool. For more information, see <a href="https://help.aliyun.com/document_detail/42218.html">How to create a CSR file</a>.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -202,12 +203,10 @@ public class CreateCustomCertificateRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to include a CRL address.</p>
+         * <p>Specifies whether to include the CRL address. Valid values:</p>
          * <ul>
-         * <li><p>0 - No</p>
-         * </li>
-         * <li><p>1 - Yes</p>
-         * </li>
+         * <li>0: No.</li>
+         * <li>1: Yes.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -220,14 +219,11 @@ public class CreateCustomCertificateRequest extends Request {
         }
 
         /**
-         * <p>Obtain the certificate immediately.</p>
+         * <p>Specifies whether to obtain the certificate immediately. Valid values:</p>
          * <ul>
-         * <li><p>0 - Issue the certificate asynchronously.</p>
-         * </li>
-         * <li><p>1 - Issue the certificate immediately.</p>
-         * </li>
-         * <li><p>2 - Issue the certificate immediately and return the CA certificate chain.</p>
-         * </li>
+         * <li>0: Issues the certificate asynchronously.</li>
+         * <li>1: Issues the certificate immediately.</li>
+         * <li>2: Issues the certificate immediately and returns the CA certificate chain.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -240,7 +236,7 @@ public class CreateCustomCertificateRequest extends Request {
         }
 
         /**
-         * <p>The identifier of the CA certificate.</p>
+         * <p>The CA certificate identifier. This parameter must point to a SUB_ROOT (end-entity) CA. If a ROOT CA is used, the API operation returns OperationDenied.NotSupport.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -253,7 +249,7 @@ public class CreateCustomCertificateRequest extends Request {
         }
 
         /**
-         * <p>The ID of the resource group. You can obtain this ID by calling the <a href="https://help.aliyun.com/document_detail/2716559.html">ListResources</a> operation.</p>
+         * <p>The resource group ID. You can obtain this ID by calling the <a href="https://help.aliyun.com/document_detail/2716559.html">ListResources</a> API operation.</p>
          * 
          * <strong>example:</strong>
          * <p>rg-aek****wia</p>
@@ -274,31 +270,26 @@ public class CreateCustomCertificateRequest extends Request {
         }
 
         /**
-         * <p>The validity period of the certificate. This period cannot exceed the validity period of the instance. You can use relative time or absolute time.</p>
-         * <p>Relative time: Supports years, months, and days.</p>
+         * <p>The certificate validity period. The validity period cannot exceed the instance validity period. Both relative time and absolute time are supported.</p>
+         * <p>Relative time: The supported units are year, month, and day.</p>
          * <ul>
-         * <li><p>Year - y</p>
-         * </li>
-         * <li><p>Month - m</p>
-         * </li>
-         * <li><p>Day - d</p>
-         * </li>
+         * <li>Year: y</li>
+         * <li>Month: m</li>
+         * <li>Day: d</li>
          * </ul>
-         * <p>Absolute time: Uses GMT. Format: <code>yyyy-MM-dd\\&quot;T\\&quot;HH:mm:ss\\&quot;Z\\&quot;</code></p>
+         * <p>Absolute time: GMT time is used. Format: <code>yyyy-MM-dd\&quot;T\&quot;HH:mm:ss\&quot;Z\&quot;</code></p>
          * <ul>
-         * <li><p>Specify the end time - $NotAfter</p>
-         * </li>
-         * <li><p>Specify the start and end times - $NotBefore/$NotAfter</p>
-         * </li>
+         * <li>Specify the end time: $NotAfter</li>
+         * <li>Specify the start time and end time: $NotBefore/$NotAfter</li>
          * </ul>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
-         * <p>相对时间：
+         * <p>Relative time:
          * ● 1y
          * ● 3m
          * ● 7d</p>
-         * <p>绝对时间：
+         * <p>Absolute time:
          * ● 2006-01-02T15:04:05Z
          * ● 2006-01-02T15:04:05Z/2023-03-09T17:48:13Z</p>
          */
@@ -309,7 +300,7 @@ public class CreateCustomCertificateRequest extends Request {
         }
 
         /**
-         * <p>A custom identifier.</p>
+         * <p>The user-defined identifier.</p>
          * 
          * <strong>example:</strong>
          * <p>XXX068c-6f1b-6deb-8e32-3f8439a8XXX</p>
@@ -458,7 +449,7 @@ public class CreateCustomCertificateRequest extends Request {
             } 
 
             /**
-             * <p>Content commitment. Formerly known as NonRepudiation. Allows the certificate key to be used for content commitment.</p>
+             * <p>Content commitment (non-repudiation). Originally named NonRepudiation. Allows the certificate key to be used for content commitment.</p>
              * 
              * <strong>example:</strong>
              * <p>false</p>
@@ -469,7 +460,7 @@ public class CreateCustomCertificateRequest extends Request {
             }
 
             /**
-             * <p>Data encipherment.</p>
+             * <p>Data encryption. Used to encrypt data.</p>
              * 
              * <strong>example:</strong>
              * <p>false</p>
@@ -480,7 +471,7 @@ public class CreateCustomCertificateRequest extends Request {
             }
 
             /**
-             * <p>When KeyAgreement is true, this marks that the certificate key can only be used for decryption.</p>
+             * <p>When KeyAgreement is true, used to mark that the certificate key can only be used for decryption.</p>
              * 
              * <strong>example:</strong>
              * <p>false</p>
@@ -491,7 +482,7 @@ public class CreateCustomCertificateRequest extends Request {
             }
 
             /**
-             * <p>Digital signature. Allows the private key of the certificate to be used for digital signatures and the public key to be used to verify digital signatures.</p>
+             * <p>Digital signature. Allows the certificate private key to be used for digital signatures and the certificate public key to be used to verify digital signatures.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -502,7 +493,7 @@ public class CreateCustomCertificateRequest extends Request {
             }
 
             /**
-             * <p>When KeyAgreement is true, this marks that the certificate key can only be used for encryption.</p>
+             * <p>When KeyAgreement is true, used to mark that the certificate key can only be used for encryption.</p>
              * 
              * <strong>example:</strong>
              * <p>false</p>
@@ -524,7 +515,7 @@ public class CreateCustomCertificateRequest extends Request {
             }
 
             /**
-             * <p>Key encipherment. Allows the certificate key to be used to encrypt other keys.</p>
+             * <p>Secret key encryption. Allows the certificate key to encrypt and protect other keys.</p>
              * 
              * <strong>example:</strong>
              * <p>false</p>
@@ -535,7 +526,7 @@ public class CreateCustomCertificateRequest extends Request {
             }
 
             /**
-             * <p>Non-repudiation. This has been renamed to ContentCommitment in the X.509 standard.</p>
+             * <p>Non-repudiation (equivalent to contentCommitment). Renamed to ContentCommitment in the X.509 standard.</p>
              * 
              * <strong>example:</strong>
              * <p>false</p>
@@ -606,16 +597,15 @@ public class CreateCustomCertificateRequest extends Request {
             } 
 
             /**
-             * <p>The following values are allowed:</p>
+             * <p>Valid values:</p>
              * <ul>
-             * <li><p>rfc822Name - Email address</p>
-             * </li>
-             * <li><p>dNSName - Domain name</p>
-             * </li>
-             * <li><p>uniformResourceIdentifier - Uniform Resource Identifier (URI)</p>
-             * </li>
-             * <li><p>iPAddress - IP address</p>
-             * </li>
+             * <li>otherName: A value starting with # indicates hex-encoded ASN1; otherwise, it is a UTF8String.</li>
+             * <li>rfc822Name: Email address.</li>
+             * <li>dNSName: Domain name.</li>
+             * <li>directoryName: X.500 DN.</li>
+             * <li>uniformResourceIdentifier: Uniform Resource Identifier (URI).</li>
+             * <li>iPAddress: IP address.</li>
+             * <li>registeredID: OID.</li>
              * </ul>
              * <p>This parameter is required.</p>
              * 
@@ -628,7 +618,16 @@ public class CreateCustomCertificateRequest extends Request {
             }
 
             /**
-             * <p>A value that matches the specified Type.</p>
+             * <p>The value that conforms to the Type definition.</p>
+             * <ul>
+             * <li>otherName: A value starting with # indicates hex-encoded ASN1; otherwise, it is a UTF8String. Special processing for otherName: If the value starts with #, remove # and hex-decode it into an ASN1 structure (ASN1Primitive.fromByteArray). Otherwise, wrap it as DERUTF8String.</li>
+             * <li>rfc822Name: Email address, such as <a href="mailto:user@example.com">user@example.com</a>.</li>
+             * <li>dNSName: Domain name, such as <a href="http://www.example.com">www.example.com</a>.</li>
+             * <li>directoryName: X.500 DN, such as CN=Test,O=Org.</li>
+             * <li>uniformResourceIdentifier: URI, such as <a href="https://example.com">https://example.com</a>.</li>
+             * <li>iPAddress: IP address, such as 192.168.1.1.</li>
+             * <li>registeredID: OID, such as 1.2.3.4.</li>
+             * </ul>
              * 
              * <strong>example:</strong>
              * <p>rfc822Name:
@@ -731,7 +730,7 @@ public class CreateCustomCertificateRequest extends Request {
             } 
 
             /**
-             * <p>If an extension is critical, its name is included in the criticals list.</p>
+             * <p>Controls the critical flag of the extension. If a parameter is required, the criticals list includes the parameter name.</p>
              */
             public Builder criticals(java.util.List<String> criticals) {
                 this.criticals = criticals;
@@ -739,7 +738,7 @@ public class CreateCustomCertificateRequest extends Request {
             }
 
             /**
-             * <p>The extended key usages.</p>
+             * <p>The extended key usages. Type: List<String>. The following predefined names and custom OIDs are supported:</p>
              */
             public Builder extendedKeyUsages(java.util.List<String> extendedKeyUsages) {
                 this.extendedKeyUsages = extendedKeyUsages;
@@ -755,7 +754,7 @@ public class CreateCustomCertificateRequest extends Request {
             }
 
             /**
-             * <p>The subject alternative names (SANs) of the certificate.</p>
+             * <p>The subject alternative names (SANs). Type: List&lt;Extensions.SubjectAlternativeName&gt;. Each item contains type (GeneralNameType enum) and value (string).</p>
              */
             public Builder subjectAlternativeNames(java.util.List<SubjectAlternativeNames> subjectAlternativeNames) {
                 this.subjectAlternativeNames = subjectAlternativeNames;
@@ -822,34 +821,21 @@ public class CreateCustomCertificateRequest extends Request {
             } 
 
             /**
-             * <p>The key of the custom property. It must comply with industry standards. Examples:</p>
+             * <p>The custom attribute key, which must comply with industry standards. Examples:</p>
              * <ul>
-             * <li><p>2.5.4.6: Country code</p>
-             * </li>
-             * <li><p>2.5.4.10: Organization</p>
-             * </li>
-             * <li><p>2.5.4.11: Organizational unit name</p>
-             * </li>
-             * <li><p>2.5.4.12: Title</p>
-             * </li>
-             * <li><p>2.5.4.3: Common name</p>
-             * </li>
-             * <li><p>2.5.4.9: Street</p>
-             * </li>
-             * <li><p>2.5.4.5: Serial number</p>
-             * </li>
-             * <li><p>2.5.4.7: Locality</p>
-             * </li>
-             * <li><p>2.5.4.8: State or province</p>
-             * </li>
-             * <li><p>1.3.6.1.4.1.37244.1.1: Matter certificate - Node ID</p>
-             * </li>
-             * <li><p>1.3.6.1.4.1.37244.1.5: Matter certificate - Fabric ID</p>
-             * </li>
-             * <li><p>1.3.6.1.4.1.37244.2.1: Matter certificate Vendor ID (VID)</p>
-             * </li>
-             * <li><p>1.3.6.1.4.1.37244.2.2: Matter certificate Product ID (PID)</p>
-             * </li>
+             * <li>2.5.4.6: Country code</li>
+             * <li>2.5.4.10: Organization</li>
+             * <li>2.5.4.11: Organizational unit name</li>
+             * <li>2.5.4.12: Title</li>
+             * <li>2.5.4.3: Common name</li>
+             * <li>2.5.4.9: Street</li>
+             * <li>2.5.4.5: Serial number</li>
+             * <li>2.5.4.7: Locality</li>
+             * <li>2.5.4.8: State or province</li>
+             * <li>1.3.6.1.4.1.37244.1.1: Matter certificate - Node ID</li>
+             * <li>1.3.6.1.4.1.37244.1.5: Matter certificate - Fabric ID</li>
+             * <li>1.3.6.1.4.1.37244.2.1: Matter certificate Vendor ID (VID)</li>
+             * <li>1.3.6.1.4.1.37244.2.2: Matter certificate Product ID (PID)</li>
              * </ul>
              * 
              * <strong>example:</strong>
@@ -861,7 +847,7 @@ public class CreateCustomCertificateRequest extends Request {
             }
 
             /**
-             * <p>The value of the custom property.</p>
+             * <p>The custom attribute value.</p>
              * 
              * <strong>example:</strong>
              * <p>Aliyun</p>
@@ -996,10 +982,10 @@ public class CreateCustomCertificateRequest extends Request {
             } 
 
             /**
-             * <p>The common name of the certificate user.</p>
+             * <p>The common name of the certificate subject.</p>
              * 
              * <strong>example:</strong>
-             * <p>张三</p>
+             * <p>Zhang San</p>
              */
             public Builder commonName(String commonName) {
                 this.commonName = commonName;
@@ -1007,7 +993,7 @@ public class CreateCustomCertificateRequest extends Request {
             }
 
             /**
-             * <p>The country code. Use the two-letter country code from ISO 3166-1. For more information, see <a href="https://www.iso.org/obp/ui/#search/code/">ISO</a>.</p>
+             * <p>The country code. Use the two-letter country code defined in ISO 3166-1. For more information, see <a href="https://www.iso.org/obp/ui/#search/code/">ISO</a>.</p>
              * 
              * <strong>example:</strong>
              * <p>CN</p>
@@ -1018,7 +1004,7 @@ public class CreateCustomCertificateRequest extends Request {
             }
 
             /**
-             * <p>The custom subject properties of the certificate.</p>
+             * <p>The subject property of the custom certificate.</p>
              */
             public Builder customAttributes(java.util.List<CustomAttributes> customAttributes) {
                 this.customAttributes = customAttributes;
@@ -1026,10 +1012,10 @@ public class CreateCustomCertificateRequest extends Request {
             }
 
             /**
-             * <p>The name of the city where the organization is located. Chinese characters and letters are supported.</p>
+             * <p>The name of the city where the organization is located. Chinese and English characters are supported.</p>
              * 
              * <strong>example:</strong>
-             * <p>杭州市</p>
+             * <p>Hangzhou</p>
              */
             public Builder locality(String locality) {
                 this.locality = locality;
@@ -1037,10 +1023,10 @@ public class CreateCustomCertificateRequest extends Request {
             }
 
             /**
-             * <p>The name of the organization.</p>
+             * <p>The organization name.</p>
              * 
              * <strong>example:</strong>
-             * <p>XXX公司</p>
+             * <p>XXX Company</p>
              */
             public Builder organization(String organization) {
                 this.organization = organization;
@@ -1048,10 +1034,10 @@ public class CreateCustomCertificateRequest extends Request {
             }
 
             /**
-             * <p>The name of the department or branch within the organization.</p>
+             * <p>The name of the department or branch under the organization.</p>
              * 
              * <strong>example:</strong>
-             * <p>XXX部门</p>
+             * <p>XXX Department</p>
              */
             public Builder organizationUnit(String organizationUnit) {
                 this.organizationUnit = organizationUnit;
@@ -1059,10 +1045,11 @@ public class CreateCustomCertificateRequest extends Request {
             }
 
             /**
-             * <p>The province or state where the organization is located.</p>
+             * <p>&lt;props=&quot;china&quot;&gt;The name of the province, municipality, or autonomous region where the organization associated with the CA certificate is located.
+             * &lt;props=&quot;intl&quot;&gt;The name of the province or state where the organization associated with the CA certificate is located.</p>
              * 
              * <strong>example:</strong>
-             * <p>浙江省</p>
+             * <p>Zhejiang Province</p>
              */
             public Builder state(String state) {
                 this.state = state;
@@ -1150,7 +1137,7 @@ public class CreateCustomCertificateRequest extends Request {
             }
 
             /**
-             * <p>The custom serial number of the certificate. Must be a long integer.</p>
+             * <p>The serial number of the custom certificate (must be a long integer).</p>
              * 
              * <strong>example:</strong>
              * <p>16889526086333</p>
@@ -1161,7 +1148,7 @@ public class CreateCustomCertificateRequest extends Request {
             }
 
             /**
-             * <p>The certificate subject.</p>
+             * <p>The certificate subject name.</p>
              */
             public Builder subject(Subject subject) {
                 this.subject = subject;

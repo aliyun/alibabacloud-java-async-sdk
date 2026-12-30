@@ -73,7 +73,7 @@ public class GetCaInstanceCrlAddressRequest extends Request {
         } 
 
         /**
-         * <p>The CA certificate identifier.</p>
+         * <p>The identifier of the CA certificate.</p>
          * 
          * <strong>example:</strong>
          * <p>1f0167b4-ee84-XXX-49bc4d39fa68</p>
@@ -85,7 +85,7 @@ public class GetCaInstanceCrlAddressRequest extends Request {
         }
 
         /**
-         * <p>The zone ID of the China Application Security (CAS) instance.</p>
+         * <p>The ID of the zone where the CAS instance resides.</p>
          * 
          * <strong>example:</strong>
          * <p>1f047318-0815-XXX-f7ceb76b5c0a</p>
