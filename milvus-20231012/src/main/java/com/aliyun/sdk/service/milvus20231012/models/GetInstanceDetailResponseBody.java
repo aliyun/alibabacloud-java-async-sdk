@@ -588,7 +588,7 @@ public class GetInstanceDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Specifies whether the data cloud disk is enabled.</p>
+             * <p>Specifies whether the data disk is enabled.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -599,7 +599,7 @@ public class GetInstanceDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The capacity of the data cloud disk, in GiB.</p>
+             * <p>The capacity of the data disk, in GiB.</p>
              * 
              * <strong>example:</strong>
              * <p>100</p>
@@ -610,7 +610,7 @@ public class GetInstanceDetailResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The storage class of the data cloud disk.</p>
+             * <p>The storage class of the data disk.</p>
              * 
              * <strong>example:</strong>
              * <p>alicloud-disk-essd-pl1</p>

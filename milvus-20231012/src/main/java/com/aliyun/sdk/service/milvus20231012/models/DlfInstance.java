@@ -106,10 +106,7 @@ public class DlfInstance extends TeaModel {
         } 
 
         /**
-         * <p>The DLF instance ID.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>dlf-cn-xxx</p>
+         * instanceId.
          */
         public Builder instanceId(String instanceId) {
             this.instanceId = instanceId;
@@ -117,10 +114,7 @@ public class DlfInstance extends TeaModel {
         }
 
         /**
-         * <p>The DLF instance name.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>my-dlf-instance</p>
+         * instanceName.
          */
         public Builder instanceName(String instanceName) {
             this.instanceName = instanceName;
@@ -128,10 +122,7 @@ public class DlfInstance extends TeaModel {
         }
 
         /**
-         * <p>The instance type.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>DLF_2_0</p>
+         * instanceType.
          */
         public Builder instanceType(String instanceType) {
             this.instanceType = instanceType;
@@ -139,10 +130,7 @@ public class DlfInstance extends TeaModel {
         }
 
         /**
-         * <p>The region ID.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>cn-hangzhou</p>
+         * regionId.
          */
         public Builder regionId(String regionId) {
             this.regionId = regionId;
@@ -150,10 +138,7 @@ public class DlfInstance extends TeaModel {
         }
 
         /**
-         * <p>The instance status.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>RUNNING</p>
+         * status.
          */
         public Builder status(String status) {
             this.status = status;

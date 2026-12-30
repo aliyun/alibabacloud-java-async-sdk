@@ -80,10 +80,7 @@ public class RamBindingEntry extends TeaModel {
         } 
 
         /**
-         * <p>The bound Alibaba Cloud UID.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>1234567890123456</p>
+         * boundUid.
          */
         public Builder boundUid(String boundUid) {
             this.boundUid = boundUid;
@@ -91,10 +88,7 @@ public class RamBindingEntry extends TeaModel {
         }
 
         /**
-         * <p>The name of the bound RAM user.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>test-user</p>
+         * boundUserName.
          */
         public Builder boundUserName(String boundUserName) {
             this.boundUserName = boundUserName;
@@ -102,10 +96,7 @@ public class RamBindingEntry extends TeaModel {
         }
 
         /**
-         * <p>The Milvus database username.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>root</p>
+         * milvusUsername.
          */
         public Builder milvusUsername(String milvusUsername) {
             this.milvusUsername = milvusUsername;

@@ -991,7 +991,7 @@ public class CreateInstanceRequest extends Request {
             } 
 
             /**
-             * <p>Specifies whether to enable the QueryNode data cloud disk.</p>
+             * <p>Specifies whether to enable the QueryNode data disk.</p>
              * 
              * <strong>example:</strong>
              * <p>true</p>
@@ -1013,7 +1013,7 @@ public class CreateInstanceRequest extends Request {
             }
 
             /**
-             * <p>The size of the data cloud disk. Unit: GiB.</p>
+             * <p>The size of the data disk. Unit: GiB.</p>
              * 
              * <strong>example:</strong>
              * <p>100</p>
@@ -1024,7 +1024,7 @@ public class CreateInstanceRequest extends Request {
             }
 
             /**
-             * <p>The storage class of the data cloud disk. Valid values: alicloud-disk-essd-pl0, alicloud-disk-essd-pl1, alicloud-disk-essd-pl2, and alicloud-disk-essd-pl3.</p>
+             * <p>The storage class of the data disk. Valid values: alicloud-disk-essd-pl0, alicloud-disk-essd-pl1, alicloud-disk-essd-pl2, and alicloud-disk-essd-pl3.</p>
              * 
              * <strong>example:</strong>
              * <p>alicloud-disk-essd-pl1</p>
@@ -1172,7 +1172,7 @@ public class CreateInstanceRequest extends Request {
             }
 
             /**
-             * <p>The QueryNode data cloud disk configuration. This parameter is supported only when type is set to query.</p>
+             * <p>The QueryNode data disk configuration. This parameter is supported only when type is set to query.</p>
              */
             public Builder dataDisk(DataDisk dataDisk) {
                 this.dataDisk = dataDisk;

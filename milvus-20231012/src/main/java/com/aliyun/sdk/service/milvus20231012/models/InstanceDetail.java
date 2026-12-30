@@ -340,7 +340,10 @@ public class InstanceDetail extends TeaModel {
         } 
 
         /**
-         * autoBackup.
+         * <p>The automatic backup.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder autoBackup(Boolean autoBackup) {
             this.autoBackup = autoBackup;
@@ -348,7 +351,7 @@ public class InstanceDetail extends TeaModel {
         }
 
         /**
-         * components.
+         * <p>The component information.</p>
          */
         public Builder components(java.util.List<Components> components) {
             this.components = components;
@@ -356,7 +359,12 @@ public class InstanceDetail extends TeaModel {
         }
 
         /**
-         * configuration.
+         * <p>The configuration.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>rootCoord:
+         *     maxDatabaseNum: 64 # Maximum number of database
+         *     maxPartitionNum: 4096</p>
          */
         public Builder configuration(String configuration) {
             this.configuration = configuration;
@@ -364,6 +372,7 @@ public class InstanceDetail extends TeaModel {
         }
 
         /**
+         * <p>The creation time.</p>
          * <p>Use the UTC time format: yyyy-MM-ddTHH:mmZ</p>
          * 
          * <strong>example:</strong>
@@ -375,7 +384,10 @@ public class InstanceDetail extends TeaModel {
         }
 
         /**
-         * dbVersion.
+         * <p>The instance version.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>2.5</p>
          */
         public Builder dbVersion(String dbVersion) {
             this.dbVersion = dbVersion;
@@ -383,7 +395,10 @@ public class InstanceDetail extends TeaModel {
         }
 
         /**
-         * encrypted.
+         * <p>Specifies whether data encryption is enabled.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>false</p>
          */
         public Builder encrypted(Boolean encrypted) {
             this.encrypted = encrypted;
@@ -391,6 +406,7 @@ public class InstanceDetail extends TeaModel {
         }
 
         /**
+         * <p>The expiration time.</p>
          * <p>Use the UTC time format: yyyy-MM-ddTHH:mmZ</p>
          * 
          * <strong>example:</strong>
@@ -402,7 +418,10 @@ public class InstanceDetail extends TeaModel {
         }
 
         /**
-         * ha.
+         * <p>Specifies whether high availability is enabled.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>true</p>
          */
         public Builder ha(Boolean ha) {
             this.ha = ha;
@@ -410,7 +429,10 @@ public class InstanceDetail extends TeaModel {
         }
 
         /**
-         * instanceId.
+         * <p>The instance ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>c-xxx</p>
          */
         public Builder instanceId(String instanceId) {
             this.instanceId = instanceId;
@@ -418,7 +440,10 @@ public class InstanceDetail extends TeaModel {
         }
 
         /**
-         * instanceName.
+         * <p>The instance name.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>milvus-test</p>
          */
         public Builder instanceName(String instanceName) {
             this.instanceName = instanceName;
@@ -426,7 +451,10 @@ public class InstanceDetail extends TeaModel {
         }
 
         /**
-         * kmsKeyId.
+         * <p>The KMS key ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>key-xxx</p>
          */
         public Builder kmsKeyId(String kmsKeyId) {
             this.kmsKeyId = kmsKeyId;
@@ -434,7 +462,10 @@ public class InstanceDetail extends TeaModel {
         }
 
         /**
-         * multiZoneMode.
+         * <p>The multi-zone mode.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>Single</p>
          */
         public Builder multiZoneMode(String multiZoneMode) {
             this.multiZoneMode = multiZoneMode;
@@ -442,7 +473,10 @@ public class InstanceDetail extends TeaModel {
         }
 
         /**
-         * orderId.
+         * <p>The order ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>4751</p>
          */
         public Builder orderId(String orderId) {
             this.orderId = orderId;
@@ -450,7 +484,14 @@ public class InstanceDetail extends TeaModel {
         }
 
         /**
-         * paymentType.
+         * <p>The billing method. Valid values:</p>
+         * <ul>
+         * <li>PayAsYouGo: pay-as-you-go billing method</li>
+         * <li>Subscription: subscription</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>PayAsYouGo</p>
          */
         public Builder paymentType(String paymentType) {
             this.paymentType = paymentType;
@@ -458,7 +499,10 @@ public class InstanceDetail extends TeaModel {
         }
 
         /**
-         * regionId.
+         * <p>The region ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>cn-beijing</p>
          */
         public Builder regionId(String regionId) {
             this.regionId = regionId;
@@ -466,7 +510,10 @@ public class InstanceDetail extends TeaModel {
         }
 
         /**
-         * resourceGroupId.
+         * <p>The resource group ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>rg-aek3dcgyq7pnqwa</p>
          */
         public Builder resourceGroupId(String resourceGroupId) {
             this.resourceGroupId = resourceGroupId;
@@ -474,7 +521,10 @@ public class InstanceDetail extends TeaModel {
         }
 
         /**
-         * runningTime.
+         * <p>The running time.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>1</p>
          */
         public Builder runningTime(Long runningTime) {
             this.runningTime = runningTime;
@@ -482,7 +532,7 @@ public class InstanceDetail extends TeaModel {
         }
 
         /**
-         * securityGroupIds.
+         * <p>The security group IDs.</p>
          */
         public Builder securityGroupIds(java.util.List<String> securityGroupIds) {
             this.securityGroupIds = securityGroupIds;
@@ -490,7 +540,18 @@ public class InstanceDetail extends TeaModel {
         }
 
         /**
-         * status.
+         * <p>The instance status. Valid values:</p>
+         * <ul>
+         * <li>creating: The instance is being created.</li>
+         * <li>running: The instance is running.</li>
+         * <li>updating: The instance is being updated, such as cluster scaling, configuration changes, and enabling or disabling public network access.</li>
+         * <li>disable: The instance is unavailable. The cluster has expired and must be renewed to be activated.</li>
+         * <li>deleting: The instance is being deleted.</li>
+         * <li>deleted: The instance is deleted.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>running</p>
          */
         public Builder status(String status) {
             this.status = status;
@@ -498,7 +559,7 @@ public class InstanceDetail extends TeaModel {
         }
 
         /**
-         * tags.
+         * <p>The tags.</p>
          */
         public Builder tags(java.util.List<Tags> tags) {
             this.tags = tags;
@@ -506,7 +567,7 @@ public class InstanceDetail extends TeaModel {
         }
 
         /**
-         * vSwitchIds.
+         * <p>The vSwitch IDs.</p>
          */
         public Builder vSwitchIds(java.util.List<VSwitchIds> vSwitchIds) {
             this.vSwitchIds = vSwitchIds;
@@ -514,7 +575,10 @@ public class InstanceDetail extends TeaModel {
         }
 
         /**
-         * vpcId.
+         * <p>The VPC ID.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>vpc-xxx</p>
          */
         public Builder vpcId(String vpcId) {
             this.vpcId = vpcId;
@@ -522,7 +586,10 @@ public class InstanceDetail extends TeaModel {
         }
 
         /**
-         * zoneId.
+         * <p>The ID of the zone where the instance is located.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>cn-hangzhou-i</p>
          */
         public Builder zoneId(String zoneId) {
             this.zoneId = zoneId;
@@ -614,7 +681,7 @@ public class InstanceDetail extends TeaModel {
             } 
 
             /**
-             * enabled.
+             * <p>Specifies whether the data cloud disk of the query node is enabled.</p>
              */
             public Builder enabled(Boolean enabled) {
                 this.enabled = enabled;
@@ -622,7 +689,10 @@ public class InstanceDetail extends TeaModel {
             }
 
             /**
-             * performanceLevel.
+             * <p>The performance level of the ESSD.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>PL1</p>
              */
             public Builder performanceLevel(String performanceLevel) {
                 this.performanceLevel = performanceLevel;
@@ -630,7 +700,10 @@ public class InstanceDetail extends TeaModel {
             }
 
             /**
-             * size.
+             * <p>The capacity of the data cloud disk, in GiB.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>100</p>
              */
             public Builder size(Integer size) {
                 this.size = size;
@@ -638,7 +711,10 @@ public class InstanceDetail extends TeaModel {
             }
 
             /**
-             * storageClass.
+             * <p>The storage class of the data cloud disk.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>alicloud-disk-essd-pl1</p>
              */
             public Builder storageClass(String storageClass) {
                 this.storageClass = storageClass;
@@ -705,7 +781,10 @@ public class InstanceDetail extends TeaModel {
             } 
 
             /**
-             * podId.
+             * <p>The pod ID.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>milvus-milvus-standalone-123abc456-7defg</p>
              */
             public Builder podId(String podId) {
                 this.podId = podId;
@@ -713,7 +792,10 @@ public class InstanceDetail extends TeaModel {
             }
 
             /**
-             * podName.
+             * <p>The pod name.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>milvus-milvus-standalone-123abc456-7defg</p>
              */
             public Builder podName(String podName) {
                 this.podName = podName;
@@ -858,7 +940,10 @@ public class InstanceDetail extends TeaModel {
             } 
 
             /**
-             * cuNum.
+             * <p>The number of CUs.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>4</p>
              */
             public Builder cuNum(Integer cuNum) {
                 this.cuNum = cuNum;
@@ -866,7 +951,10 @@ public class InstanceDetail extends TeaModel {
             }
 
             /**
-             * cuType.
+             * <p>The CU type.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>general</p>
              */
             public Builder cuType(String cuType) {
                 this.cuType = cuType;
@@ -874,7 +962,7 @@ public class InstanceDetail extends TeaModel {
             }
 
             /**
-             * dataDisk.
+             * <p>The data cloud disk configuration of the query node.</p>
              */
             public Builder dataDisk(DataDisk dataDisk) {
                 this.dataDisk = dataDisk;
@@ -882,7 +970,10 @@ public class InstanceDetail extends TeaModel {
             }
 
             /**
-             * diskSizeType.
+             * <p>The disk size type of the query node. The value is Large for storage-optimized configurations and Normal for other configurations.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Normal</p>
              */
             public Builder diskSizeType(String diskSizeType) {
                 this.diskSizeType = diskSizeType;
@@ -890,7 +981,10 @@ public class InstanceDetail extends TeaModel {
             }
 
             /**
-             * payType.
+             * <p>The billing method of the component.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>postPaid</p>
              */
             public Builder payType(String payType) {
                 this.payType = payType;
@@ -898,7 +992,7 @@ public class InstanceDetail extends TeaModel {
             }
 
             /**
-             * podsList.
+             * <p>The list of pods for the component.</p>
              */
             public Builder podsList(java.util.List<PodsList> podsList) {
                 this.podsList = podsList;
@@ -906,7 +1000,10 @@ public class InstanceDetail extends TeaModel {
             }
 
             /**
-             * replica.
+             * <p>The number of replicas.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1</p>
              */
             public Builder replica(Integer replica) {
                 this.replica = replica;
@@ -914,7 +1011,10 @@ public class InstanceDetail extends TeaModel {
             }
 
             /**
-             * type.
+             * <p>The component type.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>data</p>
              */
             public Builder type(String type) {
                 this.type = type;
@@ -981,7 +1081,10 @@ public class InstanceDetail extends TeaModel {
             } 
 
             /**
-             * key.
+             * <p>The tag key.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>k1</p>
              */
             public Builder key(String key) {
                 this.key = key;
@@ -989,7 +1092,10 @@ public class InstanceDetail extends TeaModel {
             }
 
             /**
-             * value.
+             * <p>The tag value.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>v1</p>
              */
             public Builder value(String value) {
                 this.value = value;
@@ -1056,7 +1162,10 @@ public class InstanceDetail extends TeaModel {
             } 
 
             /**
-             * vswId.
+             * <p>The vSwitch IDs.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>vsw-xxx</p>
              */
             public Builder vswId(String vswId) {
                 this.vswId = vswId;
@@ -1064,7 +1173,10 @@ public class InstanceDetail extends TeaModel {
             }
 
             /**
-             * zoneId.
+             * <p>The zone ID.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>cn-hangzhou-i</p>
              */
             public Builder zoneId(String zoneId) {
                 this.zoneId = zoneId;

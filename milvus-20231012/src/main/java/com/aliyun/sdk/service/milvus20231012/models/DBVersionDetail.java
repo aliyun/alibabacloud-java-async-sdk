@@ -80,7 +80,7 @@ public class DBVersionDetail extends TeaModel {
         } 
 
         /**
-         * <p>The list of specifications supported by the database version.</p>
+         * specs.
          */
         public Builder specs(java.util.List<Specs> specs) {
             this.specs = specs;
@@ -88,10 +88,7 @@ public class DBVersionDetail extends TeaModel {
         }
 
         /**
-         * <p>The status of the database version.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>normal</p>
+         * status.
          */
         public Builder status(String status) {
             this.status = status;
@@ -99,10 +96,7 @@ public class DBVersionDetail extends TeaModel {
         }
 
         /**
-         * <p>The database version.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>2.4</p>
+         * version.
          */
         public Builder version(String version) {
             this.version = version;
@@ -233,10 +227,7 @@ public class DBVersionDetail extends TeaModel {
             } 
 
             /**
-             * <p>The default number of replicas for the component.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>2</p>
+             * defaultReplicas.
              */
             public Builder defaultReplicas(Integer defaultReplicas) {
                 this.defaultReplicas = defaultReplicas;
@@ -244,10 +235,7 @@ public class DBVersionDetail extends TeaModel {
             }
 
             /**
-             * <p>The maximum number of replicas allowed for the component.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>50</p>
+             * maxReplicas.
              */
             public Builder maxReplicas(Integer maxReplicas) {
                 this.maxReplicas = maxReplicas;
@@ -255,10 +243,7 @@ public class DBVersionDetail extends TeaModel {
             }
 
             /**
-             * <p>The minimum number of replicas allowed for the component.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>1</p>
+             * minReplicas.
              */
             public Builder minReplicas(Integer minReplicas) {
                 this.minReplicas = minReplicas;
@@ -266,10 +251,7 @@ public class DBVersionDetail extends TeaModel {
             }
 
             /**
-             * <p>The name of the component.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>query</p>
+             * name.
              */
             public Builder name(String name) {
                 this.name = name;
@@ -277,7 +259,7 @@ public class DBVersionDetail extends TeaModel {
             }
 
             /**
-             * <p>The list of specifications supported by the component.</p>
+             * specs.
              */
             public Builder specs(java.util.List<String> specs) {
                 this.specs = specs;
@@ -285,10 +267,7 @@ public class DBVersionDetail extends TeaModel {
             }
 
             /**
-             * <p>The step size for adjusting the number of component replicas.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>1</p>
+             * step.
              */
             public Builder step(Integer step) {
                 this.step = step;
@@ -296,10 +275,7 @@ public class DBVersionDetail extends TeaModel {
             }
 
             /**
-             * <p>The type of the component.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>perf</p>
+             * type.
              */
             public Builder type(String type) {
                 this.type = type;
@@ -405,7 +381,7 @@ public class DBVersionDetail extends TeaModel {
             } 
 
             /**
-             * <p>The list of component specification configurations.</p>
+             * componentSpecs.
              */
             public Builder componentSpecs(java.util.List<ComponentSpecs> componentSpecs) {
                 this.componentSpecs = componentSpecs;
@@ -413,7 +389,7 @@ public class DBVersionDetail extends TeaModel {
             }
 
             /**
-             * <p>Specifies whether high-availability deployment is supported.</p>
+             * isHA.
              */
             public Builder isHA(Boolean isHA) {
                 this.isHA = isHA;
@@ -421,7 +397,7 @@ public class DBVersionDetail extends TeaModel {
             }
 
             /**
-             * <p>Specifies whether standalone deployment is supported.</p>
+             * isStandalone.
              */
             public Builder isStandalone(Boolean isStandalone) {
                 this.isStandalone = isStandalone;
@@ -429,7 +405,7 @@ public class DBVersionDetail extends TeaModel {
             }
 
             /**
-             * <p>Specifies whether Standalone Pro deployment is supported.</p>
+             * isStandalonePro.
              */
             public Builder isStandalonePro(Boolean isStandalonePro) {
                 this.isStandalonePro = isStandalonePro;
@@ -437,10 +413,7 @@ public class DBVersionDetail extends TeaModel {
             }
 
             /**
-             * <p>The zone deployment mode supported by the specification.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>single</p>
+             * zoneMode.
              */
             public Builder zoneMode(String zoneMode) {
                 this.zoneMode = zoneMode;

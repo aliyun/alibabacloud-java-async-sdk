@@ -171,10 +171,7 @@ public class DlfFieldSchema extends TeaModel {
         } 
 
         /**
-         * <p>The field comment.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>Primary key field</p>
+         * comment.
          */
         public Builder comment(String comment) {
             this.comment = comment;
@@ -182,10 +179,7 @@ public class DlfFieldSchema extends TeaModel {
         }
 
         /**
-         * <p>The vector dimensions.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>128</p>
+         * dimension.
          */
         public Builder dimension(Integer dimension) {
             this.dimension = dimension;
@@ -193,10 +187,7 @@ public class DlfFieldSchema extends TeaModel {
         }
 
         /**
-         * <p>The DLF field type.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>BIGINT</p>
+         * dlfFieldType.
          */
         public Builder dlfFieldType(String dlfFieldType) {
             this.dlfFieldType = dlfFieldType;
@@ -204,10 +195,7 @@ public class DlfFieldSchema extends TeaModel {
         }
 
         /**
-         * <p>The field name.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>id</p>
+         * fieldName.
          */
         public Builder fieldName(String fieldName) {
             this.fieldName = fieldName;
@@ -215,10 +203,7 @@ public class DlfFieldSchema extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the field is a primary key.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>true</p>
+         * isPrimaryKey.
          */
         public Builder isPrimaryKey(Boolean isPrimaryKey) {
             this.isPrimaryKey = isPrimaryKey;
@@ -226,10 +211,7 @@ public class DlfFieldSchema extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether mapping is supported.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>true</p>
+         * isSupported.
          */
         public Builder isSupported(Boolean isSupported) {
             this.isSupported = isSupported;
@@ -237,10 +219,7 @@ public class DlfFieldSchema extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the field is a vector field.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>false</p>
+         * isVectorField.
          */
         public Builder isVectorField(Boolean isVectorField) {
             this.isVectorField = isVectorField;
@@ -248,10 +227,7 @@ public class DlfFieldSchema extends TeaModel {
         }
 
         /**
-         * <p>The Milvus field type.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>Int64</p>
+         * milvusFieldType.
          */
         public Builder milvusFieldType(String milvusFieldType) {
             this.milvusFieldType = milvusFieldType;
@@ -259,10 +235,7 @@ public class DlfFieldSchema extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the field can be null.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>true</p>
+         * nullable.
          */
         public Builder nullable(Boolean nullable) {
             this.nullable = nullable;
@@ -270,10 +243,7 @@ public class DlfFieldSchema extends TeaModel {
         }
 
         /**
-         * <p>The reason mapping is not supported.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>Unsupported type</p>
+         * unsupportedReason.
          */
         public Builder unsupportedReason(String unsupportedReason) {
             this.unsupportedReason = unsupportedReason;

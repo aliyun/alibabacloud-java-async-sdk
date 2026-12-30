@@ -132,10 +132,7 @@ public class PromotionInfo extends TeaModel {
         } 
 
         /**
-         * <p>The available discount amount.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>20.0000</p>
+         * canPromFee.
          */
         public Builder canPromFee(String canPromFee) {
             this.canPromFee = canPromFee;
@@ -143,7 +140,7 @@ public class PromotionInfo extends TeaModel {
         }
 
         /**
-         * <p>Specifies whether the promotion is selected.</p>
+         * isSelected.
          */
         public Builder isSelected(Boolean isSelected) {
             this.isSelected = isSelected;
@@ -151,10 +148,7 @@ public class PromotionInfo extends TeaModel {
         }
 
         /**
-         * <p>The promotion description.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>Sample coupon deduction of 20 CNY</p>
+         * promotionDesc.
          */
         public Builder promotionDesc(String promotionDesc) {
             this.promotionDesc = promotionDesc;
@@ -162,10 +156,7 @@ public class PromotionInfo extends TeaModel {
         }
 
         /**
-         * <p>The promotion name.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>Sample coupon</p>
+         * promotionName.
          */
         public Builder promotionName(String promotionName) {
             this.promotionName = promotionName;
@@ -173,10 +164,7 @@ public class PromotionInfo extends TeaModel {
         }
 
         /**
-         * <p>The promotion option code.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>youhui_quan</p>
+         * promotionOptionCode.
          */
         public Builder promotionOptionCode(String promotionOptionCode) {
             this.promotionOptionCode = promotionOptionCode;
@@ -184,10 +172,7 @@ public class PromotionInfo extends TeaModel {
         }
 
         /**
-         * <p>The promotion option number.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>83600000001</p>
+         * promotionOptionNo.
          */
         public Builder promotionOptionNo(String promotionOptionNo) {
             this.promotionOptionNo = promotionOptionNo;
@@ -195,7 +180,7 @@ public class PromotionInfo extends TeaModel {
         }
 
         /**
-         * <p>Indicates whether the promotion is selected.</p>
+         * selected.
          */
         public Builder selected(Boolean selected) {
             this.selected = selected;

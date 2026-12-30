@@ -93,10 +93,7 @@ public class RamAccount extends TeaModel {
         } 
 
         /**
-         * <p>Indicates whether the RAM user can be bound.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>true</p>
+         * bindable.
          */
         public Builder bindable(Boolean bindable) {
             this.bindable = bindable;
@@ -104,10 +101,7 @@ public class RamAccount extends TeaModel {
         }
 
         /**
-         * <p>The display name.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>Test User</p>
+         * displayName.
          */
         public Builder displayName(String displayName) {
             this.displayName = displayName;
@@ -115,10 +109,7 @@ public class RamAccount extends TeaModel {
         }
 
         /**
-         * <p>The Alibaba Cloud UID.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>1234567890123456</p>
+         * uid.
          */
         public Builder uid(String uid) {
             this.uid = uid;
@@ -126,10 +117,7 @@ public class RamAccount extends TeaModel {
         }
 
         /**
-         * <p>The RAM username.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>test-user</p>
+         * userName.
          */
         public Builder userName(String userName) {
             this.userName = userName;

@@ -106,10 +106,7 @@ public class DlfTable extends TeaModel {
         } 
 
         /**
-         * <p>The table description.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>Test table</p>
+         * description.
          */
         public Builder description(String description) {
             this.description = description;
@@ -117,10 +114,7 @@ public class DlfTable extends TeaModel {
         }
 
         /**
-         * <p>The table storage location.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>oss://bucket/path</p>
+         * location.
          */
         public Builder location(String location) {
             this.location = location;
@@ -128,10 +122,7 @@ public class DlfTable extends TeaModel {
         }
 
         /**
-         * <p>The table format.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>PAIMON</p>
+         * tableFormat.
          */
         public Builder tableFormat(String tableFormat) {
             this.tableFormat = tableFormat;
@@ -139,10 +130,7 @@ public class DlfTable extends TeaModel {
         }
 
         /**
-         * <p>The table name.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>my_table</p>
+         * tableName.
          */
         public Builder tableName(String tableName) {
             this.tableName = tableName;
@@ -150,10 +138,7 @@ public class DlfTable extends TeaModel {
         }
 
         /**
-         * <p>The table type.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>MANAGED</p>
+         * tableType.
          */
         public Builder tableType(String tableType) {
             this.tableType = tableType;

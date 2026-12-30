@@ -80,10 +80,7 @@ public class DlfDatabase extends TeaModel {
         } 
 
         /**
-         * <p>The database name.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>my_database</p>
+         * databaseName.
          */
         public Builder databaseName(String databaseName) {
             this.databaseName = databaseName;
@@ -91,10 +88,7 @@ public class DlfDatabase extends TeaModel {
         }
 
         /**
-         * <p>The database description.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>Test database</p>
+         * description.
          */
         public Builder description(String description) {
             this.description = description;
@@ -102,10 +96,7 @@ public class DlfDatabase extends TeaModel {
         }
 
         /**
-         * <p>The number of tables.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>10</p>
+         * tableCount.
          */
         public Builder tableCount(Integer tableCount) {
             this.tableCount = tableCount;

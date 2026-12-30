@@ -80,7 +80,7 @@ public class MigrationSource extends TeaModel {
         } 
 
         /**
-         * <p>The authentication information of the migration source.</p>
+         * authInfo.
          */
         public Builder authInfo(AuthInfo authInfo) {
             this.authInfo = authInfo;
@@ -88,10 +88,7 @@ public class MigrationSource extends TeaModel {
         }
 
         /**
-         * <p>The name of the database to be migrated.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>test_db</p>
+         * database.
          */
         public Builder database(String database) {
             this.database = database;
@@ -99,7 +96,7 @@ public class MigrationSource extends TeaModel {
         }
 
         /**
-         * <p>The endpoint information of the migration source.</p>
+         * endpoint.
          */
         public Builder endpoint(Endpoint endpoint) {
             this.endpoint = endpoint;
@@ -191,10 +188,7 @@ public class MigrationSource extends TeaModel {
             } 
 
             /**
-             * <p>The authentication type.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>TOKEN</p>
+             * authType.
              */
             public Builder authType(String authType) {
                 this.authType = authType;
@@ -202,10 +196,7 @@ public class MigrationSource extends TeaModel {
             }
 
             /**
-             * <p>The password used for authentication.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>YourPassword123</p>
+             * password.
              */
             public Builder password(String password) {
                 this.password = password;
@@ -213,10 +204,7 @@ public class MigrationSource extends TeaModel {
             }
 
             /**
-             * <p>The token used for authentication.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>root:YourPassword123</p>
+             * token.
              */
             public Builder token(String token) {
                 this.token = token;
@@ -224,10 +212,7 @@ public class MigrationSource extends TeaModel {
             }
 
             /**
-             * <p>The username used for authentication.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>root</p>
+             * username.
              */
             public Builder username(String username) {
                 this.username = username;
@@ -294,10 +279,7 @@ public class MigrationSource extends TeaModel {
             } 
 
             /**
-             * <p>The endpoint of the migration source.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>c-example-internal.milvus.aliyuncs.com</p>
+             * endpoint.
              */
             public Builder endpoint(String endpoint) {
                 this.endpoint = endpoint;
@@ -305,10 +287,7 @@ public class MigrationSource extends TeaModel {
             }
 
             /**
-             * <p>The port number of the migration source.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>19530</p>
+             * port.
              */
             public Builder port(String port) {
                 this.port = port;

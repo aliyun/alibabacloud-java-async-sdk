@@ -80,10 +80,7 @@ public class ComponentCapacityConstraint extends TeaModel {
         } 
 
         /**
-         * <p>The component type.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>query</p>
+         * componentType.
          */
         public Builder componentType(String componentType) {
             this.componentType = componentType;
@@ -91,10 +88,7 @@ public class ComponentCapacityConstraint extends TeaModel {
         }
 
         /**
-         * <p>The maximum capacity allowed for the component.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>6</p>
+         * maxCapacity.
          */
         public Builder maxCapacity(Integer maxCapacity) {
             this.maxCapacity = maxCapacity;
@@ -102,10 +96,7 @@ public class ComponentCapacityConstraint extends TeaModel {
         }
 
         /**
-         * <p>The minimum capacity allowed for the component.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>2</p>
+         * minCapacity.
          */
         public Builder minCapacity(Integer minCapacity) {
             this.minCapacity = minCapacity;
