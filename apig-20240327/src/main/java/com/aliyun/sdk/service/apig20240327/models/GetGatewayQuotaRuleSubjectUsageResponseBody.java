@@ -377,7 +377,7 @@ public class GetGatewayQuotaRuleSubjectUsageResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The number of cached tokens consumed.</p>
+             * <p>The consumption of cached tokens.</p>
              * 
              * <strong>example:</strong>
              * <p>10</p>
@@ -388,7 +388,7 @@ public class GetGatewayQuotaRuleSubjectUsageResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The exact cached consumption. Decimals are supported in credit scenarios.</p>
+             * <p>The exact consumption of cached tokens. Decimals are supported in credit scenarios.</p>
              * 
              * <strong>example:</strong>
              * <p>10.5</p>
@@ -410,7 +410,7 @@ public class GetGatewayQuotaRuleSubjectUsageResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of input tokens consumed.</p>
+             * <p>The consumption of input tokens.</p>
              * 
              * <strong>example:</strong>
              * <p>120</p>
@@ -421,7 +421,7 @@ public class GetGatewayQuotaRuleSubjectUsageResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The exact input consumption. Decimals are supported in credit scenarios.</p>
+             * <p>The exact consumption of input tokens. Decimals are supported in credit scenarios.</p>
              * 
              * <strong>example:</strong>
              * <p>120.5</p>
@@ -454,7 +454,7 @@ public class GetGatewayQuotaRuleSubjectUsageResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the model source at execution. This field is empty for legacy records.</p>
+             * <p>The ID of the model source during execution. This field is empty for legacy records.</p>
              * 
              * <strong>example:</strong>
              * <p>ms-d00000000000000000000</p>
@@ -465,7 +465,7 @@ public class GetGatewayQuotaRuleSubjectUsageResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The snapshot of the model source name at execution.</p>
+             * <p>The snapshot of the model source name during execution.</p>
              * 
              * <strong>example:</strong>
              * <p>Model Studio model source</p>
@@ -476,7 +476,7 @@ public class GetGatewayQuotaRuleSubjectUsageResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of output tokens consumed.</p>
+             * <p>The consumption of output tokens.</p>
              * 
              * <strong>example:</strong>
              * <p>80</p>
@@ -487,7 +487,7 @@ public class GetGatewayQuotaRuleSubjectUsageResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The exact output consumption. Decimals are supported in credit scenarios.</p>
+             * <p>The exact consumption of output tokens. Decimals are supported in credit scenarios.</p>
              * 
              * <strong>example:</strong>
              * <p>80.5</p>
@@ -520,7 +520,7 @@ public class GetGatewayQuotaRuleSubjectUsageResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The consumption or request time in the YYYY-MM-DD format.</p>
+             * <p>The consumption or request time in YYYY-MM-DD format.</p>
              * 
              * <strong>example:</strong>
              * <p>2026-06-05</p>
@@ -694,6 +694,675 @@ public class GetGatewayQuotaRuleSubjectUsageResponseBody extends TeaModel {
      *
      * <p>GetGatewayQuotaRuleSubjectUsageResponseBody</p>
      */
+    public static class Base extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("overage")
+        private String overage;
+
+        @com.aliyun.core.annotation.NameInMap("quota")
+        private String quota;
+
+        @com.aliyun.core.annotation.NameInMap("remaining")
+        private String remaining;
+
+        @com.aliyun.core.annotation.NameInMap("used")
+        private String used;
+
+        private Base(Builder builder) {
+            this.overage = builder.overage;
+            this.quota = builder.quota;
+            this.remaining = builder.remaining;
+            this.used = builder.used;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static Base create() {
+            return builder().build();
+        }
+
+        /**
+         * @return overage
+         */
+        public String getOverage() {
+            return this.overage;
+        }
+
+        /**
+         * @return quota
+         */
+        public String getQuota() {
+            return this.quota;
+        }
+
+        /**
+         * @return remaining
+         */
+        public String getRemaining() {
+            return this.remaining;
+        }
+
+        /**
+         * @return used
+         */
+        public String getUsed() {
+            return this.used;
+        }
+
+        public static final class Builder {
+            private String overage; 
+            private String quota; 
+            private String remaining; 
+            private String used; 
+
+            private Builder() {
+            } 
+
+            private Builder(Base model) {
+                this.overage = model.overage;
+                this.quota = model.quota;
+                this.remaining = model.remaining;
+                this.used = model.used;
+            } 
+
+            /**
+             * <p>The amount by which the base usage exceeds the base quota, in credits. The value is 0 if there is no overage.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>0</p>
+             */
+            public Builder overage(String overage) {
+                this.overage = overage;
+                return this;
+            }
+
+            /**
+             * <p>The base quota configured for the period rule, in credits, excluding the top-up package quota.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>50</p>
+             */
+            public Builder quota(String quota) {
+                this.quota = quota;
+                return this;
+            }
+
+            /**
+             * <p>The remaining amount of the base quota, in credits. The value is 0 if the quota is exhausted or exceeded.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>0</p>
+             */
+            public Builder remaining(String remaining) {
+                this.remaining = remaining;
+                return this;
+            }
+
+            /**
+             * <p>The actual credit usage covered by the base quota in the current period, including the overage of the base quota.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>50</p>
+             */
+            public Builder used(String used) {
+                this.used = used;
+                return this;
+            }
+
+            public Base build() {
+                return new Base(this);
+            } 
+
+        } 
+
+    }
+    /**
+     * 
+     * {@link GetGatewayQuotaRuleSubjectUsageResponseBody} extends {@link TeaModel}
+     *
+     * <p>GetGatewayQuotaRuleSubjectUsageResponseBody</p>
+     */
+    public static class PackageBalance extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("configuredQuota")
+        private String configuredQuota;
+
+        @com.aliyun.core.annotation.NameInMap("overage")
+        private String overage;
+
+        @com.aliyun.core.annotation.NameInMap("quota")
+        private String quota;
+
+        @com.aliyun.core.annotation.NameInMap("remaining")
+        private String remaining;
+
+        @com.aliyun.core.annotation.NameInMap("startTime")
+        private Long startTime;
+
+        @com.aliyun.core.annotation.NameInMap("status")
+        private String status;
+
+        @com.aliyun.core.annotation.NameInMap("used")
+        private String used;
+
+        private PackageBalance(Builder builder) {
+            this.configuredQuota = builder.configuredQuota;
+            this.overage = builder.overage;
+            this.quota = builder.quota;
+            this.remaining = builder.remaining;
+            this.startTime = builder.startTime;
+            this.status = builder.status;
+            this.used = builder.used;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static PackageBalance create() {
+            return builder().build();
+        }
+
+        /**
+         * @return configuredQuota
+         */
+        public String getConfiguredQuota() {
+            return this.configuredQuota;
+        }
+
+        /**
+         * @return overage
+         */
+        public String getOverage() {
+            return this.overage;
+        }
+
+        /**
+         * @return quota
+         */
+        public String getQuota() {
+            return this.quota;
+        }
+
+        /**
+         * @return remaining
+         */
+        public String getRemaining() {
+            return this.remaining;
+        }
+
+        /**
+         * @return startTime
+         */
+        public Long getStartTime() {
+            return this.startTime;
+        }
+
+        /**
+         * @return status
+         */
+        public String getStatus() {
+            return this.status;
+        }
+
+        /**
+         * @return used
+         */
+        public String getUsed() {
+            return this.used;
+        }
+
+        public static final class Builder {
+            private String configuredQuota; 
+            private String overage; 
+            private String quota; 
+            private String remaining; 
+            private Long startTime; 
+            private String status; 
+            private String used; 
+
+            private Builder() {
+            } 
+
+            private Builder(PackageBalance model) {
+                this.configuredQuota = model.configuredQuota;
+                this.overage = model.overage;
+                this.quota = model.quota;
+                this.remaining = model.remaining;
+                this.startTime = model.startTime;
+                this.status = model.status;
+                this.used = model.used;
+            } 
+
+            /**
+             * <p>The cumulative configured quota of the top-up package that has been accepted, which may include top-ups that have not yet been confirmed and delivered.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>70</p>
+             */
+            public Builder configuredQuota(String configuredQuota) {
+                this.configuredQuota = configuredQuota;
+                return this;
+            }
+
+            /**
+             * <p>The amount by which the top-up package usage exceeds the confirmed quota, in credits. The value is 0 if there is no overage.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>0</p>
+             */
+            public Builder overage(String overage) {
+                this.overage = overage;
+                return this;
+            }
+
+            /**
+             * <p>The confirmed and delivered quota of the top-up package, in credits. When a renewal top-up is pending confirmation, the previously confirmed quota is still displayed. This field may not be returned if the initial top-up or reset has not been confirmed.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>50</p>
+             */
+            public Builder quota(String quota) {
+                this.quota = quota;
+                return this;
+            }
+
+            /**
+             * <p>The remaining quota of the top-up package, in credits. The value is 0 if the quota is exhausted or exceeded.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>11.6</p>
+             */
+            public Builder remaining(String remaining) {
+                this.remaining = remaining;
+                return this;
+            }
+
+            /**
+             * <p>The start time of the top-up package. It is a UNIX timestamp in seconds. It is recorded during the initial top-up, remains unchanged during renewal top-ups, and is updated to the reset time when the period is reset and switched.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1797314400</p>
+             */
+            public Builder startTime(Long startTime) {
+                this.startTime = startTime;
+                return this;
+            }
+
+            /**
+             * <p>The delivery status of the top-up package configuration. Pending indicates to be delivered, Unknown indicates the result is to be verified, and Effective indicates confirmed and delivered.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Pending</p>
+             */
+            public Builder status(String status) {
+                this.status = status;
+                return this;
+            }
+
+            /**
+             * <p>The actual credit usage covered by the top-up package in the current period, including the amount that exceeds the top-up package quota.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>38.4</p>
+             */
+            public Builder used(String used) {
+                this.used = used;
+                return this;
+            }
+
+            public PackageBalance build() {
+                return new PackageBalance(this);
+            } 
+
+        } 
+
+    }
+    /**
+     * 
+     * {@link GetGatewayQuotaRuleSubjectUsageResponseBody} extends {@link TeaModel}
+     *
+     * <p>GetGatewayQuotaRuleSubjectUsageResponseBody</p>
+     */
+    public static class PeriodCredit extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("available")
+        private String available;
+
+        @com.aliyun.core.annotation.NameInMap("base")
+        private Base base;
+
+        @com.aliyun.core.annotation.NameInMap("canRecharge")
+        private Boolean canRecharge;
+
+        @com.aliyun.core.annotation.NameInMap("packageBalance")
+        private PackageBalance packageBalance;
+
+        @com.aliyun.core.annotation.NameInMap("pendingRecharge")
+        private Boolean pendingRecharge;
+
+        @com.aliyun.core.annotation.NameInMap("periodType")
+        private String periodType;
+
+        @com.aliyun.core.annotation.NameInMap("rechargeContext")
+        private String rechargeContext;
+
+        @com.aliyun.core.annotation.NameInMap("timezone")
+        private String timezone;
+
+        @com.aliyun.core.annotation.NameInMap("totalUsed")
+        private String totalUsed;
+
+        @com.aliyun.core.annotation.NameInMap("usageStatus")
+        private String usageStatus;
+
+        @com.aliyun.core.annotation.NameInMap("windowAlignment")
+        private String windowAlignment;
+
+        @com.aliyun.core.annotation.NameInMap("windowEnd")
+        private Long windowEnd;
+
+        @com.aliyun.core.annotation.NameInMap("windowStart")
+        private Long windowStart;
+
+        private PeriodCredit(Builder builder) {
+            this.available = builder.available;
+            this.base = builder.base;
+            this.canRecharge = builder.canRecharge;
+            this.packageBalance = builder.packageBalance;
+            this.pendingRecharge = builder.pendingRecharge;
+            this.periodType = builder.periodType;
+            this.rechargeContext = builder.rechargeContext;
+            this.timezone = builder.timezone;
+            this.totalUsed = builder.totalUsed;
+            this.usageStatus = builder.usageStatus;
+            this.windowAlignment = builder.windowAlignment;
+            this.windowEnd = builder.windowEnd;
+            this.windowStart = builder.windowStart;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static PeriodCredit create() {
+            return builder().build();
+        }
+
+        /**
+         * @return available
+         */
+        public String getAvailable() {
+            return this.available;
+        }
+
+        /**
+         * @return base
+         */
+        public Base getBase() {
+            return this.base;
+        }
+
+        /**
+         * @return canRecharge
+         */
+        public Boolean getCanRecharge() {
+            return this.canRecharge;
+        }
+
+        /**
+         * @return packageBalance
+         */
+        public PackageBalance getPackageBalance() {
+            return this.packageBalance;
+        }
+
+        /**
+         * @return pendingRecharge
+         */
+        public Boolean getPendingRecharge() {
+            return this.pendingRecharge;
+        }
+
+        /**
+         * @return periodType
+         */
+        public String getPeriodType() {
+            return this.periodType;
+        }
+
+        /**
+         * @return rechargeContext
+         */
+        public String getRechargeContext() {
+            return this.rechargeContext;
+        }
+
+        /**
+         * @return timezone
+         */
+        public String getTimezone() {
+            return this.timezone;
+        }
+
+        /**
+         * @return totalUsed
+         */
+        public String getTotalUsed() {
+            return this.totalUsed;
+        }
+
+        /**
+         * @return usageStatus
+         */
+        public String getUsageStatus() {
+            return this.usageStatus;
+        }
+
+        /**
+         * @return windowAlignment
+         */
+        public String getWindowAlignment() {
+            return this.windowAlignment;
+        }
+
+        /**
+         * @return windowEnd
+         */
+        public Long getWindowEnd() {
+            return this.windowEnd;
+        }
+
+        /**
+         * @return windowStart
+         */
+        public Long getWindowStart() {
+            return this.windowStart;
+        }
+
+        public static final class Builder {
+            private String available; 
+            private Base base; 
+            private Boolean canRecharge; 
+            private PackageBalance packageBalance; 
+            private Boolean pendingRecharge; 
+            private String periodType; 
+            private String rechargeContext; 
+            private String timezone; 
+            private String totalUsed; 
+            private String usageStatus; 
+            private String windowAlignment; 
+            private Long windowEnd; 
+            private Long windowStart; 
+
+            private Builder() {
+            } 
+
+            private Builder(PeriodCredit model) {
+                this.available = model.available;
+                this.base = model.base;
+                this.canRecharge = model.canRecharge;
+                this.packageBalance = model.packageBalance;
+                this.pendingRecharge = model.pendingRecharge;
+                this.periodType = model.periodType;
+                this.rechargeContext = model.rechargeContext;
+                this.timezone = model.timezone;
+                this.totalUsed = model.totalUsed;
+                this.usageStatus = model.usageStatus;
+                this.windowAlignment = model.windowAlignment;
+                this.windowEnd = model.windowEnd;
+                this.windowStart = model.windowStart;
+            } 
+
+            /**
+             * <p>The sum of the remaining base quota and the remaining top-up package quota for this rule, in credits. This field is not returned when it cannot be confirmed. A missing value does not indicate 0.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>11.6</p>
+             */
+            public Builder available(String available) {
+                this.available = available;
+                return this;
+            }
+
+            /**
+             * <p>The base quota and its usage for the current period, excluding the usage covered by the top-up package.</p>
+             */
+            public Builder base(Base base) {
+                this.base = base;
+                return this;
+            }
+
+            /**
+             * <p>Indicates whether the current gateway and binding are eligible for a top-up.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>true</p>
+             */
+            public Builder canRecharge(Boolean canRecharge) {
+                this.canRecharge = canRecharge;
+                return this;
+            }
+
+            /**
+             * <p>The configuration and usage of the top-up package for the current period. This field is not returned when there is no active package.</p>
+             */
+            public Builder packageBalance(PackageBalance packageBalance) {
+                this.packageBalance = packageBalance;
+                return this;
+            }
+
+            /**
+             * <p>Indicates whether the current top-up package has an accepted but unconfirmed top-up operation.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>false</p>
+             */
+            public Builder pendingRecharge(Boolean pendingRecharge) {
+                this.pendingRecharge = pendingRecharge;
+                return this;
+            }
+
+            /**
+             * <p>The period type. Valid values: day, week, and month.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>day</p>
+             */
+            public Builder periodType(String periodType) {
+                this.periodType = periodType;
+                return this;
+            }
+
+            /**
+             * <p>The verification value that identifies the current binding and metering period. Pass this value as is in the top-up request to lock the top-up target.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>opaque-window-context</p>
+             */
+            public Builder rechargeContext(String rechargeContext) {
+                this.rechargeContext = rechargeContext;
+                return this;
+            }
+
+            /**
+             * <p>The time zone used by the rule.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>UTC+8</p>
+             */
+            public Builder timezone(String timezone) {
+                this.timezone = timezone;
+                return this;
+            }
+
+            /**
+             * <p>The total amount of credits actually consumed in the current period, including the usage covered by the base quota and the top-up package, as well as the overage.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>88.4</p>
+             */
+            public Builder totalUsed(String totalUsed) {
+                this.totalUsed = totalUsed;
+                return this;
+            }
+
+            /**
+             * <p>The usage status. If the usage data is abnormal, such as a format error, Invalid is returned. In this case, available is not returned, and canRecharge is false. This field is not returned when the usage is normal.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Invalid</p>
+             */
+            public Builder usageStatus(String usageStatus) {
+                this.usageStatus = usageStatus;
+                return this;
+            }
+
+            /**
+             * <p>The window alignment method. Valid values: calendar (natural period), epoch (custom period).</p>
+             * 
+             * <strong>example:</strong>
+             * <p>calendar</p>
+             */
+            public Builder windowAlignment(String windowAlignment) {
+                this.windowAlignment = windowAlignment;
+                return this;
+            }
+
+            /**
+             * <p>The end time of the metering period. It is a UNIX timestamp in seconds. The top-up package expires at this time.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1797350400</p>
+             */
+            public Builder windowEnd(Long windowEnd) {
+                this.windowEnd = windowEnd;
+                return this;
+            }
+
+            /**
+             * <p>The start time of the metering period. It is a UNIX timestamp in seconds.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>1797264000</p>
+             */
+            public Builder windowStart(Long windowStart) {
+                this.windowStart = windowStart;
+                return this;
+            }
+
+            public PeriodCredit build() {
+                return new PeriodCredit(this);
+            } 
+
+        } 
+
+    }
+    /**
+     * 
+     * {@link GetGatewayQuotaRuleSubjectUsageResponseBody} extends {@link TeaModel}
+     *
+     * <p>GetGatewayQuotaRuleSubjectUsageResponseBody</p>
+     */
     public static class Data extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("cachedAmount")
         private Long cachedAmount;
@@ -719,6 +1388,9 @@ public class GetGatewayQuotaRuleSubjectUsageResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("overLimit")
         private Boolean overLimit;
 
+        @com.aliyun.core.annotation.NameInMap("periodCredit")
+        private PeriodCredit periodCredit;
+
         @com.aliyun.core.annotation.NameInMap("quotaDimension")
         private String quotaDimension;
 
@@ -743,6 +1415,7 @@ public class GetGatewayQuotaRuleSubjectUsageResponseBody extends TeaModel {
             this.outputAmount = builder.outputAmount;
             this.outputAmountDecimal = builder.outputAmountDecimal;
             this.overLimit = builder.overLimit;
+            this.periodCredit = builder.periodCredit;
             this.quotaDimension = builder.quotaDimension;
             this.subjectType = builder.subjectType;
             this.totalQuota = builder.totalQuota;
@@ -815,6 +1488,13 @@ public class GetGatewayQuotaRuleSubjectUsageResponseBody extends TeaModel {
         }
 
         /**
+         * @return periodCredit
+         */
+        public PeriodCredit getPeriodCredit() {
+            return this.periodCredit;
+        }
+
+        /**
          * @return quotaDimension
          */
         public String getQuotaDimension() {
@@ -858,6 +1538,7 @@ public class GetGatewayQuotaRuleSubjectUsageResponseBody extends TeaModel {
             private Long outputAmount; 
             private Double outputAmountDecimal; 
             private Boolean overLimit; 
+            private PeriodCredit periodCredit; 
             private String quotaDimension; 
             private String subjectType; 
             private Long totalQuota; 
@@ -876,6 +1557,7 @@ public class GetGatewayQuotaRuleSubjectUsageResponseBody extends TeaModel {
                 this.outputAmount = model.outputAmount;
                 this.outputAmountDecimal = model.outputAmountDecimal;
                 this.overLimit = model.overLimit;
+                this.periodCredit = model.periodCredit;
                 this.quotaDimension = model.quotaDimension;
                 this.subjectType = model.subjectType;
                 this.totalQuota = model.totalQuota;
@@ -884,7 +1566,7 @@ public class GetGatewayQuotaRuleSubjectUsageResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The total number of cached tokens consumed.</p>
+             * <p>The total consumption of cached tokens.</p>
              * 
              * <strong>example:</strong>
              * <p>20</p>
@@ -895,7 +1577,7 @@ public class GetGatewayQuotaRuleSubjectUsageResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The exact total cached consumption. Decimals are supported in credit scenarios.</p>
+             * <p>The exact total consumption of cached tokens. Decimals are supported in credit scenarios.</p>
              * 
              * <strong>example:</strong>
              * <p>20.5</p>
@@ -906,7 +1588,7 @@ public class GetGatewayQuotaRuleSubjectUsageResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The paginated consumption details.</p>
+             * <p>The pagination of usage details.</p>
              * 
              * <strong>example:</strong>
              * <p>{&quot;totalSize&quot;:100}</p>
@@ -917,7 +1599,7 @@ public class GetGatewayQuotaRuleSubjectUsageResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The total number of input tokens consumed.</p>
+             * <p>The total consumption of input tokens.</p>
              * 
              * <strong>example:</strong>
              * <p>300</p>
@@ -928,7 +1610,7 @@ public class GetGatewayQuotaRuleSubjectUsageResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The exact total input consumption. Decimals are supported in credit scenarios.</p>
+             * <p>The exact total consumption of input tokens. Decimals are supported in credit scenarios.</p>
              * 
              * <strong>example:</strong>
              * <p>300.5</p>
@@ -939,7 +1621,7 @@ public class GetGatewayQuotaRuleSubjectUsageResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The total number of output tokens consumed.</p>
+             * <p>The total consumption of output tokens.</p>
              * 
              * <strong>example:</strong>
              * <p>180</p>
@@ -950,7 +1632,7 @@ public class GetGatewayQuotaRuleSubjectUsageResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The exact total output consumption. Decimals are supported in credit scenarios.</p>
+             * <p>The exact total consumption of output tokens. Decimals are supported in credit scenarios.</p>
              * 
              * <strong>example:</strong>
              * <p>180.5</p>
@@ -961,7 +1643,7 @@ public class GetGatewayQuotaRuleSubjectUsageResponseBody extends TeaModel {
             }
 
             /**
-             * <p>Indicates whether the quota is exceeded.</p>
+             * <p>Indicates whether the limit is exceeded.</p>
              * 
              * <strong>example:</strong>
              * <p>false</p>
@@ -972,7 +1654,15 @@ public class GetGatewayQuotaRuleSubjectUsageResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The quota dimension. Valid values: token or credit.</p>
+             * <p>The current bound period credit usage and one-time top-up conditions. This field is not returned for token rules.</p>
+             */
+            public Builder periodCredit(PeriodCredit periodCredit) {
+                this.periodCredit = periodCredit;
+                return this;
+            }
+
+            /**
+             * <p>The quota dimension. Valid values: token, credit.</p>
              * 
              * <strong>example:</strong>
              * <p>token</p>
@@ -983,7 +1673,7 @@ public class GetGatewayQuotaRuleSubjectUsageResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The subject type. Valid values: consumer or consumer_group.</p>
+             * <p>The subject type. Valid values: consumer, consumer_group.</p>
              * 
              * <strong>example:</strong>
              * <p>consumer_group</p>

@@ -93,7 +93,7 @@ public class GetHttpApiResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The response status code. Ok is returned if the request succeeds.</p>
+         * <p>The response status code. Ok is returned if the request is successful.</p>
          * 
          * <strong>example:</strong>
          * <p>Ok</p>
@@ -123,7 +123,7 @@ public class GetHttpApiResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID used to track the call.</p>
+         * <p>The request ID used to track this call.</p>
          * 
          * <strong>example:</strong>
          * <p>8FA9BB94-915B-5299-A694-49FCC7F5DD00</p>

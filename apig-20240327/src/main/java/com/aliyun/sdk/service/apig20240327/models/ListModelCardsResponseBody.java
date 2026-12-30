@@ -93,7 +93,7 @@ public class ListModelCardsResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The response status code.</p>
+         * <p>The response status code. Returns Ok when the request is successful.</p>
          * 
          * <strong>example:</strong>
          * <p>Ok</p>
@@ -104,7 +104,7 @@ public class ListModelCardsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The response data.</p>
+         * <p>The response data, which contains the list of model cards.</p>
          */
         public Builder data(java.util.List<Data> data) {
             this.data = data;
@@ -112,7 +112,7 @@ public class ListModelCardsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The response message.</p>
+         * <p>The response message, used to describe the request processing result.</p>
          * 
          * <strong>example:</strong>
          * <p>success</p>
@@ -123,7 +123,7 @@ public class ListModelCardsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request ID.</p>
+         * <p>The request ID used to track the call.</p>
          * 
          * <strong>example:</strong>
          * <p>393E2630-DBE7-5221-AB35-9E740675491A</p>
@@ -205,7 +205,7 @@ public class ListModelCardsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Specifies /v1/chat/completions only when converting new Messages.</p>
+             * <p>Specify /v1/chat/completions only during the conversion of new Messages.</p>
              * 
              * <strong>example:</strong>
              * <p>/v1/chat/completions</p>
@@ -227,10 +227,10 @@ public class ListModelCardsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type identifier of the available paths record. The set of valid values is not declared in the API definition.</p>
+             * <p>The type identifier of this availablePaths record. The set of valid values is not declared in the API definition.</p>
              * 
              * <strong>example:</strong>
-             * <p>type-xxxxxxxx</p>
+             * <p>OpenAICompatible</p>
              */
             public Builder type(String type) {
                 this.type = type;
@@ -239,6 +239,243 @@ public class ListModelCardsResponseBody extends TeaModel {
 
             public AvailablePaths build() {
                 return new AvailablePaths(this);
+            } 
+
+        } 
+
+    }
+    /**
+     * 
+     * {@link ListModelCardsResponseBody} extends {@link TeaModel}
+     *
+     * <p>ListModelCardsResponseBody</p>
+     */
+    public static class MediaPricing extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("divisors")
+        private java.util.Map<String, Long> divisors;
+
+        @com.aliyun.core.annotation.NameInMap("kind")
+        private String kind;
+
+        @com.aliyun.core.annotation.NameInMap("labels")
+        private java.util.Map<String, String> labels;
+
+        @com.aliyun.core.annotation.NameInMap("metrics")
+        private java.util.Map<String, String> metrics;
+
+        @com.aliyun.core.annotation.NameInMap("mode")
+        private String mode;
+
+        @com.aliyun.core.annotation.NameInMap("note")
+        private String note;
+
+        @com.aliyun.core.annotation.NameInMap("sources")
+        private java.util.Map<String, String> sources;
+
+        @com.aliyun.core.annotation.NameInMap("tiers")
+        private java.util.List<String> tiers;
+
+        @com.aliyun.core.annotation.NameInMap("units")
+        private java.util.Map<String, String> units;
+
+        private MediaPricing(Builder builder) {
+            this.divisors = builder.divisors;
+            this.kind = builder.kind;
+            this.labels = builder.labels;
+            this.metrics = builder.metrics;
+            this.mode = builder.mode;
+            this.note = builder.note;
+            this.sources = builder.sources;
+            this.tiers = builder.tiers;
+            this.units = builder.units;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static MediaPricing create() {
+            return builder().build();
+        }
+
+        /**
+         * @return divisors
+         */
+        public java.util.Map<String, Long> getDivisors() {
+            return this.divisors;
+        }
+
+        /**
+         * @return kind
+         */
+        public String getKind() {
+            return this.kind;
+        }
+
+        /**
+         * @return labels
+         */
+        public java.util.Map<String, String> getLabels() {
+            return this.labels;
+        }
+
+        /**
+         * @return metrics
+         */
+        public java.util.Map<String, String> getMetrics() {
+            return this.metrics;
+        }
+
+        /**
+         * @return mode
+         */
+        public String getMode() {
+            return this.mode;
+        }
+
+        /**
+         * @return note
+         */
+        public String getNote() {
+            return this.note;
+        }
+
+        /**
+         * @return sources
+         */
+        public java.util.Map<String, String> getSources() {
+            return this.sources;
+        }
+
+        /**
+         * @return tiers
+         */
+        public java.util.List<String> getTiers() {
+            return this.tiers;
+        }
+
+        /**
+         * @return units
+         */
+        public java.util.Map<String, String> getUnits() {
+            return this.units;
+        }
+
+        public static final class Builder {
+            private java.util.Map<String, Long> divisors; 
+            private String kind; 
+            private java.util.Map<String, String> labels; 
+            private java.util.Map<String, String> metrics; 
+            private String mode; 
+            private String note; 
+            private java.util.Map<String, String> sources; 
+            private java.util.List<String> tiers; 
+            private java.util.Map<String, String> units; 
+
+            private Builder() {
+            } 
+
+            private Builder(MediaPricing model) {
+                this.divisors = model.divisors;
+                this.kind = model.kind;
+                this.labels = model.labels;
+                this.metrics = model.metrics;
+                this.mode = model.mode;
+                this.note = model.note;
+                this.sources = model.sources;
+                this.tiers = model.tiers;
+                this.units = model.units;
+            } 
+
+            /**
+             * <p>Divides the extracted usage by the corresponding divisor to obtain the billable quantity used to calculate credits. The default value is 1.</p>
+             */
+            public Builder divisors(java.util.Map<String, Long> divisors) {
+                this.divisors = divisors;
+                return this;
+            }
+
+            /**
+             * <p>The model type corresponding to the template. Valid values: image, video, audio, and text.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>image</p>
+             */
+            public Builder kind(String kind) {
+                this.kind = kind;
+                return this;
+            }
+
+            /**
+             * <p>The display names of the metrics.</p>
+             */
+            public Builder labels(java.util.Map<String, String> labels) {
+                this.labels = labels;
+                return this;
+            }
+
+            /**
+             * <p>The key is the metric name used when configuring usageWeights, and the value is the usage field path or extraction method.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>{&quot;output_images&quot;:&quot;image_count&quot;}</p>
+             */
+            public Builder metrics(java.util.Map<String, String> metrics) {
+                this.metrics = metrics;
+                return this;
+            }
+
+            /**
+             * <p>Valid values: sync for synchronous, async for asynchronous, and both for both modes. The actual available modes depend on the published endpoints.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>sync</p>
+             */
+            public Builder mode(String mode) {
+                this.mode = mode;
+                return this;
+            }
+
+            /**
+             * <p>The template description.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Billed by the number of generated images</p>
+             */
+            public Builder note(String note) {
+                this.note = note;
+                return this;
+            }
+
+            /**
+             * <p>The source description of the usage or tiers.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>{&quot;output_images&quot;:&quot;usage.image_count&quot;}</p>
+             */
+            public Builder sources(java.util.Map<String, String> sources) {
+                this.sources = sources;
+                return this;
+            }
+
+            /**
+             * <p>When tiers exist, metric name:tier is used as the unit price key, preserving the original case. When no tiers exist, only the metric name is used.</p>
+             */
+            public Builder tiers(java.util.List<String> tiers) {
+                this.tiers = tiers;
+                return this;
+            }
+
+            /**
+             * <p>The pricing units of the metrics.</p>
+             */
+            public Builder units(java.util.Map<String, String> units) {
+                this.units = units;
+                return this;
+            }
+
+            public MediaPricing build() {
+                return new MediaPricing(this);
             } 
 
         } 
@@ -287,7 +524,7 @@ public class ListModelCardsResponseBody extends TeaModel {
              * <p>The description text of the model card.</p>
              * 
              * <strong>example:</strong>
-             * <p>The sample description text of the model card</p>
+             * <p>Sample description text for this model card</p>
              */
             public Builder description(String description) {
                 this.description = description;
@@ -317,6 +554,9 @@ public class ListModelCardsResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("features")
         private java.util.Map<String, ?> features;
 
+        @com.aliyun.core.annotation.NameInMap("mediaPricing")
+        private MediaPricing mediaPricing;
+
         @com.aliyun.core.annotation.NameInMap("meta")
         private Meta meta;
 
@@ -343,6 +583,7 @@ public class ListModelCardsResponseBody extends TeaModel {
             this.availablePaths = builder.availablePaths;
             this.endpointSchemaVersion = builder.endpointSchemaVersion;
             this.features = builder.features;
+            this.mediaPricing = builder.mediaPricing;
             this.meta = builder.meta;
             this.modelName = builder.modelName;
             this.pricing = builder.pricing;
@@ -379,6 +620,13 @@ public class ListModelCardsResponseBody extends TeaModel {
          */
         public java.util.Map<String, ?> getFeatures() {
             return this.features;
+        }
+
+        /**
+         * @return mediaPricing
+         */
+        public MediaPricing getMediaPricing() {
+            return this.mediaPricing;
         }
 
         /**
@@ -434,6 +682,7 @@ public class ListModelCardsResponseBody extends TeaModel {
             private java.util.List<AvailablePaths> availablePaths; 
             private Integer endpointSchemaVersion; 
             private java.util.Map<String, ?> features; 
+            private MediaPricing mediaPricing; 
             private Meta meta; 
             private String modelName; 
             private java.util.Map<String, ?> pricing; 
@@ -449,6 +698,7 @@ public class ListModelCardsResponseBody extends TeaModel {
                 this.availablePaths = model.availablePaths;
                 this.endpointSchemaVersion = model.endpointSchemaVersion;
                 this.features = model.features;
+                this.mediaPricing = model.mediaPricing;
                 this.meta = model.meta;
                 this.modelName = model.modelName;
                 this.pricing = model.pricing;
@@ -459,7 +709,7 @@ public class ListModelCardsResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The list of available paths for the model card. Each element consists of the path and type members. The API definition does not specify the criteria for availability.</p>
+             * <p>The list of availablePaths for the model card. Each element consists of the path and type members. The API definition does not specify the criteria for availability.</p>
              */
             public Builder availablePaths(java.util.List<AvailablePaths> availablePaths) {
                 this.availablePaths = availablePaths;
@@ -467,7 +717,7 @@ public class ListModelCardsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The endpoint declaration version. The default value or 1 follows the original rules, and 2 uses the confirmed invocation method.</p>
+             * <p>The endpoint declaration version. A value of default or 1 follows the original rules, and 2 uses the confirmed invocation method.</p>
              * 
              * <strong>example:</strong>
              * <p>2</p>
@@ -489,7 +739,15 @@ public class ListModelCardsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The metadata container of the model card. The API definition in this document declares only the description member.</p>
+             * <p>The read-only pricing template. Omitted when no matching metering template is found.</p>
+             */
+            public Builder mediaPricing(MediaPricing mediaPricing) {
+                this.mediaPricing = mediaPricing;
+                return this;
+            }
+
+            /**
+             * <p>The metadata container of the model card. The API definition in this document only declares the description member.</p>
              */
             public Builder meta(Meta meta) {
                 this.meta = meta;
@@ -497,7 +755,7 @@ public class ListModelCardsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The model name.</p>
+             * <p>The model name, such as qwen-plus.</p>
              * 
              * <strong>example:</strong>
              * <p>qwen-plus</p>
@@ -508,7 +766,7 @@ public class ListModelCardsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The pricing information of the model card. This is a key-value pair mapping structure. The set of keys and the billing criteria are not declared in the API definition.</p>
+             * <p>The pricing information of the model card. This is a key-value pair mapping structure. The set of keys and billing criteria are not declared in the API definition.</p>
              * 
              * <strong>example:</strong>
              * <p>{&quot;input&quot;:0.004,&quot;output&quot;:0.012}</p>
@@ -519,7 +777,7 @@ public class ListModelCardsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The default credits unit price per million tokens, grouped by CNY and USD. The unit price for a new model card is previewed in this currency only when modelCardDualCurrencyPricingEnabled returned by GetGateway is true and modelCardDefaultCurrency is present. Unquoted items are omitted, and 0 indicates free of charge.</p>
+             * <p>The default credits unit price per million tokens, grouped by CNY and USD. The unit price for a new model card is previewed in this currency only when modelCardDualCurrencyPricingEnabled returned by GetGateway is true and modelCardDefaultCurrency is present. Unquoted items are omitted, and 0 indicates free.</p>
              */
             public Builder pricingPerMillionTokens(java.util.Map<String, DataPricingPerMillionTokensValue> pricingPerMillionTokens) {
                 this.pricingPerMillionTokens = pricingPerMillionTokens;
@@ -530,7 +788,7 @@ public class ListModelCardsResponseBody extends TeaModel {
              * <p>The model provider identifier corresponding to the model card.</p>
              * 
              * <strong>example:</strong>
-             * <p>provider-xxxxxxxx</p>
+             * <p>qwen</p>
              */
             public Builder provider(String provider) {
                 this.provider = provider;
@@ -549,7 +807,7 @@ public class ListModelCardsResponseBody extends TeaModel {
              * <p>The source identifier of the model card. The set of valid values is not declared in the API definition.</p>
              * 
              * <strong>example:</strong>
-             * <p>source-xxxxxxxx</p>
+             * <p>user</p>
              */
             public Builder source(String source) {
                 this.source = source;

@@ -73,7 +73,7 @@ public class ListModelCardsRequest extends Request {
         } 
 
         /**
-         * <p>The target gateway ID.</p>
+         * <p>The target gateway ID. Specifies the gateway for which to query model cards.</p>
          * 
          * <strong>example:</strong>
          * <p>gw-example01</p>
@@ -88,7 +88,7 @@ public class ListModelCardsRequest extends Request {
          * <p>The model provider identifier, used to filter model cards by model provider.</p>
          * 
          * <strong>example:</strong>
-         * <p>provider-xxxxxxxx</p>
+         * <p>qwen</p>
          */
         public Builder provider(String provider) {
             this.putQueryParameter("provider", provider);

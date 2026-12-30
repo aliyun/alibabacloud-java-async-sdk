@@ -298,6 +298,9 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Converts a specified pay-as-you-go gateway to a subscription gateway in place. The conversion is fixed for one month and auto-renewal is disabled. A successful response only indicates that the order has been accepted. Payment and fulfillment are completed asynchronously.</p>
+     * 
      * @param request the request parameters of ChangeGatewayChargeType  ChangeGatewayChargeTypeRequest
      * @return ChangeGatewayChargeTypeResponse
      */
@@ -375,7 +378,8 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Performs model creation for a model card under an existing model provider of a specified AI gateway instance. The target gateway must exist, belong to the current account, and be of the AI gateway type. The modelProvider parameter must reference an existing model provider in the gateway. The modelName must be unique within the same AI gateway instance and the same model provider. You can create up to 1,000 model cards for a single gateway instance. The credit parameter currently supports only the fixed type, and the billing unit is Credits per million tokens. If this parameter is not specified, the type defaults to fixed and all costs default to 0. Each item in availablePaths must include both path and type.</p>
+     * <p>Creates a model card for model creation under an existing model provider of a specified AI gateway instance. The target gateway must exist, belong to the current account, and be of the AI gateway type. The modelProvider parameter must reference an existing model provider in the gateway.
+     * The modelName must be unique within the same AI gateway instance and model provider. A single gateway instance supports up to 1,000 model cards. The credit parameter currently supports only the fixed type, and the billing unit is Credits per million tokens. If this parameter is not specified, the type defaults to fixed and all costs default to 0. Each item in availablePaths must include both path and type.</p>
      * 
      * @param request the request parameters of CreateAiModelCard  CreateAiModelCardRequest
      * @return CreateAiModelCardResponse
@@ -431,6 +435,9 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Confirm the pricing template from ListModelCards by using the provider and model name of the model source. When configuring multimodal unit prices for a dedicated Professional AI gateway, commit itemized unit prices in meta.usageWeights and explicitly set the three token unit prices for credit to 0 to avoid using the default catalog prices. The current DPI engine version must be 2.1.30 or later.</p>
+     * 
      * @param request the request parameters of CreateAiModelSourceModel  CreateAiModelSourceModelRequest
      * @return CreateAiModelSourceModelResponse
      */
@@ -1851,6 +1858,9 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <p>View the pricing template of the current model from mediaPricing and read the instance unit price from meta.usageWeights. Retain the required meta fields when updating. mediaPricing is for query purposes only.</p>
+     * 
      * @param request the request parameters of GetAiModelCard  GetAiModelCardRequest
      * @return GetAiModelCardResponse
      */
@@ -1926,6 +1936,9 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Reads the unit price from meta.usageWeights. Queries ListModelCards by using modelProvider and the model name to obtain the standard template. If meta.mediaTemplate is bound, this template name is used. A pricingStatus of Ready indicates that the price of the current version is synchronized.</p>
+     * 
      * @param request the request parameters of GetAiModelSourceModel  GetAiModelSourceModelRequest
      * @return GetAiModelSourceModelResponse
      */
@@ -2278,8 +2291,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>This operation retrieves the usage details of a specific consumption subject under a quota rule. Note that this operation takes effect only for AI gateways of a version later than 2.1.19.
-     * Before you begin: Make sure that the target gateway has enabled the Simple Log Service (SLS) log delivery feature by calling UpdateGatewayFeature(name=log-config, value={&quot;enable&quot;:true}). Otherwise, the CloudProductInactive.LogDeliveryNotEnabled error is returned.</p>
+     * <p>This operation retrieves the usage details of a specific consumption subject under a quota rule. Note that this operation takes effect only for AI gateways of a version later than 2.1.19. Prerequisites: Before you call this operation, make sure that Simple Log Service (SLS) log delivery is enabled for the target gateway by calling UpdateGatewayFeature(name=log-config, value={&quot;enable&quot;:true}). Otherwise, the CloudProductInactive.LogDeliveryNotEnabled error is returned.</p>
      * 
      * @param request the request parameters of GetGatewayQuotaRuleSubjectUsage  GetGatewayQuotaRuleSubjectUsageRequest
      * @return GetGatewayQuotaRuleSubjectUsageResponse
@@ -3047,6 +3059,9 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <p>For each card in the list, mediaPricing provides metrics and optional tiers, while meta.usageWeights returns the configured itemized unit prices.</p>
+     * 
      * @param request the request parameters of ListAiModelCards  ListAiModelCardsRequest
      * @return ListAiModelCardsResponse
      */
@@ -3083,6 +3098,9 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Reads the configured itemized unit prices from the meta.usageWeights of each model card in the source. When pricingStatus is Pending, the prices are not yet synchronized. Use the version of the card when updating.</p>
+     * 
      * @param request the request parameters of ListAiModelSourceModels  ListAiModelSourceModelsRequest
      * @return ListAiModelSourceModelsResponse
      */
@@ -3511,6 +3529,27 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
+     * <p>Paginates results in descending order of operation time and record ID. The current add-on package retains all original operations when the cycle is reset. Original package records are not returned after a natural cycle transition or rebinding. An empty page is returned if no package currently exists.</p>
+     * 
+     * @param request the request parameters of ListGatewayQuotaRuleSubjectPackageOperations  ListGatewayQuotaRuleSubjectPackageOperationsRequest
+     * @return ListGatewayQuotaRuleSubjectPackageOperationsResponse
+     */
+    @Override
+    public CompletableFuture<ListGatewayQuotaRuleSubjectPackageOperationsResponse> listGatewayQuotaRuleSubjectPackageOperations(ListGatewayQuotaRuleSubjectPackageOperationsRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("ListGatewayQuotaRuleSubjectPackageOperations").setMethod(HttpMethod.GET).setPathRegex("/v1/gateways/{gatewayId}/quota-rules/{ruleId}/subjects/{subjectId}/package-operations").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(ListGatewayQuotaRuleSubjectPackageOperationsResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<ListGatewayQuotaRuleSubjectPackageOperationsResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * <b>description</b> :
      * <p>Queries the FinOps quota rules associated with a gateway.</p>
      * 
      * @param request the request parameters of ListGatewayQuotaRules  ListGatewayQuotaRulesRequest
@@ -3625,7 +3664,7 @@ public final class DefaultAsyncClient implements AsyncClient {
 
     /**
      * <b>description</b> :
-     * <p>Queries the list of API operations for a specified HTTP API. Supports filtering by request method, path prefix, and API operation name, and returns pagination information.</p>
+     * <p>Queries the API operations of a specified HTTP API. Supports filtering by request method, path prefix, and API operation name, and returns pagination information.</p>
      * 
      * @param request the request parameters of ListHttpApiOperations  ListHttpApiOperationsRequest
      * @return ListHttpApiOperationsResponse
@@ -3810,6 +3849,9 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Queries a list of model cards and returns the model name, provider identifier, source identifier, feature configuration, pricing information, available paths, and snapshots for each card. Supports filtering by model provider and gateway.</p>
+     * 
      * @param request the request parameters of ListModelCards  ListModelCardsRequest
      * @return ListModelCardsResponse
      */
@@ -4425,6 +4467,27 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Adds quota only to the currently valid credit binding. Direct recharge example: {&quot;amount&quot;:&quot;20&quot;,&quot;clientToken&quot;:&quot;recharge-uuid-001&quot;}. Example for binding and period restriction during query: {&quot;amount&quot;:&quot;20&quot;,&quot;clientToken&quot;:&quot;recharge-uuid-002&quot;,&quot;rechargeContext&quot;:&quot;opaque-window-context&quot;}. Replace the example validation values with actual query values. If no validation value is provided and the period has expired or the binding has changed upon initial acceptance, the quota is added to the valid target at the time of acceptance. If a timeout occurs, retry with the original parameters and the original clientToken. A single accepted recharge increases the quota only once.</p>
+     * 
+     * @param request the request parameters of RechargeGatewayQuotaRuleSubjectPackage  RechargeGatewayQuotaRuleSubjectPackageRequest
+     * @return RechargeGatewayQuotaRuleSubjectPackageResponse
+     */
+    @Override
+    public CompletableFuture<RechargeGatewayQuotaRuleSubjectPackageResponse> rechargeGatewayQuotaRuleSubjectPackage(RechargeGatewayQuotaRuleSubjectPackageRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RESTFUL).setAction("RechargeGatewayQuotaRuleSubjectPackage").setMethod(HttpMethod.POST).setPathRegex("/v1/gateways/{gatewayId}/quota-rules/{ruleId}/subjects/{subjectId}/package-recharges").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(RechargeGatewayQuotaRuleSubjectPackageResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<RechargeGatewayQuotaRuleSubjectPackageResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
      * @param request the request parameters of RefreshPluginOAuthCode  RefreshPluginOAuthCodeRequest
      * @return RefreshPluginOAuthCodeResponse
      */
@@ -4758,6 +4821,9 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <p>This operation completely replaces the model card configuration. Before updating, call GetAiModelCard to retain the meta, features, and availablePaths that are still in use. Omitting meta clears the original multimodal unit prices and custom rules. When using meta.usageWeights, set the three token unit prices in credit to 0.</p>
+     * 
      * @param request the request parameters of UpdateAiModelCard  UpdateAiModelCardRequest
      * @return UpdateAiModelCardResponse
      */
@@ -4812,6 +4878,9 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Use the version returned by GetAiModelSourceModel as expectedVersion. If meta is omitted, the original value is retained. If meta is submitted, it is replaced entirely. When adjusting prices, retain other metadata and custom rules, and confirm the synchronization status through pricingStatus.</p>
+     * 
      * @param request the request parameters of UpdateAiModelSourceModel  UpdateAiModelSourceModelRequest
      * @return UpdateAiModelSourceModelResponse
      */
@@ -5020,6 +5089,9 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * <b>description</b> :
+     * <p>Updates the feature parameters of a specified gateway. You can specify the feature parameter to modify by its name and set its value.</p>
+     * 
      * @param request the request parameters of UpdateGatewayFeature  UpdateGatewayFeatureRequest
      * @return UpdateGatewayFeatureResponse
      */

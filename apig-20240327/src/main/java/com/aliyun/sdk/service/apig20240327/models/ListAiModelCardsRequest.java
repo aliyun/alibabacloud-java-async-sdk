@@ -102,7 +102,7 @@ public class ListAiModelCardsRequest extends Request {
         } 
 
         /**
-         * <p>The ID of the AI gateway instance. The target instance must exist, belong to the current account, and be of the AI gateway type.</p>
+         * <p>The ID of the AI target instance. The specified instance must exist, belong to the current account, and be an AI target instance.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -127,7 +127,7 @@ public class ListAiModelCardsRequest extends Request {
         }
 
         /**
-         * <p>The page number. Default value: 1. The value must be greater than or equal to 1.</p>
+         * <p>The page number. Default value: 1. Valid values: greater than or equal to 1.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>

@@ -81,6 +81,9 @@ public class HttpApiDeployConfig extends TeaModel {
     @com.aliyun.core.annotation.NameInMap("systemModelTiers")
     private java.util.List<String> systemModelTiers;
 
+    @com.aliyun.core.annotation.NameInMap("taskDifficultyRouting")
+    private TaskDifficultyRouting taskDifficultyRouting;
+
     @com.aliyun.core.annotation.NameInMap("taskScenarioRouting")
     private TaskScenarioRouting taskScenarioRouting;
 
@@ -106,6 +109,7 @@ public class HttpApiDeployConfig extends TeaModel {
         this.serviceConfigs = builder.serviceConfigs;
         this.subDomains = builder.subDomains;
         this.systemModelTiers = builder.systemModelTiers;
+        this.taskDifficultyRouting = builder.taskDifficultyRouting;
         this.taskScenarioRouting = builder.taskScenarioRouting;
     }
 
@@ -269,6 +273,13 @@ public class HttpApiDeployConfig extends TeaModel {
     }
 
     /**
+     * @return taskDifficultyRouting
+     */
+    public TaskDifficultyRouting getTaskDifficultyRouting() {
+        return this.taskDifficultyRouting;
+    }
+
+    /**
      * @return taskScenarioRouting
      */
     public TaskScenarioRouting getTaskScenarioRouting() {
@@ -297,6 +308,7 @@ public class HttpApiDeployConfig extends TeaModel {
         private java.util.List<ServiceConfigs> serviceConfigs; 
         private java.util.List<SubDomains> subDomains; 
         private java.util.List<String> systemModelTiers; 
+        private TaskDifficultyRouting taskDifficultyRouting; 
         private TaskScenarioRouting taskScenarioRouting; 
 
         private Builder() {
@@ -324,6 +336,7 @@ public class HttpApiDeployConfig extends TeaModel {
             this.serviceConfigs = model.serviceConfigs;
             this.subDomains = model.subDomains;
             this.systemModelTiers = model.systemModelTiers;
+            this.taskDifficultyRouting = model.taskDifficultyRouting;
             this.taskScenarioRouting = model.taskScenarioRouting;
         } 
 
@@ -339,7 +352,7 @@ public class HttpApiDeployConfig extends TeaModel {
         }
 
         /**
-         * <p>Specifies whether to automatically deploy.</p>
+         * <p>Specifies whether to deploy automatically.</p>
          * 
          * <strong>example:</strong>
          * <p>true</p>
@@ -377,7 +390,7 @@ public class HttpApiDeployConfig extends TeaModel {
         }
 
         /**
-         * <p>The list of custom domain information.</p>
+         * <p>The list of custom domain content.</p>
          */
         public Builder customDomainInfos(java.util.List<CustomDomainInfos> customDomainInfos) {
             this.customDomainInfos = customDomainInfos;
@@ -385,7 +398,7 @@ public class HttpApiDeployConfig extends TeaModel {
         }
 
         /**
-         * <p>The fixed dynamic forwarding and ExtProc combination. For REST APIs, submit in the deployConfigs of the operation. For ModelAPIs, submit in the deployConfigs of the API. When creating either, you must submit both gatewayId and dfpConfig.serviceId in the same configuration item. The server verifies that the gateway and service belong to the same entity and determines the default environment and backend. GetHttpApiOperation, ListHttpApiOperations, GetHttpApi, and ListHttpApis return the entire object only when the corresponding resource is precisely mounted with the current gateway-bound plugin. This field is not supported for API-level configurations of standard HTTP APIs.</p>
+         * <p>The combination of fixed dynamic forwarding and ExtProc. For REST APIs, this is submitted in the deployConfigs of the operation. For ModelAPIs, this is submitted in the deployConfigs of the API. When creating either, both gatewayId and dfpConfig.serviceId must be submitted in the same configuration item. The server verifies that the gateway and service belong to the same entity and determines the default environment and backend. GetHttpApiOperation, ListHttpApiOperations, GetHttpApi, and ListHttpApis return the entire object only when the corresponding resource is precisely mounted with the plugin bound to the current gateway. API-level configurations for standard HTTP APIs do not support this field.</p>
          */
         public Builder dfpConfig(DfpConfig dfpConfig) {
             this.dfpConfig = dfpConfig;
@@ -477,7 +490,7 @@ public class HttpApiDeployConfig extends TeaModel {
         }
 
         /**
-         * <p>The current online routing mode for REST APIs. ordinary indicates operation-by-operation routing, and compressed indicates a single prefix route for the API. This field is not returned for non-REST APIs.</p>
+         * <p>The current online routing mode for REST APIs. ordinary indicates operation-by-operation routing, and compressed indicates single-prefix routing for the API. This field is not returned for non-REST APIs.</p>
          * 
          * <strong>example:</strong>
          * <p>ordinary</p>
@@ -512,7 +525,7 @@ public class HttpApiDeployConfig extends TeaModel {
         }
 
         /**
-         * <p>The explicitly enabled gateway system model capability tiers. This takes effect only when the publish scenario is AiAutoRouter. Valid values: economy, standard, and premium. An explicitly empty array indicates that no system models are enabled.</p>
+         * <p>The collection of explicitly enabled gateway system model capability tiers. This takes effect only when the publish scenario is AiAutoRouter. Valid values: economy, standard, and premium. An explicitly empty array indicates that no system models are enabled.</p>
          * 
          * <strong>example:</strong>
          * <p>[&quot;economy&quot;,&quot;standard&quot;,&quot;premium&quot;]</p>
@@ -523,7 +536,15 @@ public class HttpApiDeployConfig extends TeaModel {
         }
 
         /**
-         * <p>The task scenario routing configuration. Includes up to 10 customer categories and one required fallback model.</p>
+         * <p>The three-tier target configuration by task difficulty. This applies only to dedicated instances that support this capability and have only Chat enabled. If the entire item is omitted during an update, the original configuration is retained.</p>
+         */
+        public Builder taskDifficultyRouting(TaskDifficultyRouting taskDifficultyRouting) {
+            this.taskDifficultyRouting = taskDifficultyRouting;
+            return this;
+        }
+
+        /**
+         * <p>The routing configuration by task scenario. This includes up to 10 customer categories and one required fallback model.</p>
          */
         public Builder taskScenarioRouting(TaskScenarioRouting taskScenarioRouting) {
             this.taskScenarioRouting = taskScenarioRouting;
@@ -681,7 +702,7 @@ public class HttpApiDeployConfig extends TeaModel {
             } 
 
             /**
-             * <p>The imported ExtProc gRPC service ID. Required when creating a REST operation or ModelAPI. Must match the service currently bound to the resource during updates.</p>
+             * <p>The imported ExtProc gRPC service ID. This is required when creating a REST operation or ModelAPI. During an update, it must match the service currently bound to the resource.</p>
              * 
              * <strong>example:</strong>
              * <p>svc-cr8k0udlhtgt80sh7png</p>
@@ -1117,7 +1138,7 @@ public class HttpApiDeployConfig extends TeaModel {
             } 
 
             /**
-             * <p>The capability tier for intelligent routing candidates. Specify only when the publish scenario is AiAutoRouter. Valid values: economy, standard, and premium.</p>
+             * <p>The capability tier for intelligent routing candidates. Specify this only when the publish scenario is AiAutoRouter. Valid values: economy, standard, and premium.</p>
              * 
              * <strong>example:</strong>
              * <p>standard</p>

@@ -146,7 +146,7 @@ public class UpdateAiModelCardRequest extends Request {
         } 
 
         /**
-         * <p>The ID of the model card to update. This ID is returned by the model creation card operation, and the format starts with mc-.</p>
+         * <p>The ID of the model card to update. This ID is returned by the model creation operation, and the format starts with mc-.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>
@@ -159,7 +159,7 @@ public class UpdateAiModelCardRequest extends Request {
         }
 
         /**
-         * <p>The list of invocation paths supported by the model. Each item must contain both path and type. During an update, the entire list is overwritten.</p>
+         * <p>The list of invocation paths supported by the model. Each item must include both path and type. The entire list is overwritten during an update.</p>
          */
         public Builder availablePaths(java.util.List<AvailablePaths> availablePaths) {
             this.putBodyParameter("availablePaths", availablePaths);
@@ -168,7 +168,7 @@ public class UpdateAiModelCardRequest extends Request {
         }
 
         /**
-         * <p>The credit billing information of the model. Currently, only the fixed type is supported, and the fee unit is Credits per million tokens. If not specified, all fees default to 0.</p>
+         * <p>The credit billing information of the model. Currently, only the fixed type is supported, and the billing unit is credits per million tokens. If not specified, all fees default to 0.</p>
          */
         public Builder credit(Credit credit) {
             this.putBodyParameter("credit", credit);
@@ -177,7 +177,7 @@ public class UpdateAiModelCardRequest extends Request {
         }
 
         /**
-         * <p>The model capability switches. The keys must be model capability names supported by the API gateway, and the values are Boolean values.</p>
+         * <p>The model capability switches. The keys must be the names of model capabilities supported by the API gateway, and the values are Boolean.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;functionCalling&quot;:true,&quot;toolChoice&quot;:true,&quot;promptCaching&quot;:false}</p>
@@ -283,7 +283,7 @@ public class UpdateAiModelCardRequest extends Request {
             } 
 
             /**
-             * <p>The model invocation path, which is up to 2,048 characters in length.</p>
+             * <p>The model invocation path, up to 2,048 characters in length.</p>
              * 
              * <strong>example:</strong>
              * <p>/v1/chat/completions</p>
@@ -294,7 +294,7 @@ public class UpdateAiModelCardRequest extends Request {
             }
 
             /**
-             * <p>The protocol type corresponding to the path, which is up to 64 characters in length.</p>
+             * <p>The protocol type corresponding to the path, up to 64 characters in length.</p>
              * 
              * <strong>example:</strong>
              * <p>OpenAICompatible</p>
@@ -390,7 +390,7 @@ public class UpdateAiModelCardRequest extends Request {
             } 
 
             /**
-             * <p>The cache hit token fee, in Credits per million tokens. The value must be greater than or equal to 0. If not specified, the default value is 0.</p>
+             * <p>The cache hit token fee, in credits per million tokens. The value must be greater than or equal to 0. If not specified, the default value is 0.</p>
              * 
              * <strong>example:</strong>
              * <p>0.5</p>
@@ -401,7 +401,7 @@ public class UpdateAiModelCardRequest extends Request {
             }
 
             /**
-             * <p>The input token fee, in Credits per million tokens. The value must be greater than or equal to 0. If not specified, the default value is 0.</p>
+             * <p>The input token fee, in credits per million tokens. The value must be greater than or equal to 0. If not specified, the default value is 0.</p>
              * 
              * <strong>example:</strong>
              * <p>1.5</p>
@@ -412,7 +412,7 @@ public class UpdateAiModelCardRequest extends Request {
             }
 
             /**
-             * <p>The output token fee, in Credits per million tokens. The value must be greater than or equal to 0. If not specified, the default value is 0.</p>
+             * <p>The output token fee, in credits per million tokens. The value must be greater than or equal to 0. If not specified, the default value is 0.</p>
              * 
              * <strong>example:</strong>
              * <p>3</p>
@@ -446,6 +446,132 @@ public class UpdateAiModelCardRequest extends Request {
      *
      * <p>UpdateAiModelCardRequest</p>
      */
+    public static class MediaMetering extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("labels")
+        private java.util.Map<String, String> labels;
+
+        @com.aliyun.core.annotation.NameInMap("program")
+        private java.util.Map<String, ?> program;
+
+        @com.aliyun.core.annotation.NameInMap("tiers")
+        private java.util.List<String> tiers;
+
+        @com.aliyun.core.annotation.NameInMap("units")
+        private java.util.Map<String, String> units;
+
+        private MediaMetering(Builder builder) {
+            this.labels = builder.labels;
+            this.program = builder.program;
+            this.tiers = builder.tiers;
+            this.units = builder.units;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static MediaMetering create() {
+            return builder().build();
+        }
+
+        /**
+         * @return labels
+         */
+        public java.util.Map<String, String> getLabels() {
+            return this.labels;
+        }
+
+        /**
+         * @return program
+         */
+        public java.util.Map<String, ?> getProgram() {
+            return this.program;
+        }
+
+        /**
+         * @return tiers
+         */
+        public java.util.List<String> getTiers() {
+            return this.tiers;
+        }
+
+        /**
+         * @return units
+         */
+        public java.util.Map<String, String> getUnits() {
+            return this.units;
+        }
+
+        public static final class Builder {
+            private java.util.Map<String, String> labels; 
+            private java.util.Map<String, ?> program; 
+            private java.util.List<String> tiers; 
+            private java.util.Map<String, String> units; 
+
+            private Builder() {
+            } 
+
+            private Builder(MediaMetering model) {
+                this.labels = model.labels;
+                this.program = model.program;
+                this.tiers = model.tiers;
+                this.units = model.units;
+            } 
+
+            /**
+             * <p>The display name of each metering metric. The keys must match the metric names in dimensions.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>{&quot;pages&quot;:&quot;页数&quot;}</p>
+             */
+            public Builder labels(java.util.Map<String, String> labels) {
+                this.labels = labels;
+                return this;
+            }
+
+            /**
+             * <p>The JSON object submitted to retain the original field names and nested structure of the rules. strategy specifies the reservation method, and dimensions defines the actual usage actual and the on-demand estimated usage estimate by metric. For fixed reservation, use fixed_micros, in millionths of a credit.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>{&quot;strategy&quot;:&quot;fixed&quot;,&quot;fixed_micros&quot;:1000000,&quot;dimensions&quot;:{&quot;pages&quot;:{&quot;actual&quot;:{&quot;op&quot;:&quot;count&quot;,&quot;path&quot;:&quot;output.pages&quot;}}}}</p>
+             */
+            public Builder program(java.util.Map<String, ?> program) {
+                this.program = program;
+                return this;
+            }
+
+            /**
+             * <p>The custom pricing tiers. Omit this field if no tiers are used.</p>
+             */
+            public Builder tiers(java.util.List<String> tiers) {
+                this.tiers = tiers;
+                return this;
+            }
+
+            /**
+             * <p>The billing unit of each metering metric. The keys must match the metric names in dimensions.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>{&quot;pages&quot;:&quot;页&quot;}</p>
+             */
+            public Builder units(java.util.Map<String, String> units) {
+                this.units = units;
+                return this;
+            }
+
+            public MediaMetering build() {
+                return new MediaMetering(this);
+            } 
+
+        } 
+
+    }
+    /**
+     * 
+     * {@link UpdateAiModelCardRequest} extends {@link TeaModel}
+     *
+     * <p>UpdateAiModelCardRequest</p>
+     */
     public static class Meta extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("maxInputTokens")
         private Long maxInputTokens;
@@ -456,18 +582,30 @@ public class UpdateAiModelCardRequest extends Request {
         @com.aliyun.core.annotation.NameInMap("maxTokens")
         private Long maxTokens;
 
+        @com.aliyun.core.annotation.NameInMap("mediaMetering")
+        private MediaMetering mediaMetering;
+
+        @com.aliyun.core.annotation.NameInMap("mediaTemplate")
+        private String mediaTemplate;
+
         @com.aliyun.core.annotation.NameInMap("supportedInputModalities")
         private java.util.List<String> supportedInputModalities;
 
         @com.aliyun.core.annotation.NameInMap("supportedOutputModalities")
         private java.util.List<String> supportedOutputModalities;
 
+        @com.aliyun.core.annotation.NameInMap("usageWeights")
+        private java.util.Map<String, Long> usageWeights;
+
         private Meta(Builder builder) {
             this.maxInputTokens = builder.maxInputTokens;
             this.maxOutputTokens = builder.maxOutputTokens;
             this.maxTokens = builder.maxTokens;
+            this.mediaMetering = builder.mediaMetering;
+            this.mediaTemplate = builder.mediaTemplate;
             this.supportedInputModalities = builder.supportedInputModalities;
             this.supportedOutputModalities = builder.supportedOutputModalities;
+            this.usageWeights = builder.usageWeights;
         }
 
         public static Builder builder() {
@@ -500,6 +638,20 @@ public class UpdateAiModelCardRequest extends Request {
         }
 
         /**
+         * @return mediaMetering
+         */
+        public MediaMetering getMediaMetering() {
+            return this.mediaMetering;
+        }
+
+        /**
+         * @return mediaTemplate
+         */
+        public String getMediaTemplate() {
+            return this.mediaTemplate;
+        }
+
+        /**
          * @return supportedInputModalities
          */
         public java.util.List<String> getSupportedInputModalities() {
@@ -513,12 +665,22 @@ public class UpdateAiModelCardRequest extends Request {
             return this.supportedOutputModalities;
         }
 
+        /**
+         * @return usageWeights
+         */
+        public java.util.Map<String, Long> getUsageWeights() {
+            return this.usageWeights;
+        }
+
         public static final class Builder {
             private Long maxInputTokens; 
             private Long maxOutputTokens; 
             private Long maxTokens; 
+            private MediaMetering mediaMetering; 
+            private String mediaTemplate; 
             private java.util.List<String> supportedInputModalities; 
             private java.util.List<String> supportedOutputModalities; 
+            private java.util.Map<String, Long> usageWeights; 
 
             private Builder() {
             } 
@@ -527,8 +689,11 @@ public class UpdateAiModelCardRequest extends Request {
                 this.maxInputTokens = model.maxInputTokens;
                 this.maxOutputTokens = model.maxOutputTokens;
                 this.maxTokens = model.maxTokens;
+                this.mediaMetering = model.mediaMetering;
+                this.mediaTemplate = model.mediaTemplate;
                 this.supportedInputModalities = model.supportedInputModalities;
                 this.supportedOutputModalities = model.supportedOutputModalities;
+                this.usageWeights = model.usageWeights;
             } 
 
             /**
@@ -565,6 +730,25 @@ public class UpdateAiModelCardRequest extends Request {
             }
 
             /**
+             * <p>The custom metering rules for out-of-catalog models. Both mediaTemplate and usageWeights must be configured.</p>
+             */
+            public Builder mediaMetering(MediaMetering mediaMetering) {
+                this.mediaMetering = mediaMetering;
+                return this;
+            }
+
+            /**
+             * <p>The standard model name from the same provider reused for out-of-catalog models. Use it together with usageWeights. Omit this field for standard models.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>wan2.7-image-pro</p>
+             */
+            public Builder mediaTemplate(String mediaTemplate) {
+                this.mediaTemplate = mediaTemplate;
+                return this;
+            }
+
+            /**
              * <p>The list of input modalities supported by the model. It can contain up to 16 items, and each item cannot be empty.</p>
              */
             public Builder supportedInputModalities(java.util.List<String> supportedInputModalities) {
@@ -577,6 +761,17 @@ public class UpdateAiModelCardRequest extends Request {
              */
             public Builder supportedOutputModalities(java.util.List<String> supportedOutputModalities) {
                 this.supportedOutputModalities = supportedOutputModalities;
+                return this;
+            }
+
+            /**
+             * <p>The itemized unit prices. The key is the metric name or metric name:tier, and the value is an integer from 0 to 1000000000000, in millionths of a credit.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>{&quot;output_images&quot;:500000}</p>
+             */
+            public Builder usageWeights(java.util.Map<String, Long> usageWeights) {
+                this.usageWeights = usageWeights;
                 return this;
             }
 

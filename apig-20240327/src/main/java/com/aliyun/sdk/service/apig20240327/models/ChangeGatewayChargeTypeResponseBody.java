@@ -80,7 +80,7 @@ public class ChangeGatewayChargeTypeResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The response code.</p>
+         * <p>The response code. Ok is returned if the request is successful.</p>
          * 
          * <strong>example:</strong>
          * <p>Ok</p>
@@ -91,7 +91,7 @@ public class ChangeGatewayChargeTypeResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The response message.</p>
+         * <p>The response message, which describes the request processing result.</p>
          * 
          * <strong>example:</strong>
          * <p>success</p>
@@ -102,7 +102,7 @@ public class ChangeGatewayChargeTypeResponseBody extends TeaModel {
         }
 
         /**
-         * <p>Id of the request</p>
+         * <p>The request ID.</p>
          * 
          * <strong>example:</strong>
          * <p>DC7A7D5B-13A7-5D71-95B5-75C2F8C4B5E5</p>

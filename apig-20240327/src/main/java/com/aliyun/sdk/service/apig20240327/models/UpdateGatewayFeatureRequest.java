@@ -87,7 +87,7 @@ public class UpdateGatewayFeatureRequest extends Request {
         } 
 
         /**
-         * <p>The gateway ID.</p>
+         * <p>The ID of the gateway to update.</p>
          * 
          * <strong>example:</strong>
          * <p>gw-cq2avtllh****</p>
@@ -99,7 +99,7 @@ public class UpdateGatewayFeatureRequest extends Request {
         }
 
         /**
-         * <p>The name of the feature parameter.</p>
+         * <p>The feature name. You can use model-card-default-currency to set the default reference currency for newly created model cards only when the GetGateway operation for the AI gateway returns true for modelCardDualCurrencyPricingEnabled.</p>
          * 
          * <strong>example:</strong>
          * <p>enable-gzip</p>
@@ -111,7 +111,7 @@ public class UpdateGatewayFeatureRequest extends Request {
         }
 
         /**
-         * <p>The parameter value.</p>
+         * <p>The configuration value. The model-card-default-currency parameter supports CNY or USD. After it is set, it only affects subsequently created model cards.</p>
          * 
          * <strong>example:</strong>
          * <p>&quot;true&quot;</p>

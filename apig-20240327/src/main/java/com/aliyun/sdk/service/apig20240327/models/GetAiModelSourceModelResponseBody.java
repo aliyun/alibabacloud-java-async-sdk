@@ -93,7 +93,7 @@ public class GetAiModelSourceModelResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The response status code. Returns Ok upon success or a specific business error code upon failure.</p>
+         * <p>The response status code. Ok is returned for a successful request, and a specific business error code is returned for a failed request.</p>
          * 
          * <strong>example:</strong>
          * <p>Ok</p>
@@ -104,7 +104,7 @@ public class GetAiModelSourceModelResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The business result returned by the model source operation.</p>
+         * <p>The business result returned by the operation on the model within the source.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -112,7 +112,7 @@ public class GetAiModelSourceModelResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The response message that describes the request processing result.</p>
+         * <p>The response message that describes the result of the request.</p>
          * 
          * <strong>example:</strong>
          * <p>success</p>
@@ -205,7 +205,7 @@ public class GetAiModelSourceModelResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>Specify /v1/chat/completions only for new Messages conversion.</p>
+             * <p>Specify /v1/chat/completions only when converting to the new Messages format.</p>
              * 
              * <strong>example:</strong>
              * <p>/v1/chat/completions</p>
@@ -216,7 +216,7 @@ public class GetAiModelSourceModelResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The invocation path of the model.</p>
+             * <p>The call path of the model.</p>
              * 
              * <strong>example:</strong>
              * <p>/v1/chat/completions</p>
@@ -227,7 +227,7 @@ public class GetAiModelSourceModelResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The protocol type used by the invocation path.</p>
+             * <p>The protocol type used by the call path.</p>
              * 
              * <strong>example:</strong>
              * <p>OpenAI/v1</p>
@@ -323,7 +323,7 @@ public class GetAiModelSourceModelResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The number of credits per million cached input tokens. This is a non-negative number. A value of 0 indicates that it is free of charge.</p>
+             * <p>The number of credits per million cached input tokens. The value must be a non-negative number. A value of 0 indicates that the cached input is free of charge.</p>
              * 
              * <strong>example:</strong>
              * <p>0.1</p>
@@ -334,7 +334,7 @@ public class GetAiModelSourceModelResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of credits per million input tokens. This is a non-negative number. A value of 0 indicates that it is free of charge.</p>
+             * <p>The number of credits per million input tokens. The value must be a non-negative number. A value of 0 indicates that the input is free of charge.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -345,7 +345,7 @@ public class GetAiModelSourceModelResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The number of credits per million output tokens. This is a non-negative number. A value of 0 indicates that it is free of charge.</p>
+             * <p>The number of credits per million output tokens. The value must be a non-negative number. A value of 0 indicates that the output is free of charge.</p>
              * 
              * <strong>example:</strong>
              * <p>2</p>
@@ -356,7 +356,7 @@ public class GetAiModelSourceModelResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The pricing method. Valid values: fixed (fixed credit pricing).</p>
+             * <p>The pricing method. Currently, only fixed (fixed credit pricing) is supported.</p>
              * 
              * <strong>example:</strong>
              * <p>fixed</p>
@@ -379,6 +379,132 @@ public class GetAiModelSourceModelResponseBody extends TeaModel {
      *
      * <p>GetAiModelSourceModelResponseBody</p>
      */
+    public static class MediaMetering extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("labels")
+        private java.util.Map<String, String> labels;
+
+        @com.aliyun.core.annotation.NameInMap("program")
+        private java.util.Map<String, ?> program;
+
+        @com.aliyun.core.annotation.NameInMap("tiers")
+        private java.util.List<String> tiers;
+
+        @com.aliyun.core.annotation.NameInMap("units")
+        private java.util.Map<String, String> units;
+
+        private MediaMetering(Builder builder) {
+            this.labels = builder.labels;
+            this.program = builder.program;
+            this.tiers = builder.tiers;
+            this.units = builder.units;
+        }
+
+        public static Builder builder() {
+            return new Builder();
+        }
+
+        public static MediaMetering create() {
+            return builder().build();
+        }
+
+        /**
+         * @return labels
+         */
+        public java.util.Map<String, String> getLabels() {
+            return this.labels;
+        }
+
+        /**
+         * @return program
+         */
+        public java.util.Map<String, ?> getProgram() {
+            return this.program;
+        }
+
+        /**
+         * @return tiers
+         */
+        public java.util.List<String> getTiers() {
+            return this.tiers;
+        }
+
+        /**
+         * @return units
+         */
+        public java.util.Map<String, String> getUnits() {
+            return this.units;
+        }
+
+        public static final class Builder {
+            private java.util.Map<String, String> labels; 
+            private java.util.Map<String, ?> program; 
+            private java.util.List<String> tiers; 
+            private java.util.Map<String, String> units; 
+
+            private Builder() {
+            } 
+
+            private Builder(MediaMetering model) {
+                this.labels = model.labels;
+                this.program = model.program;
+                this.tiers = model.tiers;
+                this.units = model.units;
+            } 
+
+            /**
+             * <p>The display name of each metering metric. The key must be consistent with the metric name in dimensions.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>{&quot;pages&quot;:&quot;页数&quot;}</p>
+             */
+            public Builder labels(java.util.Map<String, String> labels) {
+                this.labels = labels;
+                return this;
+            }
+
+            /**
+             * <p>The JSON object submitted, which retains the original field names and nested structure of the rules. strategy specifies the reservation method. dimensions defines the actual usage actual and the on-demand estimated usage estimate by metric. Fixed reservation uses fixed_micros, in microcredits.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>{&quot;strategy&quot;:&quot;fixed&quot;,&quot;fixed_micros&quot;:1000000,&quot;dimensions&quot;:{&quot;pages&quot;:{&quot;actual&quot;:{&quot;op&quot;:&quot;count&quot;,&quot;path&quot;:&quot;output.pages&quot;}}}}</p>
+             */
+            public Builder program(java.util.Map<String, ?> program) {
+                this.program = program;
+                return this;
+            }
+
+            /**
+             * <p>The custom pricing tiers. Omit this field if no tiers are defined.</p>
+             */
+            public Builder tiers(java.util.List<String> tiers) {
+                this.tiers = tiers;
+                return this;
+            }
+
+            /**
+             * <p>The pricing unit of each metering metric. The key must be consistent with the metric name in dimensions.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>{&quot;pages&quot;:&quot;页&quot;}</p>
+             */
+            public Builder units(java.util.Map<String, String> units) {
+                this.units = units;
+                return this;
+            }
+
+            public MediaMetering build() {
+                return new MediaMetering(this);
+            } 
+
+        } 
+
+    }
+    /**
+     * 
+     * {@link GetAiModelSourceModelResponseBody} extends {@link TeaModel}
+     *
+     * <p>GetAiModelSourceModelResponseBody</p>
+     */
     public static class Meta extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("maxInputTokens")
         private Long maxInputTokens;
@@ -389,18 +515,30 @@ public class GetAiModelSourceModelResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("maxTokens")
         private Long maxTokens;
 
+        @com.aliyun.core.annotation.NameInMap("mediaMetering")
+        private MediaMetering mediaMetering;
+
+        @com.aliyun.core.annotation.NameInMap("mediaTemplate")
+        private String mediaTemplate;
+
         @com.aliyun.core.annotation.NameInMap("supportedInputModalities")
         private java.util.List<String> supportedInputModalities;
 
         @com.aliyun.core.annotation.NameInMap("supportedOutputModalities")
         private java.util.List<String> supportedOutputModalities;
 
+        @com.aliyun.core.annotation.NameInMap("usageWeights")
+        private java.util.Map<String, Long> usageWeights;
+
         private Meta(Builder builder) {
             this.maxInputTokens = builder.maxInputTokens;
             this.maxOutputTokens = builder.maxOutputTokens;
             this.maxTokens = builder.maxTokens;
+            this.mediaMetering = builder.mediaMetering;
+            this.mediaTemplate = builder.mediaTemplate;
             this.supportedInputModalities = builder.supportedInputModalities;
             this.supportedOutputModalities = builder.supportedOutputModalities;
+            this.usageWeights = builder.usageWeights;
         }
 
         public static Builder builder() {
@@ -433,6 +571,20 @@ public class GetAiModelSourceModelResponseBody extends TeaModel {
         }
 
         /**
+         * @return mediaMetering
+         */
+        public MediaMetering getMediaMetering() {
+            return this.mediaMetering;
+        }
+
+        /**
+         * @return mediaTemplate
+         */
+        public String getMediaTemplate() {
+            return this.mediaTemplate;
+        }
+
+        /**
          * @return supportedInputModalities
          */
         public java.util.List<String> getSupportedInputModalities() {
@@ -446,12 +598,22 @@ public class GetAiModelSourceModelResponseBody extends TeaModel {
             return this.supportedOutputModalities;
         }
 
+        /**
+         * @return usageWeights
+         */
+        public java.util.Map<String, Long> getUsageWeights() {
+            return this.usageWeights;
+        }
+
         public static final class Builder {
             private Long maxInputTokens; 
             private Long maxOutputTokens; 
             private Long maxTokens; 
+            private MediaMetering mediaMetering; 
+            private String mediaTemplate; 
             private java.util.List<String> supportedInputModalities; 
             private java.util.List<String> supportedOutputModalities; 
+            private java.util.Map<String, Long> usageWeights; 
 
             private Builder() {
             } 
@@ -460,8 +622,11 @@ public class GetAiModelSourceModelResponseBody extends TeaModel {
                 this.maxInputTokens = model.maxInputTokens;
                 this.maxOutputTokens = model.maxOutputTokens;
                 this.maxTokens = model.maxTokens;
+                this.mediaMetering = model.mediaMetering;
+                this.mediaTemplate = model.mediaTemplate;
                 this.supportedInputModalities = model.supportedInputModalities;
                 this.supportedOutputModalities = model.supportedOutputModalities;
+                this.usageWeights = model.usageWeights;
             } 
 
             /**
@@ -498,6 +663,25 @@ public class GetAiModelSourceModelResponseBody extends TeaModel {
             }
 
             /**
+             * <p>The custom metering rules for non-catalog models. Both mediaTemplate and usageWeights must be configured.</p>
+             */
+            public Builder mediaMetering(MediaMetering mediaMetering) {
+                this.mediaMetering = mediaMetering;
+                return this;
+            }
+
+            /**
+             * <p>The standard model name of the same provider reused by non-catalog models. Use it together with usageWeights. Omit this field for standard models.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>wan2.7-image-pro</p>
+             */
+            public Builder mediaTemplate(String mediaTemplate) {
+                this.mediaTemplate = mediaTemplate;
+                return this;
+            }
+
+            /**
              * <p>The input modalities supported by the model.</p>
              */
             public Builder supportedInputModalities(java.util.List<String> supportedInputModalities) {
@@ -510,6 +694,17 @@ public class GetAiModelSourceModelResponseBody extends TeaModel {
              */
             public Builder supportedOutputModalities(java.util.List<String> supportedOutputModalities) {
                 this.supportedOutputModalities = supportedOutputModalities;
+                return this;
+            }
+
+            /**
+             * <p>The itemized unit prices. The key is the metric name or metric name:tier. The value is an integer ranging from 0 to 1,000,000,000,000, in microcredits.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>{&quot;output_images&quot;:500000}</p>
+             */
+            public Builder usageWeights(java.util.Map<String, Long> usageWeights) {
+                this.usageWeights = usageWeights;
                 return this;
             }
 
@@ -781,7 +976,7 @@ public class GetAiModelSourceModelResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The protocols and invocation paths supported by the model.</p>
+             * <p>The protocols and call paths supported by the model.</p>
              */
             public Builder availablePaths(java.util.List<AvailablePaths> availablePaths) {
                 this.availablePaths = availablePaths;
@@ -789,7 +984,7 @@ public class GetAiModelSourceModelResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The full name used to call this model, in the format of model source valid invocation name prefix/model name. If the model source uses the default prefix, the prefix is the provider identifier.</p>
+             * <p>The full name used to call this model, in the format of valid call name prefix of the model source/model name. If the model source uses the default prefix, the prefix is the provider identifier.</p>
              * 
              * <strong>example:</strong>
              * <p>qwen-prod/qwen-plus</p>
@@ -808,7 +1003,7 @@ public class GetAiModelSourceModelResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The endpoint declaration version. A default value or 1 follows the original rules, while 2 uses the confirmed invocation method.</p>
+             * <p>The endpoint declaration version. A default value or 1 indicates that the original rules are used. A value of 2 indicates that the confirmed call method is used.</p>
              * 
              * <strong>example:</strong>
              * <p>2</p>
@@ -849,7 +1044,7 @@ public class GetAiModelSourceModelResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The model identifier. For standard models, use the source model card ID. For logical model entries, use the vm- prefix.</p>
+             * <p>The model identifier. For regular models, use the source model card ID. For logical model entries, use the vm- prefix.</p>
              * 
              * <strong>example:</strong>
              * <p>msc-d00000000000000000000</p>
@@ -915,7 +1110,7 @@ public class GetAiModelSourceModelResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The synchronization status of the model pricing configuration. A value of Pending indicates that the current version is not synchronized, and Ready indicates that it is synchronized.</p>
+             * <p>The synchronization status of the model pricing configuration. Pending indicates that the current version is not synchronized. Ready indicates that the current version is synchronized.</p>
              * 
              * <strong>example:</strong>
              * <p>Ready</p>
@@ -937,7 +1132,7 @@ public class GetAiModelSourceModelResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The source of the model asset. A value of user indicates a user model, and builtin indicates a system built-in model.</p>
+             * <p>The source of the model asset. A value of user indicates a user-defined model, and builtin indicates a system built-in model.</p>
              * 
              * <strong>example:</strong>
              * <p>user</p>
@@ -948,7 +1143,7 @@ public class GetAiModelSourceModelResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The last business update time in RFC 3339 format and UTC time zone.</p>
+             * <p>The time of the last business update, in RFC 3339 format and the UTC time zone.</p>
              * 
              * <strong>example:</strong>
              * <p>2026-11-12T00:00:00Z</p>
