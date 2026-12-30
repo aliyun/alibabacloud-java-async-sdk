@@ -83,7 +83,7 @@ public class CreateDashboardResponseBody extends TeaModel {
          * <p>The metadata object of the created dashboard.</p>
          * 
          * <strong>example:</strong>
-         * <p>{&quot;DashboardId&quot;:&quot;dash_0123456789abcdef0123456789abcdef&quot;,&quot;Name&quot;:&quot;revenue-dashboard&quot;,&quot;Title&quot;:&quot;Revenue Overview Dashboard&quot;,&quot;Description&quot;:&quot;Displays the daily revenue and order trends of core channels.&quot;,&quot;LatestVersion&quot;:&quot;1&quot;,&quot;Permission&quot;:&quot;OWNER&quot;,&quot;Revision&quot;:&quot;dash_0123456789abcdef0123456789abcdef.1&quot;,&quot;GmtCreate&quot;:1795140000000,&quot;GmtModified&quot;:1795140000000}</p>
+         * <p>{&quot;DashboardId&quot;:&quot;dash_0123456789abcdef0123456789abcdef&quot;,&quot;Name&quot;:&quot;revenue-dashboard&quot;,&quot;Title&quot;:&quot;Revenue overview dashboard&quot;,&quot;Description&quot;:&quot;Displays the daily revenue and order trends of core channels.&quot;,&quot;LatestVersion&quot;:&quot;1&quot;,&quot;Permission&quot;:&quot;OWNER&quot;,&quot;Revision&quot;:&quot;dash_0123456789abcdef0123456789abcdef.1&quot;,&quot;GmtCreate&quot;:1795140000000,&quot;GmtModified&quot;:1795140000000}</p>
          */
         public Builder dashboard(Dashboard dashboard) {
             this.dashboard = dashboard;
@@ -102,7 +102,7 @@ public class CreateDashboardResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The initial version number generated for the newly created dashboard, which is typically <code>1</code>.</p>
+         * <p>The initial version number generated for the newly created dashboard, which is usually 1.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -152,6 +152,9 @@ public class CreateDashboardResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("Revision")
         private String revision;
 
+        @com.aliyun.core.annotation.NameInMap("ThumbnailUrl")
+        private String thumbnailUrl;
+
         @com.aliyun.core.annotation.NameInMap("Title")
         private String title;
 
@@ -165,6 +168,7 @@ public class CreateDashboardResponseBody extends TeaModel {
             this.permission = builder.permission;
             this.publishedVersion = builder.publishedVersion;
             this.revision = builder.revision;
+            this.thumbnailUrl = builder.thumbnailUrl;
             this.title = builder.title;
         }
 
@@ -240,6 +244,13 @@ public class CreateDashboardResponseBody extends TeaModel {
         }
 
         /**
+         * @return thumbnailUrl
+         */
+        public String getThumbnailUrl() {
+            return this.thumbnailUrl;
+        }
+
+        /**
          * @return title
          */
         public String getTitle() {
@@ -256,6 +267,7 @@ public class CreateDashboardResponseBody extends TeaModel {
             private String permission; 
             private String publishedVersion; 
             private String revision; 
+            private String thumbnailUrl; 
             private String title; 
 
             private Builder() {
@@ -271,6 +283,7 @@ public class CreateDashboardResponseBody extends TeaModel {
                 this.permission = model.permission;
                 this.publishedVersion = model.publishedVersion;
                 this.revision = model.revision;
+                this.thumbnailUrl = model.thumbnailUrl;
                 this.title = model.title;
             } 
 
@@ -286,7 +299,7 @@ public class CreateDashboardResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The description of the dashboard. The length cannot exceed 2,000 characters. If not set, it is an empty string.</p>
+             * <p>The description of the dashboard. It can be up to 2,000 characters in length. If not set, it is an empty string.</p>
              * 
              * <strong>example:</strong>
              * <p>Displays the daily revenue and order trends of core channels</p>
@@ -297,7 +310,7 @@ public class CreateDashboardResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the dashboard was created. The value is a UNIX timestamp in milliseconds.</p>
+             * <p>The time when the dashboard was created (UNIX timestamp in milliseconds).</p>
              * 
              * <strong>example:</strong>
              * <p>1795140000000</p>
@@ -308,7 +321,7 @@ public class CreateDashboardResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The time when the dashboard was last modified. The value is a UNIX timestamp in milliseconds.</p>
+             * <p>The time when the dashboard was last modified (UNIX timestamp in milliseconds).</p>
              * 
              * <strong>example:</strong>
              * <p>1795140300000</p>
@@ -330,7 +343,7 @@ public class CreateDashboardResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The URL name of the dashboard, which is unique within the same tenant. It contains only lowercase letters, digits, underscores, and hyphens, and the length is 1 to 128 characters.</p>
+             * <p>The URL name of the dashboard, which must be unique within the same tenant. It contains only lowercase letters, digits, underscores, and hyphens, and must be 1 to 128 characters in length.</p>
              * 
              * <strong>example:</strong>
              * <p>revenue-dashboard</p>
@@ -341,7 +354,7 @@ public class CreateDashboardResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The permission level of the current caller for the dashboard. Valid values: <code>OWNER</code> (owner, including the override permission of the primary account administrator), <code>EDIT</code> (editable), and <code>READ</code> (read-only).</p>
+             * <p>The permission level of the current caller for the dashboard. Valid values: OWNER (owner, including the override right of the primary account administrator), EDIT (editable), and READ (read-only).</p>
              * 
              * <strong>example:</strong>
              * <p>OWNER</p>
@@ -363,7 +376,7 @@ public class CreateDashboardResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The concurrency control version number of the dashboard as an opaque string. You must pass it as is for <code>ExpectedRevision</code> when performing subsequent write operations.</p>
+             * <p>The concurrency control version number of the dashboard (opaque string). You must pass it as is for ExpectedRevision when performing subsequent write operations.</p>
              * 
              * <strong>example:</strong>
              * <p>dash_0123456789abcdef0123456789abcdef.2</p>
@@ -374,10 +387,21 @@ public class CreateDashboardResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The display title of the dashboard. The length is 1 to 128 characters.</p>
+             * <p>The temporary signed access URL for the dashboard thumbnail (WebP image, recommended size 1200×630, no pixel size limit enforced by the server). This field is not returned if the thumbnail has not been generated. In common metadata and list queries: READ reads only the published version. OWNER or EDIT prioritizes reading the latest version and falls back to the published version if the image is missing. When DashboardVersion is specified in GetDashboard(IncludeContent=true), only the target snapshot is signed (no fallback if the image is missing, and READ can only read the published version). When UpdateDashboard binds a thumbnail, the response directly signs the bound thumbnail.</p>
              * 
              * <strong>example:</strong>
-             * <p>Revenue Overview Dashboard</p>
+             * <p><a href="https://example-bucket.oss-cn-hangzhou.aliyuncs.com/snapshot-thumbnail/demo.webp">https://example-bucket.oss-cn-hangzhou.aliyuncs.com/snapshot-thumbnail/demo.webp</a></p>
+             */
+            public Builder thumbnailUrl(String thumbnailUrl) {
+                this.thumbnailUrl = thumbnailUrl;
+                return this;
+            }
+
+            /**
+             * <p>The display title of the dashboard. It must be 1 to 128 characters in length.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>Revenue overview dashboard</p>
              */
             public Builder title(String title) {
                 this.title = title;

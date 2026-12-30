@@ -26,6 +26,10 @@ public class CreateDashboardSourceUploadRequest extends Request {
     private String endpoint;
 
     @com.aliyun.core.annotation.Body
+    @com.aliyun.core.annotation.NameInMap("Purpose")
+    private String purpose;
+
+    @com.aliyun.core.annotation.Body
     @com.aliyun.core.annotation.NameInMap("SizeBytes")
     @com.aliyun.core.annotation.Validation(required = true, maximum = 2097152, minimum = 1)
     private Integer sizeBytes;
@@ -34,6 +38,7 @@ public class CreateDashboardSourceUploadRequest extends Request {
         super(builder);
         this.regionId = builder.regionId;
         this.endpoint = builder.endpoint;
+        this.purpose = builder.purpose;
         this.sizeBytes = builder.sizeBytes;
     }
 
@@ -65,6 +70,13 @@ public class CreateDashboardSourceUploadRequest extends Request {
     }
 
     /**
+     * @return purpose
+     */
+    public String getPurpose() {
+        return this.purpose;
+    }
+
+    /**
      * @return sizeBytes
      */
     public Integer getSizeBytes() {
@@ -74,6 +86,7 @@ public class CreateDashboardSourceUploadRequest extends Request {
     public static final class Builder extends Request.Builder<CreateDashboardSourceUploadRequest, Builder> {
         private String regionId; 
         private String endpoint; 
+        private String purpose; 
         private Integer sizeBytes; 
 
         private Builder() {
@@ -84,6 +97,7 @@ public class CreateDashboardSourceUploadRequest extends Request {
             super(request);
             this.regionId = request.regionId;
             this.endpoint = request.endpoint;
+            this.purpose = request.purpose;
             this.sizeBytes = request.sizeBytes;
         } 
 
@@ -97,7 +111,11 @@ public class CreateDashboardSourceUploadRequest extends Request {
         }
 
         /**
-         * <p>The Object Storage Service (OSS) upload endpoint type. Valid values: <code>PUBLIC</code> (Internet endpoint, default) and <code>VPC</code> (Alibaba Cloud internal VPC endpoint).</p>
+         * <p>The type of the Object Storage Service (OSS) upload endpoint. Valid values:</p>
+         * <ul>
+         * <li>PUBLIC: the public endpoint. This is the default value.</li>
+         * <li>VPC: the VPC endpoint on the Alibaba Cloud internal network.</li>
+         * </ul>
          * 
          * <strong>example:</strong>
          * <p>PUBLIC</p>
@@ -109,7 +127,23 @@ public class CreateDashboardSourceUploadRequest extends Request {
         }
 
         /**
-         * <p>The exact byte size of the envelope JSON file to be uploaded, in bytes. Valid values: 1 to 2097152 (2 MiB). The actual size of the uploaded file must strictly match this value.</p>
+         * <p>The purpose of the uploaded file. Valid values:</p>
+         * <ul>
+         * <li>SOURCE: the authoring source JSON file. This is the default value. The maximum size is 2 MiB. The file name is source.json and the media type is application/json.</li>
+         * <li>THUMBNAIL: the WebP thumbnail of the dashboard. The maximum size is 512 KiB. The file name is thumbnail.webp and the media type is image/webp.</li>
+         * </ul>
+         * 
+         * <strong>example:</strong>
+         * <p>SOURCE</p>
+         */
+        public Builder purpose(String purpose) {
+            this.putBodyParameter("Purpose", purpose);
+            this.purpose = purpose;
+            return this;
+        }
+
+        /**
+         * <p>The exact size in bytes of the envelope JSON file to be uploaded. Valid values: 1 to 2097152 (2 MiB). The actual size of the uploaded file must strictly match this value.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

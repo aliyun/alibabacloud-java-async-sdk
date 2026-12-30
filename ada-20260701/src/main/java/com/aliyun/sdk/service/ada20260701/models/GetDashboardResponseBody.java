@@ -314,7 +314,7 @@ public class GetDashboardResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The source of the change.</p>
+         * <p>The change source.</p>
          * 
          * <strong>example:</strong>
          * <p>MANUAL</p>
@@ -336,7 +336,7 @@ public class GetDashboardResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The secure runtime payload compiled by the server, which is returned when IncludeContent=true. The payload includes the htmlSource object, validated insight snippets, and contentHash. For the specific structure, refer to the supplementary description of response parameters.</p>
+         * <p>The secure runtime payload compiled by the server, which is returned when IncludeContent=true. It includes the htmlSource object, validated insight snippets, and contentHash. For the specific structure, refer to the supplementary description of response parameters.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;protocolVersion&quot;:1,&quot;contentHash&quot;:&quot;0123456789abcdef&quot;,&quot;htmlSource&quot;:{&quot;html&quot;:&quot;<!doctype html><html><head><title>Dashboard</title>&lt;script src=&quot;<a href="https://cdn.tailwindcss.com%5C%22%3E">https://cdn.tailwindcss.com\&quot;&gt;</a></script></head><body>&lt;main data-ada-node-id=&quot;root&quot;&gt;<h1>Revenue Overview Dashboard</h1></main></body></html>&quot;,&quot;queries&quot;:{&quot;q_revenue_daily&quot;:{&quot;queryId&quot;:&quot;q_revenue_daily&quot;,&quot;allowedFields&quot;:[&quot;dt&quot;,&quot;revenue&quot;]}}}}</p>
@@ -347,10 +347,10 @@ public class GetDashboardResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The dashboard metadata object, which includes the current permissions and the concurrency control version number Revision.</p>
+         * <p>The dashboard metadata object, including the current permission and the concurrency control revision Revision.</p>
          * 
          * <strong>example:</strong>
-         * <p>{&quot;DashboardId&quot;:&quot;dash_0123456789abcdef0123456789abcdef&quot;,&quot;Name&quot;:&quot;revenue-dashboard&quot;,&quot;Title&quot;:&quot;Revenue Overview Dashboard&quot;,&quot;Description&quot;:&quot;Displays the daily revenue and order trends for core channels.&quot;,&quot;LatestVersion&quot;:&quot;2&quot;,&quot;PublishedVersion&quot;:&quot;1&quot;,&quot;Permission&quot;:&quot;OWNER&quot;,&quot;Revision&quot;:&quot;dash_0123456789abcdef0123456789abcdef.2&quot;,&quot;GmtCreate&quot;:1795140000000,&quot;GmtModified&quot;:1795140300000}</p>
+         * <p>{&quot;DashboardId&quot;:&quot;dash_0123456789abcdef0123456789abcdef&quot;,&quot;Name&quot;:&quot;revenue-dashboard&quot;,&quot;Title&quot;:&quot;Revenue Overview Dashboard&quot;,&quot;Description&quot;:&quot;Displays daily revenue and order trends for core channels.&quot;,&quot;LatestVersion&quot;:&quot;2&quot;,&quot;PublishedVersion&quot;:&quot;1&quot;,&quot;Permission&quot;:&quot;OWNER&quot;,&quot;Revision&quot;:&quot;dash_0123456789abcdef0123456789abcdef.2&quot;,&quot;GmtCreate&quot;:1795140000000,&quot;GmtModified&quot;:1795140300000}</p>
          */
         public Builder dashboard(Dashboard dashboard) {
             this.dashboard = dashboard;
@@ -369,7 +369,7 @@ public class GetDashboardResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The JSON string of the confirmed filter values.</p>
+         * <p>The JSON string for the confirmed filter values.</p>
          * 
          * <strong>example:</strong>
          * <p>{}</p>
@@ -380,7 +380,7 @@ public class GetDashboardResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The JSON string of the global filter definition.</p>
+         * <p>The JSON string for the global filter definition.</p>
          * 
          * <strong>example:</strong>
          * <p>{}</p>
@@ -413,7 +413,7 @@ public class GetDashboardResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The JSON string of the insight slot configuration.</p>
+         * <p>The JSON string for the insight slot configuration.</p>
          * 
          * <strong>example:</strong>
          * <p>[]</p>
@@ -424,7 +424,7 @@ public class GetDashboardResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The current permissions.</p>
+         * <p>The current permission.</p>
          * 
          * <strong>example:</strong>
          * <p>OWNER</p>
@@ -501,7 +501,7 @@ public class GetDashboardResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The JSON string of the author source code.</p>
+         * <p>The JSON string for the author source code.</p>
          * 
          * <strong>example:</strong>
          * <p>{&quot;schemaVersion&quot;:2,&quot;changeOrigin&quot;:&quot;MANUAL&quot;,&quot;html&quot;:&quot;<!doctype html><html><head><title>Dashboard</title>&lt;script src=&quot;<a href="https://cdn.tailwindcss.com%5C%22%3E">https://cdn.tailwindcss.com\&quot;&gt;</a></script></head><body>&lt;main data-ada-node-id=&quot;root&quot;&gt;<h1>Revenue Overview Dashboard</h1></main></body></html>&quot;,&quot;descriptor&quot;:{&quot;metadata&quot;:{&quot;timeZone&quot;:&quot;Asia/Shanghai&quot;,&quot;viewMode&quot;:&quot;snapshot&quot;},&quot;theme&quot;:{&quot;themeId&quot;:&quot;operating-ledger&quot;,&quot;themeVersion&quot;:1,&quot;colorMode&quot;:&quot;LIGHT&quot;},&quot;filters&quot;:[],&quot;queries&quot;:[],&quot;analysis&quot;:{&quot;modules&quot;:[]},&quot;insightSlots&quot;:[]}}</p>
@@ -584,6 +584,9 @@ public class GetDashboardResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("Revision")
         private String revision;
 
+        @com.aliyun.core.annotation.NameInMap("ThumbnailUrl")
+        private String thumbnailUrl;
+
         @com.aliyun.core.annotation.NameInMap("Title")
         private String title;
 
@@ -597,6 +600,7 @@ public class GetDashboardResponseBody extends TeaModel {
             this.permission = builder.permission;
             this.publishedVersion = builder.publishedVersion;
             this.revision = builder.revision;
+            this.thumbnailUrl = builder.thumbnailUrl;
             this.title = builder.title;
         }
 
@@ -672,6 +676,13 @@ public class GetDashboardResponseBody extends TeaModel {
         }
 
         /**
+         * @return thumbnailUrl
+         */
+        public String getThumbnailUrl() {
+            return this.thumbnailUrl;
+        }
+
+        /**
          * @return title
          */
         public String getTitle() {
@@ -688,6 +699,7 @@ public class GetDashboardResponseBody extends TeaModel {
             private String permission; 
             private String publishedVersion; 
             private String revision; 
+            private String thumbnailUrl; 
             private String title; 
 
             private Builder() {
@@ -703,6 +715,7 @@ public class GetDashboardResponseBody extends TeaModel {
                 this.permission = model.permission;
                 this.publishedVersion = model.publishedVersion;
                 this.revision = model.revision;
+                this.thumbnailUrl = model.thumbnailUrl;
                 this.title = model.title;
             } 
 
@@ -718,10 +731,10 @@ public class GetDashboardResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The description of the dashboard. It can be up to 2,000 characters in length. If not specified, an empty string is returned.</p>
+             * <p>The description of the dashboard. It can be up to 2,000 characters in length. If not set, an empty string is returned.</p>
              * 
              * <strong>example:</strong>
-             * <p>Displays the daily revenue and order trends for core channels</p>
+             * <p>Displays daily revenue and order trends for core channels</p>
              */
             public Builder description(String description) {
                 this.description = description;
@@ -751,7 +764,7 @@ public class GetDashboardResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The latest saved version number of the dashboard. The version number monotonically increases starting from 1.</p>
+             * <p>The latest saved version number of the dashboard, which monotonically increases starting from 1.</p>
              * 
              * <strong>example:</strong>
              * <p>2</p>
@@ -773,7 +786,7 @@ public class GetDashboardResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The permission level of the current caller for the dashboard. Valid values: OWNER (owner, including the override rights of the primary account administrator), EDIT (editable), and READ (read-only).</p>
+             * <p>The permission level of the current caller for the dashboard. Valid values: OWNER (owner, including the override permission of the primary account administrator), EDIT (editable), and READ (read-only).</p>
              * 
              * <strong>example:</strong>
              * <p>OWNER</p>
@@ -795,7 +808,7 @@ public class GetDashboardResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The concurrency control version number of the dashboard, which is an opaque string. You must pass this value as is to the ExpectedRevision parameter in subsequent write operations.</p>
+             * <p>The concurrency control revision of the dashboard, which is an opaque string. You must pass this value as is to ExpectedRevision when performing subsequent write operations.</p>
              * 
              * <strong>example:</strong>
              * <p>dash_0123456789abcdef0123456789abcdef.2</p>
@@ -806,7 +819,18 @@ public class GetDashboardResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The display title of the dashboard. It must be 1 to 128 characters in length.</p>
+             * <p>The temporary signed access URL for the dashboard thumbnail (WebP image, recommended size 1200×630, no pixel size limit on the server). This field is not returned if the thumbnail has not been generated. In standard metadata and list queries, the <code>READ</code> role only reads the published version, while the <code>OWNER</code> or <code>EDIT</code> role prioritizes the latest version and falls back to the published version if the image is missing. When <code>DashboardVersion</code> is specified in <code>GetDashboard(IncludeContent=true)</code>, only the target snapshot is signed (no fallback if the image is missing, and the <code>READ</code> role can only read the published version). When a thumbnail is bound in the <code>UpdateDashboard</code> response, the bound thumbnail is directly signed.</p>
+             * 
+             * <strong>example:</strong>
+             * <p><a href="https://example-bucket.oss-cn-hangzhou.aliyuncs.com/snapshot-thumbnail/demo.webp">https://example-bucket.oss-cn-hangzhou.aliyuncs.com/snapshot-thumbnail/demo.webp</a></p>
+             */
+            public Builder thumbnailUrl(String thumbnailUrl) {
+                this.thumbnailUrl = thumbnailUrl;
+                return this;
+            }
+
+            /**
+             * <p>The display title of the dashboard, which is 1 to 128 characters in length.</p>
              * 
              * <strong>example:</strong>
              * <p>Revenue Overview Dashboard</p>
@@ -1013,7 +1037,7 @@ public class GetDashboardResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The JSON string of the execution configuration.</p>
+             * <p>The JSON string for the execution configuration.</p>
              * 
              * <strong>example:</strong>
              * <p>{&quot;params&quot;:[],&quot;variables&quot;:[{&quot;name&quot;:&quot;region&quot;,&quot;type&quot;:&quot;STRING&quot;}],&quot;filterBindings&quot;:[{&quot;filterId&quot;:&quot;region&quot;,&quot;paramName&quot;:&quot;region&quot;}],&quot;outputContract&quot;:{&quot;mode&quot;:&quot;STRICT&quot;,&quot;columns&quot;:[{&quot;name&quot;:&quot;revenue&quot;,&quot;physicalType&quot;:&quot;DECIMAL&quot;,&quot;nullable&quot;:false,&quot;role&quot;:&quot;MEASURE&quot;}]}}</p>

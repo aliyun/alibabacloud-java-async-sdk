@@ -176,6 +176,9 @@ public class UpdateDashboardResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("Revision")
         private String revision;
 
+        @com.aliyun.core.annotation.NameInMap("ThumbnailUrl")
+        private String thumbnailUrl;
+
         @com.aliyun.core.annotation.NameInMap("Title")
         private String title;
 
@@ -189,6 +192,7 @@ public class UpdateDashboardResponseBody extends TeaModel {
             this.permission = builder.permission;
             this.publishedVersion = builder.publishedVersion;
             this.revision = builder.revision;
+            this.thumbnailUrl = builder.thumbnailUrl;
             this.title = builder.title;
         }
 
@@ -264,6 +268,13 @@ public class UpdateDashboardResponseBody extends TeaModel {
         }
 
         /**
+         * @return thumbnailUrl
+         */
+        public String getThumbnailUrl() {
+            return this.thumbnailUrl;
+        }
+
+        /**
          * @return title
          */
         public String getTitle() {
@@ -280,6 +291,7 @@ public class UpdateDashboardResponseBody extends TeaModel {
             private String permission; 
             private String publishedVersion; 
             private String revision; 
+            private String thumbnailUrl; 
             private String title; 
 
             private Builder() {
@@ -295,11 +307,12 @@ public class UpdateDashboardResponseBody extends TeaModel {
                 this.permission = model.permission;
                 this.publishedVersion = model.publishedVersion;
                 this.revision = model.revision;
+                this.thumbnailUrl = model.thumbnailUrl;
                 this.title = model.title;
             } 
 
             /**
-             * <p>The dashboard ID.</p>
+             * <p>The ID of the dashboard.</p>
              * 
              * <strong>example:</strong>
              * <p>dash_0123456789abcdef0123456789abcdef</p>
@@ -394,6 +407,17 @@ public class UpdateDashboardResponseBody extends TeaModel {
              */
             public Builder revision(String revision) {
                 this.revision = revision;
+                return this;
+            }
+
+            /**
+             * <p>The temporary signed access URL for the dashboard thumbnail (WebP image, recommended size 1200×630, no pixel size limit enforced by the server). Not returned if no thumbnail has been generated. In common metadata and list queries: <code>READ</code> only reads the published version; <code>OWNER</code> and <code>EDIT</code> prioritize reading the latest version and fall back to the published version if the image is missing. In <code>GetDashboard(IncludeContent=true)</code> with a specified <code>DashboardVersion</code>, only the target snapshot is signed (no fallback if the image is missing, and <code>READ</code> can only read the published version). In <code>UpdateDashboard</code>, the response for binding a thumbnail directly signs the thumbnail bound in this request.</p>
+             * 
+             * <strong>example:</strong>
+             * <p><a href="https://example-bucket.oss-cn-hangzhou.aliyuncs.com/snapshot-thumbnail/demo.webp">https://example-bucket.oss-cn-hangzhou.aliyuncs.com/snapshot-thumbnail/demo.webp</a></p>
+             */
+            public Builder thumbnailUrl(String thumbnailUrl) {
+                this.thumbnailUrl = thumbnailUrl;
                 return this;
             }
 
