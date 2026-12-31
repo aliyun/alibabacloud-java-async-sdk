@@ -38,6 +38,10 @@ public class ListIpamPoolsRequest extends Request {
     private String ipv6Isp;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("Ipv6NetworkBorderGroup")
+    private String ipv6NetworkBorderGroup;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("IsShared")
     private Boolean isShared;
 
@@ -94,6 +98,7 @@ public class ListIpamPoolsRequest extends Request {
         this.ipamPoolName = builder.ipamPoolName;
         this.ipamScopeId = builder.ipamScopeId;
         this.ipv6Isp = builder.ipv6Isp;
+        this.ipv6NetworkBorderGroup = builder.ipv6NetworkBorderGroup;
         this.isShared = builder.isShared;
         this.maxResults = builder.maxResults;
         this.nextToken = builder.nextToken;
@@ -154,6 +159,13 @@ public class ListIpamPoolsRequest extends Request {
      */
     public String getIpv6Isp() {
         return this.ipv6Isp;
+    }
+
+    /**
+     * @return ipv6NetworkBorderGroup
+     */
+    public String getIpv6NetworkBorderGroup() {
+        return this.ipv6NetworkBorderGroup;
     }
 
     /**
@@ -246,6 +258,7 @@ public class ListIpamPoolsRequest extends Request {
         private String ipamPoolName; 
         private String ipamScopeId; 
         private String ipv6Isp; 
+        private String ipv6NetworkBorderGroup; 
         private Boolean isShared; 
         private Integer maxResults; 
         private String nextToken; 
@@ -270,6 +283,7 @@ public class ListIpamPoolsRequest extends Request {
             this.ipamPoolName = request.ipamPoolName;
             this.ipamScopeId = request.ipamScopeId;
             this.ipv6Isp = request.ipv6Isp;
+            this.ipv6NetworkBorderGroup = request.ipv6NetworkBorderGroup;
             this.isShared = request.isShared;
             this.maxResults = request.maxResults;
             this.nextToken = request.nextToken;
@@ -340,12 +354,12 @@ public class ListIpamPoolsRequest extends Request {
          * <p>The ISP type of the IPv6 CIDR block. This parameter takes effect only for public IPv6 pools. Valid values:</p>
          * <ul>
          * <li><strong>BGP</strong> (default): Alibaba Cloud BGP IPv6.</li>
-         * <li><strong>ChinaMobile</strong>: China Mobile (single ISP).</li>
-         * <li><strong>ChinaUnicom</strong>: China Unicom (single ISP).</li>
-         * <li><strong>ChinaTelecom</strong>: China Telecom (single ISP).</li>
+         * <li><strong>ChinaMobile</strong>: China Mobile (single line).</li>
+         * <li><strong>ChinaUnicom</strong>: China Unicom (single line).</li>
+         * <li><strong>ChinaTelecom</strong>: China Telecom (single line).</li>
          * </ul>
          * <blockquote>
-         * <p>If you are added to the whitelist for single-ISP bandwidth, you can set this parameter to <strong>ChinaTelecom</strong>, <strong>ChinaUnicom</strong>, or <strong>ChinaMobile</strong>.</p>
+         * <p>If you are added to the whitelist for single-line bandwidth, you can set this parameter to <strong>ChinaTelecom</strong>, <strong>ChinaUnicom</strong>, or <strong>ChinaMobile</strong>.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -354,6 +368,18 @@ public class ListIpamPoolsRequest extends Request {
         public Builder ipv6Isp(String ipv6Isp) {
             this.putQueryParameter("Ipv6Isp", ipv6Isp);
             this.ipv6Isp = ipv6Isp;
+            return this;
+        }
+
+        /**
+         * <p>The network border group of the IPv6 CIDR block. This parameter takes effect only for public IPv6 pools.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>cn-hangzhou</p>
+         */
+        public Builder ipv6NetworkBorderGroup(String ipv6NetworkBorderGroup) {
+            this.putQueryParameter("Ipv6NetworkBorderGroup", ipv6NetworkBorderGroup);
+            this.ipv6NetworkBorderGroup = ipv6NetworkBorderGroup;
             return this;
         }
 
@@ -382,10 +408,10 @@ public class ListIpamPoolsRequest extends Request {
         }
 
         /**
-         * <p>The pagination token for the next query. Valid values:</p>
+         * <p>The token for the next query. Valid values:</p>
          * <ul>
-         * <li>If this is the first query or no next query is required, leave this parameter empty.</li>
-         * <li>If a next query is required, set this parameter to the NextToken value returned from the previous API call.</li>
+         * <li>If this is the first query or no next query is required, you do not need to specify this parameter.</li>
+         * <li>If a next query is required, set the value to the NextToken value returned from the previous API call.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -483,7 +509,7 @@ public class ListIpamPoolsRequest extends Request {
         }
 
         /**
-         * <p>The tags.</p>
+         * <p>The tag list.</p>
          */
         public Builder tags(java.util.List<Tags> tags) {
             this.putQueryParameter("Tags", tags);
@@ -552,7 +578,7 @@ public class ListIpamPoolsRequest extends Request {
 
             /**
              * <p>The tag key. You can specify up to 20 tag keys. The tag key cannot be an empty string.</p>
-             * <p>A tag key can be up to 64 characters in length and must start with a letter or a Chinese character. It can contain digits, periods (.), underscores (_), and hyphens (-). It cannot start with <code>aliyun</code> or <code>acs:</code> and cannot contain <code>http://</code> or <code>https://</code>.</p>
+             * <p>A tag key can be up to 64 characters in length. It must start with a letter or a Chinese character and can contain digits, periods (.), underscores (_), and hyphens (-). It cannot start with <code>aliyun</code> or <code>acs:</code> and cannot contain <code>http://</code> or <code>https://</code>.</p>
              * 
              * <strong>example:</strong>
              * <p>FinanceDept</p>

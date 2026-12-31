@@ -94,7 +94,7 @@ public interface AsyncClient extends SdkAutoCloseable {
     /**
      * <b>description</b> :
      * <ul>
-     * <li>By default, you can create a maximum of one public IPv6 top-level pool for each ISP type in each region.</li>
+     * <li>By default, the maximum number of public IPv6 top-level pools for each ISP type in each region is 1.</li>
      * </ul>
      * 
      * @param request the request parameters of CreateIpamPool  CreateIpamPoolRequest

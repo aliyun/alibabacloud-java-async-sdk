@@ -63,6 +63,10 @@ public class CreateIpamPoolRequest extends Request {
     private String ipv6Isp;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("Ipv6NetworkBorderGroup")
+    private String ipv6NetworkBorderGroup;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("OwnerAccount")
     private String ownerAccount;
 
@@ -112,6 +116,7 @@ public class CreateIpamPoolRequest extends Request {
         this.ipamPoolName = builder.ipamPoolName;
         this.ipamScopeId = builder.ipamScopeId;
         this.ipv6Isp = builder.ipv6Isp;
+        this.ipv6NetworkBorderGroup = builder.ipv6NetworkBorderGroup;
         this.ownerAccount = builder.ownerAccount;
         this.ownerId = builder.ownerId;
         this.poolRegionId = builder.poolRegionId;
@@ -214,6 +219,13 @@ public class CreateIpamPoolRequest extends Request {
     }
 
     /**
+     * @return ipv6NetworkBorderGroup
+     */
+    public String getIpv6NetworkBorderGroup() {
+        return this.ipv6NetworkBorderGroup;
+    }
+
+    /**
      * @return ownerAccount
      */
     public String getOwnerAccount() {
@@ -288,6 +300,7 @@ public class CreateIpamPoolRequest extends Request {
         private String ipamPoolName; 
         private String ipamScopeId; 
         private String ipv6Isp; 
+        private String ipv6NetworkBorderGroup; 
         private String ownerAccount; 
         private Long ownerId; 
         private String poolRegionId; 
@@ -315,6 +328,7 @@ public class CreateIpamPoolRequest extends Request {
             this.ipamPoolName = request.ipamPoolName;
             this.ipamScopeId = request.ipamScopeId;
             this.ipv6Isp = request.ipv6Isp;
+            this.ipv6NetworkBorderGroup = request.ipv6NetworkBorderGroup;
             this.ownerAccount = request.ownerAccount;
             this.ownerId = request.ownerId;
             this.poolRegionId = request.poolRegionId;
@@ -327,7 +341,7 @@ public class CreateIpamPoolRequest extends Request {
         } 
 
         /**
-         * <p>The default network mask to allocate from the IPAM pool.</p>
+         * <p>The default network mask for allocations from the IPAM pool.</p>
          * <blockquote>
          * <p>Valid values for an IPv4 network mask: <strong>0</strong> to <strong>32</strong>. Valid values for an IPv6 network mask: <strong>0</strong> to <strong>128</strong>.</p>
          * </blockquote>
@@ -342,7 +356,7 @@ public class CreateIpamPoolRequest extends Request {
         }
 
         /**
-         * <p>The maximum network mask to allocate from the IPAM pool.</p>
+         * <p>The maximum network mask for allocations from the IPAM pool.</p>
          * <blockquote>
          * <p>Valid values for an IPv4 network mask: <strong>0</strong> to <strong>32</strong>. Valid values for an IPv6 network mask: <strong>0</strong> to <strong>128</strong>.</p>
          * </blockquote>
@@ -357,7 +371,7 @@ public class CreateIpamPoolRequest extends Request {
         }
 
         /**
-         * <p>The minimum network mask to allocate from the IPAM pool.</p>
+         * <p>The minimum network mask for allocations from the IPAM pool.</p>
          * <blockquote>
          * <p>Valid values for an IPv4 network mask: <strong>0</strong> to <strong>32</strong>. Valid values for an IPv6 network mask: <strong>0</strong> to <strong>128</strong>.</p>
          * </blockquote>
@@ -386,7 +400,7 @@ public class CreateIpamPoolRequest extends Request {
         /**
          * <p>The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must make sure that the value is unique among different requests. The client token can contain only ASCII characters.</p>
          * <blockquote>
-         * <p>If you do not specify this parameter, the system automatically uses the RequestId of the API request as the client token. The RequestId of each API request is unique.</p>
+         * <p>If you do not specify this parameter, the system automatically uses the RequestId of the API request as the client token. The RequestId of each API request is different.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -401,8 +415,8 @@ public class CreateIpamPoolRequest extends Request {
         /**
          * <p>Specifies whether to only precheck the request. Valid values:</p>
          * <ul>
-         * <li><strong>true</strong>: prechecks the request without creating the IPAM pool. The system checks whether required parameters are specified, the request format, and the instance status. If the request fails the precheck, an error message is returned. If the request passes the precheck, the DryRunOperation error code is returned.</li>
-         * <li><strong>false</strong> (default): sends the request. If the request passes the precheck, an HTTP 2xx status code is returned and the operation is performed.</li>
+         * <li><strong>true</strong>: The system prechecks the request without creating the IPAM pool. The system checks whether required parameters are specified, the request format, and the instance status. If the request fails the precheck, the corresponding error is returned. If the request passes the precheck, the DryRunOperation error code is returned.</li>
+         * <li><strong>false</strong> (default): The system sends a normal request. If the request passes the precheck, the system returns an HTTP 2xx status code and performs the operation.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -434,7 +448,7 @@ public class CreateIpamPoolRequest extends Request {
 
         /**
          * <p>The description of the IPAM pool.</p>
-         * <p>The description must be 1 to 256 characters in length and must start with a letter or a Chinese character. It cannot start with <code>http://</code> or <code>https://</code>. If you do not specify this parameter, the description is empty. The default value is empty.</p>
+         * <p>The description must be 1 to 256 characters in length, and must start with a letter or a Chinese character. It cannot start with <code>http://</code> or <code>https://</code>. If you do not specify this parameter, the description is empty.</p>
          * 
          * <strong>example:</strong>
          * <p>test description</p>
@@ -480,7 +494,7 @@ public class CreateIpamPoolRequest extends Request {
          * <li><strong>ChinaTelecom</strong>: China Telecom (single line).</li>
          * </ul>
          * <blockquote>
-         * <p>If you are added to the whitelist for single-line bandwidth, you can set this parameter to <strong>ChinaTelecom</strong>, <strong>ChinaUnicom</strong>, or <strong>ChinaMobile</strong>.</p>
+         * <p>If you are granted permissions to use single-line bandwidth, you can set this parameter to <strong>ChinaTelecom</strong>, <strong>ChinaUnicom</strong>, or <strong>ChinaMobile</strong>.</p>
          * </blockquote>
          * 
          * <strong>example:</strong>
@@ -489,6 +503,18 @@ public class CreateIpamPoolRequest extends Request {
         public Builder ipv6Isp(String ipv6Isp) {
             this.putQueryParameter("Ipv6Isp", ipv6Isp);
             this.ipv6Isp = ipv6Isp;
+            return this;
+        }
+
+        /**
+         * <p>The network border group of the IPv6 CIDR block. This parameter takes effect only for public IPv6 pools.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>cn-hangzhou</p>
+         */
+        public Builder ipv6NetworkBorderGroup(String ipv6NetworkBorderGroup) {
+            this.putQueryParameter("Ipv6NetworkBorderGroup", ipv6NetworkBorderGroup);
+            this.ipv6NetworkBorderGroup = ipv6NetworkBorderGroup;
             return this;
         }
 
@@ -650,7 +676,7 @@ public class CreateIpamPoolRequest extends Request {
 
             /**
              * <p>The tag key of the resource. You can specify up to 20 tag keys. The tag key cannot be an empty string.</p>
-             * <p>The tag key can be up to 64 characters in length and must start with a letter or a Chinese character. It can contain digits, periods (.), underscores (_), and hyphens (-). It cannot start with <code>aliyun</code> or <code>acs:</code>, and cannot contain <code>http://</code> or <code>https://</code>.</p>
+             * <p>The tag key can be up to 64 characters in length, and must start with a letter or a Chinese character. It can contain digits, periods (.), underscores (_), and hyphens (-). It cannot start with <code>aliyun</code> or <code>acs:</code>, and cannot contain <code>http://</code> or <code>https://</code>.</p>
              * <blockquote>
              * <p>You must specify at least one of the <strong>ResourceId.N</strong> and <strong>Tag.N</strong> (<strong>Tag.N.Key</strong> and <strong>Tag.N.Value</strong>) parameters.</p>
              * </blockquote>
