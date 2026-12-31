@@ -134,8 +134,8 @@ public class UntagResourcesRequest extends Request {
         /**
          * <p>The language of the response. Valid values:</p>
          * <ul>
-         * <li>zh: Chinese</li>
-         * <li>en: English</li>
+         * <li>zh: Chinese.</li>
+         * <li>en: English.</li>
          * </ul>
          * 
          * <strong>example:</strong>
@@ -148,7 +148,7 @@ public class UntagResourcesRequest extends Request {
         }
 
         /**
-         * <p>Specifies whether to delete all tags. This parameter takes effect only when TagKey.N is left empty. Valid values:</p>
+         * <p>Specifies whether to delete all tags. This parameter takes effect only when TagKey.N is empty. Valid values: </p>
          * <ul>
          * <li>true</li>
          * <li>false</li>
@@ -178,7 +178,7 @@ public class UntagResourcesRequest extends Request {
         }
 
         /**
-         * <p>The resource IDs. You can specify up to 50 resource IDs.</p>
+         * <p>The IDs of the resources. You can specify up to 50 resource IDs.</p>
          * <p>This parameter is required.</p>
          */
         public Builder resourceId(java.util.List<String> resourceId) {
@@ -190,9 +190,9 @@ public class UntagResourcesRequest extends Request {
         /**
          * <p>The resource type. Valid values:</p>
          * <ul>
-         * <li><p>CLUSTER: Registration configuration center.</p>
+         * <li><p>CLUSTER: registry and configuration center.</p>
          * </li>
-         * <li><p>GATEWAY: Cloud-native gateway.</p>
+         * <li><p>GATEWAY: cloud-native gateway.</p>
          * </li>
          * </ul>
          * <p>This parameter is required.</p>

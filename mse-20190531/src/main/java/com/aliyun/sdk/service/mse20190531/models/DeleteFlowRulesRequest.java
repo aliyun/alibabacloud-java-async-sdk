@@ -156,9 +156,6 @@ public class DeleteFlowRulesRequest extends Request {
 
         /**
          * <p>The IDs of the rules to be deleted.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>[1,2]</p>
          */
         public Builder ids(java.util.List<Long> ids) {
             String idsShrink = shrink(ids, "Ids", "json");

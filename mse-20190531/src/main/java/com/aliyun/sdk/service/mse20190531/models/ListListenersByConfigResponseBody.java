@@ -393,9 +393,6 @@ public class ListListenersByConfigResponseBody extends TeaModel {
 
             /**
              * <p>The labels of the listener.</p>
-             * 
-             * <strong>example:</strong>
-             * <p>{&quot;env&quot;:&quot;test&quot;}</p>
              */
             public Builder labels(java.util.Map<String, String> labels) {
                 this.labels = labels;

@@ -107,9 +107,6 @@ public class GetTagsBySwimmingLaneGroupIdResponseBody extends TeaModel {
 
         /**
          * <p>The tag data.</p>
-         * 
-         * <strong>example:</strong>
-         * <p>[&quot;gray&quot;]</p>
          */
         public Builder data(java.util.List<String> data) {
             this.data = data;

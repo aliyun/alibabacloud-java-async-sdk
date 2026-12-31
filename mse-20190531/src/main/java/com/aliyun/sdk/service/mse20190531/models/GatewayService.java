@@ -145,7 +145,7 @@ public class GatewayService extends TeaModel {
         } 
 
         /**
-         * <p>The traffic policy of the service.</p>
+         * <p>The service policy.</p>
          */
         public Builder gatewayTrafficPolicy(TrafficPolicy gatewayTrafficPolicy) {
             this.gatewayTrafficPolicy = gatewayTrafficPolicy;
@@ -153,7 +153,7 @@ public class GatewayService extends TeaModel {
         }
 
         /**
-         * <p>The unique ID of the gateway.</p>
+         * <p>The gateway instance ID.</p>
          * 
          * <strong>example:</strong>
          * <p>gw-913a49bab6c5461187a3305fb8da****</p>
@@ -164,7 +164,7 @@ public class GatewayService extends TeaModel {
         }
 
         /**
-         * <p>The name of the group to which the service belongs.</p>
+         * <p>The group to which the service belongs.</p>
          * 
          * <strong>example:</strong>
          * <p>DEFAULT_GROUP</p>
@@ -175,7 +175,7 @@ public class GatewayService extends TeaModel {
         }
 
         /**
-         * <p>The ID of the service.</p>
+         * <p>The service ID.</p>
          * 
          * <strong>example:</strong>
          * <p>1</p>
@@ -186,7 +186,7 @@ public class GatewayService extends TeaModel {
         }
 
         /**
-         * <p>The metadata of the service.</p>
+         * <p>The service address information when the service source is DNS or a static address.</p>
          * 
          * <strong>example:</strong>
          * <p>[&quot;192.168.0.xxx:80&quot;]</p>
@@ -197,7 +197,7 @@ public class GatewayService extends TeaModel {
         }
 
         /**
-         * <p>The name of the service.</p>
+         * <p>The service name.</p>
          * 
          * <strong>example:</strong>
          * <p>test</p>
@@ -219,7 +219,7 @@ public class GatewayService extends TeaModel {
         }
 
         /**
-         * <p>The source type of the service.</p>
+         * <p>The service source.</p>
          * 
          * <strong>example:</strong>
          * <p>MSE</p>
