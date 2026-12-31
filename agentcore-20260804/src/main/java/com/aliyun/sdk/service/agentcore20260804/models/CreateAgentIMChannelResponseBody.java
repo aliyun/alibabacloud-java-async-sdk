@@ -130,7 +130,7 @@ public class CreateAgentIMChannelResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The IM channel information after creation.</p>
+         * <p>The information about the created IM channel.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -149,7 +149,7 @@ public class CreateAgentIMChannelResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request processing result message.</p>
+         * <p>The message about the request processing result.</p>
          * 
          * <strong>example:</strong>
          * <p>success</p>
@@ -191,6 +191,9 @@ public class CreateAgentIMChannelResponseBody extends TeaModel {
      * <p>CreateAgentIMChannelResponseBody</p>
      */
     public static class ChannelConfig extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("groupSession")
+        private Boolean groupSession;
+
         @com.aliyun.core.annotation.NameInMap("showThinking")
         private Boolean showThinking;
 
@@ -198,6 +201,7 @@ public class CreateAgentIMChannelResponseBody extends TeaModel {
         private Boolean showToolCalls;
 
         private ChannelConfig(Builder builder) {
+            this.groupSession = builder.groupSession;
             this.showThinking = builder.showThinking;
             this.showToolCalls = builder.showToolCalls;
         }
@@ -208,6 +212,13 @@ public class CreateAgentIMChannelResponseBody extends TeaModel {
 
         public static ChannelConfig create() {
             return builder().build();
+        }
+
+        /**
+         * @return groupSession
+         */
+        public Boolean getGroupSession() {
+            return this.groupSession;
         }
 
         /**
@@ -225,6 +236,7 @@ public class CreateAgentIMChannelResponseBody extends TeaModel {
         }
 
         public static final class Builder {
+            private Boolean groupSession; 
             private Boolean showThinking; 
             private Boolean showToolCalls; 
 
@@ -232,9 +244,21 @@ public class CreateAgentIMChannelResponseBody extends TeaModel {
             } 
 
             private Builder(ChannelConfig model) {
+                this.groupSession = model.groupSession;
                 this.showThinking = model.showThinking;
                 this.showToolCalls = model.showToolCalls;
             } 
+
+            /**
+             * <p>Specifies whether members in the same group chat share the session context. This feature is disabled by default.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>false</p>
+             */
+            public Builder groupSession(Boolean groupSession) {
+                this.groupSession = groupSession;
+                return this;
+            }
 
             /**
              * <p>Specifies whether to display the thinking process in IM messages. Default value: false.</p>
@@ -380,6 +404,9 @@ public class CreateAgentIMChannelResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("updateTime")
         private String updateTime;
 
+        @com.aliyun.core.annotation.NameInMap("webhookUrl")
+        private String webhookUrl;
+
         @com.aliyun.core.annotation.NameInMap("workspaceId")
         private String workspaceId;
 
@@ -397,6 +424,7 @@ public class CreateAgentIMChannelResponseBody extends TeaModel {
             this.status = builder.status;
             this.statusReason = builder.statusReason;
             this.updateTime = builder.updateTime;
+            this.webhookUrl = builder.webhookUrl;
             this.workspaceId = builder.workspaceId;
         }
 
@@ -500,6 +528,13 @@ public class CreateAgentIMChannelResponseBody extends TeaModel {
         }
 
         /**
+         * @return webhookUrl
+         */
+        public String getWebhookUrl() {
+            return this.webhookUrl;
+        }
+
+        /**
          * @return workspaceId
          */
         public String getWorkspaceId() {
@@ -520,6 +555,7 @@ public class CreateAgentIMChannelResponseBody extends TeaModel {
             private String status; 
             private String statusReason; 
             private String updateTime; 
+            private String webhookUrl; 
             private String workspaceId; 
 
             private Builder() {
@@ -539,6 +575,7 @@ public class CreateAgentIMChannelResponseBody extends TeaModel {
                 this.status = model.status;
                 this.statusReason = model.statusReason;
                 this.updateTime = model.updateTime;
+                this.webhookUrl = model.webhookUrl;
                 this.workspaceId = model.workspaceId;
             } 
 
@@ -554,7 +591,7 @@ public class CreateAgentIMChannelResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The protocol configured for the channel in AppFlow. The value is null if no connection flow is configured.</p>
+             * <p>The protocol that is configured for the channel in AppFlow. The value is null if no connection flow is configured.</p>
              * 
              * <strong>example:</strong>
              * <p>OPENAI_CHAT_COMPLETIONS</p>
@@ -565,7 +602,7 @@ public class CreateAgentIMChannelResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The channel behavior configuration. The first phase supports controlling the display of the thinking process and tool calling.</p>
+             * <p>The channel behavior configuration.</p>
              */
             public Builder channelConfig(ChannelConfig channelConfig) {
                 this.channelConfig = channelConfig;
@@ -595,7 +632,7 @@ public class CreateAgentIMChannelResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The channel credential summary. Only non-sensitive fields and the names of configured secret fields are returned. Secret values are not returned.</p>
+             * <p>The summary of the channel credentials. Only non-sensitive fields and the names of configured secret fields are returned. Secret values are not returned.</p>
              */
             public Builder credentialSummary(CredentialSummary credentialSummary) {
                 this.credentialSummary = credentialSummary;
@@ -611,7 +648,7 @@ public class CreateAgentIMChannelResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The public network access address of the attached ServiceEndpoint.</p>
+             * <p>The public network access address of the attached service endpoint.</p>
              * 
              * <strong>example:</strong>
              * <p><a href="https://agent.example.com">https://agent.example.com</a></p>
@@ -633,7 +670,7 @@ public class CreateAgentIMChannelResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the bound ServiceEndpoint. The endpoint must belong to the specified agent and its current version, be in the ready state, and have a public access address.</p>
+             * <p>The ID of the bound service endpoint. The endpoint must belong to the specified agent and its current version, be in the ready state, and have a public address.</p>
              * 
              * <strong>example:</strong>
              * <p>se-1</p>
@@ -644,7 +681,15 @@ public class CreateAgentIMChannelResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The IM channel status. Valid values: CREATING (creating), READY (ready), UPDATING (updating), FAILED (failed), DELETING (deleting), and DELETE_FAILED (deletion failed).</p>
+             * <p>The IM channel status. Valid values:</p>
+             * <ul>
+             * <li>CREATING: creating</li>
+             * <li>READY: ready</li>
+             * <li>UPDATING: updating</li>
+             * <li>FAILED: failed</li>
+             * <li>DELETING: deleting</li>
+             * <li>DELETE_FAILED: deletion failed</li>
+             * </ul>
              * 
              * <strong>example:</strong>
              * <p>READY</p>
@@ -673,6 +718,17 @@ public class CreateAgentIMChannelResponseBody extends TeaModel {
              */
             public Builder updateTime(String updateTime) {
                 this.updateTime = updateTime;
+                return this;
+            }
+
+            /**
+             * <p>This parameter is returned only when you call GetAgentIMChannel to query a ready TEAMS channel and the query is successful. Configure this address as the message endpoint for the Teams bot.</p>
+             * 
+             * <strong>example:</strong>
+             * <p><a href="https://hooks.example.com/teams">https://hooks.example.com/teams</a></p>
+             */
+            public Builder webhookUrl(String webhookUrl) {
+                this.webhookUrl = webhookUrl;
                 return this;
             }
 

@@ -192,6 +192,9 @@ public class UpdateAgentIMChannelRequest extends Request {
      * <p>UpdateAgentIMChannelRequest</p>
      */
     public static class ChannelConfig extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("groupSession")
+        private Boolean groupSession;
+
         @com.aliyun.core.annotation.NameInMap("showThinking")
         private Boolean showThinking;
 
@@ -199,6 +202,7 @@ public class UpdateAgentIMChannelRequest extends Request {
         private Boolean showToolCalls;
 
         private ChannelConfig(Builder builder) {
+            this.groupSession = builder.groupSession;
             this.showThinking = builder.showThinking;
             this.showToolCalls = builder.showToolCalls;
         }
@@ -209,6 +213,13 @@ public class UpdateAgentIMChannelRequest extends Request {
 
         public static ChannelConfig create() {
             return builder().build();
+        }
+
+        /**
+         * @return groupSession
+         */
+        public Boolean getGroupSession() {
+            return this.groupSession;
         }
 
         /**
@@ -226,6 +237,7 @@ public class UpdateAgentIMChannelRequest extends Request {
         }
 
         public static final class Builder {
+            private Boolean groupSession; 
             private Boolean showThinking; 
             private Boolean showToolCalls; 
 
@@ -233,9 +245,21 @@ public class UpdateAgentIMChannelRequest extends Request {
             } 
 
             private Builder(ChannelConfig model) {
+                this.groupSession = model.groupSession;
                 this.showThinking = model.showThinking;
                 this.showToolCalls = model.showToolCalls;
             } 
+
+            /**
+             * <p>Specifies whether members in the same group chat share the session context. Default value: false.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>false</p>
+             */
+            public Builder groupSession(Boolean groupSession) {
+                this.groupSession = groupSession;
+                return this;
+            }
 
             /**
              * <p>Specifies whether to display the thinking process in IM messages. Default value: false.</p>
@@ -347,7 +371,7 @@ public class UpdateAgentIMChannelRequest extends Request {
             }
 
             /**
-             * <p>Specifies whether to enable the IM channel. Default value: true.</p>
+             * <p>Specifies whether the IM channel is enabled. Default value: true.</p>
              */
             public Builder enabled(Boolean enabled) {
                 this.enabled = enabled;
@@ -355,7 +379,7 @@ public class UpdateAgentIMChannelRequest extends Request {
             }
 
             /**
-             * <p>Optional. If omitted, the original protocol is retained. If provided, the service verifies whether the current active version of the bound endpoint supports the protocol after saving.</p>
+             * <p>Optional. If omitted, the original protocol is used. If provided, the service verifies whether the current active version of the bound endpoint supports the protocol after the configuration is saved.</p>
              * 
              * <strong>example:</strong>
              * <p>OPENAI_CHAT_COMPLETIONS</p>

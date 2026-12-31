@@ -75,7 +75,7 @@ public class GetKnowledgeBaseRequest extends Request {
         } 
 
         /**
-         * <p>The workspace ID. Magic resolves the tenant ID from the trusted gateway and verifies workspace ownership. A knowledge base is created or accessed within this tenant and workspace. You cannot perform cross-tenant queries by using only the knowledgeBaseId.</p>
+         * <p>Magic resolves the tenantId from the trusted gateway call identity and verifies workspace ownership. The knowledge base is created or accessed within this tenant and workspace. You cannot perform cross-tenant queries by using only the knowledgeBaseId.</p>
          * <p>This parameter is required.</p>
          * 
          * <strong>example:</strong>

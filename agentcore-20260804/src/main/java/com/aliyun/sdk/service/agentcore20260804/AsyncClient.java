@@ -71,7 +71,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>创建或复用资产上传会话。收到 uploadUrl 后，携带返回的 headers，用 PUT 直接上传非空文件的二进制内容，再使用 assetId 和 uploadId 调用 CompleteAssetUpload。普通平台库的文档原件上限为 150 MiB（157286400 字节），含图片的文档按文档计。独立图片、音频和视频原件上限均为 1 GiB（1073741824 字节）。覆盖已有资产须设置 overwrite=true。新结果发布前，原有结果仍可检索。</p>
+     * <p>Creates or reuses an asset upload session. After receiving the uploadUrl, use a PUT request with the returned headers to directly upload the binary content of a non-empty file, and then call CompleteAssetUpload with the assetId and uploadId. For standard platform libraries, the maximum size of a document original is 150 MiB (157,286,400 bytes), and documents with embedded images are counted as documents. The maximum size of standalone image, audio, and video originals is 1 GiB (1,073,741,824 bytes). To overwrite an existing asset, set overwrite to true. The original results remain retrievable until the new results are published.</p>
      * 
      * @param request the request parameters of BeginAssetUpload  BeginAssetUploadRequest
      * @return BeginAssetUploadResponse
@@ -152,7 +152,8 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Creates an IM channel for an agent to route messages from instant messaging platforms to the agent. During creation, a publicly accessible service endpoint (<code>ServiceEndpoint</code>) is bound. After the channel is created, you can query its configuration and status by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetAgentIMChannel">GetAgentIMChannel</a>.</p>
+     * <p>Creates an IM channel for an agent to route messages from instant messaging platforms to the agent.
+     * When you create the channel, a publicly accessible service endpoint (<code>ServiceEndpoint</code>) is bound to it. After the channel is created, you can call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetAgentIMChannel">GetAgentIMChannel</a> to query its configurations and status.</p>
      * 
      * @param request the request parameters of CreateAgentIMChannel  CreateAgentIMChannelRequest
      * @return CreateAgentIMChannelResponse
@@ -464,26 +465,26 @@ public interface AsyncClient extends SdkAutoCloseable {
      * <td>Creates a shared user pool to prepare for subsequent SAML single sign-on (SSO) and SCIM user synchronization configuration.</td>
      * </tr>
      * <tr>
-     * <td>A user pool is used to store application users and identity integration configurations. SAML handles enterprise account logon. SCIM handles provisioning users from the enterprise identity system to the user pool. You can configure these two capabilities separately.</td>
+     * <td>The user pool is used to store application users and identity integration configurations. SAML handles enterprise account logon, and SCIM handles provisioning users from the enterprise identity system to the user pool. You can configure these two capabilities separately.</td>
      * <td></td>
      * <td></td>
      * </tr>
      * </tbody></table>
      * <h3>Bind DingTalk or Lark</h3>
-     * <p>Enter the enterprise application credentials in metadata. DingTalk requires appKey, appSecret, and corpId. Lark requires appId and appSecret.
+     * <p>Enter the enterprise application credentials in metadata: DingTalk requires appKey, appSecret, and corpId, while Lark requires appId and appSecret.
      * Logon is enabled by default. A user synchronization task is executed by default upon the first binding. If you want to select departments before synchronization, set syncOnBind to false.
      * Subsequent address book change synchronization is controlled by syncEnabled and is disabled by default. When enabled, you must also provide encryptKey and verificationToken.</p>
      * <h3>Bind a custom identity source</h3>
-     * <p>When you create a CustomSSO binding, you only need to specify the identity source type:</p>
+     * <p>When creating a CustomSSO binding, you only need to specify the identity source type:</p>
      * <pre><code class="language-http">POST /workspaces/{workspaceId}/identity-providers
      * {&quot;identityProviderType&quot;:&quot;CustomSSO&quot;}
      * </code></pre>
-     * <p>This call only creates a user pool. Logon and user synchronization are disabled by default. Do not fill in metadata or enable loginEnabled and syncEnabled during creation.
-     * After creation, query the progress by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider">GetIdentityProvider</a>. A return value of WAITING_CONFIGURATION indicates that the user pool is created and you can proceed with the integration configuration:</p>
+     * <p>This call only creates the user pool. Logon and user synchronization are disabled by default. Do not fill in metadata or enable loginEnabled and syncEnabled during creation.
+     * After creation, query the progress by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider">GetIdentityProvider</a>. A return value of WAITING_CONFIGURATION indicates that the user pool has been created and you can proceed with the integration configuration:</p>
      * <ul>
      * <li><strong>Integrate enterprise account logon</strong>: Call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProviderServiceProvider">GetIdentityProviderServiceProvider</a> to obtain the SAML integration information of AgentCore and configure it in the enterprise identity system. Then, call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateIdentityProvider">UpdateIdentityProvider</a> to save the SAML configuration of the enterprise identity system and enable logon as needed.</li>
-     * <li><strong>Integrate user synchronization</strong>: Call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/PrepareIdentityProviderSCIM">PrepareIdentityProviderSCIM</a> to obtain the SCIM receiving endpoint and credentials, and configure them in the enterprise identity system. After the external configuration is complete, call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateIdentityProviderSCIM">UpdateIdentityProviderSCIM</a> to enable AgentCore user synchronization.
-     * The two processes are independent of each other. You can select one or both based on your business requirements.</li>
+     * <li><strong>Integrate user synchronization</strong>: Call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/PrepareIdentityProviderSCIM">PrepareIdentityProviderSCIM</a> to obtain the SCIM receiving endpoint and credentials, and configure them in the enterprise identity system. After completing the external configuration, call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateIdentityProviderSCIM">UpdateIdentityProviderSCIM</a> to enable AgentCore user synchronization.
+     * The two processes are independent of each other. You can select one or integrate both based on your business requirements.</li>
      * </ul>
      * 
      * @param request the request parameters of CreateIdentityProvider  CreateIdentityProviderRequest
@@ -552,7 +553,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Creates a knowledge base in a specified workspace. By default, only the document body is parsed. To extract document illustrations or use standalone media, set multimodal.enabled to true. The creation is an asynchronous operation. You can query the status and lastError by calling GetKnowledgeBase or ListKnowledgeBases.</p>
+     * <p>Creates a knowledge base in a specified workspace. By default, only the document body is parsed. To extract document illustrations or use independent media, set multimodal.enabled to true. The creation is an asynchronous operation. You can query the status and lastError fields by calling GetKnowledgeBase or ListKnowledgeBases.</p>
      * 
      * @param request the request parameters of CreateKnowledgeBase  CreateKnowledgeBaseRequest
      * @return CreateKnowledgeBaseResponse
@@ -1876,7 +1877,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Queries the configuration and status of a specified knowledge base. Use the status field to check the creation progress and refer to the lastError field for the reasons for failed operations. The intelligent pattern does not return specific model, vector dimensions, and chunking configurations.</p>
+     * <p>Queries the configuration and status of a specified knowledge base. Use the status field to check the creation progress and the lastError field for the cause if it failed. The intelligent pattern does not return specific model, vector dimensions, and chunking configurations.</p>
      * 
      * @param request the request parameters of GetKnowledgeBase  GetKnowledgeBaseRequest
      * @return GetKnowledgeBaseResponse
@@ -2194,7 +2195,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Queries the IM channels for a specified agent.</p>
+     * <p>Queries the IM channels of a specified agent.</p>
      * 
      * @param request the request parameters of ListAgentIMChannels  ListAgentIMChannelsRequest
      * @return ListAgentIMChannelsResponse
@@ -2408,7 +2409,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Performs a paged query on knowledge bases in a specified workspace. You can use the status field to check the creation progress, and the lastError field to view the cause of failed operations. The paging results in the intelligent pattern do not return specific models, vector dimensions, and chunking configurations.</p>
+     * <p>Performs a paged query of knowledge bases in a specified workspace. This paging operation allows you to check the creation progress by using the status field and refer to lastError for the cause of a failed creation. In the intelligent pattern, specific models, vector dimensions, and chunking configurations are not returned.</p>
      * 
      * @param request the request parameters of ListKnowledgeBases  ListKnowledgeBasesRequest
      * @return ListKnowledgeBasesResponse
@@ -2853,7 +2854,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Performs keyword, vector, or hybrid search in a knowledge base. Returns only published and accessible results. The actual number of results may be less than the topK value. You may need to wait briefly before newly published results can be queried. If a 409 KnowledgeBase.DocumentUpdating error is returned, the document is being updated. Try again later. If a 409 VersionConflict error is returned, retry the request.</p>
+     * <p>Performs keyword, vector, or hybrid retrieval in a knowledge base. Only published and accessible results are returned, and the actual number of results may be less than the topK value. Newly published results may require a short wait before they can be retrieved. If a 409 KnowledgeBase.DocumentUpdating error is returned, the document is being updated. Retry the query later. If a 409 VersionConflict error is returned, retry the request.</p>
      * 
      * @param request the request parameters of SearchKnowledgeBase  SearchKnowledgeBaseRequest
      * @return SearchKnowledgeBaseResponse
@@ -2909,8 +2910,8 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Replaces all access credentials for an IM channel to rotate keys or correct authentication configurations.
-     * Submit complete new credentials. The response does not return secrets in plaintext.</p>
+     * <p>Replaces the access credentials of an IM channel in full to rotate keys or correct authentication configurations.
+     * Submit the complete new credentials. The response does not return secrets in plaintext.</p>
      * 
      * @param request the request parameters of UpdateAgentIMChannelCredential  UpdateAgentIMChannelCredentialRequest
      * @return UpdateAgentIMChannelCredentialResponse
@@ -3391,7 +3392,7 @@ public interface AsyncClient extends SdkAutoCloseable {
 
     /**
      * <b>description</b> :
-     * <p>Updates the name, description, chunking configuration, or retrieval configuration of a knowledge base. The configuration mode (configurationMode), multimodal switch (multimodal.enabled), upload type, metadata definition, embedding model, and embedding dimensions cannot be modified after creation. Chunking configuration modifications are not supported in intelligent mode. In custom mode, the new chunking configuration applies only to subsequently uploaded or reprocessed assets and does not automatically reprocess existing assets.</p>
+     * <p>Updates the name, description, chunking configuration, or retrieval configuration of a knowledge base. The configuration mode (configurationMode), multimodal switch (multimodal.enabled), upload type, metadata definition, vector model, and dimensions cannot be modified after creation. Chunking configuration cannot be modified in intelligent mode. In custom mode, the new chunking configuration applies only to subsequently uploaded or reprocessed assets and does not automatically reprocess existing assets.</p>
      * 
      * @param request the request parameters of UpdateKnowledgeBase  UpdateKnowledgeBaseRequest
      * @return UpdateKnowledgeBaseResponse

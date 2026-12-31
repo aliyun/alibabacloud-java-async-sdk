@@ -130,7 +130,7 @@ public class SearchKnowledgeBaseResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The published results that the caller has permission to access.</p>
+         * <p>Includes only published results that the caller has permission to access.</p>
          */
         public Builder data(Data data) {
             this.data = data;
@@ -341,7 +341,7 @@ public class SearchKnowledgeBaseResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The left, top, right, and bottom boundaries relative to the upper-left corner of the page. This field is omitted if the image cannot be located.</p>
+             * <p>The left, top, right, and bottom boundaries relative to the upper-left corner of the page, in that order. It is omitted if the image cannot be located.</p>
              * 
              * <strong>example:</strong>
              * <p>[50,80,850,620]</p>
@@ -352,7 +352,7 @@ public class SearchKnowledgeBaseResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The start time of the segment in milliseconds relative to the beginning of the original media.</p>
+             * <p>The number of milliseconds relative to the start of the original media.</p>
              * 
              * <strong>example:</strong>
              * <p>768000</p>
@@ -363,7 +363,7 @@ public class SearchKnowledgeBaseResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The sequence number of the image at the corresponding location, starting from 1.</p>
+             * <p>The 1-based sequence number of the image at the corresponding location.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -374,7 +374,7 @@ public class SearchKnowledgeBaseResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of location. page indicates a page, slide indicates a slide, paragraph indicates a paragraph, image indicates a full image, and time indicates a time interval.</p>
+             * <p>page indicates a page, slide indicates a slide, paragraph indicates a paragraph, image indicates a full image, and time indicates a time interval.</p>
              * 
              * <strong>example:</strong>
              * <p>page</p>
@@ -385,7 +385,7 @@ public class SearchKnowledgeBaseResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The timestamp in milliseconds of the video frame matched by visual retrieval.</p>
+             * <p>The millisecond position of the video frame matched by visual retrieval.</p>
              * 
              * <strong>example:</strong>
              * <p>754000</p>
@@ -396,7 +396,7 @@ public class SearchKnowledgeBaseResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The page number starting from 1. This field is returned only when kind is page.</p>
+             * <p>The 1-based page number. It is returned only when kind is page.</p>
              * 
              * <strong>example:</strong>
              * <p>3</p>
@@ -407,7 +407,7 @@ public class SearchKnowledgeBaseResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The width and height of the page in pixels. This field is omitted if the page cannot be located.</p>
+             * <p>The width and height in that order. It is omitted if the page cannot be located.</p>
              * 
              * <strong>example:</strong>
              * <p>[1200,1600]</p>
@@ -418,7 +418,7 @@ public class SearchKnowledgeBaseResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The paragraph number starting from 1. This field is returned only when kind is paragraph.</p>
+             * <p>The 1-based paragraph number. It is returned only when kind is paragraph.</p>
              * 
              * <strong>example:</strong>
              * <p>5</p>
@@ -429,7 +429,7 @@ public class SearchKnowledgeBaseResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The slide number starting from 1. This field is returned only when kind is slide.</p>
+             * <p>The 1-based slide number. It is returned only when kind is slide.</p>
              * 
              * <strong>example:</strong>
              * <p>2</p>
@@ -440,7 +440,7 @@ public class SearchKnowledgeBaseResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The start time of the segment in milliseconds relative to the beginning of the original media.</p>
+             * <p>The number of milliseconds relative to the start of the original media.</p>
              * 
              * <strong>example:</strong>
              * <p>750000</p>
@@ -582,7 +582,7 @@ public class SearchKnowledgeBaseResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The normalized score for the vector channel. This field is not returned if the vector channel is not involved.</p>
+             * <p>The normalized score for the vector channel. It is not returned if this stage is not involved.</p>
              * 
              * <strong>example:</strong>
              * <p>0.9</p>
@@ -880,7 +880,7 @@ public class SearchKnowledgeBaseResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The logical sequence number starting from 1 within the published asset.</p>
+             * <p>The 1-based logical sequence number within the published asset.</p>
              * 
              * <strong>example:</strong>
              * <p>1</p>
@@ -891,7 +891,7 @@ public class SearchKnowledgeBaseResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The opaque token passed back as-is during updates. It is verified against the current published results at the beginning of the request, and an error is reported if it has expired. After a simple start/stop operation, it does not follow newly published concurrent results, and must not be parsed or generated manually.</p>
+             * <p>The opaque token passed back as-is during updates. It is validated against the current published results at the start of the request, and an error is returned if it has expired. It does not track concurrently published new results after a basic start or stop operation, and must not be parsed or generated manually.</p>
              * 
              * <strong>example:</strong>
              * <p>ct-0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef</p>
@@ -902,7 +902,7 @@ public class SearchKnowledgeBaseResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The type of the chunk. TEXT indicates body text, IMAGE indicates a standalone image or an image in a document, and AUDIO and VIDEO indicate audio and video segments. If omitted, it is processed as TEXT.</p>
+             * <p>TEXT indicates body text, IMAGE indicates a standalone image or an image in a document, and AUDIO and VIDEO indicate audio and video segments. If omitted, it is processed as TEXT.</p>
              * 
              * <strong>example:</strong>
              * <p>IMAGE</p>
@@ -913,7 +913,7 @@ public class SearchKnowledgeBaseResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The chunk content that has passed the permission, enablement status, and published version verification.</p>
+             * <p>The chunk content that has passed permission, enablement status, and published version validations.</p>
              * 
              * <strong>example:</strong>
              * <p>Welcome to the product</p>
@@ -924,7 +924,7 @@ public class SearchKnowledgeBaseResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The source of the text. OCR indicates recognized text, CAPTION indicates image captions, OCR_AND_CAPTION indicates a combination of both, ASR indicates transcription, SUBTITLE indicates subtitles, MIXED indicates multiple sources, and NONE indicates no text.</p>
+             * <p>OCR indicates recognized text, CAPTION indicates image captions, OCR_AND_CAPTION indicates a combination of both, ASR indicates transcription, SUBTITLE indicates subtitles, MIXED indicates multiple sources, and NONE indicates no text.</p>
              * 
              * <strong>example:</strong>
              * <p>OCR</p>
@@ -957,7 +957,7 @@ public class SearchKnowledgeBaseResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The file name consistent with the published original file, which is not affected by changes to the asset display name.</p>
+             * <p>The file name that matches the published original file. It is not affected by changes to the asset display name.</p>
              * 
              * <strong>example:</strong>
              * <p>guide.pdf</p>
@@ -968,7 +968,7 @@ public class SearchKnowledgeBaseResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The location of the chunk, such as the document page number, paragraph, full image, or the start and end time of an audio or video segment.</p>
+             * <p>The document page number, paragraph, full image, or audio and video start and end times.</p>
              */
             public Builder location(Location location) {
                 this.location = location;
@@ -976,7 +976,7 @@ public class SearchKnowledgeBaseResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The token is valid for 15 minutes. Users with the agentcore:GetChunkMediaUrl permission for the target knowledge base can pass this token as-is to GetChunkMediaUrl to obtain the signed media URL for the chunk. Query again after the token expires.</p>
+             * <p>Valid for 15 minutes. Users with the agentcore:GetChunkMediaUrl permission for the target knowledge base can pass this token as-is to GetChunkMediaUrl to obtain the signed media URL for the chunk. Query again after it expires.</p>
              * 
              * <strong>example:</strong>
              * <p>mt-example</p>
@@ -998,7 +998,7 @@ public class SearchKnowledgeBaseResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ranking score interpreted by scoreType. Normalization is not guaranteed, and scores cannot be directly compared across different modes or queries.</p>
+             * <p>The ranking score interpreted by scoreType. It is not guaranteed to be normalized and cannot be directly compared across different modes or queries.</p>
              * 
              * <strong>example:</strong>
              * <p>0.0325</p>
@@ -1009,7 +1009,7 @@ public class SearchKnowledgeBaseResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The detailed normalized scores for the vector, keyword, fusion, and reranking stages. Stages that are not involved are not returned.</p>
+             * <p>The normalized score details for the vector, keyword, fusion, and reranking stages. Stages that are not involved are not returned.</p>
              */
             public Builder scores(Scores scores) {
                 this.scores = scores;
@@ -1017,7 +1017,7 @@ public class SearchKnowledgeBaseResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The source location, such as p.3 for a PDF page, s.2 for a PPT slide, or a worksheet name. This field is not returned if the location cannot be mapped.</p>
+             * <p>The source location, such as a PDF page (for example, p.3), a PPT slide (for example, s.2), or a worksheet name. It is not returned if it cannot be mapped.</p>
              * 
              * <strong>example:</strong>
              * <p>p.3</p>
@@ -1028,7 +1028,7 @@ public class SearchKnowledgeBaseResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The title hierarchy to which the matched chunk belongs. This field is not returned if the hierarchy cannot be located.</p>
+             * <p>The title hierarchy to which the matched chunk belongs. It is not returned if it cannot be located.</p>
              * 
              * <strong>example:</strong>
              * <p>Product Guide &gt; Configuration</p>
@@ -1111,7 +1111,7 @@ public class SearchKnowledgeBaseResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The final authorized and published candidates. The number of candidates may be less than topK. If a backend failure occurs, an error is returned instead of a fake success with empty results.</p>
+             * <p>The final authorized and published candidates. The number of candidates may be less than topK. If a backend failure occurs, an error is returned instead of faking success with empty results.</p>
              */
             public Builder chunks(java.util.List<Chunks> chunks) {
                 this.chunks = chunks;
@@ -1119,7 +1119,7 @@ public class SearchKnowledgeBaseResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The actual final ranking stage, such as keyword, vector, rrf, weighted, or rerank. This does not replace the detailed scores.</p>
+             * <p>The actual final ranking stage, such as keyword, vector, rrf, weighted, or rerank. This does not replace the score details.</p>
              * 
              * <strong>example:</strong>
              * <p>rrf</p>

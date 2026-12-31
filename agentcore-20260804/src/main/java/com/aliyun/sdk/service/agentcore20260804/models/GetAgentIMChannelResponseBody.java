@@ -119,7 +119,7 @@ public class GetAgentIMChannelResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The business status code. The value is SUCCESS for a successful request.</p>
+         * <p>The business status code. The value is SUCCESS if the request is successful.</p>
          * 
          * <strong>example:</strong>
          * <p>SUCCESS</p>
@@ -138,7 +138,7 @@ public class GetAgentIMChannelResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The HTTP status code. The value is 200 for a successful request.</p>
+         * <p>The HTTP status code. The value is 200 if the request is successful.</p>
          * 
          * <strong>example:</strong>
          * <p>200</p>
@@ -149,7 +149,7 @@ public class GetAgentIMChannelResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The request processing result message.</p>
+         * <p>The message about the request processing result.</p>
          * 
          * <strong>example:</strong>
          * <p>success</p>
@@ -191,6 +191,9 @@ public class GetAgentIMChannelResponseBody extends TeaModel {
      * <p>GetAgentIMChannelResponseBody</p>
      */
     public static class ChannelConfig extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("groupSession")
+        private Boolean groupSession;
+
         @com.aliyun.core.annotation.NameInMap("showThinking")
         private Boolean showThinking;
 
@@ -198,6 +201,7 @@ public class GetAgentIMChannelResponseBody extends TeaModel {
         private Boolean showToolCalls;
 
         private ChannelConfig(Builder builder) {
+            this.groupSession = builder.groupSession;
             this.showThinking = builder.showThinking;
             this.showToolCalls = builder.showToolCalls;
         }
@@ -208,6 +212,13 @@ public class GetAgentIMChannelResponseBody extends TeaModel {
 
         public static ChannelConfig create() {
             return builder().build();
+        }
+
+        /**
+         * @return groupSession
+         */
+        public Boolean getGroupSession() {
+            return this.groupSession;
         }
 
         /**
@@ -225,6 +236,7 @@ public class GetAgentIMChannelResponseBody extends TeaModel {
         }
 
         public static final class Builder {
+            private Boolean groupSession; 
             private Boolean showThinking; 
             private Boolean showToolCalls; 
 
@@ -232,9 +244,21 @@ public class GetAgentIMChannelResponseBody extends TeaModel {
             } 
 
             private Builder(ChannelConfig model) {
+                this.groupSession = model.groupSession;
                 this.showThinking = model.showThinking;
                 this.showToolCalls = model.showToolCalls;
             } 
+
+            /**
+             * <p>Specifies whether members in the same group chat share the session context. Disabled by default.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>false</p>
+             */
+            public Builder groupSession(Boolean groupSession) {
+                this.groupSession = groupSession;
+                return this;
+            }
 
             /**
              * <p>Specifies whether to display the thinking process in IM messages. Default value: false.</p>
@@ -312,7 +336,7 @@ public class GetAgentIMChannelResponseBody extends TeaModel {
             } 
 
             /**
-             * <p>The list of configured secret field names. Secret values are not included.</p>
+             * <p>The list of configured secret field names, excluding secret values.</p>
              */
             public Builder configuredSecretFields(java.util.List<String> configuredSecretFields) {
                 this.configuredSecretFields = configuredSecretFields;
@@ -380,6 +404,9 @@ public class GetAgentIMChannelResponseBody extends TeaModel {
         @com.aliyun.core.annotation.NameInMap("updateTime")
         private String updateTime;
 
+        @com.aliyun.core.annotation.NameInMap("webhookUrl")
+        private String webhookUrl;
+
         @com.aliyun.core.annotation.NameInMap("workspaceId")
         private String workspaceId;
 
@@ -397,6 +424,7 @@ public class GetAgentIMChannelResponseBody extends TeaModel {
             this.status = builder.status;
             this.statusReason = builder.statusReason;
             this.updateTime = builder.updateTime;
+            this.webhookUrl = builder.webhookUrl;
             this.workspaceId = builder.workspaceId;
         }
 
@@ -500,6 +528,13 @@ public class GetAgentIMChannelResponseBody extends TeaModel {
         }
 
         /**
+         * @return webhookUrl
+         */
+        public String getWebhookUrl() {
+            return this.webhookUrl;
+        }
+
+        /**
          * @return workspaceId
          */
         public String getWorkspaceId() {
@@ -520,6 +555,7 @@ public class GetAgentIMChannelResponseBody extends TeaModel {
             private String status; 
             private String statusReason; 
             private String updateTime; 
+            private String webhookUrl; 
             private String workspaceId; 
 
             private Builder() {
@@ -539,6 +575,7 @@ public class GetAgentIMChannelResponseBody extends TeaModel {
                 this.status = model.status;
                 this.statusReason = model.statusReason;
                 this.updateTime = model.updateTime;
+                this.webhookUrl = model.webhookUrl;
                 this.workspaceId = model.workspaceId;
             } 
 
@@ -611,7 +648,7 @@ public class GetAgentIMChannelResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The public network access URL of the attached service endpoint.</p>
+             * <p>The public network access URL of the attached ServiceEndpoint.</p>
              * 
              * <strong>example:</strong>
              * <p><a href="https://agent.example.com">https://agent.example.com</a></p>
@@ -633,7 +670,7 @@ public class GetAgentIMChannelResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the bound service endpoint. The endpoint must belong to the specified agent and its current version, be in the ready state, and have a public access address.</p>
+             * <p>The ID of the bound ServiceEndpoint. The endpoint must belong to the specified agent and its current version, be in the Ready state, and have a public IP address.</p>
              * 
              * <strong>example:</strong>
              * <p>se-1</p>
@@ -673,6 +710,17 @@ public class GetAgentIMChannelResponseBody extends TeaModel {
              */
             public Builder updateTime(String updateTime) {
                 this.updateTime = updateTime;
+                return this;
+            }
+
+            /**
+             * <p>Returned only when GetAgentIMChannel successfully queries a ready TEAMS channel. Configure this URL as the message endpoint for the Teams bot.</p>
+             * 
+             * <strong>example:</strong>
+             * <p><a href="https://hooks.example.com/teams">https://hooks.example.com/teams</a></p>
+             */
+            public Builder webhookUrl(String webhookUrl) {
+                this.webhookUrl = webhookUrl;
                 return this;
             }
 

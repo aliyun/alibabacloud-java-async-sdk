@@ -41,6 +41,10 @@ public class ListAgentIMChannelsRequest extends Request {
     private String nextToken;
 
     @com.aliyun.core.annotation.Query
+    @com.aliyun.core.annotation.NameInMap("serviceEndpointId")
+    private String serviceEndpointId;
+
+    @com.aliyun.core.annotation.Query
     @com.aliyun.core.annotation.NameInMap("status")
     private String status;
 
@@ -51,6 +55,7 @@ public class ListAgentIMChannelsRequest extends Request {
         this.channelType = builder.channelType;
         this.maxResults = builder.maxResults;
         this.nextToken = builder.nextToken;
+        this.serviceEndpointId = builder.serviceEndpointId;
         this.status = builder.status;
     }
 
@@ -103,6 +108,13 @@ public class ListAgentIMChannelsRequest extends Request {
     }
 
     /**
+     * @return serviceEndpointId
+     */
+    public String getServiceEndpointId() {
+        return this.serviceEndpointId;
+    }
+
+    /**
      * @return status
      */
     public String getStatus() {
@@ -115,6 +127,7 @@ public class ListAgentIMChannelsRequest extends Request {
         private String channelType; 
         private Integer maxResults; 
         private String nextToken; 
+        private String serviceEndpointId; 
         private String status; 
 
         private Builder() {
@@ -128,6 +141,7 @@ public class ListAgentIMChannelsRequest extends Request {
             this.channelType = request.channelType;
             this.maxResults = request.maxResults;
             this.nextToken = request.nextToken;
+            this.serviceEndpointId = request.serviceEndpointId;
             this.status = request.status;
         } 
 
@@ -182,7 +196,7 @@ public class ListAgentIMChannelsRequest extends Request {
         }
 
         /**
-         * <p>The pagination token. Leave this parameter empty for the first call. For subsequent calls, use the nextToken value returned in the previous response.</p>
+         * <p>The pagination token. You do not need to specify this parameter for the first call. For subsequent calls, use the nextToken value returned in the previous response.</p>
          * 
          * <strong>example:</strong>
          * <p>next-token-1</p>
@@ -194,7 +208,19 @@ public class ListAgentIMChannelsRequest extends Request {
         }
 
         /**
-         * <p>The IM channel status. Valid values: CREATING (creating), READY (ready), UPDATING (updating), FAILED (failed), DELETING (deleting), and DELETE_FAILED (delete failed).</p>
+         * <p>Filters the results by the destination endpoint currently configured for the channel, excluding original endpoints retained only by rebind snapshots. If this parameter is not specified, all channels of the agent are queried.</p>
+         * 
+         * <strong>example:</strong>
+         * <p>se-123456</p>
+         */
+        public Builder serviceEndpointId(String serviceEndpointId) {
+            this.putQueryParameter("serviceEndpointId", serviceEndpointId);
+            this.serviceEndpointId = serviceEndpointId;
+            return this;
+        }
+
+        /**
+         * <p>The IM channel status. Valid values: CREATING (Creating), READY (Ready), UPDATING (Updating), FAILED (Failed), DELETING (Deleting), and DELETE_FAILED (Delete failed).</p>
          * 
          * <strong>example:</strong>
          * <p>READY</p>

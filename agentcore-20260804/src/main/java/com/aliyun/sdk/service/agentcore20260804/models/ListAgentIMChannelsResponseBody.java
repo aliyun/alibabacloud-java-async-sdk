@@ -188,7 +188,7 @@ public class ListAgentIMChannelsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The maximum number of entries returned on a single page for this request.</p>
+         * <p>The maximum number of entries returned on a single page for the current request.</p>
          * 
          * <strong>example:</strong>
          * <p>20</p>
@@ -240,7 +240,7 @@ public class ListAgentIMChannelsResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The total number of records that match the query conditions.</p>
+         * <p>The total number of records that meet the specified conditions.</p>
          * 
          * <strong>example:</strong>
          * <p>100</p>
@@ -263,6 +263,9 @@ public class ListAgentIMChannelsResponseBody extends TeaModel {
      * <p>ListAgentIMChannelsResponseBody</p>
      */
     public static class ChannelConfig extends TeaModel {
+        @com.aliyun.core.annotation.NameInMap("groupSession")
+        private Boolean groupSession;
+
         @com.aliyun.core.annotation.NameInMap("showThinking")
         private Boolean showThinking;
 
@@ -270,6 +273,7 @@ public class ListAgentIMChannelsResponseBody extends TeaModel {
         private Boolean showToolCalls;
 
         private ChannelConfig(Builder builder) {
+            this.groupSession = builder.groupSession;
             this.showThinking = builder.showThinking;
             this.showToolCalls = builder.showToolCalls;
         }
@@ -280,6 +284,13 @@ public class ListAgentIMChannelsResponseBody extends TeaModel {
 
         public static ChannelConfig create() {
             return builder().build();
+        }
+
+        /**
+         * @return groupSession
+         */
+        public Boolean getGroupSession() {
+            return this.groupSession;
         }
 
         /**
@@ -297,6 +308,7 @@ public class ListAgentIMChannelsResponseBody extends TeaModel {
         }
 
         public static final class Builder {
+            private Boolean groupSession; 
             private Boolean showThinking; 
             private Boolean showToolCalls; 
 
@@ -304,9 +316,21 @@ public class ListAgentIMChannelsResponseBody extends TeaModel {
             } 
 
             private Builder(ChannelConfig model) {
+                this.groupSession = model.groupSession;
                 this.showThinking = model.showThinking;
                 this.showToolCalls = model.showToolCalls;
             } 
+
+            /**
+             * <p>If enabled, members in the same group chat share the session context. Disabled by default.</p>
+             * 
+             * <strong>example:</strong>
+             * <p>false</p>
+             */
+            public Builder groupSession(Boolean groupSession) {
+                this.groupSession = groupSession;
+                return this;
+            }
 
             /**
              * <p>Indicates whether to display the thinking process in IM messages. Default value: false.</p>
@@ -667,7 +691,7 @@ public class ListAgentIMChannelsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The credential summary of the channel. Only non-sensitive fields and configured secret field names are returned. Secret values are not returned.</p>
+             * <p>The summary of the channel credentials. Only non-sensitive fields and configured secret field names are returned. Secret values are not returned.</p>
              */
             public Builder credentialSummary(CredentialSummary credentialSummary) {
                 this.credentialSummary = credentialSummary;
@@ -683,7 +707,7 @@ public class ListAgentIMChannelsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The public network access URL of the attached ServiceEndpoint.</p>
+             * <p>The public network access address of the attached service endpoint.</p>
              * 
              * <strong>example:</strong>
              * <p><a href="https://agent.example.com">https://agent.example.com</a></p>
@@ -705,7 +729,7 @@ public class ListAgentIMChannelsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The ID of the bound ServiceEndpoint. The endpoint must belong to the specified agent and its current version, be in the ready state, and have a public network address.</p>
+             * <p>The ID of the bound service endpoint. The endpoint must belong to the specified agent and its current version, be in the ready state, and have a public address.</p>
              * 
              * <strong>example:</strong>
              * <p>se-1</p>
@@ -716,7 +740,7 @@ public class ListAgentIMChannelsResponseBody extends TeaModel {
             }
 
             /**
-             * <p>The IM channel status. Valid values: CREATING (creating), READY (ready), UPDATING (updating), FAILED (failed), DELETING (deleting), and DELETE_FAILED (delete failed).</p>
+             * <p>The IM channel status. Valid values: CREATING (Creating), READY (Ready), UPDATING (Updating), FAILED (Failed), DELETING (Deleting), and DELETE_FAILED (Delete failed).</p>
              * 
              * <strong>example:</strong>
              * <p>READY</p>
