@@ -460,6 +460,63 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * @param request the request parameters of ClearKgData  ClearKgDataRequest
+     * @return ClearKgDataResponse
+     */
+    @Override
+    public CompletableFuture<ClearKgDataResponse> clearKgData(ClearKgDataRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("ClearKgData").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(true).setReqBodyType(BodyType.FORM).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(ClearKgDataResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<ClearKgDataResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>If only PipelineId is provided, the current draft is compared with the online version. For BASIC projects, the latest submitted version is used. For dual-environment projects, the latest published version is used. If no online version exists, specify RightVersion.
+     * To compare two historical commits, first query the commit version numbers by using ListPipelineVersions, and then specify both LeftVersion and RightVersion. For example, set LeftVersion to 7 and RightVersion to 8 to compare the 7th and 8th versions.
+     * The JSON strings in the left and right snapshots are normalized. Personnel are compared by ID. The arrangement order of steps and connections does not affect the result, but ordered configurations such as field mappings retain their original order. You can first determine which part has changed based on the three equality flags, and then view the corresponding snapshot.
+     * Assume that the online version and the draft differ only in the daily scheduling time. You can verify this as follows.</p>
+     * <pre><code class="language-json">{
+     *   &quot;CompareCommand&quot;: {
+     *     &quot;PipelineId&quot;: 12345
+     *   }
+     * }
+     * </code></pre>
+     * <p>The corresponding response snippet.</p>
+     * <pre><code class="language-json">{
+     *   &quot;Data&quot;: {
+     *     &quot;BasicInfoEqual&quot;: true,
+     *     &quot;ScheduleConfigEqual&quot;: false,
+     *     &quot;PipelineConfigEqual&quot;: true
+     *   }
+     * }
+     * </code></pre>
+     * 
+     * @param request the request parameters of ComparePipelineVersions  ComparePipelineVersionsRequest
+     * @return ComparePipelineVersionsResponse
+     */
+    @Override
+    public CompletableFuture<ComparePipelineVersionsResponse> comparePipelineVersions(ComparePipelineVersionsRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("ComparePipelineVersions").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(true).setReqBodyType(BodyType.FORM).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(ComparePipelineVersionsResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<ComparePipelineVersionsResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
      * @param request the request parameters of CreateAdHocFile  CreateAdHocFileRequest
      * @return CreateAdHocFileResponse
      */
@@ -934,6 +991,24 @@ public final class DefaultAsyncClient implements AsyncClient {
             return this.handler.execute(params);
         } catch (Exception e) {
             CompletableFuture<CreateKgRelationResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of CreateKgWorkspace  CreateKgWorkspaceRequest
+     * @return CreateKgWorkspaceResponse
+     */
+    @Override
+    public CompletableFuture<CreateKgWorkspaceResponse> createKgWorkspace(CreateKgWorkspaceRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("CreateKgWorkspace").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(true).setReqBodyType(BodyType.FORM).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(CreateKgWorkspaceResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<CreateKgWorkspaceResponse> future = new CompletableFuture<>();
             future.completeExceptionally(e);
             return future;
         }
@@ -1726,6 +1801,24 @@ public final class DefaultAsyncClient implements AsyncClient {
             return this.handler.execute(params);
         } catch (Exception e) {
             CompletableFuture<DeleteKgRelationResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of DeleteManageTable  DeleteManageTableRequest
+     * @return DeleteManageTableResponse
+     */
+    @Override
+    public CompletableFuture<DeleteManageTableResponse> deleteManageTable(DeleteManageTableRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("DeleteManageTable").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(true).setReqBodyType(BodyType.FORM).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(DeleteManageTableResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<DeleteManageTableResponse> future = new CompletableFuture<>();
             future.completeExceptionally(e);
             return future;
         }
@@ -3466,6 +3559,24 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * @param request the request parameters of GetKgDataClearResult  GetKgDataClearResultRequest
+     * @return GetKgDataClearResultResponse
+     */
+    @Override
+    public CompletableFuture<GetKgDataClearResultResponse> getKgDataClearResult(GetKgDataClearResultRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("GetKgDataClearResult").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(false).setReqBodyType(BodyType.JSON).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(GetKgDataClearResultResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<GetKgDataClearResultResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
      * @param request the request parameters of GetKgEntity  GetKgEntityRequest
      * @return GetKgEntityResponse
      */
@@ -4927,6 +5038,24 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * @param request the request parameters of HandleApprovalTask  HandleApprovalTaskRequest
+     * @return HandleApprovalTaskResponse
+     */
+    @Override
+    public CompletableFuture<HandleApprovalTaskResponse> handleApprovalTask(HandleApprovalTaskRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("HandleApprovalTask").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(true).setReqBodyType(BodyType.FORM).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(HandleApprovalTaskResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<HandleApprovalTaskResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
      * @param request the request parameters of ImportKgSchema  ImportKgSchemaRequest
      * @return ImportKgSchemaResponse
      */
@@ -5689,6 +5818,50 @@ public final class DefaultAsyncClient implements AsyncClient {
             return this.handler.execute(params);
         } catch (Exception e) {
             CompletableFuture<ListOperationRecordResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Specify only one of PipelineId, FileId, or NodeId in QueryId. The result includes the version number, submitter, submission time, comment, and publish status, but does not include unsubmitted drafts or the version configuration body. You can use the returned Version as the LeftVersion or RightVersion for ComparePipelineVersions.
+     * Use a pipeline ID to query version records.</p>
+     * <pre><code class="language-json">{
+     *   &quot;QueryId&quot;: {
+     *     &quot;PipelineId&quot;: 12345
+     *   }
+     * }
+     * </code></pre>
+     * <p>Corresponding response snippet.</p>
+     * <pre><code class="language-json">{
+     *   &quot;Data&quot;: {
+     *     &quot;Versions&quot;: [
+     *       {
+     *         &quot;Version&quot;: 8,
+     *         &quot;Published&quot;: true
+     *       },
+     *       {
+     *         &quot;Version&quot;: 7,
+     *         &quot;Published&quot;: true
+     *       }
+     *     ]
+     *   }
+     * }
+     * </code></pre>
+     * 
+     * @param request the request parameters of ListPipelineVersions  ListPipelineVersionsRequest
+     * @return ListPipelineVersionsResponse
+     */
+    @Override
+    public CompletableFuture<ListPipelineVersionsResponse> listPipelineVersions(ListPipelineVersionsRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("ListPipelineVersions").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(true).setReqBodyType(BodyType.FORM).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(ListPipelineVersionsResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<ListPipelineVersionsResponse> future = new CompletableFuture<>();
             future.completeExceptionally(e);
             return future;
         }
@@ -6815,6 +6988,24 @@ public final class DefaultAsyncClient implements AsyncClient {
     }
 
     /**
+     * @param request the request parameters of RefreshTableMetadata  RefreshTableMetadataRequest
+     * @return RefreshTableMetadataResponse
+     */
+    @Override
+    public CompletableFuture<RefreshTableMetadataResponse> refreshTableMetadata(RefreshTableMetadataRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("RefreshTableMetadata").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(true).setReqBodyType(BodyType.FORM).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(RefreshTableMetadataResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<RefreshTableMetadataResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
      * @param request the request parameters of RemoveDataServiceAppMember  RemoveDataServiceAppMemberRequest
      * @return RemoveDataServiceAppMemberResponse
      */
@@ -7382,6 +7573,24 @@ public final class DefaultAsyncClient implements AsyncClient {
             return this.handler.execute(params);
         } catch (Exception e) {
             CompletableFuture<SubmitRectifyFlowForReviewResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * @param request the request parameters of SwitchBatchTaskType  SwitchBatchTaskTypeRequest
+     * @return SwitchBatchTaskTypeResponse
+     */
+    @Override
+    public CompletableFuture<SwitchBatchTaskTypeResponse> switchBatchTaskType(SwitchBatchTaskTypeRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("SwitchBatchTaskType").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(true).setReqBodyType(BodyType.FORM).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(SwitchBatchTaskTypeResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<SwitchBatchTaskTypeResponse> future = new CompletableFuture<>();
             future.completeExceptionally(e);
             return future;
         }
@@ -8125,6 +8334,101 @@ public final class DefaultAsyncClient implements AsyncClient {
             return this.handler.execute(params);
         } catch (Exception e) {
             CompletableFuture<UpdatePipelineByAsyncResponse> future = new CompletableFuture<>();
+            future.completeExceptionally(e);
+            return future;
+        }
+    }
+
+    /**
+     * <b>description</b> :
+     * <p>Applies to existing integration pipelines and workflows. Workflows are supported only in basic projects. Permissions and configurable items are validated based on the actual task type. This operation does not support switching task types or configuration modes.</p>
+     * <ul>
+     * <li>In NodeInfo, specify only one of the following identifiers: PipelineId, FileId, or NodeId. To change the directory of a task, specify an existing target directory path in NodeInfo.Directory. You can rename the task, modify the configuration, or submit the task in the same request.</li>
+     * <li>Pass only the fields that you want to change. ScheduleConfig and Settings are JSON object strings. Objects are recursively merged by key, arrays are replaced as a whole, and null is not used to clear configurations.</li>
+     * <li>Within the same scheduling cycle, you can modify only the cronExpression. When switching cycles, pass both scheduleIntervalType and the matching cronExpression. For custom time periods, you must also configure customIntervalConfigs. For tasks whose scheduling time is managed through basic templates, modify the time in the template.</li>
+     * <li>In graph mode, a non-empty PipelineConfig replaces all steps and hops. For example, to delete an input, you must pass all the steps and hops that you want to retain. Workflows use only graph mode. For integration pipelines in script mode, PipelineJson replaces the entire script. You cannot update both configurations at the same time.</li>
+     * <li>When you only move a task, the configuration is not saved and no new version is generated. When you modify the configuration, only the draft is saved by default. If Submit is set to true, submission validation is performed and the system attempts to submit the task. For dual-environment projects, you must still publish the task according to the release process.
+     * For example, to postpone a regular daily schedule from 01:00 to 04:00 every day while keeping other settings unchanged, use the following snippet of business parameters. Pass the tenant and Context separately, and replace the task identifier.</li>
+     * </ul>
+     * <pre><code class="language-json">{&quot;UpdateCommand&quot;:{&quot;NodeInfo&quot;:{&quot;PipelineId&quot;:12345},&quot;ScheduleConfig&quot;:&quot;{\\&quot;cronExpression\\&quot;:\\&quot;0 0 4 * * ?\\&quot;}&quot;,&quot;Submit&quot;:false}}
+     * </code></pre>
+     * <p>To turn off the allow rerun switch separately, you can call the operation as follows. The spelling of rerunable follows the API definition and is configured separately from the automatic rerun count and interval.</p>
+     * <pre><code class="language-json">{
+     *   &quot;UpdateCommand&quot;: {
+     *     &quot;NodeInfo&quot;: {
+     *       &quot;PipelineId&quot;: 12345
+     *     },
+     *     &quot;ScheduleConfig&quot;: &quot;{\\&quot;rerunable\\&quot;:false}&quot;
+     *   }
+     * }
+     * </code></pre>
+     * <p><strong>Move a task and modify the scheduling time at the same time</strong>
+     * The following example moves the task to /orders and changes the daily scheduling time to 04:00. The target directory must already exist.</p>
+     * <pre><code class="language-json">{
+     *   &quot;UpdateCommand&quot;: {
+     *     &quot;NodeInfo&quot;: {
+     *       &quot;PipelineId&quot;: 12345,
+     *       &quot;Directory&quot;: &quot;/orders&quot;
+     *     },
+     *     &quot;ScheduleConfig&quot;: &quot;{\\&quot;cronExpression\\&quot;:\\&quot;0 0 4 * * ?\\&quot;}&quot;,
+     *     &quot;Submit&quot;: false
+     *   }
+     * }
+     * </code></pre>
+     * <p>A combined update saves or submits the changes first, and then moves the task. If the save or submission fails, the task is not moved. If the move fails, the completed save or submission is not automatically rolled back. Check the task directory and version first. If necessary, retry only the move to avoid duplicate submissions.
+     * <strong>Construct a scheduling increment</strong>
+     * Java callers can use the following method to generate a string that contains only one scheduling field.</p>
+     * <pre><code class="language-java">String scheduleConfig = OAScheduleConfig.incrementalBuilder()
+     *     .cronExpression(&quot;0 0 4 * * ?&quot;)
+     *     .build()
+     *     .toJsonString();
+     * </code></pre>
+     * <p><strong>Construct steps in graph mode</strong>
+     * The following is a snippet of a MySQL input step. Replace the data source ID, table name, and column definitions, and provide other steps and hops required by the actual task. PluginConfig is a string in the outer request.</p>
+     * <pre><code class="language-json">{
+     *   &quot;StepName&quot;: &quot;read_orders&quot;,
+     *   &quot;StepType&quot;: &quot;input&quot;,
+     *   &quot;Key&quot;: &quot;mysqlinput&quot;,
+     *   &quot;PluginConfig&quot;: &quot;{\\&quot;column\\&quot;:[{\\&quot;name\\&quot;:\\&quot;id\\&quot;,\\&quot;type\\&quot;:\\&quot;BIGINT\\&quot;}],\\&quot;dataSourceCategory\\&quot;:\\&quot;DATA_SOURCE\\&quot;,\\&quot;dsId\\&quot;:\\&quot;123\\&quot;,\\&quot;multiTable\\&quot;:false,\\&quot;prefix\\&quot;:\\&quot;orders\\&quot;,\\&quot;tables\\&quot;:[\\&quot;orders\\&quot;],\\&quot;timeZoneFrom\\&quot;:\\&quot;datasource\\&quot;}&quot;
+     * }
+     * </code></pre>
+     * <p>Java callers can use OAStepConfig.builder().stepName(&quot;read_orders&quot;).pluginConfig(input).build(), where input is an OAMysqlInputConfig instance with the data source, table, and columns filled in. This method automatically fills in StepType, Key, and PluginConfig. For other languages, assemble the fields according to the preceding structure. For example, the traditional and simplified Chinese conversion operator in a workflow uses com.alibaba.dataphin.pipeline.common.facade.openapi.model.plugin.unstructured.neuron.OAChineseConversionNeuronConfig, where StepType is text and Key is chinese_conversion.
+     * <strong>Combination rules for scheduling fields</strong>
+     * The following fields are located in ScheduleConfig and are case-sensitive. When you modify only the scheduling configuration, omit PipelineConfig and PipelineJson.</p>
+     * <ul>
+     * <li>To pause scheduling, pass <code>{&quot;paused&quot;:true}</code>. A nodeStatus of 1 indicates normal, 2 indicates paused, and 3 indicates dry run. If both are specified, only status 2 corresponds to paused being true.</li>
+     * <li>opsOwnerList and developOwnerList are string arrays of user IDs for O&amp;M and development owners, respectively. At least one person must be retained. If owner or developOwner is also passed, it must match the first item in the corresponding list.</li>
+     * <li>rerunable is the allow rerun switch. In executeRerunConfig, followSystem specifies whether to follow the system settings. customRerunTimes and customRerunInterval are the custom rerun count and interval, respectively, and are both represented as strings. Refer to VdmExecuteRerunConfig.</li>
+     * <li>validPeriod is the effective period. beginTimeMillis and endTimeMillis use positive integer millisecond timestamps. If a complete period already exists, you can modify only one end. After merging, the start time cannot be later than the end time. Refer to VdmValidPeriod.</li>
+     * <li>When you newly enable custom time points or time periods, scheduleIntervalType must be HOURLY. When customIntervalConfigType is CUSTOM_TIME_PERIOD, the merged customIntervalConfigs cannot be empty. For each time period, fill in startTime, endTime, customInterval, and customIntervalUnit according to VdmCustomIntervalConfig.</li>
+     * <li>After you modify the primary cronExpression, conditions in conditionScheduleParamDTOList where followScheduleParam is true are updated synchronously. Independent conditions continue to use their own expressions. For the condition structure, refer to VdmConditionScheduleParam.</li>
+     * <li>Pass the complete upstream dependency array for taskUpstreamNodes. For regular manual dependencies, fill in nodeId. For self-dependencies, set selfDepend to true and ensure that the task has outputs. nodeOutputNameList is a string array of output names for the task. Passing an empty array for the dependency list clears the dependencies. When you modify only the scheduling time, omit this list. When you replace the graph or script at the same time, dependencies are re-parsed. For dependency items, refer to com.alibaba.dataphin.pipeline.common.facade.openapi.model.OAUpStreamConfig.
+     * The preceding types starting with Vdm are located in the com.alibaba.dataphin.pipeline.common.facade.openapi.vdm package.
+     * The following snippet of business parameters sets the custom rerun count to 4 and the concurrency to 5, while retaining the original rerun interval.</li>
+     * </ul>
+     * <pre><code class="language-json">{
+     *   &quot;UpdateCommand&quot;: {
+     *     &quot;NodeInfo&quot;: {
+     *       &quot;PipelineId&quot;: 12345
+     *     },
+     *     &quot;ScheduleConfig&quot;: &quot;{\\&quot;executeRerunConfig\\&quot;:{\\&quot;followSystem\\&quot;:false,\\&quot;customRerunTimes\\&quot;:\\&quot;4\\&quot;}}&quot;,
+     *     &quot;Settings&quot;: &quot;{\\&quot;speed\\&quot;:{\\&quot;concurrent\\&quot;:5}}&quot;
+     *   }
+     * }
+     * </code></pre>
+     * 
+     * @param request the request parameters of UpdatePipelineIncrementally  UpdatePipelineIncrementallyRequest
+     * @return UpdatePipelineIncrementallyResponse
+     */
+    @Override
+    public CompletableFuture<UpdatePipelineIncrementallyResponse> updatePipelineIncrementally(UpdatePipelineIncrementallyRequest request) {
+        try {
+            this.handler.validateRequestModel(request);
+            TeaRequest teaRequest = REQUEST.copy().setStyle(RequestStyle.RPC).setAction("UpdatePipelineIncrementally").setMethod(HttpMethod.POST).setPathRegex("/").setBodyType(BodyType.JSON).setBodyIsForm(true).setReqBodyType(BodyType.FORM).formModel(request);
+            ClientExecutionParams params = new ClientExecutionParams().withInput(request).withRequest(teaRequest).withOutput(UpdatePipelineIncrementallyResponse.create());
+            return this.handler.execute(params);
+        } catch (Exception e) {
+            CompletableFuture<UpdatePipelineIncrementallyResponse> future = new CompletableFuture<>();
             future.completeExceptionally(e);
             return future;
         }

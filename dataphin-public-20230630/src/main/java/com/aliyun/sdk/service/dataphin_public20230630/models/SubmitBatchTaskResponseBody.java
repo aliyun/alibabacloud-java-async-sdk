@@ -119,7 +119,7 @@ public class SubmitBatchTaskResponseBody extends TeaModel {
         } 
 
         /**
-         * <p>The error code returned. A value of OK indicates that the request is normal.</p>
+         * <p>The error code. A value of OK indicates that the request is successful.</p>
          * 
          * <strong>example:</strong>
          * <p>OK</p>
@@ -141,7 +141,7 @@ public class SubmitBatchTaskResponseBody extends TeaModel {
         }
 
         /**
-         * <p>The error message returned.</p>
+         * <p>The error message.</p>
          * 
          * <strong>example:</strong>
          * <p>successful</p>
